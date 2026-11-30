@@ -1,0 +1,212 @@
+---
+// A detail record (product, service, solution, customer story, resource, news item, job).
+// Every detail page links back to its listing page; relations are shown in both directions.
+import PageHead from '../components/PageHead.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import Sections from '../components/Sections.astro';
+import CollectionCards from '../components/CollectionCards.astro';
+import Form from '../components/Form.astro';
+import ArchDiagram from '../components/ArchDiagram.astro';
+import DependencyDiagram from '../components/DependencyDiagram.astro';
+import { forward, reverse } from '../lib/site-data.mjs';
+import { DETAIL_TEMPLATES } from '../lib/registry.mjs';
+
+interface Props {
+  ctx: any;
+  route: any;
+  trail: { label: string; href: string | null }[];
+}
+const { ctx, route, trail } = Astro.props;
+const { record, collection, template } = route;
+const { records, locale } = ctx;
+const tr = ctx.tr(record);
+const where = `${collection}/${record.id}`;
+const listing = ctx.page(DETAIL_TEMPLATES[template].parent);
+const html = (value: string | undefined) => ctx.html(value ?? '', where);
+
+const eyebrow =
+  collection === 'solutions'
+    ? ctx.t(`collection.kind.${record.kind}`)
+    : collection === 'customer_stories'
+      ? record.company
+      : collection === 'resources' && record.kind !== 'news'
+        ? ctx.t(`resource.kind.${record.kind}`)
+        : collection === 'resources'
+          ? ctx.t('resource.kind.news')
+          : undefined;
+
+// Related records, limited to those published in this locale.
+const rel: { key: string; heading: string; collection: string; items: any[] }[] = [];
+const add = (key: string, heading: string, coll: string, items: any[]) => items.length && rel.push({ key, heading, collection: coll, items });
+const notNews = (list: any[]) => list.filter((r) => r.kind !== 'news');
+if (collection === 'products') {
+  add('solutions', ctx.t('product.solutions'), 'solutions', reverse(records, 'solutions', 'product_ids', record.id, locale));
+  add('services', ctx.t('product.services'), 'services', reverse(records, 'services', 'product_ids', record.id, locale));
+  add('stories', ctx.t('product.stories'), 'customer_stories', reverse(records, 'customer_stories', 'product_ids', record.id, locale));
+  add('resources', ctx.t('product.resources'), 'resources', notNews(reverse(records, 'resources', 'product_ids', record.id, locale)));
+}
+if (collection === 'solutions') {
+  add('products', ctx.t('solution.products'), 'products', forward(records, 'products', record.product_ids, locale));
+  add('services', ctx.t('solution.services'), 'services', forward(records, 'services', record.service_ids, locale));
+  add('stories', ctx.t('solution.stories'), 'customer_stories', reverse(records, 'customer_stories', 'solution_ids', record.id, locale));
+  add('resources', ctx.t('solution.resources'), 'resources', notNews(reverse(records, 'resources', 'solution_ids', record.id, locale)));
+}
+if (collection === 'services') {
+  add('products', ctx.t('solution.products'), 'products', forward(records, 'products', record.product_ids, locale));
+  add('solutions', ctx.t('product.solutions'), 'solutions', reverse(records, 'solutions', 'service_ids', record.id, locale));
+  add('stories', ctx.t('product.stories'), 'customer_stories', reverse(records, 'customer_stories', 'service_ids', record.id, locale));
+}
+if (collection === 'customer_stories') {
+  add('products', ctx.t('solution.products'), 'products', forward(records, 'products', record.product_ids, locale));
+  add('solutions', ctx.t('product.solutions'), 'solutions', forward(records, 'solutions', record.solution_ids, locale));
+  add('services', ctx.t('product.services'), 'services', forward(records, 'services', record.service_ids, locale));
+}
+if (collection === 'resources') {
+  add('products', ctx.t('resource.products'), 'products', forward(records, 'products', record.product_ids, locale));
+  add('solutions', ctx.t('resource.solutions'), 'solutions', forward(records, 'solutions', record.solution_ids, locale));
+}
+const contextField = { products: 'product_id', services: 'service_id', solutions: 'solution_id' }[collection as string];
+const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]: record.id }) : null;
+---
+<PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail}>
+  {(record.date || tr.location || tr.industry || record.readiness) && (
+    <p class="detail-meta">
+      {tr.industry && <span>{tr.industry}</span>}
+      {record.date && <time datetime={record.date}>{ctx.date(record.date)}</time>}
+      {tr.location && <span>{tr.location}</span>}
+      {tr.employment && <span>{tr.employment}</span>}
+      {record.readiness && <Badge ctx={ctx} status={record.readiness} />}
+    </p>
+  )}
+  <div class="actions">
+    {cta && <a class="btn btn-primary" href={cta}>{ctx.t('nav.primaryAction')}</a>}
+    <a class="btn btn-secondary back-link" href={listing}>{ctx.t(`detail.back.${template}`)}</a>
+  </div>
+</PageHead>
+
+{
+  collection === 'products' && (
+    <>
+      <section class="section" aria-labelledby="problem">
+        <div class="wrap prose"><h2 id="problem">{ctx.t('product.problem')}</h2><Fragment set:html={html(tr.blocks?.problem?.html)} /></div>
+      </section>
+      <section class="section band" aria-labelledby="capabilities">
+        <div class="wrap">
+          <div class="section-head"><h2 id="capabilities">{ctx.t('product.capabilities')}</h2></div>
+          {(record.capabilities ?? []).map((group: any) => (
+            <div class="cap-group" id={`cap-${group.id}`}>
+              <div class="cap-group-head">
+                <div class="cap-group-title"><h3>{tr.texts[group.id].title}</h3><Badge ctx={ctx} status={group.readiness} /></div>
+                <p>{tr.texts[group.id].text}</p>
+              </div>
+              <ul class="cap-items" role="list">
+                {group.items.map((item: any) => (
+                  <li class="cap-item">
+                    <h4>{tr.texts[item.id].title}</h4>
+                    <p>{tr.texts[item.id].text}</p>
+                    <Badge ctx={ctx} status={item.readiness} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section class="section" aria-labelledby="integrations">
+        <div class="wrap prose"><h2 id="integrations">{ctx.t('product.integrations')}</h2><Fragment set:html={html(tr.blocks?.integrations?.html)} /></div>
+      </section>
+      <section class="section" aria-labelledby="pricing">
+        <div class="wrap prose"><h2 id="pricing">{ctx.t('product.pricing')}</h2><Fragment set:html={html(tr.blocks?.pricing?.html)} /></div>
+      </section>
+    </>
+  )
+}
+
+{
+  collection === 'solutions' && (
+    <>
+      <section class="section" aria-labelledby="audience">
+        <div class="wrap prose"><h2 id="audience">{ctx.t('solution.audience')}</h2><Fragment set:html={html(tr.blocks?.audience?.html)} /></div>
+      </section>
+      <section class="section" aria-labelledby="approach">
+        <div class="wrap prose"><h2 id="approach">{ctx.t('solution.approach')}</h2><Fragment set:html={html(tr.blocks?.approach?.html)} /></div>
+      </section>
+    </>
+  )
+}
+
+{
+  tr.body_html && (
+    <div class="section">
+      <div class="wrap prose" set:html={html(tr.body_html)} />
+    </div>
+  )
+}
+
+{
+  record.component && (
+    <div class="section">
+      <div class="wrap">{record.component === 'dep' ? <DependencyDiagram ctx={ctx} /> : <ArchDiagram ctx={ctx} />}</div>
+    </div>
+  )
+}
+
+<Sections ctx={ctx} record={record} where={where} />
+
+{
+  collection === 'products' && (tr.faq ?? []).length > 0 && (
+    <section class="section" aria-labelledby="faq">
+      <div class="wrap">
+        <div class="section-head"><h2 id="faq">{ctx.t('product.faq')}</h2></div>
+        <div class="faq">
+          {tr.faq.map((item: any) => (
+            <details>
+              <summary>{item.q}</summary>
+              <div class="prose" set:html={html(item.a_html)} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  rel.map((group) => (
+    <section class="section band" aria-labelledby={`rel-${group.key}`}>
+      <div class="wrap">
+        <div class="section-head"><h2 id={`rel-${group.key}`}>{group.heading}</h2></div>
+        <CollectionCards ctx={ctx} collection={group.collection} only={group.items} />
+      </div>
+    </section>
+  ))
+}
+
+{
+  collection === 'jobs' && (
+    <section class="section" aria-labelledby="apply">
+      <div class="wrap">
+        <div class="section-head"><h2 id="apply">{ctx.t('job.apply')}</h2><p>{ctx.t('job.applyText')}</p></div>
+        <Form ctx={ctx} form="application" fixed={{ job_id: record.id }} />
+      </div>
+    </section>
+  )
+}
+
+{
+  (collection === 'solutions' || collection === 'services' || collection === 'customer_stories') && (
+    <section class="section" aria-labelledby="cta">
+      <div class="wrap cta-box">
+        <div class="stack text">
+          <h2 id="cta">{ctx.t('solution.ctaTitle')}</h2>
+          <p>{ctx.t('solution.ctaText')}</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href={cta ?? ctx.page('contact', { intent: 'sales' })}>{ctx.t('nav.primaryAction')}</a>
+          <a class="btn btn-secondary" href={listing}>{ctx.t(`detail.back.${template}`)} <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </section>
+  )
+}

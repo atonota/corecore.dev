@@ -1,0 +1,78 @@
+// Single source for the product name, domains, repository links, the guideline URL
+// and the optional company settings. Pages, components, astro.config.mjs and the tests
+// read these values from here. A custom domain later only changes SITE_URL and SITE_BASE.
+
+const env = typeof process !== 'undefined' && process.env ? process.env : {};
+
+/** Base path without a trailing slash: "" for a root domain, "/name" for a project site. */
+export function normalizeBase(value) {
+  const trimmed = String(value ?? '').trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}` : '';
+}
+
+/** Origin of the deployed site, without a trailing slash. */
+export const SITE_URL = String(env.SITE_URL || 'https://atonota.github.io').replace(/\/+$/, '');
+
+/** Base path of the deployed site. GitHub Pages project sites live under the repository name. */
+export const SITE_BASE = normalizeBase(env.SITE_BASE ?? '/corecore.dev');
+
+const githubOrg = 'atonota';
+const githubOrgUrl = `https://github.com/${githubOrg}`;
+
+export const site = {
+  productName: 'corecore',
+  // The wordmark draws the name in two parts; the second part uses the accent colour.
+  wordmark: { lead: 'core', accent: 'core' },
+  identityProductName: 'idp pass',
+  firstAppName: 'HRMS TR',
+
+  // This site (technical) and the customer site.
+  devSiteUrl: `${SITE_URL}${SITE_BASE}`,
+  appSiteUrl: 'https://atonota.github.io/corecore.app',
+
+  // Requirements, decisions and roadmap live on the guideline site (Turkish only today).
+  guidelineUrl: 'https://karacaismail.github.io/frappesetup/',
+  guidelineLocale: 'tr',
+
+  githubOrg,
+  githubOrgUrl,
+  siteRepoUrl: `${githubOrgUrl}/corecore.dev`,
+  siteIssuesUrl: `${githubOrgUrl}/corecore.dev/issues`,
+  backendRepoUrl: `${githubOrgUrl}/corecore`,
+  securityAdvisoryUrl: `${githubOrgUrl}/corecore/security/advisories/new`,
+  githubPrivacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
+
+  // Date this site's statements were checked against the project documents (ISO date).
+  asOf: '2026-11-30',
+};
+
+/**
+ * Optional company settings. Every field is empty until a verified value exists.
+ * The footer and the pages show a field only when it has a value.
+ */
+export const company = {
+  legal_company_name: '',
+  registered_address: '',
+  registration_number: '',
+  // Real profile addresses only. The platform name is shown as written link text.
+  social_links: [{ platform: 'GitHub', url: githubOrgUrl }],
+  contact_channels: {
+    // The contact form is rendered only when this endpoint is set.
+    form_endpoint: '',
+    email: '',
+    phone: '',
+  },
+  status_page_url: '',
+};
+
+/**
+ * Repositories in the GitHub organisation. `exists: false` means the repository has not
+ * been opened yet; pages show it without a link. The role text lives in the message files.
+ */
+export const repositories = [
+  { id: 'backend', name: 'corecore', url: `${githubOrgUrl}/corecore`, exists: true, licence: 'MIT', empty: true },
+  { id: 'panel', name: 'corecore-web', url: `${githubOrgUrl}/corecore-web`, exists: false, licence: 'MIT', empty: true },
+  { id: 'identity', name: 'idpass', url: `${githubOrgUrl}/idpass`, exists: true, licence: 'MIT', empty: true },
+  { id: 'dev-site', name: 'corecore.dev', url: `${githubOrgUrl}/corecore.dev`, exists: true, licence: 'MIT', empty: false },
+  { id: 'app-site', name: 'corecore.app', url: `${githubOrgUrl}/corecore.app`, exists: true, licence: 'MIT', empty: false },
+];

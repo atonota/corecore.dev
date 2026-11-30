@@ -1,0 +1,375 @@
+---
+// Renders the `sections` list of a record. Each section type reads its text from the
+// translation's `texts` map in the page locale. See ICERIK.md for the section types.
+import Badge from './Badge.astro';
+import Icon from './Icon.astro';
+import Notice from './Notice.astro';
+import Form from './Form.astro';
+import HeroArt from './HeroArt.astro';
+import ArchDiagram from './ArchDiagram.astro';
+import DependencyDiagram from './DependencyDiagram.astro';
+import CollectionCards from './CollectionCards.astro';
+import { repositories, site } from '../site.config.mjs';
+import glossary from '../i18n/glossary.json';
+import { collectionRecords } from '../lib/site-data.mjs';
+
+interface Props {
+  ctx: any;
+  record: any;
+  where: string;
+}
+const { ctx, record, where } = Astro.props;
+const tr = ctx.tr(record);
+const text = (id: string) => tr.texts?.[id] ?? {};
+// A collection section without published records is left out (no empty listings).
+const sections = (record.sections ?? []).filter(
+  (s: any) => s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kind: s.kind }).length > 0,
+);
+const statValue = (item: any) => {
+  if (item.unit === 'percent') return ctx.number(item.value / 100, { style: 'percent', maximumFractionDigits: 2 });
+  if (item.unit === 'eur') return ctx.money(item.value);
+  return ctx.number(item.value, { maximumFractionDigits: 1 });
+};
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+const phases = record.phases ?? [];
+const depth = new Map<string, number>();
+const visit = (id: string): number => {
+  if (depth.has(id)) return depth.get(id)!;
+  const p = phases.find((x: any) => x.id === id);
+  const d = !p || p.after.length === 0 ? 0 : 1 + Math.max(...p.after.map(visit));
+  depth.set(id, d);
+  return d;
+};
+phases.forEach((p: any) => visit(p.id));
+const levels: any[][] = [];
+for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
+---
+{
+  sections.map((s: any, index: number) => {
+    const head = text(s.id);
+    const hid = `sec-${s.id}`;
+    const cls = `section section-${s.type}${s.band ? ' band' : ''}`;
+    if (s.type === 'hero') {
+      return (
+        <section class="hero" aria-labelledby="page-title">
+          <div class="wrap hero-grid">
+            <div class="hero-copy">
+              {head.eyebrow && <p class="status-pill">{head.eyebrow}</p>}
+              <h1 id="page-title">{tr.title}</h1>
+              <p class="lead">{tr.summary}</p>
+              {head.html && <div class="prose muted" set:html={ctx.html(head.html, where)} />}
+              <div class="actions">
+                {s.primary && <a class="btn btn-primary" href={ctx.target(s.primary, where)}>{head.primary}<Icon name="arrow" /></a>}
+                {s.secondary && <a class="btn btn-secondary" href={ctx.target(s.secondary, where)}>{head.secondary}</a>}
+              </div>
+            </div>
+            <HeroArt />
+          </div>
+        </section>
+      );
+    }
+    return (
+      <section class={cls} id={s.id} aria-labelledby={hid}>
+        <div class="wrap">
+          {s.type !== 'diagram' && (
+            <div class={`section-head${s.type === 'notice' ? ' sr-only' : ''}`}>
+              <h2 id={hid}>{head.title}</h2>
+              {head.text && <p>{head.text}</p>}
+            </div>
+          )}
+
+          {s.type === 'prose' && <div class="prose" set:html={ctx.html(head.html, where)} />}
+
+          {s.type === 'notice' && (
+            <Notice title={head.notice_title ?? head.title} tone={s.tone ?? 'accent'} icon={s.icon ?? 'info'}>
+              <div class="prose" set:html={ctx.html(head.html, where)} />
+            </Notice>
+          )}
+
+          {s.type === 'logos' && (
+            <ul class="logos" role="list">
+              {s.items.map((name: string) => <li class="logo-word">{name}</li>)}
+            </ul>
+          )}
+
+          {s.type === 'features' && (
+            <ul class={`grid${s.wide ? ' grid-wide' : ''}`} role="list">
+              {s.items.map((item: any) => (
+                <li class="card">
+                  {item.icon && <span class="card-icon"><Icon name={item.icon} /></span>}
+                  <h3>{text(item.id).title}</h3>
+                  <p>{text(item.id).text}</p>
+                  {item.readiness && <Badge ctx={ctx} status={item.readiness} />}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'stats' && (
+            <dl class="stats">
+              {s.items.map((item: any) => (
+                <div class="stat">
+                  <dt>{text(item.id).title}</dt>
+                  <dd><data value={String(item.value)}>{item.prefix ?? ''}{statValue(item)}{item.suffix ?? ''}</data></dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {s.type === 'testimonials' && (
+            <ul class="grid grid-wide" role="list">
+              {s.items.map((item: any) => (
+                <li class="quote">
+                  <figure>
+                    <blockquote><p>{text(item.id).quote}</p></blockquote>
+                    <figcaption class="person">
+                      <span class="avatar" aria-hidden="true">{initials(item.person)}</span>
+                      <span><strong>{item.person}</strong><span class="muted">{text(item.id).role}, {item.company}</span></span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'team' && (
+            <ul class="grid" role="list">
+              {s.items.map((item: any) => (
+                <li class="card person-card">
+                  <span class="avatar avatar-lg" aria-hidden="true">{initials(item.name)}</span>
+                  <h3>{item.name}</h3>
+                  <p class="role">{text(item.id).title}</p>
+                  <p>{text(item.id).text}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'offices' && (
+            <ul class="grid" role="list">
+              {s.items.map((item: any) => (
+                <li class="card">
+                  <h3>{text(item.id).title}</h3>
+                  <address>{item.address}</address>
+                  <p>{text(item.id).text}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'milestones' && (
+            <ol class="timeline">
+              {s.items.map((item: any) => (
+                <li>
+                  <time datetime={item.date}>{ctx.date(item.date)}</time>
+                  <h3>{text(item.id).title}</h3>
+                  <p>{text(item.id).text}</p>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {s.type === 'pricing' && (
+            <ul class="pricing" role="list">
+              {s.items.map((item: any) => (
+                <li class={`plan${item.featured ? ' plan-featured' : ''}`}>
+                  <h3>{item.plan}</h3>
+                  {item.featured && <p class="plan-flag">{ctx.t('pricing.popular')}</p>}
+                  {!s.hide_price && (
+                    <p class="plan-price">
+                      {item.price == null ? ctx.t('pricing.onRequest') : <><data value={String(item.price)}>{ctx.money(item.price)}</data> <span class="muted">{ctx.t('pricing.perMonth')}</span></>}
+                    </p>
+                  )}
+                  <p>{text(item.id).text}</p>
+                  <ul class="checks">
+                    {(text(item.id).features ?? []).map((f: string) => <li><Icon name="check" />{f}</li>)}
+                  </ul>
+                  <a class="btn btn-secondary" href={ctx.page('contact', { intent: s.intent ?? 'sales', product_id: s.product })}>{head.button ?? ctx.t('pricing.choose')}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'steps' && (
+            <ol class="steps">
+              {s.items.map((item: any) => (
+                <li><div><h3>{text(item.id).title}</h3><p>{text(item.id).text}</p></div></li>
+              ))}
+            </ol>
+          )}
+
+          {s.type === 'faq' && (
+            <div class="faq">
+              {s.items.map((item: any) => (
+                <details>
+                  <summary>{text(item.id).title}</summary>
+                  <div class="prose"><p>{text(item.id).text}</p></div>
+                </details>
+              ))}
+            </div>
+          )}
+
+          {s.type === 'cards' && (
+            <ul class="grid" role="list">
+              {s.items.map((item: any) => (
+                <li>
+                  <a class="link-row" href={ctx.target(item.target, where)} hreflang={item.hreflang}>
+                    <span class="link-row-title">{text(item.id).title} <Icon name="arrow" /></span>
+                    <span class="link-row-text">{text(item.id).text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'collection' && <CollectionCards ctx={ctx} collection={s.source} kind={s.kind} limit={s.limit} group={s.group} count={s.count} />}
+
+          {s.type === 'table' && (
+            <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0">
+              <table>
+                {head.caption && <caption class="sr-only">{head.caption}</caption>}
+                <thead><tr>{head.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
+                <tbody>
+                  {head.rows.map((row: string[]) => (
+                    <tr>{row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {s.type === 'cta' && (
+            <div class="cta-box">
+              <div class="prose">{head.html ? <Fragment set:html={ctx.html(head.html, where)} /> : null}</div>
+              <div class="actions">
+                <a class="btn btn-primary" href={ctx.page(s.target ?? 'contact', { intent: s.intent })}>{head.button ?? ctx.t('nav.primaryAction')}</a>
+              </div>
+            </div>
+          )}
+
+          {s.type === 'diagram' && (
+            <div class="split">
+              <div class="stack text">
+                <h2 id={hid}>{head.title}</h2>
+                <div class="prose" set:html={ctx.html(head.html, where)} />
+              </div>
+              {s.diagram === 'dep' ? <DependencyDiagram ctx={ctx} /> : <ArchDiagram ctx={ctx} id={`arch-${s.id}`} />}
+            </div>
+          )}
+
+          {s.type === 'form' && <Form ctx={ctx} form={s.form} fixed={s.fixed} />}
+
+          {s.type === 'legend' && (
+            <ul class="legend" role="list">
+              {['ready', 'progress', 'planned'].map((key) => (
+                <li><Badge ctx={ctx} status={key as any} /><p class="muted">{ctx.t(`status.${key}Text`)}</p></li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'repos' && (
+            <ul class="repo-list" role="list">
+              {repositories.map((repo) => (
+                <li class="repo">
+                  <h3 class="repo-name" lang="en">{repo.name}</h3>
+                  <p>{ctx.t(`repo.${repo.id}`)}</p>
+                  <p class="muted">{ctx.t('repo.licence', { licence: repo.licence })} {repo.exists ? (repo.empty ? ctx.t('repo.empty') : '') : ctx.t('repo.notOpened')}</p>
+                  {repo.exists && <p><a class="more" href={repo.url}>{ctx.t('repo.open', { repo: repo.name })} <Icon name="arrow" /></a></p>}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'issues' && (
+            <ul class="grid" role="list">
+              {repositories.filter((r) => r.exists).map((repo) => (
+                <li>
+                  <a class="link-row" href={`${repo.url}/issues`}>
+                    <span class="link-row-title">{ctx.t('support.issuesFor', { repo: repo.name })} <Icon name="arrow" /></span>
+                    <span class="link-row-text">{ctx.t(`repo.${repo.id}`)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'phases' && (
+            <ol class="phase-levels">
+              {levels.map((level, i) => (
+                <li class="phase-level">
+                  <h3 class="phase-level-title">{ctx.t('roadmap.level', { level: ctx.number(i + 1) })}</h3>
+                  <ul class="phase-cards" role="list">
+                    {level.map((ph: any) => (
+                      <li class="phase-card" id={ph.id.toLowerCase()}>
+                        <span class="phase-id">{ph.id}</span>
+                        <h4>{text(ph.id).title}</h4>
+                        <p class="phase-after">{ph.after.length === 0 ? ctx.t('roadmap.noDependency') : ctx.tp('roadmap.after', ph.after.length, { list: ctx.list(ph.after) })}</p>
+                        {text(ph.id).gate && <p class="phase-after">{ctx.t('roadmap.gate', { text: text(ph.id).gate })}</p>}
+                        <ul>{(text(ph.id).points ?? []).map((line: string) => <li>{line}</li>)}</ul>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {s.type === 'licences' && (
+            <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0">
+              <table>
+                <caption class="sr-only">{ctx.t('licences.caption')}</caption>
+                <thead><tr><th scope="col">{ctx.t('licences.project')}</th><th scope="col">{ctx.t('licences.licence')}</th><th scope="col">{ctx.t('licences.use')}</th></tr></thead>
+                <tbody>
+                  {(record.licences ?? []).map((row: any) => (
+                    <tr><th scope="row">{text(row.id).title}</th><td>{row.licence}</td><td>{text(row.id).text}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {s.type === 'glossary' && (
+            <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0">
+              <table>
+                <caption class="sr-only">{ctx.t('glossary.caption')}</caption>
+                <thead><tr>{['de-DE', 'en-GB', 'tr-TR'].map((l) => <th scope="col" lang={l}>{({ 'de-DE': 'Deutsch', 'en-GB': 'English (UK)', 'tr-TR': 'Türkçe' } as any)[l]}</th>)}</tr></thead>
+                <tbody>
+                  {glossary.terms.map((term: any) => (
+                    <tr>{['de-DE', 'en-GB', 'tr-TR'].map((l, i) => (i === 0 ? <th scope="row" lang={l}>{term[l]}</th> : <td lang={l}>{term[l]}</td>))}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {s.type === 'docs' && (
+            <div class="stack">
+              <Notice title={ctx.t('resource.docsTitle')} tone="neutral">
+                <p>{ctx.t('resource.docsText')}</p>
+                <p>{ctx.t('resource.docsLanguage')}</p>
+              </Notice>
+              <ul class="grid" role="list">
+                {(record.doc_links ?? []).map((link: any) => (
+                  <li>
+                    <a class="link-row" href={`${site.guidelineUrl}${link.path}`} hreflang={site.guidelineLocale}>
+                      <span class="link-row-title">{text(link.id).title} <Icon name="arrow" /></span>
+                      <span class="link-row-text">{text(link.id).text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p><a class="more" href={site.guidelineUrl} hreflang={site.guidelineLocale}>{ctx.t('resource.docsOpen')} <Icon name="arrow" /></a></p>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  })
+}

@@ -1,0 +1,9 @@
+---
+// Readiness badge: Verfügbar / In Entwicklung / Geplant (labels from the message files).
+interface Props {
+  ctx: any;
+  status: 'ready' | 'progress' | 'planned';
+}
+const { ctx, status } = Astro.props;
+---
+<span class={`badge badge-${status}`}><span class="sr-only">{ctx.t('status.prefix')} </span>{ctx.t(`status.${status}`)}</span>

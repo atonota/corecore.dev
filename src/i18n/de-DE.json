@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "skip": "Zum Inhalt springen",
+    "homeName": "Startseite",
+    "mainNav": "Hauptnavigation",
+    "breadcrumb": "Pfadnavigation",
+    "footerNav": "Fußzeilennavigation",
+    "legalNav": "Rechtliches und Service",
+    "socialNav": "Profile",
+    "menu": "Menü",
+    "language": "Sprache",
+    "languageCurrent": "Sprache: {language}",
+    "notAvailable": "Noch nicht verfügbar",
+    "currentLanguage": "aktuelle Sprache",
+    "themeToLight": "Helles Design verwenden",
+    "themeToDark": "Dunkles Design verwenden",
+    "themeToAuto": "Design des Systems verwenden",
+    "asOf": "Stand: {date}"
+  },
+  "nav": {
+    "offerings": "Produkte & Dienstleistungen",
+    "resources": "Ressourcen",
+    "company": "Unternehmen",
+    "primaryAction": "Mit unserem Team sprechen"
+  },
+  "footer": {
+    "explore": "Entdecken",
+    "resources": "Ressourcen",
+    "company": "Unternehmen",
+    "trust": "Vertrauen & Verantwortung",
+    "cookieSettings": "Cookie-Einstellungen",
+    "summary": "{product} ist ein Open-Source-SaaS-SDK auf Basis von Frappe. Das Produkt ist in Entwicklung und noch nicht live.",
+    "licence": "Der Code von {product} steht unter der MIT-Lizenz.",
+    "noTracking": "Diese Website setzt keine Cookies und keine Analysewerkzeuge ein.",
+    "checked": "Die Angaben wurden am {date} mit den Projektunterlagen abgeglichen.",
+    "copyright": "© {year} {company}"
+  },
+  "status": {
+    "prefix": "Status:",
+    "ready": "Verfügbar",
+    "progress": "In Entwicklung",
+    "planned": "Geplant",
+    "readyText": "Der Code ist zusammengeführt und die Tests laufen erfolgreich. Live ist noch nichts.",
+    "progressText": "Für einen Teil der Arbeit gibt es Code. Die Entwicklung läuft.",
+    "plannedText": "Die Arbeit ist in den Projektunterlagen beschrieben. Nachgewiesenen Code gibt es noch nicht.",
+    "legendTitle": "Was bedeuten die Statusangaben?",
+    "source": "Die Statusangaben stammen aus der Anforderungsliste der Richtlinien-Website."
+  },
+  "notice": {
+    "notLiveTitle": "In Entwicklung, noch nicht live",
+    "notLiveText": "{product} ist noch nicht live. Registrierung, Bezahlung und Kundenarbeitsbereiche gibt es noch nicht. Preise sind noch nicht veröffentlicht.",
+    "draftLegalTitle": "Entwurf: rechtliche Prüfung ausstehend",
+    "draftLegalText": "Dieser Text ist ein Entwurf. Eine juristische Prüfung steht noch aus. Er beschreibt den Stand vom {date}."
+  },
+  "listing": {
+    "count": {
+      "one": "{count} Eintrag",
+      "other": "{count} Einträge"
+    },
+    "readMore": "Mehr erfahren"
+  },
+  "detail": {
+    "back": {
+      "products": "Alle Produkte ansehen",
+      "services": "Alle Dienstleistungen ansehen",
+      "solutions": "Alle Lösungen ansehen",
+      "customer_stories": "Alle Kundengeschichten ansehen",
+      "resources": "Alle Ressourcen ansehen",
+      "news": "Alle Neuigkeiten ansehen",
+      "jobs": "Alle offenen Stellen ansehen"
+    }
+  },
+  "product": {
+    "problem": "Welches Problem löst das Produkt?",
+    "capabilities": "Funktionen",
+    "integrations": "Integrationen und Kompatibilität",
+    "pricing": "Preise und Angebot",
+    "solutions": "Passende Lösungen",
+    "services": "Passende Dienstleistungen",
+    "resources": "Weiterführende Ressourcen",
+    "stories": "Kundengeschichten",
+    "faq": "Häufige Fragen"
+  },
+  "solution": {
+    "audience": "Zielgruppe und Problem",
+    "approach": "Empfohlener Ansatz",
+    "products": "Verwendete Produkte",
+    "services": "Passende Dienstleistungen",
+    "stories": "Kundengeschichten",
+    "resources": "Weiterführende Ressourcen",
+    "ctaTitle": "Sprechen Sie mit uns",
+    "ctaText": "Sie möchten wissen, ob diese Lösung zu Ihrem Vorhaben passt? Schreiben Sie uns über die Kontaktseite."
+  },
+  "resource": {
+    "products": "Verwandte Produkte",
+    "solutions": "Verwandte Lösungen",
+    "kind": {
+      "article": "Artikel",
+      "guide": "Leitfaden",
+      "report": "Bericht",
+      "event": "Veranstaltung",
+      "news": "Neuigkeit"
+    },
+    "kinds": {
+      "article": "Artikel",
+      "guide": "Leitfäden",
+      "report": "Berichte",
+      "event": "Veranstaltungen"
+    },
+    "docsTitle": "Technische Dokumentation",
+    "docsText": "Anforderungen, Entscheidungen und die Arbeitsbereiche stehen auf der Richtlinien-Website. Sie ist das technische Dokumentationszentrum des Projekts.",
+    "docsLanguage": "Die Richtlinien-Website ist derzeit nur auf Türkisch verfügbar.",
+    "docsOpen": "Richtlinien-Website öffnen"
+  },
+  "contact": {
+    "intentsTitle": "Worum geht es?",
+    "intent": {
+      "sales": "Vertrieb",
+      "demo": "Vorführung",
+      "partnership": "Partnerschaft",
+      "supplier": "Lieferanten",
+      "media": "Presse und Medien",
+      "general": "Allgemeine Frage"
+    },
+    "contextTitle": "Ihre Anfrage betrifft",
+    "contextIntent": "Anliegen: {value}",
+    "contextProduct": "Produkt: {value}",
+    "contextService": "Dienstleistung: {value}",
+    "contextSolution": "Lösung: {value}",
+    "channelsTitle": "Erreichbare Kanäle",
+    "formTitle": "Nachricht senden",
+    "formName": "Ihr Name",
+    "formEmail": "Ihre E-Mail-Adresse",
+    "formOrganisation": "Organisation (optional)",
+    "formMessage": "Ihre Nachricht",
+    "formSubmit": "Nachricht senden"
+  },
+  "trust": {
+    "reportButton": "Sicherheitslücke vertraulich melden",
+    "securityTxt": "security.txt öffnen"
+  },
+  "support": {
+    "issuesFor": "Issues von {repo}",
+    "repoMissing": "{repo}: Das Repository ist noch nicht angelegt."
+  },
+  "repo": {
+    "backend": "Backend. Frappe-Apps und platform_core.",
+    "panel": "Headless Panel. Oberfläche mit React und Ant Design.",
+    "identity": "{idp}, das Identitätsprodukt auf Basis von Keycloak.",
+    "dev-site": "Diese Website.",
+    "app-site": "Die Website für Kundinnen und Kunden.",
+    "notOpened": "Das Repository ist noch nicht angelegt.",
+    "empty": "Das Repository ist angelegt. Code gibt es dort noch nicht.",
+    "open": "Repository {repo} öffnen",
+    "licence": "Lizenz: {licence}"
+  },
+  "roadmap": {
+    "level": "Stufe {level}",
+    "noDependency": "Hängt von keiner anderen Phase ab.",
+    "after": {
+      "one": "Beginnt, wenn {list} abgeschlossen ist.",
+      "other": "Beginnt, wenn {list} abgeschlossen sind."
+    },
+    "gate": "Zusätzliche Bedingung: {text}"
+  },
+  "licences": {
+    "caption": "Lizenzen der eingesetzten Projekte",
+    "project": "Projekt",
+    "licence": "Lizenz",
+    "use": "Wofür wird es genutzt?"
+  },
+  "glossary": {
+    "caption": "Vereinbarte Begriffe in drei Sprachen",
+    "term": "Begriff"
+  },
+  "sitemap": {
+    "explore": "Entdecken",
+    "resources": "Ressourcen",
+    "company": "Unternehmen",
+    "trust": "Vertrauen",
+    "legal": "Rechtliches und Service"
+  },
+  "notFound": {
+    "eyebrow": "Fehler 404",
+    "title": "Seite nicht gefunden",
+    "text": "Diese Adresse gibt es auf der Website nicht. Vielleicht ist sie falsch geschrieben.",
+    "home": "Zur Startseite",
+    "map": "Zur Sitemap"
+  },
+  "redirect": {
+    "title": "Weiterleitung",
+    "text": "Diese Adresse führt zur deutschen Startseite.",
+    "link": "Zur deutschen Startseite"
+  },
+  "arch": {
+    "title": "Architektur von {product}, von oben nach unten",
+    "desc": "Die Nutzerin oder der Nutzer kommt über den Browser. Die Anmeldung läuft über {idp} mit OIDC. Das Headless Panel und der KI-Assistent sprechen nur über die API mit den Mandanten-Sites. Jeder Mandant hat eine eigene Frappe-Site und eine eigene Datenbank. Press verwaltet Sites, Tarife und Rechnungen. Alles läuft auf Servern bei Hetzner.",
+    "user": "Nutzer im Browser",
+    "signIn": "Anmeldung: {idp}",
+    "oidc": "über den Standard OIDC",
+    "panel": "Headless Panel",
+    "panelTech": "React und Ant Design",
+    "ai": "KI-Assistent",
+    "aiNote": "Jede Aktion braucht eine Freigabe",
+    "api": "Nur API",
+    "tenants": "Mandanten-Sites",
+    "tenantsDb": "Eigene Datenbank je Mandant",
+    "tenantsStack": "Frappe 16 und ERPNext 16",
+    "tenantsCore": "platform_core auf jeder Site",
+    "press": "Press",
+    "pressNote": "Sites, Tarife, Rechnungen",
+    "hosting": "Server bei Hetzner",
+    "envs": "alpha, beta, rc, production",
+    "caption": "Die Zeichnung zeigt die Schichten von oben nach unten. Der Text daneben enthält dieselben Angaben."
+  },
+  "dep": {
+    "title": "Gegenseitige Abhängigkeit von {product} und {idp}",
+    "desc": "{idp} stellt die Anmeldung für {product} bereit. {product} wird genutzt, um den Frappe-Teil von {idp} zu bauen.",
+    "productNote": "SaaS-SDK",
+    "idpNote": "Identitätsprodukt, Keycloak",
+    "builds": "baut den",
+    "buildsTwo": "Frappe-Teil",
+    "gives": "liefert die",
+    "givesTwo": "Anmeldung",
+    "caption": "Die Pfeile zeigen, was ein Produkt dem anderen liefert."
+  },
+  "collection": {
+    "kind": {
+      "industry": "Branche",
+      "use_case": "Anwendungsfall"
+    }
+  },
+  "pricing": {
+    "perMonth": "pro Monat",
+    "onRequest": "Preis auf Anfrage",
+    "choose": "Tarif anfragen",
+    "popular": "Am häufigsten gewählt"
+  },
+  "job": {
+    "apply": "Jetzt bewerben",
+    "applyText": "Schicken Sie uns ein paar Zeilen über sich. Ein Lebenslauf ist kein Muss."
+  },
+  "form": {
+    "required": "(Pflichtfeld)",
+    "privacyLink": "Datenschutzhinweis lesen",
+    "errorSummary": {
+      "one": "Bitte prüfen Sie {count} Angabe.",
+      "other": "Bitte prüfen Sie {count} Angaben."
+    },
+    "error": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "choice": "Bitte wählen Sie eine Option.",
+      "consent": "Bitte bestätigen Sie, dass Sie den Datenschutzhinweis gelesen haben.",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.com.",
+      "url": "Bitte geben Sie eine vollständige Adresse ein, zum Beispiel https://example.com."
+    },
+    "field": {
+      "intent": "Worum geht es?",
+      "name": "Ihr Name",
+      "email": "Ihre E-Mail-Adresse",
+      "organisation": "Organisation",
+      "company_size": "Größe Ihrer Organisation",
+      "preferred_time": "Bevorzugter Termin",
+      "partner_type": "Art der Partnerschaft",
+      "supplier_category": "Was bieten Sie an?",
+      "publication": "Redaktion oder Medium",
+      "message": "Ihre Nachricht",
+      "privacy": "Ich habe den Datenschutzhinweis gelesen. Meine Angaben dürfen zur Bearbeitung meiner Anfrage genutzt werden.",
+      "topic": "Thema",
+      "workspace": "Adresse Ihres Arbeitsbereichs",
+      "category": "Art des Hinweises",
+      "report": "Ihr Hinweis",
+      "reply_email": "E-Mail-Adresse für Rückfragen",
+      "profile": "Link zu Ihrem Profil oder Lebenslauf"
+    },
+    "hint": {
+      "preferred_time": "Zum Beispiel: dienstags am Vormittag.",
+      "workspace": "Falls vorhanden, zum Beispiel firma.example.com.",
+      "report": "Was ist passiert? Wann und wo? Wer war beteiligt?",
+      "reply_email": "Freiwillig. Ohne Adresse bleibt Ihr Hinweis anonym.",
+      "profile": "Freiwillig. Zum Beispiel ein Profil auf einer Karriereplattform."
+    },
+    "option": {
+      "company_size": {
+        "s": "1 bis 10 Beschäftigte",
+        "m": "11 bis 50 Beschäftigte",
+        "l": "51 bis 250 Beschäftigte",
+        "xl": "mehr als 250 Beschäftigte"
+      },
+      "partner_type": {
+        "reseller": "Vertriebspartner",
+        "implementation": "Implementierungspartner",
+        "technology": "Technologiepartner"
+      },
+      "topic": {
+        "question": "Frage zur Nutzung",
+        "bug": "Fehler melden",
+        "account": "Konto und Zugang",
+        "other": "Sonstiges"
+      },
+      "category": {
+        "conduct": "Verhalten am Arbeitsplatz",
+        "fraud": "Betrug oder Korruption",
+        "privacy": "Datenschutz",
+        "other": "Sonstiges"
+      }
+    },
+    "submit": {
+      "contact": "Anfrage senden",
+      "support": "Support-Anfrage senden",
+      "speakup": "Hinweis abgeben",
+      "application": "Bewerbung senden"
+    }
+  }
+}

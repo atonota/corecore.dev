@@ -1,0 +1,137 @@
+/*
+ * corecore shared design tokens (Flat 2.0).
+ * Both sites (corecore.dev and corecore.app) copy this file unchanged.
+ * Components read only these custom properties; no raw colour or size in components.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Colour: warm paper ground, deep ink, burnt-orange "core" accent, teal second accent. */
+  --c-bg: #f6f5f1;
+  --c-surface: #ffffff;
+  --c-surface-2: #eeede7;
+  --c-surface-3: #e2e0d8;
+  --c-ink: #15171c;
+  --c-ink-2: #3e434d;
+  --c-line: #d3d1c8;
+  --c-accent: #b33f15;
+  --c-accent-hover: #9a3410;
+  --c-accent-press: #842c0c;
+  --c-on-accent: #ffffff;
+  --c-accent-soft: #f7e3d8;
+  --c-teal: #0b6e69;
+  --c-teal-soft: #d8eeec;
+  --c-sun: #e8b23a;
+  --c-focus: #b33f15;
+  --c-status-ready: #0b6e69;
+  --c-status-progress: #8a5a00;
+  --c-status-planned: #3e434d;
+
+  /* Type: Outfit for text, JetBrains Mono for code. */
+  --font-sans: "Outfit Variable", "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-small: 0.875rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.25rem;
+  --fs-h3: 1.375rem;
+  --fs-h2: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+  --fs-h1: clamp(2.125rem, 1.4rem + 3.2vw, 3.5rem);
+  --lh-body: 1.5;
+  --lh-head: 1.15;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-strong: 650;
+  --fw-heavy: 750;
+
+  /* Space */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 5rem;
+  --sp-10: 6rem;
+  --gutter: 1rem;
+  --page-max: 72rem;
+  --text-max: 42rem;
+
+  /* Shape and depth (Flat 2.0: flat fills, one soft shadow step) */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --sh-1: 0 1px 2px rgb(21 23 28 / 0.06);
+  --sh-2: 0 6px 18px rgb(21 23 28 / 0.08);
+
+  /* Interaction */
+  --hit: 44px;
+  --focus-bar: 3px;
+
+  /* Motion: owner's contract, symmetric easeInOut cubic, positive durations both ways */
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 240ms;
+}
+
+@media (any-pointer: coarse) {
+  :root { --hit: 48px; }
+}
+
+@media (min-width: 48rem) {
+  :root { --gutter: 1.5rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-bg: #0f1115;
+    --c-surface: #171a20;
+    --c-surface-2: #1f232b;
+    --c-surface-3: #2a2f38;
+    --c-ink: #eeede8;
+    --c-ink-2: #b5bac3;
+    --c-line: #353b46;
+    --c-accent: #f08a5b;
+    --c-accent-hover: #f39d74;
+    --c-accent-press: #f5ae8d;
+    --c-on-accent: #1a0d07;
+    --c-accent-soft: #3a2117;
+    --c-teal: #4fc1b8;
+    --c-teal-soft: #15302e;
+    --c-focus: #f08a5b;
+    --c-status-ready: #4fc1b8;
+    --c-status-progress: #e8b23a;
+    --c-status-planned: #b5bac3;
+    --sh-1: 0 1px 2px rgb(0 0 0 / 0.35);
+    --sh-2: 0 6px 18px rgb(0 0 0 / 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  --c-bg: #0f1115;
+  --c-surface: #171a20;
+  --c-surface-2: #1f232b;
+  --c-surface-3: #2a2f38;
+  --c-ink: #eeede8;
+  --c-ink-2: #b5bac3;
+  --c-line: #353b46;
+  --c-accent: #f08a5b;
+  --c-accent-hover: #f39d74;
+  --c-accent-press: #f5ae8d;
+  --c-on-accent: #1a0d07;
+  --c-accent-soft: #3a2117;
+  --c-teal: #4fc1b8;
+  --c-teal-soft: #15302e;
+  --c-focus: #f08a5b;
+  --c-status-ready: #4fc1b8;
+  --c-status-progress: #e8b23a;
+  --c-status-planned: #b5bac3;
+  --sh-1: 0 1px 2px rgb(0 0 0 / 0.35);
+  --sh-2: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 1ms; --dur: 1ms; }
+}

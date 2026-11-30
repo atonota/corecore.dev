@@ -1,0 +1,61 @@
+---
+// Cards for the published records of a collection in the page locale.
+// "news" means resources whose kind is news; "resources" leaves news out.
+import Badge from './Badge.astro';
+import { collectionRecords } from '../lib/site-data.mjs';
+
+interface Props {
+  ctx: any;
+  collection: string;
+  kind?: string;
+  limit?: number;
+  group?: 'kind';
+  count?: boolean;
+  exclude?: string[];
+  /** Records to show instead of the whole collection (used for relations). */
+  only?: any[];
+  headingLevel?: 3 | 4;
+}
+const { ctx, collection, kind, limit, group, count = false, exclude = [], only, headingLevel = 3 } = Astro.props;
+const source = collection === 'news' ? 'resources' : collection;
+let list = only ?? collectionRecords(ctx.records, collection, ctx.locale, { kind, exclude });
+if (limit) list = list.slice(0, limit);
+const KIND_ORDER = ['guide', 'article', 'report', 'event'];
+const groups = group === 'kind' ? KIND_ORDER.map((k) => ({ kind: k, items: list.filter((r) => r.kind === k) })).filter((g) => g.items.length) : [{ kind: '', items: list }];
+const H = headingLevel === 4 ? 'h4' : 'h3';
+const G = headingLevel === 4 ? 'h3' : 'h3';
+---
+{count && <p class="count muted">{ctx.tp('listing.count', list.length)}</p>}
+{
+  groups.map((g) => (
+    <div class="collection-group">
+      {g.kind && <G class="group-title">{ctx.t(`resource.kinds.${g.kind}`)}</G>}
+      <ul class="grid" role="list">
+        {g.items.map((r: any) => {
+          const tr = ctx.tr(r);
+          const href = ctx.record(source, r.id);
+          return (
+            <li>
+              <a class="card" href={href}>
+                {source === 'solutions' && <span class="eyebrow">{ctx.t(`collection.kind.${r.kind}`)}</span>}
+                {source === 'customer_stories' && <span class="eyebrow">{r.company}</span>}
+                {source === 'resources' && r.kind !== 'news' && <span class="eyebrow">{ctx.t(`resource.kind.${r.kind}`)}</span>}
+                {r.date && (source === 'resources') && <time class="card-date" datetime={r.date}>{ctx.date(r.date)}</time>}
+                <H class="card-title">{tr.title}</H>
+                {source === 'jobs' && (
+                  <span class="card-meta">
+                    <span>{tr.location}</span>
+                    <span>{tr.employment}</span>
+                  </span>
+                )}
+                <p>{tr.summary}</p>
+                {r.readiness && <Badge ctx={ctx} status={r.readiness} />}
+                <span class="card-more">{ctx.t('listing.readMore')}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))
+}

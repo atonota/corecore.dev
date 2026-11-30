@@ -1,0 +1,81 @@
+# İçerik nasıl düzenlenir?
+
+Bu belge site sahibi için yazıldı. Belge, sitedeki metinleri nasıl değiştireceğinizi anlatır.
+
+## İçerik nerede durur?
+
+Her sayfa ve her kayıt tek bir dosyadır. Dosyalar `src/content` klasöründedir.
+
+- `pages` klasöründe sabit sayfalar durur. Ana sayfa, şirket, iletişim ve yasal sayfalar buradadır.
+- `products` klasöründe ürünler durur.
+- `services` klasöründe hizmetler durur.
+- `solutions` klasöründe çözümler durur.
+- `customer_stories` klasöründe müşteri hikâyeleri durur.
+- `resources` klasöründe rehberler, makaleler, etkinlikler ve haberler durur.
+- `jobs` klasöründe iş ilanları durur.
+
+Menü adları ve sayfa adresleri `src/lib/registry.mjs` dosyasındadır. Arayüz metinleri `src/i18n` klasöründeki üç dosyadadır. Ürün adı, adresler ve şirket bilgileri `src/site.config.mjs` dosyasındadır.
+
+## Bir dosyanın yapısı
+
+Her dosyada üç dil bölümü vardır. Bölümlerin adları `de-DE`, `en-GB` ve `tr-TR` olur. Her bölümde şu alanlar bulunur:
+
+- `status` alanı yayın durumunu belirler. `published` yazarsanız sayfa yayımlanır. `draft` yazarsanız sayfa yayımlanmaz.
+- `title` alanı sayfanın başlığını tutar.
+- `summary` alanı başlığın altındaki kısa açıklamayı tutar.
+- `slug` alanı ayrıntı sayfasının adresini tutar. Bu alanda küçük harf ve tire kullanın. Türkçe harf kullanmayın.
+- `texts` alanı sayfa bölümlerinin metinlerini tutar.
+
+Ürün adını dosyaya yazmayın. Onun yerine `{{product}}` yazın. Kimlik ürününün adı için `{{idp}}` yazın. Site bu işaretleri derlerken doldurur.
+
+## Örnek içerik nasıl değiştirilir?
+
+Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve rakamlar içerir. Bu metinler `demo: true` işaretini taşır.
+
+1. Listeyi üretin: `npm run demo:report`. Liste `DEMO-ICERIK-LISTESI.md` dosyasına yazılır.
+2. Listedeki dosyayı açın.
+3. Örnek metni gerçek bilgiyle değiştirin. Bunu üç dilde de yapın.
+4. `demo: true` satırını silin.
+5. Siteyi derleyin ve kontrol edin: `npm run build && npm run preview`.
+
+## Yayından önce yapılacaklar
+
+`npm run check:publish` komutu yayın kilididir. Komut şu durumlarda hata verir:
+
+- Sitede `demo: true` işaretli bir içerik kaldıysa.
+- İletişim formunun gönderim adresi boşsa.
+- Şirketin yasal bilgileri boşsa.
+
+GitHub üzerindeki yayın akışı bu komutu çalıştırır. Komut hata verirse site yayımlanmaz.
+
+Kilidi açmak için şu adımları izleyin:
+
+1. Bütün örnek içerikleri değiştirin ve `demo: true` satırlarını silin.
+2. `src/site.config.mjs` dosyasında `legal_company_name`, `registered_address` ve `registration_number` alanlarını doldurun.
+3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
+4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
+5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
+6. `npm run check:publish` komutunu çalıştırın. Komut hata vermemelidir.
+
+## Formlar nasıl çalışır?
+
+Form gönderim adresi boşken formlar örnek modda çalışır. Bu modda form hiçbir veri göndermez. Ziyaretçi formu gönderince yalnız teşekkür sayfası açılır.
+
+Gönderim adresini yazınca formlar bu adrese veri gönderir.
+
+## Bir çeviri nasıl yayımlanır?
+
+1. Dosyada ilgili dilin bölümünü açın.
+2. Başlığı, açıklamayı ve metinleri yazın.
+3. `status` alanını `published` yapın.
+
+Bir çeviri taslaksa o dil menüde görünmez. Dil seçicide o dil "Henüz mevcut değil" notuyla görünür. Bugün `src/content/resources/glossary.yaml` kaydının Türkçe bölümü taslaktır.
+
+## Bugün taslak olan içerikler
+
+- `src/content/resources/glossary.yaml` dosyasında Türkçe bölüm taslaktır.
+- `src/content/resources/news-draft-release.yaml` dosyasında üç dil de taslaktır. Bu kayıt bir haber örneğidir.
+
+## Impressum
+
+Almanca yayın için Impressum sayfası gerekir. Sayfa `src/content/pages/impressum.yaml` dosyasındadır. Sayfadaki şirket bilgileri bugün yer tutucudur. Gerçek şirket bilgilerini yayından önce yazın.

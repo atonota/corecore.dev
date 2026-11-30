@@ -1,0 +1,40 @@
+---
+// Decorative hero illustration: a layered core. Hidden from assistive technology.
+---
+<svg class="hero-art" viewBox="0 0 400 340" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hero-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color: var(--c-accent-soft)" />
+      <stop offset="1" style="stop-color: var(--c-bg)" />
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="180" r="150" fill="url(#hero-glow)" />
+
+  <!-- Base layer: hosting -->
+  <rect class="dg-ink" x="58" y="236" width="284" height="62" rx="16" />
+  <circle cx="92" cy="267" r="7" style="fill: var(--c-sun)" />
+  <rect class="dg-surface-3" x="112" y="262" width="96" height="10" rx="5" />
+  <rect class="dg-surface-3" x="220" y="262" width="56" height="10" rx="5" />
+
+  <!-- Middle layer: tenant sites -->
+  <rect class="dg-teal" x="80" y="170" width="240" height="58" rx="16" />
+  <rect class="dg-surface" x="102" y="186" width="54" height="26" rx="7" />
+  <rect class="dg-surface" x="166" y="186" width="54" height="26" rx="7" />
+  <rect class="dg-surface" x="230" y="186" width="54" height="26" rx="7" />
+
+  <!-- Top layer: panel -->
+  <rect class="dg-surface" x="102" y="104" width="196" height="58" rx="16" />
+  <rect class="dg-surface-3" x="122" y="122" width="40" height="22" rx="6" />
+  <rect class="dg-surface-2" x="172" y="122" width="104" height="8" rx="4" />
+  <rect class="dg-surface-2" x="172" y="136" width="72" height="8" rx="4" />
+
+  <!-- The core mark -->
+  <rect class="dg-ink" x="166" y="28" width="68" height="68" rx="17" />
+  <rect class="dg-accent" x="185" y="47" width="30" height="30" rx="8" />
+
+  <!-- AI suggestion bubble -->
+  <rect class="dg-accent-soft" x="300" y="70" width="78" height="46" rx="12" />
+  <circle class="dg-accent" cx="320" cy="93" r="5" />
+  <circle class="dg-accent" cx="339" cy="93" r="5" />
+  <circle class="dg-accent" cx="358" cy="93" r="5" />
+</svg>

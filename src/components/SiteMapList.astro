@@ -1,0 +1,56 @@
+---
+// Human sitemap: the published pages of the current locale, grouped under the main sections.
+import { registryLabel } from '../lib/registry.mjs';
+import { sortByText } from '../i18n/index.mjs';
+
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+const { locale, routes } = ctx;
+const GROUPS = [
+  { key: 'explore', pages: [['products', 'products'], ['services', 'services'], ['solutions', 'solutions'], ['customers', 'customer_stories']] },
+  { key: 'resources', pages: [['resources', 'resources'], ['news', 'news'], ['support', null]] },
+  { key: 'company', pages: [['company', null], ['careers', 'jobs'], ['partners', null], ['suppliers', null], ['responsibility', null], ['governance', null], ['investors', null], ['speak_up', null], ['contact', null]] },
+  { key: 'trust', pages: [['trust', null], ['data_processing', null], ['subprocessors', null]] },
+  { key: 'legal', pages: [['privacy', null], ['cookies', null], ['terms', null], ['impressum', null], ['accessibility', null], ['site_map', null]] },
+];
+const mine = routes.filter((r: any) => r.locale === locale && r.indexable);
+const groups = GROUPS.map((g) => ({
+  title: ctx.t(`sitemap.${g.key}`),
+  pages: g.pages
+    .map(([id, template]) => {
+      const page = mine.find((r: any) => r.kind === 'page' && r.id === id);
+      if (!page) return null;
+      const children = template ? sortByText(locale, mine.filter((r: any) => r.kind === 'detail' && r.template === template), (r: any) => r.record.translations[locale].title) : [];
+      return { label: registryLabel(id as string, locale), href: page.path, children: children.map((c: any) => ({ label: c.record.translations[locale].title, href: c.path })) };
+    })
+    .filter(Boolean) as any[],
+})).filter((g) => g.pages.length);
+---
+<section class="section" aria-labelledby="sitemap-groups">
+  <div class="wrap">
+    <h2 id="sitemap-groups" class="sr-only">{ctx.t('meta.footerNav')}</h2>
+    <div class="sitemap-grid">
+      {
+        groups.map((g, i) => (
+          <nav class="sitemap-group" aria-labelledby={`sitemap-g-${i}`}>
+            <h3 id={`sitemap-g-${i}`}>{g.title}</h3>
+            <ul>
+              {g.pages.map((p: any) => (
+                <li>
+                  <a class="map-link" href={p.href}>{p.label}</a>
+                  {p.children.length > 0 && (
+                    <ul>
+                      {p.children.map((c: any) => <li><a class="map-link" href={c.href}>{c.label}</a></li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+  </div>
+</section>

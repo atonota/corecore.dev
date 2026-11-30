@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "skip": "İçeriğe geç",
+    "homeName": "Ana sayfa",
+    "mainNav": "Ana menü",
+    "breadcrumb": "Sayfa yolu",
+    "footerNav": "Alt menü",
+    "legalNav": "Yasal ve hizmet bağlantıları",
+    "socialNav": "Profiller",
+    "menu": "Menü",
+    "language": "Dil",
+    "languageCurrent": "Dil: {language}",
+    "notAvailable": "Henüz mevcut değil",
+    "currentLanguage": "şu anki dil",
+    "themeToLight": "Açık temayı kullan",
+    "themeToDark": "Koyu temayı kullan",
+    "themeToAuto": "Sistem temasını kullan",
+    "asOf": "Tarih: {date}"
+  },
+  "nav": {
+    "offerings": "Ürün ve hizmetler",
+    "resources": "Kaynaklar",
+    "company": "Şirket",
+    "primaryAction": "Ekibimizle görüşün"
+  },
+  "footer": {
+    "explore": "Keşfet",
+    "resources": "Kaynaklar",
+    "company": "Şirket",
+    "trust": "Güven ve sorumluluk",
+    "cookieSettings": "Çerez tercihleri",
+    "summary": "{product}, Frappe üzerinde çalışan açık kaynak bir SaaS SDK'sıdır. Ürün geliştiriliyor ve henüz canlı değil.",
+    "licence": "{product} kodu MIT lisanslıdır.",
+    "noTracking": "Bu site çerez ve analiz aracı kullanmaz.",
+    "checked": "Bilgiler {date} günü proje belgeleriyle karşılaştırıldı.",
+    "copyright": "© {year} {company}"
+  },
+  "status": {
+    "prefix": "Durum:",
+    "ready": "Hazır",
+    "progress": "Geliştiriliyor",
+    "planned": "Planlandı",
+    "readyText": "Kod birleşti ve testleri geçti. Henüz hiçbir şey canlı değil.",
+    "progressText": "İşin bir kısmının kodu var. Geliştirme sürüyor.",
+    "plannedText": "İş belgelerde tanımlı. Bu iş için henüz kanıtlı kod yok.",
+    "legendTitle": "Durum etiketleri ne anlama gelir?",
+    "source": "Durumlar yönerge sitesindeki gereksinim listesinden alındı."
+  },
+  "notice": {
+    "notLiveTitle": "Ürün geliştiriliyor ve henüz canlı değil",
+    "notLiveText": "{product} henüz canlı değil. Kayıt, ödeme ve müşteri çalışma alanı açık değil. Fiyatlar açıklanmadı.",
+    "draftLegalTitle": "Taslak: hukukçu onayı bekliyor",
+    "draftLegalText": "Bu metin bir taslaktır. Bir hukukçu metni henüz incelemedi. Metin {date} günkü durumu anlatır."
+  },
+  "listing": {
+    "count": {
+      "one": "{count} kayıt",
+      "other": "{count} kayıt"
+    },
+    "readMore": "Ayrıntıyı okuyun"
+  },
+  "detail": {
+    "back": {
+      "products": "Bütün ürünleri görün",
+      "services": "Bütün hizmetleri görün",
+      "solutions": "Bütün çözümleri görün",
+      "customer_stories": "Bütün müşteri hikâyelerini görün",
+      "resources": "Bütün kaynakları görün",
+      "news": "Bütün haberleri görün",
+      "jobs": "Bütün iş ilanlarını görün"
+    }
+  },
+  "product": {
+    "problem": "Ürün hangi sorunu çözer?",
+    "capabilities": "Yetenekler",
+    "integrations": "Bağlantılar ve uyumluluk",
+    "pricing": "Fiyat ve teklif",
+    "solutions": "İlgili çözümler",
+    "services": "İlgili hizmetler",
+    "resources": "İlgili kaynaklar",
+    "stories": "Müşteri hikâyeleri",
+    "faq": "Sık sorulan sorular"
+  },
+  "solution": {
+    "audience": "Kimler için ve hangi sorun?",
+    "approach": "Önerilen yol",
+    "products": "Kullanılan ürünler",
+    "services": "İlgili hizmetler",
+    "stories": "Müşteri hikâyeleri",
+    "resources": "İlgili kaynaklar",
+    "ctaTitle": "Bizimle görüşün",
+    "ctaText": "Bu çözüm işinize uyar mı? Sorunuzu iletişim sayfasından bize yazın."
+  },
+  "resource": {
+    "products": "İlgili ürünler",
+    "solutions": "İlgili çözümler",
+    "kind": {
+      "article": "Makale",
+      "guide": "Rehber",
+      "report": "Rapor",
+      "event": "Etkinlik",
+      "news": "Haber"
+    },
+    "kinds": {
+      "article": "Makaleler",
+      "guide": "Rehberler",
+      "report": "Raporlar",
+      "event": "Etkinlikler"
+    },
+    "docsTitle": "Teknik belgeler",
+    "docsText": "Gereksinimler, kararlar ve çalışma hatları yönerge sitesindedir. Yönerge sitesi projenin teknik belge merkezidir.",
+    "docsLanguage": "Yönerge sitesi bugün yalnız Türkçedir.",
+    "docsOpen": "Yönerge sitesini açın"
+  },
+  "contact": {
+    "intentsTitle": "Konu nedir?",
+    "intent": {
+      "sales": "Satış",
+      "demo": "Tanıtım gösterimi",
+      "partnership": "İş ortaklığı",
+      "supplier": "Tedarikçiler",
+      "media": "Basın ve medya",
+      "general": "Genel soru"
+    },
+    "contextTitle": "Sorunuzun konusu",
+    "contextIntent": "Konu: {value}",
+    "contextProduct": "Ürün: {value}",
+    "contextService": "Hizmet: {value}",
+    "contextSolution": "Çözüm: {value}",
+    "channelsTitle": "Bugün kullanabileceğiniz kanallar",
+    "formTitle": "Mesaj gönderin",
+    "formName": "Adınız",
+    "formEmail": "E-posta adresiniz",
+    "formOrganisation": "Kurumunuz (isteğe bağlı)",
+    "formMessage": "Mesajınız",
+    "formSubmit": "Mesajı gönder"
+  },
+  "trust": {
+    "reportButton": "Güvenlik açığını gizli bildirin",
+    "securityTxt": "security.txt dosyasını açın"
+  },
+  "support": {
+    "issuesFor": "{repo} kayıtları",
+    "repoMissing": "{repo}: Bu depo henüz açılmadı."
+  },
+  "repo": {
+    "backend": "Arka uç. Frappe uygulamaları ve platform_core burada.",
+    "panel": "Headless panel. React ve Ant Design ile yazılan arayüz.",
+    "identity": "{idp}, Keycloak tabanlı kimlik ürünü.",
+    "dev-site": "Bu site.",
+    "app-site": "Müşteriler için yazılan site.",
+    "notOpened": "Bu depo henüz açılmadı.",
+    "empty": "Depo açıldı. Depoda henüz kod yok.",
+    "open": "{repo} deposunu açın",
+    "licence": "Lisans: {licence}"
+  },
+  "roadmap": {
+    "level": "{level}. sıra",
+    "noDependency": "Başka bir faza bağlı değil.",
+    "after": {
+      "one": "{list} bitince başlar.",
+      "other": "{list} bitince başlar."
+    },
+    "gate": "Ek koşul: {text}"
+  },
+  "licences": {
+    "caption": "Kullandığımız projelerin lisansları",
+    "project": "Proje",
+    "licence": "Lisans",
+    "use": "Ne için kullanılır?"
+  },
+  "glossary": {
+    "caption": "Üç dilde ortak terimler",
+    "term": "Terim"
+  },
+  "sitemap": {
+    "explore": "Keşfet",
+    "resources": "Kaynaklar",
+    "company": "Şirket",
+    "trust": "Güven",
+    "legal": "Yasal ve hizmet sayfaları"
+  },
+  "notFound": {
+    "eyebrow": "Hata 404",
+    "title": "Sayfa bulunamadı",
+    "text": "Bu adres sitede yok. Adres yanlış yazılmış olabilir.",
+    "home": "Ana sayfaya dönün",
+    "map": "Site haritasını açın"
+  },
+  "redirect": {
+    "title": "Yönlendirme",
+    "text": "Bu adres Almanca ana sayfaya gider.",
+    "link": "Almanca ana sayfaya gidin"
+  },
+  "arch": {
+    "title": "{product} mimarisi, yukarıdan aşağıya",
+    "desc": "Kullanıcı tarayıcıdan gelir. Giriş {idp} ile OIDC üzerinden yapılır. Headless panel ve AI asistanı kiracı sitelerine yalnız API ile bağlanır. Her kiracının kendi Frappe sitesi ve veritabanı vardır. Press siteleri, planları ve faturaları yönetir. Hepsi Hetzner sunucularında çalışır.",
+    "user": "Tarayıcıdaki kullanıcı",
+    "signIn": "Giriş: {idp}",
+    "oidc": "OIDC standardıyla",
+    "panel": "Headless panel",
+    "panelTech": "React ve Ant Design",
+    "ai": "AI asistanı",
+    "aiNote": "Her işlemi bir kişi onaylar",
+    "api": "Yalnız API",
+    "tenants": "Kiracı siteleri",
+    "tenantsDb": "Her kiracıya ayrı veritabanı",
+    "tenantsStack": "Frappe 16 ve ERPNext 16",
+    "tenantsCore": "platform_core her sitede",
+    "press": "Press",
+    "pressNote": "Siteler, planlar, faturalar",
+    "hosting": "Hetzner sunucuları",
+    "envs": "alpha, beta, rc, production",
+    "caption": "Çizim katmanları yukarıdan aşağıya gösterir. Yanındaki metin aynı bilgiyi verir."
+  },
+  "dep": {
+    "title": "{product} ve {idp} arasındaki karşılıklı bağ",
+    "desc": "{idp}, {product} için girişi sağlar. {product} de {idp} ürününün Frappe parçasını kurmak için kullanılır.",
+    "productNote": "SaaS SDK",
+    "idpNote": "Kimlik ürünü, Keycloak",
+    "builds": "Frappe parçasını",
+    "buildsTwo": "kurar",
+    "gives": "Girişi",
+    "givesTwo": "sağlar",
+    "caption": "Oklar hangi ürünün diğerine ne verdiğini gösterir."
+  },
+  "collection": {
+    "kind": {
+      "industry": "Sektör",
+      "use_case": "Kullanım alanı"
+    }
+  },
+  "pricing": {
+    "perMonth": "aylık",
+    "onRequest": "Fiyat için bize yazın",
+    "choose": "Bu planı sorun",
+    "popular": "En çok seçilen"
+  },
+  "job": {
+    "apply": "Başvurun",
+    "applyText": "Bize kendinizi birkaç cümleyle anlatın. Özgeçmiş göndermeniz zorunlu değildir."
+  },
+  "form": {
+    "required": "(zorunlu)",
+    "privacyLink": "Gizlilik bildirimini okuyun",
+    "errorSummary": {
+      "one": "Lütfen {count} alanı kontrol edin.",
+      "other": "Lütfen {count} alanı kontrol edin."
+    },
+    "error": {
+      "required": "Lütfen bu alanı doldurun.",
+      "choice": "Lütfen bir seçenek seçin.",
+      "consent": "Lütfen gizlilik bildirimini okuduğunuzu onaylayın.",
+      "email": "Lütfen geçerli bir e-posta adresi yazın. Örnek: ad@example.com.",
+      "url": "Lütfen adresin tamamını yazın. Örnek: https://example.com."
+    },
+    "field": {
+      "intent": "Konu nedir?",
+      "name": "Adınız",
+      "email": "E-posta adresiniz",
+      "organisation": "Kurumunuz",
+      "company_size": "Kurumunuzun büyüklüğü",
+      "preferred_time": "Size uygun zaman",
+      "partner_type": "Ortaklık türü",
+      "supplier_category": "Ne sunuyorsunuz?",
+      "publication": "Yayın kuruluşunuz",
+      "message": "Mesajınız",
+      "privacy": "Gizlilik bildirimini okudum. Bilgilerim talebim için kullanılabilir.",
+      "topic": "Konu",
+      "workspace": "Çalışma alanınızın adresi",
+      "category": "Bildirimin türü",
+      "report": "Bildiriminiz",
+      "reply_email": "Size dönüş için e-posta adresi",
+      "profile": "Profilinizin veya özgeçmişinizin bağlantısı"
+    },
+    "hint": {
+      "preferred_time": "Örnek: salı sabahları.",
+      "workspace": "Varsa yazın. Örnek: sirket.example.com.",
+      "report": "Ne oldu? Ne zaman ve nerede oldu? Kimler vardı?",
+      "reply_email": "İsteğe bağlıdır. Adres yazmazsanız bildiriminiz anonim kalır.",
+      "profile": "İsteğe bağlıdır. Örnek: bir kariyer sitesindeki profiliniz."
+    },
+    "option": {
+      "company_size": {
+        "s": "1 ile 10 çalışan",
+        "m": "11 ile 50 çalışan",
+        "l": "51 ile 250 çalışan",
+        "xl": "250 çalışandan fazla"
+      },
+      "partner_type": {
+        "reseller": "Satış ortağı",
+        "implementation": "Kurulum ortağı",
+        "technology": "Teknoloji ortağı"
+      },
+      "topic": {
+        "question": "Kullanım sorusu",
+        "bug": "Hata bildirimi",
+        "account": "Hesap ve erişim",
+        "other": "Diğer"
+      },
+      "category": {
+        "conduct": "İş yerinde davranış",
+        "fraud": "Dolandırıcılık veya rüşvet",
+        "privacy": "Kişisel veri",
+        "other": "Diğer"
+      }
+    },
+    "submit": {
+      "contact": "Talebi gönder",
+      "support": "Destek talebini gönder",
+      "speakup": "Bildirimi gönder",
+      "application": "Başvuruyu gönder"
+    }
+  }
+}

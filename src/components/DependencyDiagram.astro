@@ -1,0 +1,40 @@
+---
+// Mutual dependency between the SDK and the identity product, drawn as a portrait SVG.
+// Labels come from the message files; product names come from the site configuration.
+import { site } from '../site.config.mjs';
+
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+const id = 'dep';
+const t = (k: string) => ctx.t(`dep.${k}`);
+---
+<figure class="diagram">
+  <svg viewBox="0 0 320 268" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+    <title id={`${id}-title`}>{t('title')}</title>
+    <desc id={`${id}-desc`}>{t('desc')}</desc>
+    <defs>
+      <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path class="dg-arrow" d="M0 0 10 5 0 10z" />
+      </marker>
+    </defs>
+
+    <rect class="dg-ink" x="8" y="8" width="304" height="64" rx="12" />
+    <text class="dg-text dg-strong dg-on-ink" x="160" y="35" text-anchor="middle" lang="en">{site.productName}</text>
+    <text class="dg-text dg-on-ink" x="160" y="58" text-anchor="middle">{t('productNote')}</text>
+
+    <rect class="dg-teal-soft" x="8" y="196" width="304" height="64" rx="12" />
+    <text class="dg-text dg-strong" x="160" y="223" text-anchor="middle" lang="en">{site.identityProductName}</text>
+    <text class="dg-text dg-quiet" x="160" y="246" text-anchor="middle">{t('idpNote')}</text>
+
+    <line class="dg-line" x1="40" y1="72" x2="40" y2="192" marker-end={`url(#${id}-arrow)`} />
+    <text class="dg-text" x="54" y="112">{t('builds')}</text>
+    <text class="dg-text" x="54" y="132">{t('buildsTwo')}</text>
+
+    <line class="dg-line" x1="280" y1="196" x2="280" y2="76" marker-end={`url(#${id}-arrow)`} />
+    <text class="dg-text" x="266" y="158" text-anchor="end">{t('gives')}</text>
+    <text class="dg-text" x="266" y="178" text-anchor="end">{t('givesTwo')}</text>
+  </svg>
+  <figcaption>{t('caption')}</figcaption>
+</figure>

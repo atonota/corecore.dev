@@ -1,0 +1,40 @@
+---
+// One 404 page for every address (GitHub Pages serves 404.html). It speaks all three
+// languages: German first, then English and Turkish, each block with its own lang attribute.
+import Base from '../layouts/Base.astro';
+import { loadSite } from '../lib/content';
+import { makeContext } from '../lib/context.mjs';
+import { LOCALES } from '../lib/registry.mjs';
+
+const { records, routes } = await loadSite();
+const contexts = LOCALES.map((l) => makeContext({ locale: l.code, records, routes, route: null }));
+const [de, ...others] = contexts;
+const versions = routes.filter((r) => r.collection === 'pages' && r.id === 'home').map((r) => ({ locale: r.locale, path: r.path }));
+---
+<Base ctx={de} title={de.t('notFound.title')} description={de.t('notFound.text')} alternates={[]} versions={versions} noindex>
+  <section class="section" aria-labelledby="page-title">
+    <div class="wrap not-found">
+      <p class="eyebrow">{de.t('notFound.eyebrow')}</p>
+      <h1 id="page-title">{de.t('notFound.title')}</h1>
+      <p class="lead">{de.t('notFound.text')}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={de.page('home')}>{de.t('notFound.home')}</a>
+        {de.page('site_map') && <a class="btn btn-secondary" href={de.page('site_map')}>{de.t('notFound.map')}</a>}
+      </div>
+    </div>
+  </section>
+  {
+    others.map((c) => (
+      <section class="section band" lang={c.locale} aria-labelledby={`nf-${c.locale}`}>
+        <div class="wrap not-found">
+          <h2 id={`nf-${c.locale}`}>{c.t('notFound.title')}</h2>
+          <p>{c.t('notFound.text')}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={c.page('home')}>{c.t('notFound.home')}</a>
+            {c.page('site_map') && <a class="btn btn-secondary" href={c.page('site_map')}>{c.t('notFound.map')}</a>}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>

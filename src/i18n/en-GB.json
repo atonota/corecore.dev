@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "skip": "Skip to content",
+    "homeName": "Home",
+    "mainNav": "Main navigation",
+    "breadcrumb": "Breadcrumb",
+    "footerNav": "Footer navigation",
+    "legalNav": "Legal and service",
+    "socialNav": "Profiles",
+    "menu": "Menu",
+    "language": "Language",
+    "languageCurrent": "Language: {language}",
+    "notAvailable": "Not yet available",
+    "currentLanguage": "current language",
+    "themeToLight": "Use the light theme",
+    "themeToDark": "Use the dark theme",
+    "themeToAuto": "Use the system theme",
+    "asOf": "As of {date}"
+  },
+  "nav": {
+    "offerings": "Products & services",
+    "resources": "Resources",
+    "company": "Company",
+    "primaryAction": "Talk to our team"
+  },
+  "footer": {
+    "explore": "Explore",
+    "resources": "Resources",
+    "company": "Company",
+    "trust": "Trust & responsibility",
+    "cookieSettings": "Cookie settings",
+    "summary": "{product} is an open-source SaaS SDK built on Frappe. The product is in development and not live yet.",
+    "licence": "The {product} code is released under the MIT licence.",
+    "noTracking": "This site uses no cookies and no analytics tools.",
+    "checked": "The information was checked against the project documents on {date}.",
+    "copyright": "© {year} {company}"
+  },
+  "status": {
+    "prefix": "Status:",
+    "ready": "Available",
+    "progress": "In development",
+    "planned": "Planned",
+    "readyText": "The code is merged and its tests pass. Nothing is live yet.",
+    "progressText": "Part of the work has code. Development is ongoing.",
+    "plannedText": "The work is described in the project documents. There is no proven code yet.",
+    "legendTitle": "What do the statuses mean?",
+    "source": "The statuses come from the requirements list on the guideline site."
+  },
+  "notice": {
+    "notLiveTitle": "In development, not live yet",
+    "notLiveText": "{product} is not live yet. Sign-up, payment and customer workspaces are not available. Prices have not been announced.",
+    "draftLegalTitle": "Draft, awaiting legal review",
+    "draftLegalText": "This text is a draft. No lawyer has reviewed it yet. It describes the situation on {date}."
+  },
+  "listing": {
+    "count": {
+      "one": "{count} entry",
+      "other": "{count} entries"
+    },
+    "readMore": "Read more"
+  },
+  "detail": {
+    "back": {
+      "products": "View all products",
+      "services": "View all services",
+      "solutions": "View all solutions",
+      "customer_stories": "View all customer stories",
+      "resources": "View all resources",
+      "news": "View all news",
+      "jobs": "View all open positions"
+    }
+  },
+  "product": {
+    "problem": "Which problem does it solve?",
+    "capabilities": "Capabilities",
+    "integrations": "Integrations and compatibility",
+    "pricing": "Pricing and quotes",
+    "solutions": "Related solutions",
+    "services": "Related services",
+    "resources": "Further resources",
+    "stories": "Customer stories",
+    "faq": "Frequently asked questions"
+  },
+  "solution": {
+    "audience": "Audience and problem",
+    "approach": "Recommended approach",
+    "products": "Products used",
+    "services": "Related services",
+    "stories": "Customer stories",
+    "resources": "Further resources",
+    "ctaTitle": "Talk to us",
+    "ctaText": "Would you like to know whether this solution fits your plans? Write to us through the contact page."
+  },
+  "resource": {
+    "products": "Related products",
+    "solutions": "Related solutions",
+    "kind": {
+      "article": "Article",
+      "guide": "Guide",
+      "report": "Report",
+      "event": "Event",
+      "news": "News"
+    },
+    "kinds": {
+      "article": "Articles",
+      "guide": "Guides",
+      "report": "Reports",
+      "event": "Events"
+    },
+    "docsTitle": "Technical documentation",
+    "docsText": "Requirements, decisions and the work streams are on the guideline site. It is the project's technical documentation centre.",
+    "docsLanguage": "The guideline site is currently available in Turkish only.",
+    "docsOpen": "Open the guideline site"
+  },
+  "contact": {
+    "intentsTitle": "What is it about?",
+    "intent": {
+      "sales": "Sales",
+      "demo": "Demonstration",
+      "partnership": "Partnership",
+      "supplier": "Suppliers",
+      "media": "Press and media",
+      "general": "General question"
+    },
+    "contextTitle": "Your enquiry is about",
+    "contextIntent": "Topic: {value}",
+    "contextProduct": "Product: {value}",
+    "contextService": "Service: {value}",
+    "contextSolution": "Solution: {value}",
+    "channelsTitle": "Channels you can use today",
+    "formTitle": "Send a message",
+    "formName": "Your name",
+    "formEmail": "Your e-mail address",
+    "formOrganisation": "Organisation (optional)",
+    "formMessage": "Your message",
+    "formSubmit": "Send message"
+  },
+  "trust": {
+    "reportButton": "Report a vulnerability privately",
+    "securityTxt": "Open security.txt"
+  },
+  "support": {
+    "issuesFor": "Issues for {repo}",
+    "repoMissing": "{repo}: the repository has not been created yet."
+  },
+  "repo": {
+    "backend": "Back end. Frappe apps and platform_core.",
+    "panel": "Headless panel. Interface built with React and Ant Design.",
+    "identity": "{idp}, the identity product based on Keycloak.",
+    "dev-site": "This website.",
+    "app-site": "The website for customers.",
+    "notOpened": "The repository has not been created yet.",
+    "empty": "The repository exists. It has no code yet.",
+    "open": "Open the {repo} repository",
+    "licence": "Licence: {licence}"
+  },
+  "roadmap": {
+    "level": "Level {level}",
+    "noDependency": "Does not depend on another phase.",
+    "after": {
+      "one": "Starts when {list} is finished.",
+      "other": "Starts when {list} are finished."
+    },
+    "gate": "Extra condition: {text}"
+  },
+  "licences": {
+    "caption": "Licences of the projects we use",
+    "project": "Project",
+    "licence": "Licence",
+    "use": "What is it used for?"
+  },
+  "glossary": {
+    "caption": "Agreed terms in three languages",
+    "term": "Term"
+  },
+  "sitemap": {
+    "explore": "Explore",
+    "resources": "Resources",
+    "company": "Company",
+    "trust": "Trust",
+    "legal": "Legal and service"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "text": "This address does not exist on the site. It may be misspelt.",
+    "home": "Go to the home page",
+    "map": "Go to the sitemap"
+  },
+  "redirect": {
+    "title": "Redirect",
+    "text": "This address leads to the German home page.",
+    "link": "Go to the German home page"
+  },
+  "arch": {
+    "title": "{product} architecture, from top to bottom",
+    "desc": "The user arrives through a browser. Sign-in uses {idp} over OIDC. The headless panel and the AI assistant talk to the tenant sites only through the API. Each tenant has its own Frappe site and database. Press manages sites, plans and invoices. Everything runs on Hetzner servers.",
+    "user": "User in a browser",
+    "signIn": "Sign-in: {idp}",
+    "oidc": "with the OIDC standard",
+    "panel": "Headless panel",
+    "panelTech": "React and Ant Design",
+    "ai": "AI assistant",
+    "aiNote": "A person approves each action",
+    "api": "API only",
+    "tenants": "Tenant sites",
+    "tenantsDb": "One database per tenant",
+    "tenantsStack": "Frappe 16 and ERPNext 16",
+    "tenantsCore": "platform_core on every site",
+    "press": "Press",
+    "pressNote": "Sites, plans, invoices",
+    "hosting": "Hetzner servers",
+    "envs": "alpha, beta, rc, production",
+    "caption": "The drawing shows the layers from top to bottom. The text beside it gives the same information."
+  },
+  "dep": {
+    "title": "Mutual dependency between {product} and {idp}",
+    "desc": "{idp} provides sign-in for {product}. {product} is used to build the Frappe part of {idp}.",
+    "productNote": "SaaS SDK",
+    "idpNote": "Identity product, Keycloak",
+    "builds": "builds the",
+    "buildsTwo": "Frappe part",
+    "gives": "provides",
+    "givesTwo": "sign-in",
+    "caption": "The arrows show what each product gives the other."
+  },
+  "collection": {
+    "kind": {
+      "industry": "Industry",
+      "use_case": "Use case"
+    }
+  },
+  "pricing": {
+    "perMonth": "per month",
+    "onRequest": "Price on request",
+    "choose": "Ask about this plan",
+    "popular": "Most chosen"
+  },
+  "job": {
+    "apply": "Apply now",
+    "applyText": "Send us a few lines about yourself. A CV is not required."
+  },
+  "form": {
+    "required": "(required)",
+    "privacyLink": "Read the privacy notice",
+    "errorSummary": {
+      "one": "Please check {count} entry.",
+      "other": "Please check {count} entries."
+    },
+    "error": {
+      "required": "Please fill in this field.",
+      "choice": "Please choose an option.",
+      "consent": "Please confirm that you have read the privacy notice.",
+      "email": "Please enter a valid e-mail address, for example name@example.com.",
+      "url": "Please enter a full address, for example https://example.com."
+    },
+    "field": {
+      "intent": "What is it about?",
+      "name": "Your name",
+      "email": "Your e-mail address",
+      "organisation": "Organisation",
+      "company_size": "Size of your organisation",
+      "preferred_time": "Preferred time",
+      "partner_type": "Type of partnership",
+      "supplier_category": "What do you offer?",
+      "publication": "Publication or outlet",
+      "message": "Your message",
+      "privacy": "I have read the privacy notice. My details may be used to handle my enquiry.",
+      "topic": "Topic",
+      "workspace": "Address of your workspace",
+      "category": "Type of concern",
+      "report": "Your report",
+      "reply_email": "E-mail address for questions",
+      "profile": "Link to your profile or CV"
+    },
+    "hint": {
+      "preferred_time": "For example: Tuesday mornings.",
+      "workspace": "If you have one, for example company.example.com.",
+      "report": "What happened? When and where? Who was involved?",
+      "reply_email": "Optional. Without an address your report stays anonymous.",
+      "profile": "Optional. For example a profile on a careers platform."
+    },
+    "option": {
+      "company_size": {
+        "s": "1 to 10 employees",
+        "m": "11 to 50 employees",
+        "l": "51 to 250 employees",
+        "xl": "more than 250 employees"
+      },
+      "partner_type": {
+        "reseller": "Reseller",
+        "implementation": "Implementation partner",
+        "technology": "Technology partner"
+      },
+      "topic": {
+        "question": "Question about use",
+        "bug": "Report a bug",
+        "account": "Account and access",
+        "other": "Other"
+      },
+      "category": {
+        "conduct": "Conduct at work",
+        "fraud": "Fraud or corruption",
+        "privacy": "Data protection",
+        "other": "Other"
+      }
+    },
+    "submit": {
+      "contact": "Send enquiry",
+      "support": "Send support request",
+      "speakup": "Submit report",
+      "application": "Send application"
+    }
+  }
+}
