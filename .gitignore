@@ -1,0 +1,13 @@
+.DS_Store
+.astro/
+.audit-text/
+.claude-launch.tmp
+.env
+.env.*
+DEMO-ICERIK-LISTESI.md
+blob-report/
+dist-pseudo/
+dist/
+node_modules/
+playwright-report/
+test-results/
