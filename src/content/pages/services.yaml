@@ -1,0 +1,92 @@
+id: services
+type: page
+owner: site-team
+demo: true
+sections:
+  - { id: list, type: collection, source: services, count: true }
+  - id: how
+    type: steps
+    demo: true
+    band: true
+    items:
+      - { id: step-talk }
+      - { id: step-plan }
+      - { id: step-build }
+      - { id: step-run }
+  - { id: cta, type: cta, target: contact, intent: sales }
+translations:
+  de-DE:
+    status: published
+    title: Dienstleistungen
+    summary: Von der Einführung bis zum Betrieb. Unser Team begleitet Sie auf dem Weg zu Ihrem SaaS-Produkt.
+    texts:
+      list:
+        title: "Unser Angebot"
+      how:
+        title: "So arbeiten wir zusammen"
+        text: "Vier Schritte vom ersten Gespräch bis zum laufenden Betrieb."
+      step-talk:
+        title: "Kennenlernen"
+        text: "Wir verstehen Ihr Vorhaben, Ihre Daten und Ihre Ziele."
+      step-plan:
+        title: "Planen"
+        text: "Wir schlagen Architektur, Umfang und Ablauf vor. Mit festen Ergebnissen je Abschnitt."
+      step-build:
+        title: "Umsetzen"
+        text: "Wir bauen mit Ihrem Team. Jede Änderung kommt mit Tests."
+      step-run:
+        title: "Betreiben"
+        text: "Wir übernehmen den Betrieb oder übergeben ihn geordnet an Ihr Team."
+      cta:
+        title: "Ein Angebot für Ihr Vorhaben"
+        md: "Beschreiben Sie uns Ihr Projekt. Sie erhalten ein Angebot in Euro."
+  en-GB:
+    status: published
+    title: Services
+    summary: From roll-out to operation. Our team supports you on the way to your SaaS product.
+    texts:
+      list:
+        title: "What we offer"
+      how:
+        title: "How we work together"
+        text: "Four steps from the first conversation to live operation."
+      step-talk:
+        title: "Get to know"
+        text: "We understand your plans, your data and your goals."
+      step-plan:
+        title: "Plan"
+        text: "We propose architecture, scope and schedule, with fixed results for each stage."
+      step-build:
+        title: "Build"
+        text: "We build with your team. Every change comes with tests."
+      step-run:
+        title: "Run"
+        text: "We take over operation or hand it over to your team in an orderly way."
+      cta:
+        title: "A quote for your project"
+        md: "Describe your project to us. You will receive a quote in euro."
+  tr-TR:
+    status: published
+    title: Hizmetler
+    summary: Kurulumdan işletime kadar. Ekibimiz SaaS ürününüze giden yolda size eşlik eder.
+    texts:
+      list:
+        title: "Sunduklarımız"
+      how:
+        title: "Birlikte nasıl çalışırız?"
+        text: "İlk görüşmeden canlı işletime dört adım."
+      step-talk:
+        title: "Tanışma"
+        text: "Planınızı, verinizi ve hedeflerinizi anlarız."
+      step-plan:
+        title: "Planlama"
+        text: "Mimariyi, kapsamı ve akışı öneririz. Her aşamanın sonucu bellidir."
+      step-build:
+        title: "Kurulum"
+        text: "Ekibinizle birlikte kurarız. Her değişiklik testle gelir."
+      step-run:
+        title: "İşletim"
+        text: "İşletimi biz üstleniriz. İsterseniz işletimi düzenli biçimde ekibinize devrederiz."
+      cta:
+        title: "Projeniz için teklif"
+        md: "Projenizi bize anlatın. Size avro cinsinden bir teklif gönderelim."

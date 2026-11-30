@@ -1,0 +1,52 @@
+id: training
+type: service
+owner: site-team
+order: 3
+demo: true
+product_ids: [sdk, panel, ai-assistant]
+translations:
+  de-DE:
+    status: published
+    slug: schulungen
+    title: "Schulungen und Workshops"
+    summary: "Praxisnahe Schulungen für Entwicklung, Administration und Fachbereiche. Vor Ort oder online."
+    body: |
+      ## Formate
+
+      - **Entwicklung:** zwei Tage zu Frappe, platform_core und API-Verträgen.
+      - **Administration:** ein Tag zu Mandanten, Rollen und Sicherungen.
+      - **Fachbereiche:** ein halber Tag zum Arbeiten mit Panel und KI-Assistent.
+
+      ## Sprachen
+
+      Alle Schulungen gibt es auf Deutsch, Englisch und Türkisch.
+  en-GB:
+    status: published
+    slug: training
+    title: "Training and workshops"
+    summary: "Hands-on training for developers, administrators and business teams. On site or online."
+    body: |
+      ## Formats
+
+      - **Developers:** two days on Frappe, platform_core and API contracts.
+      - **Administrators:** one day on tenants, roles and backups.
+      - **Business teams:** half a day on working with the panel and the AI assistant.
+
+      ## Languages
+
+      Every course is available in German, English and Turkish.
+  tr-TR:
+    status: published
+    slug: egitimler
+    title: "Eğitimler ve çalıştaylar"
+    summary: "Yazılımcılar, yöneticiler ve iş ekipleri için uygulamalı eğitimler. Yerinde veya çevrim içi."
+    body: |
+      ## Eğitim türleri
+
+      - **Yazılımcılar** iki gün eğitim alır. Konular Frappe, platform_core ve API sözleşmeleridir.
+      - **Yöneticiler** bir gün eğitim alır. Konular kiracılar, roller ve yedeklerdir.
+      - **İş ekipleri** yarım gün eğitim alır. Konu panel ve AI asistanıyla çalışmaktır.
+
+      ## Diller
+
+      Bütün eğitimler Almanca, İngilizce ve Türkçe verilir.

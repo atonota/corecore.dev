@@ -1,0 +1,55 @@
+id: implementation
+type: service
+owner: site-team
+order: 1
+demo: true
+product_ids: [sdk, panel, cloud]
+translations:
+  de-DE:
+    status: published
+    slug: einfuehrung-und-migration
+    title: "Einführung und Migration"
+    summary: "Wir bringen Ihre bestehende Anwendung und Ihre Daten auf {{product}}. Mit festem Plan und ohne Stillstand."
+    body: |
+      ## Was wir übernehmen
+
+      - Bestandsaufnahme Ihrer Daten, Rollen und Abläufe.
+      - Übernahme der Daten in die Mandanten-Sites.
+      - Anbindung Ihres Identitätsanbieters über OIDC.
+      - Schulung der Administration.
+
+      ## Ergebnis
+
+      Nach sechs bis zehn Wochen arbeitet Ihr Team im neuen System. Die alte Lösung läuft bis zum Stichtag parallel weiter.
+  en-GB:
+    status: published
+    slug: implementation-and-migration
+    title: "Implementation and migration"
+    summary: "We move your existing application and your data to {{product}}. With a fixed plan and without downtime."
+    body: |
+      ## What we take on
+
+      - An inventory of your data, roles and processes.
+      - Migration of the data into the tenant sites.
+      - Connection of your identity provider over OIDC.
+      - Training for your administrators.
+
+      ## Outcome
+
+      After six to ten weeks your team works in the new system. The old solution keeps running in parallel until the cut-over date.
+  tr-TR:
+    status: published
+    slug: kurulum-ve-tasima
+    title: "Kurulum ve taşıma"
+    summary: "Var olan uygulamanızı ve verilerinizi {{product}} ürününe taşırız. Plan bellidir ve iş durmaz."
+    body: |
+      ## Neleri üstleniriz?
+
+      - Verilerinizi, rollerinizi ve iş akışlarınızı inceleriz.
+      - Verileri kiracı sitelerine taşırız.
+      - Kimlik sağlayıcınızı OIDC ile bağlarız.
+      - Yöneticilerinize eğitim veririz.
+
+      ## Sonuç
+
+      Altı ile on hafta sonra ekibiniz yeni sistemde çalışır. Eski çözüm geçiş gününe kadar yan yana çalışmaya devam eder.

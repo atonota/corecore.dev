@@ -1,0 +1,55 @@
+id: managed-operations
+type: service
+owner: site-team
+order: 4
+demo: true
+product_ids: [cloud]
+translations:
+  de-DE:
+    status: published
+    slug: betrieb-und-wartung
+    title: "Betrieb und Wartung"
+    summary: "Wir betreiben Ihre Plattform, spielen Updates ein und reagieren auf Störungen. Mit klaren Zusagen."
+    body: |
+      ## Was wir übernehmen
+
+      - Updates für Frappe, ERPNext und {{product}} nach festem Kalender.
+      - Überwachung, Sicherungen und Wiederherstellungstests.
+      - Bearbeitung von Sicherheitsmeldungen.
+      - Monatlicher Bericht über Verfügbarkeit und Vorfälle.
+
+      ## Zusagen
+
+      99,9 % Verfügbarkeit pro Monat und Reaktion auf kritische Störungen innerhalb einer Stunde.
+  en-GB:
+    status: published
+    slug: managed-operations
+    title: "Managed operations"
+    summary: "We run your platform, apply updates and respond to incidents. With clear commitments."
+    body: |
+      ## What we take on
+
+      - Updates for Frappe, ERPNext and {{product}} on a fixed calendar.
+      - Monitoring, backups and restore tests.
+      - Handling of security advisories.
+      - A monthly report on availability and incidents.
+
+      ## Commitments
+
+      99.9% availability per month and a response to critical incidents within one hour.
+  tr-TR:
+    status: published
+    slug: isletim-ve-bakim
+    title: "İşletim ve bakım"
+    summary: "Platformunuzu biz çalıştırırız. Güncellemeleri yaparız ve arızalara müdahale ederiz. Sözlerimiz açıktır."
+    body: |
+      ## Neleri üstleniriz?
+
+      - Frappe, ERPNext ve {{product}} güncellemelerini belli bir takvimle yaparız.
+      - İzleme yapar, yedek alır ve geri yükleme denemesi yaparız.
+      - Güvenlik bildirimlerini ele alırız.
+      - Her ay çalışma süresi ve olaylar hakkında rapor veririz.
+
+      ## Sözlerimiz
+
+      Aylık yüzde 99,9 çalışma süresi sözü veririz. Kritik arızalara bir saat içinde müdahale ederiz.

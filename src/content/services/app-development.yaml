@@ -1,0 +1,55 @@
+id: app-development
+type: service
+owner: site-team
+order: 2
+demo: true
+product_ids: [sdk, panel]
+translations:
+  de-DE:
+    status: published
+    slug: anwendungsentwicklung
+    title: "Entwicklung von Fachanwendungen"
+    summary: "Wir bauen Ihre Fachanwendung als Frappe-App auf {{product}}. Mit Tests von Anfang an."
+    body: |
+      ## Was wir übernehmen
+
+      - Fachliches Modell als DocType-Definitionen.
+      - Abläufe mit Freigaben und Berechtigungen.
+      - Oberflächen im Headless Panel.
+      - Automatische Tests für jede Funktion.
+
+      ## Ergebnis
+
+      Eine Anwendung, die auf jeder Mandanten-Site läuft und dieselbe Prüfliste wie {{app}} besteht.
+  en-GB:
+    status: published
+    slug: application-development
+    title: "Business application development"
+    summary: "We build your business application as a Frappe app on {{product}}. With tests from the start."
+    body: |
+      ## What we take on
+
+      - The business model as DocType definitions.
+      - Processes with approvals and permissions.
+      - Screens in the headless panel.
+      - Automated tests for every feature.
+
+      ## Outcome
+
+      An application that runs on every tenant site and passes the same checklist as {{app}}.
+  tr-TR:
+    status: published
+    slug: uygulama-gelistirme
+    title: "İş uygulaması geliştirme"
+    summary: "İş uygulamanızı {{product}} üzerinde bir Frappe uygulaması olarak yazarız. Testler baştan yazılır."
+    body: |
+      ## Neleri üstleniriz?
+
+      - İş modelini DocType tanımları olarak kurarız.
+      - Onaylı ve yetkili iş akışlarını kurarız.
+      - Headless panelde ekranları hazırlarız.
+      - Her yetenek için otomatik test yazarız.
+
+      ## Sonuç
+
+      Her kiracı sitesinde çalışan bir uygulama elde edersiniz. Uygulama {{app}} ile aynı kontrol listesinden geçer.
