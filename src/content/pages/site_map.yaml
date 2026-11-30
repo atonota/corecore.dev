@@ -1,0 +1,16 @@
+id: site_map
+type: page
+owner: site-team
+translations:
+  de-DE:
+    status: published
+    title: Sitemap
+    summary: Alle veröffentlichten Seiten dieser Sprache, nach Bereichen geordnet.
+  en-GB:
+    status: published
+    title: Sitemap
+    summary: Every published page in this language, grouped by section.
+  tr-TR:
+    status: published
+    title: Site haritası
+    summary: Bu dildeki bütün yayımlanmış sayfalar. Sayfalar bölümlere göre sıralandı.
