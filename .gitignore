@@ -4,7 +4,6 @@
 .claude-launch.tmp
 .env
 .env.*
-DEMO-ICERIK-LISTESI.md
 blob-report/
 dist-pseudo/
 dist/

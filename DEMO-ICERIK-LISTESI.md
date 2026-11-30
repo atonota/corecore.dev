@@ -1,0 +1,291 @@
+# Örnek içerik listesi
+
+Bu liste `npm run demo:report` komutuyla üretilir. Listeyi elle düzenlemeyin.
+
+Listede 91 örnek içerik var. Her içerik `demo: true` işaretini taşır.
+
+Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.
+
+Taslak olarak işaretli maddeler sitede görünmez. Yayın kilidi bu maddeleri de sayar.
+
+## Almanca (de-DE)
+
+- Şirket bilgileri (legal_company_name, registered_address, registration_number): site ayarı. Dosya: `src/site.config.mjs`
+- Eine Prüf-App für 40 Auftraggeber: kaydın tamamı. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Die Ausgangslage: bölüm `challenge`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Das Vorgehen: bölüm `approach`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Ergebnisse: bölüm `results`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Stimme aus dem Projekt: bölüm `quote`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Bestehende Anmeldung an einem Nachmittag angebunden: kaydın tamamı. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Die Ausgangslage: bölüm `challenge`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Das Vorgehen: bölüm `approach`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Ergebnisse: bölüm `results`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Stimme aus dem Projekt: bölüm `quote`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Urlaubsanträge in drei Wochen digital: kaydın tamamı. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Die Ausgangslage: bölüm `challenge`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Das Vorgehen: bölüm `approach`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Ergebnisse: bölüm `results`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Stimme aus dem Projekt: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Frontend Engineer React (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
+- Senior Frappe Developer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Site Reliability Engineer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
+- Technische Redakteurin oder Technischer Redakteur (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
+- Karriere: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
+- Was wir bieten: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
+- So läuft die Bewerbung: bölüm `process`. Dosya: `src/content/pages/careers.yaml`
+- Wer wir sind: bölüm `story`. Dosya: `src/content/pages/company.yaml`
+- Das Team in Zahlen: bölüm `numbers`. Dosya: `src/content/pages/company.yaml`
+- Leitung: bölüm `team`. Dosya: `src/content/pages/company.yaml`
+- Standorte: bölüm `offices`. Dosya: `src/content/pages/company.yaml`
+- Meilensteine: bölüm `milestones`. Dosya: `src/content/pages/company.yaml`
+- Wobei können wir helfen?: bölüm `intents`. Dosya: `src/content/pages/contact.yaml`
+- Kontaktdaten: bölüm `details`. Dosya: `src/content/pages/contact.yaml`
+- Kundengeschichten: kaydın tamamı. Dosya: `src/content/pages/customers.yaml`
+- Teams, die mit {{product}} planen: bölüm `logos`. Dosya: `src/content/pages/customers.yaml`
+- Auftragsverarbeitungsvertrag: kaydın tamamı. Dosya: `src/content/pages/data_processing.yaml`
+- Gegenstand und Dauer: bölüm `subject`. Dosya: `src/content/pages/data_processing.yaml`
+- Pflichten des Auftragsverarbeiters: bölüm `duties`. Dosya: `src/content/pages/data_processing.yaml`
+- Technische und organisatorische Maßnahmen: bölüm `measures`. Dosya: `src/content/pages/data_processing.yaml`
+- Vertrag anfordern: bölüm `request`. Dosya: `src/content/pages/data_processing.yaml`
+- Unternehmensführung: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
+- Gremien: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
+- Richtlinien: bölüm `policies`. Dosya: `src/content/pages/governance.yaml`
+- Teams, die mit {{product}} planen: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
+- {{product}} in Zahlen: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
+- Stimmen aus der Pilotphase: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
+- Impressum: kaydın tamamı. Dosya: `src/content/pages/impressum.yaml`
+- Anbieter: bölüm `provider`. Dosya: `src/content/pages/impressum.yaml`
+- Register und Steuern: bölüm `register`. Dosya: `src/content/pages/impressum.yaml`
+- Vertreten durch: bölüm `responsible`. Dosya: `src/content/pages/impressum.yaml`
+- Investor Relations: kaydın tamamı. Dosya: `src/content/pages/investors.yaml`
+- Kennzahlen: bölüm `highlights`. Dosya: `src/content/pages/investors.yaml`
+- Strategie: bölüm `story`. Dosya: `src/content/pages/investors.yaml`
+- Kontakt für Investoren: bölüm `contact`. Dosya: `src/content/pages/investors.yaml`
+- Neuigkeiten: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
+- Partner werden: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
+- Partnerstufen: bölüm `tiers`. Dosya: `src/content/pages/partners.yaml`
+- Arten der Partnerschaft: bölüm `types`. Dosya: `src/content/pages/partners.yaml`
+- So werden Sie Partner: bölüm `steps`. Dosya: `src/content/pages/partners.yaml`
+- Verantwortliche Stelle: bölüm `controller`. Dosya: `src/content/pages/privacy.yaml`
+- Unsere Verantwortung: kaydın tamamı. Dosya: `src/content/pages/responsibility.yaml`
+- Handlungsfelder: bölüm `areas`. Dosya: `src/content/pages/responsibility.yaml`
+- Ergebnisse im letzten Jahr: bölüm `figures`. Dosya: `src/content/pages/responsibility.yaml`
+- Bericht: bölüm `report`. Dosya: `src/content/pages/responsibility.yaml`
+- Dienstleistungen: kaydın tamamı. Dosya: `src/content/pages/services.yaml`
+- So arbeiten wir zusammen: bölüm `how`. Dosya: `src/content/pages/services.yaml`
+- Hinweisgebersystem: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
+- So läuft eine Meldung ab: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
+- Ihr Schutz: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
+- Unterauftragsverarbeiter: kaydın tamamı. Dosya: `src/content/pages/subprocessors.yaml`
+- Aktuelle Liste: bölüm `list`. Dosya: `src/content/pages/subprocessors.yaml`
+- Änderungen: bölüm `changes`. Dosya: `src/content/pages/subprocessors.yaml`
+- Lieferanten: kaydın tamamı. Dosya: `src/content/pages/suppliers.yaml`
+- Aufnahme in vier Schritten: bölüm `steps`. Dosya: `src/content/pages/suppliers.yaml`
+- Was wir erwarten: bölüm `requirements`. Dosya: `src/content/pages/suppliers.yaml`
+- Support-Stufen: bölüm `levels`. Dosya: `src/content/pages/support.yaml`
+- Häufige Fragen: bölüm `faq`. Dosya: `src/content/pages/support.yaml`
+- Vertragspartner für den Dienst: bölüm `service`. Dosya: `src/content/pages/terms.yaml`
+- Verfügbarkeit und Kontinuität: bölüm `continuity`. Dosya: `src/content/pages/trust.yaml`
+- Zertifikate und Prüfungen: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
+- {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
+- Tarife: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- Vortrag auf der Musterkonferenz 2026: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
+- Entwurf: Erste Version veröffentlicht (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
+- {{app}} startet in die Pilotphase: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
+- Partnerprogramm startet mit drei Stufen: kaydın tamamı. Dosya: `src/content/resources/news-partner-programme.yaml`
+- Trust Center ist online: kaydın tamamı. Dosya: `src/content/resources/news-trust-centre.yaml`
+- Webinar: Mandanten sicher trennen mit Press: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
+- Entwicklung von Fachanwendungen: kaydın tamamı. Dosya: `src/content/services/app-development.yaml`
+- Einführung und Migration: kaydın tamamı. Dosya: `src/content/services/implementation.yaml`
+- Betrieb und Wartung: kaydın tamamı. Dosya: `src/content/services/managed-operations.yaml`
+- Schulungen und Workshops: kaydın tamamı. Dosya: `src/content/services/training.yaml`
+- Personalwesen: kaydın tamamı. Dosya: `src/content/solutions/hr-software.yaml`
+- Handel und E-Commerce: kaydın tamamı. Dosya: `src/content/solutions/retail-ecommerce.yaml`
+
+## İngilizce (en-GB)
+
+- Şirket bilgileri (legal_company_name, registered_address, registration_number): site ayarı. Dosya: `src/site.config.mjs`
+- One inspection app for 40 clients: kaydın tamamı. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- The challenge: bölüm `challenge`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- The approach: bölüm `approach`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Results: bölüm `results`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- In their words: bölüm `quote`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Existing sign-in connected in one afternoon: kaydın tamamı. Dosya: `src/content/customer_stories/brightwell.yaml`
+- The challenge: bölüm `challenge`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- The approach: bölüm `approach`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Results: bölüm `results`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- In their words: bölüm `quote`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Leave requests digital in three weeks: kaydın tamamı. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- The challenge: bölüm `challenge`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- The approach: bölüm `approach`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Results: bölüm `results`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- In their words: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Frontend Engineer, React: kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
+- Senior Frappe Developer: kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Site Reliability Engineer: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
+- Technical Writer: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
+- Careers: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
+- What we offer: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
+- How the application works: bölüm `process`. Dosya: `src/content/pages/careers.yaml`
+- Who we are: bölüm `story`. Dosya: `src/content/pages/company.yaml`
+- The team in numbers: bölüm `numbers`. Dosya: `src/content/pages/company.yaml`
+- Leadership: bölüm `team`. Dosya: `src/content/pages/company.yaml`
+- Offices: bölüm `offices`. Dosya: `src/content/pages/company.yaml`
+- Milestones: bölüm `milestones`. Dosya: `src/content/pages/company.yaml`
+- How can we help?: bölüm `intents`. Dosya: `src/content/pages/contact.yaml`
+- Contact details: bölüm `details`. Dosya: `src/content/pages/contact.yaml`
+- Customer stories: kaydın tamamı. Dosya: `src/content/pages/customers.yaml`
+- Teams planning with {{product}}: bölüm `logos`. Dosya: `src/content/pages/customers.yaml`
+- Data processing agreement: kaydın tamamı. Dosya: `src/content/pages/data_processing.yaml`
+- Subject and duration: bölüm `subject`. Dosya: `src/content/pages/data_processing.yaml`
+- Duties of the processor: bölüm `duties`. Dosya: `src/content/pages/data_processing.yaml`
+- Technical and organisational measures: bölüm `measures`. Dosya: `src/content/pages/data_processing.yaml`
+- Request the agreement: bölüm `request`. Dosya: `src/content/pages/data_processing.yaml`
+- Corporate governance: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
+- Bodies: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
+- Policies: bölüm `policies`. Dosya: `src/content/pages/governance.yaml`
+- Teams planning with {{product}}: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
+- {{product}} in numbers: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
+- Voices from the pilot: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
+- Legal notice: kaydın tamamı. Dosya: `src/content/pages/impressum.yaml`
+- Provider: bölüm `provider`. Dosya: `src/content/pages/impressum.yaml`
+- Register and tax: bölüm `register`. Dosya: `src/content/pages/impressum.yaml`
+- Represented by: bölüm `responsible`. Dosya: `src/content/pages/impressum.yaml`
+- Investor relations: kaydın tamamı. Dosya: `src/content/pages/investors.yaml`
+- Key figures: bölüm `highlights`. Dosya: `src/content/pages/investors.yaml`
+- Strategy: bölüm `story`. Dosya: `src/content/pages/investors.yaml`
+- Investor contact: bölüm `contact`. Dosya: `src/content/pages/investors.yaml`
+- News: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
+- Partner with us: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
+- Partner tiers: bölüm `tiers`. Dosya: `src/content/pages/partners.yaml`
+- Types of partnership: bölüm `types`. Dosya: `src/content/pages/partners.yaml`
+- How to become a partner: bölüm `steps`. Dosya: `src/content/pages/partners.yaml`
+- Controller: bölüm `controller`. Dosya: `src/content/pages/privacy.yaml`
+- Our responsibility: kaydın tamamı. Dosya: `src/content/pages/responsibility.yaml`
+- Areas of action: bölüm `areas`. Dosya: `src/content/pages/responsibility.yaml`
+- Results in the last year: bölüm `figures`. Dosya: `src/content/pages/responsibility.yaml`
+- Report: bölüm `report`. Dosya: `src/content/pages/responsibility.yaml`
+- Services: kaydın tamamı. Dosya: `src/content/pages/services.yaml`
+- How we work together: bölüm `how`. Dosya: `src/content/pages/services.yaml`
+- Speak up: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
+- How a report is handled: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
+- Your protection: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
+- Sub-processors: kaydın tamamı. Dosya: `src/content/pages/subprocessors.yaml`
+- Current list: bölüm `list`. Dosya: `src/content/pages/subprocessors.yaml`
+- Changes: bölüm `changes`. Dosya: `src/content/pages/subprocessors.yaml`
+- Suppliers: kaydın tamamı. Dosya: `src/content/pages/suppliers.yaml`
+- Onboarding in four steps: bölüm `steps`. Dosya: `src/content/pages/suppliers.yaml`
+- What we expect: bölüm `requirements`. Dosya: `src/content/pages/suppliers.yaml`
+- Support levels: bölüm `levels`. Dosya: `src/content/pages/support.yaml`
+- Frequently asked questions: bölüm `faq`. Dosya: `src/content/pages/support.yaml`
+- Contracting party for the service: bölüm `service`. Dosya: `src/content/pages/terms.yaml`
+- Availability and continuity: bölüm `continuity`. Dosya: `src/content/pages/trust.yaml`
+- Certificates and audits: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
+- {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
+- Plans: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- Talk at Sample Conference 2026: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
+- Draft: first release published (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
+- {{app}} enters its pilot phase: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
+- Partner programme launches with three tiers: kaydın tamamı. Dosya: `src/content/resources/news-partner-programme.yaml`
+- The trust centre is online: kaydın tamamı. Dosya: `src/content/resources/news-trust-centre.yaml`
+- Webinar: separating tenants safely with Press: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
+- Business application development: kaydın tamamı. Dosya: `src/content/services/app-development.yaml`
+- Implementation and migration: kaydın tamamı. Dosya: `src/content/services/implementation.yaml`
+- Managed operations: kaydın tamamı. Dosya: `src/content/services/managed-operations.yaml`
+- Training and workshops: kaydın tamamı. Dosya: `src/content/services/training.yaml`
+- Human resources: kaydın tamamı. Dosya: `src/content/solutions/hr-software.yaml`
+- Retail and e-commerce: kaydın tamamı. Dosya: `src/content/solutions/retail-ecommerce.yaml`
+
+## Türkçe (tr-TR)
+
+- Şirket bilgileri (legal_company_name, registered_address, registration_number): site ayarı. Dosya: `src/site.config.mjs`
+- 40 müşteri için tek bir denetim uygulaması: kaydın tamamı. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Başlangıçtaki durum: bölüm `challenge`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- İzlenen yol: bölüm `approach`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Sonuçlar: bölüm `results`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Projeden bir görüş: bölüm `quote`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Var olan giriş bir öğleden sonra bağlandı: kaydın tamamı. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Başlangıçtaki durum: bölüm `challenge`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- İzlenen yol: bölüm `approach`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Sonuçlar: bölüm `results`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Projeden bir görüş: bölüm `quote`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- İzin talepleri üç haftada dijital: kaydın tamamı. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Başlangıçtaki durum: bölüm `challenge`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- İzlenen yol: bölüm `approach`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Sonuçlar: bölüm `results`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Projeden bir görüş: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Ön Yüz Mühendisi, React: kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
+- Kıdemli Frappe Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Site Güvenilirlik Mühendisi: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
+- Teknik Yazar: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
+- Kariyer: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
+- Neler sunuyoruz?: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
+- Başvuru nasıl ilerler?: bölüm `process`. Dosya: `src/content/pages/careers.yaml`
+- Biz kimiz?: bölüm `story`. Dosya: `src/content/pages/company.yaml`
+- Rakamlarla ekip: bölüm `numbers`. Dosya: `src/content/pages/company.yaml`
+- Yönetim: bölüm `team`. Dosya: `src/content/pages/company.yaml`
+- Ofisler: bölüm `offices`. Dosya: `src/content/pages/company.yaml`
+- Önemli adımlar: bölüm `milestones`. Dosya: `src/content/pages/company.yaml`
+- Size nasıl yardım edebiliriz?: bölüm `intents`. Dosya: `src/content/pages/contact.yaml`
+- İletişim bilgileri: bölüm `details`. Dosya: `src/content/pages/contact.yaml`
+- Müşteri hikâyeleri: kaydın tamamı. Dosya: `src/content/pages/customers.yaml`
+- {{product}} ile plan yapan ekipler: bölüm `logos`. Dosya: `src/content/pages/customers.yaml`
+- Veri işleme sözleşmesi: kaydın tamamı. Dosya: `src/content/pages/data_processing.yaml`
+- Konu ve süre: bölüm `subject`. Dosya: `src/content/pages/data_processing.yaml`
+- Veri işleyenin görevleri: bölüm `duties`. Dosya: `src/content/pages/data_processing.yaml`
+- Teknik ve idari önlemler: bölüm `measures`. Dosya: `src/content/pages/data_processing.yaml`
+- Sözleşmeyi isteyin: bölüm `request`. Dosya: `src/content/pages/data_processing.yaml`
+- Kurumsal yönetim: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
+- Kurullar: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
+- Politikalar: bölüm `policies`. Dosya: `src/content/pages/governance.yaml`
+- {{product}} ile plan yapan ekipler: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
+- Rakamlarla {{product}}: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
+- Pilot çalışmadan görüşler: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
+- Künye: kaydın tamamı. Dosya: `src/content/pages/impressum.yaml`
+- Sağlayıcı: bölüm `provider`. Dosya: `src/content/pages/impressum.yaml`
+- Sicil ve vergi bilgileri: bölüm `register`. Dosya: `src/content/pages/impressum.yaml`
+- Temsil eden: bölüm `responsible`. Dosya: `src/content/pages/impressum.yaml`
+- Yatırımcı ilişkileri: kaydın tamamı. Dosya: `src/content/pages/investors.yaml`
+- Temel rakamlar: bölüm `highlights`. Dosya: `src/content/pages/investors.yaml`
+- Strateji: bölüm `story`. Dosya: `src/content/pages/investors.yaml`
+- Yatırımcı iletişimi: bölüm `contact`. Dosya: `src/content/pages/investors.yaml`
+- Haberler: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
+- İş ortaklığı: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
+- Ortaklık düzeyleri: bölüm `tiers`. Dosya: `src/content/pages/partners.yaml`
+- Ortaklık türleri: bölüm `types`. Dosya: `src/content/pages/partners.yaml`
+- Nasıl ortak olursunuz?: bölüm `steps`. Dosya: `src/content/pages/partners.yaml`
+- Veri sorumlusu: bölüm `controller`. Dosya: `src/content/pages/privacy.yaml`
+- Sorumluluklarımız: kaydın tamamı. Dosya: `src/content/pages/responsibility.yaml`
+- Çalışma alanları: bölüm `areas`. Dosya: `src/content/pages/responsibility.yaml`
+- Geçen yılın sonuçları: bölüm `figures`. Dosya: `src/content/pages/responsibility.yaml`
+- Rapor: bölüm `report`. Dosya: `src/content/pages/responsibility.yaml`
+- Hizmetler: kaydın tamamı. Dosya: `src/content/pages/services.yaml`
+- Birlikte nasıl çalışırız?: bölüm `how`. Dosya: `src/content/pages/services.yaml`
+- Etik bildirim: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
+- Bildirim nasıl ilerler?: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
+- Sizi nasıl koruruz?: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
+- Alt veri işleyenler: kaydın tamamı. Dosya: `src/content/pages/subprocessors.yaml`
+- Güncel liste: bölüm `list`. Dosya: `src/content/pages/subprocessors.yaml`
+- Değişiklikler: bölüm `changes`. Dosya: `src/content/pages/subprocessors.yaml`
+- Tedarikçiler: kaydın tamamı. Dosya: `src/content/pages/suppliers.yaml`
+- Dört adımda kabul: bölüm `steps`. Dosya: `src/content/pages/suppliers.yaml`
+- Beklentilerimiz: bölüm `requirements`. Dosya: `src/content/pages/suppliers.yaml`
+- Destek düzeyleri: bölüm `levels`. Dosya: `src/content/pages/support.yaml`
+- Sık sorulan sorular: bölüm `faq`. Dosya: `src/content/pages/support.yaml`
+- Hizmetin sözleşme tarafı: bölüm `service`. Dosya: `src/content/pages/terms.yaml`
+- Hizmetin sürekliliği: bölüm `continuity`. Dosya: `src/content/pages/trust.yaml`
+- Sertifikalar ve denetimler: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
+- {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
+- Planlar: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- Örnek Konferans 2026 konuşması: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
+- Taslak: ilk sürüm yayımlandı (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
+- {{app}} pilot döneme başladı: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
+- Ortaklık programı üç düzeyle başladı: kaydın tamamı. Dosya: `src/content/resources/news-partner-programme.yaml`
+- Güven merkezi yayında: kaydın tamamı. Dosya: `src/content/resources/news-trust-centre.yaml`
+- Webinar: Press ile kiracıları güvenle ayırmak: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
+- İş uygulaması geliştirme: kaydın tamamı. Dosya: `src/content/services/app-development.yaml`
+- Kurulum ve taşıma: kaydın tamamı. Dosya: `src/content/services/implementation.yaml`
+- İşletim ve bakım: kaydın tamamı. Dosya: `src/content/services/managed-operations.yaml`
+- Eğitimler ve çalıştaylar: kaydın tamamı. Dosya: `src/content/services/training.yaml`
+- İnsan kaynakları: kaydın tamamı. Dosya: `src/content/solutions/hr-software.yaml`
+- Perakende ve e-ticaret: kaydın tamamı. Dosya: `src/content/solutions/retail-ecommerce.yaml`
