@@ -1,0 +1,311 @@
+id: company
+type: page
+owner: site-team
+sections:
+  - { id: story, type: prose, demo: true }
+  - id: approach
+    type: features
+    band: true
+    items:
+      - { id: approach-open, icon: code }
+      - { id: approach-tests, icon: check }
+      - { id: approach-languages, icon: globe }
+      - { id: approach-approval, icon: spark }
+  - id: numbers
+    type: stats
+    demo: true
+    items:
+      - { id: num-people, value: 24 }
+      - { id: num-offices, value: 3 }
+      - { id: num-languages, value: 3 }
+      - { id: num-repos, value: 5 }
+  - id: team
+    type: team
+    demo: true
+    band: true
+    items:
+      - { id: team-ceo, name: Lena Hartmann }
+      - { id: team-cto, name: Emre Yıldız }
+      - { id: team-product, name: Oliver Pemberton }
+      - { id: team-design, name: Selin Aydın }
+      - { id: team-success, name: Jonas Weidner }
+      - { id: team-security, name: Charlotte Byrne }
+  - id: offices
+    type: offices
+    demo: true
+    items:
+      - { id: office-berlin, address: "Musterstraße 1, 10115 Berlin, Deutschland" }
+      - { id: office-istanbul, address: "Örnek Caddesi 1, 34000 İstanbul, Türkiye" }
+      - { id: office-london, address: "1 Example Street, London EC1A 1AA, United Kingdom" }
+  - id: milestones
+    type: milestones
+    demo: true
+    band: true
+    items:
+      - { id: ms-start, date: "2026-03-02" }
+      - { id: ms-identity, date: "2026-11-24" }
+      - { id: ms-ai, date: "2026-11-25" }
+      - { id: ms-languages, date: "2026-11-30" }
+  - { id: cta, type: cta, target: careers }
+translations:
+  de-DE:
+    status: published
+    title: Über uns
+    summary: Wir bauen ein offenes Fundament für SaaS-Produkte. Mit einem Team in drei Ländern und Code, den jeder lesen kann.
+    texts:
+      story:
+        title: Wer wir sind
+        md: |
+          Hinter {{product}} steht ein Team aus Entwicklung, Design und Betrieb. Wir haben selbst SaaS-Produkte gebaut und dabei immer wieder dieselben Grundlagen neu geschrieben: Mandanten, Anmeldung, Berechtigungen, Abrechnung.
+
+          Mit {{product}} schreiben wir diese Grundlagen ein einziges Mal, offen und geprüft. Unsere erste eigene Anwendung ist {{app}}, eine Personalanwendung für Unternehmen in der Türkei und in Europa.
+      approach:
+        title: Wie wir arbeiten
+        text: Vier Grundsätze bestimmen unsere tägliche Arbeit.
+      approach-open:
+        title: "Offen"
+        text: "Der Code steht unter der MIT-Lizenz. Entscheidungen und Anforderungen sind öffentlich nachlesbar."
+      approach-tests:
+        title: "Erst der Test"
+        text: "Jede neue Funktion beginnt mit einem Test, der zunächst fehlschlägt. Erst dann folgt der Code."
+      approach-languages:
+        title: "Drei Sprachen"
+        text: "Deutsch, Englisch und Türkisch sind von Anfang an gleichwertig."
+      approach-approval:
+        title: "Menschen entscheiden"
+        text: "Die KI macht Vorschläge. Freigeben darf nur ein Mensch."
+      numbers:
+        title: Das Team in Zahlen
+      num-people:
+        title: "Personen im Team"
+      num-offices:
+        title: "Standorte"
+      num-languages:
+        title: "Arbeitssprachen"
+      num-repos:
+        title: "öffentliche Repositories"
+      team:
+        title: Leitung
+        text: Die Menschen, die {{product}} verantworten.
+      team-ceo:
+        title: "Geschäftsführerin"
+        text: "Verantwortet Strategie und Partnerschaften. Zuvor zehn Jahre im Aufbau von B2B-Software."
+      team-cto:
+        title: "Technischer Leiter"
+        text: "Verantwortet Architektur und Plattform. Arbeitet seit vielen Jahren mit Frappe."
+      team-product:
+        title: "Leiter Produkt"
+        text: "Übersetzt Kundenbedürfnisse in Anforderungen und Prioritäten."
+      team-design:
+        title: "Leiterin Design"
+        text: "Verantwortet Oberfläche, Barrierefreiheit und das Designsystem."
+      team-success:
+        title: "Leiter Kundenerfolg"
+        text: "Begleitet Kunden von der Einführung bis zum Betrieb."
+      team-security:
+        title: "Leiterin Informationssicherheit"
+        text: "Verantwortet Sicherheitsprozesse, Prüfungen und Notfallpläne."
+      offices:
+        title: Standorte
+        text: Wir arbeiten verteilt und treffen uns an drei Orten.
+      office-berlin:
+        title: "Berlin"
+        text: "Hauptsitz. Vertrieb, Produkt und Kundenerfolg."
+      office-istanbul:
+        title: "Istanbul"
+        text: "Entwicklung und Betrieb. Nähe zu unseren Kunden in der Türkei."
+      office-london:
+        title: "London"
+        text: "Partnerschaften und Kunden in Großbritannien und Irland."
+      milestones:
+        title: Meilensteine
+      ms-start:
+        title: "Projektstart"
+        text: "Das Team beginnt mit der Arbeit am gemeinsamen Fundament."
+      ms-identity:
+        title: "Identitätsabgleich fertig"
+        text: "Ereignisse aus Keycloak werden mit Press und Frappe abgeglichen. Code und Tests sind fertig."
+      ms-ai:
+        title: "Anbindung von KI-Anbietern fertig"
+        text: "KI-Anbieter werden per Formular angebunden. Der Schlüssel wird verschlüsselt gespeichert."
+      ms-languages:
+        title: "Drei Sprachen für die Websites"
+        text: "Die Websites erscheinen zuerst auf Deutsch, dann auf Englisch und Türkisch."
+      cta:
+        title: Arbeiten Sie mit uns
+        md: Wir suchen Menschen, die offene Software lieben. Sehen Sie sich unsere offenen Stellen an.
+        button: Offene Stellen ansehen
+  en-GB:
+    status: published
+    title: About us
+    summary: We build an open foundation for SaaS products. With a team in three countries and code that anyone can read.
+    texts:
+      story:
+        title: Who we are
+        md: |
+          Behind {{product}} is a team of engineers, designers and operators. We have built SaaS products ourselves and kept rewriting the same foundations: tenants, sign-in, permissions, billing.
+
+          With {{product}} we write these foundations once, openly and tested. Our first own application is {{app}}, an HR application for companies in Turkey and Europe.
+      approach:
+        title: How we work
+        text: Four principles shape our daily work.
+      approach-open:
+        title: "Open"
+        text: "The code is released under the MIT licence. Decisions and requirements can be read in public."
+      approach-tests:
+        title: "Test first"
+        text: "Every new feature starts with a test that fails at first. The code follows."
+      approach-languages:
+        title: "Three languages"
+        text: "German, English and Turkish are equal from the start."
+      approach-approval:
+        title: "People decide"
+        text: "The AI makes suggestions. Only a person may approve."
+      numbers:
+        title: The team in numbers
+      num-people:
+        title: "people in the team"
+      num-offices:
+        title: "offices"
+      num-languages:
+        title: "working languages"
+      num-repos:
+        title: "public repositories"
+      team:
+        title: Leadership
+        text: The people responsible for {{product}}.
+      team-ceo:
+        title: "Chief Executive Officer"
+        text: "Leads strategy and partnerships. Previously ten years building B2B software."
+      team-cto:
+        title: "Chief Technology Officer"
+        text: "Leads architecture and the platform. Has worked with Frappe for many years."
+      team-product:
+        title: "Head of Product"
+        text: "Turns customer needs into requirements and priorities."
+      team-design:
+        title: "Head of Design"
+        text: "Leads the interface, accessibility and the design system."
+      team-success:
+        title: "Head of Customer Success"
+        text: "Supports customers from roll-out to daily operation."
+      team-security:
+        title: "Head of Information Security"
+        text: "Leads security processes, audits and incident plans."
+      offices:
+        title: Offices
+        text: We work remotely and meet in three places.
+      office-berlin:
+        title: "Berlin"
+        text: "Head office. Sales, product and customer success."
+      office-istanbul:
+        title: "Istanbul"
+        text: "Engineering and operations. Close to our customers in Turkey."
+      office-london:
+        title: "London"
+        text: "Partnerships and customers in the UK and Ireland."
+      milestones:
+        title: Milestones
+      ms-start:
+        title: "Project start"
+        text: "The team starts work on the shared foundation."
+      ms-identity:
+        title: "Identity sync done"
+        text: "Keycloak events are synchronised with Press and Frappe. Code and tests are done."
+      ms-ai:
+        title: "AI provider connection done"
+        text: "AI providers are connected through a form. The key is stored encrypted."
+      ms-languages:
+        title: "Three languages for the websites"
+        text: "The websites appear in German first, then in English and Turkish."
+      cta:
+        title: Work with us
+        md: We are looking for people who love open software. Have a look at our open positions.
+        button: View open positions
+  tr-TR:
+    status: published
+    title: Hakkımızda
+    summary: SaaS ürünleri için açık bir çekirdek yazıyoruz. Üç ülkedeki ekibimizle ve herkesin okuyabileceği kodla çalışıyoruz.
+    texts:
+      story:
+        title: Biz kimiz?
+        md: |
+          {{product}} ürününün arkasında yazılım, tasarım ve işletim ekibi var. Biz de SaaS ürünleri yazdık. Her üründe aynı temel parçaları yeniden yazdık. Bu parçalar kiracılar, giriş, yetki ve faturalamadır.
+
+          {{product}} ile bu parçaları bir kez yazıyoruz. Kod açık ve testli. İlk uygulamamız {{app}}. {{app}}, Türkiye ve Avrupa'daki şirketler için bir insan kaynakları uygulamasıdır.
+      approach:
+        title: Nasıl çalışırız?
+        text: Günlük işimizi dört ilke belirler.
+      approach-open:
+        title: "Açık"
+        text: "Kod MIT lisanslıdır. Kararları ve gereksinimleri herkes okuyabilir."
+      approach-tests:
+        title: "Önce test"
+        text: "Her yeni yetenek önce başarısız olan bir testle başlar. Kod testten sonra yazılır."
+      approach-languages:
+        title: "Üç dil"
+        text: "Almanca, İngilizce ve Türkçe baştan eşit tutulur."
+      approach-approval:
+        title: "Kararı insan verir"
+        text: "AI öneri yapar. Onayı yalnız bir kişi verir."
+      numbers:
+        title: Rakamlarla ekip
+      num-people:
+        title: "kişilik ekip"
+      num-offices:
+        title: "ofis"
+      num-languages:
+        title: "çalışma dili"
+      num-repos:
+        title: "herkese açık depo"
+      team:
+        title: Yönetim
+        text: "{{product}} ürününden sorumlu kişiler."
+      team-ceo:
+        title: "Genel Müdür"
+        text: "Strateji ve iş ortaklıklarından sorumludur. Daha önce on yıl B2B yazılım işinde çalıştı."
+      team-cto:
+        title: "Teknoloji Direktörü"
+        text: "Mimari ve platformdan sorumludur. Uzun yıllardır Frappe ile çalışır."
+      team-product:
+        title: "Ürün Direktörü"
+        text: "Müşteri ihtiyaçlarını gereksinimlere ve önceliklere dönüştürür."
+      team-design:
+        title: "Tasarım Direktörü"
+        text: "Arayüzden, erişilebilirlikten ve tasarım sisteminden sorumludur."
+      team-success:
+        title: "Müşteri Başarısı Direktörü"
+        text: "Müşterilere kurulumdan günlük kullanıma kadar eşlik eder."
+      team-security:
+        title: "Bilgi Güvenliği Direktörü"
+        text: "Güvenlik süreçlerinden, denetimlerden ve acil durum planlarından sorumludur."
+      offices:
+        title: Ofisler
+        text: Uzaktan çalışırız. Üç şehirde buluşuruz.
+      office-berlin:
+        title: "Berlin"
+        text: "Merkez ofis. Satış, ürün ve müşteri başarısı ekipleri burada."
+      office-istanbul:
+        title: "İstanbul"
+        text: "Yazılım ve işletim ekipleri burada. Türkiye'deki müşterilerimize yakınız."
+      office-london:
+        title: "Londra"
+        text: "Birleşik Krallık ve İrlanda'daki ortaklar ve müşteriler."
+      milestones:
+        title: Önemli adımlar
+      ms-start:
+        title: "Projenin başlangıcı"
+        text: "Ekip ortak çekirdek üzerinde çalışmaya başladı."
+      ms-identity:
+        title: "Kimlik eşitleme tamamlandı"
+        text: "Keycloak olayları Press ve Frappe ile eşitlenir. Kod ve testler bitti."
+      ms-ai:
+        title: "AI sağlayıcı bağlantısı tamamlandı"
+        text: "AI sağlayıcısı bir formla bağlanır. Anahtar şifreli saklanır."
+      ms-languages:
+        title: "Siteler için üç dil"
+        text: "Siteler önce Almanca, sonra İngilizce ve Türkçe yayımlanır."
+      cta:
+        title: Bizimle çalışın
+        md: Açık yazılımı seven kişileri arıyoruz. Açık pozisyonlarımıza göz atın.
+        button: Açık pozisyonları görün

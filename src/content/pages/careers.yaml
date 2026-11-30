@@ -1,0 +1,132 @@
+id: careers
+type: page
+owner: site-team
+demo: true
+sections:
+  - { id: list, type: collection, source: jobs, count: true }
+  - id: benefits
+    type: features
+    demo: true
+    band: true
+    items:
+      - { id: ben-remote, icon: globe }
+      - { id: ben-open, icon: code }
+      - { id: ben-learning, icon: spark }
+      - { id: ben-time, icon: check }
+  - id: process
+    type: steps
+    demo: true
+    items:
+      - { id: proc-apply }
+      - { id: proc-call }
+      - { id: proc-task }
+      - { id: proc-offer }
+translations:
+  de-DE:
+    status: published
+    title: Karriere
+    summary: Bauen Sie mit uns ein offenes Fundament für SaaS-Produkte. Remote, in Berlin, Istanbul oder London.
+    texts:
+      list:
+        title: "Offene Stellen"
+      benefits:
+        title: "Was wir bieten"
+      ben-remote:
+        title: "Ortsunabhängig"
+        text: "Arbeiten Sie von zu Hause oder in einem unserer drei Büros."
+      ben-open:
+        title: "Open Source im Alltag"
+        text: "Ihr Code ist öffentlich. Sie dürfen ihn in Ihrem Lebenslauf zeigen."
+      ben-learning:
+        title: "Lernbudget"
+        text: "1.500 € pro Jahr für Kurse, Bücher und Konferenzen."
+      ben-time:
+        title: "Planbare Zeiten"
+        text: "Kernzeit von 10 bis 15 Uhr. Der Rest ist flexibel."
+      process:
+        title: "So läuft die Bewerbung"
+        text: "Vier Schritte, meist in drei Wochen abgeschlossen."
+      proc-apply:
+        title: "Bewerbung"
+        text: "Ein paar Zeilen über Sie genügen. Ein Lebenslauf ist kein Muss."
+      proc-call:
+        title: "Kennenlernen"
+        text: "Ein Gespräch von 30 Minuten mit der Teamleitung."
+      proc-task:
+        title: "Praxisaufgabe"
+        text: "Eine kleine bezahlte Aufgabe aus unserem Alltag."
+      proc-offer:
+        title: "Angebot"
+        text: "Wir melden uns innerhalb einer Woche mit einer Entscheidung."
+  en-GB:
+    status: published
+    title: Careers
+    summary: Build an open foundation for SaaS products with us. Remote, in Berlin, Istanbul or London.
+    texts:
+      list:
+        title: "Open positions"
+      benefits:
+        title: "What we offer"
+      ben-remote:
+        title: "Work from anywhere"
+        text: "Work from home or in one of our three offices."
+      ben-open:
+        title: "Open source every day"
+        text: "Your code is public. You may show it in your CV."
+      ben-learning:
+        title: "Learning budget"
+        text: "€1,500 per year for courses, books and conferences."
+      ben-time:
+        title: "Predictable hours"
+        text: "Core hours from 10:00 to 15:00. The rest is flexible."
+      process:
+        title: "How the application works"
+        text: "Four steps, usually finished within three weeks."
+      proc-apply:
+        title: "Application"
+        text: "A few lines about you are enough. A CV is not required."
+      proc-call:
+        title: "First conversation"
+        text: "A 30-minute conversation with the team lead."
+      proc-task:
+        title: "Practical task"
+        text: "A small paid task from our daily work."
+      proc-offer:
+        title: "Offer"
+        text: "We come back with a decision within one week."
+  tr-TR:
+    status: published
+    title: Kariyer
+    summary: SaaS ürünleri için açık bir çekirdeği bizimle birlikte yazın. Uzaktan, Berlin'de, İstanbul'da veya Londra'da.
+    texts:
+      list:
+        title: "Açık pozisyonlar"
+      benefits:
+        title: "Neler sunuyoruz?"
+      ben-remote:
+        title: "Her yerden çalışma"
+        text: "Evden veya üç ofisimizden birinden çalışabilirsiniz."
+      ben-open:
+        title: "Her gün açık kaynak"
+        text: "Yazdığınız kod herkese açıktır. Kodu özgeçmişinizde gösterebilirsiniz."
+      ben-learning:
+        title: "Eğitim bütçesi"
+        text: "Kurs, kitap ve konferanslar için yılda 1.500 €."
+      ben-time:
+        title: "Belli çalışma saatleri"
+        text: "Ortak çalışma saatleri 10.00 ile 15.00 arasıdır. Diğer saatler esnektir."
+      process:
+        title: "Başvuru nasıl ilerler?"
+        text: "Dört adım vardır. Süreç çoğunlukla üç haftada biter."
+      proc-apply:
+        title: "Başvuru"
+        text: "Kendinizi birkaç cümleyle anlatmanız yeterlidir. Özgeçmiş zorunlu değildir."
+      proc-call:
+        title: "Tanışma görüşmesi"
+        text: "Ekip lideriyle 30 dakikalık bir görüşme yapılır."
+      proc-task:
+        title: "Uygulama görevi"
+        text: "Günlük işimizden küçük ve ücretli bir görev verilir."
+      proc-offer:
+        title: "Teklif"
+        text: "Bir hafta içinde kararımızı bildiririz."

@@ -1,0 +1,78 @@
+id: senior-frappe-developer
+type: job
+owner: site-team
+order: 1
+demo: true
+translations:
+  de-DE:
+    status: published
+    slug: senior-frappe-entwickler
+    title: "Senior Frappe Developer (m/w/d)"
+    summary: "Sie bauen den Plattformkern und Fachanwendungen auf Frappe."
+    location: "Berlin oder remote"
+    employment: "Vollzeit, unbefristet"
+    body: |
+      ## Ihre Aufgaben
+
+      - Sie entwickeln platform_core und Fachanwendungen wie {{app}}.
+      - Sie schreiben zuerst Tests und dann den Code.
+      - Sie prüfen Pull Requests aus dem Team und der Community.
+
+      ## Ihr Profil
+
+      - Mehrere Jahre Erfahrung mit Python und Frappe oder einem ähnlichen Framework.
+      - Erfahrung mit Berechtigungen, Datenmodellen und APIs.
+      - Sie arbeiten gern öffentlich und dokumentieren sauber.
+
+      ## Unser Angebot
+
+      - Gehalt zwischen 70.000 € und 85.000 € im Jahr.
+      - Lernbudget von 1.500 € im Jahr.
+  en-GB:
+    status: published
+    slug: senior-frappe-developer
+    title: "Senior Frappe Developer"
+    summary: "You build the platform core and business applications on Frappe."
+    location: "Berlin or remote"
+    employment: "Full time, permanent"
+    body: |
+      ## Your tasks
+
+      - You develop platform_core and business applications such as {{app}}.
+      - You write the tests first, then the code.
+      - You review pull requests from the team and the community.
+
+      ## Your profile
+
+      - Several years of experience with Python and Frappe or a similar framework.
+      - Experience with permissions, data models and APIs.
+      - You enjoy working in the open and document carefully.
+
+      ## What we offer
+
+      - A salary between €70,000 and €85,000 a year.
+      - A learning budget of €1,500 a year.
+  tr-TR:
+    status: published
+    slug: kidemli-frappe-gelistirici
+    title: "Kıdemli Frappe Geliştirici"
+    summary: "Platform çekirdeğini ve iş uygulamalarını Frappe üzerinde yazarsınız."
+    location: "Berlin veya uzaktan"
+    employment: "Tam zamanlı, süresiz"
+    body: |
+      ## Görevleriniz
+
+      - platform_core ve {{app}} gibi iş uygulamalarını geliştirirsiniz.
+      - Önce testi, sonra kodu yazarsınız.
+      - Ekipten ve topluluktan gelen PR'ları incelersiniz.
+
+      ## Aradığımız özellikler
+
+      - Python ve Frappe ya da benzer bir çatıyla birkaç yıllık deneyim.
+      - Yetki, veri modeli ve API deneyimi.
+      - Açık çalışmayı seversiniz. Yaptığınız işi düzenli belgelersiniz.
+
+      ## Sunduklarımız
+
+      - Yıllık 70.000 € ile 85.000 € arasında maaş.
+      - Yılda 1.500 € eğitim bütçesi.

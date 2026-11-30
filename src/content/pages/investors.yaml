@@ -1,0 +1,94 @@
+id: investors
+type: page
+owner: site-team
+demo: true
+sections:
+  - id: highlights
+    type: stats
+    demo: true
+    items:
+      - { id: inv-arr, value: 1200000, unit: eur }
+      - { id: inv-growth, value: 85, unit: percent }
+      - { id: inv-retention, value: 112, unit: percent }
+      - { id: inv-customers, value: 120, suffix: "+" }
+  - { id: story, type: prose, demo: true, band: true }
+  - { id: contact, type: cta, target: contact, intent: general, demo: true }
+translations:
+  de-DE:
+    status: published
+    title: Investor Relations
+    summary: Kennzahlen, Strategie und Kontakt für Investorinnen und Investoren.
+    texts:
+      highlights:
+        title: "Kennzahlen"
+        text: "Stand Ende des letzten Geschäftsjahres."
+      inv-arr:
+        title: "jährlich wiederkehrender Umsatz"
+      inv-growth:
+        title: "Wachstum gegenüber dem Vorjahr"
+      inv-retention:
+        title: "Netto-Umsatzbindung"
+      inv-customers:
+        title: "Mandanten auf der Plattform"
+      story:
+        title: Strategie
+        md: |
+          Wir wachsen mit Fachanwendungen auf einem gemeinsamen Fundament. Jede neue Anwendung nutzt Mandanten, Anmeldung und Abrechnung, die es schon gibt.
+
+          Unsere Schwerpunkte sind Deutschland, die Türkei und Großbritannien. Der Code bleibt Open Source unter der MIT-Lizenz.
+      contact:
+        title: "Kontakt für Investoren"
+        md: "Schreiben Sie uns über das Kontaktformular. Wir antworten innerhalb von zwei Werktagen."
+        button: "Kontakt aufnehmen"
+  en-GB:
+    status: published
+    title: Investor relations
+    summary: Key figures, strategy and contact for investors.
+    texts:
+      highlights:
+        title: "Key figures"
+        text: "As at the end of the last financial year."
+      inv-arr:
+        title: "annual recurring revenue"
+      inv-growth:
+        title: "growth on the previous year"
+      inv-retention:
+        title: "net revenue retention"
+      inv-customers:
+        title: "tenants on the platform"
+      story:
+        title: Strategy
+        md: |
+          We grow with business applications on one shared foundation. Every new application uses the tenants, sign-in and billing that already exist.
+
+          Our focus markets are Germany, Turkey and the United Kingdom. The code stays open source under the MIT licence.
+      contact:
+        title: "Investor contact"
+        md: "Write to us through the contact form. We reply within two working days."
+        button: "Get in touch"
+  tr-TR:
+    status: published
+    title: Yatırımcı ilişkileri
+    summary: Yatırımcılar için temel rakamlar, strateji ve iletişim.
+    texts:
+      highlights:
+        title: "Temel rakamlar"
+        text: "Son mali yılın sonundaki durum."
+      inv-arr:
+        title: "yıllık tekrarlayan gelir"
+      inv-growth:
+        title: "önceki yıla göre büyüme"
+      inv-retention:
+        title: "net gelir tutma oranı"
+      inv-customers:
+        title: "platformdaki kiracı sayısı"
+      story:
+        title: Strateji
+        md: |
+          Ortak bir çekirdek üzerinde iş uygulamalarıyla büyüyoruz. Her yeni uygulama var olan kiracı, giriş ve faturalama parçalarını kullanır.
+
+          Odak pazarlarımız Almanya, Türkiye ve Birleşik Krallık'tır. Kod MIT lisansıyla açık kaynak kalır.
+      contact:
+        title: "Yatırımcı iletişimi"
+        md: "İletişim formundan bize yazın. İki iş günü içinde yanıt veririz."
+        button: "Bize yazın"

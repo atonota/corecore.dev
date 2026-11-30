@@ -1,0 +1,75 @@
+id: site-reliability-engineer
+type: job
+owner: site-team
+order: 3
+demo: true
+translations:
+  de-DE:
+    status: published
+    slug: site-reliability-engineer
+    title: "Site Reliability Engineer (m/w/d)"
+    summary: "Sie betreiben die Plattform bei Hetzner und machen sie robuster."
+    location: "Berlin, Istanbul oder remote"
+    employment: "Vollzeit, unbefristet"
+    body: |
+      ## Ihre Aufgaben
+
+      - Sie betreiben die Umgebungen alpha, beta, rc und production.
+      - Sie automatisieren Sicherungen, Updates und Überwachung.
+      - Sie leiten die Aufarbeitung von Störungen.
+
+      ## Ihr Profil
+
+      - Erfahrung mit Linux, Containern und Infrastruktur als Code.
+      - Ruhe in Störungen und Freude an sauberen Abläufen.
+
+      ## Unser Angebot
+
+      - Gehalt zwischen 65.000 € und 80.000 € im Jahr.
+      - Bezahlte Rufbereitschaft nach festem Plan.
+  en-GB:
+    status: published
+    slug: site-reliability-engineer
+    title: "Site Reliability Engineer"
+    summary: "You run the platform at Hetzner and make it more robust."
+    location: "Berlin, Istanbul or remote"
+    employment: "Full time, permanent"
+    body: |
+      ## Your tasks
+
+      - You run the alpha, beta, rc and production environments.
+      - You automate backups, updates and monitoring.
+      - You lead the review of incidents.
+
+      ## Your profile
+
+      - Experience with Linux, containers and infrastructure as code.
+      - Calm during incidents and a liking for clean processes.
+
+      ## What we offer
+
+      - A salary between €65,000 and €80,000 a year.
+      - Paid on-call duty on a fixed rota.
+  tr-TR:
+    status: published
+    slug: site-guvenilirlik-muhendisi
+    title: "Site Güvenilirlik Mühendisi"
+    summary: "Platformu Hetzner üzerinde çalıştırır ve daha dayanıklı hâle getirirsiniz."
+    location: "Berlin, İstanbul veya uzaktan"
+    employment: "Tam zamanlı, süresiz"
+    body: |
+      ## Görevleriniz
+
+      - alpha, beta, rc ve production ortamlarını çalıştırırsınız.
+      - Yedekleri, güncellemeleri ve izlemeyi otomatik hâle getirirsiniz.
+      - Arızaların incelenmesine öncülük edersiniz.
+
+      ## Aradığımız özellikler
+
+      - Linux, konteyner ve kod olarak altyapı deneyimi.
+      - Arıza sırasında sakin kalırsınız. Düzenli süreçleri seversiniz.
+
+      ## Sunduklarımız
+
+      - Yıllık 65.000 € ile 80.000 € arasında maaş.
+      - Belli bir plana göre ücretli nöbet.

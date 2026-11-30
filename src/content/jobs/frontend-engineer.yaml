@@ -1,0 +1,78 @@
+id: frontend-engineer
+type: job
+owner: site-team
+order: 2
+demo: true
+translations:
+  de-DE:
+    status: published
+    slug: frontend-engineer-react
+    title: "Frontend Engineer React (m/w/d)"
+    summary: "Sie entwickeln das Headless Panel mit React und Ant Design."
+    location: "Istanbul oder remote"
+    employment: "Vollzeit, unbefristet"
+    body: |
+      ## Ihre Aufgaben
+
+      - Sie bauen Listen, Formulare und Berichte aus Metadaten.
+      - Sie sorgen für Barrierefreiheit nach WCAG 2.2 AA.
+      - Sie testen Oberflächen in mehreren Browsern und Bildschirmgrößen.
+
+      ## Ihr Profil
+
+      - Erfahrung mit React und TypeScript.
+      - Gefühl für klare Oberflächen in mehreren Sprachen.
+      - Erfahrung mit automatischen Tests im Browser.
+
+      ## Unser Angebot
+
+      - Gehalt zwischen 55.000 € und 70.000 € im Jahr.
+      - Ein eigener Arbeitsplatz im Büro in Istanbul.
+  en-GB:
+    status: published
+    slug: frontend-engineer-react
+    title: "Frontend Engineer, React"
+    summary: "You develop the headless panel with React and Ant Design."
+    location: "Istanbul or remote"
+    employment: "Full time, permanent"
+    body: |
+      ## Your tasks
+
+      - You build lists, forms and reports from metadata.
+      - You ensure accessibility to WCAG 2.2 AA.
+      - You test interfaces in several browsers and screen sizes.
+
+      ## Your profile
+
+      - Experience with React and TypeScript.
+      - A feel for clear interfaces in several languages.
+      - Experience with automated browser tests.
+
+      ## What we offer
+
+      - A salary between €55,000 and €70,000 a year.
+      - Your own desk in the Istanbul office.
+  tr-TR:
+    status: published
+    slug: react-on-yuz-muhendisi
+    title: "Ön Yüz Mühendisi, React"
+    summary: "Headless paneli React ve Ant Design ile geliştirirsiniz."
+    location: "İstanbul veya uzaktan"
+    employment: "Tam zamanlı, süresiz"
+    body: |
+      ## Görevleriniz
+
+      - Meta veriden listeler, formlar ve raporlar kurarsınız.
+      - Arayüzlerin WCAG 2.2 AA düzeyine uymasını sağlarsınız.
+      - Arayüzleri farklı tarayıcılarda ve ekran boyutlarında test edersiniz.
+
+      ## Aradığımız özellikler
+
+      - React ve TypeScript deneyimi.
+      - Birden çok dilde açık arayüz kurma becerisi.
+      - Tarayıcıda otomatik test deneyimi.
+
+      ## Sunduklarımız
+
+      - Yıllık 55.000 € ile 70.000 € arasında maaş.
+      - İstanbul ofisinde size ait bir çalışma alanı.

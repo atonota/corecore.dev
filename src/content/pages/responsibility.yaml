@@ -1,0 +1,113 @@
+id: responsibility
+type: page
+owner: site-team
+demo: true
+sections:
+  - id: areas
+    type: features
+    demo: true
+    items:
+      - { id: area-open, icon: code }
+      - { id: area-access, icon: users }
+      - { id: area-climate, icon: globe }
+      - { id: area-education, icon: spark }
+  - id: figures
+    type: stats
+    demo: true
+    band: true
+    items:
+      - { id: fig-renewable, value: 100, unit: percent }
+      - { id: fig-hours, value: 640 }
+      - { id: fig-students, value: 85 }
+  - { id: report, type: prose, demo: true }
+translations:
+  de-DE:
+    status: published
+    title: Unsere Verantwortung
+    summary: Offene Software, barrierefreie Oberflächen und ein schonender Betrieb. So übernehmen wir Verantwortung.
+    texts:
+      areas:
+        title: "Handlungsfelder"
+      area-open:
+        title: "Offenes Wissen"
+        text: "Unser Code und unsere Entscheidungen sind öffentlich. Andere können darauf aufbauen."
+      area-access:
+        title: "Barrierefreiheit"
+        text: "Jede Oberfläche richtet sich nach WCAG 2.2 AA. Auch unsere Websites."
+      area-climate:
+        title: "Klima"
+        text: "Unsere Server laufen in Rechenzentren mit Strom aus erneuerbaren Quellen."
+      area-education:
+        title: "Bildung"
+        text: "Wir bieten kostenlose Workshops für Studierende und Ausbildungsbetriebe."
+      figures:
+        title: "Ergebnisse im letzten Jahr"
+      fig-renewable:
+        title: "Strom aus erneuerbaren Quellen im Hosting"
+      fig-hours:
+        title: "Stunden Arbeit an Open-Source-Projekten anderer"
+      fig-students:
+        title: "Studierende in unseren Workshops"
+      report:
+        title: Bericht
+        md: Unser Verantwortungsbericht erscheint einmal im Jahr. Er beschreibt Ziele, Maßnahmen und Ergebnisse.
+  en-GB:
+    status: published
+    title: Our responsibility
+    summary: Open software, accessible interfaces and careful operation. This is how we take responsibility.
+    texts:
+      areas:
+        title: "Areas of action"
+      area-open:
+        title: "Open knowledge"
+        text: "Our code and our decisions are public. Others can build on them."
+      area-access:
+        title: "Accessibility"
+        text: "Every interface follows WCAG 2.2 AA. Our websites too."
+      area-climate:
+        title: "Climate"
+        text: "Our servers run in data centres powered by renewable electricity."
+      area-education:
+        title: "Education"
+        text: "We run free workshops for students and training companies."
+      figures:
+        title: "Results in the last year"
+      fig-renewable:
+        title: "renewable electricity in hosting"
+      fig-hours:
+        title: "hours of work on other open-source projects"
+      fig-students:
+        title: "students in our workshops"
+      report:
+        title: Report
+        md: Our responsibility report appears once a year. It describes goals, measures and results.
+  tr-TR:
+    status: published
+    title: Sorumluluklarımız
+    summary: Açık yazılım, erişilebilir arayüzler ve dikkatli işletim. Sorumluluğumuzu böyle üstleniyoruz.
+    texts:
+      areas:
+        title: "Çalışma alanları"
+      area-open:
+        title: "Açık bilgi"
+        text: "Kodumuz ve kararlarımız herkese açıktır. Başkaları bunların üzerine kurabilir."
+      area-access:
+        title: "Erişilebilirlik"
+        text: "Her arayüz WCAG 2.2 AA yönergelerine uyar. Sitelerimiz de uyar."
+      area-climate:
+        title: "İklim"
+        text: "Sunucularımız yenilenebilir elektrik kullanan veri merkezlerinde çalışır."
+      area-education:
+        title: "Eğitim"
+        text: "Öğrenciler ve meslek eğitimi veren şirketler için ücretsiz çalıştaylar düzenleriz."
+      figures:
+        title: "Geçen yılın sonuçları"
+      fig-renewable:
+        title: "barındırmada yenilenebilir elektrik"
+      fig-hours:
+        title: "saat başka açık kaynak projelerine katkı"
+      fig-students:
+        title: "öğrenci çalıştaylarımıza katıldı"
+      report:
+        title: Rapor
+        md: Sorumluluk raporumuz yılda bir kez yayımlanır. Raporda hedefler, önlemler ve sonuçlar yer alır.

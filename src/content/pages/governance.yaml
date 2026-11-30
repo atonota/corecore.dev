@@ -1,0 +1,93 @@
+id: governance
+type: page
+owner: site-team
+demo: true
+sections:
+  - id: bodies
+    type: features
+    demo: true
+    items:
+      - { id: body-management, icon: users }
+      - { id: body-advisory, icon: building }
+      - { id: body-security, icon: shield }
+      - { id: body-ethics, icon: check }
+  - { id: policies, type: prose, demo: true, band: true }
+translations:
+  de-DE:
+    status: published
+    title: Unternehmensführung
+    summary: Wer bei uns entscheidet, wer kontrolliert und nach welchen Regeln.
+    texts:
+      bodies:
+        title: "Gremien"
+      body-management:
+        title: "Geschäftsführung"
+        text: "Zwei Personen führen das Unternehmen gemeinsam und vertreten es nach außen."
+      body-advisory:
+        title: "Beirat"
+        text: "Drei unabhängige Mitglieder beraten die Geschäftsführung viermal im Jahr."
+      body-security:
+        title: "Sicherheitsausschuss"
+        text: "Bewertet Risiken und Sicherheitsvorfälle. Tagt jeden Monat."
+      body-ethics:
+        title: "Compliance"
+        text: "Eine Compliance-Beauftragte prüft die Einhaltung von Gesetzen und internen Regeln."
+      policies:
+        title: Richtlinien
+        md: |
+          - Verhaltenskodex für Beschäftigte und Lieferanten
+          - Richtlinie zur Informationssicherheit
+          - Richtlinie zum Umgang mit Interessenkonflikten
+          - Richtlinie zum Hinweisgebersystem
+  en-GB:
+    status: published
+    title: Corporate governance
+    summary: Who decides, who oversees and by which rules.
+    texts:
+      bodies:
+        title: "Bodies"
+      body-management:
+        title: "Management board"
+        text: "Two people lead the company together and represent it externally."
+      body-advisory:
+        title: "Advisory board"
+        text: "Three independent members advise the management four times a year."
+      body-security:
+        title: "Security committee"
+        text: "Assesses risks and security incidents. Meets every month."
+      body-ethics:
+        title: "Compliance"
+        text: "A compliance officer checks adherence to laws and internal rules."
+      policies:
+        title: Policies
+        md: |
+          - Code of conduct for employees and suppliers
+          - Information security policy
+          - Conflict of interest policy
+          - Speak-up policy
+  tr-TR:
+    status: published
+    title: Kurumsal yönetim
+    summary: Kimin karar verdiği, kimin denetlediği ve hangi kuralların geçerli olduğu.
+    texts:
+      bodies:
+        title: "Kurullar"
+      body-management:
+        title: "Yönetim"
+        text: "İki kişi şirketi birlikte yönetir ve şirketi dışarıda temsil eder."
+      body-advisory:
+        title: "Danışma kurulu"
+        text: "Üç bağımsız üye yılda dört kez yönetime danışmanlık yapar."
+      body-security:
+        title: "Güvenlik kurulu"
+        text: "Riskleri ve güvenlik olaylarını değerlendirir. Her ay toplanır."
+      body-ethics:
+        title: "Uyum"
+        text: "Bir uyum sorumlusu yasalara ve iç kurallara uyulduğunu denetler."
+      policies:
+        title: Politikalar
+        md: |
+          - Çalışanlar ve tedarikçiler için davranış kuralları
+          - Bilgi güvenliği politikası
+          - Çıkar çatışması politikası
+          - Etik bildirim politikası

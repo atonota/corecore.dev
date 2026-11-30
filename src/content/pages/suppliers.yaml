@@ -1,0 +1,135 @@
+id: suppliers
+type: page
+owner: site-team
+demo: true
+sections:
+  - id: steps
+    type: steps
+    demo: true
+    items:
+      - { id: s-step-contact }
+      - { id: s-step-check }
+      - { id: s-step-contract }
+      - { id: s-step-review }
+  - id: requirements
+    type: features
+    demo: true
+    band: true
+    items:
+      - { id: req-security, icon: shield }
+      - { id: req-privacy, icon: lock }
+      - { id: req-ethics, icon: users }
+      - { id: req-invoice, icon: doc }
+  - { id: cta, type: cta, target: contact, intent: supplier }
+translations:
+  de-DE:
+    status: published
+    title: Lieferanten
+    summary: Sie möchten uns Leistungen oder Produkte anbieten? So läuft die Aufnahme als Lieferant.
+    texts:
+      steps:
+        title: "Aufnahme in vier Schritten"
+      s-step-contact:
+        title: "Kontakt"
+        text: "Sie senden uns Ihr Angebot über das Kontaktformular."
+      s-step-check:
+        title: "Prüfung"
+        text: "Wir prüfen Angebot, Sicherheit und Datenschutz. Das dauert etwa zwei Wochen."
+      s-step-contract:
+        title: "Vertrag"
+        text: "Wir schließen einen Rahmenvertrag und bei Bedarf einen Auftragsverarbeitungsvertrag."
+      s-step-review:
+        title: "Jährliche Bewertung"
+        text: "Einmal im Jahr sprechen wir über Qualität und Zusammenarbeit."
+      requirements:
+        title: "Was wir erwarten"
+      req-security:
+        title: "Informationssicherheit"
+        text: "Ein dokumentiertes Sicherheitskonzept und benannte Verantwortliche."
+      req-privacy:
+        title: "Datenschutz"
+        text: "Verarbeitung personenbezogener Daten nur nach DSGVO und KVKK."
+      req-ethics:
+        title: "Faire Arbeit"
+        text: "Einhaltung unseres Verhaltenskodex für Lieferanten."
+      req-invoice:
+        title: "Elektronische Rechnung"
+        text: "Rechnungen in Euro und als elektronische Rechnung."
+      cta:
+        title: "Angebot einreichen"
+        md: "Beschreiben Sie Ihre Leistung kurz. Wir melden uns innerhalb von fünf Werktagen."
+        button: "Angebot einreichen"
+  en-GB:
+    status: published
+    title: Suppliers
+    summary: Would you like to offer us services or products? This is how supplier onboarding works.
+    texts:
+      steps:
+        title: "Onboarding in four steps"
+      s-step-contact:
+        title: "Contact"
+        text: "You send us your offer through the contact form."
+      s-step-check:
+        title: "Review"
+        text: "We review the offer, security and data protection. This takes about two weeks."
+      s-step-contract:
+        title: "Contract"
+        text: "We sign a framework contract and, where needed, a data processing agreement."
+      s-step-review:
+        title: "Yearly review"
+        text: "Once a year we talk about quality and cooperation."
+      requirements:
+        title: "What we expect"
+      req-security:
+        title: "Information security"
+        text: "A documented security concept and named people responsible."
+      req-privacy:
+        title: "Data protection"
+        text: "Personal data processed only under the GDPR and KVKK."
+      req-ethics:
+        title: "Fair work"
+        text: "Compliance with our supplier code of conduct."
+      req-invoice:
+        title: "Electronic invoices"
+        text: "Invoices in euro and as electronic invoices."
+      cta:
+        title: "Submit an offer"
+        md: "Describe your service briefly. We reply within five working days."
+        button: "Submit an offer"
+  tr-TR:
+    status: published
+    title: Tedarikçiler
+    summary: Bize hizmet veya ürün mü sunmak istiyorsunuz? Tedarikçi kabul süreci böyle işler.
+    texts:
+      steps:
+        title: "Dört adımda kabul"
+      s-step-contact:
+        title: "İletişim"
+        text: "Teklifinizi iletişim formundan gönderirsiniz."
+      s-step-check:
+        title: "İnceleme"
+        text: "Teklifi, güvenliği ve kişisel veri korumasını inceleriz. İnceleme yaklaşık iki hafta sürer."
+      s-step-contract:
+        title: "Sözleşme"
+        text: "Bir çerçeve sözleşme imzalarız. Gerekirse veri işleme sözleşmesi de imzalarız."
+      s-step-review:
+        title: "Yıllık değerlendirme"
+        text: "Yılda bir kez kaliteyi ve iş birliğini konuşuruz."
+      requirements:
+        title: "Beklentilerimiz"
+      req-security:
+        title: "Bilgi güvenliği"
+        text: "Yazılı bir güvenlik planı ve belirli sorumlu kişiler."
+      req-privacy:
+        title: "Kişisel veriler"
+        text: "Kişisel veriler yalnız KVKK ve Avrupa veri koruma kurallarına göre işlenir."
+      req-ethics:
+        title: "Adil çalışma"
+        text: "Tedarikçi davranış kurallarımıza uyulur."
+      req-invoice:
+        title: "Elektronik fatura"
+        text: "Faturalar avro cinsinden ve elektronik olarak kesilir."
+      cta:
+        title: "Teklif gönderin"
+        md: "Hizmetinizi kısaca anlatın. Beş iş günü içinde dönüş yaparız."
+        button: "Teklif gönderin"

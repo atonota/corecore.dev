@@ -1,0 +1,163 @@
+id: partners
+type: page
+owner: site-team
+demo: true
+sections:
+  - id: tiers
+    type: pricing
+    demo: true
+    hide_price: true
+    intent: partnership
+    items:
+      - { id: tier-registered, plan: Registered, price: null }
+      - { id: tier-silver, plan: Silver, price: null, featured: true }
+      - { id: tier-gold, plan: Gold, price: null }
+  - id: types
+    type: features
+    demo: true
+    band: true
+    items:
+      - { id: type-reseller, icon: chart }
+      - { id: type-implementation, icon: layers }
+      - { id: type-technology, icon: code }
+  - id: steps
+    type: steps
+    demo: true
+    items:
+      - { id: p-step-apply }
+      - { id: p-step-onboard }
+      - { id: p-step-certify }
+  - { id: cta, type: cta, target: contact, intent: partnership, band: true }
+translations:
+  de-DE:
+    status: published
+    title: Partner werden
+    summary: Verkaufen, implementieren oder integrieren Sie {{product}}. Drei Partnerstufen mit klaren Leistungen.
+    texts:
+      tiers:
+        button: "Partnerschaft anfragen"
+        title: "Partnerstufen"
+        text: "Jede Stufe baut auf der vorherigen auf."
+      tier-registered:
+        text: "Für den Einstieg ins Programm."
+        features: [Zugang zum Partnerportal, Schulungsunterlagen, Nennung im Partnerverzeichnis]
+      tier-silver:
+        text: "Für Partner mit ersten Projekten."
+        features: [Alles aus Registered, 15 % Partnerrabatt, Gemeinsame Vorführungen, Feste Ansprechperson]
+      tier-gold:
+        text: "Für Partner mit eigenem Team für {{product}}."
+        features: [Alles aus Silver, 25 % Partnerrabatt, Gemeinsame Marketingaktionen, Frühzugang zu neuen Funktionen]
+      types:
+        title: "Arten der Partnerschaft"
+      type-reseller:
+        title: "Vertriebspartner"
+        text: "Sie verkaufen {{product}} an Ihre Kunden und betreuen sie im Alltag."
+      type-implementation:
+        title: "Implementierungspartner"
+        text: "Sie führen {{product}} bei Kunden ein und bauen Fachanwendungen."
+      type-technology:
+        title: "Technologiepartner"
+        text: "Sie verbinden Ihr Produkt über die API mit {{product}}."
+      steps:
+        title: "So werden Sie Partner"
+      p-step-apply:
+        title: "Anfrage"
+        text: "Sie schreiben uns über das Kontaktformular."
+      p-step-onboard:
+        title: "Einführung"
+        text: "Zwei Workshops zu Produkt, Architektur und Vertrieb."
+      p-step-certify:
+        title: "Zertifizierung"
+        text: "Nach dem ersten gemeinsamen Projekt erhalten Sie Ihre Stufe."
+      cta:
+        title: "Partnerschaft anfragen"
+        md: "Erzählen Sie uns von Ihrem Unternehmen und Ihren Kunden."
+        button: "Partnerschaft anfragen"
+  en-GB:
+    status: published
+    title: Partner with us
+    summary: Sell, implement or integrate {{product}}. Three partner tiers with clear benefits.
+    texts:
+      tiers:
+        button: "Ask about a partnership"
+        title: "Partner tiers"
+        text: "Each tier builds on the one before."
+      tier-registered:
+        text: "For joining the programme."
+        features: [Access to the partner portal, Training material, Listing in the partner directory]
+      tier-silver:
+        text: "For partners with their first projects."
+        features: [Everything in Registered, 15% partner discount, Joint demonstrations, A named contact]
+      tier-gold:
+        text: "For partners with their own {{product}} team."
+        features: [Everything in Silver, 25% partner discount, Joint marketing, Early access to new features]
+      types:
+        title: "Types of partnership"
+      type-reseller:
+        title: "Reseller"
+        text: "You sell {{product}} to your customers and support them day to day."
+      type-implementation:
+        title: "Implementation partner"
+        text: "You roll out {{product}} for customers and build business applications."
+      type-technology:
+        title: "Technology partner"
+        text: "You connect your product to {{product}} through the API."
+      steps:
+        title: "How to become a partner"
+      p-step-apply:
+        title: "Enquiry"
+        text: "You write to us through the contact form."
+      p-step-onboard:
+        title: "Onboarding"
+        text: "Two workshops on the product, the architecture and sales."
+      p-step-certify:
+        title: "Certification"
+        text: "After the first joint project you receive your tier."
+      cta:
+        title: "Ask about a partnership"
+        md: "Tell us about your company and your customers."
+        button: "Ask about a partnership"
+  tr-TR:
+    status: published
+    title: İş ortaklığı
+    summary: "{{product}} ürününü satın, kurun veya kendi ürününüze bağlayın. Üç ortaklık düzeyi vardır."
+    texts:
+      tiers:
+        button: "Ortaklık için başvurun"
+        title: "Ortaklık düzeyleri"
+        text: "Her düzey bir öncekinin üzerine kurulur."
+      tier-registered:
+        text: "Programa katılmak için."
+        features: [Ortak portalına erişim, Eğitim belgeleri, Ortaklar listesinde yer]
+      tier-silver:
+        text: "İlk projelerini yapan ortaklar için."
+        features: [Registered düzeyindeki her şey, Yüzde 15 ortak indirimi, Ortak tanıtım gösterimleri, Belirli bir ilgili kişi]
+      tier-gold:
+        text: "Kendi {{product}} ekibi olan ortaklar için."
+        features: [Silver düzeyindeki her şey, Yüzde 25 ortak indirimi, Ortak pazarlama çalışmaları, Yeni yeteneklere erken erişim]
+      types:
+        title: "Ortaklık türleri"
+      type-reseller:
+        title: "Satış ortağı"
+        text: "{{product}} ürününü müşterilerinize satarsınız. Müşterilerinize günlük destek verirsiniz."
+      type-implementation:
+        title: "Kurulum ortağı"
+        text: "{{product}} ürününü müşterilerde kurarsınız. İş uygulamaları yazarsınız."
+      type-technology:
+        title: "Teknoloji ortağı"
+        text: "Kendi ürününüzü API ile {{product}} ürününe bağlarsınız."
+      steps:
+        title: "Nasıl ortak olursunuz?"
+      p-step-apply:
+        title: "Başvuru"
+        text: "İletişim formundan bize yazarsınız."
+      p-step-onboard:
+        title: "Tanışma eğitimi"
+        text: "Ürün, mimari ve satış üzerine iki çalıştay yapılır."
+      p-step-certify:
+        title: "Sertifika"
+        text: "İlk ortak projeden sonra düzeyiniz belirlenir."
+      cta:
+        title: "Ortaklık için başvurun"
+        md: "Bize şirketinizi ve müşterilerinizi anlatın."
+        button: "Ortaklık için başvurun"

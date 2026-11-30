@@ -1,0 +1,75 @@
+id: technical-writer
+type: job
+owner: site-team
+order: 4
+demo: true
+translations:
+  de-DE:
+    status: published
+    slug: technische-redaktion
+    title: "Technische Redakteurin oder Technischer Redakteur (m/w/d)"
+    summary: "Sie schreiben Dokumentation und Oberflächentexte in Deutsch und Englisch."
+    location: "London oder remote"
+    employment: "Teilzeit, 30 Stunden"
+    body: |
+      ## Ihre Aufgaben
+
+      - Sie schreiben Leitfäden, Hilfetexte und Oberflächentexte.
+      - Sie pflegen das Glossar für Deutsch, Englisch und Türkisch.
+      - Sie arbeiten mit Entwicklung und Design zusammen.
+
+      ## Ihr Profil
+
+      - Sehr gutes Deutsch und Englisch. Türkisch ist ein Plus.
+      - Erfahrung mit technischer Dokumentation.
+
+      ## Unser Angebot
+
+      - Gehalt zwischen 40.000 € und 48.000 € im Jahr für 30 Stunden.
+      - Freie Einteilung der Arbeitszeit.
+  en-GB:
+    status: published
+    slug: technical-writer
+    title: "Technical Writer"
+    summary: "You write documentation and interface text in German and English."
+    location: "London or remote"
+    employment: "Part time, 30 hours"
+    body: |
+      ## Your tasks
+
+      - You write guides, help texts and interface text.
+      - You maintain the glossary for German, English and Turkish.
+      - You work with engineering and design.
+
+      ## Your profile
+
+      - Excellent German and English. Turkish is a plus.
+      - Experience with technical documentation.
+
+      ## What we offer
+
+      - A salary between €40,000 and €48,000 a year for 30 hours.
+      - Flexible working hours.
+  tr-TR:
+    status: published
+    slug: teknik-yazar
+    title: "Teknik Yazar"
+    summary: "Almanca ve İngilizce belgeler ve arayüz metinleri yazarsınız."
+    location: "Londra veya uzaktan"
+    employment: "Yarı zamanlı, haftada 30 saat"
+    body: |
+      ## Görevleriniz
+
+      - Rehberler, yardım metinleri ve arayüz metinleri yazarsınız.
+      - Almanca, İngilizce ve Türkçe sözlüğü güncel tutarsınız.
+      - Yazılım ve tasarım ekipleriyle birlikte çalışırsınız.
+
+      ## Aradığımız özellikler
+
+      - Çok iyi Almanca ve İngilizce. Türkçe bilmek artıdır.
+      - Teknik belge yazma deneyimi.
+
+      ## Sunduklarımız
+
+      - Haftada 30 saat için yıllık 40.000 € ile 48.000 € arasında maaş.
+      - Çalışma saatlerini kendiniz belirlersiniz.

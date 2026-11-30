@@ -1,0 +1,122 @@
+id: speak_up
+type: page
+owner: site-team
+demo: true
+sections:
+  - id: process
+    type: steps
+    demo: true
+    items:
+      - { id: su-report }
+      - { id: su-confirm }
+      - { id: su-review }
+      - { id: su-feedback }
+  - id: protection
+    type: features
+    demo: true
+    band: true
+    items:
+      - { id: prot-anonymous, icon: lock }
+      - { id: prot-retaliation, icon: shield }
+      - { id: prot-independent, icon: users }
+  - { id: form, type: form, form: speakup }
+translations:
+  de-DE:
+    status: published
+    title: Hinweisgebersystem
+    summary: Melden Sie Verstöße gegen Gesetze oder unsere Regeln. Vertraulich und auf Wunsch anonym.
+    texts:
+      process:
+        title: "So läuft eine Meldung ab"
+      su-report:
+        title: "Hinweis abgeben"
+        text: "Sie beschreiben den Vorfall im Formular. Eine E-Mail-Adresse ist freiwillig."
+      su-confirm:
+        title: "Eingangsbestätigung"
+        text: "Innerhalb von sieben Tagen bestätigen wir den Eingang."
+      su-review:
+        title: "Prüfung"
+        text: "Eine unabhängige Stelle prüft den Hinweis und klärt den Sachverhalt."
+      su-feedback:
+        title: "Rückmeldung"
+        text: "Spätestens nach drei Monaten erfahren Sie, welche Maßnahmen wir ergriffen haben."
+      protection:
+        title: "Ihr Schutz"
+      prot-anonymous:
+        title: "Anonym möglich"
+        text: "Sie müssen Ihren Namen nicht nennen."
+      prot-retaliation:
+        title: "Keine Nachteile"
+        text: "Wer in gutem Glauben meldet, hat keine Nachteile zu befürchten."
+      prot-independent:
+        title: "Unabhängige Prüfung"
+        text: "Hinweise prüft eine Stelle außerhalb der betroffenen Abteilung."
+      form:
+        title: "Hinweis abgeben"
+        text: "Bitte nennen Sie nur Angaben, die für den Vorfall wichtig sind."
+  en-GB:
+    status: published
+    title: Speak up
+    summary: Report breaches of the law or of our rules. Confidentially and, if you wish, anonymously.
+    texts:
+      process:
+        title: "How a report is handled"
+      su-report:
+        title: "Submit a report"
+        text: "You describe the incident in the form. An e-mail address is optional."
+      su-confirm:
+        title: "Acknowledgement"
+        text: "We confirm receipt within seven days."
+      su-review:
+        title: "Review"
+        text: "An independent function reviews the report and establishes the facts."
+      su-feedback:
+        title: "Feedback"
+        text: "Within three months at the latest you learn which measures we have taken."
+      protection:
+        title: "Your protection"
+      prot-anonymous:
+        title: "Anonymous if you wish"
+        text: "You do not have to give your name."
+      prot-retaliation:
+        title: "No retaliation"
+        text: "Anyone who reports in good faith has nothing to fear."
+      prot-independent:
+        title: "Independent review"
+        text: "Reports are reviewed outside the department concerned."
+      form:
+        title: "Submit a report"
+        text: "Please only include details that matter for the incident."
+  tr-TR:
+    status: published
+    title: Etik bildirim
+    summary: Yasalara veya kurallarımıza aykırı durumları bildirin. Bildiriminiz gizli tutulur. İsterseniz adınızı vermezsiniz.
+    texts:
+      process:
+        title: "Bildirim nasıl ilerler?"
+      su-report:
+        title: "Bildirim yapın"
+        text: "Olayı formda anlatırsınız. E-posta adresi yazmak isteğe bağlıdır."
+      su-confirm:
+        title: "Alındı bildirimi"
+        text: "Yedi gün içinde bildiriminizi aldığımızı bildiririz."
+      su-review:
+        title: "İnceleme"
+        text: "Bağımsız bir birim bildirimi inceler ve olayı araştırır."
+      su-feedback:
+        title: "Geri bildirim"
+        text: "En geç üç ay içinde hangi önlemleri aldığımızı size bildiririz."
+      protection:
+        title: "Sizi nasıl koruruz?"
+      prot-anonymous:
+        title: "Anonim bildirim"
+        text: "Adınızı vermek zorunda değilsiniz."
+      prot-retaliation:
+        title: "Zarar görmezsiniz"
+        text: "İyi niyetle bildirim yapan kişi zarar görmez."
+      prot-independent:
+        title: "Bağımsız inceleme"
+        text: "Bildirimi ilgili bölümün dışındaki bir birim inceler."
+      form:
+        title: "Bildirim yapın"
+        text: "Yalnız olayla ilgili bilgileri yazın."
