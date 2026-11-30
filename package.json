@@ -19,7 +19,7 @@
     "audit:tr": "node scripts/extract-text.mjs",
     "demo:report": "node scripts/demo-report.mjs",
     "check:publish": "node scripts/check-publish.mjs",
-    "test:scripts": "node --test tests/scripts.test.mjs"
+    "test:scripts": "node --test tests/scripts.test.mjs tests/workflow.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",

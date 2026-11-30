@@ -1,10 +1,11 @@
 // Writes DEMO-ICERIK-LISTESI.md: every demo item per language with its file path (Turkish).
-// Usage: npm run demo:report
+// Drafts are listed too and marked as drafts. Usage: npm run demo:report
 import { writeFileSync } from 'node:fs';
 import { demoItems, LOCALES } from './demo-items.mjs';
 
 const items = demoItems();
 const names = { 'de-DE': 'Almanca', 'en-GB': 'İngilizce', 'tr-TR': 'Türkçe' };
+const where = (item) => (item.section ? `bölüm \`${item.section}\`` : item.collection === 'settings' ? 'site ayarı' : 'kaydın tamamı');
 const lines = [
   '# Örnek içerik listesi',
   '',
@@ -14,12 +15,14 @@ const lines = [
   '',
   'Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.',
   '',
+  'Taslak olarak işaretli maddeler sitede görünmez. Yayın kilidi bu maddeleri de sayar.',
+  '',
 ];
 for (const locale of LOCALES) {
   lines.push(`## ${names[locale]} (${locale})`, '');
-  for (const item of items.filter((i) => i.published.includes(locale))) {
-    const where = item.section ? `bölüm \`${item.section}\`` : 'kaydın tamamı';
-    lines.push(`- ${item.titles[locale] || item.id}: ${where}. Dosya: \`${item.path}\``);
+  for (const item of items) {
+    const draft = item.drafts.includes(locale) ? ' (taslak, sitede görünmez)' : '';
+    lines.push(`- ${item.titles[locale] || item.id}${draft}: ${where(item)}. Dosya: \`${item.path}\``);
   }
   lines.push('');
 }

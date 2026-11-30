@@ -218,10 +218,8 @@
     "desc": "{idp} stellt die Anmeldung für {product} bereit. {product} wird genutzt, um den Frappe-Teil von {idp} zu bauen.",
     "productNote": "SaaS-SDK",
     "idpNote": "Identitätsprodukt, Keycloak",
-    "builds": "baut den",
-    "buildsTwo": "Frappe-Teil",
-    "gives": "liefert die",
-    "givesTwo": "Anmeldung",
+    "builds": "{product} baut den Frappe-Teil von {idp}.",
+    "gives": "{idp} liefert die Anmeldung für {product}.",
     "caption": "Die Pfeile zeigen, was ein Produkt dem anderen liefert."
   },
   "collection": {

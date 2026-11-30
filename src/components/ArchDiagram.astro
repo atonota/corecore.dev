@@ -1,97 +1,36 @@
 ---
-// Architecture stack drawn as a portrait SVG. Labels come from the message files and wrap
-// onto more lines when a translation is longer, so the boxes grow with the text.
-// The drawing is 320 units wide so 16-unit text stays at least 14 CSS px at a 320 px viewport.
-import { wrapLabel } from '../lib/svg-text.mjs';
+// Architecture stack drawn with HTML boxes and CSS connectors. Labels are real text from the
+// message files, so they follow the reader's font size and wrap inside their boxes.
+import Icon from './Icon.astro';
 
 interface Props {
   ctx: any;
   id?: string;
 }
 const { ctx, id = 'arch' } = Astro.props;
-const W = 320;
-const X = 8;
-const BW = W - 2 * X;
-const LINE = 22;
-const PAD = 16;
 const t = (k: string) => ctx.t(`arch.${k}`);
-
-type Box = { key: string; fill: string; ink?: string; lines: { text: string; strong?: boolean; quiet?: boolean }[]; inset?: number; align?: 'middle' | 'start' };
-const make = (key: string, fill: string, parts: [string, boolean?][], extra: Partial<Box> = {}): Box => ({
-  key,
-  fill,
-  lines: parts.flatMap(([text, strong]) => wrapLabel(text, extra.inset ? 26 : 28).map((line) => ({ text: line, strong: !!strong, quiet: !strong && !extra.ink }))),
-  ...extra,
-});
-
-const boxes: (Box | { arrow: true; label?: string })[] = [
-  make('user', 'dg-surface-3', [[t('user')]]),
-  { arrow: true },
-  make('signin', 'dg-teal-soft', [[t('signIn'), true], [t('oidc')]]),
-  { arrow: true },
-  make('panel', 'dg-ink', [[t('panel'), true], [t('panelTech')]], { ink: 'dg-on-ink' }),
-  make('ai', 'dg-accent-soft', [[t('ai'), true], [t('aiNote')]]),
-  { arrow: true, label: t('api') },
-  make('tenants', 'dg-surface', [[t('tenants'), true], [t('tenantsDb')], [t('tenantsStack')], [t('tenantsCore')]], { align: 'start', inset: 16 }),
-  { arrow: true },
-  make('press', 'dg-accent', [[t('press'), true], [t('pressNote')]], { ink: 'dg-on-accent' }),
-  { arrow: true },
-  make('hosting', 'dg-surface-3', [[t('hosting'), true], [t('envs')]]),
-];
-
-// Lay the boxes out from top to bottom.
-let y = 8;
-const shapes: any[] = [];
-for (const b of boxes) {
-  if ('arrow' in b) {
-    const h = b.label ? 36 : 22;
-    shapes.push({ kind: 'arrow', y1: y, y2: y + h - 4, label: b.label });
-    y += h;
-    continue;
-  }
-  if (b.key === 'tenants') y += 16;
-  const h = b.lines.length * LINE + PAD + 8;
-  shapes.push({ kind: 'box', ...b, y, h });
-  y += h + (b.key === 'panel' ? 6 : 0);
-}
-const H = y + 8;
-const mid = W / 2;
 ---
-<figure class="diagram">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-title ${id}-desc`}>
-    <title id={`${id}-title`}>{t('title')}</title>
-    <desc id={`${id}-desc`}>{t('desc')}</desc>
-    <defs>
-      <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-        <path class="dg-arrow" d="M0 0 10 5 0 10z" />
-      </marker>
-    </defs>
-    {
-      shapes.map((s) =>
-        s.kind === 'arrow' ? (
-          <g>
-            <line class="dg-line" x1={mid} y1={s.y1} x2={mid} y2={s.y2} marker-end={`url(#${id}-arrow)`} />
-            {s.label && <text class="dg-text dg-quiet" x={mid + 12} y={s.y1 + 22}>{s.label}</text>}
-          </g>
-        ) : (
-          <g>
-            {s.key === 'tenants' && <rect class="dg-surface-3" x={X + 16} y={s.y - 16} width={BW - 16} height={s.h} rx="12" />}
-            {s.key === 'tenants' && <rect class="dg-surface-2" x={X + 8} y={s.y - 8} width={BW - 16} height={s.h} rx="12" />}
-            <rect class={s.fill} x={X} y={s.y} width={s.key === 'tenants' ? BW - 16 : BW} height={s.h} rx="12" />
-            {s.lines.map((line: any, i: number) => (
-              <text
-                class={`dg-text${line.strong ? ' dg-strong' : ''}${line.quiet ? ' dg-quiet' : ''}${s.ink ? ` ${s.ink}` : ''}`}
-                x={s.align === 'start' ? X + 16 : mid}
-                y={s.y + PAD + 14 + i * LINE}
-                text-anchor={s.align === 'start' ? 'start' : 'middle'}
-              >
-                {line.text}
-              </text>
-            ))}
-          </g>
-        ),
-      )
-    }
-  </svg>
+<figure class="diagram dg" id={id} aria-label={t('title')}>
+  <ol class="dg-stack">
+    <li class="dg-box dg-quiet-box"><span class="dg-label">{t('user')}</span></li>
+    <li class="dg-link" aria-hidden="true"><Icon name="arrow-down" /></li>
+    <li class="dg-box dg-teal-box"><span class="dg-label dg-strong">{t('signIn')}</span><span class="dg-label dg-note">{t('oidc')}</span></li>
+    <li class="dg-link" aria-hidden="true"><Icon name="arrow-down" /></li>
+    <li class="dg-group">
+      <div class="dg-box dg-ink-box"><span class="dg-label dg-strong">{t('panel')}</span><span class="dg-label">{t('panelTech')}</span></div>
+      <div class="dg-box dg-accent-soft-box"><span class="dg-label dg-strong">{t('ai')}</span><span class="dg-label dg-note">{t('aiNote')}</span></div>
+    </li>
+    <li class="dg-link dg-link-label"><Icon name="arrow-down" /><span class="dg-label dg-note">{t('api')}</span></li>
+    <li class="dg-box dg-stacked">
+      <span class="dg-label dg-strong">{t('tenants')}</span>
+      <span class="dg-label dg-note">{t('tenantsDb')}</span>
+      <span class="dg-label dg-note">{t('tenantsStack')}</span>
+      <span class="dg-label dg-note">{t('tenantsCore')}</span>
+    </li>
+    <li class="dg-link" aria-hidden="true"><Icon name="arrow-down" /></li>
+    <li class="dg-box dg-accent-box"><span class="dg-label dg-strong">{t('press')}</span><span class="dg-label">{t('pressNote')}</span></li>
+    <li class="dg-link" aria-hidden="true"><Icon name="arrow-down" /></li>
+    <li class="dg-box dg-quiet-box"><span class="dg-label dg-strong">{t('hosting')}</span><span class="dg-label dg-note">{t('envs')}</span></li>
+  </ol>
   <figcaption>{t('caption')}</figcaption>
 </figure>

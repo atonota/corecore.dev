@@ -218,10 +218,8 @@
     "desc": "{idp} provides sign-in for {product}. {product} is used to build the Frappe part of {idp}.",
     "productNote": "SaaS SDK",
     "idpNote": "Identity product, Keycloak",
-    "builds": "builds the",
-    "buildsTwo": "Frappe part",
-    "gives": "provides",
-    "givesTwo": "sign-in",
+    "builds": "{product} builds the Frappe part of {idp}.",
+    "gives": "{idp} provides sign-in for {product}.",
     "caption": "The arrows show what each product gives the other."
   },
   "collection": {

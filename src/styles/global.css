@@ -70,7 +70,7 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Long words break at syllables in the page language; words under ten letters never break. */
+/* Long words break at syllables in the page language; words of ten letters or fewer never break. */
 h1,
 h2,
 h3,
@@ -91,7 +91,10 @@ summary,
 .badge {
   hyphens: auto;
   -webkit-hyphens: auto;
-  hyphenate-limit-chars: 10 4 4;
+  /* Browsers count punctuation, so twelve characters keep words of ten letters whole. */
+  hyphenate-limit-chars: 12 5 5;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
 }
 
 h1,
@@ -250,13 +253,13 @@ textarea {
 
 /* Grid and flex children may shrink below their longest word, so a long German word or a
    large text size wraps (or hyphenates) inside its box instead of pushing the page sideways. */
-:where(.grid, .cap-group, .cap-group-head, .cap-items, .pricing, .stats, .split, .hero-grid, .hero-copy, .cta-box, .phase-cards, .phase-level, .legend, .sitemap-grid, .footer-nav, .footer-grid, .footer-brand, .form, .field, .page-head-inner, .not-found, .timeline, .faq, .repo-list, .actions, .notice, .card, .plan, .person, .checks > li, .steps > li, .choice, .link-row, .link-row-title, .detail-meta, .collection-group, .phase-card, .timeline > li, .cap-item, .repo, .stat, .layers > li, .card-head, .cap-group-title, .breadcrumbs li, .lang-option, .nav-group-btn, .btn, .more) > * {
+:where(.section-head, .stack, .grid, .cap-group, .cap-group-head, .cap-items, .pricing, .stats, .split, .hero-grid, .hero-copy, .cta-box, .phase-cards, .phase-level, .legend, .sitemap-grid, .footer-nav, .footer-grid, .footer-brand, .form, .field, .page-head-inner, .not-found, .timeline, .faq, .repo-list, .actions, .notice, .card, .plan, .person, .checks > li, .steps > li, .choice, .link-row, .link-row-title, .detail-meta, .collection-group, .phase-card, .timeline > li, .cap-item, .repo, .stat, .layers > li, .card-head, .cap-group-title, .breadcrumbs li, .lang-option, .nav-group-btn, .btn, .more) > * {
   min-width: 0;
 }
 
 .quote figure > *,
 .person > span:last-child > *,
-:where(.phase-card ul, .checks, .sitemap-group ul, .nav-list, .nav-sub, .footer-col ul, .choices, .footer-inline, .logos, .breadcrumbs ol) > * {
+:where(.phase-card ul, .checks, .sitemap-group ul, .nav-list, .nav-sub, .footer-col ul, .choices, .footer-inline, .logos, .breadcrumbs ol, .dg, .dg-stack, .dg-group, .dg-box, .dg-dep, .dg-arrows, .dg-arrow-row) > * {
   min-width: 0;
 }
 
@@ -1600,7 +1603,7 @@ tbody tr:last-child > * {
   justify-items: center;
 }
 
-.diagram svg {
+.diagram > svg {
   width: 100%;
   max-width: var(--diagram-max);
   height: auto;
@@ -1678,6 +1681,118 @@ tbody tr:last-child > * {
 
 .dg-arrow {
   fill: var(--c-ink-2);
+}
+
+/* HTML diagrams: boxes and connectors whose labels follow the reader's font size. */
+.dg {
+  width: 100%;
+  max-width: var(--diagram-max);
+  justify-self: center;
+  justify-items: stretch;
+}
+
+.dg-stack,
+.dg-arrows {
+  list-style: none;
+  display: grid;
+  padding: 0;
+}
+
+.dg-box {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  text-align: center;
+  color: var(--c-ink);
+}
+
+.dg-label {
+  display: block;
+  font-size: var(--fs-body);
+  line-height: var(--lh-head);
+}
+
+.dg-strong {
+  font-weight: var(--fw-strong);
+}
+
+.dg-note {
+  color: var(--c-ink-2);
+}
+
+.dg-quiet-box {
+  background: var(--c-surface-3);
+}
+
+.dg-teal-box {
+  background: var(--c-teal-soft);
+}
+
+.dg-accent-soft-box {
+  background: var(--c-accent-soft);
+}
+
+.dg-ink-box,
+.dg-ink-box .dg-note {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.dg-accent-box,
+.dg-accent-box .dg-note {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.dg-group {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  border-radius: var(--r-lg);
+  background: var(--c-surface-2);
+}
+
+/* One site per tenant: two flat sheets behind the box show that there are many. */
+.dg-stacked {
+  margin-block-start: var(--sp-3);
+  margin-inline-end: var(--sp-4);
+  text-align: start;
+  background: var(--c-surface);
+  box-shadow:
+    var(--sp-2) calc(-1 * var(--sp-2)) 0 0 var(--c-surface-2),
+    var(--sp-4) calc(-1 * var(--sp-4)) 0 0 var(--c-surface-3);
+}
+
+.dg-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-block: var(--sp-1);
+  color: var(--c-ink-2);
+}
+
+.dg-dep {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.dg-arrows {
+  gap: var(--sp-2);
+  padding-inline: var(--sp-2);
+}
+
+.dg-arrow-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.dg-arrow-row .icon {
+  color: var(--c-ink-2);
 }
 
 /* ---------- Forms ---------- */
@@ -1918,6 +2033,31 @@ tbody tr:last-child > * {
 }
 
 /* ---------- 404 and redirect ---------- */
+
+.header-min {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding-block: var(--sp-2);
+}
+
+.min-langs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+.nf-block + .nf-block {
+  background: var(--c-surface);
+}
+
+.site-footer-minimal .wrap {
+  display: grid;
+  gap: var(--sp-3);
+}
 
 .not-found {
   display: grid;

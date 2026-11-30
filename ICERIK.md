@@ -32,7 +32,7 @@ Her dosyada üç dil bölümü vardır. Bölümlerin adları `de-DE`, `en-GB` ve
 
 Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve rakamlar içerir. Bu metinler `demo: true` işaretini taşır.
 
-1. Listeyi üretin: `npm run demo:report`. Liste `DEMO-ICERIK-LISTESI.md` dosyasına yazılır.
+1. Listeyi üretin: `npm run demo:report`. Liste `DEMO-ICERIK-LISTESI.md` dosyasına yazılır. Listede taslak kayıtlar da vardır. Taslak kayıtlar sitede görünmez. Yayın kilidi taslak kayıtları da sayar.
 2. Listedeki dosyayı açın.
 3. Örnek metni gerçek bilgiyle değiştirin. Bunu üç dilde de yapın.
 4. `demo: true` satırını silin.
@@ -51,7 +51,7 @@ GitHub üzerindeki yayın akışı bu komutu çalıştırır. Komut hata verirse
 Kilidi açmak için şu adımları izleyin:
 
 1. Bütün örnek içerikleri değiştirin ve `demo: true` satırlarını silin.
-2. `src/site.config.mjs` dosyasında `legal_company_name`, `registered_address` ve `registration_number` alanlarını doldurun.
+2. `src/site.config.mjs` dosyasında `legal_company_name`, `registered_address` ve `registration_number` alanlarına gerçek bilgileri yazın. Bugün bu alanlarda "Muster" ile başlayan örnek değerler var. Sonra aynı bölümdeki `demo: true` satırını silin. Alt bilgideki telif satırı şirket adından ve yıldan oluşur.
 3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
 4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
 5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
@@ -62,6 +62,12 @@ Kilidi açmak için şu adımları izleyin:
 Form gönderim adresi boşken formlar örnek modda çalışır. Bu modda form hiçbir veri göndermez. Ziyaretçi formu gönderince yalnız teşekkür sayfası açılır.
 
 Gönderim adresini yazınca formlar bu adrese veri gönderir.
+
+## Derleme ne üretir?
+
+Derleme her sayfayı tek bir dosya olarak yazar. Örneğin Almanca ana sayfa `de.html` dosyasıdır. Bazı sayfaların aynı adla bir klasörü de vardır. Örneğin `de` klasöründe ürün sayfaları durur. Derleme bu sayfaların bir kopyasını klasöre `index.html` adıyla yazar. Böylece `/de` ve `/de/` adresleri aynı sayfayı açar. Kopyalar site haritasına girmez.
+
+Bulunamayan sayfa için tek bir 404 sayfası vardır. Sayfa üç dilde yazılır. Ziyaretçinin adresi `/en-gb` ile başlıyorsa İngilizce bölüm öne gelir. Adres `/tr` ile başlıyorsa Türkçe bölüm öne gelir.
 
 ## Bir çeviri nasıl yayımlanır?
 

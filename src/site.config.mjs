@@ -47,13 +47,16 @@ export const site = {
 };
 
 /**
- * Optional company settings. Every field is empty until a verified value exists.
- * The footer and the pages show a field only when it has a value.
+ * Company settings. The footer and the pages show a field only when it has a value.
+ * Today the legal fields hold German placeholder ("Muster") values: `demo: true` marks them,
+ * the demo report lists them and `npm run check:publish` fails until the owner replaces them
+ * with verified data and removes the flag.
  */
 export const company = {
-  legal_company_name: '',
-  registered_address: '',
-  registration_number: '',
+  demo: true,
+  legal_company_name: 'Musterfirma GmbH',
+  registered_address: 'Musterstraße 1, 12345 Musterstadt',
+  registration_number: 'Amtsgericht Musterstadt, HRB 123456',
   // Real profile addresses only. The platform name is shown as written link text.
   social_links: [{ platform: 'GitHub', url: githubOrgUrl }],
   contact_channels: {

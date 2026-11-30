@@ -94,7 +94,7 @@ test('tables scroll inside their own container at 320', async ({ page }) => {
   }
 });
 
-// Words only break at spaces and hyphens, or by hyphenation of words with ten or more letters.
+// Words only break at spaces and hyphens, or by hyphenation of long words (see hyphenation.spec.ts).
 // A word that fits on a line never breaks without hyphenation; forced break rules are never used.
 for (const path of SAMPLE_PAGES) {
   test(`no word is split by force at 320 on ${label(path)}`, async ({ page }) => {
@@ -123,11 +123,12 @@ for (const path of SAMPLE_PAGES) {
           range.setEnd(node, m.index + m[0].length);
           const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0);
           if (rects.length < 2 || new Set(rects.map((r) => Math.round(r.top))).size < 2) continue;
-          // Browsers count punctuation in hyphenate-limit-chars, so the whole token is measured.
-          const letters = m[0].length;
+          // hyphenate-limit-chars is 12 5 5 because browsers count punctuation: a word of ten
+          // letters or fewer must never break; a part of a longer compound may hyphenate.
+          const letters = m[0].replace(/[^\p{L}]/gu, '').length;
           const hyphenated = style.hyphens === 'auto' || (style as any).webkitHyphens === 'auto';
           const full = rects.reduce((sum, r) => sum + r.width, 0);
-          if (letters < 10 && full <= width) out.push(`short word split: ${el.tagName.toLowerCase()} "${m[0]}"`);
+          if (letters <= 10 && full <= width) out.push(`short word split: ${el.tagName.toLowerCase()} "${m[0]}"`);
           else if (!hyphenated && full <= width) out.push(`word split without hyphenation: ${el.tagName.toLowerCase()} "${m[0]}"`);
         }
       }

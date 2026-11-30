@@ -19,9 +19,11 @@ interface Props {
   canonical?: string;
   noindex?: boolean;
   home?: boolean;
+  /** Pages such as 404 bring their own minimal header and footer through the slots of the same name. */
+  minimal?: boolean;
 }
 
-const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false } = Astro.props;
+const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false } = Astro.props;
 const { locale } = ctx;
 const fullTitle = home ? `${site.productName}: ${title}` : `${title} · ${site.productName}`;
 const xDefault = alternates.find((a) => a.locale === DEFAULT_LOCALE);
@@ -76,11 +78,11 @@ const theme = {
   </head>
   <body>
     <a class="skip-link" href="#main">{ctx.t('meta.skip')}</a>
-    <Header ctx={ctx} versions={versions} />
+    {minimal ? <slot name="header" /> : <Header ctx={ctx} versions={versions} />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer ctx={ctx} />
+    {minimal ? <slot name="footer" /> : <Footer ctx={ctx} />}
     <script is:inline define:vars={{ themeNames: theme }}>
       // Progressive enhancement: theme button, menu disclosure, dropdowns and the wide-header check.
       (function () {

@@ -2,11 +2,13 @@
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 import { SITE_URL, SITE_BASE } from './src/site.config.mjs';
+import folderIndex from './src/integrations/folder-index.mjs';
 
 // GitHub Pages project site today: https://atonota.github.io/corecore.dev
 // A custom domain later: set SITE_URL and SITE_BASE="" (no code change).
 // Addresses have no trailing slash: "/de/produkte" is built as "de/produkte.html".
 // OUT_DIR lets the pseudo-localisation build (PSEUDO=1) write to its own folder.
+// folderIndex() copies "de.html" to "de/index.html" (and so on) so both address forms work.
 export default defineConfig({
   site: SITE_URL,
   base: SITE_BASE || '/',
@@ -16,6 +18,7 @@ export default defineConfig({
     format: 'file',
     inlineStylesheets: 'auto',
   },
+  integrations: [folderIndex()],
   vite: {
     resolve: {
       alias: {

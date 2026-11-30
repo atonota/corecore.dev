@@ -1,6 +1,6 @@
 // Information architecture, languages and GILT checks against the built site.
 import { expect, test, type APIRequestContext } from '@playwright/test';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { BASE_URL } from '../playwright.config';
 import { SITE_URL, SITE_BASE, company } from '../src/site.config.mjs';
@@ -268,13 +268,58 @@ test('the root address sends visitors to the German home page without guessing',
   expect(doc).not.toMatch(/navigator\.language|accept-language/i);
 });
 
-test('an unknown address shows the 404 page in three languages', async ({ page }) => {
-  const response = await page.goto('de/gibt-es-nicht');
+for (const [path, lang, title, homeText] of [
+  ['de/gibt-es-nicht', 'de-DE', 'Seite nicht gefunden', 'Zur Startseite'],
+  ['en-gb/does-not-exist', 'en-GB', 'Page not found', 'Go to the home page'],
+  ['tr/yok-boyle-bir-sayfa', 'tr-TR', 'Sayfa bulunamadı', 'Ana sayfaya dönün'],
+] as const) {
+  test(`an unknown address under /${path.split('/')[0]} shows the 404 page in its language first`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    expect(await page.title()).toContain(title);
+    await expect(page.locator('.nf-block').first()).toHaveAttribute('lang', lang);
+    await expect(page.locator('.nf-block').first().getByRole('link', { name: homeText })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    // A minimal header: the logo and the three locale homes, no German-only navigation.
+    await expect(page.locator('.nav-main')).toHaveCount(0);
+    for (const home of ['de', 'en-gb', 'tr']) {
+      await expect(page.locator(`header .min-langs a[href="${localPath(home === 'de' ? 'de-DE' : home === 'en-gb' ? 'en-GB' : 'tr-TR', '')}"]`)).toHaveCount(1);
+    }
+  });
+}
+
+test('without JavaScript the 404 page lists Deutsch, English (UK), Türkçe in this order', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const response = await page.goto('tr/yok-boyle-bir-sayfa');
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Seite nicht gefunden');
-  await expect(page.locator('[lang="en-GB"] h2')).toHaveText('Page not found');
-  await expect(page.locator('[lang="tr-TR"] h2')).toHaveText('Sayfa bulunamadı');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  expect(await page.locator('.nf-block').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))).toEqual(['de-DE', 'en-GB', 'tr-TR']);
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE');
+  await context.close();
+});
+
+test('every page whose path is also a folder has an identical folder index copy', () => {
+  const dist = join(process.cwd(), 'dist');
+  const files: string[] = [];
+  const walk = (dir: string) => readdirSync(dir).forEach((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : files.push(join(dir, n))));
+  walk(dist);
+  let copies = 0;
+  for (const file of files.filter((f) => f.endsWith('.html') && !f.endsWith('/index.html'))) {
+    const folder = file.slice(0, -'.html'.length);
+    if (!existsSync(folder) || !statSync(folder).isDirectory()) continue;
+    const copy = join(folder, 'index.html');
+    expect(existsSync(copy), `${relative(dist, copy)} exists`).toBe(true);
+    expect(readFileSync(copy).equals(readFileSync(file)), `${relative(dist, copy)} equals ${relative(dist, file)}`).toBe(true);
+    copies += 1;
+  }
+  expect(copies, 'locale homes and listing pages have copies').toBeGreaterThanOrEqual(3 + 3 * 6);
+  const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  expect(sitemap).not.toContain('index.html');
+  expect(sitemap).not.toMatch(/<loc>[^<]+\/<\/loc>/);
 });
 
 test('robots.txt and security.txt', async ({ request }) => {
@@ -293,12 +338,19 @@ test('robots.txt and security.txt', async ({ request }) => {
   expect(days).toBeLessThanOrEqual(366);
 });
 
-test('company information is shown only when it is set', async ({ request }) => {
-  const doc = await get(request, localPath('de-DE', ''));
-  const footer = doc.slice(doc.indexOf('<footer'), doc.indexOf('</footer>'));
-  if (!company.legal_company_name) {
-    expect(footer).not.toContain('<address');
-    expect(footer).not.toContain('©');
+test('the footer shows company information and the copyright line from the settings', async ({ request }) => {
+  const year = new Date().getUTCFullYear();
+  for (const locale of LOCALE_CODES) {
+    const doc = await get(request, localPath(locale, ''));
+    const footer = doc.slice(doc.indexOf('<footer'), doc.indexOf('</footer>'));
+    if (company.legal_company_name) {
+      expect(footer).toContain(`© ${year} ${company.legal_company_name}`);
+      expect(footer).toContain('<address');
+      expect(footer).toContain(company.registered_address);
+    } else {
+      expect(footer).not.toContain('<address');
+      expect(footer).not.toContain('©');
+    }
+    expect(footer).not.toMatch(/Cookie-Einstellungen|Cookie settings|Çerez tercihleri/);
   }
-  expect(footer).not.toMatch(/Cookie-Einstellungen/);
 });

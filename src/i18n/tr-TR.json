@@ -218,10 +218,8 @@
     "desc": "{idp}, {product} için girişi sağlar. {product} de {idp} ürününün Frappe parçasını kurmak için kullanılır.",
     "productNote": "SaaS SDK",
     "idpNote": "Kimlik ürünü, Keycloak",
-    "builds": "Frappe parçasını",
-    "buildsTwo": "kurar",
-    "gives": "Girişi",
-    "givesTwo": "sağlar",
+    "builds": "{product}, {idp} ürününün Frappe parçasını kurar.",
+    "gives": "{idp}, {product} için girişi sağlar.",
     "caption": "Oklar hangi ürünün diğerine ne verdiğini gösterir."
   },
   "collection": {
