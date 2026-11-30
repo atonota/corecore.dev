@@ -2,7 +2,12 @@
 // fields have no name, and a valid submit only opens the thank-you page of the same language.
 import { expect, test } from '@playwright/test';
 import { company } from '../src/site.config.mjs';
-import { focusIndicatorProblem, open } from './helpers';
+import { focusIndicatorProblem, open, tabKeys } from './helpers';
+
+let KEYS = tabKeys('chromium');
+test.beforeEach(({ browserName }) => {
+  KEYS = tabKeys(browserName);
+});
 
 const DEMO = !company.contact_channels.form_endpoint;
 const THANKS = { de: 'de/danke', 'en-gb': 'en-gb/thank-you', tr: 'tr/tesekkurler' } as const;
@@ -73,8 +78,8 @@ test.describe('contact form', () => {
   test('keyboard: radio options and the submit button show the focus bar', async ({ page }) => {
     await open(page, 'tr/iletisim');
     await page.locator('#form-contact-intent').focus();
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press(KEYS.next);
+    await page.keyboard.press(KEYS.prev);
     await page.keyboard.press('ArrowDown');
     await expect(page.locator('input[data-field="intent"]:checked')).toHaveCount(1);
     expect(await focusIndicatorProblem(page)).toBe('');

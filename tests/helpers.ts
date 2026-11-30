@@ -26,7 +26,9 @@ export async function ready(page: Page) {
 
 export async function open(page: Page, path: string) {
   const response = await page.goto(path);
-  expect(response?.status(), `HTTP status for ${label(path)}`).toBe(EXPECTED_STATUS[path] ?? 200);
+  // WebKit may answer a repeated visit from its cache with 304 Not Modified.
+  const status = response?.status() === 304 ? 200 : response?.status();
+  expect(status, `HTTP status for ${label(path)}`).toBe(EXPECTED_STATUS[path] ?? 200);
   await ready(page);
 }
 
@@ -176,4 +178,12 @@ export async function focusShown(page: Page) {
     const underline = style.textDecorationLine.includes('underline') && parseFloat(style.textDecorationThickness) >= 3;
     return bar || underline;
   });
+}
+
+/**
+ * Keys that move focus through every focusable element. WebKit (like Safari by default)
+ * skips links on a plain Tab; Option+Tab reaches them, and it still reports key "Tab".
+ */
+export function tabKeys(browserName: string) {
+  return browserName === 'webkit' ? { next: 'Alt+Tab', prev: 'Alt+Shift+Tab' } : { next: 'Tab', prev: 'Shift+Tab' };
 }

@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { PAGES, SAMPLE_PAGES, focusIndicatorProblem, focusShown, label, open } from './helpers';
+import { PAGES, SAMPLE_PAGES, focusIndicatorProblem, focusShown, label, open, tabKeys } from './helpers';
+
+let KEYS = tabKeys('chromium');
+test.beforeEach(({ browserName }) => {
+  KEYS = tabKeys(browserName);
+});
 
 const html = (page: Page) => page.locator('html');
 
@@ -7,7 +12,7 @@ test.describe('focus mode', () => {
   test('starts off, Tab turns it on, pointerdown turns it off', async ({ page }) => {
     await open(page, 'de');
     await expect(html(page)).not.toHaveAttribute('data-kbd', /.*/);
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(KEYS.next);
     await expect(html(page)).toHaveAttribute('data-kbd', '');
     await page.mouse.move(5, 400);
     await page.mouse.down();
@@ -21,7 +26,7 @@ test.describe('focus mode', () => {
       await page.keyboard.press(key);
       await expect(html(page), `after ${key}`).not.toHaveAttribute('data-kbd', /.*/);
     }
-    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press(KEYS.prev);
     await expect(html(page)).toHaveAttribute('data-kbd', '');
   });
 
@@ -40,7 +45,7 @@ test.describe('focus mode', () => {
         const seen = new Set<string>();
         const problems: string[] = [];
         for (let i = 0; i < 200; i += 1) {
-          await page.keyboard.press('Tab');
+          await page.keyboard.press(KEYS.next);
           const key = await page.evaluate(() => {
             const el = document.activeElement as HTMLElement;
             return el === document.body ? 'body' : `${el.tagName}|${el.id}|${el.getAttribute('href') ?? ''}|${(el.textContent || '').trim().slice(0, 20)}|${Math.round(el.getBoundingClientRect().top + scrollY)}`;
@@ -59,7 +64,7 @@ test.describe('focus mode', () => {
 
 test('the skip link is first and moves focus to the main content', async ({ page }) => {
   await open(page, 'tr/kaynaklar');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(KEYS.next);
   const skip = page.locator('.skip-link');
   await expect(skip).toBeFocused();
   await expect(skip).toHaveText('İçeriğe geç');
@@ -90,13 +95,13 @@ test.describe('menu disclosure at 320', () => {
 
     // Submenus are expandable lists inside the menu.
     const group = nav.locator('.nav-group-btn').first();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(KEYS.next);
     await expect(group).toBeFocused();
     await page.keyboard.press('Enter');
     expect(await group.getAttribute('aria-expanded')).toBe('true');
     await expect(nav.getByRole('link', { name: 'Produkte', exact: true })).toHaveAttribute('aria-current', 'page');
     // Escape closes the submenu first, then the menu, and focus goes back each time.
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(KEYS.next);
     await page.keyboard.press('Escape');
     expect(await group.getAttribute('aria-expanded')).toBe('false');
     await expect(group).toBeFocused();
@@ -141,7 +146,7 @@ test.describe('dropdowns at 1366', () => {
     const panel = page.locator(`#${await first.getAttribute('aria-controls')}`);
     await expect(panel).toBeVisible();
     await expect(panel.getByRole('link').first()).toHaveAttribute('href', /\/en-gb\//);
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(KEYS.next);
     await page.keyboard.press('Escape');
     expect(await first.getAttribute('aria-expanded')).toBe('false');
     await expect(first).toBeFocused();
@@ -240,8 +245,8 @@ test('pages render without JavaScript', async ({ browser }) => {
     await expect(page.locator('main')).not.toBeEmpty();
   }
   await page.goto('de');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(KEYS.next);
+  await page.keyboard.press(KEYS.next);
   expect(await focusIndicatorProblem(page)).toBe('');
   await context.close();
 });
