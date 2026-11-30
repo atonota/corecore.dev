@@ -122,7 +122,7 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
               <input type="checkbox" id={id} name={nameOf(field)} value="yes" data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
               <span>{ctx.t(`form.field.${field.name}`)} {req}</span>
             </label>
-            {ctx.page('privacy') && <p class="hint"><a href={ctx.page('privacy')}>{ctx.t('form.privacyLink')}</a></p>}
+            {ctx.page('privacy') && <p class="hint"><a class="more" href={ctx.page('privacy')}>{ctx.t('form.privacyLink')}</a></p>}
             <p class="field-error" id={errorId} hidden></p>
           </div>
         );

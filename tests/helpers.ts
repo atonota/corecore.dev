@@ -122,8 +122,14 @@ export async function overlappingControls(page: Page) {
  */
 export async function focusIndicatorProblem(page: Page) {
   return page.evaluate(() => {
-    const el = document.activeElement as HTMLElement | null;
+    let el = document.activeElement as HTMLElement | null;
     if (!el || el === document.body) return 'nothing focused';
+    // Radio buttons and check boxes show the bar under their whole option label.
+    if (el.matches('input[type="radio"], input[type="checkbox"]') && el.closest('.choice')) {
+      const own = getComputedStyle(el);
+      if (own.outlineStyle !== 'none' && parseFloat(own.outlineWidth) > 0) return `input: outline ${own.outline}`;
+      el = el.closest('.choice') as HTMLElement;
+    }
     const style = getComputedStyle(el);
     const name = `${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''} "${(el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24)}"`;
     if (style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0) return `${name}: outline ${style.outline}`;

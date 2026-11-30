@@ -123,7 +123,8 @@ for (const path of SAMPLE_PAGES) {
           range.setEnd(node, m.index + m[0].length);
           const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0);
           if (rects.length < 2 || new Set(rects.map((r) => Math.round(r.top))).size < 2) continue;
-          const letters = m[0].replace(/[^\p{L}]/gu, '').length;
+          // Browsers count punctuation in hyphenate-limit-chars, so the whole token is measured.
+          const letters = m[0].length;
           const hyphenated = style.hyphens === 'auto' || (style as any).webkitHyphens === 'auto';
           const full = rects.reduce((sum, r) => sum + r.width, 0);
           if (letters < 10 && full <= width) out.push(`short word split: ${el.tagName.toLowerCase()} "${m[0]}"`);

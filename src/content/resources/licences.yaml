@@ -35,7 +35,7 @@ translations:
       Diese Zusammenfassung ist keine Rechtsberatung. Maßgeblich ist der vollständige Lizenztext.
     texts:
       table:
-        title: "Lizenzen der eingesetzten Projekte"
+        title: "Projekte und ihre Lizenzen"
       frappe:
         title: "Frappe"
         text: "Das Framework, auf dem das Backend aufbaut."
@@ -79,7 +79,7 @@ translations:
       This summary is not legal advice. The full licence text applies.
     texts:
       table:
-        title: "Licences of the projects we use"
+        title: "Projects and their licences"
       frappe:
         title: "Frappe"
         text: "The framework the back end is built on."
@@ -123,7 +123,7 @@ translations:
       Bu özet hukuki danışmanlık değildir. Lisansın tam metni geçerlidir.
     texts:
       table:
-        title: "Kullandığımız projelerin lisansları"
+        title: "Projeler ve lisansları"
       frappe:
         title: "Frappe"
         text: "Arka ucun üzerine kurulduğu çatı."

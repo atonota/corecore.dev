@@ -26,7 +26,9 @@ export function makeContext({ locale, records, routes, route }) {
       return qs ? `${href}?${qs}` : href;
     },
     record: (collection, id) => recordHref(records, collection, id, locale),
-    html: (html, where) => resolveLinks(html ?? '', records, locale, where),
+    // A paragraph that holds only a link is a standalone control: it gets the full hit area.
+    html: (html, where) =>
+      resolveLinks(html ?? '', records, locale, where).replace(/<p>\s*<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/g, '<p><a class="more" href="$1">$2</a></p>'),
     /** Resolves a target written in content: "/~page/id", "/~collection/id" or an absolute URL. */
     target: (value, where) => {
       const m = /^\/~([a-z_]+)\/([a-z0-9_-]+)$/.exec(value);

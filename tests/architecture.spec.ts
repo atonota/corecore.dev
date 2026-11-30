@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { BASE_URL } from '../playwright.config';
 import { SITE_URL, SITE_BASE, company } from '../src/site.config.mjs';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localPath, registryPath, detailPath } from '../src/lib/registry.mjs';
-import { DATE_OPTIONS } from '../src/i18n/index.mjs';
+import { DATE_OPTIONS } from '../src/i18n/format.mjs';
 import { RECORDS, ROUTES, rel } from './site';
 
 const origin = new URL(BASE_URL).origin;
@@ -212,7 +212,7 @@ test('relations appear on both sides', async ({ request }) => {
 test('main content stays in the page language', async ({ page }) => {
   // Function words that only one of the three languages uses. Names and product terms are not counted.
   const WORDS: Record<string, string[]> = {
-    'de-DE': ['und', 'der', 'die', 'das', 'ist', 'nicht', 'mit', 'für', 'auf', 'wir', 'sie', 'eine', 'werden'],
+    'de-DE': ['und', 'der', 'die', 'das', 'ist', 'nicht', 'für', 'auf', 'wir', 'sie', 'eine', 'werden', 'oder'],
     'en-GB': ['the', 'and', 'is', 'with', 'for', 'your', 'not', 'this', 'that', 'you', 'are', 'our', 'we'],
     'tr-TR': ['ve', 'bir', 'bu', 'için', 'ile', 'değil', 'olarak', 'gibi', 'daha', 'çok', 'olan', 'veya'],
   };

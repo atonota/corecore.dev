@@ -232,7 +232,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           {s.type === 'collection' && <CollectionCards ctx={ctx} collection={s.source} kind={s.kind} limit={s.limit} group={s.group} count={s.count} />}
 
           {s.type === 'table' && (
-            <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0">
+            <div class="table-wrap" role="region" aria-label={head.caption} tabindex="0">
               <table>
                 {head.caption && <caption class="sr-only">{head.caption}</caption>}
                 <thead><tr>{head.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
@@ -322,7 +322,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           )}
 
           {s.type === 'licences' && (
-            <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0">
+            <div class="table-wrap" role="region" aria-label={ctx.t('licences.caption')} tabindex="0">
               <table>
                 <caption class="sr-only">{ctx.t('licences.caption')}</caption>
                 <thead><tr><th scope="col">{ctx.t('licences.project')}</th><th scope="col">{ctx.t('licences.licence')}</th><th scope="col">{ctx.t('licences.use')}</th></tr></thead>
@@ -336,7 +336,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           )}
 
           {s.type === 'glossary' && (
-            <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0">
+            <div class="table-wrap" role="region" aria-label={ctx.t('glossary.caption')} tabindex="0">
               <table>
                 <caption class="sr-only">{ctx.t('glossary.caption')}</caption>
                 <thead><tr>{['de-DE', 'en-GB', 'tr-TR'].map((l) => <th scope="col" lang={l}>{({ 'de-DE': 'Deutsch', 'en-GB': 'English (UK)', 'tr-TR': 'Türkçe' } as any)[l]}</th>)}</tr></thead>

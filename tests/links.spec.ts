@@ -20,6 +20,10 @@ test('internal links and in-page anchors resolve on every page; addresses have n
   }
   for (const { from, href } of collected) {
     const target = new URL(href);
+    if (target.protocol === 'mailto:') {
+      if (!/@example\.(com|org|net)$/.test(target.pathname)) problems.push(`${label(from)} mails a real-looking address: ${href}`);
+      continue;
+    }
     if (target.origin !== origin) {
       if (!ALLOWED_HOSTS.has(target.host)) problems.push(`${label(from)} links to an unexpected host: ${href}`);
       if (target.protocol !== 'https:') problems.push(`${label(from)} uses a non-https link: ${href}`);
@@ -60,7 +64,7 @@ async function externalLinks(page: Page) {
     await open(page, path);
     for (const href of await page.evaluate(() => Array.from(document.querySelectorAll('a[href]')).map((a) => (a as HTMLAnchorElement).href))) {
       const u = new URL(href);
-      if (u.origin !== origin) urls.add(`${u.origin}${u.pathname}`);
+      if (u.protocol.startsWith('http') && u.origin !== origin) urls.add(`${u.origin}${u.pathname}`);
     }
   }
   return [...urls].sort();

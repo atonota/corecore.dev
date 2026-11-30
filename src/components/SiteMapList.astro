@@ -28,14 +28,13 @@ const groups = GROUPS.map((g) => ({
     .filter(Boolean) as any[],
 })).filter((g) => g.pages.length);
 ---
-<section class="section" aria-labelledby="sitemap-groups">
+<div class="section">
   <div class="wrap">
-    <h2 id="sitemap-groups" class="sr-only">{ctx.t('meta.footerNav')}</h2>
     <div class="sitemap-grid">
       {
         groups.map((g, i) => (
           <nav class="sitemap-group" aria-labelledby={`sitemap-g-${i}`}>
-            <h3 id={`sitemap-g-${i}`}>{g.title}</h3>
+            <h2 id={`sitemap-g-${i}`}>{g.title}</h2>
             <ul>
               {g.pages.map((p: any) => (
                 <li>
@@ -53,4 +52,4 @@ const groups = GROUPS.map((g) => ({
       }
     </div>
   </div>
-</section>
+</div>

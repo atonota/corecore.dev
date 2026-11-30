@@ -248,6 +248,18 @@ textarea {
 
 /* ---------- Layout ---------- */
 
+/* Grid and flex children may shrink below their longest word, so a long German word or a
+   large text size wraps (or hyphenates) inside its box instead of pushing the page sideways. */
+:where(.grid, .cap-group, .cap-group-head, .cap-items, .pricing, .stats, .split, .hero-grid, .hero-copy, .cta-box, .phase-cards, .phase-level, .legend, .sitemap-grid, .footer-nav, .footer-grid, .footer-brand, .form, .field, .page-head-inner, .not-found, .timeline, .faq, .repo-list, .actions, .notice, .card, .plan, .person, .checks > li, .steps > li, .choice, .link-row, .link-row-title, .detail-meta, .collection-group, .phase-card, .timeline > li, .cap-item, .repo, .stat, .layers > li, .card-head, .cap-group-title, .breadcrumbs li, .lang-option, .nav-group-btn, .btn, .more) > * {
+  min-width: 0;
+}
+
+.quote figure > *,
+.person > span:last-child > *,
+:where(.phase-card ul, .checks, .sitemap-group ul, .nav-list, .nav-sub, .footer-col ul, .choices, .footer-inline, .logos, .breadcrumbs ol) > * {
+  min-width: 0;
+}
+
 .wrap {
   width: 100%;
   max-width: var(--page-max);
@@ -365,8 +377,9 @@ textarea {
   container: site-header / inline-size;
 }
 
-/* Sticky only with JavaScript (the menu is folded) and where the viewport is tall enough. */
-@media (min-height: 34rem) {
+/* Sticky only with JavaScript (the menu is folded), on wide and tall viewports. On phones the
+   header scrolls away, so a large text size never leaves the header covering the page. */
+@media (min-width: 64rem) and (min-height: 34rem) {
   html.js .site-header {
     position: sticky;
     inset-block-start: 0;
@@ -699,7 +712,7 @@ html.js .site-nav:not([data-open]) {
   gap: var(--sp-2);
   min-height: var(--hit);
   max-width: 100%;
-  padding: var(--sp-2) var(--sp-5);
+  padding: var(--sp-2) var(--sp-4);
   border: 0;
   border-radius: var(--r-md);
   font-weight: var(--fw-strong);
@@ -887,7 +900,9 @@ html.js .site-nav:not([data-open]) {
 .crumb {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: var(--hit);
+  min-width: var(--hit);
   color: var(--c-ink-2);
 }
 
@@ -928,7 +943,7 @@ html.js .site-nav:not([data-open]) {
   gap: var(--sp-3);
   align-content: start;
   height: 100%;
-  padding: var(--sp-5);
+  padding: var(--sp-5) var(--sp-4);
   border-radius: var(--r-lg);
   background: var(--c-surface);
   --elev: var(--sh-1);
@@ -1103,7 +1118,7 @@ a.card:active {
   gap: var(--sp-4);
   height: 100%;
   margin: 0;
-  padding: var(--sp-5);
+  padding: var(--sp-5) var(--sp-4);
   border-radius: var(--r-lg);
   background: var(--c-surface);
 }
@@ -1340,7 +1355,7 @@ a.card:active {
   display: grid;
   gap: var(--sp-5);
   align-items: center;
-  padding: var(--sp-6);
+  padding: var(--sp-5) var(--sp-4);
   border-radius: var(--r-lg);
   background: var(--c-accent-soft);
 }
@@ -1352,6 +1367,7 @@ a.card:active {
 @media (min-width: 48rem) {
   .cta-box {
     grid-template-columns: minmax(0, 1fr) auto;
+    padding: var(--sp-6);
   }
 }
 
@@ -1479,6 +1495,7 @@ a.card:active {
 
 .link-row-title {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2);
   color: var(--c-accent);
@@ -1798,7 +1815,7 @@ tbody tr:last-child > * {
   padding-inline-start: var(--sp-4);
 }
 
-.sitemap-group h3 {
+.sitemap-group h2 {
   font-size: var(--fs-lead);
   margin-block-end: var(--sp-2);
 }
@@ -1807,6 +1824,7 @@ tbody tr:last-child > * {
   display: inline-flex;
   align-items: center;
   min-height: var(--hit);
+  min-width: var(--hit);
 }
 
 /* ---------- Footer ---------- */
