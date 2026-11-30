@@ -1,0 +1,215 @@
+id: resources
+type: page
+owner: site-team
+doc_links:
+  - { id: doc-requirements, path: gereksinimler/ }
+  - { id: doc-decisions, path: kararlar/ }
+  - { id: doc-catalogue, path: karar-katalogu/ }
+  - { id: doc-open, path: acik-kararlar/ }
+  - { id: doc-rails, path: raylar/ }
+  - { id: doc-press, path: rail-1-press/ }
+  - { id: doc-config, path: rail-2-yapilandirma/ }
+  - { id: doc-core, path: rail-2-gelistirme/ }
+  - { id: doc-panel, path: rail-3-frontend/ }
+  - { id: doc-identity, path: rail-4-keycloak/ }
+  - { id: doc-ai, path: rail-5-ai/ }
+  - { id: doc-ops, path: rail-6-operasyon/ }
+  - { id: doc-roadmap, path: yol-haritasi/ }
+  - { id: doc-quality, path: kalite-kurallari/ }
+  - { id: doc-app, path: app-cercevesi/ }
+  - { id: doc-shell, path: admin-shell/ }
+  - { id: doc-help, path: yardim-tur/ }
+  - { id: doc-idp, path: atonota-login/ }
+sections:
+  - { id: list, type: collection, source: resources, group: kind, count: true }
+  - { id: docs, type: docs, band: true }
+translations:
+  de-DE:
+    status: published
+    title: Ressourcen
+    summary: Leitfäden, Artikel, Berichte und Veranstaltungen rund um {{product}}. Dazu die technische Dokumentation des Projekts.
+    texts:
+      list:
+        title: Alle Ressourcen
+      docs:
+        title: Technisches Dokumentationszentrum
+      doc-requirements:
+        title: "Anforderungen"
+        text: "Alle Anforderungen, filterbar nach Phase und Status."
+      doc-decisions:
+        title: "Feste Entscheidungen"
+        text: "Die festen Entscheidungen und der Umfang des Projekts."
+      doc-catalogue:
+        title: "Entscheidungskatalog"
+        text: "Entscheidungen zu Identität, KI, Oberfläche und Qualität."
+      doc-open:
+        title: "Offene Entscheidungen"
+        text: "Offene Fragen, Risiken und externe Abhängigkeiten."
+      doc-rails:
+        title: "Arbeitsbereiche im Überblick"
+        text: "Die sechs Arbeitsbereiche mit Verantwortung und Grenzen."
+      doc-press:
+        title: "Bereich 1: Press"
+        text: "Abonnements, Tarife und Bezahlung."
+      doc-config:
+        title: "Bereich 2: Mandanten-Konfiguration"
+        text: "Gemeinsame Einstellungen der Mandanten-Sites."
+      doc-core:
+        title: "Bereich 2: platform_core"
+        text: "Berechtigungslogik, Meta-API und Ereigniswarteschlange."
+      doc-panel:
+        title: "Bereich 3: Headless Panel"
+        text: "Das Panel aus Metadaten und sein Rahmen."
+      doc-identity:
+        title: "Bereich 4: Identität"
+        text: "Keycloak, Einmalanmeldung und Identitätsabgleich."
+      doc-ai:
+        title: "Bereich 5: KI"
+        text: "Agentendienst, Vorschau und Freigabe."
+      doc-ops:
+        title: "Bereich 6: Betrieb"
+        text: "Betreiberaufgaben, Support und Buchhaltung."
+      doc-roadmap:
+        title: "Fahrplan"
+        text: "Die Phasen P0 bis P7 und ihre Abhängigkeiten."
+      doc-quality:
+        title: "Qualitätsregeln"
+        text: "Regeln für Sicherheit, Leistung und Wartbarkeit."
+      doc-app:
+        title: "Anwendungsrahmen"
+        text: "Die gemeinsame Vorlage für jede Anwendung."
+      doc-shell:
+        title: "Verwaltungsrahmen"
+        text: "Was jedes Verwaltungspanel enthalten muss."
+      doc-help:
+        title: "Hilfe und Touren"
+        text: "Regeln für Hilfe am Bildschirm und geführte Touren."
+      doc-idp:
+        title: "{{idp}}"
+        text: "Beschreibung des eigenständigen Anmeldeprodukts."
+  en-GB:
+    status: published
+    title: Resources
+    summary: Guides, articles, reports and events about {{product}}. Plus the project's technical documentation.
+    texts:
+      list:
+        title: All resources
+      docs:
+        title: Technical documentation centre
+      doc-requirements:
+        title: "Requirements"
+        text: "Every requirement, filterable by phase and status."
+      doc-decisions:
+        title: "Fixed decisions"
+        text: "The fixed decisions and the scope of the project."
+      doc-catalogue:
+        title: "Decision catalogue"
+        text: "Decisions on identity, AI, interface and quality."
+      doc-open:
+        title: "Open decisions"
+        text: "Open questions, risks and external dependencies."
+      doc-rails:
+        title: "Work streams overview"
+        text: "The six work streams with their owners and limits."
+      doc-press:
+        title: "Stream 1: Press"
+        text: "Subscriptions, plans and payment."
+      doc-config:
+        title: "Stream 2: Tenant configuration"
+        text: "Shared settings of the tenant sites."
+      doc-core:
+        title: "Stream 2: platform_core"
+        text: "Permission engine, meta API and event queue."
+      doc-panel:
+        title: "Stream 3: Headless panel"
+        text: "The metadata-driven panel and its shell."
+      doc-identity:
+        title: "Stream 4: Identity"
+        text: "Keycloak, single sign-in and identity sync."
+      doc-ai:
+        title: "Stream 5: AI"
+        text: "Agent service, preview and approval."
+      doc-ops:
+        title: "Stream 6: Operations"
+        text: "Operator tasks, support and accounting."
+      doc-roadmap:
+        title: "Roadmap"
+        text: "Phases P0 to P7 and their dependencies."
+      doc-quality:
+        title: "Quality rules"
+        text: "Rules for security, performance and maintainability."
+      doc-app:
+        title: "Application framework"
+        text: "The shared template every application follows."
+      doc-shell:
+        title: "Admin shell"
+        text: "What every admin panel must contain."
+      doc-help:
+        title: "Help and tours"
+        text: "Rules for on-screen help and guided tours."
+      doc-idp:
+        title: "{{idp}}"
+        text: "Definition of the stand-alone sign-in product."
+  tr-TR:
+    status: published
+    title: Kaynaklar
+    summary: "{{product}} hakkında rehberler, makaleler, raporlar ve etkinlikler. Projenin teknik belgeleri de burada."
+    texts:
+      list:
+        title: Bütün kaynaklar
+      docs:
+        title: Teknik belge merkezi
+      doc-requirements:
+        title: "Gereksinimler"
+        text: "Bütün gereksinimler. Faz ve duruma göre süzebilirsiniz."
+      doc-decisions:
+        title: "Sabit kararlar"
+        text: "Projenin değişmeyen kararları ve kapsam sınırı."
+      doc-catalogue:
+        title: "Karar kataloğu"
+        text: "Kimlik, AI, arayüz ve kalite kararları."
+      doc-open:
+        title: "Açık kararlar"
+        text: "Açık sorular, riskler ve dış bağımlılıklar."
+      doc-rails:
+        title: "Raylara genel bakış"
+        text: "Altı çalışma hattının sahipleri ve sınırları."
+      doc-press:
+        title: "Ray 1: Press"
+        text: "Abonelik, plan ve ödeme."
+      doc-config:
+        title: "Ray 2: Kiracı yapılandırması"
+        text: "Kiracı sitelerinin ortak ayarları."
+      doc-core:
+        title: "Ray 2: platform_core"
+        text: "Yetki motoru, meta API ve olay kuyruğu."
+      doc-panel:
+        title: "Ray 3: Headless panel"
+        text: "Meta veriden çalışan panel ve kabuk."
+      doc-identity:
+        title: "Ray 4: Kimlik"
+        text: "Keycloak, tek oturum ve kimlik eşitleme."
+      doc-ai:
+        title: "Ray 5: AI"
+        text: "Ajan servisi, önizleme ve onay akışı."
+      doc-ops:
+        title: "Ray 6: Operasyon"
+        text: "Operatör işleri, destek ve muhasebe."
+      doc-roadmap:
+        title: "Yol haritası"
+        text: "P0 ile P7 arasındaki fazlar ve bağımlılıkları."
+      doc-quality:
+        title: "Kalite kuralları"
+        text: "Güvenlik, performans ve sürdürülebilirlik kuralları."
+      doc-app:
+        title: "Uygulama çerçevesi"
+        text: "Her uygulamanın uyduğu ortak şablon."
+      doc-shell:
+        title: "Yönetim kabuğu"
+        text: "Her yönetim panelinde bulunması gereken parçalar."
+      doc-help:
+        title: "Yardım ve tur"
+        text: "Ekran içi yardım ve tur kuralları."
+      doc-idp:
+        title: "{{idp}}"
+        text: "Bağımsız giriş ürününün tanımı."

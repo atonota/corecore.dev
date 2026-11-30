@@ -1,0 +1,55 @@
+id: webinar-tenants
+type: resource
+kind: event
+owner: site-team
+order: 9
+demo: true
+date: "2027-01-21"
+product_ids: [sdk, cloud]
+solution_ids: [multi-tenant-press]
+translations:
+  de-DE:
+    status: published
+    slug: webinar-mandanten-mit-press
+    title: "Webinar: Mandanten sicher trennen mit Press"
+    summary: "Eine Stunde Live-Vorführung mit Fragerunde. Online und kostenlos."
+    body: |
+      ## Inhalt
+
+      - Wie Press für jeden Mandanten eine eigene Site anlegt.
+      - Wie Sicherungen und Updates je Mandant laufen.
+      - Fragen und Antworten mit dem Plattformteam.
+
+      ## Teilnahme
+
+      Das Webinar findet online statt und dauert 60 Minuten. Die Anmeldung läuft über die [Kontaktseite](/~page/contact).
+  en-GB:
+    status: published
+    slug: webinar-tenants-with-press
+    title: "Webinar: separating tenants safely with Press"
+    summary: "A one-hour live demonstration with questions and answers. Online and free."
+    body: |
+      ## Agenda
+
+      - How Press creates a separate site for each tenant.
+      - How backups and updates run per tenant.
+      - Questions and answers with the platform team.
+
+      ## Taking part
+
+      The webinar is online and lasts 60 minutes. Register through the [contact page](/~page/contact).
+  tr-TR:
+    status: published
+    slug: webinar-press-ile-kiracilar
+    title: "Webinar: Press ile kiracıları güvenle ayırmak"
+    summary: "Bir saatlik canlı gösterim ve soru cevap bölümü. Çevrim içi ve ücretsiz."
+    body: |
+      ## Konular
+
+      - Press her kiracı için nasıl ayrı bir site açar?
+      - Yedekler ve güncellemeler her kiracı için nasıl çalışır?
+      - Platform ekibiyle soru cevap.
+
+      ## Katılım
+
+      Webinar çevrim içi yapılır ve 60 dakika sürer. Kaydınızı [iletişim sayfasından](/~page/contact) yapın.

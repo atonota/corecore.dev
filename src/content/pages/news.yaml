@@ -1,0 +1,41 @@
+id: news
+type: page
+owner: site-team
+demo: true
+sections:
+  - { id: list, type: collection, source: news, count: true }
+  - { id: press, type: cta, target: contact, intent: media, band: true }
+translations:
+  de-DE:
+    status: published
+    title: Neuigkeiten
+    summary: Neuigkeiten aus Produkt, Projekt und Team.
+    texts:
+      list:
+        title: "Alle Neuigkeiten"
+      press:
+        title: "Für die Presse"
+        md: "Sie schreiben über {{product}}? Wir stehen für Gespräche und Hintergründe bereit."
+        button: "Presseanfrage stellen"
+  en-GB:
+    status: published
+    title: News
+    summary: News from the product, the project and the team.
+    texts:
+      list:
+        title: "All news"
+      press:
+        title: "For the press"
+        md: "Are you writing about {{product}}? We are available for interviews and background briefings."
+        button: "Send a press enquiry"
+  tr-TR:
+    status: published
+    title: Haberler
+    summary: Üründen, projeden ve ekipten haberler.
+    texts:
+      list:
+        title: "Bütün haberler"
+      press:
+        title: "Basın için"
+        md: "{{product}} hakkında mı yazıyorsunuz? Görüşme ve bilgilendirme için buradayız."
+        button: "Basın talebi gönderin"

@@ -1,0 +1,29 @@
+id: news-conference
+type: resource
+kind: news
+owner: site-team
+order: 23
+demo: true
+date: "2026-09-15"
+translations:
+  de-DE:
+    status: published
+    slug: vortrag-musterkonferenz
+    title: "Vortrag auf der Musterkonferenz 2026"
+    summary: "Unser Team sprach über mandantenfähige SaaS-Produkte auf Frappe."
+    body: |
+      Auf der Musterkonferenz 2026 in Musterstadt stellte unser technischer Leiter die Architektur von {{product}} vor. Im Mittelpunkt standen getrennte Datenbanken je Mandant und die KI mit Freigabe.
+  en-GB:
+    status: published
+    slug: talk-at-sample-conference
+    title: "Talk at Sample Conference 2026"
+    summary: "Our team spoke about multi-tenant SaaS products on Frappe."
+    body: |
+      At Sample Conference 2026 our technical director presented the {{product}} architecture. The focus was on separate databases per tenant and AI with approval.
+  tr-TR:
+    status: published
+    slug: ornek-konferans-konusmasi
+    title: "Örnek Konferans 2026 konuşması"
+    summary: "Ekibimiz Frappe üzerinde çok kiracılı SaaS ürünlerini anlattı."
+    body: |
+      Örnek Konferans 2026 etkinliğinde teknoloji direktörümüz {{product}} mimarisini anlattı. Odakta her kiracıya ayrı veritabanı ve onaylı AI vardı.

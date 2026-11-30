@@ -1,0 +1,85 @@
+id: getting-started
+type: resource
+kind: guide
+owner: site-team
+order: 6
+product_ids: [sdk]
+solution_ids: [vertical-saas]
+sections:
+  - { id: repos, type: repos, band: true }
+translations:
+  de-DE:
+    status: published
+    slug: einstieg-fuer-entwickler
+    title: "Einstieg für Entwicklerinnen und Entwickler"
+    summary: "So beginnen Sie heute mit {{product}}: Dokumentation, Repositories, API-Verträge und Beiträge."
+    body: |
+      ## Wie Sie heute beginnen
+
+      1. **Dokumentation lesen.** Anforderungen, Entscheidungen und Fahrplan stehen auf der [Richtlinien-Website]({{guideline}}).
+      2. **Repositories ansehen.** Der Code liegt in der GitHub-Organisation. Die Liste steht unten.
+      3. **API-Verträge lesen.** Die Verträge sind OpenAPI-Dateien. [Mehr dazu](/~resources/api-contracts)
+      4. **Fragen stellen.** Öffnen Sie ein Issue im passenden Repository.
+
+      Wie das SDK verpackt und verteilt wird, ist noch offen. Heute können Sie es nicht als Paket installieren.
+
+      ## So tragen Sie bei
+
+      1. **Zuerst den Test schreiben.** Er beschreibt das gewünschte Verhalten und schlägt zunächst fehl.
+      2. **Dann den Code schreiben.** Der neue und alle bestehenden Tests müssen durchlaufen.
+      3. **Pull Request öffnen.** Das Team prüft die Änderung und lässt die Tests laufen.
+
+      Ihr Beitrag erscheint unter der MIT-Lizenz. Passwörter, Schlüssel und personenbezogene Daten gehören nie in ein Repository. Sicherheitslücken melden Sie vertraulich über das [Trust Center](/~page/trust).
+    texts:
+      repos:
+        title: "Repositories"
+  en-GB:
+    status: published
+    slug: getting-started-for-developers
+    title: "Getting started for developers"
+    summary: "How to start with {{product}} today: documentation, repositories, API contracts and contributions."
+    body: |
+      ## How to start today
+
+      1. **Read the documentation.** Requirements, decisions and the roadmap are on the [guideline site]({{guideline}}).
+      2. **Look at the repositories.** The code lives in the GitHub organisation. The list is below.
+      3. **Read the API contracts.** The contracts are OpenAPI files. [More about them](/~resources/api-contracts)
+      4. **Ask questions.** Open an issue in the matching repository.
+
+      How the SDK will be packaged and distributed is still open. Today you cannot install it as a package.
+
+      ## How to contribute
+
+      1. **Write the test first.** It describes the behaviour you want and fails at first.
+      2. **Then write the code.** The new test and every existing test must pass.
+      3. **Open a pull request.** The team reviews the change and runs the tests.
+
+      Your contribution is released under the MIT licence. Passwords, keys and personal data never belong in a repository. Report vulnerabilities privately through the [trust centre](/~page/trust).
+    texts:
+      repos:
+        title: "Repositories"
+  tr-TR:
+    status: published
+    slug: gelistiriciler-icin-baslangic
+    title: "Geliştiriciler için başlangıç"
+    summary: "{{product}} ile bugün nasıl başlarsınız? Belgeler, depolar, API sözleşmeleri ve katkı kuralları."
+    body: |
+      ## Bugün nasıl başlarsınız?
+
+      1. **Belgeleri okuyun.** Gereksinimler, kararlar ve yol haritası [yönerge sitesindedir]({{guideline}}).
+      2. **Depoları inceleyin.** Kod GitHub kuruluşunda durur. Depo listesi aşağıdadır.
+      3. **API sözleşmelerini okuyun.** Sözleşmeler OpenAPI dosyalarıdır. [Ayrıntıyı okuyun](/~resources/api-contracts)
+      4. **Soru sorun.** İlgili depoda bir kayıt açın.
+
+      SDK'nın paketlenmesi ve dağıtımı henüz açık bir karardır. SDK bugün bir paket olarak kurulamaz.
+
+      ## Nasıl katkı verirsiniz?
+
+      1. **Önce testi yazın.** Test istediğiniz davranışı anlatır. Kod yazılmadan önce test başarısız olur.
+      2. **Sonra kodu yazın.** Yeni test ve var olan bütün testler geçmelidir.
+      3. **Bir PR açın.** PR, bir değişikliğin incelenmesi için açılan istektir. Ekip değişikliği inceler ve testleri çalıştırır.
+
+      Katkınız MIT lisansıyla yayımlanır. Parola, anahtar ve kişisel veri depoya eklenmez. Güvenlik açığını [güven merkezindeki](/~page/trust) gizli yolla bildirin.
+    texts:
+      repos:
+        title: "Depolar"

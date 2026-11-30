@@ -1,0 +1,108 @@
+id: architecture-layers
+type: resource
+kind: guide
+owner: site-team
+order: 1
+component: arch
+product_ids: [sdk, panel]
+solution_ids: [vertical-saas]
+translations:
+  de-DE:
+    status: published
+    slug: architektur-in-schichten
+    title: Die Architektur in Schichten
+    summary: Von der Anmeldung bis zum Server. Jede Schicht von {{product}} hat genau eine Aufgabe.
+    body: |
+      ## Anmeldung mit {{idp}} und OIDC
+
+      {{product}} bezieht die Anmeldung standardmäßig von {{idp}}. {{idp}} ist das Identitätsprodukt des Projekts auf Basis von Keycloak. OIDC ist der Standard, mit dem Anwendungen eine Anmeldung prüfen. Der Anbieter ist austauschbar.
+
+      ## Headless Panel
+
+      Das Panel ist eine eigene React-Anwendung mit der Ant-Design-Familie. Es spricht nur über die API mit dem Backend. Listen und Formulare entstehen aus den DocType-Definitionen.
+
+      ## KI-Schicht
+
+      Der KI-Assistent arbeitet mit den Rechten der Person und schlägt Aktionen vor. Ohne Freigabe durch einen Menschen läuft keine schreibende Aktion. Jede KI-Aktion wird protokolliert.
+
+      ## platform_core
+
+      platform_core ist eine gemeinsame Frappe-App auf jeder Mandanten-Site. Sie bringt Identität, Berechtigungen und Menüdaten auf jede Site.
+
+      ## Mandanten-Sites
+
+      Ein Mandant ist eine Kundenorganisation, die das Produkt nutzt. Jeder Mandant hat eine eigene Frappe-Site und eine eigene Datenbank. Die Sites laufen auf Frappe 16 und ERPNext 16.
+
+      ## Press
+
+      Press ist ein Frappe-Werkzeug. Es legt die Mandanten-Sites an und verwaltet sie. Auch Tarife und Rechnungen verwaltet Press.
+
+      ## Server und Umgebungen
+
+      Die Plattformdaten liegen auf Servern bei Hetzner. Es gibt vier Umgebungen: alpha, beta, rc und production. rc steht für Release Candidate. production ist die Live-Umgebung für Kundinnen und Kunden.
+  en-GB:
+    status: published
+    slug: architecture-layers
+    title: The layered architecture
+    summary: From sign-in to the servers. Each layer of {{product}} has exactly one job.
+    body: |
+      ## Sign-in with {{idp}} and OIDC
+
+      {{product}} takes its sign-in from {{idp}} by default. {{idp}} is the project's identity product, based on Keycloak. OIDC is the standard that applications use to verify a sign-in. The provider can be replaced.
+
+      ## Headless panel
+
+      The panel is a separate React application built with the Ant Design family. It talks to the back end only through the API. Lists and forms come from the DocType definitions.
+
+      ## AI layer
+
+      The AI assistant works with the person's own rights and proposes actions. No write action runs without a person's approval. Every AI action is logged.
+
+      ## platform_core
+
+      platform_core is a shared Frappe app installed on every tenant site. It carries identity, permissions and menu data to every site.
+
+      ## Tenant sites
+
+      A tenant is a customer organisation that uses the product. Each tenant has its own Frappe site and its own database. The sites run on Frappe 16 and ERPNext 16.
+
+      ## Press
+
+      Press is a Frappe tool. It creates and manages the tenant sites. Press also manages plans and invoices.
+
+      ## Servers and environments
+
+      Platform data is hosted on Hetzner servers. There are four environments: alpha, beta, rc and production. rc stands for release candidate. production is the live environment for customers.
+  tr-TR:
+    status: published
+    slug: katmanli-mimari
+    title: Katmanlı mimari
+    summary: Girişten sunuculara kadar. {{product}} içinde her katmanın tek bir işi var.
+    body: |
+      ## {{idp}} ve OIDC ile giriş
+
+      {{product}} girişi varsayılan olarak {{idp}} ürününden alır. {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. OIDC, uygulamaların girişi doğrulamak için kullandığı standart yoldur. Giriş sağlayıcısı değiştirilebilir.
+
+      ## Headless panel
+
+      Panel ayrı bir React uygulamasıdır. Panel Ant Design ailesiyle yazılır. Panel arka uca yalnız API ile bağlanır. Listeler ve formlar DocType tanımlarından gelir.
+
+      ## AI katmanı
+
+      AI asistanı kullanıcının yetkisiyle çalışır ve işlem önerir. Bir kişi onaylamadan yazma işlemi çalışmaz. Her AI işlemi kayda geçer.
+
+      ## platform_core
+
+      platform_core, her kiracı sitesine kurulan ortak bir Frappe uygulamasıdır. Kimlik, yetki ve menü verisini her siteye taşır.
+
+      ## Kiracı siteleri
+
+      Kiracı, ürünü kullanan müşteri kuruluştur. Her kiracının kendi Frappe sitesi ve veritabanı vardır. Siteler Frappe 16 ve ERPNext 16 üzerinde çalışır.
+
+      ## Press
+
+      Press bir Frappe aracıdır. Press kiracı sitelerini açar ve yönetir. Planları ve faturaları da Press yönetir.
+
+      ## Sunucular ve ortamlar
+
+      Platform verisi Hetzner sunucularında durur. Dört ortam vardır. Ortamların adları alpha, beta, rc ve production. rc, sürüm adayı demektir. production, müşterilerin kullanacağı canlı ortamdır.

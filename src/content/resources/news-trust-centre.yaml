@@ -1,0 +1,36 @@
+id: news-trust-centre
+type: resource
+kind: news
+owner: site-team
+order: 20
+demo: true
+date: "2026-11-28"
+product_ids: [sdk]
+translations:
+  de-DE:
+    status: published
+    slug: trust-center-online
+    title: "Trust Center ist online"
+    summary: "Sicherheitsgrundsätze, Meldewege und Dokumente zum Datenschutz stehen jetzt an einer Stelle."
+    body: |
+      Ab heute bündelt das Trust Center alle Informationen zu Sicherheit und Datenschutz. Dazu gehören der Auftragsverarbeitungsvertrag und die Liste der Unterauftragsverarbeiter.
+
+      Sicherheitslücken melden Sie weiterhin vertraulich über GitHub.
+  en-GB:
+    status: published
+    slug: trust-centre-online
+    title: "The trust centre is online"
+    summary: "Security principles, reporting paths and data protection documents are now in one place."
+    body: |
+      From today the trust centre brings together all information on security and data protection. This includes the data processing agreement and the list of sub-processors.
+
+      You still report vulnerabilities privately through GitHub.
+  tr-TR:
+    status: published
+    slug: guven-merkezi-yayinda
+    title: "Güven merkezi yayında"
+    summary: "Güvenlik ilkeleri, bildirim yolları ve kişisel veri belgeleri artık tek bir yerde."
+    body: |
+      Güven merkezi bugünden itibaren güvenlik ve kişisel veri bilgilerini bir araya getiriyor. Veri işleme sözleşmesi ve alt veri işleyenler listesi de burada.
+
+      Güvenlik açıklarını yine GitHub üzerinden gizli bildirebilirsiniz.

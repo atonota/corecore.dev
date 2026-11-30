@@ -1,0 +1,36 @@
+id: news-hrms-pilot
+type: resource
+kind: news
+owner: site-team
+order: 22
+demo: true
+date: "2026-10-20"
+product_ids: [sdk, panel]
+translations:
+  de-DE:
+    status: published
+    slug: hrms-tr-pilotphase
+    title: "{{app}} startet in die Pilotphase"
+    summary: "Drei Unternehmen testen Urlaubsanträge mit Freigabe im Alltag."
+    body: |
+      In der Pilotphase arbeiten drei Unternehmen mit {{app}}. Im Mittelpunkt stehen Urlaubsanträge, Freigaben und die Rollen der Teamleitungen.
+
+      Die Rückmeldungen fließen direkt in die nächsten Versionen ein.
+  en-GB:
+    status: published
+    slug: hrms-tr-pilot
+    title: "{{app}} enters its pilot phase"
+    summary: "Three companies test leave requests with approval in daily use."
+    body: |
+      During the pilot, three companies work with {{app}}. The focus is on leave requests, approvals and the roles of team leads.
+
+      The feedback goes straight into the next versions.
+  tr-TR:
+    status: published
+    slug: hrms-tr-pilot-donemi
+    title: "{{app}} pilot döneme başladı"
+    summary: "Üç şirket onaylı izin taleplerini günlük işinde deniyor."
+    body: |
+      Pilot dönemde üç şirket {{app}} ile çalışıyor. Odakta izin talepleri, onaylar ve ekip liderlerinin rolleri var.
+
+      Geri bildirimler doğrudan sonraki sürümlere giriyor.

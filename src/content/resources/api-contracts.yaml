@@ -1,0 +1,71 @@
+id: api-contracts
+type: resource
+kind: guide
+owner: site-team
+order: 4
+product_ids: [panel, sdk]
+solution_ids: [vertical-saas]
+translations:
+  de-DE:
+    status: published
+    slug: api-vertraege-mit-openapi
+    title: API-Verträge mit OpenAPI
+    summary: Backend und Panel sind nur über API-Verträge verbunden. Die Verträge sind OpenAPI-Dateien.
+    body: |
+      ## Was ist ein API-Vertrag?
+
+      Ein API-Vertrag beschreibt, welche Endpunkte es gibt und welche Daten sie annehmen und liefern. OpenAPI ist ein verbreitetes Dateiformat für solche Beschreibungen.
+
+      ## Warum Verträge?
+
+      Das Headless Panel kennt nur den Vertrag. Ändert sich das Backend hinter dem Vertrag, arbeitet das Panel weiter. Ändert sich der Vertrag, sehen beide Seiten die Änderung in derselben Datei.
+
+      ## Wo liegen die Verträge?
+
+      Die OpenAPI-Dateien erscheinen zusammen mit dem Backend-Code im Repository [{{backend_repo_name}}]({{backend_repo}}). Das Repository ist angelegt. Code gibt es dort noch nicht.
+
+      ## Berechtigungen bleiben auf dem Server
+
+      Jeder Aufruf über die API folgt denselben Berechtigungen wie das Panel, Berichte, Exporte und die KI. Die Entscheidung fällt immer auf dem Server.
+  en-GB:
+    status: published
+    slug: api-contracts-with-openapi
+    title: API contracts with OpenAPI
+    summary: The back end and the panel are joined only by API contracts. The contracts are OpenAPI files.
+    body: |
+      ## What is an API contract?
+
+      An API contract describes which endpoints exist and which data they accept and return. OpenAPI is a widely used file format for such descriptions.
+
+      ## Why contracts?
+
+      The headless panel only knows the contract. If the back end changes behind the contract, the panel keeps working. If the contract changes, both sides see the change in the same file.
+
+      ## Where are the contracts?
+
+      The OpenAPI files are published with the back-end code in the [{{backend_repo_name}}]({{backend_repo}}) repository. The repository exists. It has no code yet.
+
+      ## Permissions stay on the server
+
+      Every call through the API follows the same permission rules as the panel, reports, exports and AI. The decision is always made on the server.
+  tr-TR:
+    status: published
+    slug: openapi-ile-api-sozlesmeleri
+    title: OpenAPI ile API sözleşmeleri
+    summary: Arka uç ile panel yalnız API sözleşmeleriyle bağlanır. Sözleşmeler OpenAPI dosyalarıdır.
+    body: |
+      ## API sözleşmesi nedir?
+
+      API sözleşmesi hangi uçların olduğunu anlatır. Her ucun hangi veriyi aldığını ve verdiğini de anlatır. OpenAPI, bu tanımlar için yaygın bir dosya biçimidir.
+
+      ## Neden sözleşme?
+
+      Headless panel yalnız sözleşmeyi bilir. Sözleşmenin arkasındaki arka uç değişirse panel çalışmaya devam eder. Sözleşme değişirse iki taraf da değişikliği aynı dosyada görür.
+
+      ## Sözleşmeler nerede?
+
+      OpenAPI dosyaları arka uç koduyla birlikte [{{backend_repo_name}}]({{backend_repo}}) deposunda yayımlanır. Depo açıldı. Depoda henüz kod yok.
+
+      ## Yetki sunucuda kalır
+
+      API üzerinden gelen her istek aynı yetki kurallarına uyar. Panel, rapor, dışa aktarım ve AI da aynı kuralları kullanır. Karar her zaman sunucuda verilir.

@@ -1,0 +1,150 @@
+id: licences
+type: resource
+kind: article
+owner: site-team
+order: 7
+product_ids: [sdk, panel]
+licences:
+  - { id: frappe, licence: "MIT" }
+  - { id: erpnext, licence: "GPL-3.0" }
+  - { id: hrms, licence: "GPL-3.0" }
+  - { id: hrms-tr, licence: "GPL-3.0" }
+  - { id: press, licence: "AGPL-3.0" }
+  - { id: keycloak, licence: "Apache-2.0" }
+  - { id: outfit, licence: "SIL OFL 1.1" }
+  - { id: jetbrains, licence: "SIL OFL 1.1" }
+sections:
+  - { id: table, type: licences, band: true }
+translations:
+  de-DE:
+    status: published
+    slug: lizenzen
+    title: "Lizenzen"
+    summary: "Der Code von {{product}} steht unter der MIT-Lizenz. Die eingesetzten Projekte haben eigene Lizenzen."
+    body: |
+      ## Was erlaubt die MIT-Lizenz?
+
+      MIT ist eine kurze, freie Open-Source-Lizenz. Sie dürfen den Code kostenlos nutzen, ändern, weitergeben und verkaufen.
+
+      Zwei Bedingungen gelten: Der Copyright-Hinweis und der Lizenztext gehören zum Code. Der Code wird ohne Gewähr bereitgestellt.
+
+      ## Was bedeuten GPL-3.0 und AGPL-3.0?
+
+      Beide Lizenzen verlangen, dass der Quellcode weitergegeben wird. Wer den Code verteilt, gibt auch den Quellcode unter derselben Lizenz weiter. AGPL-3.0 verlangt das auch für Software, die über ein Netzwerk angeboten wird.
+
+      Diese Zusammenfassung ist keine Rechtsberatung. Maßgeblich ist der vollständige Lizenztext.
+    texts:
+      table:
+        title: "Lizenzen der eingesetzten Projekte"
+      frappe:
+        title: "Frappe"
+        text: "Das Framework, auf dem das Backend aufbaut."
+      erpnext:
+        title: "ERPNext"
+        text: "Die Geschäftsanwendung auf den Mandanten-Sites."
+      hrms:
+        title: "Frappe HRMS"
+        text: "Grundlage von {{app}}."
+      hrms-tr:
+        title: "{{app}}"
+        text: "Die erste Anwendung auf Basis von Frappe HRMS."
+      press:
+        title: "Press"
+        text: "Verwaltet Mandanten-Sites, Tarife und Rechnungen."
+      keycloak:
+        title: "Keycloak"
+        text: "Die Identitätsschicht von {{idp}}."
+      outfit:
+        title: "Schrift Outfit"
+        text: "Die Schrift dieser Website."
+      jetbrains:
+        title: "Schrift JetBrains Mono"
+        text: "Die Schrift für Codebeispiele."
+  en-GB:
+    status: published
+    slug: licences
+    title: "Licences"
+    summary: "The {{product}} code is released under the MIT licence. The projects we use have their own licences."
+    body: |
+      ## What does the MIT licence allow?
+
+      MIT is a short, permissive open-source licence. You may use, change, share and sell the code free of charge.
+
+      Two conditions apply: the copyright notice and the licence text stay with the code. The code is provided without warranty.
+
+      ## What do GPL-3.0 and AGPL-3.0 mean?
+
+      Both licences require the source code to be shared. Whoever distributes the code also shares the source code under the same licence. AGPL-3.0 requires this for software offered over a network too.
+
+      This summary is not legal advice. The full licence text applies.
+    texts:
+      table:
+        title: "Licences of the projects we use"
+      frappe:
+        title: "Frappe"
+        text: "The framework the back end is built on."
+      erpnext:
+        title: "ERPNext"
+        text: "The business application on the tenant sites."
+      hrms:
+        title: "Frappe HRMS"
+        text: "The basis of {{app}}."
+      hrms-tr:
+        title: "{{app}}"
+        text: "The first application, built on Frappe HRMS."
+      press:
+        title: "Press"
+        text: "Manages tenant sites, plans and invoices."
+      keycloak:
+        title: "Keycloak"
+        text: "The identity layer of {{idp}}."
+      outfit:
+        title: "Outfit typeface"
+        text: "The typeface of this website."
+      jetbrains:
+        title: "JetBrains Mono typeface"
+        text: "The typeface for code examples."
+  tr-TR:
+    status: published
+    slug: lisanslar
+    title: "Lisanslar"
+    summary: "{{product}} kodu MIT lisanslıdır. Kullandığımız projelerin kendi lisansları var."
+    body: |
+      ## MIT lisansı neye izin verir?
+
+      MIT kısa ve serbest bir açık kaynak lisansıdır. Kodu ücretsiz kullanabilir, değiştirebilir, dağıtabilir ve satabilirsiniz.
+
+      Lisansın iki koşulu var. Telif satırı ve lisans metni kodla birlikte verilir. Kod garanti olmadan verilir.
+
+      ## GPL-3.0 ve AGPL-3.0 ne anlama gelir?
+
+      İki lisans da kaynak kodunun paylaşılmasını ister. Kodu dağıtan kişi kaynak kodunu da aynı lisansla verir. AGPL-3.0 aynı şartı ağ üzerinden sunulan yazılım için de ister.
+
+      Bu özet hukuki danışmanlık değildir. Lisansın tam metni geçerlidir.
+    texts:
+      table:
+        title: "Kullandığımız projelerin lisansları"
+      frappe:
+        title: "Frappe"
+        text: "Arka ucun üzerine kurulduğu çatı."
+      erpnext:
+        title: "ERPNext"
+        text: "Kiracı sitelerindeki iş uygulaması."
+      hrms:
+        title: "Frappe HRMS"
+        text: "{{app}} uygulamasının temeli."
+      hrms-tr:
+        title: "{{app}}"
+        text: "Frappe HRMS üzerine kurulan ilk uygulama."
+      press:
+        title: "Press"
+        text: "Kiracı sitelerini, planları ve faturaları yönetir."
+      keycloak:
+        title: "Keycloak"
+        text: "{{idp}} ürününün kimlik katmanı."
+      outfit:
+        title: "Outfit yazı tipi"
+        text: "Bu sitenin yazı tipi."
+      jetbrains:
+        title: "JetBrains Mono yazı tipi"
+        text: "Kod örneklerinin yazı tipi."

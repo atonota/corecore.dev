@@ -1,0 +1,29 @@
+id: news-draft-release
+type: resource
+kind: news
+owner: site-team
+order: 30
+demo: true
+date: "2026-12-15"
+translations:
+  de-DE:
+    status: draft
+    slug: erste-version
+    title: "Entwurf: Erste Version veröffentlicht"
+    summary: "Beispieltext. Bitte ersetzen."
+    body: |
+      Beispieltext. Bitte ersetzen.
+  en-GB:
+    status: draft
+    slug: first-release
+    title: "Draft: first release published"
+    summary: "Sample text. Please replace."
+    body: |
+      Sample text. Please replace.
+  tr-TR:
+    status: draft
+    slug: ilk-surum
+    title: "Taslak: ilk sürüm yayımlandı"
+    summary: "Örnek metin. Lütfen değiştirin."
+    body: |
+      Örnek metin. Lütfen değiştirin.

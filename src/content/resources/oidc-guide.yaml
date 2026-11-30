@@ -1,0 +1,90 @@
+id: oidc-guide
+type: resource
+kind: guide
+owner: site-team
+order: 3
+component: dep
+product_ids: [sdk]
+solution_ids: [oidc-sign-in]
+translations:
+  de-DE:
+    status: published
+    slug: anmeldung-mit-oidc
+    title: Anmeldung mit OIDC und {{idp}}
+    summary: Wie {{product}} die Anmeldung bezieht und warum {{product}} und {{idp}} voneinander abhängen.
+    body: |
+      ## OIDC in einem Satz
+
+      OIDC ist der Standard, mit dem eine Anwendung prüft, wer sich angemeldet hat. Die Anwendung fragt einen Identitätsanbieter und erhält eine geprüfte Antwort.
+
+      ## {{idp}} als Standard
+
+      {{idp}} ist das Identitätsprodukt des Projekts auf Basis von Keycloak. {{product}} bezieht die Anmeldung standardmäßig von {{idp}}. Jeder andere OIDC-Anbieter kann {{idp}} ersetzen.
+
+      ## Was schon verfügbar ist
+
+      - Einmal anmelden und abmelden über Keycloak.
+      - Eine dauerhafte Kennung je Person. Eine neue E-Mail-Adresse ändert sie nicht.
+      - Berechtigungen je Datensatz und Feld. Die Entscheidung fällt auf dem Server.
+
+      Verfügbar heißt: Code und Tests sind fertig. Live ist noch nichts.
+
+      ## Gegenseitige Abhängigkeit
+
+      Die beiden Produkte hängen absichtlich voneinander ab. Im Betrieb bezieht {{product}} die Anmeldung von {{idp}}. In der Entwicklung wird der Frappe-Teil von {{idp}} mit {{product}} gebaut.
+
+      {{idp}} steht im Fahrplan in Phase P7. Diese Phase beginnt, wenn P1 und P2 abgeschlossen sind.
+  en-GB:
+    status: published
+    slug: oidc-sign-in
+    title: Sign-in with OIDC and {{idp}}
+    summary: How {{product}} gets its sign-in and why {{product}} and {{idp}} depend on each other.
+    body: |
+      ## OIDC in one sentence
+
+      OIDC is the standard an application uses to check who has signed in. The application asks an identity provider and receives a verified answer.
+
+      ## {{idp}} as the default
+
+      {{idp}} is the project's identity product, based on Keycloak. {{product}} takes its sign-in from {{idp}} by default. Any other OIDC provider can replace {{idp}}.
+
+      ## What is already available
+
+      - Single sign-in and sign-out through Keycloak.
+      - A permanent identifier for each person. A new e-mail address does not change it.
+      - Record and field permissions. The decision is made on the server.
+
+      Available means that the code and tests are done. Nothing is live yet.
+
+      ## Mutual dependency
+
+      The two products depend on each other by design. In operation, {{product}} takes its sign-in from {{idp}}. In development, the Frappe part of {{idp}} is built with {{product}}.
+
+      {{idp}} is in phase P7 of the roadmap. That phase starts when P1 and P2 are finished.
+  tr-TR:
+    status: published
+    slug: oidc-ile-giris
+    title: OIDC ve {{idp}} ile giriş
+    summary: "{{product}} girişi nereden alır? {{product}} ve {{idp}} neden birbirine bağlıdır?"
+    body: |
+      ## Tek cümlede OIDC
+
+      OIDC, bir uygulamanın kimin giriş yaptığını doğrulamak için kullandığı standarttır. Uygulama bir kimlik sağlayıcısına sorar. Sağlayıcı doğrulanmış bir yanıt verir.
+
+      ## Varsayılan sağlayıcı {{idp}}
+
+      {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. {{product}} girişi varsayılan olarak {{idp}} ürününden alır. OIDC destekleyen başka bir sağlayıcı {{idp}} yerine geçebilir.
+
+      ## Bugün hazır olanlar
+
+      - Keycloak ile tek oturum açma ve kapatma.
+      - Her kişi için kalıcı bir kimlik. E-posta değişse de kimlik aynı kalır.
+      - Kayıt ve alan yetkisi. Karar sunucuda verilir.
+
+      Hazır, kodun ve testlerin bittiği anlamına gelir. Henüz hiçbir şey canlı değil.
+
+      ## Karşılıklı bağ
+
+      İki ürün tasarım gereği birbirine bağlıdır. Ürün çalışırken {{product}} girişi {{idp}} ürününden alır. Geliştirme sırasında {{idp}} ürününün Frappe parçası {{product}} ile yazılır.
+
+      {{idp}} yol haritasında P7 fazındadır. Bu faz P1 ve P2 bitince başlar.

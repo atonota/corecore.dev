@@ -1,0 +1,95 @@
+id: tenant-model
+type: resource
+kind: guide
+owner: site-team
+order: 2
+product_ids: [sdk]
+solution_ids: [multi-tenant-press, vertical-saas]
+translations:
+  de-DE:
+    status: published
+    slug: mandantenmodell
+    title: Das Mandantenmodell
+    summary: Eine Site und eine Datenbank je Mandant. So hält {{product}} die Daten der Kunden getrennt.
+    body: |
+      ## Was ist ein Mandant?
+
+      Ein Mandant ist eine Kundenorganisation, die das Produkt nutzt. Jeder Mandant arbeitet in einem eigenen Arbeitsbereich.
+
+      ## Eine Site je Mandant
+
+      Press legt für jeden Mandanten eine eigene Frappe-Site an. Jede Site hat eine eigene Datenbank. Daten eines Mandanten gelangen so nicht auf eine andere Site.
+
+      ## Gemeinsame Teile auf jeder Site
+
+      Die App platform_core läuft auf jeder Mandanten-Site. Sie bringt Identität, Berechtigungen und Menüdaten mit. Jede Site folgt damit denselben Regeln.
+
+      ## Tarife
+
+      Die Projektunterlagen nennen die Tarife Başlangıç, Büyüme und Kurumsal sowie einen Testtarif. Die Preise sind eine offene Entscheidung.
+
+      ## Anmeldung je Site
+
+      Eine Sitzung gilt nur auf ihrer eigenen Site. Die Anmeldung kommt über OIDC, standardmäßig von {{idp}}.
+
+      ## Austritt
+
+      Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht. Diese Arbeit ist in Entwicklung.
+  en-GB:
+    status: published
+    slug: tenant-model
+    title: The tenant model
+    summary: One site and one database per tenant. This is how {{product}} keeps customer data apart.
+    body: |
+      ## What is a tenant?
+
+      A tenant is a customer organisation that uses the product. Each tenant works in its own workspace.
+
+      ## One site per tenant
+
+      Press creates a separate Frappe site for each tenant. Each site has its own database. One tenant's data therefore never reaches another site.
+
+      ## Shared parts on every site
+
+      The platform_core app runs on every tenant site. It brings identity, permissions and menu data. Every site therefore follows the same rules.
+
+      ## Plans
+
+      The project documents name the Başlangıç, Büyüme and Kurumsal plans and a trial plan. Prices are an open decision.
+
+      ## Sign-in per site
+
+      A session is valid only on its own site. Sign-in comes over OIDC, from {{idp}} by default.
+
+      ## Leaving
+
+      When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
+  tr-TR:
+    status: published
+    slug: kiraci-modeli
+    title: Kiracı modeli
+    summary: Her kiracıya bir site ve bir veritabanı. {{product}} müşteri verisini böyle ayrı tutar.
+    body: |
+      ## Kiracı nedir?
+
+      Kiracı, ürünü kullanan müşteri kuruluştur. Her kiracı kendi çalışma alanında çalışır.
+
+      ## Her kiracıya bir site
+
+      Press her kiracı için ayrı bir Frappe sitesi açar. Her sitenin kendi veritabanı vardır. Bu yüzden bir kiracının verisi başka bir siteye geçmez.
+
+      ## Her sitedeki ortak parçalar
+
+      platform_core uygulaması her kiracı sitesinde çalışır. Kimlik, yetki ve menü verisini getirir. Böylece her site aynı kurallara uyar.
+
+      ## Planlar
+
+      Proje belgelerinde Başlangıç, Büyüme ve Kurumsal planları var. Bir deneme planı da var. Fiyatlar açık bir karardır.
+
+      ## Her sitede ayrı giriş
+
+      Bir oturum yalnız kendi sitesinde geçerlidir. Giriş OIDC ile yapılır. Varsayılan sağlayıcı {{idp}} ürünüdür.
+
+      ## Ayrılma
+
+      Kiracı hizmetten ayrılınca verisi kurallı bir süreçle silinir. Bu iş geliştiriliyor.

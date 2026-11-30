@@ -1,0 +1,32 @@
+id: glossary
+type: resource
+kind: article
+owner: site-team
+order: 8
+sections:
+  - { id: terms, type: glossary }
+translations:
+  de-DE:
+    status: published
+    slug: glossar
+    title: "Glossar"
+    summary: "Die vereinbarten Begriffe in Deutsch, Englisch und Türkisch. So bleiben alle drei Sprachen einheitlich."
+    texts:
+      terms:
+        title: "Begriffe"
+  en-GB:
+    status: published
+    slug: glossary
+    title: "Glossary"
+    summary: "The agreed terms in German, English and Turkish. This keeps all three languages consistent."
+    texts:
+      terms:
+        title: "Terms"
+  tr-TR:
+    status: draft
+    slug: sozluk
+    title: "Sözlük"
+    summary: "Almanca, İngilizce ve Türkçe ortak terimler. Böylece üç dil birbiriyle uyumlu kalır."
+    texts:
+      terms:
+        title: "Terimler"

@@ -1,0 +1,35 @@
+id: news-partner-programme
+type: resource
+kind: news
+owner: site-team
+order: 21
+demo: true
+date: "2026-11-12"
+translations:
+  de-DE:
+    status: published
+    slug: partnerprogramm-startet
+    title: "Partnerprogramm startet mit drei Stufen"
+    summary: "Vertriebs-, Implementierungs- und Technologiepartner können sich ab sofort bewerben."
+    body: |
+      Das neue Partnerprogramm hat drei Stufen: Registered, Silver und Gold. Partner erhalten Schulungen, gemeinsame Vorführungen und eine feste Ansprechperson.
+
+      Als erste Partner sind Lindenberg Bau Software und Marmara Lojistik Teknoloji dabei.
+  en-GB:
+    status: published
+    slug: partner-programme-launches
+    title: "Partner programme launches with three tiers"
+    summary: "Resellers, implementation partners and technology partners can apply now."
+    body: |
+      The new partner programme has three tiers: Registered, Silver and Gold. Partners receive training, joint demonstrations and a named contact.
+
+      The first partners are Lindenberg Bau Software and Marmara Lojistik Teknoloji.
+  tr-TR:
+    status: published
+    slug: ortaklik-programi-basladi
+    title: "Ortaklık programı üç düzeyle başladı"
+    summary: "Satış, kurulum ve teknoloji ortakları artık başvurabilir."
+    body: |
+      Yeni ortaklık programının üç düzeyi var. Düzeylerin adları Registered, Silver ve Gold. Ortaklar eğitim, ortak tanıtım gösterimleri ve belirli bir ilgili kişi alır.
+
+      İlk ortaklar Lindenberg Bau Software ve Marmara Lojistik Teknoloji oldu.
