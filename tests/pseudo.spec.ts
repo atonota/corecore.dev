@@ -24,6 +24,8 @@ for (const path of SAMPLE_PAGES) {
           .filter((el) => !el.closest('svg, .table-wrap, pre, .sr-only'))
           .filter((el) => {
             const s = getComputedStyle(el);
+            // Visually hidden labels (clipped to one pixel on purpose) are read by screen readers only.
+            if (s.clipPath !== 'none' || el.getBoundingClientRect().width <= 1) return false;
             return (s.overflow === 'hidden' || s.overflowX === 'hidden' || s.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 1;
           })
           .map((el) => `${el.tagName} "${(el.textContent || '').trim().slice(0, 30)}"`),
