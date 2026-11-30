@@ -1,0 +1,317 @@
+id: sdk
+type: product
+owner: site-team
+order: 1
+readiness: progress
+capabilities:
+  - id: tenants
+    readiness: progress
+    items:
+      - { id: site-per-tenant, readiness: progress }
+      - { id: plans-trial, readiness: planned }
+      - { id: billing, readiness: planned }
+  - id: identity
+    readiness: progress
+    items:
+      - { id: idp-sign-in, readiness: progress }
+      - { id: sso, readiness: ready }
+      - { id: persistent-id, readiness: ready }
+      - { id: record-field-permissions, readiness: ready }
+  - id: ai
+    readiness: progress
+    items:
+      - { id: preview-approve, readiness: ready }
+      - { id: ai-provider, readiness: ready }
+      - { id: ai-log, readiness: progress }
+  - id: kvkk
+    readiness: progress
+    items:
+      - { id: retention-requests, readiness: progress }
+      - { id: tenant-exit, readiness: progress }
+      - { id: consent-centre, readiness: planned }
+  - id: apps
+    readiness: progress
+    items:
+      - { id: hrms-tr, readiness: progress }
+      - { id: crm-webshop, readiness: planned }
+      - { id: operator-panel, readiness: planned }
+translations:
+  de-DE:
+    status: published
+    slug: sdk
+    title: "{{product}} SDK"
+    summary: Das Fundament für mandantenfähige SaaS-Anwendungen auf Frappe. Anmeldung, Berechtigungen, Mandanten und KI mit Freigabe sind schon eingebaut.
+    blocks:
+      problem:
+        md: |
+          Jedes SaaS-Produkt braucht dieselben Grundlagen: Mandanten, Anmeldung, Berechtigungen, Tarife und ein Panel. Wer diese Teile für jede Anwendung neu baut, verliert Zeit und macht Fehler.
+
+          Das SDK liefert diese Teile einmal und für alle Anwendungen gleich. Ihr Team schreibt nur noch die Fachlogik der eigenen Anwendung.
+      integrations:
+        md: |
+          - **Frappe 16 und ERPNext 16** als Grundlage jeder Mandanten-Site.
+          - **Press** für Sites, Tarife und Rechnungen.
+          - **OIDC** für die Anmeldung. Standard ist {{idp}} auf Basis von Keycloak. Andere OIDC-Anbieter sind möglich.
+          - **OpenAPI** für die API-Verträge zwischen Backend und Panel.
+      pricing:
+        md: |
+          Der Code steht unter der MIT-Lizenz. Sie können ihn kostenlos nutzen.
+
+          Für den Betrieb als Dienst sind Tarife geplant: Başlangıç, Büyüme, Kurumsal und ein Testtarif. Die Preise sind eine offene Entscheidung und noch nicht veröffentlicht.
+    texts:
+      tenants:
+        title: "Mandanten und Tarife"
+        text: "Jeder Mandant arbeitet auf einer eigenen Site mit eigener Datenbank. Press verwaltet Sites, Tarife und Rechnungen."
+      site-per-tenant:
+        title: "Eine Site je Mandant"
+        text: "Press legt für jeden Mandanten eine eigene Frappe-Site an. Jede Site hat eine eigene Datenbank."
+      plans-trial:
+        title: "Tarife und Testphase"
+        text: "In den Unterlagen stehen die Tarife Başlangıç, Büyüme und Kurumsal sowie ein Testtarif. Preise sind noch nicht veröffentlicht."
+      billing:
+        title: "Bezahlung und Rechnungen"
+        text: "Bezahlung, Abonnement und E-Belege kommen mit der kaufmännischen Schicht in Phase P2."
+      identity:
+        title: "Identität und Berechtigungen"
+        text: "Die Anmeldung läuft standardmäßig über {{idp}} mit OIDC. Der Anbieter ist austauschbar."
+      idp-sign-in:
+        title: "Anmeldung mit {{idp}}"
+        text: "{{idp}} ist das Identitätsprodukt des Projekts auf Basis von Keycloak. {{product}} bezieht die Anmeldung von dort."
+      sso:
+        title: "Einmal anmelden und abmelden"
+        text: "Wer sich einmal anmeldet, ist auf den verbundenen Sites angemeldet. Die Abmeldung gilt ebenfalls für alle."
+      persistent-id:
+        title: "Dauerhafte Nutzerkennung"
+        text: "Jede Person erhält eine Kennung, die sich nie ändert. Auch eine neue E-Mail-Adresse ändert sie nicht."
+      record-field-permissions:
+        title: "Berechtigungen je Datensatz und Feld"
+        text: "Die Berechtigungslogik entscheidet für jeden Datensatz und jedes Feld. Die Entscheidung fällt auf dem Server."
+      ai:
+        title: "KI mit menschlicher Freigabe"
+        text: "Der KI-Assistent arbeitet mit den Rechten der Person. Vor jeder schreibenden Aktion zeigt er eine Vorschau."
+      preview-approve:
+        title: "Vorschau und Freigabe"
+        text: "Die KI zeigt zuerst eine Vorschau der Änderung. Erst nach der Freigabe läuft die Aktion. Der Server prüft die Freigabe."
+      ai-provider:
+        title: "Anbindung des KI-Anbieters"
+        text: "Die Administration trägt den KI-Anbieter über ein Formular ein. Der Schlüssel wird verschlüsselt gespeichert."
+      ai-log:
+        title: "Protokoll der KI-Aktionen"
+        text: "Jede KI-Aktion wird mit Person, Zeitpunkt und Inhalt protokolliert."
+      kvkk:
+        title: "Werkzeuge für den Datenschutz nach KVKK"
+        text: "KVKK ist das türkische Gesetz zum Schutz personenbezogener Daten. Diese Werkzeuge bilden seine Anforderungen ab."
+      retention-requests:
+        title: "Aufbewahrung und Anfragen"
+        text: "Die Administration legt Aufbewahrungsfristen fest. Anfragen betroffener Personen werden nachvollziehbar bearbeitet."
+      tenant-exit:
+        title: "Löschung beim Austritt"
+        text: "Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht."
+      consent-centre:
+        title: "Einwilligungen verwalten"
+        text: "Eine Person sieht und ändert ihre Einwilligungen an einer Stelle."
+      apps:
+        title: "Anwendungen auf dem SDK"
+        text: "Jede Anwendung auf {{product}} durchläuft dieselbe Prüfliste."
+      hrms-tr:
+        title: "Erste Anwendung {{app}}"
+        text: "{{app}} ist eine Personalanwendung auf Basis von Frappe HRMS. Der erste Ausschnitt sind Urlaubsanträge mit Freigabe. {{app}} nutzt die Lizenz GPL-3.0."
+      crm-webshop:
+        title: "CRM und Webshop"
+        text: "CRM und Webshop sind für Phase P5 geplant."
+      operator-panel:
+        title: "Betreiberpanel"
+        text: "Im MVP nutzen Betreiber die Verwaltungsoberfläche von Frappe. Das Betreiberpanel folgt nach dem MVP. MVP ist die erste nutzbare Version."
+    faq:
+      - q: Kann ich das SDK heute installieren?
+        a: Nein. Wie das SDK verpackt und verteilt wird, ist noch offen. Der Code erscheint in den Repositories der GitHub-Organisation.
+      - q: Muss ich {{idp}} für die Anmeldung nutzen?
+        a: Nein. {{idp}} ist der Standard. Jeder andere Anbieter mit OIDC kann ihn ersetzen.
+      - q: Wo liegen die Daten eines Mandanten?
+        a: Jeder Mandant hat eine eigene Site und eine eigene Datenbank. Die Plattform läuft auf Servern bei Hetzner.
+  en-GB:
+    status: published
+    slug: sdk
+    title: "{{product}} SDK"
+    summary: The foundation for multi-tenant SaaS applications on Frappe. Sign-in, permissions, tenants and AI with approval are already built in.
+    blocks:
+      problem:
+        md: |
+          Every SaaS product needs the same foundations: tenants, sign-in, permissions, plans and a panel. Building these parts again for every application costs time and causes mistakes.
+
+          The SDK provides these parts once and in the same way for every application. Your team only writes the business logic of its own application.
+      integrations:
+        md: |
+          - **Frappe 16 and ERPNext 16** as the base of every tenant site.
+          - **Press** for sites, plans and invoices.
+          - **OIDC** for sign-in. The default is {{idp}}, based on Keycloak. Other OIDC providers are possible.
+          - **OpenAPI** for the API contracts between the back end and the panel.
+      pricing:
+        md: |
+          The code is released under the MIT licence. You can use it free of charge.
+
+          Plans are planned for running it as a service: Başlangıç, Büyüme, Kurumsal and a trial plan. Prices are an open decision and have not been announced.
+    texts:
+      tenants:
+        title: "Tenants and plans"
+        text: "Each tenant works on its own site with its own database. Press manages sites, plans and invoices."
+      site-per-tenant:
+        title: "One site per tenant"
+        text: "Press creates a separate Frappe site for each tenant. Each site has its own database."
+      plans-trial:
+        title: "Plans and trial"
+        text: "The documents name the Başlangıç, Büyüme and Kurumsal plans and a trial plan. Prices have not been announced."
+      billing:
+        title: "Payment and invoices"
+        text: "Payment, subscriptions and e-documents come with the commercial layer in phase P2."
+      identity:
+        title: "Identity and permissions"
+        text: "Sign-in uses {{idp}} over OIDC by default. The provider can be replaced."
+      idp-sign-in:
+        title: "Sign-in with {{idp}}"
+        text: "{{idp}} is the project's identity product, based on Keycloak. {{product}} takes its sign-in from it."
+      sso:
+        title: "Single sign-in and sign-out"
+        text: "A person who signs in once is signed in to the connected sites. Signing out also applies to all of them."
+      persistent-id:
+        title: "Permanent user identity"
+        text: "Each person gets an identifier that never changes. A new e-mail address does not change it either."
+      record-field-permissions:
+        title: "Record and field permissions"
+        text: "The permission engine decides for every record and every field. The decision is made on the server."
+      ai:
+        title: "AI with human approval"
+        text: "The AI assistant works with the person's own rights. It shows a preview before every write action."
+      preview-approve:
+        title: "Preview and approve"
+        text: "The AI first shows a preview of the change. The action runs only after approval. The server checks the approval."
+      ai-provider:
+        title: "AI provider connection"
+        text: "An administrator adds the AI provider through a form. The key is stored encrypted."
+      ai-log:
+        title: "AI action log"
+        text: "Every AI action is logged with the person, the time and what it did."
+      kvkk:
+        title: "KVKK data protection tools"
+        text: "KVKK is the Turkish law on the protection of personal data. These tools record what the law requires."
+      retention-requests:
+        title: "Retention and requests"
+        text: "An administrator sets retention periods. Requests from data subjects are tracked and recorded."
+      tenant-exit:
+        title: "Deletion when a tenant leaves"
+        text: "When a tenant leaves the service, its data is deleted through a defined process."
+      consent-centre:
+        title: "Consent preference centre"
+        text: "A person sees and changes their consents in one place."
+      apps:
+        title: "Applications on the SDK"
+        text: "Every application on {{product}} goes through the same checklist."
+      hrms-tr:
+        title: "First application {{app}}"
+        text: "{{app}} is an HR application built on Frappe HRMS. Its first slice is leave requests with an approval flow. {{app}} uses the GPL-3.0 licence."
+      crm-webshop:
+        title: "CRM and Webshop"
+        text: "CRM and Webshop are planned for phase P5."
+      operator-panel:
+        title: "Operator panel"
+        text: "In the MVP, operators use the Frappe admin screen. The operator panel comes after the MVP. The MVP is the first usable version."
+    faq:
+      - q: Can I install the SDK today?
+        a: No. How the SDK will be packaged and distributed is still open. The code is published in the repositories of the GitHub organisation.
+      - q: Do I have to use {{idp}} for sign-in?
+        a: No. {{idp}} is the default. Any other provider that supports OIDC can replace it.
+      - q: Where is a tenant's data stored?
+        a: Each tenant has its own site and its own database. The platform runs on Hetzner servers.
+  tr-TR:
+    status: published
+    slug: sdk
+    title: "{{product}} SDK"
+    summary: Frappe üzerinde çok kiracılı SaaS uygulamaları için çekirdek. Giriş, yetki, kiracılar ve onaylı AI hazır gelir.
+    blocks:
+      problem:
+        md: |
+          Her SaaS ürünü aynı temel parçalara ihtiyaç duyar. Bu parçalar kiracılar, giriş, yetki, planlar ve paneldir. Bu parçaları her uygulama için yeniden yazmak zaman kaybettirir. Yeniden yazmak hataya da yol açar.
+
+          SDK bu parçaları bir kez yazar. Her uygulama aynı parçaları kullanır. Ekibiniz yalnız kendi uygulamasının iş kurallarını yazar.
+      integrations:
+        md: |
+          - **Frappe 16 ve ERPNext 16** her kiracı sitesinin temelidir.
+          - **Press** siteleri, planları ve faturaları yönetir.
+          - **OIDC** giriş için kullanılır. Varsayılan sağlayıcı Keycloak tabanlı {{idp}} ürünüdür. Başka bir OIDC sağlayıcısı da kullanılabilir.
+          - **OpenAPI** arka uç ile panel arasındaki API sözleşmelerini tanımlar.
+      pricing:
+        md: |
+          Kod MIT lisanslıdır. Kodu ücretsiz kullanabilirsiniz.
+
+          Hizmet olarak kullanım için planlar var. Belgelerde Başlangıç, Büyüme, Kurumsal ve bir deneme planı geçer. Fiyatlar açık bir karardır ve henüz açıklanmadı.
+    texts:
+      tenants:
+        title: "Kiracılar ve planlar"
+        text: "Her kiracı kendi sitesinde ve kendi veritabanında çalışır. Press siteleri, planları ve faturaları yönetir."
+      site-per-tenant:
+        title: "Kiracı başına ayrı site"
+        text: "Press her kiracı için ayrı bir Frappe sitesi açar. Her sitenin kendi veritabanı vardır."
+      plans-trial:
+        title: "Planlar ve deneme"
+        text: "Belgelerde Başlangıç, Büyüme ve Kurumsal planları var. Bir deneme planı da var. Fiyatlar henüz açıklanmadı."
+      billing:
+        title: "Ödeme ve fatura"
+        text: "Ödeme, abonelik ve e-belge akışı ticari katmanla gelir. Bu katman P2 fazındadır."
+      identity:
+        title: "Kimlik ve yetki"
+        text: "Varsayılan giriş {{idp}} ile OIDC üzerinden yapılır. Sağlayıcı değiştirilebilir."
+      idp-sign-in:
+        title: "{{idp}} ile giriş"
+        text: "{{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. {{product}} girişi bu üründen alır."
+      sso:
+        title: "Tek oturum açma ve kapatma"
+        text: "Kullanıcı bir kez giriş yapar. Çıkış yapınca bağlı sitelerden de çıkar."
+      persistent-id:
+        title: "Kalıcı kullanıcı kimliği"
+        text: "Her kullanıcı değişmeyen tek bir kimlikle eşlenir. E-posta değişse de kimlik aynı kalır."
+      record-field-permissions:
+        title: "Kayıt ve alan yetkisi"
+        text: "Yetki motoru her kayıt ve her alan için karar verir. Karar sunucuda verilir."
+      ai:
+        title: "İnsan onaylı AI"
+        text: "AI asistanı kullanıcının yetkisiyle çalışır. Her yazma işleminden önce bir önizleme gösterir."
+      preview-approve:
+        title: "Önizle ve onayla"
+        text: "AI önce değişikliğin önizlemesini gösterir. Kişi onaylarsa işlem çalışır. Onay sunucuda denetlenir."
+      ai-provider:
+        title: "AI sağlayıcı bağlantısı"
+        text: "Yönetici AI sağlayıcısını bir formla ekler. Anahtar şifreli saklanır."
+      ai-log:
+        title: "AI işlem kaydı"
+        text: "Her AI işlemi kim, ne zaman ve ne yaptı bilgisiyle kayda geçer."
+      kvkk:
+        title: "KVKK araçları"
+        text: "KVKK, Türkiye'nin kişisel verileri koruma kanunudur. Bu araçlar kanunun gereklerini kayda bağlar."
+      retention-requests:
+        title: "Saklama ayarları ve veri talepleri"
+        text: "Yönetici saklama sürelerini ayarlar. Kişilerin veri taleplerini kayıtla izler."
+      tenant-exit:
+        title: "Kiracı ayrılınca veri silme"
+        text: "Kiracı hizmetten ayrılınca verisi kurallı bir süreçle silinir."
+      consent-centre:
+        title: "Rıza tercih merkezi"
+        text: "Kişi verdiği izinleri tek bir ekrandan görür ve değiştirir."
+      apps:
+        title: "SDK üzerindeki uygulamalar"
+        text: "{{product}} üzerindeki her uygulama aynı kontrol listesinden geçer."
+      hrms-tr:
+        title: "İlk uygulama: {{app}}"
+        text: "{{app}}, Frappe HRMS üzerine kurulan bir insan kaynakları uygulamasıdır. İlk dilimi izin talepleri ve onay akışıdır. {{app}} GPL-3.0 lisansını kullanır."
+      crm-webshop:
+        title: "CRM ve Webshop"
+        text: "CRM ve Webshop uygulamaları P5 fazında planlandı."
+      operator-panel:
+        title: "Operatör paneli"
+        text: "MVP sürümünde operatörler Frappe'nin yönetim ekranını kullanır. Operatör paneli MVP sürümünden sonra gelir. MVP, ürünün ilk kullanılabilir sürümüdür."
+    faq:
+      - q: SDK'yı bugün kurabilir miyim?
+        a: Hayır. SDK'nın paketlenmesi ve dağıtımı henüz açık bir karardır. Kod GitHub kuruluşunun depolarında yayımlanır.
+      - q: Giriş için {{idp}} kullanmak zorunda mıyım?
+        a: Hayır. {{idp}} varsayılan sağlayıcıdır. OIDC destekleyen başka bir sağlayıcı onun yerine geçebilir.
+      - q: Bir kiracının verisi nerede durur?
+        a: Her kiracının kendi sitesi ve kendi veritabanı vardır. Platform Hetzner sunucularında çalışır.

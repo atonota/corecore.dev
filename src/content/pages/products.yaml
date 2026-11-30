@@ -1,0 +1,47 @@
+id: products
+type: page
+owner: site-team
+sections:
+  - { id: list, type: collection, source: products, count: true }
+  - { id: legend, type: legend, band: true }
+  - { id: cta, type: cta, target: contact, intent: sales }
+translations:
+  de-DE:
+    status: published
+    title: Produkte
+    summary: Das SDK, das Headless Panel, der KI-Assistent und der Betrieb in der Cloud. Jedes Produkt zeigt seinen aktuellen Status.
+    texts:
+      list:
+        title: Alle Produkte
+      legend:
+        title: Was bedeuten die Statusangaben?
+        text: Die Angaben stammen aus der Anforderungsliste der Richtlinien-Website.
+      cta:
+        title: Welches Produkt passt zu Ihnen?
+        md: Wir helfen Ihnen bei der Auswahl. Schreiben Sie uns über die Kontaktseite.
+  en-GB:
+    status: published
+    title: Products
+    summary: The SDK, the headless panel, the AI assistant and running it in the cloud. Each product shows its current status.
+    texts:
+      list:
+        title: All products
+      legend:
+        title: What do the statuses mean?
+        text: The statuses come from the requirements list on the guideline site.
+      cta:
+        title: Which product suits you?
+        md: We will help you choose. Write to us through the contact page.
+  tr-TR:
+    status: published
+    title: Ürünler
+    summary: SDK, headless panel, AI asistanı ve bulutta çalışma. Her ürün bugünkü durumunu gösterir.
+    texts:
+      list:
+        title: Bütün ürünler
+      legend:
+        title: Durum etiketleri ne anlama gelir?
+        text: Durumlar yönerge sitesindeki gereksinim listesinden alındı.
+      cta:
+        title: Size hangi ürün uyar?
+        md: Seçim yaparken size yardım edelim. Bize iletişim sayfasından yazın.

@@ -1,0 +1,131 @@
+id: ai-assistant
+type: product
+owner: site-team
+order: 3
+readiness: progress
+capabilities:
+  - id: approval
+    readiness: progress
+    items:
+      - { id: preview-approve, readiness: ready }
+      - { id: ai-provider, readiness: ready }
+      - { id: ai-log, readiness: progress }
+      - { id: ai-area, readiness: progress }
+translations:
+  de-DE:
+    status: published
+    slug: ki-assistent
+    title: KI-Assistent mit Freigabe
+    summary: Ein Assistent, der Aktionen vorschlägt und erst nach Ihrer Freigabe ausführt. Mit den Rechten der Person und vollständigem Protokoll.
+    blocks:
+      problem:
+        md: |
+          KI kann Routinearbeit abnehmen. Ohne Kontrolle kann sie aber Daten ändern, die niemand prüfen wollte.
+
+          Der Assistent von {{product}} arbeitet deshalb mit festen Regeln. Er sieht nur, was die Person sehen darf. Jede schreibende Aktion zeigt zuerst eine Vorschau. Erst nach der Freigabe läuft sie, und der Server prüft diese Freigabe.
+      integrations:
+        md: |
+          - **Austauschbare KI-Anbieter.** Die Administration trägt den Anbieter über ein Formular ein.
+          - **Dieselben Berechtigungen wie im Panel.** Die Entscheidung fällt auf dem Server.
+          - **Protokoll aller Aktionen.** Wer, wann und was wird festgehalten.
+      pricing:
+        md: Der Assistent ist Teil von {{product}} und steht unter der MIT-Lizenz. Preise für den Betrieb als Dienst sind noch nicht veröffentlicht.
+    texts:
+      approval:
+        title: "Vorschlagen und freigeben"
+        text: "Der Assistent schlägt vor, ein Mensch entscheidet."
+      preview-approve:
+        title: "Vorschau und Freigabe"
+        text: "Die KI zeigt zuerst eine Vorschau der Änderung. Erst nach der Freigabe läuft die Aktion."
+      ai-provider:
+        title: "Anbindung des KI-Anbieters"
+        text: "Die Administration trägt den KI-Anbieter über ein Formular ein. Der Schlüssel wird verschlüsselt gespeichert."
+      ai-log:
+        title: "Protokoll der KI-Aktionen"
+        text: "Jede KI-Aktion wird mit Person, Zeitpunkt und Inhalt protokolliert."
+      ai-area:
+        title: "KI-Bereich im Panel"
+        text: "Neben dem Panel öffnet sich ein Bereich für Fragen und Vorschläge."
+    faq:
+      - q: Kann die KI ohne mich Daten ändern?
+        a: Nein. Jede schreibende Aktion braucht Ihre Freigabe. Der Server prüft sie.
+      - q: Welche KI-Anbieter werden unterstützt?
+        a: Die Administration trägt den Anbieter über ein Formular ein. Der Schlüssel wird verschlüsselt gespeichert.
+  en-GB:
+    status: published
+    slug: ai-assistant
+    title: AI assistant with approval
+    summary: An assistant that proposes actions and runs them only after your approval. With the person's own rights and a complete log.
+    blocks:
+      problem:
+        md: |
+          AI can take routine work off your hands. Without control, however, it can change data nobody meant to check.
+
+          That is why the {{product}} assistant follows fixed rules. It sees only what the person may see. Every write action shows a preview first. It runs only after approval, and the server checks that approval.
+      integrations:
+        md: |
+          - **Replaceable AI providers.** An administrator adds the provider through a form.
+          - **The same permissions as the panel.** The decision is made on the server.
+          - **A log of every action.** Who, when and what is recorded.
+      pricing:
+        md: The assistant is part of {{product}} and is released under the MIT licence. Prices for running it as a service have not been announced.
+    texts:
+      approval:
+        title: "Propose and approve"
+        text: "The assistant proposes, a person decides."
+      preview-approve:
+        title: "Preview and approve"
+        text: "The AI first shows a preview of the change. The action runs only after approval."
+      ai-provider:
+        title: "AI provider connection"
+        text: "An administrator adds the AI provider through a form. The key is stored encrypted."
+      ai-log:
+        title: "AI action log"
+        text: "Every AI action is logged with the person, the time and what it did."
+      ai-area:
+        title: "AI area in the panel"
+        text: "An area for questions and suggestions opens beside the panel."
+    faq:
+      - q: Can the AI change data without me?
+        a: No. Every write action needs your approval. The server checks it.
+      - q: Which AI providers are supported?
+        a: An administrator adds the provider through a form. The key is stored encrypted.
+  tr-TR:
+    status: published
+    slug: ai-asistani
+    title: Onaylı AI asistanı
+    summary: İşlem öneren ve işlemi yalnız sizin onayınızla çalıştıran bir asistan. Asistan kişinin yetkisiyle çalışır. Her işlem kayda geçer.
+    blocks:
+      problem:
+        md: |
+          AI rutin işleri üstlenebilir. Denetim olmazsa AI, kimsenin kontrol etmediği verileri değiştirebilir.
+
+          Bu yüzden {{product}} asistanı sabit kurallarla çalışır. Asistan yalnız kişinin görebildiği verileri görür. Her yazma işlemi önce bir önizleme gösterir. İşlem yalnız onaydan sonra çalışır. Onayı sunucu denetler.
+      integrations:
+        md: |
+          - **Değiştirilebilir AI sağlayıcıları.** Yönetici sağlayıcıyı bir formla ekler.
+          - **Panelle aynı yetkiler.** Karar sunucuda verilir.
+          - **Her işlemin kaydı.** Kim, ne zaman ve ne yaptı bilgisi saklanır.
+      pricing:
+        md: Asistan {{product}} ürününün parçasıdır ve MIT lisanslıdır. Hizmet olarak kullanım fiyatları henüz açıklanmadı.
+    texts:
+      approval:
+        title: "Öner ve onayla"
+        text: "Asistan önerir, kararı bir kişi verir."
+      preview-approve:
+        title: "Önizle ve onayla"
+        text: "AI önce değişikliğin önizlemesini gösterir. İşlem yalnız onaydan sonra çalışır."
+      ai-provider:
+        title: "AI sağlayıcı bağlantısı"
+        text: "Yönetici AI sağlayıcısını bir formla ekler. Anahtar şifreli saklanır."
+      ai-log:
+        title: "AI işlem kaydı"
+        text: "Her AI işlemi kim, ne zaman ve ne yaptı bilgisiyle kayda geçer."
+      ai-area:
+        title: "Paneldeki AI alanı"
+        text: "Panelin yanında sorular ve öneriler için bir alan açılır."
+    faq:
+      - q: AI benim onayım olmadan veri değiştirebilir mi?
+        a: Hayır. Her yazma işlemi sizin onayınızı ister. Onayı sunucu denetler.
+      - q: Hangi AI sağlayıcıları destekleniyor?
+        a: Yönetici sağlayıcıyı bir formla ekler. Anahtar şifreli saklanır.
