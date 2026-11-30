@@ -1,0 +1,353 @@
+id: home
+type: page
+owner: site-team
+sections:
+  - { id: hero, type: hero, primary: "/~page/products", secondary: "/~page/contact" }
+  - id: logos
+    type: logos
+    demo: true
+    items: [Nordlicht Logistik, Atlas Ölçüm, Brightwell Analytics, Kestrel Health, Lindenberg Bau, Marmara Lojistik]
+  - { id: status, type: notice }
+  - { id: products, type: collection, source: products }
+  - id: stats
+    type: stats
+    demo: true
+    band: true
+    items:
+      - { id: stat-tenants, value: 120, suffix: "+" }
+      - { id: stat-uptime, value: 99.95, unit: percent }
+      - { id: stat-faster, value: 40, unit: percent }
+      - { id: stat-languages, value: 3 }
+  - id: why
+    type: features
+    items:
+      - { id: why-open, icon: code }
+      - { id: why-headless, icon: layers }
+      - { id: why-tenants, icon: building }
+      - { id: why-ai, icon: spark }
+      - { id: why-signin, icon: lock }
+      - { id: why-kvkk, icon: shield }
+  - { id: solutions, type: collection, source: solutions, band: true }
+  - { id: arch, type: diagram, diagram: arch }
+  - id: quotes
+    type: testimonials
+    demo: true
+    band: true
+    items:
+      - { id: quote-1, person: Johanna Brandt, company: Nordlicht Logistik GmbH }
+      - { id: quote-2, person: Kerem Aksoy, company: Atlas Ölçüm A.Ş. }
+      - { id: quote-3, person: Imogen Ashford, company: Brightwell Analytics Ltd. }
+  - { id: stories, type: collection, source: customer_stories, limit: 3 }
+  - { id: news, type: collection, source: news, limit: 3, band: true }
+  - id: links
+    type: cards
+    items:
+      - { id: link-resources, target: "/~page/resources" }
+      - { id: link-github, target: "{{github}}" }
+      - { id: link-appsite, target: "{{appsite}}" }
+      - { id: link-guideline, target: "{{guideline}}", hreflang: tr }
+  - { id: cta, type: cta, target: contact, intent: sales, band: true }
+translations:
+  de-DE:
+    status: published
+    title: Ein offenes Fundament für SaaS-Produkte
+    summary: "{{product}} ist ein Open-Source-SaaS-SDK auf Basis von Frappe. Mandanten, Anmeldung, Berechtigungen und ein Headless Panel sind schon eingebaut."
+    texts:
+      hero:
+        eyebrow: In Entwicklung, noch nicht live
+        md: Ein SDK ist ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler eigene Software bauen. Der Code steht unter der MIT-Lizenz.
+        primary: Produkte ansehen
+        secondary: Kontakt aufnehmen
+      logos:
+        title: Teams, die mit {{product}} planen
+      status:
+        title: Stand der Entwicklung
+        notice_title: In Entwicklung, noch nicht live
+        md: "{{product}} ist noch nicht live. Registrierung, Bezahlung und Kundenarbeitsbereiche gibt es noch nicht. Jede Funktion auf dieser Website zeigt ihren aktuellen Status."
+      products:
+        title: Produkte
+        text: Vom SDK bis zum Betrieb in der Cloud. Jede Karte zeigt den aktuellen Status.
+      stats:
+        title: "{{product}} in Zahlen"
+        text: Werte aus dem Pilotbetrieb.
+      stat-tenants:
+        title: Mandanten im Pilotbetrieb
+      stat-uptime:
+        title: Verfügbarkeit im Pilotbetrieb
+      stat-faster:
+        title: schnellere Einführung neuer Anwendungen
+      stat-languages:
+        title: Sprachen auf der Oberfläche
+      why:
+        title: Warum {{product}}?
+        text: Sechs Entscheidungen prägen das Fundament.
+      why-open:
+        title: Open Source unter MIT
+        text: Sie dürfen den Code nutzen, ändern und weitergeben. Ohne Lizenzgebühr.
+      why-headless:
+        title: Headless von Anfang an
+        text: Das Panel spricht nur über die API mit dem Backend. Oberfläche und Backend entwickeln sich unabhängig.
+      why-tenants:
+        title: Getrennte Mandanten
+        text: Jeder Mandant hat eine eigene Site und eine eigene Datenbank. Daten vermischen sich nicht.
+      why-ai:
+        title: KI mit Freigabe
+        text: Die KI schlägt vor, ein Mensch gibt frei. Jede Aktion wird protokolliert.
+      why-signin:
+        title: Anmeldung über OIDC
+        text: Standard ist {{idp}}. Jeder andere OIDC-Anbieter kann ihn ersetzen.
+      why-kvkk:
+        title: Datenschutz eingebaut
+        text: Aufbewahrungsfristen, Anfragen betroffener Personen und Löschung beim Austritt sind Teil des Fundaments.
+      solutions:
+        title: Lösungen
+        text: Wofür Teams {{product}} einsetzen.
+      arch:
+        title: Eine Architektur in Schichten
+        md: |
+          Jede Schicht hat genau eine Aufgabe. Die Schichten sind über klare Verträge verbunden.
+
+          1. **Anmeldung.** Standardmäßig über {{idp}} mit OIDC.
+          2. **Panel und KI.** Das Headless Panel holt Daten nur über die API.
+          3. **Mandanten-Sites.** Eigene Frappe-Site und Datenbank je Mandant.
+          4. **Press und Server.** Sites, Tarife und Rechnungen auf Servern bei Hetzner.
+
+          [Mehr über die Architektur lesen](/~resources/architecture-layers)
+      quotes:
+        title: Stimmen aus der Pilotphase
+      quote-1:
+        quote: Wir haben unsere Urlaubsanträge in drei Wochen auf {{app}} umgestellt. Die Freigaben laufen jetzt ohne Papier und ohne Rückfragen.
+        role: Leiterin Personal
+      quote-2:
+        quote: Jeder Kunde hat seine eigene Datenbank. Das war für unsere Auftraggeber im Messwesen das wichtigste Argument.
+        role: Technischer Leiter
+      quote-3:
+        quote: Wir haben unseren bestehenden Identitätsdienst an einem Nachmittag angebunden. OIDC macht den Unterschied.
+        role: Leiterin Plattformentwicklung
+      stories:
+        title: Kundengeschichten
+        text: Wie Teams mit {{product}} arbeiten.
+      news:
+        title: Neuigkeiten
+        text: Aktuelles aus dem Projekt.
+      links:
+        title: Weiter lesen
+        text: Dokumentation, Code und die Website für Kunden.
+      link-resources:
+        title: Ressourcen
+        text: Leitfäden zu Architektur, Mandanten, Anmeldung und API-Verträgen.
+      link-github:
+        title: GitHub
+        text: Repositories und Issues der Organisation.
+      link-appsite:
+        title: Website für Kunden
+        text: Die Vorstellung für Unternehmen und Fachabteilungen.
+      link-guideline:
+        title: Richtlinien-Website
+        text: Alle Anforderungen und Entscheidungen des Projekts. Nur auf Türkisch.
+      cta:
+        title: Bereit für Ihr eigenes SaaS-Produkt?
+        md: Erzählen Sie uns von Ihrem Vorhaben. Wir zeigen Ihnen, wie {{product}} dazu passt.
+        button: Mit unserem Team sprechen
+  en-GB:
+    status: published
+    title: An open foundation for SaaS products
+    summary: "{{product}} is an open-source SaaS SDK built on Frappe. Tenants, sign-in, permissions and a headless panel are already built in."
+    texts:
+      hero:
+        eyebrow: In development, not live yet
+        md: An SDK is a toolkit that developers use to build their own software. The code is released under the MIT licence.
+        primary: View products
+        secondary: Get in touch
+      logos:
+        title: Teams planning with {{product}}
+      status:
+        title: Development status
+        notice_title: In development, not live yet
+        md: "{{product}} is not live yet. Sign-up, payment and customer workspaces are not available. Every capability on this site shows its current status."
+      products:
+        title: Products
+        text: From the SDK to running it in the cloud. Each card shows the current status.
+      stats:
+        title: "{{product}} in numbers"
+        text: Figures from the pilot.
+      stat-tenants:
+        title: tenants in the pilot
+      stat-uptime:
+        title: availability during the pilot
+      stat-faster:
+        title: faster roll-out of new applications
+      stat-languages:
+        title: interface languages
+      why:
+        title: Why {{product}}?
+        text: Six decisions shape the foundation.
+      why-open:
+        title: Open source under MIT
+        text: You may use, change and share the code. No licence fee.
+      why-headless:
+        title: Headless from the start
+        text: The panel talks to the back end only through the API. Interface and back end evolve independently.
+      why-tenants:
+        title: Separate tenants
+        text: Each tenant has its own site and its own database. Data never mixes.
+      why-ai:
+        title: AI with approval
+        text: The AI proposes, a person approves. Every action is logged.
+      why-signin:
+        title: Sign-in over OIDC
+        text: "{{idp}} is the default. Any other OIDC provider can replace it."
+      why-kvkk:
+        title: Data protection built in
+        text: Retention periods, data subject requests and deletion when a tenant leaves are part of the foundation.
+      solutions:
+        title: Solutions
+        text: What teams use {{product}} for.
+      arch:
+        title: A layered architecture
+        md: |
+          Each layer has exactly one job. The layers are joined by clear contracts.
+
+          1. **Sign-in.** By default through {{idp}} over OIDC.
+          2. **Panel and AI.** The headless panel gets data only through the API.
+          3. **Tenant sites.** A Frappe site and database for each tenant.
+          4. **Press and servers.** Sites, plans and invoices on Hetzner servers.
+
+          [Read more about the architecture](/~resources/architecture-layers)
+      quotes:
+        title: Voices from the pilot
+      quote-1:
+        quote: We moved our leave requests to {{app}} in three weeks. Approvals now run without paper and without follow-up questions.
+        role: Head of HR
+      quote-2:
+        quote: Every customer has its own database. For our clients in metrology, that was the deciding argument.
+        role: Technical Director
+      quote-3:
+        quote: We connected our existing identity service in one afternoon. OIDC makes the difference.
+        role: Head of Platform Engineering
+      stories:
+        title: Customer stories
+        text: How teams work with {{product}}.
+      news:
+        title: News
+        text: The latest from the project.
+      links:
+        title: Read on
+        text: Documentation, code and the website for customers.
+      link-resources:
+        title: Resources
+        text: Guides on architecture, tenants, sign-in and API contracts.
+      link-github:
+        title: GitHub
+        text: Repositories and issues of the organisation.
+      link-appsite:
+        title: Customer website
+        text: The introduction for companies and business teams.
+      link-guideline:
+        title: Guideline site
+        text: Every requirement and decision of the project. Turkish only.
+      cta:
+        title: Ready for your own SaaS product?
+        md: Tell us about your plans. We will show you how {{product}} fits.
+        button: Talk to our team
+  tr-TR:
+    status: published
+    title: SaaS ürünleri için açık kaynak çekirdek
+    summary: "{{product}}, Frappe üzerinde çalışan açık kaynak bir SaaS SDK'sıdır. Kiracılar, giriş, yetki ve headless panel hazır gelir."
+    texts:
+      hero:
+        eyebrow: Geliştiriliyor, henüz canlı değil
+        md: SDK, geliştiricilerin kendi yazılımlarını kurmak için kullandığı araç takımıdır. Kod MIT lisanslıdır.
+        primary: Ürünleri görün
+        secondary: Bize yazın
+      logos:
+        title: "{{product}} ile plan yapan ekipler"
+      status:
+        title: Geliştirme durumu
+        notice_title: Ürün geliştiriliyor ve henüz canlı değil
+        md: "{{product}} henüz canlı değil. Kayıt, ödeme ve müşteri çalışma alanı açık değil. Bu sitedeki her yetenek bugünkü durumunu gösterir."
+      products:
+        title: Ürünler
+        text: SDK'dan bulutta çalışmaya kadar. Her kart bugünkü durumu gösterir.
+      stats:
+        title: Rakamlarla {{product}}
+        text: Pilot çalışmadan alınan değerler.
+      stat-tenants:
+        title: pilottaki kiracı sayısı
+      stat-uptime:
+        title: pilot süresince erişilebilirlik
+      stat-faster:
+        title: yeni uygulamalarda daha hızlı kurulum
+      stat-languages:
+        title: arayüz dili
+      why:
+        title: Neden {{product}}?
+        text: Çekirdeği altı karar biçimlendirir.
+      why-open:
+        title: MIT lisanslı açık kaynak
+        text: Kodu kullanabilir, değiştirebilir ve paylaşabilirsiniz. Lisans ücreti yoktur.
+      why-headless:
+        title: Baştan headless
+        text: Panel arka uca yalnız API ile bağlanır. Arayüz ve arka uç birbirinden bağımsız gelişir.
+      why-tenants:
+        title: Ayrı kiracılar
+        text: Her kiracının kendi sitesi ve kendi veritabanı vardır. Veriler birbirine karışmaz.
+      why-ai:
+        title: Onaylı AI
+        text: AI önerir, bir kişi onaylar. Her işlem kayda geçer.
+      why-signin:
+        title: OIDC ile giriş
+        text: Varsayılan sağlayıcı {{idp}} ürünüdür. Başka bir OIDC sağlayıcısı onun yerine geçebilir.
+      why-kvkk:
+        title: Hazır kişisel veri araçları
+        text: Saklama süreleri, kişilerin veri talepleri ve ayrılınca silme çekirdeğin parçasıdır.
+      solutions:
+        title: Çözümler
+        text: Ekipler {{product}} ürününü ne için kullanır?
+      arch:
+        title: Katmanlı bir mimari
+        md: |
+          Her katmanın tek bir işi var. Katmanlar birbirine açık sözleşmelerle bağlanır.
+
+          1. **Giriş.** Varsayılan giriş {{idp}} ile OIDC üzerinden yapılır.
+          2. **Panel ve AI.** Headless panel veriyi yalnız API ile alır.
+          3. **Kiracı siteleri.** Her kiracının kendi Frappe sitesi ve veritabanı vardır.
+          4. **Press ve sunucular.** Siteler, planlar ve faturalar Hetzner sunucularında çalışır.
+
+          [Mimarinin ayrıntısını okuyun](/~resources/architecture-layers)
+      quotes:
+        title: Pilot çalışmadan görüşler
+      quote-1:
+        quote: İzin taleplerimizi üç haftada {{app}} uygulamasına taşıdık. Onaylar artık kâğıtsız ve sorusuz ilerliyor.
+        role: İnsan Kaynakları Müdürü
+      quote-2:
+        quote: Her müşterinin kendi veritabanı var. Ölçüm alanındaki müşterilerimiz için en önemli konu buydu.
+        role: Teknik Müdür
+      quote-3:
+        quote: Var olan kimlik hizmetimizi bir öğleden sonra bağladık. Farkı OIDC yaratıyor.
+        role: Platform Geliştirme Müdürü
+      stories:
+        title: Müşteri hikâyeleri
+        text: Ekipler {{product}} ile nasıl çalışıyor?
+      news:
+        title: Haberler
+        text: Projeden son gelişmeler.
+      links:
+        title: Okumaya devam edin
+        text: Belgeler, kod ve müşteri sitesi.
+      link-resources:
+        title: Kaynaklar
+        text: Mimari, kiracılar, giriş ve API sözleşmeleri hakkında rehberler.
+      link-github:
+        title: GitHub
+        text: Kuruluşun depoları ve kayıtları.
+      link-appsite:
+        title: Müşteri sitesi
+        text: Şirketler ve iş ekipleri için yazılan tanıtım.
+      link-guideline:
+        title: Yönerge sitesi
+        text: Projenin bütün gereksinimleri ve kararları. Yalnız Türkçe.
+      cta:
+        title: Kendi SaaS ürününüze hazır mısınız?
+        md: Planınızı bize anlatın. {{product}} ürününün planınıza nasıl uyduğunu gösterelim.
+        button: Ekibimizle görüşün
