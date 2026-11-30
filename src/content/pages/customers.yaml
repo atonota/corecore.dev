@@ -1,0 +1,52 @@
+id: customers
+type: page
+owner: site-team
+demo: true
+sections:
+  - { id: list, type: collection, source: customer_stories, count: true }
+  - id: logos
+    type: logos
+    demo: true
+    band: true
+    items: [Nordlicht Logistik, Atlas Ölçüm, Brightwell Analytics, Kestrel Health, Lindenberg Bau, Marmara Lojistik]
+  - { id: cta, type: cta, target: contact, intent: demo }
+translations:
+  de-DE:
+    status: published
+    title: Kundengeschichten
+    summary: Wie Teams aus Logistik, Messtechnik und Analyse mit {{product}} arbeiten.
+    texts:
+      list:
+        title: "Alle Geschichten"
+      logos:
+        title: "Teams, die mit {{product}} planen"
+      cta:
+        title: "Ihre Geschichte als Nächstes?"
+        md: "Wir zeigen Ihnen in einer Vorführung, wie {{product}} zu Ihrem Vorhaben passt."
+        button: "Vorführung anfragen"
+  en-GB:
+    status: published
+    title: Customer stories
+    summary: How teams in logistics, metrology and analytics work with {{product}}.
+    texts:
+      list:
+        title: "All stories"
+      logos:
+        title: "Teams planning with {{product}}"
+      cta:
+        title: "Your story next?"
+        md: "We will show you in a demonstration how {{product}} fits your plans."
+        button: "Request a demonstration"
+  tr-TR:
+    status: published
+    title: Müşteri hikâyeleri
+    summary: Lojistik, ölçüm ve analiz alanındaki ekipler {{product}} ile nasıl çalışıyor?
+    texts:
+      list:
+        title: "Bütün hikâyeler"
+      logos:
+        title: "{{product}} ile plan yapan ekipler"
+      cta:
+        title: "Sıradaki hikâye sizin mi?"
+        md: "Bir tanıtım gösteriminde {{product}} ürününün planınıza nasıl uyduğunu gösterelim."
+        button: "Gösterim isteyin"

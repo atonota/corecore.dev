@@ -1,0 +1,110 @@
+id: brightwell
+type: customer_story
+owner: site-team
+order: 3
+demo: true
+company: "Brightwell Analytics Ltd."
+product_ids: [sdk, ai-assistant]
+solution_ids: [oidc-sign-in]
+service_ids: [training]
+sections:
+  - { id: challenge, type: prose, demo: true }
+  - { id: approach, type: prose, demo: true }
+  - id: results
+    type: stats
+    demo: true
+    band: true
+    items:
+      - { id: res-afternoon, value: 1 }
+      - { id: res-admin, value: 35, unit: percent }
+      - { id: res-teams, value: 12 }
+  - id: quote
+    type: testimonials
+    demo: true
+    items:
+      - { id: story-quote, person: Imogen Ashford, company: "Brightwell Analytics Ltd." }
+translations:
+  de-DE:
+    status: published
+    slug: brightwell-analytics
+    title: "Bestehende Anmeldung an einem Nachmittag angebunden"
+    summary: "Brightwell Analytics nutzt seinen eigenen Identitätsdienst und den KI-Assistenten mit Freigabe."
+    industry: "Datenanalyse, Manchester"
+    texts:
+      challenge:
+        title: "Die Ausgangslage"
+        md: |
+          Brightwell hatte bereits einen Identitätsdienst für alle Werkzeuge. Ein zweites Anmeldesystem kam nicht infrage.
+      approach:
+        title: "Das Vorgehen"
+        md: |
+          Über OIDC wurde der vorhandene Dienst an {{product}} angebunden. Nach einer Schulung nutzen zwölf Teams den KI-Assistenten für Berichte. Jede Änderung geben sie selbst frei.
+      results:
+        title: "Ergebnisse"
+      res-afternoon:
+        title: "Nachmittag für die Anbindung"
+      res-admin:
+        title: "weniger Zeit für Verwaltungsarbeit"
+      res-teams:
+        title: "Teams arbeiten mit dem KI-Assistenten"
+      quote:
+        title: "Stimme aus dem Projekt"
+      story-quote:
+        quote: "Wir haben unseren bestehenden Identitätsdienst an einem Nachmittag angebunden. OIDC macht den Unterschied."
+        role: "Leiterin Plattformentwicklung"
+  en-GB:
+    status: published
+    slug: brightwell-analytics
+    title: "Existing sign-in connected in one afternoon"
+    summary: "Brightwell Analytics uses its own identity service and the AI assistant with approval."
+    industry: "Data analytics, Manchester"
+    texts:
+      challenge:
+        title: "The challenge"
+        md: |
+          Brightwell already had one identity service for all its tools. A second sign-in system was out of the question.
+      approach:
+        title: "The approach"
+        md: |
+          The existing service was connected to {{product}} over OIDC. After a training day, twelve teams use the AI assistant for reports. They approve every change themselves.
+      results:
+        title: "Results"
+      res-afternoon:
+        title: "afternoon to connect"
+      res-admin:
+        title: "less time on admin work"
+      res-teams:
+        title: "teams work with the AI assistant"
+      quote:
+        title: "In their words"
+      story-quote:
+        quote: "We connected our existing identity service in one afternoon. OIDC makes the difference."
+        role: "Head of Platform Engineering"
+  tr-TR:
+    status: published
+    slug: brightwell-analytics
+    title: "Var olan giriş bir öğleden sonra bağlandı"
+    summary: "Brightwell Analytics kendi kimlik hizmetini ve onaylı AI asistanını kullanıyor."
+    industry: "Veri analizi, Manchester"
+    texts:
+      challenge:
+        title: "Başlangıçtaki durum"
+        md: |
+          Brightwell bütün araçları için tek bir kimlik hizmeti kullanıyordu. İkinci bir giriş sistemi istenmiyordu.
+      approach:
+        title: "İzlenen yol"
+        md: |
+          Var olan hizmet OIDC ile {{product}} ürününe bağlandı. Bir eğitim gününden sonra on iki ekip raporlar için AI asistanını kullanıyor. Her değişikliği ekipler kendisi onaylıyor.
+      results:
+        title: "Sonuçlar"
+      res-afternoon:
+        title: "öğleden sonrada bağlantı"
+      res-admin:
+        title: "yönetim işlerinde daha az zaman"
+      res-teams:
+        title: "ekip AI asistanıyla çalışıyor"
+      quote:
+        title: "Projeden bir görüş"
+      story-quote:
+        quote: "Var olan kimlik hizmetimizi bir öğleden sonra bağladık. Farkı OIDC yaratıyor."
+        role: "Platform Geliştirme Müdürü"

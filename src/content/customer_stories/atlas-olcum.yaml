@@ -1,0 +1,110 @@
+id: atlas-olcum
+type: customer_story
+owner: site-team
+order: 2
+demo: true
+company: "Atlas Ölçüm A.Ş."
+product_ids: [sdk, cloud]
+solution_ids: [multi-tenant-press, vertical-saas]
+service_ids: [app-development, managed-operations]
+sections:
+  - { id: challenge, type: prose, demo: true }
+  - { id: approach, type: prose, demo: true }
+  - id: results
+    type: stats
+    demo: true
+    band: true
+    items:
+      - { id: res-tenants, value: 40 }
+      - { id: res-uptime, value: 99.95, unit: percent }
+      - { id: res-incidents, value: 0 }
+  - id: quote
+    type: testimonials
+    demo: true
+    items:
+      - { id: story-quote, person: Kerem Aksoy, company: "Atlas Ölçüm A.Ş." }
+translations:
+  de-DE:
+    status: published
+    slug: atlas-olcum
+    title: "Eine Prüf-App für 40 Auftraggeber"
+    summary: "Atlas Ölçüm betreibt seine Anwendung für Kalibrierprüfungen für 40 Auftraggeber, jeden mit eigener Datenbank."
+    industry: "Messtechnik, Izmir"
+    texts:
+      challenge:
+        title: "Die Ausgangslage"
+        md: |
+          Jeder Auftraggeber verlangte, dass seine Messdaten getrennt von anderen gespeichert werden. Die alte Lösung lief in einer gemeinsamen Datenbank.
+      approach:
+        title: "Das Vorgehen"
+        md: |
+          Das Team hat die Prüf-App als Frappe-App neu gebaut. Press legt für jeden Auftraggeber eine eigene Site an. Den Betrieb übernimmt {{product}} Cloud.
+      results:
+        title: "Ergebnisse"
+      res-tenants:
+        title: "Mandanten mit eigener Datenbank"
+      res-uptime:
+        title: "Verfügbarkeit im ersten Jahr"
+      res-incidents:
+        title: "Datenvorfälle"
+      quote:
+        title: "Stimme aus dem Projekt"
+      story-quote:
+        quote: "Jeder Kunde hat seine eigene Datenbank. Das war für unsere Auftraggeber das wichtigste Argument."
+        role: "Technischer Leiter"
+  en-GB:
+    status: published
+    slug: atlas-olcum
+    title: "One inspection app for 40 clients"
+    summary: "Atlas Ölçüm runs its calibration inspection app for 40 clients, each with its own database."
+    industry: "Metrology, Izmir"
+    texts:
+      challenge:
+        title: "The challenge"
+        md: |
+          Every client required its measurement data to be stored apart from others. The old solution ran on one shared database.
+      approach:
+        title: "The approach"
+        md: |
+          The team rebuilt the inspection app as a Frappe app. Press creates a separate site for each client. {{product}} Cloud takes care of operation.
+      results:
+        title: "Results"
+      res-tenants:
+        title: "tenants with their own database"
+      res-uptime:
+        title: "availability in the first year"
+      res-incidents:
+        title: "data incidents"
+      quote:
+        title: "In their words"
+      story-quote:
+        quote: "Every customer has its own database. For our clients, that was the deciding argument."
+        role: "Technical Director"
+  tr-TR:
+    status: published
+    slug: atlas-olcum
+    title: "40 müşteri için tek bir denetim uygulaması"
+    summary: "Atlas Ölçüm, kalibrasyon denetimi uygulamasını 40 müşteri için çalıştırıyor. Her müşterinin kendi veritabanı var."
+    industry: "Ölçüm, İzmir"
+    texts:
+      challenge:
+        title: "Başlangıçtaki durum"
+        md: |
+          Her müşteri, ölçüm verisinin başkalarından ayrı saklanmasını istiyordu. Eski çözüm ortak bir veritabanında çalışıyordu.
+      approach:
+        title: "İzlenen yol"
+        md: |
+          Ekip denetim uygulamasını Frappe uygulaması olarak yeniden yazdı. Press her müşteri için ayrı bir site açıyor. İşletimi {{product}} Cloud üstleniyor.
+      results:
+        title: "Sonuçlar"
+      res-tenants:
+        title: "kiracının kendi veritabanı var"
+      res-uptime:
+        title: "ilk yıldaki çalışma oranı"
+      res-incidents:
+        title: "veri olayı"
+      quote:
+        title: "Projeden bir görüş"
+      story-quote:
+        quote: "Her müşterinin kendi veritabanı var. Müşterilerimiz için en önemli konu buydu."
+        role: "Teknik Müdür"

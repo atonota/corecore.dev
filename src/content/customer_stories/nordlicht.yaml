@@ -1,0 +1,110 @@
+id: nordlicht
+type: customer_story
+owner: site-team
+order: 1
+demo: true
+company: "Nordlicht Logistik GmbH"
+product_ids: [sdk, panel]
+solution_ids: [hr-software, vertical-saas]
+service_ids: [implementation]
+sections:
+  - { id: challenge, type: prose, demo: true }
+  - { id: approach, type: prose, demo: true }
+  - id: results
+    type: stats
+    demo: true
+    band: true
+    items:
+      - { id: res-weeks, value: 3 }
+      - { id: res-queries, value: 70, unit: percent }
+      - { id: res-people, value: 1800 }
+  - id: quote
+    type: testimonials
+    demo: true
+    items:
+      - { id: story-quote, person: Johanna Brandt, company: "Nordlicht Logistik GmbH" }
+translations:
+  de-DE:
+    status: published
+    slug: nordlicht-logistik
+    title: "Urlaubsanträge in drei Wochen digital"
+    summary: "Nordlicht Logistik hat die Urlaubsanträge von 1.800 Beschäftigten auf {{app}} umgestellt."
+    industry: "Logistik, Hamburg"
+    texts:
+      challenge:
+        title: "Die Ausgangslage"
+        md: |
+          Urlaubsanträge kamen per Papier und E-Mail. Teamleitungen verloren den Überblick, und die Personalabteilung beantwortete jede Woche Dutzende Rückfragen.
+      approach:
+        title: "Das Vorgehen"
+        md: |
+          Das Team von {{product}} hat {{app}} eingeführt und die Rollen aus dem bestehenden Verzeichnis übernommen. Die Anmeldung läuft über den Identitätsdienst des Unternehmens.
+      results:
+        title: "Ergebnisse"
+      res-weeks:
+        title: "Wochen bis zum Start"
+      res-queries:
+        title: "weniger Rückfragen an die Personalabteilung"
+      res-people:
+        title: "Beschäftigte nutzen die Anwendung"
+      quote:
+        title: "Stimme aus dem Projekt"
+      story-quote:
+        quote: "Wir haben unsere Urlaubsanträge in drei Wochen umgestellt. Die Freigaben laufen jetzt ohne Papier und ohne Rückfragen."
+        role: "Leiterin Personal"
+  en-GB:
+    status: published
+    slug: nordlicht-logistik
+    title: "Leave requests digital in three weeks"
+    summary: "Nordlicht Logistik moved the leave requests of 1,800 employees to {{app}}."
+    industry: "Logistics, Hamburg"
+    texts:
+      challenge:
+        title: "The challenge"
+        md: |
+          Leave requests arrived on paper and by e-mail. Team leads lost track, and HR answered dozens of follow-up questions every week.
+      approach:
+        title: "The approach"
+        md: |
+          The {{product}} team rolled out {{app}} and took over the roles from the existing directory. Sign-in runs through the company's identity service.
+      results:
+        title: "Results"
+      res-weeks:
+        title: "weeks to go live"
+      res-queries:
+        title: "fewer follow-up questions to HR"
+      res-people:
+        title: "employees use the application"
+      quote:
+        title: "In their words"
+      story-quote:
+        quote: "We moved our leave requests in three weeks. Approvals now run without paper and without follow-up questions."
+        role: "Head of HR"
+  tr-TR:
+    status: published
+    slug: nordlicht-logistik
+    title: "İzin talepleri üç haftada dijital"
+    summary: "Nordlicht Logistik, 1.800 çalışanının izin taleplerini {{app}} uygulamasına taşıdı."
+    industry: "Lojistik, Hamburg"
+    texts:
+      challenge:
+        title: "Başlangıçtaki durum"
+        md: |
+          İzin talepleri kâğıtla ve e-postayla geliyordu. Ekip liderleri takibi kaybediyordu. İnsan kaynakları her hafta onlarca soruya yanıt veriyordu.
+      approach:
+        title: "İzlenen yol"
+        md: |
+          {{product}} ekibi {{app}} uygulamasını kurdu. Roller var olan dizinden alındı. Giriş şirketin kimlik hizmetiyle yapılıyor.
+      results:
+        title: "Sonuçlar"
+      res-weeks:
+        title: "haftada canlıya geçiş"
+      res-queries:
+        title: "insan kaynaklarına daha az soru"
+      res-people:
+        title: "çalışan uygulamayı kullanıyor"
+      quote:
+        title: "Projeden bir görüş"
+      story-quote:
+        quote: "İzin taleplerimizi üç haftada taşıdık. Onaylar artık kâğıtsız ve sorusuz ilerliyor."
+        role: "İnsan Kaynakları Müdürü"
