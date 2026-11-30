@@ -1,0 +1,55 @@
+id: hr-software
+type: solution
+kind: industry
+owner: site-team
+order: 4
+demo: true
+readiness: progress
+product_ids: [sdk, panel, ai-assistant]
+service_ids: [app-development, implementation]
+translations:
+  de-DE:
+    status: published
+    slug: personalwesen
+    title: "Personalwesen"
+    summary: "Personalanwendungen mit Freigaben, Rollen und Datenschutz nach KVKK und DSGVO. Auf Basis von {{app}}."
+    blocks:
+      audience:
+        md: |
+          Diese Lösung richtet sich an Personalabteilungen und an Anbieter von Personalsoftware. Urlaubsanträge, Bescheinigungen und Stammdaten laufen oft noch über E-Mail und Tabellen. Freigaben bleiben liegen, und niemand weiß, wer was geändert hat.
+      approach:
+        md: |
+          1. {{app}} bringt Urlaubsanträge mit Freigabe als ersten Baustein.
+          2. Rollen und Berechtigungen je Datensatz und Feld schützen Personaldaten.
+          3. Der KI-Assistent bereitet Anträge vor. Freigeben darf nur ein Mensch.
+          4. Werkzeuge nach KVKK regeln Aufbewahrung und Löschung.
+  en-GB:
+    status: published
+    slug: human-resources
+    title: "Human resources"
+    summary: "HR applications with approvals, roles and data protection under KVKK and the GDPR. Built on {{app}}."
+    blocks:
+      audience:
+        md: |
+          This solution is for HR departments and HR software vendors. Leave requests, certificates and master data often still run through e-mail and spreadsheets. Approvals get stuck, and nobody knows who changed what.
+      approach:
+        md: |
+          1. {{app}} brings leave requests with approval as its first building block.
+          2. Roles and record and field permissions protect personnel data.
+          3. The AI assistant prepares requests. Only a person may approve.
+          4. KVKK tools manage retention and deletion.
+  tr-TR:
+    status: published
+    slug: insan-kaynaklari
+    title: "İnsan kaynakları"
+    summary: "Onaylı, rollere göre çalışan ve KVKK kurallarına uyan insan kaynakları uygulamaları. Temeli {{app}} uygulamasıdır."
+    blocks:
+      audience:
+        md: |
+          Bu çözüm insan kaynakları bölümleri ve insan kaynakları yazılımı satan şirketler içindir. İzin talepleri, belgeler ve çalışan bilgileri çoğu zaman e-posta ve tablolarla yürür. Onaylar gecikir. Kimin neyi değiştirdiği bilinmez.
+      approach:
+        md: |
+          1. {{app}} ilk parça olarak onaylı izin taleplerini getirir.
+          2. Roller ile kayıt ve alan yetkisi çalışan verisini korur.
+          3. AI asistanı talepleri hazırlar. Onayı yalnız bir kişi verir.
+          4. KVKK araçları saklama ve silme kurallarını uygular.

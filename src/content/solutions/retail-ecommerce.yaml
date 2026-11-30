@@ -1,0 +1,55 @@
+id: retail-ecommerce
+type: solution
+kind: industry
+owner: site-team
+order: 5
+demo: true
+readiness: planned
+product_ids: [sdk, cloud]
+service_ids: [implementation, managed-operations]
+translations:
+  de-DE:
+    status: published
+    slug: handel-und-e-commerce
+    title: "Handel und E-Commerce"
+    summary: "Kundenbeziehungen und Onlineshop auf einem Fundament. CRM und Webshop sind für Phase P5 geplant."
+    blocks:
+      audience:
+        md: |
+          Diese Lösung richtet sich an Händler mit mehreren Marken oder Filialen. Kundendaten, Bestellungen und Rechnungen liegen oft in getrennten Systemen. Jede Schnittstelle kostet Pflege.
+      approach:
+        md: |
+          - **CRM und Webshop** als Anwendungen auf {{product}}. Beide durchlaufen dieselbe Prüfliste wie {{app}}.
+          - **Ein Mandant je Marke** mit eigener Datenbank.
+          - **Bezahlung, Abonnements und E-Belege** aus der kaufmännischen Schicht.
+          - **Betrieb in der Cloud** mit vier Umgebungen.
+  en-GB:
+    status: published
+    slug: retail-and-e-commerce
+    title: "Retail and e-commerce"
+    summary: "Customer relationships and an online shop on one foundation. CRM and Webshop are planned for phase P5."
+    blocks:
+      audience:
+        md: |
+          This solution is for retailers with several brands or branches. Customer data, orders and invoices often sit in separate systems. Every interface needs maintenance.
+      approach:
+        md: |
+          - **CRM and Webshop** as applications on {{product}}. Both go through the same checklist as {{app}}.
+          - **One tenant per brand** with its own database.
+          - **Payment, subscriptions and e-documents** from the commercial layer.
+          - **Operation in the cloud** with four environments.
+  tr-TR:
+    status: published
+    slug: perakende-ve-e-ticaret
+    title: "Perakende ve e-ticaret"
+    summary: "Müşteri ilişkileri ve çevrim içi mağaza tek bir çekirdek üzerinde. CRM ve Webshop P5 fazında planlandı."
+    blocks:
+      audience:
+        md: |
+          Bu çözüm birden çok markası veya şubesi olan perakendeciler içindir. Müşteri verisi, siparişler ve faturalar çoğu zaman ayrı sistemlerde durur. Her bağlantının bakımı ayrı iş çıkarır.
+      approach:
+        md: |
+          - **CRM ve Webshop** {{product}} üzerinde çalışan uygulamalardır. İkisi de {{app}} ile aynı kontrol listesinden geçer.
+          - **Her markaya bir kiracı.** Her kiracının kendi veritabanı vardır.
+          - **Ödeme, abonelik ve e-belge** ticari katmandan gelir.
+          - **Bulutta işletim.** Dört ortam vardır.

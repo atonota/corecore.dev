@@ -1,0 +1,66 @@
+id: oidc-sign-in
+type: solution
+kind: use_case
+owner: site-team
+order: 3
+readiness: progress
+service_ids: [implementation]
+product_ids: [sdk, panel]
+translations:
+  de-DE:
+    status: published
+    slug: anmeldung-mit-jedem-oidc-anbieter
+    title: Anmeldung mit jedem OIDC-Anbieter
+    summary: Standard ist {{idp}}. Sie können jeden Anbieter einsetzen, der OIDC unterstützt.
+    blocks:
+      audience:
+        md: |
+          Diese Lösung richtet sich an Teams, die bereits einen Identitätsdienst haben oder einen bestimmten Dienst nutzen müssen.
+
+          OIDC ist der Standard, mit dem Anwendungen eine Anmeldung prüfen. Bindet sich eine Anwendung fest an einen Anbieter, ist ein späterer Wechsel teuer.
+      approach:
+        md: |
+          - **Standard mit {{idp}}.** {{idp}} ist das Identitätsprodukt des Projekts auf Basis von Keycloak.
+          - **Austauschbarer Anbieter.** {{product}} spricht OIDC. Ein anderer Anbieter kann {{idp}} ersetzen.
+          - **Einmal anmelden und abmelden.** Diese Funktion ist verfügbar: Code und Tests sind fertig, live ist sie noch nicht.
+          - **Dauerhafte Kennung.** Jede Person wird über Aussteller und Kennung des Anbieters zugeordnet. Eine neue E-Mail-Adresse ändert das nicht.
+
+          [Leitfaden zu OIDC und {{idp}} lesen](/~resources/oidc-guide)
+  en-GB:
+    status: published
+    slug: sign-in-with-any-oidc-provider
+    title: Sign-in with any OIDC provider
+    summary: "{{idp}} is the default. You can use any provider that supports OIDC."
+    blocks:
+      audience:
+        md: |
+          This solution is for teams that already have an identity service or must use a specific one.
+
+          OIDC is the standard that applications use to verify a sign-in. If an application is tied to one provider, changing provider later is expensive.
+      approach:
+        md: |
+          - **{{idp}} by default.** {{idp}} is the project's identity product, based on Keycloak.
+          - **A replaceable provider.** {{product}} speaks OIDC. Another provider can replace {{idp}}.
+          - **Single sign-in and sign-out.** This capability is available: code and tests are done, but it is not live yet.
+          - **A permanent identifier.** Each person is matched by the provider's issuer and subject identifier. A new e-mail address does not change that.
+
+          [Read the guide on OIDC and {{idp}}](/~resources/oidc-guide)
+  tr-TR:
+    status: published
+    slug: her-oidc-saglayicisiyla-giris
+    title: Her OIDC sağlayıcısıyla giriş
+    summary: Varsayılan sağlayıcı {{idp}} ürünüdür. OIDC destekleyen her sağlayıcıyı kullanabilirsiniz.
+    blocks:
+      audience:
+        md: |
+          Bu çözüm, zaten bir kimlik hizmeti kullanan ekipler içindir. Belirli bir hizmeti kullanmak zorunda olan ekipler için de uygundur.
+
+          OIDC, uygulamaların girişi doğrulamak için kullandığı standarttır. Bir uygulama tek bir sağlayıcıya sıkı bağlanırsa sağlayıcıyı sonra değiştirmek pahalı olur.
+      approach:
+        md: |
+          - **Varsayılan sağlayıcı {{idp}}.** {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür.
+          - **Sağlayıcı değiştirilebilir.** {{product}} OIDC kullanır. Başka bir sağlayıcı {{idp}} yerine geçebilir.
+          - **Tek oturum açma ve kapatma.** Bu yetenek hazırdır. Kodu ve testleri bitti. Henüz canlıda çalışmıyor.
+          - **Kalıcı kimlik.** Her kişi sağlayıcının verdiği kimlikle eşlenir. E-posta adresi değişse de eşleşme aynı kalır.
+
+          [OIDC ve {{idp}} rehberini okuyun](/~resources/oidc-guide)

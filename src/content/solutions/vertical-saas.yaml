@@ -1,0 +1,66 @@
+id: vertical-saas
+type: solution
+kind: use_case
+owner: site-team
+order: 1
+readiness: progress
+service_ids: [app-development, training]
+product_ids: [sdk, panel]
+translations:
+  de-DE:
+    status: published
+    slug: branchen-saas-bauen
+    title: Eine Branchen-SaaS-Anwendung bauen
+    summary: Sie wollen eine Fachanwendung an viele Unternehmen verkaufen. {{product}} liefert Mandanten, Anmeldung, Berechtigungen und das Panel.
+    blocks:
+      audience:
+        md: |
+          Diese Lösung richtet sich an Teams, die eine Fachanwendung als Dienst anbieten wollen. Ein Beispiel ist eine Personalanwendung für viele Firmen.
+
+          Jede solche Anwendung braucht Mandanten, Anmeldung, Berechtigungen, Tarife und eine Oberfläche. Diese Teile sind schwer und haben mit der eigentlichen Fachlogik wenig zu tun.
+      approach:
+        md: |
+          1. Sie schreiben Ihre Fachlogik als Frappe-App.
+          2. platform_core bringt Identität, Berechtigungen und Menüdaten auf jede Mandanten-Site.
+          3. Das Headless Panel baut Listen und Formulare aus Ihren DocType-Definitionen.
+          4. Press legt für jeden Mandanten eine eigene Site an.
+
+          {{app}} ist die erste Anwendung auf diesem Weg. Ihr erster Ausschnitt sind Urlaubsanträge mit Freigabe. {{app}} ist in Entwicklung.
+  en-GB:
+    status: published
+    slug: build-a-vertical-saas-app
+    title: Build a vertical SaaS app
+    summary: You want to sell one business application to many companies. {{product}} provides tenants, sign-in, permissions and the panel.
+    blocks:
+      audience:
+        md: |
+          This solution is for teams that want to offer a business application as a service. One example is an HR application for many companies.
+
+          Every such application needs tenants, sign-in, permissions, plans and an interface. These parts are hard to build and have little to do with the business logic itself.
+      approach:
+        md: |
+          1. You write your business logic as a Frappe app.
+          2. platform_core brings identity, permissions and menu data to every tenant site.
+          3. The headless panel builds lists and forms from your DocType definitions.
+          4. Press creates a separate site for each tenant.
+
+          {{app}} is the first application built this way. Its first slice is leave requests with approval. {{app}} is in development.
+  tr-TR:
+    status: published
+    slug: dikey-saas-uygulamasi-kurun
+    title: Dikey bir SaaS uygulaması kurun
+    summary: Bir iş uygulamasını birçok şirkete satmak istiyorsunuz. {{product}} kiracıları, girişi, yetkiyi ve paneli hazır verir.
+    blocks:
+      audience:
+        md: |
+          Bu çözüm, bir iş uygulamasını hizmet olarak sunmak isteyen ekipler içindir. Örneğin birçok şirkete satılan bir insan kaynakları uygulaması böyledir.
+
+          Böyle her uygulama kiracılara, girişe, yetkiye, planlara ve bir arayüze ihtiyaç duyar. Bu parçaları yazmak zordur. Bu parçaların uygulamanın asıl iş kurallarıyla ilgisi azdır.
+      approach:
+        md: |
+          1. İş kurallarınızı bir Frappe uygulaması olarak yazın.
+          2. platform_core kimlik, yetki ve menü verisini her kiracı sitesine taşır.
+          3. Headless panel listeleri ve formları DocType tanımlarınızdan kurar.
+          4. Press her kiracı için ayrı bir site açar.
+
+          {{app}} bu yolla kurulan ilk uygulamadır. İlk dilimi izin talepleri ve onay akışıdır. {{app}} geliştiriliyor.

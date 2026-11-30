@@ -1,0 +1,60 @@
+id: multi-tenant-press
+type: solution
+kind: use_case
+owner: site-team
+order: 2
+readiness: progress
+service_ids: [managed-operations]
+product_ids: [sdk]
+translations:
+  de-DE:
+    status: published
+    slug: mandantenfaehiges-hosting-mit-press
+    title: Mandantenfähiges Hosting mit Press
+    summary: Jeder Mandant erhält eine eigene Frappe-Site und eine eigene Datenbank. Press verwaltet Sites, Tarife und Rechnungen.
+    blocks:
+      audience:
+        md: |
+          Diese Lösung richtet sich an Teams, die viele Kunden auf einer Plattform betreiben. Mandant heißt hier: eine Kundenorganisation, die das Produkt nutzt.
+
+          Teilen sich alle Kunden eine Datenbank, kann ein Fehler Daten vermischen. Das Projekt trennt die Mandanten deshalb von Anfang an.
+      approach:
+        md: |
+          - **Eine Site und eine Datenbank je Mandant.** Daten eines Mandanten gelangen nicht auf eine andere Site.
+          - **Press als Steuerung.** Press legt Sites an und verwaltet Tarife und Rechnungen.
+          - **Vier Umgebungen bei Hetzner.** alpha, beta, rc und production. rc steht für Release Candidate, also einen Kandidaten für die nächste Version.
+          - **Austritt mit Löschung.** Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht. Diese Arbeit ist in Entwicklung.
+  en-GB:
+    status: published
+    slug: multi-tenant-hosting-with-press
+    title: Multi-tenant hosting with Press
+    summary: Each tenant gets its own Frappe site and its own database. Press manages sites, plans and invoices.
+    blocks:
+      audience:
+        md: |
+          This solution is for teams that run many customers on one platform. Here a tenant means a customer organisation that uses the product.
+
+          If all customers share one database, a single mistake can mix their data. That is why the project separates tenants from the start.
+      approach:
+        md: |
+          - **One site and one database per tenant.** One tenant's data never reaches another site.
+          - **Press as the control plane.** Press creates sites and manages plans and invoices.
+          - **Four environments at Hetzner.** alpha, beta, rc and production. rc stands for release candidate, a candidate for the next version.
+          - **Leaving with deletion.** When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
+  tr-TR:
+    status: published
+    slug: press-ile-cok-kiracili-barindirma
+    title: Press ile çok kiracılı barındırma
+    summary: Her kiracı kendi Frappe sitesini ve kendi veritabanını alır. Press siteleri, planları ve faturaları yönetir.
+    blocks:
+      audience:
+        md: |
+          Bu çözüm, birçok müşteriyi tek bir platformda çalıştıran ekipler içindir. Kiracı, ürünü kullanan müşteri kuruluştur.
+
+          Bütün müşteriler tek bir veritabanını paylaşırsa tek bir hata verileri karıştırabilir. Bu yüzden proje kiracıları baştan ayırır.
+      approach:
+        md: |
+          - **Her kiracıya bir site ve bir veritabanı.** Bir kiracının verisi başka bir siteye geçmez.
+          - **Press kontrol düzlemidir.** Press siteleri açar. Planları ve faturaları da Press yönetir.
+          - **Hetzner üzerinde dört ortam.** Ortamlar alpha, beta, rc ve production adını taşır. rc, sürüm adayı demektir.
+          - **Ayrılınca silme.** Kiracı hizmetten ayrılınca verisi kurallı bir süreçle silinir. Bu iş geliştiriliyor.

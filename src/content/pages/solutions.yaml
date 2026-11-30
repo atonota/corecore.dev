@@ -1,0 +1,50 @@
+id: solutions
+type: page
+owner: site-team
+sections:
+  - { id: industries, type: collection, source: solutions, kind: industry }
+  - { id: usecases, type: collection, source: solutions, kind: use_case, band: true }
+  - { id: cta, type: cta, target: contact, intent: sales }
+translations:
+  de-DE:
+    status: published
+    title: Lösungen
+    summary: Für Branchen und für typische Aufgaben. Jede Lösung verbindet Produkte und Dienstleistungen zu einem Weg.
+    texts:
+      industries:
+        title: Nach Branche
+        text: Lösungen für Branchen mit besonderen Anforderungen.
+      usecases:
+        title: Nach Anwendungsfall
+        text: Lösungen für Aufgaben, die in jedem SaaS-Produkt vorkommen.
+      cta:
+        title: Ihr Fall ist nicht dabei?
+        md: Beschreiben Sie uns Ihr Vorhaben. Wir melden uns mit einem Vorschlag.
+  en-GB:
+    status: published
+    title: Solutions
+    summary: For industries and for typical tasks. Each solution combines products and services into one path.
+    texts:
+      industries:
+        title: By industry
+        text: Solutions for industries with special requirements.
+      usecases:
+        title: By use case
+        text: Solutions for tasks that every SaaS product has.
+      cta:
+        title: Your case is not listed?
+        md: Describe your plans to us. We will come back with a proposal.
+  tr-TR:
+    status: published
+    title: Çözümler
+    summary: Sektörler ve sık görülen işler için çözümler. Her çözüm ürünleri ve hizmetleri tek bir yolda birleştirir.
+    texts:
+      industries:
+        title: Sektöre göre
+        text: Özel ihtiyaçları olan sektörler için çözümler.
+      usecases:
+        title: Kullanım alanına göre
+        text: Her SaaS ürününde görülen işler için çözümler.
+      cta:
+        title: Sizin durumunuz listede yok mu?
+        md: Planınızı bize anlatın. Size bir öneriyle dönelim.
