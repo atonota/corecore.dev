@@ -1,0 +1,69 @@
+id: cookies
+type: page
+owner: site-team
+legal: true
+sections:
+  - { id: none, type: prose }
+  - { id: theme, type: prose }
+  - { id: hosting, type: prose }
+translations:
+  de-DE:
+    status: published
+    title: Cookie-Richtlinie
+    summary: Diese Website setzt keine Cookies. Deshalb gibt es auch kein Cookie-Banner.
+    texts:
+      none:
+        title: Keine Cookies
+        md: |
+          Ein Cookie ist eine kleine Datei, die eine Website im Browser ablegt. Diese Website legt keine Cookies ab.
+
+          Sie lädt auch keine Skripte anderer Anbieter, die Cookies setzen könnten. Deshalb braucht sie kein Einwilligungsfenster.
+      theme:
+        title: Die Design-Einstellung ist kein Cookie
+        md: |
+          Wählen Sie ein Design, speichert Ihr Browser die Wahl im lokalen Speicher. Die Angabe wird nicht an einen Server geschickt.
+
+          Um die Wahl zu löschen, wählen Sie wieder das Design des Systems. Auch das Löschen der Browserdaten entfernt sie.
+      hosting:
+        title: Hosting
+        md: Die Website wird über GitHub Pages ausgeliefert. Wie GitHub mit Daten umgeht, steht in der [Datenschutzerklärung von GitHub]({{github_privacy}}).
+  en-GB:
+    status: published
+    title: Cookie policy
+    summary: This website sets no cookies. That is why there is no cookie banner.
+    texts:
+      none:
+        title: No cookies
+        md: |
+          A cookie is a small file that a website stores in your browser. This website stores no cookies.
+
+          It also loads no scripts from other providers that could set cookies. That is why it needs no consent banner.
+      theme:
+        title: The theme setting is not a cookie
+        md: |
+          If you choose a theme, your browser stores the choice in local storage. The setting is not sent to any server.
+
+          To delete the choice, select the system theme again. Clearing your browser data removes it too.
+      hosting:
+        title: Hosting
+        md: The website is served through GitHub Pages. How GitHub handles data is described in [GitHub's privacy statement]({{github_privacy}}).
+  tr-TR:
+    status: published
+    title: Çerez politikası
+    summary: Bu site çerez kullanmaz. Bu yüzden sitede çerez onay penceresi yoktur.
+    texts:
+      none:
+        title: Çerez yok
+        md: |
+          Çerez, bir sitenin tarayıcınıza bıraktığı küçük bir dosyadır. Bu site çerez bırakmaz.
+
+          Bu site, çerez yazabilecek başka şirketlerin betiklerini de yüklemez. Bu yüzden onay penceresine gerek yoktur.
+      theme:
+        title: Tema tercihi çerez değildir
+        md: |
+          Bir tema seçerseniz tarayıcınız bu seçimi yerel depoda saklar. Bu bilgi hiçbir sunucuya gönderilmez.
+
+          Seçimi silmek için sistem temasını yeniden seçin. Tarayıcı verilerini silmek de seçimi siler.
+      hosting:
+        title: Barındırma
+        md: Siteyi GitHub Pages sunar. GitHub'ın verilerle ne yaptığını [GitHub gizlilik bildirimi]({{github_privacy}}) anlatır.

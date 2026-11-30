@@ -1,0 +1,70 @@
+id: impressum
+type: page
+owner: site-team
+legal: true
+demo: true
+sections:
+  - { id: provider, type: prose, demo: true }
+  - { id: register, type: prose, demo: true }
+  - { id: responsible, type: prose, demo: true }
+translations:
+  de-DE:
+    status: published
+    title: Impressum
+    summary: Angaben gemäß § 5 DDG.
+    texts:
+      provider:
+        title: Anbieter
+        md: |
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
+
+          Telefon: +49 30 1234567. E-Mail: info@example.com
+      register:
+        title: Register und Steuern
+        md: |
+          Registergericht: Amtsgericht Musterstadt, HRB 123456
+
+          Umsatzsteuer-Identifikationsnummer: DE123456789
+      responsible:
+        title: Vertreten durch
+        md: Geschäftsführung Erika Mustermann
+  en-GB:
+    status: published
+    title: Legal notice
+    summary: Information on the provider of this website.
+    texts:
+      provider:
+        title: Provider
+        md: |
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
+
+          Telephone: +49 30 1234567. E-mail: info@example.com
+      register:
+        title: Register and tax
+        md: |
+          Register court: Amtsgericht Musterstadt, HRB 123456
+
+          VAT identification number: DE123456789
+      responsible:
+        title: Represented by
+        md: Managing director Erika Mustermann
+  tr-TR:
+    status: published
+    title: Künye
+    summary: Bu sitenin sağlayıcısı hakkında bilgiler.
+    texts:
+      provider:
+        title: Sağlayıcı
+        md: |
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
+
+          Telefon: +49 30 1234567. E-posta: info@example.com
+      register:
+        title: Sicil ve vergi bilgileri
+        md: |
+          Sicil mahkemesi: Amtsgericht Musterstadt, HRB 123456
+
+          Katma değer vergisi numarası: DE123456789
+      responsible:
+        title: Temsil eden
+        md: Genel müdür Erika Mustermann

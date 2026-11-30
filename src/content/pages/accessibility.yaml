@@ -1,0 +1,97 @@
+id: accessibility
+type: page
+owner: site-team
+legal: true
+sections:
+  - { id: target, type: prose }
+  - { id: testing, type: prose }
+  - { id: limits, type: prose }
+  - { id: report, type: prose }
+translations:
+  de-DE:
+    status: published
+    title: Barrierefreiheit
+    summary: Unsere Erklärung zur Barrierefreiheit dieser Website. Ziel ist die Konformität mit WCAG 2.2 auf Stufe AA.
+    texts:
+      target:
+        title: Unser Ziel
+        md: |
+          Diese Website soll die Richtlinien WCAG 2.2 auf Stufe AA erfüllen. WCAG sind die internationalen Richtlinien für barrierefreie Webinhalte.
+
+          Die Seiten funktionieren ohne JavaScript, mit der Tastatur und ab einer Breite von 320 Pixeln. Texte sind mindestens 14 Pixel groß. Die Website folgt der Einstellung für reduzierte Bewegung.
+      testing:
+        title: Wie wir prüfen
+        md: |
+          - Automatische Prüfung jeder Seite mit axe im hellen und im dunklen Design.
+          - Bedienung mit der Tastatur: sichtbarer Fokus, Menüs mit Escape schließen, Sprunglink zum Inhalt.
+          - Darstellung bei 320, 360, 375 und 390 Pixeln, im Querformat, auf Tablet und Desktop.
+          - Prüfung in Chromium und WebKit.
+      limits:
+        title: Bekannte Grenzen
+        md: |
+          - Es gab noch keine Prüfung auf echten Geräten mit iOS und Android.
+          - Es gab noch keinen ausführlichen Test mit Screenreadern.
+          - Die technische Dokumentation auf der Richtlinien-Website ist nur auf Türkisch verfügbar.
+
+          Automatische Prüfungen decken nur einen Teil der Anforderungen ab. Sie sind kein Nachweis voller Konformität.
+      report:
+        title: Barrieren melden
+        md: Ist Ihnen eine Barriere aufgefallen? Beschreiben Sie das Problem in einem [Issue dieser Website]({{issues}}). Bitte teilen Sie dort keine persönlichen Angaben.
+  en-GB:
+    status: published
+    title: Accessibility
+    summary: Our accessibility statement for this website. The goal is conformance with WCAG 2.2 at level AA.
+    texts:
+      target:
+        title: Our goal
+        md: |
+          This website aims to meet the WCAG 2.2 guidelines at level AA. WCAG are the international guidelines for accessible web content.
+
+          The pages work without JavaScript, with the keyboard and from a width of 320 pixels. Text is at least 14 pixels in size. The website follows the reduced motion setting.
+      testing:
+        title: How we test
+        md: |
+          - Automated checks of every page with axe in the light and the dark theme.
+          - Keyboard use: visible focus, menus close with Escape, a skip link to the content.
+          - Layout at 320, 360, 375 and 390 pixels, in landscape, on tablet and on desktop.
+          - Checks in Chromium and WebKit.
+      limits:
+        title: Known limits
+        md: |
+          - There has been no test on real iOS and Android devices yet.
+          - There has been no in-depth test with screen readers yet.
+          - The technical documentation on the guideline site is available in Turkish only.
+
+          Automated checks cover only part of the requirements. They do not prove full conformance.
+      report:
+        title: Report a barrier
+        md: Have you found a barrier? Describe the problem in an [issue for this website]({{issues}}). Please do not share personal details there.
+  tr-TR:
+    status: published
+    title: Erişilebilirlik
+    summary: Bu sitenin erişilebilirlik beyanı. Hedefimiz WCAG 2.2 AA düzeyine uymaktır.
+    texts:
+      target:
+        title: Hedefimiz
+        md: |
+          Bu site WCAG 2.2 AA düzeyine uymayı hedefler. WCAG, erişilebilir web içeriği için uluslararası yönergelerdir.
+
+          Sayfalar JavaScript olmadan da çalışır. Sayfalar klavyeyle kullanılabilir. Sayfalar 320 piksel genişlikten itibaren düzgün görünür. Yazılar en az 14 pikseldir. Site, azaltılmış hareket tercihine uyar.
+      testing:
+        title: Nasıl test ediyoruz?
+        md: |
+          - Her sayfa açık ve koyu temada axe ile otomatik denetlenir.
+          - Klavye kullanımı denenir. Odak görünür. Menüler Escape tuşuyla kapanır. İçeriğe geçiş bağlantısı vardır.
+          - Sayfalar 320, 360, 375 ve 390 piksel genişlikte denenir. Yatay telefon, tablet ve masaüstü de denenir.
+          - Testler Chromium ve WebKit ile yapılır.
+      limits:
+        title: Bilinen sınırlar
+        md: |
+          - Gerçek iOS ve Android cihazlarda henüz deneme yapılmadı.
+          - Ekran okuyucuyla ayrıntılı deneme henüz yapılmadı.
+          - Yönerge sitesindeki teknik belgeler yalnız Türkçedir.
+
+          Otomatik denetimler gereksinimlerin yalnız bir kısmını kapsar. Bu denetimler tam uyumun kanıtı değildir.
+      report:
+        title: Engel bildirin
+        md: Bir engel mi fark ettiniz? Sorunu [sitenin GitHub kayıtlarında]({{issues}}) anlatın. Kayıtlar herkese açıktır. Kişisel bilgi paylaşmayın.

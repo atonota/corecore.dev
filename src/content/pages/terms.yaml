@@ -1,0 +1,89 @@
+id: terms
+type: page
+owner: site-team
+legal: true
+sections:
+  - { id: scope, type: prose }
+  - { id: currency, type: prose }
+  - { id: licence, type: prose }
+  - { id: warranty, type: prose }
+  - { id: service, type: prose, demo: true }
+translations:
+  de-DE:
+    status: published
+    title: Nutzungsbedingungen
+    summary: Diese Bedingungen gelten für die Nutzung dieser Website.
+    texts:
+      scope:
+        title: Was diese Website bietet
+        md: Diese Website informiert über {{product}}. Über die Website werden keine Verträge geschlossen und keine Konten angelegt.
+      currency:
+        title: Aktualität
+        md: |
+          Die Angaben beschreiben den Stand zum angegebenen Prüfdatum. Mit der Entwicklung des Produkts können sie sich ändern.
+
+          Statusangaben sind kein Versprechen. Eine geplante Funktion kann sich ändern oder entfallen.
+      licence:
+        title: Lizenz
+        md: Quellcode und Texte dieser Website stehen unter der MIT-Lizenz. Einzelheiten finden Sie im [Leitfaden zu den Lizenzen](/~resources/licences).
+      warranty:
+        title: Gewährleistung
+        md: |
+          Website und Code werden ohne Gewähr bereitgestellt. Für Vollständigkeit und Richtigkeit der Angaben übernehmen wir keine Garantie.
+
+          Für die Inhalte verlinkter Websites sind deren Betreiber verantwortlich.
+      service:
+        title: Vertragspartner für den Dienst
+        md: Für den Dienst gelten eigene Vertragsbedingungen. Vertragspartner ist die Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt. Preise gelten in Euro.
+  en-GB:
+    status: published
+    title: Terms of use
+    summary: These terms apply when you use this website.
+    texts:
+      scope:
+        title: What this website offers
+        md: This website provides information about {{product}}. No contracts are concluded and no accounts are created through this website.
+      currency:
+        title: Accuracy
+        md: |
+          The information describes the situation on the stated check date. It may change as the product develops.
+
+          Statuses are not a promise. A planned capability may change or be dropped.
+      licence:
+        title: Licence
+        md: The source code and texts of this website are released under the MIT licence. Details are in the [guide to the licences](/~resources/licences).
+      warranty:
+        title: Warranty
+        md: |
+          The website and the code are provided as they are. We do not guarantee that the information is complete or correct.
+
+          The operators of linked websites are responsible for their content.
+      service:
+        title: Contracting party for the service
+        md: The service has its own contract terms. The contracting party is Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt. Prices are in euro.
+  tr-TR:
+    status: published
+    title: Kullanım koşulları
+    summary: Bu koşullar bu siteyi kullanırken geçerlidir.
+    texts:
+      scope:
+        title: Bu site ne sunar?
+        md: Bu site {{product}} hakkında bilgi verir. Bu site üzerinden sözleşme yapılmaz. Bu site hesap da açmaz.
+      currency:
+        title: Bilgilerin güncelliği
+        md: |
+          Bilgiler, belirtilen kontrol tarihindeki durumu anlatır. Ürün geliştikçe bilgiler değişebilir.
+
+          Durum etiketleri bir söz değildir. Planlanan bir yetenek değişebilir veya kaldırılabilir.
+      licence:
+        title: Lisans
+        md: Bu sitenin kaynak kodu ve metinleri MIT lisanslıdır. Ayrıntı [lisans rehberindedir](/~resources/licences).
+      warranty:
+        title: Garanti
+        md: |
+          Site ve kod olduğu gibi verilir. Bilgilerin eksiksiz veya doğru olduğu garanti edilmez.
+
+          Bağlantı verilen sitelerin içeriğinden o sitelerin sahipleri sorumludur.
+      service:
+        title: Hizmetin sözleşme tarafı
+        md: Hizmet için ayrı sözleşme koşulları geçerlidir. Sözleşme tarafı Musterfirma GmbH şirketidir. Adres Musterstraße 1, 12345 Musterstadt. Fiyatlar avro ile verilir.

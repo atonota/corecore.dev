@@ -1,0 +1,313 @@
+id: trust
+type: page
+owner: site-team
+sections:
+  - id: principles
+    type: features
+    items:
+      - { id: pr-identity, icon: lock }
+      - { id: pr-permissions, icon: shield }
+      - { id: pr-ai, icon: spark }
+      - { id: pr-tokens, icon: lock }
+      - { id: pr-deps, icon: code }
+      - { id: pr-patch, icon: check }
+  - { id: report, type: prose, band: true }
+  - id: report-links
+    type: cards
+    band: true
+    items:
+      - { id: link-advisory, target: "{{advisory}}" }
+      - { id: link-securitytxt, target: "{{security_txt}}" }
+  - { id: data, type: prose }
+  - id: continuity
+    type: stats
+    demo: true
+    band: true
+    items:
+      - { id: cont-uptime, value: 99.9, unit: percent }
+      - { id: cont-rpo, value: 15 }
+      - { id: cont-rto, value: 4 }
+      - { id: cont-backup, value: 30 }
+  - id: certificates
+    type: features
+    demo: true
+    items:
+      - { id: cert-27001, icon: shield }
+      - { id: cert-27701, icon: shield }
+      - { id: cert-c5, icon: shield }
+  - id: documents
+    type: cards
+    band: true
+    items:
+      - { id: doc-dpa, target: "/~page/data_processing" }
+      - { id: doc-sub, target: "/~page/subprocessors" }
+      - { id: doc-privacy, target: "/~page/privacy" }
+      - { id: doc-a11y, target: "/~page/accessibility" }
+translations:
+  de-DE:
+    status: published
+    title: Trust Center
+    summary: Wie wir Sicherheit, Datenschutz und Verfügbarkeit angehen. Und wie Sie eine Sicherheitslücke vertraulich melden.
+    texts:
+      principles:
+        title: Grundsätze der Informationssicherheit
+        text: Diese Grundsätze stammen aus den Qualitätsregeln des Projekts. Sie gelten für jede Schicht von {{product}}.
+      pr-identity:
+        title: "Identität und Mandantengrenze zuerst"
+        text: "Jede Person hat eine dauerhafte Kennung. Jede Sitzung gilt nur auf ihrer eigenen Site."
+      pr-permissions:
+        title: "Berechtigungen auf dem Server"
+        text: "API, Berichte, Exporte, Dateien und KI nutzen dieselbe Entscheidung. Sie fällt auf dem Server."
+      pr-ai:
+        title: "Keine KI-Aktion ohne Freigabe"
+        text: "Jede schreibende Aktion zeigt zuerst eine Vorschau. Der Server prüft die Freigabe."
+      pr-tokens:
+        title: "Keine dauerhaften Token im Browser"
+        text: "Ein Token ist ein kurzer Nachweis für eine Sitzung. Der Browser speichert ihn nicht dauerhaft."
+      pr-deps:
+        title: "Feste und geprüfte Abhängigkeiten"
+        text: "Jeder Pull Request wird auf Geheimnisse und bekannte Lücken geprüft. Aktionen sind auf feste Versionen gesetzt."
+      pr-patch:
+        title: "Kritische Lücken warten nicht"
+        text: "Kritische Lücken werden sofort behoben. Für jede hohe Lücke gibt es eine dokumentierte Entscheidung."
+      report:
+        title: Sicherheitslücke melden
+        md: |
+          Melden Sie Sicherheitslücken bitte vertraulich über die Funktion von GitHub für private Meldungen. Nur Sie und die Verantwortlichen des Repositories sehen die Meldung.
+
+          1. Öffnen Sie das Meldeformular im Repository {{product}}. Dafür brauchen Sie ein GitHub-Konto.
+          2. Beschreiben Sie die Lücke Schritt für Schritt: Ort, Auswirkung und wie man sie nachstellt.
+          3. Veröffentlichen Sie die Lücke nicht in Issues, Pull Requests oder sozialen Medien.
+
+          Im Geltungsbereich sind der Code in den Repositories {{product}} und idpass sowie diese Website und die Website für Kunden. Lücken in Frappe, ERPNext, Press oder Keycloak melden Sie bitte direkt dem jeweiligen Projekt.
+      report-links:
+        title: Meldewege
+      link-advisory:
+        title: "Vertrauliche Meldung auf GitHub"
+        text: "Öffnet das Formular für private Sicherheitsmeldungen."
+      link-securitytxt:
+        title: "security.txt"
+        text: "Die Kontaktdatei nach RFC 9116 für Sicherheitswerkzeuge."
+      data:
+        title: Datenschutz
+        md: |
+          - **Getrennte Datenbanken.** Jeder Mandant hat eine eigene Datenbank. Daten eines Mandanten gelangen nicht auf eine andere Site.
+          - **Hosting bei Hetzner.** Die Plattformdaten liegen auf Servern bei Hetzner.
+          - **Werkzeuge nach KVKK.** Aufbewahrungsfristen, Anfragen betroffener Personen und Löschung beim Austritt sind Teil der Plattform.
+          - **Diese Website.** Sie setzt keine Cookies, keine Analysewerkzeuge und erhebt keine personenbezogenen Daten.
+      continuity:
+        title: Verfügbarkeit und Kontinuität
+        text: Zielwerte für den Betrieb. Es gibt vier Umgebungen. Sie heißen alpha, beta, rc und production.
+      cont-uptime:
+        title: "Zielverfügbarkeit pro Monat"
+      cont-rpo:
+        title: "Minuten maximaler Datenverlust (RPO)"
+      cont-rto:
+        title: "Stunden bis zur Wiederherstellung (RTO)"
+      cont-backup:
+        title: "Tage Aufbewahrung der Sicherungen"
+      certificates:
+        title: Zertifikate und Prüfungen
+        text: Nachweise unabhängiger Stellen.
+      cert-27001:
+        title: "ISO/IEC 27001 (Demo)"
+        text: "Managementsystem für Informationssicherheit."
+      cert-27701:
+        title: "ISO/IEC 27701 (Demo)"
+        text: "Erweiterung für das Datenschutzmanagement."
+      cert-c5:
+        title: "BSI C5 (Demo)"
+        text: "Kriterienkatalog für Cloud-Dienste."
+      documents:
+        title: Dokumente
+        text: Verträge und Hinweise zum Datenschutz.
+      doc-dpa:
+        title: "Auftragsverarbeitungsvertrag"
+        text: "Regelt, wie wir Daten in Ihrem Auftrag verarbeiten."
+      doc-sub:
+        title: "Unterauftragsverarbeiter"
+        text: "Alle Dienstleister, die Daten in unserem Auftrag verarbeiten."
+      doc-privacy:
+        title: "Datenschutzhinweis"
+        text: "Was diese Website mit Daten macht."
+      doc-a11y:
+        title: "Barrierefreiheit"
+        text: "Unsere Erklärung zur Barrierefreiheit."
+  en-GB:
+    status: published
+    title: Trust centre
+    summary: How we approach security, data protection and availability. And how you report a vulnerability privately.
+    texts:
+      principles:
+        title: Information security principles
+        text: These principles come from the project's quality rules. They apply to every layer of {{product}}.
+      pr-identity:
+        title: "Identity and tenant boundary first"
+        text: "Each person has a permanent identifier. Each session is valid only on its own site."
+      pr-permissions:
+        title: "Permissions on the server"
+        text: "API, reports, exports, files and AI use the same decision. It is made on the server."
+      pr-ai:
+        title: "No AI action without approval"
+        text: "Every write action shows a preview first. The server checks the approval."
+      pr-tokens:
+        title: "No long-lived tokens in the browser"
+        text: "A token is short proof of a session. The browser does not store it permanently."
+      pr-deps:
+        title: "Pinned and scanned dependencies"
+        text: "Every pull request is scanned for secrets and known vulnerabilities. Actions are pinned to fixed versions."
+      pr-patch:
+        title: "Critical vulnerabilities do not wait"
+        text: "Critical vulnerabilities are fixed at once. Every high vulnerability has a recorded decision."
+      report:
+        title: Report a vulnerability
+        md: |
+          Please report vulnerabilities privately through GitHub's private vulnerability reporting. Only you and the repository maintainers see the report.
+
+          1. Open the reporting form in the {{product}} repository. You need a GitHub account.
+          2. Describe the vulnerability step by step: where it is, its impact and how to reproduce it.
+          3. Do not publish the vulnerability in issues, pull requests or social media.
+
+          In scope are the code in the {{product}} and idpass repositories, this website and the customer website. Please report vulnerabilities in Frappe, ERPNext, Press or Keycloak directly to that project.
+      report-links:
+        title: Reporting paths
+      link-advisory:
+        title: "Private report on GitHub"
+        text: "Opens the form for private security reports."
+      link-securitytxt:
+        title: "security.txt"
+        text: "The RFC 9116 contact file for security tools."
+      data:
+        title: Data protection
+        md: |
+          - **Separate databases.** Each tenant has its own database. One tenant's data never reaches another site.
+          - **Hosting at Hetzner.** Platform data is hosted on Hetzner servers.
+          - **KVKK tools.** Retention periods, data subject requests and deletion when a tenant leaves are part of the platform.
+          - **This website.** It sets no cookies, uses no analytics and collects no personal data.
+      continuity:
+        title: Availability and continuity
+        text: Target values for operation. There are four environments. They are called alpha, beta, rc and production.
+      cont-uptime:
+        title: "target availability per month"
+      cont-rpo:
+        title: "minutes of maximum data loss (RPO)"
+      cont-rto:
+        title: "hours to recovery (RTO)"
+      cont-backup:
+        title: "days of backup retention"
+      certificates:
+        title: Certificates and audits
+        text: Evidence from independent bodies.
+      cert-27001:
+        title: "ISO/IEC 27001 (Demo)"
+        text: "Information security management system."
+      cert-27701:
+        title: "ISO/IEC 27701 (Demo)"
+        text: "Extension for privacy information management."
+      cert-c5:
+        title: "BSI C5 (Demo)"
+        text: "Criteria catalogue for cloud services."
+      documents:
+        title: Documents
+        text: Agreements and notices about data protection.
+      doc-dpa:
+        title: "Data processing agreement"
+        text: "How we process data on your behalf."
+      doc-sub:
+        title: "Sub-processors"
+        text: "Every provider that processes data on our behalf."
+      doc-privacy:
+        title: "Privacy notice"
+        text: "What this website does with data."
+      doc-a11y:
+        title: "Accessibility"
+        text: "Our accessibility statement."
+  tr-TR:
+    status: published
+    title: Güven merkezi
+    summary: Güvenliğe, kişisel verilere ve hizmetin sürekliliğine nasıl yaklaştığımızı anlatır. Güvenlik açığını gizli bildirme yolunu da gösterir.
+    texts:
+      principles:
+        title: Bilgi güvenliği ilkeleri
+        text: Bu ilkeler projenin kalite kurallarından gelir. İlkeler {{product}} ürününün her katmanında geçerlidir.
+      pr-identity:
+        title: "Önce kimlik ve kiracı sınırı"
+        text: "Her kişinin kalıcı bir kimliği vardır. Her oturum yalnız kendi sitesinde geçerlidir."
+      pr-permissions:
+        title: "Yetki sunucuda verilir"
+        text: "API, rapor, dışa aktarım, dosya ve AI aynı yetki kararını kullanır. Karar sunucuda verilir."
+      pr-ai:
+        title: "Onaysız AI işlemi yok"
+        text: "Her yazma işlemi önce bir önizleme gösterir. Onayı sunucu denetler."
+      pr-tokens:
+        title: "Tarayıcıda kalıcı belirteç yok"
+        text: "Belirteç, oturumu kanıtlayan kısa bir veridir. Tarayıcı belirteci kalıcı olarak saklamaz."
+      pr-deps:
+        title: "Sabitlenmiş ve taranmış bağımlılıklar"
+        text: "Her PR gizli değer ve bilinen açık taramasından geçer. Eylemler sabit sürümlere bağlanır."
+      pr-patch:
+        title: "Kritik açık beklemez"
+        text: "Kritik açık hemen kapatılır. Her yüksek açık için bir karar kaydı tutulur."
+      report:
+        title: Güvenlik açığı bildirin
+        md: |
+          Güvenlik açıklarını GitHub'ın gizli bildirim özelliğiyle bildirin. Bildirimi yalnız siz ve depo yöneticileri görür.
+
+          1. {{product}} deposundaki bildirim formunu açın. Bunun için bir GitHub hesabı gerekir.
+          2. Açığı adım adım anlatın. Açığın yerini ve etkisini yazın. Açığı nasıl tekrar ettiğinizi de yazın.
+          3. Açığı Issues, PR veya sosyal medyada paylaşmayın.
+
+          Kapsamda {{product}} ve idpass depolarının kodu var. Bu site ve müşteri sitesi de kapsamdadır. Frappe, ERPNext, Press veya Keycloak açıklarını ilgili projeye bildirin.
+      report-links:
+        title: Bildirim yolları
+      link-advisory:
+        title: "GitHub üzerinden gizli bildirim"
+        text: "Gizli güvenlik bildirimi formunu açar."
+      link-securitytxt:
+        title: "security.txt"
+        text: "Güvenlik araçları için RFC 9116 iletişim dosyası."
+      data:
+        title: Kişisel verilerin korunması
+        md: |
+          - **Ayrı veritabanları.** Her kiracının kendi veritabanı vardır. Bir kiracının verisi başka bir siteye geçmez.
+          - **Hetzner üzerinde barındırma.** Platform verisi Hetzner sunucularında durur.
+          - **KVKK araçları.** Saklama süreleri, kişilerin veri talepleri ve ayrılınca silme platformun parçasıdır.
+          - **Bu site.** Bu site çerez ve analiz aracı kullanmaz. Kişisel veri toplamaz.
+      continuity:
+        title: Hizmetin sürekliliği
+        text: İşletim için hedef değerler. Dört ortam vardır. Ortamların adları alpha, beta, rc ve production.
+      cont-uptime:
+        title: "aylık hedef çalışma oranı"
+      cont-rpo:
+        title: "dakika en fazla veri kaybı (RPO)"
+      cont-rto:
+        title: "saat içinde yeniden çalışma (RTO)"
+      cont-backup:
+        title: "gün yedek saklama süresi"
+      certificates:
+        title: Sertifikalar ve denetimler
+        text: Bağımsız kuruluşların belgeleri.
+      cert-27001:
+        title: "ISO/IEC 27001 (Demo)"
+        text: "Bilgi güvenliği yönetim sistemi."
+      cert-27701:
+        title: "ISO/IEC 27701 (Demo)"
+        text: "Kişisel veri yönetimi için ek standart."
+      cert-c5:
+        title: "BSI C5 (Demo)"
+        text: "Bulut hizmetleri için ölçüt listesi."
+      documents:
+        title: Belgeler
+        text: Kişisel verilerle ilgili sözleşmeler ve bildirimler.
+      doc-dpa:
+        title: "Veri işleme sözleşmesi"
+        text: "Verileri sizin adınıza nasıl işlediğimizi anlatır."
+      doc-sub:
+        title: "Alt veri işleyenler"
+        text: "Verileri bizim adımıza işleyen bütün hizmet sağlayıcılar."
+      doc-privacy:
+        title: "Gizlilik bildirimi"
+        text: "Bu sitenin verilerle ne yaptığını anlatır."
+      doc-a11y:
+        title: "Erişilebilirlik"
+        text: "Erişilebilirlik beyanımız."

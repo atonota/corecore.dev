@@ -1,0 +1,60 @@
+id: subprocessors
+type: page
+owner: site-team
+legal: true
+demo: true
+sections:
+  - { id: list, type: table, demo: true }
+  - { id: changes, type: prose, demo: true }
+translations:
+  de-DE:
+    status: published
+    title: Unterauftragsverarbeiter
+    summary: Diese Dienstleister verarbeiten personenbezogene Daten in unserem Auftrag, wenn Sie den Dienst nutzen.
+    texts:
+      list:
+        title: Aktuelle Liste
+        caption: Unterauftragsverarbeiter mit Zweck und Standort
+        columns: [Dienstleister, Zweck, Standort der Daten]
+        rows:
+          - [Hetzner Online GmbH, Hosting der Plattform und der Mandantendatenbanken, Deutschland und Finnland]
+          - [Brightmail Relay Ltd. (Demo), Versand von System-E-Mails, Irland]
+          - [Nordwatch Monitoring GmbH (Demo), Überwachung der Verfügbarkeit, Deutschland]
+          - [Kalkan Destek A.Ş. (Demo), Support in türkischer Sprache, Türkei]
+      changes:
+        title: Änderungen
+        md: Neue Unterauftragsverarbeiter kündigen wir mindestens 30 Tage vorher an. Kunden können der Änderung widersprechen.
+  en-GB:
+    status: published
+    title: Sub-processors
+    summary: These providers process personal data on our behalf when you use the service.
+    texts:
+      list:
+        title: Current list
+        caption: Sub-processors with purpose and location
+        columns: [Provider, Purpose, Data location]
+        rows:
+          - [Hetzner Online GmbH, Hosting of the platform and the tenant databases, Germany and Finland]
+          - [Brightmail Relay Ltd. (Demo), Sending system e-mails, Ireland]
+          - [Nordwatch Monitoring GmbH (Demo), Availability monitoring, Germany]
+          - [Kalkan Destek A.Ş. (Demo), Support in Turkish, Turkey]
+      changes:
+        title: Changes
+        md: We announce new sub-processors at least 30 days in advance. Customers may object to the change.
+  tr-TR:
+    status: published
+    title: Alt veri işleyenler
+    summary: Hizmeti kullandığınızda bu şirketler kişisel verileri bizim adımıza işler.
+    texts:
+      list:
+        title: Güncel liste
+        caption: Alt veri işleyenler, amaçları ve konumları
+        columns: [Hizmet sağlayıcı, Amaç, Verinin bulunduğu yer]
+        rows:
+          - [Hetzner Online GmbH, Platformun ve kiracı veritabanlarının barındırılması, Almanya ve Finlandiya]
+          - [Brightmail Relay Ltd. (Demo), Sistem e-postalarının gönderilmesi, İrlanda]
+          - [Nordwatch Monitoring GmbH (Demo), Hizmetin çalıştığının izlenmesi, Almanya]
+          - [Kalkan Destek A.Ş. (Demo), Türkçe destek, Türkiye]
+      changes:
+        title: Değişiklikler
+        md: Yeni bir alt veri işleyeni en az 30 gün önce duyururuz. Müşteriler değişikliğe itiraz edebilir.

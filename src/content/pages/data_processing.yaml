@@ -1,0 +1,80 @@
+id: data_processing
+type: page
+owner: site-team
+legal: true
+demo: true
+sections:
+  - { id: subject, type: prose, demo: true }
+  - { id: duties, type: prose, demo: true }
+  - { id: measures, type: prose, demo: true }
+  - { id: request, type: cta, target: contact, intent: sales, demo: true }
+translations:
+  de-DE:
+    status: published
+    title: Auftragsverarbeitungsvertrag
+    summary: Der Auftragsverarbeitungsvertrag regelt, wie wir personenbezogene Daten in Ihrem Auftrag verarbeiten.
+    texts:
+      subject:
+        title: Gegenstand und Dauer
+        md: Wir verarbeiten personenbezogene Daten nur, um den vereinbarten Dienst zu erbringen. Der Vertrag gilt für die Laufzeit des Hauptvertrags.
+      duties:
+        title: Pflichten des Auftragsverarbeiters
+        md: |
+          - Verarbeitung nur auf dokumentierte Weisung des Kunden.
+          - Vertraulichkeit aller Personen mit Zugriff auf die Daten.
+          - Unterstützung bei Anfragen betroffener Personen.
+          - Meldung von Datenschutzverletzungen ohne unangemessene Verzögerung.
+          - Löschung oder Rückgabe aller Daten nach Vertragsende.
+      measures:
+        title: Technische und organisatorische Maßnahmen
+        md: Getrennte Datenbanken je Mandant, verschlüsselte Übertragung, rollenbasierte Zugriffe, protokollierte Verwaltungsaktionen und regelmäßige Sicherungen.
+      request:
+        title: Vertrag anfordern
+        md: Den unterschriftsreifen Vertrag erhalten Sie über das Vertriebsteam.
+        button: Vertrag anfordern
+  en-GB:
+    status: published
+    title: Data processing agreement
+    summary: The data processing agreement sets out how we process personal data on your behalf.
+    texts:
+      subject:
+        title: Subject and duration
+        md: We process personal data only to provide the agreed service. The agreement runs for the term of the main contract.
+      duties:
+        title: Duties of the processor
+        md: |
+          - Processing only on documented instructions from the customer.
+          - Confidentiality of everyone with access to the data.
+          - Support with requests from data subjects.
+          - Notification of personal data breaches without undue delay.
+          - Deletion or return of all data when the contract ends.
+      measures:
+        title: Technical and organisational measures
+        md: Separate databases per tenant, encrypted transfer, role-based access, logged admin actions and regular backups.
+      request:
+        title: Request the agreement
+        md: You receive the agreement ready for signature from our sales team.
+        button: Request the agreement
+  tr-TR:
+    status: published
+    title: Veri işleme sözleşmesi
+    summary: Veri işleme sözleşmesi, kişisel verileri sizin adınıza nasıl işlediğimizi düzenler.
+    texts:
+      subject:
+        title: Konu ve süre
+        md: Kişisel verileri yalnız anlaşılan hizmeti vermek için işleriz. Sözleşme, ana sözleşme sürdüğü sürece geçerlidir.
+      duties:
+        title: Veri işleyenin görevleri
+        md: |
+          - Veriler yalnız müşterinin yazılı talimatıyla işlenir.
+          - Verilere erişen herkes gizlilik kurallarına uyar.
+          - Kişilerin veri taleplerinde müşteriye yardım edilir.
+          - Veri ihlali gecikmeden bildirilir.
+          - Sözleşme bitince bütün veriler silinir veya geri verilir.
+      measures:
+        title: Teknik ve idari önlemler
+        md: Her kiracı için ayrı veritabanı kullanılır. Veriler şifreli aktarılır. Erişim rollere göre verilir. Yönetim işlemleri kayda geçer. Düzenli yedek alınır.
+      request:
+        title: Sözleşmeyi isteyin
+        md: İmzaya hazır sözleşmeyi satış ekibimizden alabilirsiniz.
+        button: Sözleşmeyi isteyin

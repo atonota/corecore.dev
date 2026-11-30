@@ -1,0 +1,126 @@
+id: privacy
+type: page
+owner: site-team
+legal: true
+sections:
+  - { id: summary, type: prose }
+  - { id: hosting, type: prose }
+  - { id: storage, type: prose }
+  - { id: forms, type: prose }
+  - { id: controller, type: prose, demo: true }
+  - { id: rights, type: prose }
+translations:
+  de-DE:
+    status: published
+    title: Datenschutzhinweis
+    summary: Dieser Hinweis erklärt, welche Daten beim Besuch dieser Website anfallen und was damit geschieht.
+    texts:
+      summary:
+        title: Kurz gesagt
+        md: |
+          - Diese Website erhebt selbst keine personenbezogenen Daten.
+          - Sie setzt keine Cookies und keine Analysewerkzeuge ein.
+          - Sie lädt keine Skripte, Schriften oder Bilder von anderen Anbietern.
+      hosting:
+        title: Hosting durch GitHub Pages
+        md: |
+          Diese Website wird über GitHub Pages ausgeliefert. GitHub Pages ist der Website-Dienst von GitHub.
+
+          Beim Aufruf kann GitHub die IP-Adresse aus Sicherheitsgründen speichern. Die IP-Adresse ist die Adresse Ihres Geräts im Internet. Diese Daten speichert GitHub, nicht wir. Einzelheiten stehen in der [Datenschutzerklärung von GitHub]({{github_privacy}}).
+      storage:
+        title: Gespeicherte Einstellung im Browser
+        md: |
+          Wählen Sie über die Schaltfläche ein helles oder dunkles Design, speichert Ihr Browser diese Wahl lokal. Die Angabe verlässt Ihr Gerät nicht. Wenn Sie die Schaltfläche nicht nutzen, wird nichts gespeichert.
+
+          Die Schriften werden von dieser Website selbst geladen. Es gibt keine Anfrage an einen Schriftendienst.
+      forms:
+        title: Formulare
+        md: Die Formulare auf dieser Website senden derzeit keine Daten. Nach dem Absenden sehen Sie nur eine Dankeseite.
+      controller:
+        title: Verantwortliche Stelle
+        md: |
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
+
+          E-Mail: datenschutz@example.com, Telefon: +49 30 1234567
+      rights:
+        title: Ihre Rechte
+        md: |
+          Sie haben nach der DSGVO und nach dem türkischen Gesetz KVKK Rechte. Dazu gehören Auskunft, Berichtigung, Löschung und Widerspruch.
+
+          Fragen zu diesem Hinweis können Sie öffentlich in den [Issues dieser Website]({{issues}}) stellen. Teilen Sie dort bitte keine persönlichen Angaben.
+  en-GB:
+    status: published
+    title: Privacy notice
+    summary: This notice explains which data arises when you visit this website and what happens to it.
+    texts:
+      summary:
+        title: In short
+        md: |
+          - This website collects no personal data itself.
+          - It uses no cookies and no analytics tools.
+          - It loads no scripts, fonts or images from other providers.
+      hosting:
+        title: Hosting by GitHub Pages
+        md: |
+          This website is served through GitHub Pages, GitHub's website service.
+
+          When you visit, GitHub may store your IP address for security reasons. The IP address is your device's address on the internet. GitHub stores this data, not us. Details are in [GitHub's privacy statement]({{github_privacy}}).
+      storage:
+        title: A setting stored in your browser
+        md: |
+          If you choose a light or dark theme with the button, your browser stores that choice locally. The setting never leaves your device. If you do not use the button, nothing is stored.
+
+          The fonts are loaded from this website itself. No request goes to a font service.
+      forms:
+        title: Forms
+        md: The forms on this website do not send any data at present. After you submit, you only see a thank-you page.
+      controller:
+        title: Controller
+        md: |
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
+
+          E-mail: datenschutz@example.com, telephone: +49 30 1234567
+      rights:
+        title: Your rights
+        md: |
+          You have rights under the GDPR and under KVKK, the Turkish data protection law. They include access, correction, erasure and objection.
+
+          You can ask questions about this notice in public in [this website's issues]({{issues}}). Please do not share personal details there.
+  tr-TR:
+    status: published
+    title: Gizlilik bildirimi
+    summary: Bu bildirim, bu siteyi ziyaret ettiğinizde hangi verilerin oluştuğunu anlatır. Bu verilere ne olduğunu da anlatır.
+    texts:
+      summary:
+        title: Kısaca
+        md: |
+          - Bu site kendisi kişisel veri toplamaz.
+          - Bu site çerez ve analiz aracı kullanmaz.
+          - Bu site başka şirketlerden betik, yazı tipi veya görsel yüklemez.
+      hosting:
+        title: GitHub Pages ile barındırma
+        md: |
+          Bu siteyi GitHub Pages sunar. GitHub Pages, GitHub şirketinin site barındırma hizmetidir.
+
+          GitHub, siteyi sunarken IP adresinizi güvenlik için kaydedebilir. IP adresi, cihazınızın internetteki adresidir. Bu kaydı biz değil GitHub tutar. Ayrıntı [GitHub gizlilik bildirimindedir]({{github_privacy}}).
+      storage:
+        title: Tarayıcınızda saklanan tercih
+        md: |
+          Tema düğmesiyle açık veya koyu temayı seçerseniz tarayıcınız bu seçimi saklar. Bu bilgi cihazınızdan çıkmaz. Düğmeyi kullanmazsanız hiçbir şey saklanmaz.
+
+          Yazı tipleri bu siteden yüklenir. Başka bir yazı tipi hizmetine istek gitmez.
+      forms:
+        title: Formlar
+        md: Bu sitedeki formlar şu anda veri göndermez. Formu gönderince yalnız bir teşekkür sayfası açılır.
+      controller:
+        title: Veri sorumlusu
+        md: |
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
+
+          E-posta: datenschutz@example.com. Telefon: +49 30 1234567
+      rights:
+        title: Haklarınız
+        md: |
+          KVKK ve Avrupa Birliği veri koruma tüzüğü size haklar verir. Örneğin verinizin işlenip işlenmediğini öğrenebilirsiniz. Verinizin düzeltilmesini veya silinmesini de isteyebilirsiniz.
+
+          Bu bildirimle ilgili sorularınızı [sitenin GitHub kayıtlarında]({{issues}}) sorabilirsiniz. Kayıtlar herkese açıktır. Kişisel bilgi paylaşmayın.
