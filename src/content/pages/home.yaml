@@ -137,7 +137,7 @@ translations:
       how-tenants:
         title: Mandanten anlegen
         md: |
-          Press, die Verwaltungsplattform von Frappe, legt für jeden Kunden eine eigene Site mit eigener Datenbank an. Tarife und Rechnungen verwaltet Press gleich mit.
+          Press, die Hosting-Plattform von Frappe, legt für jeden Kunden eine eigene Site mit eigener Datenbank an. Tarife und Rechnungen verwaltet Press gleich mit.
 
           Die gemeinsame App `platform_core` bringt Identität, Berechtigungen und Menüs auf jede Site. So bleibt jeder Mandant für sich und doch Teil eines Ganzen.
       how-signin:
@@ -230,8 +230,8 @@ translations:
         title: Richtlinien-Website
         text: Jede Anforderung und jede Entscheidung des Projekts, sorgfältig festgehalten. Nur auf Türkisch verfügbar.
       pricing:
-        title: Was es kostet
-        text: Der Code ist frei. Wer den Betrieb lieber uns überlässt, zahlt für {{product}} Cloud einen festen Betrag pro Mandant und Monat. Der Dienst ist geplant, die Preise sind vorläufig.
+        title: Vorläufige Preise
+        text: Der Code ist frei. Wer den Betrieb lieber uns überlässt, zahlt für {{product}} Cloud einen festen Betrag pro Mandant und Monat. Der Dienst ist geplant. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
         button: Tarif anfragen
       home-plan-trial:
         text: Vierzehn Tage lang alles ausprobieren, ohne Kreditkarte.
@@ -266,10 +266,10 @@ translations:
         text: Ja, Schritt für Schritt. Wir bilden Ihre Daten als DocTypes ab, übernehmen Stammdaten über den Datenimport und schalten Bereich für Bereich um, ohne einen großen Stichtag.
       faq-support:
         title: Welche Unterstützung bekommen wir?
-        text: Fragen und Fehler landen öffentlich in den GitHub-Issues. Für feste Antwortzeiten, Einführung und Betrieb gibt es unsere Dienstleistungen zu Festpreisen in Euro.
+        text: Fragen und Fehler landen öffentlich in den GitHub-Issues. Für verbindliche Antwortzeiten, Einführung und Betrieb gibt es unsere Dienstleistungen zu Festpreisen in Euro.
       faq-price:
         title: Was kostet {{product}}?
-        text: Das SDK kostet nichts. Für {{product}} Cloud planen wir Tarife ab 49 Euro pro Mandant und Monat zuzüglich Umsatzsteuer. Die Preise sind vorläufig, weil der Dienst noch nicht live ist.
+        text: Das SDK kostet nichts. Für {{product}} Cloud planen wir Tarife ab 49 Euro pro Mandant und Monat zuzüglich Umsatzsteuer. Der Dienst ist noch nicht live. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
       cta:
         title: Was möchten Sie darauf bauen?
         md: Erzählen Sie uns von Ihrem Vorhaben, ob Skizze auf dem Bierdeckel oder ausgearbeitetes Konzept. Wir zeigen Ihnen ehrlich, wie {{product}} dazu passt und an welchen Stellen noch gebaut wird.
@@ -413,8 +413,8 @@ translations:
         title: Guideline site
         text: Every requirement and every decision of the project, carefully recorded. Available in Turkish only.
       pricing:
-        title: What it costs
-        text: The code is free. If you would rather leave operations to us, {{product}} Cloud costs a fixed amount per tenant per month. The service is planned and the prices are provisional.
+        title: Provisional prices
+        text: The code is free. If you would rather leave operations to us, {{product}} Cloud costs a fixed amount per tenant per month. The service is planned. The prices are provisional. The final price list is not published yet.
         button: Ask about a plan
       home-plan-trial:
         text: Fourteen days to try everything, no credit card required.
@@ -452,15 +452,15 @@ translations:
         text: Questions and bugs go into the public GitHub issues. For guaranteed response times, roll-out and operations, our services come at fixed prices in euros.
       faq-price:
         title: How much does {{product}} cost?
-        text: The SDK costs nothing. For {{product}} Cloud we plan prices from €49 per tenant per month, excluding VAT. The prices are provisional because the service is not live yet.
+        text: The SDK costs nothing. For {{product}} Cloud we plan prices from €49 per tenant per month, excluding VAT. The service is not live yet. The prices are provisional. The final price list is not published yet.
       cta:
         title: What would you like to build on it?
-        md: Tell us about your plans, whether a sketch on the back of an envelope or a fully worked-out plan. We will show you honestly how {{product}} fits and where building is still under way.
+        md: Tell us what you have in mind, whether a sketch on the back of an envelope or a fully worked-out plan. We will show you honestly how {{product}} fits and where building is still under way.
         button: Talk to our team
   tr-TR:
     status: published
     title: Bu kez temeli değil, evinizi inşa edin
-    summary: "{{product}}, Frappe üzerine kurulmuş açık kaynaklı bir SaaS SDK'sıdır. Kiracılar, giriş, yetkiler ve headless panel SDK'nın içinde geliyor. Böylece ekibiniz işe, ürününüzü benzersiz kılan noktadan başlar."
+    summary: "{{product}}, Frappe üzerine kurulmuş açık kaynaklı bir SaaS SDK'sıdır. Kiracılar, giriş, yetkiler ve headless panel pakette bir arada geliyor. Böylece ekibiniz işe, ürününüzü başkalarından ayıran noktadan başlar."
     texts:
       hero:
         eyebrow: Geliştiriliyor, henüz canlı değil
@@ -468,7 +468,7 @@ translations:
         primary: Ürünleri keşfedin
         secondary: Bize yazın
       logos:
-        title: "Şimdiden {{product}} ile plan kuran ekipler"
+        title: "Şimdiden {{product}} ile plan yapan ekipler"
       status:
         title: Geliştirme durumu
         notice_title: Ürün geliştiriliyor ve henüz canlı değil
@@ -480,7 +480,7 @@ translations:
         title: SaaS girişimcileri
         text: Elinizde bir pazarı değiştirebilecek bir fikir var, giriş ekranlarıyla uğraşacak vaktiniz yok. İlk çeyreğiniz altyapıya değil, ürününüze ait olsun.
       aud-isv:
-        title: Çok kiracılı yapıya geçen yazılım evleri
+        title: Çok kiracılı yapıya geçen yazılım şirketleri
         text: Yazılımınız bugün her müşterinizde ayrı bir kurulum olarak çalışıyor. Yarın bir hizmet olarak çalışsın ve hiçbir müşteri bir başkasının verisini görmesin.
       aud-platform:
         title: Kurum içi platform ekipleri
@@ -513,7 +513,7 @@ translations:
 
           Müşterinizin zaten bir kimlik hizmeti varsa {{idp}} yerine o hizmet devreye girer. Uygulamanızın kodunda tek bir satır bile değişmez.
       how-panel:
-        title: Arayüz kendiliğinden oluşsun
+        title: Arayüzü panele bırakın
         md: |
           Headless panel, DocType tanımlarını API üzerinden okur. Listeleri, formları, raporları ve yazdırma görünümlerini bu tanımlardan kurar. Sizin ayrıca ekran çizmeniz gerekmez.
 
@@ -528,7 +528,7 @@ translations:
       stat-uptime:
         title: pilot boyunca kullanılabilirlik
       stat-faster:
-        title: yeni uygulamaları daha hızlı devreye alma
+        title: yeni uygulamaları devreye almada hızlanma
       stat-languages:
         title: arayüz dili
       why:
@@ -596,8 +596,8 @@ translations:
         title: Yönerge sitesi
         text: Projenin her gereksinimi ve her kararı özenle kayda geçirilmiş durumda. Yalnızca Türkçe.
       pricing:
-        title: Ne kadar tutar?
-        text: Kod ücretsizdir. İşletimi bize bırakmak isterseniz {{product}} Cloud için kiracı başına aylık sabit bir bedel ödersiniz. Hizmet planlanıyor ve fiyatlar şimdilik ön bilgi niteliğinde.
+        title: Geçici fiyatlar
+        text: Kod ücretsizdir. İşletimi bize bırakmak isterseniz {{product}} Cloud için kiracı başına aylık sabit bir bedel ödersiniz. Hizmet planlanıyor. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
         button: Planları bize sorun
       home-plan-trial:
         text: Hizmet açılınca on dört gün boyunca her şeyi deneyebilirsiniz. Kredi kartı gerekmeyecek.
@@ -620,7 +620,7 @@ translations:
         text: Ekiplerin ilk kod satırını yazmadan önce bize en çok sorduğu sorular.
       faq-licence:
         title: "{{product}} hangi lisansla dağıtılıyor?"
-        text: "{{product}} ürününün kendi kodu MIT lisanslıdır. Kodu okuyabilir, değiştirebilir, kendi ürünlerinize katabilir ve başkalarına aktarabilirsiniz. Frappe MIT, ERPNext ve {{app}} GPL-3.0, Press ise AGPL-3.0 lisanslıdır."
+        text: "{{product}} ürününün kendi kodu MIT lisanslıdır. Kodu okuyabilir, değiştirebilir, kendi ürünlerinize katabilir ve başkalarıyla paylaşabilirsiniz. Frappe MIT, ERPNext ve {{app}} GPL-3.0, Press ise AGPL-3.0 lisanslıdır."
       faq-hosting:
         title: Bulutu kullanmak zorunda mıyım?
         text: Hayır. {{product}} ürününü kendi sunucularınızda çalıştırabilirsiniz. {{product}} Cloud, işletimi devretmek isteyenler için ek bir seçenektir.
@@ -629,13 +629,13 @@ translations:
         text: Bulutta, Hetzner'in Almanya ve Finlandiya'daki sunucularında durur. Her kiracının kendi veritabanı vardır. Kendi sunucunuzda çalıştırırsanız yeri siz seçersiniz.
       faq-migration:
         title: Var olan bir uygulamayı taşıyabilir miyim?
-        text: Evet, adım adım taşıyabilirsiniz. Verilerinizi DocType olarak modelleriz, ana verileri veri aktarımıyla getiririz ve büyük bir geçiş günü beklemeden bölüm bölüm geçiş yaparız.
+        text: Evet, adım adım taşıyabilirsiniz. Verilerinizi DocType olarak modelleriz, ana verileri içe aktarırız ve tek bir büyük geçiş gününü beklemeden bölüm bölüm ilerleriz.
       faq-support:
         title: Nasıl destek alırım?
         text: Sorular ve hatalar herkese açık GitHub kayıtlarına yazılır. Garantili yanıt süreleri, kurulum ve işletim için avro cinsinden sabit fiyatlı hizmetlerimiz vardır.
       faq-price:
         title: "{{product}} ne kadar tutar?"
-        text: SDK ücretsizdir. {{product}} Cloud için kiracı başına aylık 49 avrodan başlayan planlar tasarlıyoruz. Fiyatlara KDV dâhil değildir. Hizmet henüz canlı olmadığı için fiyatlar ön bilgi niteliğindedir.
+        text: SDK ücretsizdir. {{product}} Cloud için kiracı başına aylık 49 avrodan başlayan planlar tasarlıyoruz. Fiyatlara KDV dâhil değildir. Hizmet henüz canlı değil. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
       cta:
         title: Bu temelin üzerine ne kurmak istersiniz?
         md: "Planınızı bize anlatın. Bir peçetenin köşesine çizilmiş bir taslak da olabilir, her ayrıntısı düşünülmüş bir proje de. {{product}} ürününün planınıza nasıl oturduğunu ve hangi bölümlerde inşaatın hâlâ sürdüğünü size açık yüreklilikle gösterelim."

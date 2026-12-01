@@ -138,7 +138,7 @@ translations:
         button: "Send us a proposal"
       req-climate:
         title: "Climate awareness"
-        text: "We ask about your electricity, your business travel and your targets. We do not demand a certificate, but we do want an honest plan."
+        text: "We ask where your electricity comes from, how you handle business travel and what climate targets you have set. We do not demand a certificate, but we do want an honest plan."
       req-continuity:
         title: "Resilient operations"
         text: "Anyone who runs part of our platform needs a tested contingency plan and a stand-in who can be reached during the holidays too."

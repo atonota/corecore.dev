@@ -40,7 +40,7 @@ translations:
         title: "Plattformkern"
         points:
           - "Die App platform_core wird eingerichtet."
-          - "Die Einmalanmeldung funktioniert auf den Mandanten-Sites."
+          - "Single Sign-on funktioniert auf den Mandanten-Sites."
           - "Berechtigungslogik und das Panel aus Metadaten kommen hinzu."
           - "Auch Hilfe und Designsystem gehören in diese Phase."
       P2:

@@ -179,7 +179,7 @@ translations:
         text: "Was Einkaufsabteilungen und Sicherheitsverantwortliche uns am häufigsten fragen, kurz und ohne Umschweife beantwortet."
       tfaq-encryption:
         title: "Werden Daten verschlüsselt?"
-        text: "Ja. Verbindungen sollen ausschließlich über TLS 1.2 oder neuer laufen. Datenbanken und Sicherungen werden im Ruhezustand mit AES-256 verschlüsselt, die Schlüssel liegen getrennt von den Daten."
+        text: "Ja, so ist es vorgesehen. Verbindungen laufen ausschließlich über TLS 1.2 oder neuer. Datenbanken und Sicherungen werden im Ruhezustand mit AES-256 verschlüsselt, die Schlüssel liegen getrennt von den Daten."
       tfaq-location:
         title: "Wo liegen unsere Daten?"
         text: "In Rechenzentren von Hetzner in Deutschland und Finnland, also innerhalb der Europäischen Union. Jeder Mandant erhält eine eigene Frappe-Site mit eigener Datenbank."
@@ -307,7 +307,7 @@ translations:
         text: "What procurement teams and security officers ask us most often, answered briefly and to the point."
       tfaq-encryption:
         title: "Is data encrypted?"
-        text: "Yes. Connections will run over TLS 1.2 or newer only. Databases and backups are encrypted at rest with AES-256, and the keys are kept apart from the data."
+        text: "Yes. Connections will run over TLS 1.2 or newer only. Databases and backups will be encrypted at rest with AES-256, and the keys will be kept apart from the data."
       tfaq-location:
         title: "Where is our data stored?"
         text: "In Hetzner data centres in Germany and Finland, that is, within the European Union. Every tenant receives its own Frappe site with its own database."
@@ -342,18 +342,18 @@ translations:
         text: "Belirteç (token), bir oturumu kanıtlayan kısa ömürlü bir veridir. Tarayıcı onu hiçbir zaman kalıcı olarak saklamaz."
       pr-deps:
         title: "Sabit sürümler, taranmış bağımlılıklar"
-        text: "Her değişiklik isteği (PR), parola ve anahtar gibi gizli değerlere ve bilinen açıklara karşı taranır. Denetim akışlarında kullanılan GitHub Actions adımları sabit sürümlere bağlanır."
+        text: "Her değişiklik önerisi (PR), parola ve anahtar gibi gizli değerlere ve bilinen açıklara karşı taranır. Denetim akışlarında kullanılan GitHub Actions adımları sabit sürümlere bağlanır."
       pr-patch:
         title: "Kritik açık beklemez"
         text: "Kritik açıklar hemen kapatılır. Önem derecesi yüksek her açık için belgelenmiş bir karar vardır."
       report:
         title: Güvenlik açığı bildirin
         md: |
-          Bir açığı ilk fark eden kişi, o açığı başkası kötüye kullanmadan kapatmamıza yardım eder. Bu yüzden güvenlik açıklarını lütfen GitHub'ın gizli bildirim özelliğiyle bildirin. Bildiriminizi yalnız siz ve deponun sorumluları görebilir.
+          Bir açığı ilk fark eden kişi, o açığı başkası kötüye kullanmadan kapatmamıza yardım eder. Bu yüzden güvenlik açıklarını lütfen GitHub'ın gizli bildirim özelliğiyle iletin. Bildiriminizi yalnız siz ve deponun sorumluları görebilir.
 
           1. {{product}} deposundaki bildirim formunu açın. Bunun için bir GitHub hesabınız olmalı.
           2. Açığı adım adım anlatın: nerede olduğunu, neye yol açtığını ve nasıl tekrarlanabileceğini yazın.
-          3. Açığı herkese açık bir yerde paylaşmayın. Issues, PR ve sosyal medya da buna dahildir.
+          3. Açığı herkese açık bir yerde paylaşmayın. Issues, PR ve sosyal medya da buna dâhildir.
 
           Kapsama {{product}} ve idpass depolarındaki kod, bu site ve müşteri sitesi girer. Frappe, ERPNext, Press veya Keycloak içindeki açıkları lütfen doğrudan ilgili projeye bildirin.
       report-links:
@@ -441,7 +441,7 @@ translations:
         text: "Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde, yani Avrupa Birliği sınırları içinde. Her kiracı, kendi veritabanı olan ayrı bir Frappe sitesi alır."
       tfaq-pentest:
         title: "Sızma testi yapılıyor mu?"
-        text: "İlk canlı kiracılar başlamadan önce bağımsız bir sızma testi kesin olarak planlandı. Bu test daha sonra her yıl tekrarlanacak. Test raporunun özetini gizlilik sözleşmesiyle müşterilerimizle paylaşacağız."
+        text: "İlk kiracılar canlıya geçmeden önce bağımsız bir sızma testi kesin olarak planlandı. Bu test daha sonra her yıl tekrarlanacak. Raporun özetini gizlilik sözleşmesi imzalayan müşterilerimizle paylaşacağız."
       tfaq-ai:
         title: "AI asistanı neler yapabilir?"
         text: "Asistan yalnız eylem önerir. Yetkili bir kişi onay vermeden hiçbir eylem çalışmaz. Onaydan sonra da eylem yalnız o kişinin yetkileriyle çalışır. Her eylem kayda geçer."

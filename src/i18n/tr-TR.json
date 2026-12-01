@@ -50,7 +50,7 @@
   },
   "notice": {
     "notLiveTitle": "Ürün geliştiriliyor ve henüz canlı değil",
-    "notLiveText": "{product} henüz canlı değil. Kayıt, ödeme ve müşteri çalışma alanı açık değil. Fiyatlar açıklanmadı.",
+    "notLiveText": "{product} henüz canlı değil. Kayıt, ödeme ve müşteri çalışma alanı açık değil. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.",
     "draftLegalTitle": "Taslak: hukukçu onayı bekliyor",
     "draftLegalText": "Bu metin bir taslaktır. Bir hukukçu metni henüz incelemedi. Metin {date} günkü durumu anlatır."
   },
@@ -145,7 +145,7 @@
     "formSubmit": "Mesajı gönder"
   },
   "trust": {
-    "reportButton": "Güvenlik açığını gizli bildir",
+    "reportButton": "Güvenlik açığını gizli kanaldan bildir",
     "securityTxt": "security.txt dosyasını açın"
   },
   "support": {

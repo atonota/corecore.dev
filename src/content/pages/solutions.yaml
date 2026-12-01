@@ -38,7 +38,7 @@ translations:
       out-launch:
         title: Wochen bis zur ersten Fachanwendung
       out-regions:
-        title: Rechtsräume mit einem Fundament, DSGVO, KVKK und UK GDPR
+        title: "Rechtsräume mit einem Fundament: DSGVO, KVKK und UK GDPR"
       industries:
         title: Nach Branche
         text: "Für Branchen, in denen Vorschriften, Freigaben und vertrauliche Daten den Takt vorgeben."
@@ -66,7 +66,7 @@ translations:
   en-GB:
     status: published
     title: Solutions
-    summary: "Every solution starts with a task that eats into the working day. Each solution brings the right products and services together on a path you can walk one step at a time."
+    summary: "Every solution starts with a task that eats into the working day. It then brings the right products and services together on a path you can walk one step at a time."
     texts:
       outcomes:
         title: What changes, measurably
@@ -78,7 +78,7 @@ translations:
       out-launch:
         title: weeks to the first business application
       out-regions:
-        title: legal regimes on one foundation, GDPR, KVKK and UK GDPR
+        title: "legal regimes on one foundation: GDPR, KVKK and UK GDPR"
       industries:
         title: By industry
         text: "For industries where regulation, approvals and confidential data set the pace."
@@ -118,7 +118,7 @@ translations:
       out-launch:
         title: haftada ilk iş uygulaması
       out-regions:
-        title: tek temelde hukuk düzeni, GDPR, KVKK ve UK GDPR
+        title: "hukuk düzeni tek temelde: GDPR, KVKK ve UK GDPR"
       industries:
         title: Sektöre göre
         text: "Mevzuatın, onay zincirlerinin ve gizli verilerin işin temposunu belirlediği sektörler için."

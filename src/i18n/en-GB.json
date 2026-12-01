@@ -50,7 +50,7 @@
   },
   "notice": {
     "notLiveTitle": "In development, not live yet",
-    "notLiveText": "{product} is not live yet. Sign-up, payment and customer workspaces are not available. Prices have not been announced.",
+    "notLiveText": "{product} is not live yet. Sign-up, payment and customer workspaces are not available. The prices are provisional. The final price list is not published yet.",
     "draftLegalTitle": "Draft, awaiting legal review",
     "draftLegalText": "This text is a draft. No lawyer has reviewed it yet. It describes the situation on {date}."
   },
@@ -274,13 +274,13 @@
       "required": "Please fill in this field.",
       "choice": "Please choose an option.",
       "consent": "Please confirm that you have read the privacy notice.",
-      "email": "Please enter a valid e-mail address, for example name@example.com.",
+      "email": "Please enter a valid email address, for example name@example.com.",
       "url": "Please enter a full address, for example https://example.com."
     },
     "field": {
       "intent": "What is it about?",
       "name": "Your name",
-      "email": "Your e-mail address",
+      "email": "Your email address",
       "organisation": "Organisation",
       "company_size": "Size of your organisation",
       "preferred_time": "Preferred time",
@@ -369,7 +369,7 @@
   "consent": {
     "eyebrow": "Privacy",
     "title": "Your data, your decision",
-    "text": "Today this website sets no cookies and loads no analytics or advertising services. We ask anyway, so that if we ever add such services, your choice is already in place. You can change it at any time under Cookie settings in the footer.",
+    "text": "Today this website sets no cookies and loads no analytics or advertising services. We ask anyway, so that if we ever add such services, your choice is already in place. You can change it at any time under “Cookie settings” in the footer.",
     "policyLink": "Read the cookie policy",
     "categoriesTitle": "Categories",
     "necessary": "Necessary (always on)",

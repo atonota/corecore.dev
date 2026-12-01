@@ -30,7 +30,7 @@ translations:
           - **Dieselben Berechtigungen wie im Panel.** Die Entscheidung fällt auf dem Server.
           - **Protokoll aller Aktionen.** Festgehalten wird, wer wann was getan hat.
       pricing:
-        md: Der Assistent ist Teil von {{product}} und steht unter der MIT-Lizenz. Preise für den Betrieb als Dienst sind noch nicht veröffentlicht.
+        md: Der Assistent ist Teil von {{product}} und steht unter der MIT-Lizenz. Für den Betrieb als Dienst gelten die vorläufigen Preise von {{product}} Cloud. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
     texts:
       approval:
         title: "Vorschlagen und freigeben"
@@ -56,7 +56,7 @@ translations:
     status: published
     slug: ai-assistant
     title: AI assistant with approval
-    summary: An assistant that proposes actions and carries them out only after your approval. It acts with the person's own permissions and leaves a complete log.
+    summary: An assistant that proposes actions and carries them out only after your approval. It acts with your own permissions and leaves a complete log.
     blocks:
       problem:
         md: |
@@ -66,10 +66,10 @@ translations:
       integrations:
         md: |
           - **Interchangeable AI providers.** An administrator registers the provider through a form.
-          - **The same permissions as in the panel.** The decision is made on the server.
+          - **The same permissions as in the panel.** The server decides what is allowed.
           - **A log of every action.** Who did what, and when, is recorded.
       pricing:
-        md: The assistant is part of {{product}} and is released under the MIT licence. Prices for running it as a service have not been announced.
+        md: The assistant is part of {{product}} and is released under the MIT licence. Running it as a service follows the provisional prices of {{product}} Cloud. The prices are provisional. The final price list is not published yet.
     texts:
       approval:
         title: "Propose and approve"
@@ -90,7 +90,7 @@ translations:
       - q: Can the AI change data without me?
         a: No. Every write action needs your approval, and the server checks it.
       - q: Which AI providers are supported?
-        a: You can switch providers. An administrator registers it through a form, and the key is stored encrypted.
+        a: The provider is interchangeable. An administrator registers it through a form, and the key is stored encrypted.
   tr-TR:
     status: published
     slug: ai-asistani
@@ -108,7 +108,7 @@ translations:
           - **Paneldekiyle aynı yetkiler.** Karar sunucuda verilir.
           - **Her işlemin kaydı.** Kimin, ne zaman, ne yaptığı not edilir.
       pricing:
-        md: Asistan {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur. Yönetilen hizmetin fiyatları henüz açıklanmadı.
+        md: Asistan {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur. Yönetilen hizmette {{product}} Cloud için geçici fiyatlar geçerlidir. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
     texts:
       approval:
         title: "Öner ve onayla"

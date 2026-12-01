@@ -50,7 +50,7 @@
   },
   "notice": {
     "notLiveTitle": "In Entwicklung, noch nicht live",
-    "notLiveText": "{product} ist noch nicht live. Registrierung, Bezahlung und Kundenarbeitsbereiche gibt es noch nicht. Preise sind noch nicht veröffentlicht.",
+    "notLiveText": "{product} ist noch nicht live. Registrierung, Bezahlung und Kundenarbeitsbereiche gibt es noch nicht. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.",
     "draftLegalTitle": "Entwurf: rechtliche Prüfung ausstehend",
     "draftLegalText": "Dieser Text ist ein Entwurf. Eine juristische Prüfung steht noch aus. Er beschreibt den Stand vom {date}."
   },

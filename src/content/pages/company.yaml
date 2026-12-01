@@ -155,7 +155,7 @@ translations:
         md: |
           Behind {{product}} is a team of engineers, designers and operators. Each of us had built SaaS products before, and every time the work began in the basement: tenants, sign-in, permissions, billing. The same walls, raised again and again.
 
-          One Monday in March we decided to pour that foundation once and for all, in the open and with tests, for ourselves and for everyone who comes after us. We are building the first house on it ourselves: {{app}}, an HR application for companies in Turkey and Europe. It starts with leave requests and their approval.
+          One Monday in March we decided to pour that foundation once and for all, in the open and with tests, for ourselves and for everyone who comes after us. We are building the first house on it with our own hands: {{app}}, an HR application for companies in Turkey and Europe. It starts with leave requests and their approval.
       approach:
         title: How we work
         text: Four principles that do not hang on a wall but hold every day.
@@ -333,5 +333,5 @@ translations:
           [AtonotA sitesini ziyaret edin](https://atonota.com)
       cta:
         title: Temeli bizimle birlikte kurun
-        md: Temel üzerinde çalışma sürüyor ve yeni ellere yer var. Açık yazılımı seviyorsanız açık pozisyonlarımıza bir göz atın.
+        md: Temel üzerinde çalışma sürüyor ve yeni ellere yer var. Açık kaynağı seviyorsanız açık pozisyonlarımıza bir göz atın.
         button: Açık pozisyonları görün

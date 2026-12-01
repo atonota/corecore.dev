@@ -137,7 +137,7 @@ translations:
   en-GB:
     status: published
     title: "Become a partner and build with us"
-    summary: "Whether you sell {{product}}, roll it out for customers or connect your own product, software grows through the people who carry it further. Three partner tiers set out exactly what you can expect."
+    summary: "You might sell {{product}}, roll it out for customers or connect your own product to it. Whichever you do, software grows through the people who carry it further. Three partner tiers set out exactly what you can expect."
     texts:
       tiers:
         button: "Ask about a partnership"
@@ -289,7 +289,7 @@ translations:
       m-demos:
         title: "Müşterilere birlikte tanıtım"
       m-contact:
-        title: "Size ayrılmış bir ilgili kişi"
+        title: "Size ayrılmış bir irtibat kişisi"
       m-leads:
         title: "Size yönlendirilen müşteri talepleri"
       m-marketing:

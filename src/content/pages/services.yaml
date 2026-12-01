@@ -103,7 +103,7 @@ translations:
         text: "Auf Deutsch, Englisch und Türkisch, im Gespräch ebenso wie in Dokumentation und Schulungen."
       faq-handover:
         title: "Können wir den Betrieb später selbst übernehmen?"
-        text: "Jederzeit. Zu jeder Übergabe gehören eine Checkliste, Zugangsdaten im Tresor und eine gemeinsame Probewoche."
+        text: "Jederzeit. Jede Übergabe umfasst eine Checkliste, Zugangsdaten im Tresor und eine gemeinsame Probewoche."
       faq-remote:
         title: "Kommen Sie auch zu uns?"
         text: "Gern. Workshops und Schulungen finden bei Ihnen, in unseren Büros in Berlin, Istanbul und London oder online statt."
@@ -192,7 +192,7 @@ translations:
       list:
         title: "Sunduklarımız"
       included:
-        title: "Her işte yanınızda gelenler"
+        title: "Her işte yanımızda getirdiklerimiz"
         text: "Bizi tek bir çalıştay için de çağırsanız, yıllarca sürecek bir işletim için de çağırsanız bu altı şey hep yanımızda gelir."
       inc-lead:
         title: "Tek ve belli bir muhatap"
@@ -204,7 +204,7 @@ translations:
         title: "Kendi dilinizde belgeler"
         text: "Kurduğumuz her şeyi Almanca, İngilizce ya da Türkçe olarak yazıya geçiririz. Böylece bilgi bizimle birlikte kapıdan çıkıp gitmez."
       inc-handover:
-        title: "Düzenli bir devir"
+        title: "Eksiksiz bir devir"
         text: "Her aşama bir kontrol listesiyle yapılan devirle kapanır. Ekibiniz dilediği an işi kendisi üstlenebilir."
       inc-privacy:
         title: "İlk günden veri koruma"

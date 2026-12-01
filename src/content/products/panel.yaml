@@ -51,7 +51,7 @@ translations:
         md: |
           Das Panel gehört zu {{product}} und steht unter der MIT-Lizenz.
 
-          Preise für den Betrieb als Dienst sind noch nicht veröffentlicht.
+          Für den Betrieb als Dienst gelten die vorläufigen Preise von {{product}} Cloud. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
     texts:
       shell:
         title: Rahmen und Grundfunktionen
@@ -91,7 +91,7 @@ translations:
         text: Die Administration ändert Einstellungen und Felder im Panel. Jede Änderung nimmt einen geregelten Weg.
       data-import:
         title: Datenimport
-        text: Datensätze lassen sich gesammelt aus einer Datei übernehmen, statt sie einzeln abzutippen.
+        text: Sie übernehmen Datensätze gesammelt aus einer Datei, statt sie einzeln abzutippen.
       help:
         title: Hilfe und Touren
         text: Die Hilfe erscheint dort, wo gerade gearbeitet wird. Beim ersten Besuch führt eine kurze Tour durch den Bildschirm.
@@ -127,7 +127,7 @@ translations:
         md: |
           The panel is part of {{product}} and is released under the MIT licence.
 
-          Prices for running it as a service have not been announced.
+          Running it as a service follows the provisional prices of {{product}} Cloud. The prices are provisional. The final price list is not published yet.
     texts:
       shell:
         title: Shell and core features
@@ -146,7 +146,7 @@ translations:
         text: Administrators manage users, roles and permissions directly in the panel.
       ai-area:
         title: AI area in the panel
-        text: An AI area opens beside the panel. People can ask it for suggestions there.
+        text: An AI area opens beside the panel. There, people can ask the AI assistant for suggestions.
       reports:
         title: Reports and printing
         text: Reports, dashboards and print views are built from metadata as well.
@@ -203,7 +203,7 @@ translations:
         md: |
           Panel {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur.
 
-          Yönetilen hizmetin fiyatları henüz açıklanmadı.
+          Yönetilen hizmette {{product}} Cloud için geçici fiyatlar geçerlidir. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
     texts:
       shell:
         title: Kabuk ve temel işlevler
@@ -240,7 +240,7 @@ translations:
         text: Yönetici sistemi panelden kurar ve eski verileri dosyalardan içeri alır.
       customise:
         title: Ayarlar ve özelleştirme
-        text: Yönetici ayarları ve alanları panelden değiştirir. Her değişiklik kuralları belirlenmiş bir yoldan geçer.
+        text: Yönetici ayarları ve alanları panelden değiştirir. Her değişiklik, kuralları önceden belirlenmiş bir yoldan geçer.
       data-import:
         title: Veri içe aktarma
         text: Kişiler kayıtları tek tek yazmak yerine bir dosyadan topluca içeri alır.

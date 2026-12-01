@@ -43,9 +43,9 @@ translations:
       approach:
         md: |
           - **{{idp}} by default.** {{idp}} is the project's identity product, based on Keycloak.
-          - **Your choice of provider.** {{product}} speaks OIDC. Another provider can replace {{idp}}, and the choice stays with you.
+          - **Your choice of provider.** {{product}} speaks OIDC. Another provider can replace {{idp}}, and the decision stays with you.
           - **Sign in once, sign out once.** This capability is available: code and tests are done, but it is not live yet.
-          - **A permanent identifier.** Each person is matched by the provider's issuer and subject identifier. A new e-mail address, after a change of name or domain for instance, changes nothing.
+          - **A permanent identifier.** Each person is matched by the provider's issuer and subject identifier. A new email address, after a change of name or domain for instance, changes nothing.
 
           [Read the guide on OIDC and {{idp}}](/~resources/oidc-guide)
   tr-TR:

@@ -58,7 +58,7 @@ translations:
         md: |
           Der Code steht unter der MIT-Lizenz. Sie können ihn kostenlos nutzen.
 
-          Für den Betrieb als Dienst sind Tarife vorgesehen: Başlangıç (Start), Büyüme (Wachstum), Kurumsal (Unternehmen) und ein Testtarif. Über die Preise ist noch nicht entschieden, veröffentlicht sind sie nicht.
+          Für den Betrieb als Dienst sind Tarife vorgesehen: Başlangıç (Start), Büyüme (Wachstum), Kurumsal (Unternehmen) und ein Testtarif. Für diese Tarife gibt es vorläufige Preise. Die endgültige Preisliste ist noch nicht veröffentlicht.
     texts:
       tenants:
         title: "Mandanten und Tarife"
@@ -68,7 +68,7 @@ translations:
         text: "Press legt für jeden Mandanten eine eigene Frappe-Site mit eigener Datenbank an. So bleiben die Daten der Mandanten sauber getrennt."
       plans-trial:
         title: "Tarife und Testphase"
-        text: "Die Projektunterlagen nennen drei Tarife, Başlangıç (Start), Büyüme (Wachstum) und Kurumsal (Unternehmen), dazu einen Testtarif. Preise sind noch nicht veröffentlicht."
+        text: "Die Projektunterlagen nennen drei Tarife, Başlangıç (Start), Büyüme (Wachstum) und Kurumsal (Unternehmen), dazu einen Testtarif. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht."
       billing:
         title: "Bezahlung und Rechnungen"
         text: "Bezahlung, Abonnement und E-Belege folgen mit der kaufmännischen Schicht in Phase P2."
@@ -151,7 +151,7 @@ translations:
         md: |
           The code is released under the MIT licence. You can use it free of charge.
 
-          For running it as a service, plans are in preparation: Başlangıç (Starter), Büyüme (Growth), Kurumsal (Enterprise) and a trial plan. Prices have not yet been decided or announced.
+          For running it as a service, plans are in preparation: Başlangıç (Starter), Büyüme (Growth), Kurumsal (Enterprise) and a trial plan. These plans have provisional prices. The final price list is not published yet.
     texts:
       tenants:
         title: "Tenants and plans"
@@ -244,7 +244,7 @@ translations:
         md: |
           Kod MIT lisansı altındadır. Onu ücretsiz kullanabilirsiniz.
 
-          Yönetilen hizmet için planlar hazırlanıyor: Başlangıç, Büyüme, Kurumsal ve bir deneme planı. Fiyatlar konusunda henüz karar verilmedi.
+          Yönetilen hizmet için planlar hazırlanıyor: Başlangıç, Büyüme, Kurumsal ve bir deneme planı. Bu planlar için geçici fiyatlar var. Kesin fiyat listesi henüz yayımlanmadı.
     texts:
       tenants:
         title: "Kiracılar ve planlar"
@@ -254,7 +254,7 @@ translations:
         text: "Press her kiracı için kendi veritabanı olan ayrı bir Frappe sitesi açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
       plans-trial:
         title: "Planlar ve deneme"
-        text: "Proje belgeleri üç plan sayar: Başlangıç, Büyüme ve Kurumsal. Bunlara bir deneme planı eşlik eder. Fiyatlar henüz açıklanmadı."
+        text: "Proje belgeleri üç plan sayar: Başlangıç, Büyüme ve Kurumsal. Bunlara bir deneme planı eşlik eder. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı."
       billing:
         title: "Ödeme ve fatura"
         text: "Ödeme, abonelik ve e-belge, P2 fazında ticari katmanla birlikte gelir."
@@ -295,7 +295,7 @@ translations:
         title: "Kiracı ayrılınca veri silme"
         text: "Bir kiracı hizmetten ayrıldığında vedası da düzenli olur: verileri, adımları önceden belirlenmiş bir süreçle silinir."
       consent-centre:
-        title: "Rıza tercih merkezi"
+        title: "Rıza ve tercih merkezi"
         text: "Kişi verdiği rızaları tek bir yerden görür ve değiştirir."
       apps:
         title: "SDK üzerindeki uygulamalar"
@@ -311,7 +311,7 @@ translations:
         text: "Ürünün ilk kullanılabilir sürümü olan MVP'de operatörler Frappe'nin yönetim ekranında çalışır. Kendine ait bir operatör paneli MVP'den sonra gelir."
     faq:
       - q: "SDK'yı bugün kurabilir miyim?"
-        a: "Henüz değil. SDK'nın nasıl paketlenip dağıtılacağı henüz karara bağlanmadı. Kod, GitHub kuruluşunun depolarında yayımlanır."
+        a: "Henüz değil. SDK'yı nasıl paketleyip dağıtacağımıza karar vermedik. Kod, GitHub kuruluşumuzun depolarında yayımlanır."
       - q: "Giriş için {{idp}} kullanmak zorunda mıyım?"
         a: "Hayır. {{idp}} varsayılan seçenektir, bir zorunluluk değildir. OIDC destekleyen başka herhangi bir sağlayıcı onun yerine geçebilir."
       - q: "Bir kiracının verisi nerede durur?"

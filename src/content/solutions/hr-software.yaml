@@ -36,7 +36,7 @@ translations:
     blocks:
       audience:
         md: |
-          Monday morning in HR: leave requests are buried in e-mail threads, certificates wait in spreadsheets, and master data exists in three versions. An approval stalls because the team lead happens to be on holiday. And who changed that address? Nobody can say.
+          Monday morning in HR: leave requests are buried in email threads, certificates wait in spreadsheets, and master data exists in three versions. An approval stalls because the team lead happens to be on holiday. And who changed that address? Nobody can say.
 
           This solution is for HR departments and HR software vendors who are ready to leave all that behind.
       approach:
@@ -49,7 +49,7 @@ translations:
     status: published
     slug: insan-kaynaklari
     title: "İnsan kaynakları"
-    summary: "Onay akışları, roller ve KVKK ve GDPR'a uygun veri koruması sunan insan kaynakları uygulamaları. Hepsi {{app}} üzerine kurulur, böylece hiçbir talep bir e-posta kutusunun dibinde tozlanıp kalmaz."
+    summary: "Onay akışları, roller ve KVKK ile GDPR'a uygun veri koruması sunan insan kaynakları uygulamaları. Hepsi {{app}} üzerine kurulur, böylece hiçbir talep bir e-posta kutusunun dibinde tozlanıp kalmaz."
     outcome: "İzin onayları günler yerine saatler içinde"
     blocks:
       audience:

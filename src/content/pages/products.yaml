@@ -103,7 +103,7 @@ translations:
         title: Fragen zu den Produkten
       faq-start:
         title: Womit fange ich an?
-        text: Mit dem SDK. Es bringt Mandanten, Anmeldung, Berechtigungen und die KI mit Freigabe mit. Panel, Assistent und Cloud setzen darauf auf.
+        text: Mit dem SDK. Es enthält bereits Mandanten, Anmeldung, Berechtigungen und die KI mit Freigabe. Panel, Assistent und Cloud setzen darauf auf.
       faq-together:
         title: Muss ich alle vier Produkte nutzen?
         text: Nein. Das Panel spricht nur über die API mit dem Backend und lässt sich durch eine eigene Oberfläche ersetzen. Die Cloud ist ein Angebot, kein Muss.
@@ -242,7 +242,7 @@ translations:
       row-mit:
         title: MIT lisanslı kaynak kod
       row-managed:
-        title: Günlük yedekli yönetilen işletim
+        title: Günlük yedekli, yönetilen işletim
       path:
         title: İlk commit'ten canlı işletime
         text: "{{product}} üzerindeki bir uygulama dört duraktan geçer. Bu durakların hiçbiri sizden temeli yeniden icat etmenizi istemez."

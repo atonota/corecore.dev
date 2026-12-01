@@ -91,7 +91,7 @@ translations:
         text: "Gefahren am Arbeitsplatz, im Büro wie im Homeoffice, die jemand kennt und trotzdem nicht behebt."
       rep-conduct:
         title: "Diskriminierung und Belästigung"
-        text: "Benachteiligung, Mobbing oder Belästigung, gleich ob sie von Kolleginnen und Kollegen, Vorgesetzten oder Geschäftspartnern ausgeht."
+        text: "Benachteiligung, Mobbing oder Belästigung, gleich ob sie von Kolleginnen und Kollegen, Vorgesetzten oder Geschäftspartnerinnen und -partnern ausgeht."
       rep-environment:
         title: "Umwelt"
         text: "Verstöße gegen Umweltauflagen bei uns oder in unserer Lieferkette."
@@ -193,7 +193,7 @@ translations:
       process:
         title: "Bildiriminizin izlediği yol"
       su-report:
-        title: "Bildirim yapın"
+        title: "Bildiriminiz"
         text: "Olayı formda kendi sözcüklerinizle anlatırsınız. E-posta adresi yazmak tamamen isteğe bağlıdır."
       su-confirm:
         title: "Alındı bildirimi"
@@ -214,7 +214,7 @@ translations:
         text: "İyi niyetle bildirimde bulunan kimse bu yüzden hiçbir olumsuzlukla karşılaşmaz. Buna güvenebilirsiniz."
       prot-independent:
         title: "Bağımsız inceleme"
-        text: "Bildirimleri şirket dışından bir etik sorumlusu inceler, ilgili bölüm incelemez. Kimse kendi davasında yargıç olmaz."
+        text: "Bildirimleri ilgili birim değil, şirket dışından bir etik sorumlusu inceler. Kimse kendi davasında yargıç olmaz."
       form:
         title: "Bildirim yapın"
         text: "Acele etmeyin. Lütfen yalnız olayla ilgili önemli bilgileri yazın."
@@ -235,7 +235,7 @@ translations:
         text: "Ofiste ya da evden çalışırken ortaya çıkan, bilinen ama yine de giderilmeyen tehlikeler."
       rep-conduct:
         title: "Ayrımcılık ve taciz"
-        text: "Haksız muamele, yıldırma (mobbing) ya da taciz. Bu davranış iş arkadaşlarından, yöneticilerden ya da iş ortaklarından gelebilir."
+        text: "Haksız muamele, yıldırma (mobbing) ya da taciz. Bu davranışlar iş arkadaşlarından, yöneticilerden ya da iş ortaklarından gelebilir."
       rep-environment:
         title: "Çevre"
         text: "Şirketimizde ya da tedarik zincirimizde çevre kurallarına aykırı davranışlar."
@@ -247,7 +247,7 @@ translations:
         text: "Evet. Yanıt adresi alanını boş bırakırsanız kim olduğunuzu bilmeyiz. Yalnız bu iş için açtığınız bir e-posta kutusu gibi anonim bir adres verirseniz, size yine de soru sorabiliriz."
       sufaq-who:
         title: "Bildirimimi kim okuyor?"
-        text: "Sır saklama yükümlülüğü olan ve şirketin hiçbir birimine bağlı olmayan şirket dışından bir etik sorumlusu okur. Bu kişi yalnız konunun çözümü için gereken bilgiyi aktarır."
+        text: "Sır saklama yükümlülüğü olan ve şirketin hiçbir birimine bağlı olmayan, dışarıdan bir etik sorumlusu okur. Bu kişi yalnız konunun çözümü için gereken bilgiyi aktarır."
       sufaq-time:
         title: "Ne zaman haber alırım?"
         text: "Bildiriminizin ulaştığını yedi gün içinde onaylarız. Hangi önlemlerin alındığını, yasanın öngördüğü gibi üç ay içinde öğrenirsiniz."

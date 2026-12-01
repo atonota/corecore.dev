@@ -18,7 +18,7 @@ translations:
 
       - Sie bauen Listen, Formulare und Berichte, die das Panel aus Metadaten erzeugt, also aus den DocType-Definitionen des Backends.
       - Sie sorgen dafür, dass jede Ansicht WCAG 2.2 AA erfüllt, ob mit Tastatur, mit Screenreader oder auf einem schmalen Telefon.
-      - Sie testen Oberflächen automatisiert in mehreren Browsern und bei verschiedenen Bildschirmgrößen, bevor ein Kunde sie zu Gesicht bekommt.
+      - Sie testen Oberflächen automatisiert in mehreren Browsern und bei verschiedenen Bildschirmgrößen, bevor Kundinnen und Kunden sie zu Gesicht bekommen.
 
       ## Ihr Profil
 
@@ -67,7 +67,7 @@ translations:
       ## Görevleriniz
 
       - Panelin meta veriden, yani arka ucun DocType tanımlarından ürettiği listeleri, formları ve raporları siz kurarsınız.
-      - Her görünümün WCAG 2.2 AA düzeyini karşılamasını sağlarsınız. Görünüm klavyeyle, ekran okuyucuyla ya da dar bir telefon ekranında kullanılsa da fark etmez.
+      - Her görünümün WCAG 2.2 AA düzeyini karşılamasını sağlarsınız. Kullanıcı arayüze klavyeyle, ekran okuyucuyla ya da dar bir telefon ekranından ulaşsa da sonuç değişmez.
       - Arayüzleri, hiçbir müşteri görmeden önce farklı tarayıcılarda ve ekran boyutlarında otomatik olarak sınarsınız.
 
       ## Aradığımız kişi

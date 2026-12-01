@@ -26,7 +26,7 @@ translations:
   de-DE:
     status: published
     title: Cookie-Richtlinie
-    summary: Hier lesen Sie, welche Cookies und ähnlichen Techniken für diese Website vorgesehen sind, wozu sie dienen, wie lange sie bleiben und wie Sie Ihre Einwilligung erteilen, ändern oder widerrufen. Heute setzt die Website keine Cookies und lädt keinen der genannten Dienste.
+    summary: Hier lesen Sie, welche Cookies und ähnlichen Techniken für diese Website vorgesehen sind, wozu sie dienen, wie lange sie bleiben und wie Sie Ihre Einwilligung erteilen, ändern oder widerrufen. Heute setzt die Website keine Cookies und lädt keinen der unten beschriebenen Dienste.
     texts:
       status:
         title: Der Stand heute
@@ -47,7 +47,7 @@ translations:
       categories:
         title: Die drei Kategorien
         md: |
-          - **Unbedingt erforderlich.** Diese Speicherungen braucht die Website, um zu funktionieren und sich Ihre Wahl zu merken, etwa den Eintrag `corecore-consent`. Sie sind immer aktiv und benötigen keine Einwilligung.
+          - **Unbedingt erforderlich.** Diese Einträge braucht die Website, um zu funktionieren und sich Ihre Wahl zu merken, etwa `corecore-consent`. Sie sind immer aktiv und benötigen keine Einwilligung.
           - **Analyse.** Diese Dienste zählen Besuche und zeigen, welche Seiten gelesen werden. Vorgesehen sind Yandex Metrica und Google Analytics. Sie werden nur mit Ihrer Einwilligung geladen.
           - **Marketing.** Diese Dienste messen den Erfolg von Werbung und zeigen Ihnen auf anderen Websites passende Anzeigen. Vorgesehen sind das Meta-Pixel, Criteo, AdRoll und Taboola. Auch sie werden nur mit Ihrer Einwilligung geladen.
       basis:
@@ -65,7 +65,7 @@ translations:
 
           **Zweck:** Yandex Metrica erstellt Besuchsstatistiken. Es zählt Seitenaufrufe, misst die Verweildauer und zeigt, auf welchen Wegen Besucherinnen und Besucher auf die Website gelangen.
 
-          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu einem Jahr gespeichert, die Auswertungsdaten speichert Yandex nach eigenen Angaben bis zu fünf Jahre.
+          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu einem Jahr gespeichert, die Auswertungsdaten bewahrt Yandex nach eigenen Angaben bis zu fünf Jahre auf.
 
           **Mehr erfahren:** [Datenschutzhinweise von Yandex](https://yandex.com/legal/confidential/) und [Cookies in Yandex Metrica](https://yandex.com/support/metrica/general/cookie-usage.html)
       google:
@@ -115,7 +115,7 @@ translations:
 
           **Zweck:** Taboola empfiehlt Inhalte dieser Website auf Nachrichtenseiten anderer Verlage und misst, welche Empfehlung zu einem Besuch geführt hat.
 
-          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu einem Jahr.
+          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu einem Jahr gespeichert.
 
           **Mehr erfahren:** [Datenschutzerklärung von Taboola](https://www.taboola.com/policies/privacy-policy)
       table:
@@ -170,7 +170,7 @@ translations:
         md: |
           Nach Art. 15 bis 21 DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Nach Art. 11 KVKK stehen Ihnen gleichwertige Rechte zu, darunter das Recht zu erfahren, ob und wie Ihre Daten verarbeitet werden.
 
-          Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts. In der Türkei ist dies die Datenschutzbehörde Kişisel Verileri Koruma Kurumu.
+          Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts. In der Türkei ist die Datenschutzbehörde Kişisel Verileri Koruma Kurumu zuständig.
       controller:
         title: Verantwortliche Stelle
         md: |
@@ -230,7 +230,7 @@ translations:
         md: |
           **Provider:** Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.
 
-          **Purpose:** Google Analytics analyses how the website is used, for example which pages are read and which forms are opened. The IP address is shortened within the EU and not stored.
+          **Purpose:** Google Analytics analyses how the website is used, for example which pages are read and which forms are opened. The IP address is truncated within the EU and not stored.
 
           **Legal basis:** your consent. **Retention:** the cookies last up to two years, and we would limit event data to 14 months.
 
@@ -362,8 +362,8 @@ translations:
         title: Üç kategori
         md: |
           - **Zorunlu.** Site çalışmak ve seçiminizi hatırlamak için bu kayıtlara ihtiyaç duyar. `corecore-consent` kaydı buna bir örnektir. Bu kayıtlar her zaman etkindir ve onay gerektirmez.
-          - **Analiz.** Bu hizmetler ziyaretleri sayar ve hangi sayfaların okunduğunu gösterir. Bu kategoride Yandex Metrica ve Google Analytics'i kullanmayı planlıyoruz. Bu hizmetler yalnızca onayınızla yüklenir.
-          - **Pazarlama.** Bu hizmetler reklamların etkisini ölçer ve size başka sitelerde ilginizi çekebilecek reklamlar gösterir. Bu kategoride Meta pikselini, Criteo, AdRoll ve Taboola'yı kullanmayı planlıyoruz. Bu hizmetler de yalnızca onayınızla yüklenir.
+          - **Analiz.** Bu hizmetler ziyaretleri sayar ve hangi sayfaların okunduğunu gösterir. Burada Yandex Metrica ve Google Analytics'i kullanmayı planlıyoruz. İkisi de yalnızca onayınızla yüklenir.
+          - **Pazarlama.** Bu hizmetler reklamların etkisini ölçer ve size başka sitelerde ilginizi çekebilecek reklamlar gösterir. Burada da Meta pikseli, Criteo, AdRoll ve Taboola'yı kullanmayı planlıyoruz. Bunlar da yalnızca onayınızla yüklenir.
       basis:
         title: Hukuki dayanak
         md: |
@@ -389,7 +389,7 @@ translations:
 
           **Amaç:** Google Analytics sitenin nasıl kullanıldığını değerlendirir. Örneğin hangi sayfaların okunduğunu ve hangi formların açıldığını gösterir. IP adresi AB içinde kısaltılır ve saklanmaz.
 
-          **Hukuki dayanak:** Onayınız. **Saklama süresi:** Çerezler en fazla iki yıl kalır. Olay verilerinin saklama süresini 14 ayla sınırlarız.
+          **Hukuki dayanak:** Onayınız. **Saklama süresi:** Çerezler en fazla iki yıl kalır. Olay verilerini en fazla 14 ay saklarız.
 
           **Daha fazla bilgi:** [Google gizlilik politikası](https://policies.google.com/privacy) ve [Google Analytics çerezleri](https://support.google.com/analytics/answer/11397207)
       meta:
@@ -484,7 +484,7 @@ translations:
         md: |
           GDPR'ın 15 ile 21. maddeleri size erişim, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği ve itiraz hakkı tanır. KVKK'nın 11. maddesi de size eşdeğer haklar verir. Bunlar arasında verilerinizin işlenip işlenmediğini ve nasıl işlendiğini öğrenme hakkı da vardır.
 
-          Bir veri koruma denetim makamına şikâyette bulunabilirsiniz. Özellikle yaşadığınız üye devletteki denetim makamına başvurabilirsiniz. Türkiye'de bu makam Kişisel Verileri Koruma Kurumudur.
+          Bir veri koruma denetim makamına, özellikle de yaşadığınız üye devletteki makama şikâyette bulunabilirsiniz. Türkiye'de bu makam Kişisel Verileri Koruma Kurumudur.
       controller:
         title: Veri sorumlusu
         md: |

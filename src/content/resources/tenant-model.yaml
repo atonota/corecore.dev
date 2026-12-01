@@ -27,7 +27,7 @@ translations:
 
       ## Tarife
 
-      Die Projektunterlagen nennen die Tarife Başlangıç (Start), Büyüme (Wachstum) und Kurumsal (Unternehmen) sowie einen Testtarif. Die Preise sind noch eine offene Entscheidung.
+      Die Projektunterlagen nennen die Tarife Başlangıç (Start), Büyüme (Wachstum) und Kurumsal (Unternehmen) sowie einen Testtarif. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
 
       ## Anmeldung je Site
 
@@ -91,6 +91,6 @@ translations:
 
       Bir oturum yalnızca kendi sitesinde geçerlidir, tek bir kapı için kesilmiş bir anahtar gibi. Giriş OIDC ile gelir ve varsayılan sağlayıcı {{idp}} ürünüdür.
 
-      ## Ayrılma
+      ## Kiracı ayrılınca
 
       Vedanın da düzenli olması gerekir. Bir kiracı hizmetten ayrıldığında verisi, adımları önceden belirlenmiş bir süreçle silinir. Bu iş hâlâ geliştiriliyor.

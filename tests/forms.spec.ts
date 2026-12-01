@@ -67,7 +67,7 @@ test.describe('contact form', () => {
     await page.fill('#form-contact-message', 'Hello');
     await page.check('#form-contact-privacy');
     await page.getByRole('button', { name: 'Send enquiry' }).click();
-    await expect(page.locator('#form-contact-email-error')).toContainText('valid e-mail address');
+    await expect(page.locator('#form-contact-email-error')).toContainText('valid email address');
 
     await page.fill('#form-contact-email', 'erika@example.com');
     await page.getByRole('button', { name: 'Send enquiry' }).click();

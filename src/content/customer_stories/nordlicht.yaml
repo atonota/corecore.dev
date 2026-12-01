@@ -39,7 +39,7 @@ translations:
       approach:
         title: "Der Wendepunkt"
         md: |
-          Unser Team führte {{app}} ein und übernahm die Rollen aus dem bestehenden Verzeichnis. Angemeldet wird über den Identitätsdienst des Unternehmens, ein neues Passwort brauchte niemand. Heute stellt ein Staplerfahrer seinen Antrag in der Pause, und oft ist er freigegeben, bevor die nächste Schicht beginnt.
+          Unser Team führte {{app}} ein und übernahm die Rollen aus dem bestehenden Verzeichnis. Angemeldet wird über den Identitätsdienst von Nordlicht, ein neues Passwort brauchte niemand. Heute stellt ein Staplerfahrer seinen Antrag in der Pause, und oft ist er freigegeben, bevor die nächste Schicht beginnt.
       results:
         title: "Was sich verändert hat"
       res-weeks:
@@ -67,7 +67,7 @@ translations:
       approach:
         title: "The turning point"
         md: |
-          The {{product}} team rolled out {{app}} and imported the roles from the existing directory. People sign in through the company’s identity service, so nobody needed a new password. Today a forklift driver files a request during a break, and it is often approved before the next shift begins.
+          The {{product}} team rolled out {{app}} and imported the roles from the existing directory. People sign in through the company's identity service, so nobody needed a new password. Today a forklift driver files a request during a break, and it is often approved before the next shift begins.
       results:
         title: "What changed"
       res-weeks:

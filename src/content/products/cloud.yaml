@@ -28,7 +28,7 @@ translations:
     status: published
     slug: cloud
     title: "{{product}} Cloud"
-    summary: "{{product}} als verwalteter Dienst, derzeit in Entwicklung. Wir werden Ihre Mandanten-Sites bei Hetzner betreiben, Sie widmen sich ganz Ihrer Anwendung."
+    summary: "{{product}} als verwalteter Dienst, derzeit in Entwicklung. Wir werden Ihre Mandanten-Sites bei Hetzner betreiben, und Sie können sich ganz Ihrer Anwendung widmen."
     blocks:
       problem:
         md: Ein mandantenfähiges System selbst zu betreiben frisst Zeit. Server, Sicherungen, Updates und Überwachung verlangen ein eigenes Team, und dieses Team schläft selten ruhig. Mit {{product}} Cloud nehmen wir Ihnen diese Arbeit ab.
@@ -56,8 +56,8 @@ translations:
         title: "Überwachung rund um die Uhr"
         text: "Wir wollen Störungen erkennen, bevor Ihre Nutzerinnen und Nutzer sie bemerken."
       plans:
-        title: "Tarife"
-        text: "Monatlich kündbar. Preise pro Mandant."
+        title: "Vorläufige Preise"
+        text: "Monatlich kündbar. Preise pro Mandant. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht."
       plan-trial:
         text: "14 Tage lang alle Funktionen testen."
         features: [1 Mandant, 5 Personen, Community-Support]
@@ -107,8 +107,8 @@ translations:
         title: "Round-the-clock monitoring"
         text: "We aim to detect incidents before your users notice them."
       plans:
-        title: "Plans"
-        text: "Cancellable monthly. Prices per tenant."
+        title: "Provisional prices"
+        text: "Cancellable monthly. Prices per tenant. The prices are provisional. The final price list is not published yet."
       plan-trial:
         text: "Try every feature for 14 days."
         features: [1 tenant, 5 users, Community support]
@@ -130,7 +130,7 @@ translations:
     status: published
     slug: bulut
     title: "{{product}} Cloud"
-    summary: "{{product}} ürününü yönetilen bir hizmet olarak sunuyoruz. Kiracı sitelerinizi Hetzner üzerinde biz çalıştırırız, siz bütün dikkatinizi uygulamanıza verirsiniz."
+    summary: "{{product}} ürününü yönetilen bir hizmet olarak sunmaya hazırlanıyoruz. Kiracı sitelerinizi Hetzner üzerinde biz çalıştırırız, siz bütün dikkatinizi uygulamanıza verirsiniz."
     blocks:
       problem:
         md: Çok kiracılı bir sistemi kendiniz işletmek, zamanınızı sessizce kemirir. Sunucular, yedekler, güncellemeler ve izleme başlı başına bir ekip ister ve o ekibin uykusu nadiren rahat geçer. {{product}} Cloud ile bu yükü sizin yerinize biz taşırız.
@@ -140,7 +140,7 @@ translations:
           - **Dört ortam:** alpha, beta, rc ve production.
           - **OIDC ile giriş.** {{idp}} ürününü ya da kendi sağlayıcınızı kullanabilirsiniz.
       pricing:
-        md: Bütün fiyatlar kiracı başına, aylık ve avro cinsindendir. KDV fiyatlara dahil değildir.
+        md: Bütün fiyatlar kiracı başına, aylık ve avro cinsindendir. KDV fiyatlara dâhil değildir.
     texts:
       hosting:
         title: "Yönetilen barındırma"
@@ -158,8 +158,8 @@ translations:
         title: "Gece gündüz izleme"
         text: "Arızalar, kullanıcılarınız fark etmeden yakalanır."
       plans:
-        title: "Planlar"
-        text: "Aboneliği her ay iptal edebileceksiniz. Fiyatlar kiracı başınadır."
+        title: "Geçici fiyatlar"
+        text: "Aboneliği dilediğiniz ay iptal edebileceksiniz. Fiyatlar kiracı başınadır. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı."
       plan-trial:
         text: "Hizmet açılınca bütün işlevleri 14 gün boyunca deneyebileceksiniz."
         features: [1 kiracı, 5 kullanıcı, Topluluk desteği]

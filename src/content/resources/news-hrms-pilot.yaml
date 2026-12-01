@@ -30,7 +30,7 @@ translations:
     status: published
     slug: hrms-tr-pilot-donemi
     title: "{{app}} pilot dönemine adım attı"
-    summary: "Üç pilot şirket, onaylı izin taleplerini sıradan bir iş haftasının tam ortasında deniyor."
+    summary: "Üç pilot şirket, izin taleplerinin onay akışını sıradan bir iş haftasının tam ortasında deniyor."
     body: |
       Pazartesi sabahı, saat sekizi az geçiyor. Bir çalışan izin talebini gönderiyor, ekip lideri de çayı soğumadan onaylıyor. Üç şirket {{app}} uygulamasını pilot dönemde tam olarak böyle, gündelik işin akışı içinde deniyor. Odakta izin talepleri, onaylar ve ekip liderlerinin rolleri var.
 

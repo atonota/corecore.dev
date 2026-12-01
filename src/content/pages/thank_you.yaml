@@ -12,10 +12,10 @@ translations:
   de-DE:
     status: published
     title: Danke für Ihr Interesse
-    summary: Dieses Formular ist eine Vorschau. Es hat nichts gesendet, und Ihre Angaben haben dieses Gerät nicht verlassen. Bis das Formular freigeschaltet ist, erreichen Sie uns über die Kanäle auf der Kontaktseite.
+    summary: Das Formular ist noch eine Vorschau. Es hat nichts gesendet, und Ihre Angaben haben dieses Gerät nicht verlassen. Bis das Formular freigeschaltet ist, erreichen Sie uns über die Kanäle auf der Kontaktseite.
     texts:
       next:
-        title: Wie es weitergeht
+        title: Wohin als Nächstes?
         text: Stöbern Sie in der Zwischenzeit gern weiter. Hier finden Sie guten Lesestoff.
       next-home:
         title: "Startseite"
@@ -46,10 +46,10 @@ translations:
   tr-TR:
     status: published
     title: İlginiz için teşekkür ederiz
-    summary: Bu form bir önizlemedir. Form hiçbir şey göndermedi ve bilgileriniz bu cihazdan çıkmadı. Form açılana kadar bize iletişim sayfasındaki kanallardan ulaşabilirsiniz.
+    summary: Bu form bir önizlemedir. Hiçbir şey gönderilmedi ve bilgileriniz bu cihazdan çıkmadı. Form çalışmaya başlayana kadar bize iletişim sayfasındaki kanallardan ulaşabilirsiniz.
     texts:
       next:
-        title: Buradan nereye?
+        title: Buradan nereye gideyim?
         text: Siteyi gezmeye devam edebilirsiniz. İşte birkaç güzel okuma önerisi.
       next-home:
         title: "Ana sayfa"

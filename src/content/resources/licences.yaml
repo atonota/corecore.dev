@@ -31,7 +31,7 @@ translations:
 
       ## Was bedeuten GPL-3.0 und AGPL-3.0?
 
-      Beide Lizenzen verlangen, dass der Quellcode weitergegeben wird. Wer die Software verteilt, muss auch den Quellcode unter derselben Lizenz weitergeben. Die Freiheit reist also mit. AGPL-3.0 verlangt das auch für Software, die über ein Netzwerk angeboten wird.
+      Beide sind Copyleft-Lizenzen: Wer die Software verteilt, muss auch den Quellcode unter derselben Lizenz weitergeben. Die Freiheit reist also mit. AGPL-3.0 verlangt das auch für Software, die über ein Netzwerk angeboten wird.
 
       Diese Zusammenfassung ist keine Rechtsberatung. Maßgeblich ist der vollständige Lizenztext.
     texts:
@@ -75,7 +75,7 @@ translations:
 
       ## What do GPL-3.0 and AGPL-3.0 mean?
 
-      Both licences require the source code to be shared. Anyone who distributes the code must also share the source code under the same licence. The freedom, in other words, travels with it. AGPL-3.0 requires this for software offered over a network too.
+      Both licences require the source code to be shared. Anyone who distributes the code must pass the source on under the same licence. The freedom, in other words, travels with it. AGPL-3.0 requires this for software offered over a network too.
 
       This summary is not legal advice. The full licence text applies.
     texts:

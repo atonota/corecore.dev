@@ -137,7 +137,7 @@ translations:
 
           The default sign-in is {{idp}}, the project's identity product based on Keycloak. This website has no sign-in form and never asks for a password.
 
-          If a page asks for your password anyway, pause and check the address in the address bar.
+          If a page asks for your password anyway, pause and check the address bar.
       faq:
         title: Frequently asked questions
       faq-live:
@@ -148,7 +148,7 @@ translations:
         text: "Always at the address of your workspace. This website is not a sign-in portal."
       faq-security:
         title: "How do I report a vulnerability?"
-        text: "Please do not use a public issue for this. Use the confidential reporting route in the trust centre."
+        text: "Please do not use a public issue for this. Use the confidential reporting channel in the trust centre."
       faq-language:
         title: "In which languages is support available?"
         text: "In German, English and Turkish."

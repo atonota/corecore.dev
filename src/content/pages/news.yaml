@@ -24,7 +24,7 @@ translations:
         title: "Alle Neuigkeiten"
       topics:
         title: "Worüber wir berichten"
-        text: "Vier Themen ziehen sich durch unsere Meldungen. Jede Meldung erzählt, was gebaut, geprüft oder entschieden wurde."
+        text: "Vier Themen ziehen sich durch unsere Meldungen. Jeder Beitrag erzählt, was gebaut, geprüft oder entschieden wurde."
       top-product:
         title: "Produkt und Fahrplan"
         text: "Neue Fähigkeiten, geänderte Statusangaben und die nächsten Schritte auf dem Weg zum Start."
@@ -85,7 +85,7 @@ translations:
         text: "Denetimler, güven merkezine eklenen yeni belgeler ve verilerinize dokunan her konu."
       top-partners:
         title: "İş ortakları ve pilot müşteriler"
-        text: "Bizimle birlikte kimlerin geliştirdiği, aramıza kimlerin katıldığı ve pilot ekiplerin neler öğrendiği."
+        text: "Bizimle birlikte kimlerin ürün geliştirdiği, aramıza kimlerin katıldığı ve pilot ekiplerin neler öğrendiği."
       top-events:
         title: "Etkinlikler"
         text: "Bizimle tanışabileceğiniz ve aklınıza takılan her şeyi sorabileceğiniz konferanslar, web seminerleri ve çalıştaylar."

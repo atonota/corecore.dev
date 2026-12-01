@@ -106,7 +106,7 @@ translations:
         text: "Eine Holding, zwei Produkte und ein Kreislauf, in dem jedes Produkt das andere stärkt."
       fam-holding:
         title: "AtonotA hält und begleitet"
-        text: "Die Holding stellt Kapital und eine gemeinsame Rechts- und Finanzabteilung und bringt einen langen Atem mit. Über Fahrpläne und Code entscheiden die Produktteams selbst."
+        text: "Die Holding stellt Kapital sowie eine gemeinsame Rechts- und Finanzabteilung und bringt einen langen Atem mit. Über Fahrpläne und Code entscheiden die Produktteams selbst."
       fam-product:
         title: "{{product}} baut das Fundament"
         text: "Mandanten, Berechtigungen, Panel und KI mit Freigabe: das Fundament, auf dem SaaS-Anwendungen entstehen."
@@ -153,7 +153,7 @@ translations:
         text: "Monatlich gehen die wichtigsten Kennzahlen an die Holding, jedes Quartal folgt ein ausführlicher Bericht mit Risiken und Fortschritt."
       gov-independence:
         title: "Unabhängige Produktteams"
-        text: "Fahrplan, Architektur und Einstellungen entscheiden die Teams selbst. AtonotA stimmt nur mit, wenn die Ausgaben das Budget deutlich übersteigen."
+        text: "Über Fahrplan, Architektur und Neueinstellungen entscheiden die Teams selbst. AtonotA stimmt nur mit, wenn die Ausgaben das Budget deutlich übersteigen."
       gov-licence:
         title: "Open Source bleibt Open Source"
         text: "Der eigene Code von {{product}} steht unter der MIT-Lizenz, und dabei bleibt es. Diese Zusage ist vertraglich festgehalten."
@@ -170,7 +170,7 @@ translations:
         text: "Gremien, Richtlinien und die Rolle der Gesellschafterin im Überblick."
       contact:
         title: "Sprechen Sie mit uns"
-        md: "Ihre Fragen zur Beteiligung beantworten wir gern persönlich. Schreiben Sie uns über das Kontaktformular. Sobald das Formular freigeschaltet ist, antworten wir innerhalb von zwei Werktagen."
+        md: "Ihre Fragen zur Beteiligung beantworten wir gern persönlich. Sobald das Kontaktformular freigeschaltet ist, antworten wir innerhalb von zwei Werktagen. Bis dahin erreichen Sie uns über die Kanäle auf der Kontaktseite."
         button: "Kontakt aufnehmen"
   en-GB:
     status: published
@@ -193,7 +193,7 @@ translations:
         md: |
           AtonotA is a holding company with a simple conviction: good software is made where a team is allowed to stay with one thing for long enough. Rather than scattering small bets, AtonotA takes stakes in a handful of companies and walks beside them for years. Two of them are {{product}} and {{idp}}.
 
-          The two products belong together like a foundation and a front door. {{product}} is the open foundation for SaaS applications on Frappe. {{idp}} is the identity service through which people sign in to those applications. AtonotA owns both and makes sure they talk to each other without swallowing each other.
+          The two products belong together like a foundation and a front door. {{product}} is the open foundation for SaaS applications on Frappe. {{idp}} is the identity service through which people sign in to those applications. AtonotA owns both and makes sure they talk to each other without one swallowing the other.
 
           You can learn more about the holding at [atonota.com](https://atonota.com).
       thesis:
@@ -220,13 +220,13 @@ translations:
         text: "One holding, two products and a cycle in which each product strengthens the other."
       fam-holding:
         title: "AtonotA holds and supports"
-        text: "The holding provides capital, a shared legal and finance team and staying power. Roadmaps and code remain the product teams' own decision."
+        text: "The holding company provides capital, a shared legal and finance team and staying power. Roadmaps and code remain in the hands of the product teams."
       fam-product:
         title: "{{product}} lays the foundation"
         text: "Tenants, permissions, panel and AI with approval: the groundwork on which SaaS applications are built."
       fam-idp:
         title: "{{idp}} opens the door"
-        text: "The Keycloak-based identity service signs people in over OIDC, securely, and it can be swapped out."
+        text: "The Keycloak-based identity service signs people in securely over OIDC and can be swapped out."
       fam-loop:
         title: "A cycle, not a dependency"
         text: "{{product}} takes its sign-in from {{idp}}. The Frappe part of {{idp}}, in turn, is built with {{product}}. Every improvement on one side benefits the other, and yet the sign-in service can be swapped out at any time."
@@ -267,7 +267,7 @@ translations:
         text: "The key figures go to the holding every month, and every quarter brings a full report on risks and progress."
       gov-independence:
         title: "Independent product teams"
-        text: "The teams decide roadmap, architecture and hiring themselves. AtonotA votes only when spending would clearly exceed the budget."
+        text: "The teams make their own decisions on roadmap, architecture and hiring. AtonotA votes only when spending would clearly exceed the budget."
       gov-licence:
         title: "Open source stays open source"
         text: "The code of {{product}} is licensed under MIT, and so it remains. That promise is written into the contract."
@@ -289,7 +289,7 @@ translations:
   tr-TR:
     status: published
     title: "Yatırımcı ilişkileri"
-    summary: "{{product}} ürününün arkasında, {{idp}} ürününe de yatırım yapan holding AtonotA duruyor. AtonotA'nın neden yatırım yaptığını, sermayenin neyi harekete geçirdiğini ve iki ürünün nasıl bağımsız ama birlikte büyüdüğünü burada okuyabilirsiniz."
+    summary: "{{product}} ürününün arkasında, {{idp}} ürününü de destekleyen holding AtonotA. AtonotA'nın neden yatırım yaptığını, sermayenin neyi harekete geçirdiğini ve iki ürünün nasıl bağımsız ama birlikte büyüdüğünü burada okuyabilirsiniz."
     texts:
       highlights:
         title: "Bir bakışta temel rakamlar"
@@ -388,10 +388,10 @@ translations:
       links:
         title: "Okumaya devam edin"
       link-atonota:
-        title: "AtonotA sitesini ziyaret edin"
+        title: "AtonotA sitesini ziyaret et"
         text: "Holdingin sitesi: bakış açısı, ortaklıkları ve iletişim bilgileri."
       link-news:
-        title: "Duyuruyu okuyun"
+        title: "Duyuruyu oku"
         text: "AtonotA'nın {{product}} ve {{idp}} ürünlerine nasıl yatırım yaptığını ve bunun ardından neler geldiğini anlatıyor."
       link-governance:
         title: "Kurumsal yönetim"

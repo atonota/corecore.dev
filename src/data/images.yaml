@@ -159,7 +159,7 @@ images:
     licence: Unsplash License
     downloaded: 2026-12-01
     alt:
-      de-DE: "Zwei Paar Hände setzen gemeinsam einen Setzling in dunkle Erde."
+      de-DE: "Zwei Paar Hände pflanzen gemeinsam einen Setzling in dunkle Erde."
       en-GB: "Two pairs of hands plant a young seedling in dark soil together."
       tr-TR: "İki kişi birlikte kara toprağa genç bir fidan dikiyor."
   - id: head-governance
@@ -486,7 +486,7 @@ images:
     alt:
       de-DE: "Eine Frau und ein Mann klatschen sich an einem Schreibtisch voller Unterlagen ab."
       en-GB: "A woman and a man high-five across a desk covered in papers."
-      tr-TR: "Bir kadın ve bir erkek masada beşlik çakıyor. Masada kâğıtlar ve bir dizüstü bilgisayar var."
+      tr-TR: "Bir kadınla bir erkek beşlik çakıyor. Masada kâğıtlar ve bir dizüstü bilgisayar var."
   - id: news-partner-programme
     file: news/news-partner-programme.jpg
     demo: true

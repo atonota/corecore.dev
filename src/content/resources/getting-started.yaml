@@ -68,8 +68,8 @@ translations:
       ## Bugün nereden başlarım?
 
       1. **Belgeleri okuyun.** Gereksinimler, kararlar ve yol haritası [yönerge sitesinde]({{guideline}}) duruyor. Projenin bütününü en hızlı orada kavrarsınız.
-      2. **Depolara göz atın.** Kod GitHub kuruluşumuzun depolarında duruyor. Depoların listesini sayfanın aşağısında bulacaksınız.
-      3. **API sözleşmelerini okuyun.** Sözleşmeler, panelle arka ucun birbiriyle nasıl konuştuğunu anlatan OpenAPI dosyalarıdır. [API sözleşmeleri rehberini okuyun](/~resources/api-contracts)
+      2. **Depolara göz atın.** Kod GitHub kuruluşumuzda duruyor. Depoların listesini sayfanın aşağısında bulacaksınız.
+      3. **API sözleşmelerini okuyun.** Sözleşmeler, panelle arka ucun birbiriyle nasıl konuştuğunu anlatan OpenAPI dosyalarıdır. [API sözleşmeleri rehberini oku](/~resources/api-contracts)
       4. **Soru sorun.** İlgili depoda bir kayıt (issue) açın. Küçük sorulara da kapımız açık.
 
       SDK'nın nasıl paketlenip dağıtılacağı henüz karara bağlanmadı. Bu yüzden SDK'yı bugün bir paket olarak kuramazsınız.

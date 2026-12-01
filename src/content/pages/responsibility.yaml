@@ -59,7 +59,7 @@ translations:
         md: "Einmal im Jahr legen wir Rechenschaft ab. Der Verantwortungsbericht nennt Ziele, Maßnahmen und Ergebnisse, auch dort, wo wir hinter unseren Vorsätzen zurückgeblieben sind."
       area-privacy:
         title: "Datensparsamkeit"
-        text: "Was wir nicht erheben, kann niemand verlieren. Unsere Websites kommen heute ohne Cookies und Analysewerkzeuge aus, und die Plattform bringt Werkzeuge für Löschfristen gleich mit."
+        text: "Was wir nicht erheben, kann niemand verlieren. Unsere Websites kommen heute ohne Cookies und Analysedienste aus, und die Plattform bringt Werkzeuge für Löschfristen gleich mit."
       area-community:
         title: "Gemeinschaft"
         text: "Wir beantworten Fragen im Frappe-Forum, melden Fehler, die wir finden, und schicken Korrekturen zurück an die Projekte, auf denen wir stehen."
@@ -88,7 +88,7 @@ translations:
         text: "Our servers run in data centres powered by renewable electricity. Still, the cleanest kilowatt-hour is the one that lean code never needs."
       area-education:
         title: "Education"
-        text: "In free workshops we show students and companies that train apprentices how real software is made, detours included."
+        text: "In free workshops for students and for companies that train apprentices, we show how real software is made, detours included."
       figures:
         title: "The past year in figures"
       fig-renewable:

@@ -62,7 +62,7 @@ translations:
     body: |
       ## Görevleriniz
 
-      - Alpha, beta, rc ve canlı ortamlarını işletirsiniz ve her birini avucunuzun içi gibi bilirsiniz.
+      - Alpha, beta, rc ve canlı ortamları işletirsiniz ve her birini avucunuzun içi gibi bilirsiniz.
       - Yedeklemeyi, güncellemeleri ve izlemeyi, hiçbir adım tek bir kişinin hafızasına bağlı kalmayana dek otomatikleştirirsiniz.
       - Arızaların suçlu aramadan incelenmesine öncülük eder, aynı hatanın ikinci kez yaşanmamasını sağlarsınız.
 

@@ -55,7 +55,7 @@ translations:
         text: "Jede Stelle mit Ort, Umfang und einem ehrlichen Blick auf den Arbeitsalltag. Ein Klick führt zur Ausschreibung und zum Bewerbungsformular."
       benefits:
         title: "Was Sie bei uns erwartet"
-        text: "Gute Arbeit braucht Ruhe, Werkzeug und Vertrauen. Das stellen wir dafür bereit."
+        text: "Gute Arbeit braucht Ruhe, Werkzeug und Vertrauen. So sorgen wir für alle drei."
       ben-remote:
         title: "Ortsunabhängig"
         text: "Arbeiten Sie im eigenen Arbeitszimmer, am Küchentisch oder in einem unserer drei Büros, ganz wie es Ihr Tag verlangt."
@@ -154,7 +154,7 @@ translations:
         text: "Four principles we do not hang on the wall but live by every day, in the code and in conversation."
       val-open:
         title: "Open rather than closed"
-        text: "Everything we build is out in the open. People who work in the open write more carefully, and careful writing needs less explaining."
+        text: "Everything we build is public. People who work in the open write more carefully, and careful writing needs less explaining."
       val-care:
         title: "Consideration as a craft"
         text: "An interface someone cannot use is not finished. For us, accessibility is part of the definition of good, not an optional extra."
@@ -226,7 +226,7 @@ translations:
         text: "Birinin kullanamadığı bir arayüz bitmiş sayılmaz. Erişilebilirlik bizim için iyi işin tanımına dâhildir, süs değildir."
       val-clarity:
         title: "Hızdan önce açıklık"
-        text: "Üç kez aceleyle karar vermektense bir kez derinlemesine karar vermeyi yeğleriz. Her büyük karar, karşı gerekçeleriyle birlikte yazıya geçer."
+        text: "Üç kez aceleyle karar vermektense bir kez enine boyuna düşünüp karar vermeyi yeğleriz. Her büyük karar, karşı gerekçeleriyle birlikte yazıya geçer."
       val-craft:
         title: "Görünmeyen işle gurur"
         text: "Bir temel ancak çöktüğünde fark edilir. Kimsenin görmediği işten keyif alırız, çünkü o sayede her şey ayakta kalır."

@@ -52,7 +52,7 @@ translations:
 
       ## Two products, one cycle
 
-      {{product}} takes its sign-in from {{idp}}, and the Frappe part of {{idp}} is built with {{product}}. Work on one product improves the other along the way. The sign-in service nonetheless stays replaceable, and the code of {{product}} itself stays under the MIT licence.
+      {{product}} takes its sign-in from {{idp}}, and the Frappe part of {{idp}} is built with {{product}}. Work on one product improves the other along the way. The sign-in service nonetheless stays replaceable, and the code of {{product}} itself remains under the MIT licence.
 
       Key figures and the rules of the partnership are on our [investor relations page](/~page/investors).
   tr-TR:
