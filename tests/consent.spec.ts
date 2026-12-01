@@ -134,7 +134,8 @@ test('at 200 % text the banner stays within 45 % and its content scrolls inside 
   const banner = page.locator('#consent-banner');
   const box = (await banner.boundingBox())!;
   expect(box.height / 568).toBeLessThanOrEqual(0.455);
-  const scroller = page.locator('.consent-scroll');
+  // The text part scrolls inside the banner; the buttons stay below it.
+  const scroller = page.locator('.consent-body');
   expect(await scroller.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
   await page.getByRole('button', { name: 'Alle ablehnen' }).scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Alle ablehnen' }).click();
@@ -165,4 +166,39 @@ test('the page works when storage throws, and without JavaScript the banner stay
   await expect(nojs.locator('#consent-banner')).toBeHidden();
   await expect(nojs.getByRole('link', { name: 'Cookie-Einstellungen' })).toHaveAttribute('href', '/de/rechtliches/cookies');
   await context.close();
+});
+
+// Phones (CEREZ-BANDI-MOBIL.md): the browser bars take part of the screen, so the visible height is what
+// counts. Every banner button stays fully inside it and can be pressed, with and without the settings.
+const fullyClickable = (page: import('@playwright/test').Page) =>
+  page.locator('#consent-banner button:visible').evaluateAll((buttons) =>
+    buttons.map((b) => {
+      const r = b.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { name: b.textContent!.trim(), inside: r.top >= 0 && r.bottom <= innerHeight + 0.5 && r.left >= 0 && r.right <= innerWidth + 0.5, hit: !!hit && b.contains(hit) };
+    }),
+  );
+
+for (const [width, height] of [[390, 664], [320, 568]] as const) {
+  test(`at ${width} x ${height} (phone minus browser bars) every banner button is inside the view and can be pressed`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, 'tr');
+    const banner = page.locator('#consent-banner');
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
+    const box = (await banner.boundingBox())!;
+    expect(box.height / height).toBeGreaterThanOrEqual(0.3 - 0.005);
+    expect(box.height / height).toBeLessThanOrEqual(0.45 + 0.005);
+    for (const b of await fullyClickable(page)) expect(b, b.name).toEqual({ name: b.name, inside: true, hit: true });
+    await page.locator('[data-consent-more]').click();
+    for (const b of await fullyClickable(page)) expect(b, `${b.name} with settings open`).toEqual({ name: b.name, inside: true, hit: true });
+    expect((await banner.boundingBox())!.height / height).toBeLessThanOrEqual(0.45 + 0.005);
+  });
+}
+
+test('@touch iPhone: every banner button is inside the view and can be pressed', async ({ page }) => {
+  await open(page, 'tr');
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
+  for (const b of await fullyClickable(page)) expect(b, b.name).toEqual({ name: b.name, inside: true, hit: true });
+  await page.locator('[data-consent-more]').tap();
+  for (const b of await fullyClickable(page)) expect(b, `${b.name} with settings open`).toEqual({ name: b.name, inside: true, hit: true });
 });

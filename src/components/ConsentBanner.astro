@@ -17,6 +17,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
 <section class="consent" id="consent-banner" aria-labelledby="consent-banner-title" data-consent hidden>
   <div class="consent-scroll">
     <div class="wrap consent-inner">
+      <div class="consent-body">
       <div class="consent-copy">
         <p class="consent-eyebrow">{ctx.t('consent.eyebrow')}</p>
         <h2 id="consent-banner-title" tabindex="-1">{ctx.t('consent.title')}</h2>
@@ -36,12 +37,14 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
             </label>
           ))}
         </fieldset>
-        <button class="btn consent-btn consent-save" type="button" data-consent-save>{ctx.t('consent.save')}</button>
+      </div>
       </div>
       <div class="consent-actions">
         <button class="btn consent-btn" type="button" data-consent-all>{ctx.t('consent.acceptAll')}</button>
         <button class="btn consent-btn" type="button" data-consent-none>{ctx.t('consent.rejectAll')}</button>
         <button class="btn consent-more" type="button" aria-expanded="false" aria-controls="consent-banner-settings" data-consent-more>{ctx.t('consent.settings')}</button>
+        {/* Shown with the settings; it sits in the pinned button row so it is never scrolled away. */}
+        <button class="btn consent-btn consent-save" type="button" data-consent-save hidden>{ctx.t('consent.save')}</button>
       </div>
     </div>
   </div>
@@ -63,6 +66,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
     var boxes = Array.prototype.slice.call(banner.querySelectorAll('[data-category]'));
     var more = banner.querySelector('[data-consent-more]');
     var settings = document.getElementById('consent-banner-settings');
+    var saveBtn = banner.querySelector('[data-consent-save]');
     var opener = null;
     var publish = function () {
       window.consent = {
@@ -90,6 +94,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       d.removeAttribute('data-consent-open');
       banner.hidden = true;
       settings.hidden = true;
+      saveBtn.hidden = true;
       more.setAttribute('aria-expanded', 'false');
       if (opener) { opener.focus(); opener = null; }
     };
@@ -109,12 +114,14 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       var open = more.getAttribute('aria-expanded') !== 'true';
       more.setAttribute('aria-expanded', open ? 'true' : 'false');
       settings.hidden = !open;
+      saveBtn.hidden = !open;
     });
     // Escape folds the open settings and returns the focus to the button that opened them.
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || more.getAttribute('aria-expanded') !== 'true') return;
       more.setAttribute('aria-expanded', 'false');
       settings.hidden = true;
+      saveBtn.hidden = true;
       more.focus();
     });
     // The footer comes after this script, so links are found when they are clicked.

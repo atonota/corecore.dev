@@ -9,12 +9,20 @@
   --bento-min-h: 13rem;
   --metric-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
   --quote-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
-  --consent-min: 30dvh;
-  --consent-max: 45dvh;
+  /* Small-viewport units: the part of the screen a phone browser always shows (its bars excluded). */
+  --consent-min: 30vh;
+  --consent-max: 45vh;
   --listbox-max: 18rem;
   --news-date-w: 9rem;
   --icon-badge: 2.75rem;
   --sh-consent: 0 -12px 32px rgb(0 0 0 / 0.28);
+}
+
+@supports (height: 1svh) {
+  :root {
+    --consent-min: 30svh;
+    --consent-max: 45svh;
+  }
 }
 
 /* Single-column grids of the new components: the column may shrink below its longest word, so a
@@ -1176,15 +1184,40 @@ a.card:hover .card-more .icon {
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-height: 0;
+}
+
+/* A column: the text part scrolls inside the banner, the buttons stay pinned at its bottom edge, above
+   the phone's home indicator (safe area). */
+.consent-inner {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-4) var(--sp-7);
+  min-height: 0;
+  padding-block: var(--sp-5) max(var(--sp-4), env(safe-area-inset-bottom));
+}
+
+.consent-body {
+  display: grid;
+  gap: var(--sp-4);
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.consent-inner {
-  margin-block: auto;
-  display: grid;
-  gap: var(--sp-4) var(--sp-7);
-  padding-block: var(--sp-5);
+.consent-actions {
+  flex: 0 0 auto;
+}
+
+/* Very large text: the button row may itself scroll rather than leave the banner. */
+@media (max-height: 30rem) {
+  .consent-actions {
+    flex-shrink: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
 }
 
 .consent-copy {
@@ -1219,12 +1252,13 @@ a.card:hover .card-more .icon {
 
 .consent-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: var(--sp-3);
   align-content: center;
 }
 
-.consent-more {
+.consent-more,
+.consent-save {
   grid-column: 1 / -1;
 }
 
@@ -1303,18 +1337,14 @@ html[data-consent-open] body {
 
 @media (min-width: 56rem) {
   .consent-inner {
+    display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     align-items: center;
   }
 
-  .consent-settings {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .consent-actions {
-    grid-column: 2;
-    grid-row: 1;
+  .consent-body {
+    max-height: 100%;
   }
 }
 
