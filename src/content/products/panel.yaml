@@ -51,7 +51,7 @@ translations:
         md: |
           Das Panel gehört zu {{product}} und steht unter der MIT-Lizenz.
 
-          Für den Betrieb als Dienst gelten die vorläufigen Preise von {{product}} Cloud. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
+          Für den Betrieb als Dienst gelten die vorläufigen Preise von {{product}} Cloud. Die endgültige Preisliste ist noch nicht veröffentlicht.
     texts:
       shell:
         title: Rahmen und Grundfunktionen
@@ -127,7 +127,7 @@ translations:
         md: |
           The panel is part of {{product}} and is released under the MIT licence.
 
-          Running it as a service follows the provisional prices of {{product}} Cloud. The prices are provisional. The final price list is not published yet.
+          Running it as a service follows the provisional prices of {{product}} Cloud. The final price list is not published yet.
     texts:
       shell:
         title: Shell and core features
@@ -203,7 +203,7 @@ translations:
         md: |
           Panel {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur.
 
-          Yönetilen hizmette {{product}} Cloud için geçici fiyatlar geçerlidir. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
+          Yönetilen hizmette {{product}} Cloud için geçici fiyatlar geçerlidir. Kesin fiyat listesi henüz yayımlanmadı.
     texts:
       shell:
         title: Kabuk ve temel işlevler

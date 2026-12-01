@@ -30,7 +30,7 @@ translations:
           - **Dieselben Berechtigungen wie im Panel.** Die Entscheidung fällt auf dem Server.
           - **Protokoll aller Aktionen.** Festgehalten wird, wer wann was getan hat.
       pricing:
-        md: Der Assistent ist Teil von {{product}} und steht unter der MIT-Lizenz. Für den Betrieb als Dienst gelten die vorläufigen Preise von {{product}} Cloud. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
+        md: Der Assistent ist Teil von {{product}} und steht unter der MIT-Lizenz. Für den Betrieb als Dienst gelten die vorläufigen Preise von {{product}} Cloud. Die endgültige Preisliste ist noch nicht veröffentlicht.
     texts:
       approval:
         title: "Vorschlagen und freigeben"
@@ -69,7 +69,7 @@ translations:
           - **The same permissions as in the panel.** The server decides what is allowed.
           - **A log of every action.** Who did what, and when, is recorded.
       pricing:
-        md: The assistant is part of {{product}} and is released under the MIT licence. Running it as a service follows the provisional prices of {{product}} Cloud. The prices are provisional. The final price list is not published yet.
+        md: The assistant is part of {{product}} and is released under the MIT licence. Running it as a service follows the provisional prices of {{product}} Cloud. The final price list is not published yet.
     texts:
       approval:
         title: "Propose and approve"
@@ -108,7 +108,7 @@ translations:
           - **Paneldekiyle aynı yetkiler.** Karar sunucuda verilir.
           - **Her işlemin kaydı.** Kimin, ne zaman, ne yaptığı not edilir.
       pricing:
-        md: Asistan {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur. Yönetilen hizmette {{product}} Cloud için geçici fiyatlar geçerlidir. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
+        md: Asistan {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur. Yönetilen hizmette {{product}} Cloud için geçici fiyatlar geçerlidir. Kesin fiyat listesi henüz yayımlanmadı.
     texts:
       approval:
         title: "Öner ve onayla"

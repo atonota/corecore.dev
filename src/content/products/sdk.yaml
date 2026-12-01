@@ -161,7 +161,7 @@ translations:
         text: "Press creates a separate Frappe site with its own database for each tenant. That keeps the tenants' data cleanly apart."
       plans-trial:
         title: "Plans and trial"
-        text: "The project documents name three plans, Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise), plus a trial plan. Prices have not been announced."
+        text: "The project documents name three plans, Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise), plus a trial plan. The prices are provisional. The final price list is not published yet."
       billing:
         title: "Payment and invoices"
         text: "Payment, subscriptions and e-documents arrive with the commercial layer in phase P2."
