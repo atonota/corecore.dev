@@ -114,7 +114,7 @@ test('product name, domains and repository links live only in the config file', 
     for (const needle of ['github.com/atonota', 'atonota.github.io', 'karacaismail.github.io', 'corecore.app', 'corecore.dev']) {
       if (body.includes(needle)) offenders.push(`${file}: ${needle}`);
     }
-    if (/\bcorecore\b/i.test(body.replace(/corecore-theme/g, ''))) offenders.push(`${file}: product name`);
+    if (/\bcorecore\b/i.test(body.replace(/corecore-(theme|consent)/g, ''))) offenders.push(`${file}: product name`);
     if (/\bidp pass\b/i.test(body)) offenders.push(`${file}: identity product name`);
   }
   expect(offenders).toEqual([]);
@@ -147,6 +147,8 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
     const text = await page.evaluate(() => {
       const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
       main.querySelectorAll('code, pre, a, script, style, [lang]:not([lang="tr-TR"])').forEach((n) => n.remove());
+      // textContent glues neighbouring blocks together ("GeçerliISO/IEC"); a space keeps words apart.
+      main.querySelectorAll('*').forEach((n) => n.append(' '));
       return main.textContent || '';
     });
     const cleaned = text.replace(/\b[A-Z]{2,}\/[A-Z]{2,}\b/g, '');

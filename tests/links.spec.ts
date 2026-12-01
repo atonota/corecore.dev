@@ -7,7 +7,22 @@ const base = new URL(BASE_URL);
 const origin = base.origin;
 
 // External hosts the site may link to. Anything else is a mistake.
-const ALLOWED_HOSTS = new Set(['github.com', 'docs.github.com', new URL(site.guidelineUrl).host, new URL(site.appSiteUrl).host]);
+const ALLOWED_HOSTS = new Set([
+  'github.com',
+  'docs.github.com',
+  new URL(site.guidelineUrl).host,
+  new URL(site.appSiteUrl).host,
+  // The investor (investor relations, company and news pages).
+  'atonota.com',
+  // Vendors' own privacy and cookie pages, linked from the cookie policy (nothing is loaded from them).
+  'yandex.com',
+  'policies.google.com',
+  'support.google.com',
+  'www.facebook.com',
+  'www.criteo.com',
+  'www.adroll.com',
+  'www.taboola.com',
+]);
 
 test('internal links and in-page anchors resolve on every page; addresses have no trailing slash', async ({ page, request }) => {
   const status = new Map<string, number>();

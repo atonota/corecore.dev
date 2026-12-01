@@ -1,0 +1,81 @@
+id: news-atonota-investment
+type: resource
+kind: news
+owner: site-team
+image: head-investors
+order: 19
+demo: true
+date: "2026-11-30"
+translations:
+  de-DE:
+    status: published
+    slug: atonota-beteiligung
+    title: "AtonotA investiert in {{product}} und {{idp}}"
+    summary: "Die Holding AtonotA steht hinter beiden Produkten. Das Kapital fließt in das Fundament, in das Team und in drei Märkte."
+    body: |
+      Manche Partnerschaften beginnen mit einem großen Auftritt. Diese begann an einem Küchentisch, mit einer Skizze aus zwei Kästen und einem Pfeil dazwischen. Der eine Kasten hieß Fundament, der andere Tür. AtonotA hat in beide investiert.
+
+      ## Wer AtonotA ist
+
+      AtonotA ist eine Holding, die sich an wenigen Softwareunternehmen beteiligt und sie über Jahre begleitet. Sie stellt Kapital, eine gemeinsame Rechts- und Finanzabteilung und Geduld. Die Produktteams behalten das Steuer. Mehr erfahren Sie auf [atonota.com](https://atonota.com).
+
+      ## Wohin das Geld fließt
+
+      - **Produkt:** Das Fundament von {{product}} wird fertig gebaut, mit Mandanten, Berechtigungen, dem Headless Panel und dem KI-Assistenten mit Freigabe.
+      - **Team:** Neue Stellen in Entwicklung, Betrieb und technischer Redaktion.
+      - **Märkte:** Deutschland, die Türkei und Großbritannien, in drei Sprachen und mit einer Währung.
+      - **Vertrauen:** Unabhängige Sicherheitsprüfungen und ein Trust Center mit offenen Dokumenten.
+
+      ## Zwei Produkte, ein Kreislauf
+
+      {{product}} bezieht die Anmeldung von {{idp}}, und der Frappe-Teil von {{idp}} ist mit {{product}} gebaut. Wer an einem Produkt arbeitet, verbessert das andere gleich mit. Der Anmeldedienst bleibt trotzdem austauschbar, und der eigene Code von {{product}} bleibt unter der MIT-Lizenz.
+
+      Die Kennzahlen und die Regeln der Zusammenarbeit finden Sie auf unserer Seite für [Investor Relations](/~page/investors).
+  en-GB:
+    status: published
+    slug: atonota-investment
+    title: "AtonotA invests in {{product}} and {{idp}}"
+    summary: "The holding company AtonotA stands behind both products. The capital goes into the foundation, the team and three markets."
+    body: |
+      Some partnerships begin with a grand entrance. This one began at a kitchen table, with a sketch of two boxes and an arrow between them. One box said foundation, the other said door. AtonotA has invested in both.
+
+      ## Who AtonotA is
+
+      AtonotA is a holding company that takes stakes in a handful of software businesses and stays with them for years. It brings capital, a shared legal and finance team, and patience. The product teams keep their hands on the wheel. You can find out more at [atonota.com](https://atonota.com).
+
+      ## Where the money goes
+
+      - **Product:** finishing the {{product}} foundation, with tenants, permissions, the headless panel and the AI assistant with approval.
+      - **Team:** new roles in engineering, operations and technical writing.
+      - **Markets:** Germany, Turkey and the United Kingdom, in three languages and one currency.
+      - **Trust:** independent security audits and a trust centre with open documents.
+
+      ## Two products, one cycle
+
+      {{product}} takes its sign-in from {{idp}}, and the Frappe part of {{idp}} is built with {{product}}. Whoever works on one product improves the other along the way. The sign-in service nonetheless stays replaceable, and {{product}}'s own code stays under the MIT licence.
+
+      Key figures and the rules of the partnership are on our [investor relations page](/~page/investors).
+  tr-TR:
+    status: published
+    slug: atonota-yatirimi
+    title: "AtonotA, {{product}} ve {{idp}} ürünlerine yatırım yaptı"
+    summary: "Holding AtonotA iki ürünün de arkasında duruyor. Sermaye temele, ekibe ve üç pazara akıyor."
+    body: |
+      Bazı ortaklıklar görkemli bir sahneyle başlar. Bu ortaklık ise bir mutfak masasında, iki kutu ve aralarında bir oktan oluşan bir çizimle başladı. Kutulardan birinin adı temeldi, ötekinin adı kapı. AtonotA ikisine de yatırım yaptı.
+
+      ## AtonotA kimdir?
+
+      AtonotA, az sayıda yazılım şirketine ortak olan ve onlara yıllarca eşlik eden bir holding. Sermaye, ortak bir hukuk ve finans ekibi ve sabır getiriyor. Dümen ise ürün ekiplerinde kalıyor. Daha fazlasını [atonota.com](https://atonota.com) adresinde bulabilirsiniz.
+
+      ## Para nereye gidiyor?
+
+      - **Ürün:** {{product}} temeli tamamlanıyor. Kiracılar, yetkiler, headless panel ve onaylı çalışan AI asistanı bu işin parçası.
+      - **Ekip:** Geliştirme, işletim ve teknik yazım alanlarında yeni kadrolar açılıyor.
+      - **Pazarlar:** Almanya, Türkiye ve Birleşik Krallık. Üç dil ve tek para birimi.
+      - **Güven:** Bağımsız güvenlik denetimleri ve belgeleri açık bir güven merkezi.
+
+      ## İki ürün, tek döngü
+
+      {{product}} girişi {{idp}} üzerinden alıyor. {{idp}} ürününün Frappe tarafı da {{product}} ile kuruluyor. Ürünlerden birinde çalışan, ötekini de iyileştirmiş oluyor. Giriş hizmeti yine de değiştirilebilir kalıyor. {{product}} ürününün kendi kodu da MIT lisansıyla yayımlanmayı sürdürüyor.
+
+      Temel rakamları ve ortaklığın kurallarını [yatırımcı ilişkileri sayfamızda](/~page/investors) bulabilirsiniz.

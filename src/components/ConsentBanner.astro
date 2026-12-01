@@ -1,0 +1,124 @@
+---
+// Cookie consent banner (GDPR, TDDDG, KVKK). It slides in from the bottom and covers 30 to 45 %
+// of the viewport in the inverse theme. "Accept all" and "Reject all" have equal weight; "Settings"
+// opens the category switches. The choice stays on this device (localStorage, key
+// "corecore-consent") until it is withdrawn through the footer link. No tracker is ever loaded:
+// the state is only exposed as window.consent and the "consentchange" event for later use.
+// It is a labelled region, not a modal: the page stays usable while it is shown.
+// Without JavaScript nothing is stored, so the banner stays hidden and the footer link leads
+// to the cookie policy.
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+const policy = ctx.page('cookies');
+const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
+---
+<section class="consent" id="consent-banner" aria-labelledby="consent-banner-title" data-consent hidden>
+  <div class="consent-scroll">
+    <div class="wrap consent-inner">
+      <div class="consent-copy">
+        <p class="consent-eyebrow">{ctx.t('consent.eyebrow')}</p>
+        <h2 id="consent-banner-title" tabindex="-1">{ctx.t('consent.title')}</h2>
+        <p>{ctx.t('consent.text')}</p>
+        {policy && <p><a class="consent-link" href={policy}>{ctx.t('consent.policyLink')}</a></p>}
+      </div>
+      <div class="consent-settings" id="consent-banner-settings" hidden>
+        <fieldset class="consent-categories">
+          <legend>{ctx.t('consent.categoriesTitle')}</legend>
+          {CATEGORIES.map((c) => (
+            <label class="choice consent-category">
+              <input type="checkbox" data-category={c} checked={c === 'necessary'} disabled={c === 'necessary'} aria-describedby={`consent-${c}-text`} />
+              <span>
+                <strong>{ctx.t(`consent.${c}`)}</strong>
+                <span class="consent-category-text" id={`consent-${c}-text`}>{ctx.t(`consent.${c}Text`)}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        <button class="btn consent-btn consent-save" type="button" data-consent-save>{ctx.t('consent.save')}</button>
+      </div>
+      <div class="consent-actions">
+        <button class="btn consent-btn" type="button" data-consent-all>{ctx.t('consent.acceptAll')}</button>
+        <button class="btn consent-btn" type="button" data-consent-none>{ctx.t('consent.rejectAll')}</button>
+        <button class="btn consent-more" type="button" aria-expanded="false" aria-controls="consent-banner-settings" data-consent-more>{ctx.t('consent.settings')}</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script is:inline>
+  (function () {
+    var KEY = 'corecore-consent';
+    var banner = document.getElementById('consent-banner');
+    if (!banner) return;
+    var d = document.documentElement;
+    var read = function () {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (v && v.v === 1) return v;
+      } catch (e) {}
+      return null;
+    };
+    var state = read();
+    var boxes = Array.prototype.slice.call(banner.querySelectorAll('[data-category]'));
+    var more = banner.querySelector('[data-consent-more]');
+    var settings = document.getElementById('consent-banner-settings');
+    var opener = null;
+    var publish = function () {
+      window.consent = {
+        state: state ? { necessary: true, analytics: !!state.analytics, marketing: !!state.marketing, date: state.date } : null,
+        open: show,
+        withdraw: function () {
+          try { localStorage.removeItem(KEY); } catch (e) {}
+          state = null;
+          publish();
+          show(true);
+        },
+      };
+      document.dispatchEvent(new CustomEvent('consentchange', { detail: window.consent.state }));
+    };
+    var show = function (focus) {
+      boxes.forEach(function (b) { if (b.getAttribute('data-category') !== 'necessary') b.checked = !!(state && state[b.getAttribute('data-category')]); });
+      banner.hidden = false;
+      d.setAttribute('data-consent-open', '');
+      // The next frame starts the slide-in; the region is in the page at once.
+      requestAnimationFrame(function () { requestAnimationFrame(function () { banner.setAttribute('data-shown', ''); }); });
+      if (focus) banner.querySelector('#consent-banner-title').focus();
+    };
+    var hide = function () {
+      banner.removeAttribute('data-shown');
+      d.removeAttribute('data-consent-open');
+      banner.hidden = true;
+      settings.hidden = true;
+      more.setAttribute('aria-expanded', 'false');
+      if (opener) { opener.focus(); opener = null; }
+    };
+    var save = function (analytics, marketing) {
+      state = { v: 1, necessary: true, analytics: analytics, marketing: marketing, date: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      publish();
+      hide();
+    };
+    banner.querySelector('[data-consent-all]').addEventListener('click', function () { save(true, true); });
+    banner.querySelector('[data-consent-none]').addEventListener('click', function () { save(false, false); });
+    banner.querySelector('[data-consent-save]').addEventListener('click', function () {
+      var on = function (c) { return boxes.some(function (b) { return b.getAttribute('data-category') === c && b.checked; }); };
+      save(on('analytics'), on('marketing'));
+    });
+    more.addEventListener('click', function () {
+      var open = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      settings.hidden = !open;
+    });
+    // The footer comes after this script, so links are found when they are clicked.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-consent-open-link]');
+      if (!a) return;
+      e.preventDefault();
+      opener = a;
+      show(true);
+    });
+    publish();
+    if (!state) show(false);
+  })();
+</script>

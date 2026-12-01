@@ -14,6 +14,7 @@ translations:
     slug: personalwesen
     title: "Personalwesen"
     summary: "Personalanwendungen mit Freigaben, Rollen und Datenschutz nach KVKK und DSGVO. Gebaut auf {{app}}, damit kein Antrag mehr im Postfach verstaubt."
+    outcome: "Urlaubsfreigaben in Stunden statt in Tagen"
     blocks:
       audience:
         md: |
@@ -31,6 +32,7 @@ translations:
     slug: human-resources
     title: "Human resources"
     summary: "HR applications with approvals, roles and data protection under KVKK and the GDPR. Built on {{app}}, so no request is left gathering dust in an inbox."
+    outcome: "Leave approvals in hours instead of days"
     blocks:
       audience:
         md: |
@@ -48,6 +50,7 @@ translations:
     slug: insan-kaynaklari
     title: "İnsan kaynakları"
     summary: "Onay akışları, roller ve KVKK ile GDPR çerçevesinde veri koruması taşıyan insan kaynakları uygulamaları. Hepsi {{app}} üzerine kurulur, böylece hiçbir talep bir e-posta kutusunun dibinde tozlanıp kalmaz."
+    outcome: "İzin onayları günler yerine saatler içinde"
     blocks:
       audience:
         md: |

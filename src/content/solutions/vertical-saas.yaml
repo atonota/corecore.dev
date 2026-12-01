@@ -13,6 +13,7 @@ translations:
     slug: branchen-saas-bauen
     title: Ihre Branchen-SaaS-Anwendung bauen
     summary: "Sie wollen eine Fachanwendung an viele Unternehmen verkaufen. {{product}} liefert Mandanten, Anmeldung, Berechtigungen und das Panel, damit Sie Ihre Kraft in das stecken, was nur Sie bauen können."
+    outcome: "Erste Fachanwendung in zwölf statt vierzig Wochen am Markt"
     blocks:
       audience:
         md: |
@@ -32,6 +33,7 @@ translations:
     slug: build-a-vertical-saas-app
     title: Build your vertical SaaS app
     summary: "You want to sell one business application to many companies. {{product}} provides tenants, sign-in, permissions and the panel, so you can put your energy into the part only you can build."
+    outcome: "Your first vertical app live in twelve weeks, not forty"
     blocks:
       audience:
         md: |
@@ -51,6 +53,7 @@ translations:
     slug: dikey-saas-uygulamasi-kurun
     title: "Dikey SaaS uygulamanızı kurun"
     summary: "Tek bir iş uygulamasını birçok şirkete satmak istiyorsunuz. {{product}} kiracıları, girişi, yetkileri ve paneli hazır getirir, siz de gücünüzü yalnız sizin kurabileceğiniz kısma ayırırsınız."
+    outcome: "İlk dikey uygulama kırk değil, on iki haftada pazarda"
     blocks:
       audience:
         md: |

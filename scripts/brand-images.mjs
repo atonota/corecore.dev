@@ -29,14 +29,14 @@ const tagline = messages.footer.summary.replaceAll('{product}', site.productName
 const html = `<!doctype html><html><head><style>
 @font-face { font-family: Outfit; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 100 900; }
 html, body { margin: 0; }
-body { width: 1200px; height: 630px; background: #f6f5f1; color: #15171c; font-family: Outfit, sans-serif;
+body { width: 1200px; height: 630px; background: #f5f7f6; color: #121816; font-family: Outfit, sans-serif;
   display: grid; align-content: center; padding: 0 96px; box-sizing: border-box; gap: 36px; }
 .brand { display: flex; align-items: center; gap: 32px; }
-.mark { width: 120px; height: 120px; border-radius: 30px; background: #15171c; display: grid; place-items: center; }
-.mark span { width: 52px; height: 52px; border-radius: 13px; background: #b33f15; }
+.mark { width: 120px; height: 120px; border-radius: 30px; background: #121816; display: grid; place-items: center; }
+.mark span { width: 52px; height: 52px; border-radius: 13px; background: #1db992; }
 .word { font-size: 112px; font-weight: 750; letter-spacing: -0.02em; }
-.word b { color: #b33f15; font-weight: 750; }
-p { margin: 0; font-size: 40px; line-height: 1.3; color: #3e434d; max-width: 980px; }
+.word b { color: #0b7258; font-weight: 750; }
+p { margin: 0; font-size: 40px; line-height: 1.3; color: #3d4743; max-width: 980px; }
 </style></head><body><div class="brand"><div class="mark"><span></span></div>
 <div class="word">${site.wordmark.lead}<b>${site.wordmark.accent}</b></div></div><p>${tagline}</p></body></html>`;
 const browser = await chromium.launch();

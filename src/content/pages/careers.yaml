@@ -4,19 +4,41 @@ owner: site-team
 image: head-careers
 demo: true
 sections:
-  - { id: list, type: collection, source: jobs, count: true }
+  - id: values
+    type: iconlist
+    demo: true
+    items:
+      - { id: val-open, icon: code }
+      - { id: val-care, icon: heart }
+      - { id: val-clarity, icon: compass }
+      - { id: val-craft, icon: spark }
+  - { id: list, type: roles, band: true }
   - id: benefits
-    type: features
+    type: bento
+    demo: true
+    items:
+      - { id: ben-remote, icon: globe, photo: office-istanbul, size: wide }
+      - { id: ben-open, icon: code }
+      - { id: ben-learning, icon: book }
+      - { id: ben-time, icon: clock }
+  - id: numbers
+    type: stats
     demo: true
     band: true
     items:
-      - { id: ben-remote, icon: globe }
-      - { id: ben-open, icon: code }
-      - { id: ben-learning, icon: spark }
-      - { id: ben-time, icon: check }
+      - { id: car-team, value: 34 }
+      - { id: car-nations, value: 11 }
+      - { id: car-remote, value: 60, unit: percent }
+  - id: voice
+    type: quote
+    demo: true
+    person: Emre Yıldız
+    company: "{{product}}"
+    photo: portrait-emre-yildiz
   - id: process
     type: steps
     demo: true
+    band: true
     items:
       - { id: proc-apply }
       - { id: proc-call }
@@ -30,8 +52,10 @@ translations:
     texts:
       list:
         title: "Offene Stellen"
+        text: "Jede Stelle mit Ort, Umfang und einem ehrlichen Blick auf den Arbeitsalltag. Ein Klick führt zur Ausschreibung und zum Bewerbungsformular."
       benefits:
         title: "Was Sie bei uns erwartet"
+        text: "Gute Arbeit braucht Ruhe, Werkzeug und Vertrauen. Hier ist, was wir dafür bereitstellen."
       ben-remote:
         title: "Ortsunabhängig"
         text: "Arbeiten Sie im eigenen Arbeitszimmer, am Küchentisch oder in einem unserer drei Büros, ganz wie es Ihr Tag verlangt."
@@ -59,6 +83,34 @@ translations:
       proc-offer:
         title: "Angebot"
         text: "Innerhalb einer Woche hören Sie von uns, mit einer klaren Entscheidung und auf Wunsch mit ihrer Begründung."
+      values:
+        title: "Woran wir uns halten"
+        text: "Vier Sätze, die wir nicht an die Wand hängen, sondern jeden Tag im Code und im Gespräch einlösen."
+      val-open:
+        title: "Offen statt verschlossen"
+        text: "Was wir bauen, liegt öffentlich auf dem Tisch. Wer offen arbeitet, schreibt sorgfältiger, und wer sorgfältig schreibt, muss weniger erklären."
+      val-care:
+        title: "Rücksicht als Handwerk"
+        text: "Eine Oberfläche, die jemand nicht bedienen kann, ist nicht fertig. Barrierefreiheit gehört bei uns zur Definition von gut, nicht zur Kür."
+      val-clarity:
+        title: "Klarheit vor Tempo"
+        text: "Wir entscheiden lieber einmal gründlich als dreimal hastig. Jede größere Entscheidung wird aufgeschrieben, samt der Gründe, die dagegen sprachen."
+      val-craft:
+        title: "Stolz auf das Unsichtbare"
+        text: "Ein Fundament fällt nur auf, wenn es nachgibt. Wir freuen uns über die Arbeit, die niemand bemerkt, weil einfach alles hält."
+      numbers:
+        title: "Das Team in Zahlen"
+        text: "Ein kleines Team mit weitem Horizont, verteilt auf drei Städte und viele Küchentische."
+      car-team:
+        title: "Menschen im Team"
+      car-nations:
+        title: "Nationalitäten"
+      car-remote:
+        title: "arbeiten überwiegend remote"
+      voice:
+        title: "Eine Stimme aus dem Team"
+        quote: "Hier zählt nicht, wer am lautesten argumentiert, sondern wer die beste Begründung aufschreibt. Ich habe selten so viel gelernt wie in den Code-Reviews dieses Teams, und selten so gern."
+        role: "Technischer Leiter"
   en-GB:
     status: published
     title: Work you can show the world
@@ -66,8 +118,10 @@ translations:
     texts:
       list:
         title: "Open positions"
+        text: "Each role with its location, scope and an honest look at the working day. One click leads to the full posting and the application form."
       benefits:
         title: "What awaits you"
+        text: "Good work needs calm, proper tools and trust. Here is what we provide for it."
       ben-remote:
         title: "Work from anywhere"
         text: "Work from your study, the kitchen table or one of our three offices, whatever your day calls for."
@@ -95,6 +149,34 @@ translations:
       proc-offer:
         title: "Offer"
         text: "Within one week you will hear from us, with a clear decision and, if you wish, the reasons behind it."
+      values:
+        title: "What we hold to"
+        text: "Four principles we do not frame on a wall but keep every day, in the code and in conversation."
+      val-open:
+        title: "Open rather than closed"
+        text: "What we build lies openly on the table. People who work in the open write more carefully, and careful writing needs less explaining."
+      val-care:
+        title: "Consideration as a craft"
+        text: "An interface someone cannot use is not finished. For us, accessibility is part of the definition of good, not an optional extra."
+      val-clarity:
+        title: "Clarity before speed"
+        text: "We would rather decide once and thoroughly than three times in haste. Every major decision is written down, together with the reasons against it."
+      val-craft:
+        title: "Pride in the invisible"
+        text: "A foundation is only noticed when it gives way. We take pleasure in the work nobody sees, because everything simply holds."
+      numbers:
+        title: "The team in numbers"
+        text: "A small team with a wide horizon, spread across three cities and a good many kitchen tables."
+      car-team:
+        title: "people in the team"
+      car-nations:
+        title: "nationalities"
+      car-remote:
+        title: "work mainly remotely"
+      voice:
+        title: "A voice from the team"
+        quote: "What counts here is not who argues loudest but who writes down the best reasoning. I have rarely learnt as much as in this team's code reviews, and rarely enjoyed it more."
+        role: "Chief Technology Officer"
   tr-TR:
     status: published
     title: Dünyaya gösterebileceğiniz bir iş
@@ -102,8 +184,10 @@ translations:
     texts:
       list:
         title: "Açık pozisyonlar"
+        text: "Her pozisyonu yeri, çalışma biçimi ve iş gününe dürüst bir bakışla birlikte görürsünüz. Tek tıkla ilana ve başvuru formuna ulaşırsınız."
       benefits:
         title: "Sizi neler bekliyor?"
+        text: "İyi bir iş sükûnet, doğru araçlar ve güven ister. Bunlar için sunduklarımız burada."
       ben-remote:
         title: "Yerden bağımsız"
         text: "Çalışma odanızda, mutfak masanızda ya da üç ofisimizden birinde çalışın. Gününüz nereyi gerektiriyorsa orası sizin masanızdır."
@@ -131,3 +215,31 @@ translations:
       proc-offer:
         title: "Teklif"
         text: "Bir hafta içinde size net bir kararla döneriz. İsterseniz kararın gerekçesini de paylaşırız."
+      values:
+        title: "Bağlı kaldığımız ilkeler"
+        text: "Duvara asmadığımız, her gün kodda ve sohbette yerine getirdiğimiz dört ilke."
+      val-open:
+        title: "Kapalı değil, açık"
+        text: "İnşa ettiğimiz her şey herkesin gözü önünde duruyor. Açık çalışan özenle yazar. Özenle yazan da daha az açıklama yapmak zorunda kalır."
+      val-care:
+        title: "Bir zanaat olarak özen"
+        text: "Birinin kullanamadığı bir arayüz bitmiş sayılmaz. Erişilebilirlik bizim için iyinin tanımının parçasıdır, süs değildir."
+      val-clarity:
+        title: "Hızdan önce açıklık"
+        text: "Üç kez aceleyle karar vermektense bir kez derinlemesine karar vermeyi yeğleriz. Her büyük karar, karşısındaki gerekçelerle birlikte yazıya geçer."
+      val-craft:
+        title: "Görünmeyen işle gurur"
+        text: "Bir temel ancak çöktüğünde fark edilir. Kimsenin görmediği işten keyif alırız, çünkü o sayede her şey ayakta kalır."
+      numbers:
+        title: "Rakamlarla ekibimiz"
+        text: "Üç şehre ve sayısız mutfak masasına dağılmış, ufku geniş küçük bir ekip."
+      car-team:
+        title: "kişilik ekip"
+      car-nations:
+        title: "farklı uyruk"
+      car-remote:
+        title: "ağırlıklı olarak uzaktan çalışıyor"
+      voice:
+        title: "Ekipten bir ses"
+        quote: "Burada en yüksek sesle tartışan değil, en iyi gerekçeyi yazıya döken kazanır. Bu ekibin kod incelemelerinde öğrendiğim kadarını pek az yerde öğrendim, üstelik hiç bu kadar keyifle öğrenmemiştim."
+        role: "Teknoloji direktörü"

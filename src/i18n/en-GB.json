@@ -59,7 +59,12 @@
       "one": "{count} entry",
       "other": "{count} entries"
     },
-    "readMore": "Read more"
+    "readMore": "Read more",
+    "filter": "Filter by type",
+    "all": "All",
+    "featured": "Featured",
+    "latest": "Latest news",
+    "readStory": "Read the story"
   },
   "detail": {
     "back": {
@@ -182,7 +187,21 @@
     "resources": "Resources",
     "company": "Company",
     "trust": "Trust",
-    "legal": "Legal and service"
+    "legal": "Legal and service",
+    "exploreText": "Products, services, solutions and the stories of our customers.",
+    "resourcesText": "Guides, news and the quickest route to help.",
+    "companyText": "Who we are, how we work and how to work with us.",
+    "trustText": "Security, data protection and the data processing contracts.",
+    "legalText": "Legal notices, accessibility and this overview.",
+    "total": {
+      "one": "{count} page on this website",
+      "other": "{count} pages on this website"
+    },
+    "pages": {
+      "one": "{count} page",
+      "other": "{count} pages"
+    },
+    "jump": "Go straight to a section"
   },
   "notFound": {
     "eyebrow": "Error 404",
@@ -312,6 +331,46 @@
       "support": "Send support request",
       "speakup": "Submit report",
       "application": "Send application"
-    }
+    },
+    "choose": "Please choose"
+  },
+  "compare": {
+    "yes": "Included",
+    "partial": "Partly or in progress",
+    "no": "Not included",
+    "recommended": "Recommended"
+  },
+  "statusboard": {
+    "operational": "Operational",
+    "monitoring": "Under observation",
+    "planned": "Planned"
+  },
+  "certs": {
+    "valid": "Valid",
+    "audit": "Audit under way",
+    "planned": "Planned"
+  },
+  "roles": {
+    "title": "Role",
+    "location": "Location",
+    "employment": "Employment",
+    "table": "Table of open roles"
+  },
+  "consent": {
+    "eyebrow": "Privacy",
+    "title": "Your data, your decision",
+    "text": "Today this website sets no cookies and loads no analytics or advertising services. We ask anyway, so that if we ever add such services, your choice is already the rule. You can change it at any time under Cookie settings in the footer.",
+    "policyLink": "Read the cookie policy",
+    "categoriesTitle": "Categories",
+    "necessary": "Necessary (always on)",
+    "necessaryText": "Stores only your theme and consent choice on this device.",
+    "analytics": "Analytics",
+    "analyticsText": "Helps us understand how the website is used. Not in use today.",
+    "marketing": "Marketing",
+    "marketingText": "Measures campaigns and shows relevant advertising on other websites. Not in use today.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "settings": "Settings",
+    "save": "Save my choice"
   }
 }

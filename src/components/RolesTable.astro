@@ -1,0 +1,30 @@
+---
+// Open roles as a table: title (link to the job page), location and employment type.
+import { collectionRecords } from '../lib/site-data.mjs';
+import Icon from './Icon.astro';
+interface Props {
+  ctx: any;
+  caption: string;
+}
+const { ctx, caption } = Astro.props;
+const jobs = collectionRecords(ctx.records, 'jobs', ctx.locale, {});
+---
+<p class="count muted">{ctx.tp('listing.count', jobs.length)}</p>
+<div class="table-wrap roles-wrap" role="region" aria-label={ctx.t('roles.table')} tabindex="0">
+  <table class="roles">
+    <caption class="sr-only">{ctx.t('roles.table')}</caption>
+    <thead><tr><th scope="col">{ctx.t('roles.title')}</th><th scope="col">{ctx.t('roles.location')}</th><th scope="col">{ctx.t('roles.employment')}</th></tr></thead>
+    <tbody>
+      {jobs.map((r: any) => {
+        const tr = ctx.tr(r);
+        return (
+          <tr>
+            <th scope="row"><a class="role-link" href={ctx.record('jobs', r.id)}>{tr.title} <Icon name="arrow" /></a></th>
+            <td>{tr.location}</td>
+            <td>{tr.employment}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

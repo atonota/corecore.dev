@@ -12,15 +12,34 @@ sections:
       - { id: su-confirm }
       - { id: su-review }
       - { id: su-feedback }
+  - id: reportable
+    type: iconlist
+    demo: true
+    band: true
+    items:
+      - { id: rep-law, icon: scale }
+      - { id: rep-fraud, icon: euro }
+      - { id: rep-privacy, icon: lock }
+      - { id: rep-safety, icon: shield }
+      - { id: rep-conduct, icon: users }
+      - { id: rep-environment, icon: leaf }
   - id: protection
     type: features
     demo: true
-    band: true
     items:
       - { id: prot-anonymous, icon: lock }
       - { id: prot-retaliation, icon: shield }
       - { id: prot-independent, icon: users }
-  - { id: form, type: form, form: speakup }
+  - { id: form, type: form, form: speakup, band: true }
+  - id: speakup-faq
+    type: faq
+    demo: true
+    items:
+      - { id: sufaq-anonymous }
+      - { id: sufaq-who }
+      - { id: sufaq-time }
+      - { id: sufaq-external }
+      - { id: sufaq-wrong }
 translations:
   de-DE:
     status: published
@@ -55,6 +74,45 @@ translations:
       form:
         title: "Hinweis abgeben"
         text: "Nehmen Sie sich Zeit. Bitte nennen Sie nur Angaben, die für den Vorfall wichtig sind."
+      reportable:
+        title: "Was Sie melden können"
+        text: "Im Zweifel melden Sie lieber einmal zu viel. Wir prüfen jeden Hinweis und sagen Ihnen, wenn er nicht hierher gehört."
+      rep-law:
+        title: "Gesetzesverstöße"
+        text: "Verstöße gegen Strafrecht, Wettbewerbsrecht, Exportkontrolle oder andere Vorschriften, die das Hinweisgeberschutzgesetz nennt."
+      rep-fraud:
+        title: "Betrug und Korruption"
+        text: "Bestechung, geschönte Abrechnungen, Interessenkonflikte, die verschwiegen werden, oder Geld, das nicht dorthin fließt, wo es hingehört."
+      rep-privacy:
+        title: "Datenschutz und Sicherheit"
+        text: "Unbefugter Zugriff auf Kundendaten, verschwiegene Sicherheitsvorfälle oder Daten, die länger aufbewahrt werden als erlaubt."
+      rep-safety:
+        title: "Gesundheit und Arbeitsschutz"
+        text: "Gefahren am Arbeitsplatz, im Büro wie im Homeoffice, die jemand kennt und trotzdem nicht behebt."
+      rep-conduct:
+        title: "Diskriminierung und Belästigung"
+        text: "Benachteiligung, Mobbing oder Belästigung, gleich ob sie von Kolleginnen, Vorgesetzten oder Geschäftspartnern ausgeht."
+      rep-environment:
+        title: "Umwelt"
+        text: "Verstöße gegen Umweltauflagen bei uns oder in unserer Lieferkette."
+      speakup-faq:
+        title: "Fragen zum Hinweisgebersystem"
+        text: "Was Hinweisgeberinnen und Hinweisgeber wissen sollten, bevor sie schreiben."
+      sufaq-anonymous:
+        title: "Kann ich wirklich anonym bleiben?"
+        text: "Ja. Lassen Sie das Feld für die Antwortadresse leer, dann kennen wir Sie nicht. Mit einer anonymen Adresse, etwa einem eigens angelegten Postfach, können wir trotzdem Rückfragen stellen."
+      sufaq-who:
+        title: "Wer liest meinen Hinweis?"
+        text: "Eine externe Ombudsperson, die zur Verschwiegenheit verpflichtet ist und keinem Bereich des Unternehmens unterstellt ist. Sie gibt nur weiter, was für die Klärung nötig ist."
+      sufaq-time:
+        title: "Wann höre ich etwas?"
+        text: "Den Eingang bestätigen wir innerhalb von sieben Tagen. Innerhalb von drei Monaten erfahren Sie, welche Maßnahmen ergriffen wurden, so wie es das Gesetz vorsieht."
+      sufaq-external:
+        title: "Darf ich mich auch an eine Behörde wenden?"
+        text: "Selbstverständlich. In Deutschland ist das zum Beispiel die externe Meldestelle des Bundesamts für Justiz. Sie müssen sich nicht zuerst an uns wenden."
+      sufaq-wrong:
+        title: "Was, wenn sich mein Verdacht als falsch erweist?"
+        text: "Wer in gutem Glauben meldet, ist geschützt, auch wenn sich der Verdacht nicht bestätigt. Nur wissentlich falsche Meldungen sind davon ausgenommen."
   en-GB:
     status: published
     title: "Speak up"
@@ -88,6 +146,45 @@ translations:
       form:
         title: "Submit a report"
         text: "Take your time. Please include only the details that matter for the incident."
+      reportable:
+        title: "What you can report"
+        text: "When in doubt, report once too often rather than once too rarely. We review every report and tell you if it belongs somewhere else."
+      rep-law:
+        title: "Breaches of the law"
+        text: "Breaches of criminal law, competition law, export controls or other rules named in whistleblower protection legislation."
+      rep-fraud:
+        title: "Fraud and corruption"
+        text: "Bribery, doctored invoices, undisclosed conflicts of interest, or money that does not go where it should."
+      rep-privacy:
+        title: "Data protection and security"
+        text: "Unauthorised access to customer data, security incidents that were kept quiet, or data kept longer than allowed."
+      rep-safety:
+        title: "Health and safety"
+        text: "Hazards at work, in the office or at home, that someone knows about and still does not fix."
+      rep-conduct:
+        title: "Discrimination and harassment"
+        text: "Unfair treatment, bullying or harassment, whether it comes from colleagues, managers or business partners."
+      rep-environment:
+        title: "Environment"
+        text: "Breaches of environmental rules within our company or in our supply chain."
+      speakup-faq:
+        title: "Questions about speaking up"
+        text: "What anyone who wants to raise a concern should know before writing."
+      sufaq-anonymous:
+        title: "Can I really stay anonymous?"
+        text: "Yes. Leave the reply address empty and we will not know who you are. With an anonymous address, such as a mailbox created just for this, we can still ask follow-up questions."
+      sufaq-who:
+        title: "Who reads my report?"
+        text: "An external ombudsperson bound to confidentiality and not reporting to any part of the company. They pass on only what is needed to resolve the matter."
+      sufaq-time:
+        title: "When will I hear back?"
+        text: "We confirm receipt within seven days. Within three months you learn which measures were taken, as the law requires."
+      sufaq-external:
+        title: "May I go to an authority instead?"
+        text: "Of course. In Germany, for example, that is the external reporting office of the Federal Office of Justice. You do not have to come to us first."
+      sufaq-wrong:
+        title: "What if my suspicion turns out to be wrong?"
+        text: "Anyone who reports in good faith is protected, even if the suspicion is not confirmed. Only knowingly false reports are excluded."
   tr-TR:
     status: published
     title: "Etik bildirim: gördüğünüzü güvenle anlatın"
@@ -121,3 +218,42 @@ translations:
       form:
         title: "Bildirim yapın"
         text: "Acele etmeyin. Lütfen yalnız olayla ilgili önemli bilgileri yazın."
+      reportable:
+        title: "Neleri bildirebilirsiniz?"
+        text: "Emin değilseniz bildirmekten çekinmeyin. Her bildirimi inceleriz. Bildirim başka bir yere aitse bunu size söyleriz."
+      rep-law:
+        title: "Yasalara aykırılık"
+        text: "Ceza hukuku, rekabet hukuku, ihracat denetimi ya da muhbir koruma mevzuatının saydığı diğer kurallara aykırı davranışlar."
+      rep-fraud:
+        title: "Dolandırıcılık ve yolsuzluk"
+        text: "Rüşvet, makyajlanmış faturalar, gizlenen çıkar çatışmaları ya da olması gereken yere gitmeyen para."
+      rep-privacy:
+        title: "Veri koruma ve güvenlik"
+        text: "Müşteri verilerine yetkisiz erişim, örtbas edilen güvenlik olayları ya da izin verilen süreden uzun saklanan veriler."
+      rep-safety:
+        title: "İş sağlığı ve güvenliği"
+        text: "Ofiste ya da evden çalışırken ortaya çıkan, bilinen ama yine de giderilmeyen tehlikeler."
+      rep-conduct:
+        title: "Ayrımcılık ve taciz"
+        text: "Haksız muamele, mobbing ya da taciz. Bu davranış iş arkadaşlarından, yöneticilerden ya da iş ortaklarından gelebilir."
+      rep-environment:
+        title: "Çevre"
+        text: "Şirketimizde ya da tedarik zincirimizde çevre kurallarına aykırı davranışlar."
+      speakup-faq:
+        title: "Etik bildirim hakkında sorular"
+        text: "Bir endişeyi dile getirmek isteyen herkesin yazmadan önce bilmesi gerekenler."
+      sufaq-anonymous:
+        title: "Gerçekten adımı vermeden bildirebilir miyim?"
+        text: "Evet. Yanıt adresi alanını boş bırakırsanız kim olduğunuzu bilmeyiz. Yalnız bu iş için açtığınız bir e-posta kutusu gibi anonim bir adres verirseniz, size yine de soru sorabiliriz."
+      sufaq-who:
+        title: "Bildirimimi kim okuyor?"
+        text: "Sır saklama yükümlülüğü olan ve şirketin hiçbir birimine bağlı olmayan dış bir etik sorumlusu okur. Bu kişi yalnız konunun çözümü için gereken bilgiyi aktarır."
+      sufaq-time:
+        title: "Ne zaman haber alırım?"
+        text: "Bildiriminizin ulaştığını yedi gün içinde onaylarız. Hangi önlemlerin alındığını, yasanın öngördüğü gibi üç ay içinde öğrenirsiniz."
+      sufaq-external:
+        title: "Doğrudan resmî bir makama başvurabilir miyim?"
+        text: "Elbette. Örneğin Almanya'da Federal Adalet Dairesinin dış bildirim birimine başvurabilirsiniz. Önce bize yazmak zorunda değilsiniz."
+      sufaq-wrong:
+        title: "Şüphem yanlış çıkarsa ne olur?"
+        text: "İyi niyetle bildirimde bulunan herkes korunur, şüphe doğrulanmasa bile. Yalnız bile bile yapılan yanlış bildirimler bu korumanın dışında kalır."

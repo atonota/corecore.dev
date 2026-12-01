@@ -484,7 +484,7 @@ textarea {
 }
 
 .mark-inner {
-  fill: var(--c-accent);
+  fill: var(--c-primary);
 }
 
 .wordmark {
@@ -785,18 +785,18 @@ html.js .site-nav:not([data-open]) {
 }
 
 .btn-primary {
-  background: var(--c-accent);
-  color: var(--c-on-accent);
+  background: var(--c-primary);
+  color: var(--c-on-primary);
 }
 
 .btn-primary:hover {
-  background: var(--c-accent-hover);
-  color: var(--c-on-accent);
+  background: var(--c-primary-hover);
+  color: var(--c-on-primary);
 }
 
 .btn-primary:active {
-  background: var(--c-accent-press);
-  color: var(--c-on-accent);
+  background: var(--c-primary-press);
+  color: var(--c-on-primary);
 }
 
 .btn-secondary {
@@ -1351,22 +1351,22 @@ picture {
 }
 
 .plan-featured .btn-secondary {
-  background: var(--c-accent);
-  color: var(--c-on-accent);
+  background: var(--c-primary);
+  color: var(--c-on-primary);
 }
 
 .plan-flag {
   justify-self: start;
   padding: var(--sp-1) var(--sp-3);
   border-radius: var(--r-pill);
-  background: var(--c-accent);
-  color: var(--c-on-accent);
+  background: var(--c-primary);
+  color: var(--c-on-primary);
   font-size: var(--fs-small);
   font-weight: var(--fw-strong);
 }
 
 .plan-featured .plan-flag {
-  color: var(--c-on-accent);
+  color: var(--c-on-primary);
 }
 
 .plan-price {
@@ -1967,7 +1967,7 @@ tbody tr:last-child > * {
 }
 
 .field [aria-invalid="true"]:not([type="radio"], [type="checkbox"]) {
-  border-color: var(--c-accent);
+  border-color: var(--c-danger);
   border-width: var(--focus-bar);
 }
 
@@ -2000,7 +2000,7 @@ tbody tr:last-child > * {
 }
 
 .field-error {
-  color: var(--c-accent);
+  color: var(--c-danger);
   font-weight: var(--fw-strong);
 }
 

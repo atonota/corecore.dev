@@ -5,13 +5,15 @@ image: head-responsibility
 demo: true
 sections:
   - id: areas
-    type: features
+    type: iconlist
     demo: true
     items:
       - { id: area-open, icon: code }
       - { id: area-access, icon: users }
-      - { id: area-climate, icon: globe }
-      - { id: area-education, icon: spark }
+      - { id: area-climate, icon: leaf }
+      - { id: area-education, icon: book }
+      - { id: area-privacy, icon: lock }
+      - { id: area-community, icon: handshake }
   - id: figures
     type: stats
     demo: true
@@ -20,7 +22,9 @@ sections:
       - { id: fig-renewable, value: 100, unit: percent }
       - { id: fig-hours, value: 640 }
       - { id: fig-students, value: 85 }
-  - { id: report, type: prose, demo: true }
+      - { id: fig-audits, value: 12 }
+  - { id: pledge, type: pullquote, demo: true }
+  - { id: report, type: prose, demo: true, band: true }
 translations:
   de-DE:
     status: published
@@ -29,6 +33,7 @@ translations:
     texts:
       areas:
         title: "Wo wir Verantwortung tragen"
+        text: "Sechs Felder, in denen wir uns messen lassen. Für jedes gibt es ein Ziel und einen Menschen, der dafür geradesteht."
       area-open:
         title: "Offenes Wissen"
         text: "Unser Code und unsere Entscheidungen liegen offen. Wer möchte, baut darauf auf, statt bei null zu beginnen."
@@ -52,13 +57,26 @@ translations:
       report:
         title: "Der jährliche Bericht"
         md: "Einmal im Jahr legen wir Rechenschaft ab. Der Verantwortungsbericht nennt Ziele, Maßnahmen und Ergebnisse, auch dort, wo wir hinter unseren Vorsätzen zurückgeblieben sind."
+      area-privacy:
+        title: "Datensparsamkeit"
+        text: "Was wir nicht erheben, kann niemand verlieren. Unsere Websites kommen ohne Cookies und Analysewerkzeuge aus, und die Plattform bringt Werkzeuge für Löschfristen gleich mit."
+      area-community:
+        title: "Gemeinschaft"
+        text: "Wir beantworten Fragen im Frappe-Forum, melden Fehler, die wir finden, und schicken Korrekturen zurück an die Projekte, auf denen wir stehen."
+      fig-audits:
+        title: "Barrierefreiheitsprüfungen eigener Oberflächen"
+      pledge:
+        title: "Unser Versprechen"
+        quote: "Wir messen uns nicht an dem, was wir ankündigen, sondern an dem, was jeder im Code, im Bericht und auf dem Bildschirm selbst nachprüfen kann."
+        cite: "Aus dem Verantwortungsbericht des vergangenen Jahres"
   en-GB:
     status: published
     title: "Responsibility on the record"
     summary: "Responsibility shows itself not in a mission statement but in daily work: in code that anyone can read, in interfaces that shut nobody out, and in servers that run on renewable electricity."
     texts:
       areas:
-        title: "Where we take responsibility"
+        title: "Where we carry responsibility"
+        text: "Six fields in which we ask to be measured. Each has a target and a person who answers for it."
       area-open:
         title: "Open knowledge"
         text: "Our code and our decisions are out in the open. Anyone who wishes can build on them instead of starting from scratch."
@@ -82,6 +100,18 @@ translations:
       report:
         title: "The annual report"
         md: "Once a year we give an account of ourselves. The responsibility report sets out goals, measures and results, including where we fell short of our own intentions."
+      area-privacy:
+        title: "Data minimisation"
+        text: "What we never collect, nobody can lose. Our websites run without cookies or analytics tools, and the platform comes with tools for retention periods built in."
+      area-community:
+        title: "Community"
+        text: "We answer questions in the Frappe forum, report the bugs we find and send fixes back to the projects we stand on."
+      fig-audits:
+        title: "accessibility audits of our own interfaces"
+      pledge:
+        title: "Our promise"
+        quote: "We do not measure ourselves by what we announce, but by what anyone can check for themselves, in the code, in the report and on the screen."
+        cite: "From last year's responsibility report"
   tr-TR:
     status: published
     title: "Okuyup denetleyebileceğiniz sorumluluk"
@@ -89,6 +119,7 @@ translations:
     texts:
       areas:
         title: "Sorumluluk taşıdığımız alanlar"
+        text: "Kendimizi ölçtürdüğümüz altı alan. Her birinin bir hedefi ve hesabını veren bir insanı var."
       area-open:
         title: "Açık bilgi"
         text: "Kodumuz da kararlarımız da herkesin gözü önünde duruyor. Dileyen, sıfırdan başlamak yerine bunların üzerine inşa eder."
@@ -112,3 +143,15 @@ translations:
       report:
         title: "Yıllık rapor"
         md: "Yılda bir kez hesap veririz. Sorumluluk raporumuz hedefleri, önlemleri ve sonuçları ortaya koyar. Kendi niyetlerimizin gerisinde kaldığımız yerleri de saklamaz."
+      area-privacy:
+        title: "Veri tutumluluğu"
+        text: "Hiç toplamadığımız veriyi kimse kaybedemez. Sitelerimiz çerez ve analiz aracı olmadan çalışır. Platform da saklama süreleri için gereken araçları baştan getirir."
+      area-community:
+        title: "Topluluk"
+        text: "Frappe forumunda soruları yanıtlar, bulduğumuz hataları bildirir ve üzerinde durduğumuz projelere düzeltmelerimizi geri göndeririz."
+      fig-audits:
+        title: "kendi arayüzlerimizde erişilebilirlik denetimi"
+      pledge:
+        title: "Sözümüz"
+        quote: "Kendimizi duyurduklarımızla değil, herkesin kodda, raporda ve ekranda kendi gözüyle doğrulayabildikleriyle ölçeriz."
+        cite: "Geçen yılın sorumluluk raporundan"

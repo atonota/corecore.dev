@@ -4,8 +4,39 @@ owner: site-team
 image: head-products
 sections:
   - { id: list, type: collection, source: products, count: true }
+  - id: compare
+    type: compare
+    band: true
+    columns: [sdk, panel, ai-assistant, cloud]
+    highlight: sdk
+    rows:
+      - { id: row-tenancy, values: [partial, no, no, { text: cell-planned }] }
+      - { id: row-signin, values: [partial, partial, no, { text: cell-planned }] }
+      - { id: row-permissions, values: [yes, partial, { text: cell-inherits }, { text: cell-planned }] }
+      - { id: row-metadata, values: [no, partial, no, { text: cell-planned }] }
+      - { id: row-ai, values: [yes, partial, yes, { text: cell-planned }] }
+      - { id: row-ailog, values: [partial, no, partial, { text: cell-planned }] }
+      - { id: row-privacy, values: [partial, no, no, { text: cell-planned }] }
+      - { id: row-reports, values: [no, { text: cell-planned }, no, { text: cell-planned }] }
+      - { id: row-mit, values: [yes, yes, yes, no] }
+      - { id: row-managed, values: [no, no, no, { text: cell-planned }] }
+  - id: path
+    type: steps
+    items:
+      - { id: path-model }
+      - { id: path-tenant }
+      - { id: path-signin }
+      - { id: path-stages }
   - { id: legend, type: legend, band: true }
-  - { id: cta, type: cta, target: contact, intent: sales }
+  - id: faq
+    type: faq
+    items:
+      - { id: faq-start }
+      - { id: faq-together }
+      - { id: faq-status }
+      - { id: faq-cloud }
+      - { id: faq-provider }
+  - { id: cta, type: cta, target: contact, intent: sales, band: true }
 translations:
   de-DE:
     status: published
@@ -14,9 +45,77 @@ translations:
     texts:
       list:
         title: Alle Produkte
+      compare:
+        title: Die vier Bausteine im Vergleich
+        text: Wer was mitbringt, auf einen Blick. Die Angaben folgen dem Entwicklungsstand der Anforderungsliste, nicht unseren Wünschen.
+        caption: Vergleich der Funktionen von SDK, Headless Panel, KI-Assistent und Cloud
+      sdk:
+        title: SDK
+      panel:
+        title: Headless Panel
+      ai-assistant:
+        title: KI-Assistent
+      cloud:
+        title: Cloud
+      cell-planned:
+        title: Geplant
+      cell-inherits:
+        title: Erbt die Rechte der Person
+      row-tenancy:
+        title: Eigene Site und Datenbank je Mandant
+      row-signin:
+        title: Anmeldung über OIDC mit {{idp}}
+      row-permissions:
+        title: Rechte bis auf Datensatz und Feld
+      row-metadata:
+        title: Oberfläche aus Metadaten
+      row-ai:
+        title: KI-Aktionen erst nach Freigabe
+      row-ailog:
+        title: Protokoll jeder KI-Aktion
+      row-privacy:
+        title: Aufbewahrung und Löschung nach KVKK und DSGVO
+      row-reports:
+        title: Berichte, Dashboards und Druckansichten
+      row-mit:
+        title: Quellcode unter MIT-Lizenz
+      row-managed:
+        title: Verwalteter Betrieb mit täglichen Sicherungen
+      path:
+        title: Vom ersten Commit bis zum Betrieb
+        text: Der Weg einer Anwendung auf {{product}} hat vier Stationen. Keine davon verlangt, dass Sie das Fundament neu erfinden.
+      path-model:
+        title: Modellieren
+        text: Sie beschreiben Ihre Fachwelt als DocTypes, mit Feldern, Regeln und Berechtigungen. Daraus entstehen Datenbank und API.
+      path-tenant:
+        title: Mandanten anlegen
+        text: Press legt für jeden Kunden eine eigene Frappe-Site mit eigener Datenbank an und verwaltet Tarife und Rechnungen.
+      path-signin:
+        title: Anmeldung anschließen
+        text: "{{idp}} meldet die Menschen über OIDC an. Ein anderer OIDC-Anbieter kann seinen Platz einnehmen."
+      path-stages:
+        title: Stufe für Stufe ausrollen
+        text: Jede Änderung wandert durch die Umgebungen alpha, beta und rc, bevor sie die Produktion erreicht.
       legend:
         title: Was bedeuten die Statusangaben?
         text: Die Angaben stammen aus der Anforderungsliste der Richtlinien-Website. Dort werden sie gepflegt, hier werden sie nur gezeigt.
+      faq:
+        title: Fragen zu den Produkten
+      faq-start:
+        title: Womit fange ich an?
+        text: Mit dem SDK. Es trägt Mandanten, Anmeldung, Berechtigungen und KI mit Freigabe. Panel, Assistent und Cloud setzen darauf auf.
+      faq-together:
+        title: Muss ich alle vier Produkte nutzen?
+        text: Nein. Das Panel spricht nur über die API mit dem Backend und lässt sich durch eine eigene Oberfläche ersetzen. Die Cloud ist ein Angebot, kein Muss.
+      faq-status:
+        title: Was heißt „In Entwicklung“ genau?
+        text: Für einen Teil der Arbeit gibt es zusammengeführten und getesteten Code, für einen anderen noch nicht. Jede Fähigkeit auf den Produktseiten trägt ihren eigenen Status.
+      faq-cloud:
+        title: Wann gibt es die Cloud?
+        text: "{{product}} Cloud ist geplant und folgt, wenn Plattformkern und Abrechnung stehen. Die Reihenfolge ergibt sich aus diesen Abhängigkeiten, nicht aus einem Kalender."
+      faq-provider:
+        title: Kann ich einen anderen Identitätsanbieter nutzen?
+        text: Ja. {{idp}} ist voreingestellt, doch jeder Anbieter, der OIDC beherrscht, kann an seine Stelle treten.
       cta:
         title: Welches Produkt passt zu Ihnen?
         md: Erzählen Sie uns von Ihrem Vorhaben, und wir helfen Ihnen bei der Auswahl. Schreiben Sie uns über die Kontaktseite.
@@ -27,9 +126,77 @@ translations:
     texts:
       list:
         title: All products
+      compare:
+        title: The four building blocks side by side
+        text: Who brings what, at a glance. The entries follow the state of the requirements list, not our wishes.
+        caption: Comparison of the capabilities of the SDK, the headless panel, the AI assistant and the cloud
+      sdk:
+        title: SDK
+      panel:
+        title: Headless panel
+      ai-assistant:
+        title: AI assistant
+      cloud:
+        title: Cloud
+      cell-planned:
+        title: Planned
+      cell-inherits:
+        title: Inherits the person's rights
+      row-tenancy:
+        title: Own site and database per tenant
+      row-signin:
+        title: Sign-in over OIDC with {{idp}}
+      row-permissions:
+        title: Rights down to record and field
+      row-metadata:
+        title: Interface built from metadata
+      row-ai:
+        title: AI actions only after approval
+      row-ailog:
+        title: A log of every AI action
+      row-privacy:
+        title: Retention and deletion under KVKK and GDPR
+      row-reports:
+        title: Reports, dashboards and print views
+      row-mit:
+        title: Source code under the MIT licence
+      row-managed:
+        title: Managed operation with daily backups
+      path:
+        title: From first commit to production
+        text: An application on {{product}} travels through four stations. None of them asks you to reinvent the foundation.
+      path-model:
+        title: Model
+        text: You describe your domain as DocTypes, with fields, rules and permissions. The database and the API grow from them.
+      path-tenant:
+        title: Create tenants
+        text: Press gives every customer its own Frappe site with its own database and manages plans and invoices.
+      path-signin:
+        title: Connect sign-in
+        text: "{{idp}} signs people in over OIDC. Another OIDC provider can take its place."
+      path-stages:
+        title: Roll out stage by stage
+        text: Every change travels through the alpha, beta and rc environments before it reaches production.
       legend:
         title: What do the statuses mean?
         text: The statuses come from the requirements list on the guideline site. They are maintained there and simply shown here.
+      faq:
+        title: Questions about the products
+      faq-start:
+        title: Where do I start?
+        text: With the SDK. It carries tenants, sign-in, permissions and AI with approval. The panel, the assistant and the cloud build on top of it.
+      faq-together:
+        title: Do I have to use all four products?
+        text: No. The panel talks to the back end through the API alone and can be replaced by an interface of your own. The cloud is an offer, not an obligation.
+      faq-status:
+        title: What exactly does "In development" mean?
+        text: Part of the work exists as merged and tested code, part of it does not yet. Every capability on the product pages carries its own status.
+      faq-cloud:
+        title: When will the cloud be available?
+        text: "{{product}} Cloud is planned and follows once the platform core and billing are in place. The order comes from these dependencies, not from a calendar."
+      faq-provider:
+        title: Can I use a different identity provider?
+        text: Yes. {{idp}} is the default, but any provider that speaks OIDC can take its place.
       cta:
         title: Which product suits you?
         md: Tell us about your plans, and we will help you choose. Write to us through the contact page.
@@ -40,9 +207,77 @@ translations:
     texts:
       list:
         title: Bütün ürünler
+      compare:
+        title: Dört yapı taşı yan yana
+        text: Hangi ürünün neyi getirdiğini tek bakışta görün. Bilgiler isteklerimizi değil, gereksinim listesindeki gerçek durumu yansıtır.
+        caption: SDK, headless panel, AI asistanı ve bulut yeteneklerinin karşılaştırması
+      sdk:
+        title: SDK
+      panel:
+        title: Headless panel
+      ai-assistant:
+        title: AI asistanı
+      cloud:
+        title: Bulut
+      cell-planned:
+        title: Planlandı
+      cell-inherits:
+        title: Kişinin yetkilerini devralır
+      row-tenancy:
+        title: Her kiracıya ayrı site ve veritabanı
+      row-signin:
+        title: "{{idp}} ile OIDC üzerinden giriş"
+      row-permissions:
+        title: Kayıt ve alan düzeyinde yetki
+      row-metadata:
+        title: Üst veriden kurulan arayüz
+      row-ai:
+        title: AI eylemleri yalnızca onaydan sonra
+      row-ailog:
+        title: Her AI eyleminin kaydı
+      row-privacy:
+        title: KVKK ve GDPR'a uygun saklama ve silme
+      row-reports:
+        title: Raporlar, panolar ve yazdırma görünümleri
+      row-mit:
+        title: MIT lisanslı kaynak kod
+      row-managed:
+        title: Günlük yedekli yönetilen işletim
+      path:
+        title: İlk commit'ten canlı işletime
+        text: "{{product}} üzerindeki bir uygulama dört duraktan geçer. Bu durakların hiçbiri sizden temeli yeniden icat etmenizi istemez."
+      path-model:
+        title: Modelleyin
+        text: İş dünyanızı alanları, kuralları ve yetkileriyle DocType olarak tarif edersiniz. Veritabanı ve API bu tariften doğar.
+      path-tenant:
+        title: Kiracıları açın
+        text: Press her müşteriye kendi veritabanıyla ayrı bir Frappe sitesi açar. Planları ve faturaları da Press yönetir.
+      path-signin:
+        title: Girişi bağlayın
+        text: "{{idp}} kişileri OIDC üzerinden içeri alır. Dilerseniz başka bir OIDC sağlayıcısı onun yerini alır."
+      path-stages:
+        title: Aşama aşama yayına alın
+        text: Her değişiklik canlı ortama varmadan önce alpha, beta ve rc ortamlarından geçer.
       legend:
         title: Durum etiketleri ne anlama gelir?
         text: Etiketlerin kaynağı, yönerge sitesindeki gereksinim listesidir. Durumlar orada güncellenir, bu sayfa yalnızca onların aynasını tutar.
+      faq:
+        title: Ürünlerle ilgili sorular
+      faq-start:
+        title: İşe nereden başlamalıyım?
+        text: SDK ile başlayın. Kiracıları, girişi, yetkileri ve onaylı AI'ı SDK taşır. Panel, asistan ve bulut bu temelin üzerine oturur.
+      faq-together:
+        title: Dört ürünü birden kullanmak zorunda mıyım?
+        text: Hayır. Panel arka uçla yalnızca API üzerinden konuşur, isterseniz yerine kendi arayüzünüzü koyabilirsiniz. Bulut ise bir seçenektir, zorunluluk değildir.
+      faq-status:
+        title: "“Geliştiriliyor” tam olarak ne demek?"
+        text: İşin bir bölümü birleştirilmiş ve sınanmış kod olarak hazırdır, bir bölümü ise henüz yoldadır. Ürün sayfalarındaki her yetenek kendi durumunu taşır.
+      faq-cloud:
+        title: Bulut ne zaman gelecek?
+        text: "{{product}} Cloud planlandı. Platform çekirdeği ve faturalama yerine oturunca sıra ona gelir. Sırayı takvim değil, bu bağımlılıklar belirler."
+      faq-provider:
+        title: Başka bir kimlik sağlayıcısı kullanabilir miyim?
+        text: Evet. Varsayılan sağlayıcı {{idp}}, ama OIDC konuşan her sağlayıcı onun yerini alabilir.
       cta:
         title: Size hangi ürün uyar?
         md: Bize planınızdan söz edin, seçimi birlikte yapalım. İletişim sayfasından yazmanız yeterli.

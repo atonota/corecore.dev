@@ -5,12 +5,28 @@ image: head-customers
 demo: true
 sections:
   - { id: list, type: collection, source: customer_stories, count: true }
+  - id: impact
+    type: stats
+    demo: true
+    band: true
+    items:
+      - { id: imp-people, value: 2600, suffix: "+" }
+      - { id: imp-tenants, value: 46 }
+      - { id: imp-queries, value: 70, unit: percent }
+      - { id: imp-countries, value: 3 }
+  - id: highlight
+    type: quote
+    demo: true
+    person: Imogen Ashford
+    company: Brightwell Analytics Ltd.
+    photo: portrait-imogen-ashford
   - id: logos
     type: logos
     demo: true
     band: true
     items: [Nordlicht Logistik, Atlas Ölçüm, Brightwell Analytics, Kestrel Health, Lindenberg Bau, Marmara Lojistik]
-  - { id: cta, type: cta, target: contact, intent: demo }
+  - { id: lesson, type: pullquote, demo: true }
+  - { id: cta, type: cta, target: contact, intent: demo, band: true }
 translations:
   de-DE:
     status: published
@@ -19,8 +35,27 @@ translations:
     texts:
       list:
         title: "Alle Geschichten"
+      impact:
+        title: "Was die Pilotteams gemeinsam erreicht haben"
+        text: "Zusammengerechnet über alle drei Geschichten, Stand Ende November."
+      imp-people:
+        title: "Menschen arbeiten täglich auf {{product}}"
+      imp-tenants:
+        title: "Mandanten mit eigener Datenbank"
+      imp-queries:
+        title: "weniger Rückfragen bei der Personalabteilung"
+      imp-countries:
+        title: "Länder, ein gemeinsames Fundament"
+      highlight:
+        title: "Die Stimme hinter einer Geschichte"
+        quote: "Ich habe in meinem Berufsleben viele Identitätsprojekte begleitet, die Monate verschlungen haben. Hier war es ein Nachmittag, und am nächsten Morgen hat niemand mehr darüber gesprochen. Das ist das schönste Lob, das Infrastruktur bekommen kann."
+        role: "Leiterin Plattformentwicklung"
       logos:
         title: "Teams, die schon mit {{product}} planen"
+      lesson:
+        title: "Was alle drei Geschichten verbindet"
+        quote: "Keines der drei Teams hat neue Mauern hochgezogen. Alle haben auf ein Fundament gebaut, das schon stand, und ihre Zeit dem gewidmet, was nur sie können."
+        cite: "Aus der Auswertung der Pilotprojekte"
       cta:
         title: "Wird Ihre Geschichte die nächste?"
         md: "In einer Vorführung zeigen wir Ihnen, wie {{product}} zu Ihrem Vorhaben passt. Bringen Sie Ihre Fragen mit. Wir nehmen uns die Zeit."
@@ -32,8 +67,27 @@ translations:
     texts:
       list:
         title: "All stories"
+      impact:
+        title: "What the pilot teams achieved together"
+        text: "Added up across all three stories, as at the end of November."
+      imp-people:
+        title: "people work on {{product}} every day"
+      imp-tenants:
+        title: "tenants, each with its own database"
+      imp-queries:
+        title: "fewer follow-up questions for HR"
+      imp-countries:
+        title: "countries, one shared foundation"
+      highlight:
+        title: "The voice behind a story"
+        quote: "I have seen many identity projects in my career swallow months. Here it took an afternoon, and by the next morning nobody was talking about it any more. That is the finest praise infrastructure can receive."
+        role: "Head of Platform Engineering"
       logos:
         title: "Teams already planning with {{product}}"
+      lesson:
+        title: "What all three stories share"
+        quote: "None of the three teams raised new walls. Each of them built on a foundation that was already standing and spent its time on what only it could do."
+        cite: "From the review of the pilot projects"
       cta:
         title: "Will yours be the next story?"
         md: "In a demonstration we show you how {{product}} fits your plans. Bring your questions. We will make the time."
@@ -45,8 +99,27 @@ translations:
     texts:
       list:
         title: "Bütün hikâyeler"
+      impact:
+        title: "Pilot ekiplerin birlikte vardığı yer"
+        text: "Üç hikâyenin toplamı, kasım sonu itibarıyla."
+      imp-people:
+        title: "kişi her gün {{product}} üzerinde çalışıyor"
+      imp-tenants:
+        title: "kiracı, her biri kendi veritabanıyla"
+      imp-queries:
+        title: "insan kaynaklarına daha az soru"
+      imp-countries:
+        title: "ülke, tek ve ortak bir temel"
+      highlight:
+        title: "Bir hikâyenin ardındaki ses"
+        quote: "Meslek hayatımda aylarca süren pek çok kimlik projesine tanık oldum. Burada iş bir öğleden sonra sürdü ve ertesi sabah kimse ondan söz etmiyordu bile. Bir altyapının alabileceği en güzel övgü budur."
+        role: "Platform Geliştirme Müdürü"
       logos:
         title: "Şimdiden {{product}} ile plan yapan ekipler"
+      lesson:
+        title: "Üç hikâyeyi birbirine bağlayan şey"
+        quote: "Üç ekibin hiçbiri yeni duvarlar örmedi. Hepsi zaten ayakta duran bir temelin üzerine kurdu ve zamanını yalnızca kendisinin yapabileceği işe ayırdı."
+        cite: "Pilot projelerin değerlendirmesinden"
       cta:
         title: "Sıradaki hikâye sizin mi olacak?"
         md: "Bir tanıtım gösteriminde {{product}} ürününün planlarınıza nasıl oturduğunu birlikte görelim. Sorularınızı da getirin. Acele etmeden hepsini konuşalım."

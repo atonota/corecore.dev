@@ -14,6 +14,7 @@ translations:
     slug: handel-und-e-commerce
     title: "Handel und E-Commerce"
     summary: "Kundenbeziehungen und Onlineshop auf einem gemeinsamen Fundament. CRM und Webshop sind für Phase P5 geplant."
+    outcome: "Neue Filiale an einem Tag angebunden statt in zwei Wochen"
     blocks:
       audience:
         md: |
@@ -31,6 +32,7 @@ translations:
     slug: retail-and-e-commerce
     title: "Retail and e-commerce"
     summary: "Customer relationships and an online shop on one shared foundation. CRM and Webshop are planned for phase P5."
+    outcome: "A new branch connected in a day, not a fortnight"
     blocks:
       audience:
         md: |
@@ -48,6 +50,7 @@ translations:
     slug: perakende-ve-e-ticaret
     title: "Perakende ve e-ticaret"
     summary: "Müşteri ilişkileri ve çevrim içi mağaza, ortak tek bir temel üzerinde. CRM ve Webshop, P5 fazı için planlandı."
+    outcome: "Yeni mağaza iki haftada değil, tek günde bağlanır"
     blocks:
       audience:
         md: |

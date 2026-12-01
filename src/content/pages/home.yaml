@@ -9,7 +9,32 @@ sections:
     demo: true
     items: [Nordlicht Logistik, Atlas Ölçüm, Brightwell Analytics, Kestrel Health, Lindenberg Bau, Marmara Lojistik]
   - { id: status, type: notice }
+  - id: audience
+    type: iconlist
+    band: true
+    items:
+      - { id: aud-founders, icon: spark }
+      - { id: aud-isv, icon: building }
+      - { id: aud-platform, icon: server }
+      - { id: aud-agencies, icon: handshake }
   - { id: products, type: collection, source: products }
+  - id: how
+    type: tabs
+    band: true
+    items:
+      - { id: how-model, icon: code }
+      - { id: how-tenants, icon: layers }
+      - { id: how-signin, icon: lock }
+      - { id: how-panel, icon: compass }
+  - id: why
+    type: bento
+    items:
+      - { id: why-open, icon: code, size: wide, photo: product-sdk }
+      - { id: why-headless, icon: layers }
+      - { id: why-tenants, icon: building }
+      - { id: why-ai, icon: spark }
+      - { id: why-signin, icon: lock }
+      - { id: why-kvkk, icon: shield, size: wide }
   - id: stats
     type: stats
     demo: true
@@ -19,27 +44,44 @@ sections:
       - { id: stat-uptime, value: 99.95, unit: percent }
       - { id: stat-faster, value: 40, unit: percent }
       - { id: stat-languages, value: 3 }
-  - id: why
-    type: features
-    items:
-      - { id: why-open, icon: code }
-      - { id: why-headless, icon: layers }
-      - { id: why-tenants, icon: building }
-      - { id: why-ai, icon: spark }
-      - { id: why-signin, icon: lock }
-      - { id: why-kvkk, icon: shield }
-  - { id: solutions, type: collection, source: solutions, band: true }
   - { id: arch, type: diagram, diagram: arch }
+  - { id: solutions, type: collection, source: solutions, band: true }
+  - id: pricing
+    type: pricing
+    demo: true
+    product: cloud
+    items:
+      - { id: home-plan-trial, plan: Deneme, price: 0 }
+      - { id: home-plan-start, plan: Başlangıç, price: 49 }
+      - { id: home-plan-growth, plan: Büyüme, price: 149, featured: true }
+      - { id: home-plan-enterprise, plan: Kurumsal, price: null }
+  - id: highlight
+    type: quote
+    demo: true
+    band: true
+    person: Kerem Aksoy
+    company: Atlas Ölçüm A.Ş.
+    photo: portrait-kerem-aksoy
+  - { id: stories, type: collection, source: customer_stories, limit: 3 }
   - id: quotes
     type: testimonials
     demo: true
     band: true
     items:
       - { id: quote-1, person: Johanna Brandt, company: Nordlicht Logistik GmbH, photo: portrait-johanna-brandt }
-      - { id: quote-2, person: Kerem Aksoy, company: Atlas Ölçüm A.Ş., photo: portrait-kerem-aksoy }
       - { id: quote-3, person: Imogen Ashford, company: Brightwell Analytics Ltd., photo: portrait-imogen-ashford }
-  - { id: stories, type: collection, source: customer_stories, limit: 3 }
-  - { id: news, type: collection, source: news, limit: 3, band: true }
+  - { id: news, type: collection, source: news, limit: 3 }
+  - id: faq
+    type: faq
+    demo: true
+    band: true
+    items:
+      - { id: faq-licence }
+      - { id: faq-hosting }
+      - { id: faq-data }
+      - { id: faq-migration }
+      - { id: faq-support }
+      - { id: faq-price }
   - id: links
     type: cards
     items:
@@ -65,9 +107,53 @@ translations:
         title: Stand der Entwicklung
         notice_title: In Entwicklung, noch nicht live
         md: "{{product}} ist noch nicht live. Registrierung, Bezahlung und Kundenarbeitsbereiche gibt es noch nicht. Jede Funktion auf dieser Website zeigt ihren aktuellen Status."
+      audience:
+        title: Für wen wir das Fundament gießen
+        text: Vier Arten von Teams kennen das Gefühl, jedes Mal wieder beim Keller anzufangen. Für sie ist {{product}} gemacht.
+      aud-founders:
+        title: SaaS-Gründerinnen und -Gründer
+        text: Sie haben eine Idee, die einen Markt verändern kann, und keine Zeit für Anmeldemasken. Ihr erstes Quartal gehört dem Produkt, nicht der Infrastruktur.
+      aud-isv:
+        title: Softwarehäuser auf dem Weg zur Mandantenfähigkeit
+        text: Ihre Software läuft heute bei jedem Kunden als eigene Installation. Morgen soll sie als Dienst laufen, ohne dass ein Kunde die Daten eines anderen je zu Gesicht bekommt.
+      aud-platform:
+        title: Interne Plattformteams
+        text: Sie bauen Fachanwendungen für die eigenen Abteilungen und wollen dafür ein gemeinsames Fundament, das Revision, Datenschutz und Betrieb gleichermaßen besteht.
+      aud-agencies:
+        title: Agenturen und Integratoren
+        text: Sie liefern Anwendungen für viele Auftraggeber. Mit {{product}} beginnt jedes Projekt auf festem Grund statt auf der grünen Wiese.
       products:
         title: Produkte
         text: Vom Werkzeugkasten bis zum Betrieb in der Cloud. Jede Karte verrät, wie weit das Produkt gediehen ist.
+      how:
+        title: So funktioniert es
+        text: Vier Handgriffe, und aus einem Datenmodell wird ein Dienst, den viele Kunden zugleich nutzen. Wählen Sie einen Schritt.
+      how-model:
+        title: Datenmodell entwerfen
+        md: |
+          Alles beginnt mit DocTypes, den Bauplänen von Frappe. Ein DocType beschreibt ein Ding Ihrer Fachwelt, etwa einen Urlaubsantrag oder ein Messgerät, mit seinen Feldern, Regeln und Berechtigungen.
+
+          Sie schreiben keine Tabellen von Hand und keine Formulare. Das Modell ist die eine Quelle, aus der Datenbank, API und Oberfläche entstehen.
+      how-tenants:
+        title: Mandanten anlegen
+        md: |
+          Press, der Verwalter von Frappe, legt für jeden Kunden eine eigene Site mit eigener Datenbank an. Tarife und Rechnungen verwaltet Press gleich mit.
+
+          Die gemeinsame App `platform_core` trägt Identität, Berechtigungen und Menüs auf jede Site. So bleibt jeder Mandant für sich und doch Teil eines Ganzen.
+      how-signin:
+        title: Anmeldung verbinden
+        md: |
+          Die Anmeldung kommt über OIDC, den offenen Standard, mit dem Anwendungen eine Identität prüfen. Voreingestellt ist {{idp}}, unser Identitätsprodukt auf Basis von Keycloak.
+
+          Hat Ihr Kunde schon einen eigenen Identitätsdienst, tritt dieser an die Stelle von {{idp}}. Am Code Ihrer Anwendung ändert sich dabei nichts.
+      how-panel:
+        title: Oberfläche entstehen lassen
+        md: |
+          Das Headless Panel liest die DocType-Definitionen über die API und baut daraus Listen, Formulare, Berichte und Druckansichten. Eine eigene Oberfläche müssen Sie dafür nicht zeichnen.
+
+          - Neue Felder erscheinen, sobald das Modell sie kennt.
+          - Der KI-Assistent schlägt Aktionen vor, ein Mensch gibt sie frei.
+          - Jede Ansicht spricht Deutsch, Englisch und Türkisch.
       stats:
         title: "{{product}} in Zahlen"
         text: Was der Pilotbetrieb bisher zeigt.
@@ -119,9 +205,6 @@ translations:
       quote-1:
         quote: Früher wanderte jeder Urlaubsantrag als Zettel durch das halbe Haus. In drei Wochen haben wir auf {{app}} umgestellt, und seitdem laufen die Freigaben ohne Papier und ohne Rückfragen.
         role: Leiterin Personal
-      quote-2:
-        quote: Unsere Auftraggeber im Messwesen fragen immer zuerst, wo ihre Daten liegen. Seit jeder Kunde seine eigene Datenbank hat, genügt als Antwort ein einziger Satz.
-        role: Technischer Leiter
       quote-3:
         quote: Wir hatten mit Wochen gerechnet. Unser bestehender Identitätsdienst war an einem Nachmittag angebunden, denn OIDC ist ein Standard und kein Versprechen.
         role: Leiterin Plattformentwicklung
@@ -146,6 +229,47 @@ translations:
       link-guideline:
         title: Richtlinien-Website
         text: Jede Anforderung und jede Entscheidung des Projekts, sorgfältig festgehalten. Nur auf Türkisch verfügbar.
+      pricing:
+        title: Was es kostet
+        text: Der Code ist frei. Wer den Betrieb lieber uns überlässt, zahlt für {{product}} Cloud einen festen Betrag pro Mandant und Monat. Der Dienst ist geplant, die Preise sind vorläufig.
+        button: Tarif anfragen
+      home-plan-trial:
+        text: Vierzehn Tage lang alles ausprobieren, ohne Kreditkarte.
+        features: [1 Mandant, 5 Personen, Community-Support]
+      home-plan-start:
+        text: Für kleine Teams, die mit einer ersten Anwendung starten.
+        features: [1 Mandant, 25 Personen, Tägliche Sicherungen, Standard-Support]
+      home-plan-growth:
+        text: Für Teams, deren Anwendungen schneller wachsen als ihre Geduld.
+        features: [Bis zu 5 Mandanten, 250 Personen, KI-Assistent, Standard-Support]
+      home-plan-enterprise:
+        text: Für Organisationen mit eigenen Regeln, eigener Prüfung und eigenem Takt.
+        features: [Unbegrenzte Mandanten, Eigener Identitätsanbieter, Premium-Support, Auftragsverarbeitungsvertrag]
+      highlight:
+        title: Stimme aus dem Pilotbetrieb
+        quote: Wir haben zwölf Jahre lang für jeden Kunden eine eigene Installation gepflegt. Mit {{product}} pflegen wir ein einziges Fundament, und jeder Kunde wohnt trotzdem hinter seiner eigenen Tür.
+        role: Technischer Leiter
+      faq:
+        title: Häufige Fragen
+        text: Was Teams uns vor der ersten Zeile Code am häufigsten fragen.
+      faq-licence:
+        title: Unter welcher Lizenz steht {{product}}?
+        text: Der eigene Code von {{product}} steht unter der MIT-Lizenz. Sie dürfen ihn lesen, ändern, in eigene Produkte einbauen und weitergeben. Frappe steht unter MIT, ERPNext und {{app}} unter GPL-3.0, Press unter AGPL-3.0.
+      faq-hosting:
+        title: Muss ich die Cloud nutzen?
+        text: Nein. Sie können {{product}} auf eigenen Servern betreiben. {{product}} Cloud ist ein zusätzliches Angebot für alle, die den Betrieb abgeben möchten.
+      faq-data:
+        title: Wo liegen die Daten?
+        text: In der Cloud auf Servern von Hetzner in Deutschland und Finnland. Jeder Mandant hat eine eigene Datenbank. Bei eigenem Betrieb entscheiden Sie selbst über den Standort.
+      faq-migration:
+        title: Können wir eine bestehende Anwendung übernehmen?
+        text: Ja, Schritt für Schritt. Wir bilden Ihre Daten als DocTypes ab, übernehmen Stammdaten über den Datenimport und schalten Bereich für Bereich um, ohne einen großen Stichtag.
+      faq-support:
+        title: Welche Unterstützung bekommen wir?
+        text: Fragen und Fehler landen öffentlich in den GitHub-Issues. Für feste Antwortzeiten, Einführung und Betrieb gibt es unsere Dienstleistungen mit Euro-Festpreisen.
+      faq-price:
+        title: Was kostet {{product}}?
+        text: Das SDK kostet nichts. Für {{product}} Cloud planen wir Tarife ab 49 Euro pro Mandant und Monat zuzüglich Umsatzsteuer. Die Preise sind vorläufig, weil der Dienst noch nicht live ist.
       cta:
         title: Was möchten Sie darauf bauen?
         md: Erzählen Sie uns von Ihrem Vorhaben, ob Skizze auf dem Bierdeckel oder ausgearbeitetes Konzept. Wir zeigen Ihnen ehrlich, wie {{product}} dazu passt und an welchen Stellen noch gebaut wird.
@@ -166,9 +290,53 @@ translations:
         title: Development status
         notice_title: In development, not live yet
         md: "{{product}} is not live yet. Sign-up, payment and customer workspaces are not available. Every capability on this site shows its current status."
+      audience:
+        title: Who we pour the foundation for
+        text: Four kinds of team know the feeling of starting from the basement every single time. {{product}} is made for them.
+      aud-founders:
+        title: SaaS founders
+        text: You have an idea that could reshape a market and no time for sign-in screens. Your first quarter belongs to the product, not to the plumbing.
+      aud-isv:
+        title: Software vendors moving to multi-tenancy
+        text: Today your software runs as a separate installation at every customer. Tomorrow it should run as a service, without one customer ever glimpsing another's data.
+      aud-platform:
+        title: In-house platform teams
+        text: You build business applications for your own departments and want one shared foundation that satisfies audit, data protection and operations alike.
+      aud-agencies:
+        title: Agencies and integrators
+        text: You deliver applications for many clients. With {{product}}, every project starts on solid ground instead of an empty field.
       products:
         title: Products
         text: From the toolkit to running in the cloud. Each card tells you how far the product has come.
+      how:
+        title: How it works
+        text: Four moves turn a data model into a service that many customers use at once. Choose a step.
+      how-model:
+        title: Model your data
+        md: |
+          Everything starts with DocTypes, Frappe's blueprints. A DocType describes a thing in your domain, a leave request or a measuring instrument, say, with its fields, rules and permissions.
+
+          You write no tables by hand and no forms. The model is the single source from which the database, the API and the interface all grow.
+      how-tenants:
+        title: Create tenants
+        md: |
+          Press, Frappe's site manager, gives every customer a site of its own with a database of its own. Press handles plans and invoices along the way.
+
+          The shared `platform_core` app carries identity, permissions and menus to every site. Each tenant stays apart, yet remains part of one whole.
+      how-signin:
+        title: Connect sign-in
+        md: |
+          Sign-in arrives over OIDC, the open standard applications use to verify an identity. The default is {{idp}}, our identity product built on Keycloak.
+
+          If your customer already runs an identity service, it simply takes the place of {{idp}}. Your application's code does not change.
+      how-panel:
+        title: Let the interface appear
+        md: |
+          The headless panel reads the DocType definitions through the API and builds lists, forms, reports and print views from them. You never have to draw a screen of your own.
+
+          - New fields appear as soon as the model knows them.
+          - The AI assistant proposes actions, a person approves them.
+          - Every view speaks German, English and Turkish.
       stats:
         title: "{{product}} in numbers"
         text: What the pilot has shown so far.
@@ -220,9 +388,6 @@ translations:
       quote-1:
         quote: Every leave request used to travel on paper through half the building. We moved to {{app}} in three weeks, and since then approvals have run without paper and without follow-up questions.
         role: Head of HR
-      quote-2:
-        quote: Our clients in metrology always ask first where their data lives. Now that every customer has its own database, a single sentence answers the question.
-        role: Technical Director
       quote-3:
         quote: We had expected it to take weeks. Our existing identity service was connected in a single afternoon, because OIDC is a standard, not a promise.
         role: Head of Platform Engineering
@@ -247,6 +412,47 @@ translations:
       link-guideline:
         title: Guideline site
         text: Every requirement and every decision of the project, carefully recorded. Available in Turkish only.
+      pricing:
+        title: What it costs
+        text: The code is free. If you would rather leave operations to us, {{product}} Cloud costs a fixed amount per tenant and month. The service is planned and the prices are provisional.
+        button: Ask about a plan
+      home-plan-trial:
+        text: Fourteen days to try everything, no credit card required.
+        features: [1 tenant, 5 people, Community support]
+      home-plan-start:
+        text: For small teams starting out with a first application.
+        features: [1 tenant, 25 people, Daily backups, Standard support]
+      home-plan-growth:
+        text: For teams whose applications grow faster than their patience.
+        features: [Up to 5 tenants, 250 people, AI assistant, Standard support]
+      home-plan-enterprise:
+        text: For organisations with their own rules, their own audits and their own rhythm.
+        features: [Unlimited tenants, Your own identity provider, Premium support, Data processing agreement]
+      highlight:
+        title: A voice from the pilot
+        quote: For twelve years we maintained a separate installation for every customer. With {{product}} we maintain one foundation, and every customer still lives behind a door of their own.
+        role: Technical Director
+      faq:
+        title: Frequently asked questions
+        text: What teams most often ask us before they write the first line of code.
+      faq-licence:
+        title: Which licence does {{product}} use?
+        text: The code of {{product}} itself is released under the MIT licence. You may read it, change it, build it into your own products and pass it on. Frappe is MIT, ERPNext and {{app}} are GPL-3.0, Press is AGPL-3.0.
+      faq-hosting:
+        title: Do we have to use the cloud?
+        text: No. You can run {{product}} on servers of your own. {{product}} Cloud is an extra offer for anyone who would rather hand over operations.
+      faq-data:
+        title: Where is the data stored?
+        text: In the cloud, on Hetzner servers in Germany and Finland. Every tenant has its own database. If you run it yourself, you choose the location.
+      faq-migration:
+        title: Can we bring an existing application across?
+        text: Yes, step by step. We map your data to DocTypes, bring master data across with the data import and switch over area by area, with no big-bang cut-over day.
+      faq-support:
+        title: What support do we get?
+        text: Questions and bugs go into the public GitHub issues. For guaranteed response times, roll-out and operations, our services come at fixed prices in euro.
+      faq-price:
+        title: How much does {{product}} cost?
+        text: The SDK costs nothing. For {{product}} Cloud we plan prices from 49 euro per tenant and month, excluding VAT. The prices are provisional because the service is not live yet.
       cta:
         title: What would you like to build on it?
         md: Tell us about your plans, whether a sketch on the back of an envelope or a fully worked-out concept. We will show you honestly how {{product}} fits and where building is still under way.
@@ -267,9 +473,53 @@ translations:
         title: Geliştirme durumu
         notice_title: Ürün geliştiriliyor ve henüz canlı değil
         md: "{{product}} henüz canlı değil. Kayıt, ödeme ve müşteri çalışma alanı açık değil. Bu sitedeki her yetenek bugünkü durumunu gösterir."
+      audience:
+        title: Bu temeli kimler için döküyoruz?
+        text: Dört tür ekip, her yeni işe bodrum katından başlamanın yorgunluğunu iyi bilir. {{product}} tam da bu ekipler için yapıldı.
+      aud-founders:
+        title: SaaS girişimcileri
+        text: Elinizde bir pazarı değiştirebilecek bir fikir var, giriş ekranlarıyla uğraşacak vaktiniz yok. İlk çeyreğiniz altyapıya değil, ürününüze ait olsun.
+      aud-isv:
+        title: Çok kiracılı yapıya geçen yazılım evleri
+        text: Yazılımınız bugün her müşterinizde ayrı bir kurulum olarak çalışıyor. Yarın bir hizmet olarak çalışsın ve hiçbir müşteri bir başkasının verisini görmesin.
+      aud-platform:
+        title: Kurum içi platform ekipleri
+        text: Kendi birimleriniz için iş uygulamaları geliştiriyorsunuz. Denetimden de, veri korumadan da, işletimden de alnının akıyla çıkan ortak bir temel arıyorsunuz.
+      aud-agencies:
+        title: Ajanslar ve entegratörler
+        text: Pek çok müşteriye uygulama teslim ediyorsunuz. {{product}} ile her proje boş bir arsada değil, sağlam bir zeminde başlar.
       products:
         title: Ürünler
         text: Alet çantasından bulutta işletmeye kadar. Her kart, ürünün yolun neresinde olduğunu size söyler.
+      how:
+        title: Nasıl çalışır?
+        text: Dört hamlede bir veri modeli, pek çok müşterinin aynı anda kullandığı bir hizmete dönüşür. Bir adım seçin.
+      how-model:
+        title: Veri modelinizi kurun
+        md: |
+          Her şey DocType ile başlar. DocType, Frappe'nin yapı planıdır. Bir izin talebi ya da bir ölçüm cihazı gibi iş dünyanızdaki bir nesneyi alanları, kuralları ve yetkileriyle birlikte tarif eder.
+
+          Tabloları elle yazmazsınız, formları da çizmezsiniz. Veritabanı, API ve arayüz aynı modelden, tek bir kaynaktan doğar.
+      how-tenants:
+        title: Kiracıları açın
+        md: |
+          Frappe'nin site yöneticisi Press, her müşteriye kendi veritabanıyla birlikte ayrı bir site açar. Planları ve faturaları da Press yönetir.
+
+          Ortak `platform_core` uygulaması kimliği, yetkileri ve menüleri her siteye taşır. Böylece her kiracı kendi evinde oturur ama aynı mahallenin bir parçası olarak kalır.
+      how-signin:
+        title: Girişi bağlayın
+        md: |
+          Giriş, uygulamaların bir kimliği doğrularken kullandığı açık standart OIDC üzerinden gelir. Varsayılan sağlayıcı, Keycloak üzerine kurulu kimlik ürünümüz {{idp}} olur.
+
+          Müşterinizin zaten bir kimlik hizmeti varsa {{idp}} yerine o hizmet devreye girer. Uygulamanızın kodunda tek bir satır bile değişmez.
+      how-panel:
+        title: Arayüzün kendiliğinden doğmasına izin verin
+        md: |
+          Headless panel, DocType tanımlarını API üzerinden okur. Listeleri, formları, raporları ve yazdırma görünümlerini bu tanımlardan kurar. Sizin ayrıca ekran çizmeniz gerekmez.
+
+          - Yeni bir alan, model onu tanıdığı anda ekrana gelir.
+          - AI asistanı eylem önerir, bir insan onaylar.
+          - Her görünüm Almanca, İngilizce ve Türkçe konuşur.
       stats:
         title: "Rakamlarla {{product}}"
         text: Pilot çalışmanın şimdiye kadar gösterdikleri.
@@ -321,9 +571,6 @@ translations:
       quote-1:
         quote: "Eskiden her izin talebi kâğıt üstünde binanın yarısını dolaşırdı. Üç haftada {{app}} uygulamasına geçtik. O günden beri onaylar ne kâğıt istiyor ne de ek soru."
         role: İnsan Kaynakları Müdürü
-      quote-2:
-        quote: Ölçüm alanındaki müşterilerimiz her zaman önce verilerinin nerede durduğunu sorar. Artık her müşterinin kendi veritabanı olduğu için bu soruyu tek bir cümleyle yanıtlıyoruz.
-        role: Teknik Müdür
       quote-3:
         quote: Haftalar süreceğini sanıyorduk. Var olan kimlik hizmetimizi tek bir öğleden sonrada bağladık, çünkü OIDC bir vaat değil, bir standart.
         role: Platform Geliştirme Müdürü
@@ -348,6 +595,47 @@ translations:
       link-guideline:
         title: Yönerge sitesi
         text: Projenin her gereksinimi ve her kararı özenle kayda geçirilmiş durumda. Yalnızca Türkçe.
+      pricing:
+        title: Ne kadar tutar?
+        text: Kod ücretsizdir. İşletimi bize bırakmak isterseniz {{product}} Cloud için kiracı başına aylık sabit bir bedel ödersiniz. Hizmet planlanıyor ve fiyatlar şimdilik ön bilgi niteliğinde.
+        button: Plan hakkında sorun
+      home-plan-trial:
+        text: On dört gün boyunca her şeyi deneyin. Kredi kartı gerekmez.
+        features: [1 kiracı, 5 kişi, Topluluk desteği]
+      home-plan-start:
+        text: İlk uygulamasıyla yola çıkan küçük ekipler için.
+        features: [1 kiracı, 25 kişi, Günlük yedek, Standart destek]
+      home-plan-growth:
+        text: Uygulamaları sabırlarından hızlı büyüyen ekipler için.
+        features: [En fazla 5 kiracı, 250 kişi, AI asistanı, Standart destek]
+      home-plan-enterprise:
+        text: Kendi kuralları, kendi denetimi ve kendi temposu olan kurumlar için.
+        features: [Sınırsız kiracı, Kendi kimlik sağlayıcınız, Premium destek, Veri işleme sözleşmesi]
+      highlight:
+        title: Pilot çalışmadan bir ses
+        quote: On iki yıl boyunca her müşterimiz için ayrı bir kurulumun bakımını yaptık. {{product}} ile artık tek bir temelin bakımını yapıyoruz ve her müşteri yine kendi kapısının ardında oturuyor.
+        role: Teknik Müdür
+      faq:
+        title: Sık sorulan sorular
+        text: Ekiplerin ilk satır kodu yazmadan önce bize en çok sorduğu sorular.
+      faq-licence:
+        title: "{{product}} hangi lisansla dağıtılıyor?"
+        text: "{{product}} ürününün kendi kodu MIT lisanslıdır. Kodu okuyabilir, değiştirebilir, kendi ürünlerinize katabilir ve başkalarına aktarabilirsiniz. Frappe MIT, ERPNext ve {{app}} GPL-3.0, Press ise AGPL-3.0 lisanslıdır."
+      faq-hosting:
+        title: Bulutu kullanmak zorunda mıyız?
+        text: Hayır. {{product}} ürününü kendi sunucularınızda çalıştırabilirsiniz. {{product}} Cloud, işletimi devretmek isteyenler için ek bir seçenektir.
+      faq-data:
+        title: Veriler nerede durur?
+        text: Bulutta, Hetzner'in Almanya ve Finlandiya'daki sunucularında durur. Her kiracının kendi veritabanı vardır. Kendi sunucunuzda çalıştırırsanız yeri siz seçersiniz.
+      faq-migration:
+        title: Var olan bir uygulamayı taşıyabilir miyiz?
+        text: Evet, adım adım taşıyabilirsiniz. Verilerinizi DocType olarak modelleriz, ana verileri veri aktarımıyla getiririz ve büyük bir geçiş günü beklemeden alan alan geçiş yaparız.
+      faq-support:
+        title: Nasıl destek alırız?
+        text: Sorular ve hatalar herkese açık GitHub kayıtlarına yazılır. Belirli yanıt süreleri, kurulum ve işletim için avro cinsinden sabit fiyatlı hizmetlerimiz vardır.
+      faq-price:
+        title: "{{product}} ne kadar tutar?"
+        text: SDK ücretsizdir. {{product}} Cloud için kiracı başına aylık 49 avrodan başlayan planlar tasarlıyoruz. Fiyatlara KDV dahil değildir. Hizmet henüz canlı olmadığı için fiyatlar ön bilgi niteliğindedir.
       cta:
         title: Bu temelin üzerine ne kurmak istersiniz?
         md: "Planınızı bize anlatın. Bir peçetenin köşesine çizilmiş bir taslak da olabilir, her ayrıntısı düşünülmüş bir proje de. {{product}} ürününün planınıza nasıl oturduğunu ve hangi bölümlerde inşaatın hâlâ sürdüğünü size açık yüreklilikle gösterelim."

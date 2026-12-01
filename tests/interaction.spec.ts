@@ -188,7 +188,7 @@ test.describe('theme button', () => {
     await button.click();
     await expect(html(page)).toHaveAttribute('data-theme', 'dark');
     await expect(button).toHaveAccessibleName('Design des Systems verwenden');
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(15, 17, 21)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(13, 18, 17)');
     await page.reload();
     await expect(html(page)).toHaveAttribute('data-theme', 'dark');
     await button.click();
@@ -211,9 +211,9 @@ test.describe('theme button', () => {
   test('follows the system scheme while on auto', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await open(page, 'tr');
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(15, 17, 21)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(13, 18, 17)');
     await page.emulateMedia({ colorScheme: 'light' });
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(246, 245, 241)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(245, 247, 246)');
   });
 });
 

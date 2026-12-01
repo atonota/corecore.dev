@@ -12,13 +12,56 @@ sections:
       - { id: inv-growth, value: 85, unit: percent }
       - { id: inv-retention, value: 112, unit: percent }
       - { id: inv-customers, value: 120, suffix: "+" }
-  - { id: story, type: prose, demo: true, band: true }
-  - { id: contact, type: cta, target: contact, intent: general, demo: true }
+  - { id: atonota, type: prose, band: true }
+  - { id: thesis, type: pullquote, demo: true }
+  - id: funds
+    type: iconlist
+    demo: true
+    items:
+      - { id: fund-product, icon: layers }
+      - { id: fund-team, icon: users }
+      - { id: fund-markets, icon: globe }
+      - { id: fund-trust, icon: shield }
+  - id: family
+    type: bento
+    band: true
+    items:
+      - { id: fam-holding, icon: building, size: wide }
+      - { id: fam-product, icon: code }
+      - { id: fam-idp, icon: lock }
+      - { id: fam-loop, icon: layers, size: wide }
+  - { id: rounds, type: table, demo: true }
+  - id: timeline
+    type: milestones
+    demo: true
+    band: true
+    items:
+      - { id: tl-seed, date: "2026-02-16" }
+      - { id: tl-start, date: "2026-03-02" }
+      - { id: tl-follow, date: "2026-06-15" }
+      - { id: tl-idp, date: "2026-11-30" }
+  - { id: partner, type: quote, demo: true, person: "Dr. Mira Castell", company: "AtonotA" }
+  - id: governance
+    type: iconlist
+    demo: true
+    band: true
+    items:
+      - { id: gov-seats, icon: scale }
+      - { id: gov-rhythm, icon: clock }
+      - { id: gov-independence, icon: compass }
+      - { id: gov-licence, icon: code }
+  - id: links
+    type: cards
+    items:
+      - { id: link-atonota, target: "https://atonota.com" }
+      - { id: link-news, target: "/~resources/news-atonota-investment" }
+      - { id: link-governance, target: "/~page/governance" }
+  - { id: contact, type: cta, target: contact, intent: general, demo: true, band: true }
 translations:
   de-DE:
     status: published
     title: "Investor Relations"
-    summary: "Unsere These ist einfach: Ein Fundament, das jede neue Anwendung mitnutzt, trägt weiter als viele Einzellösungen. Hier finden Sie Kennzahlen, Strategie und den direkten Draht zu uns."
+    summary: "Hinter {{product}} steht AtonotA, die Holding, die auch {{idp}} trägt. Hier lesen Sie, warum AtonotA investiert, was das Kapital bewegt und wie beide Produkte unabhängig und doch verbunden wachsen."
     texts:
       highlights:
         title: "Kennzahlen auf einen Blick"
@@ -31,20 +74,108 @@ translations:
         title: "Netto-Umsatzbindung"
       inv-customers:
         title: "Mandanten auf der Plattform"
-      story:
-        title: "Wie wir wachsen"
+      atonota:
+        title: "AtonotA: wer hinter uns steht"
         md: |
-          Viele SaaS-Anbieter bauen für jedes Produkt dieselben Grundmauern neu: Mandanten, Anmeldung, Abrechnung. Wir gießen dieses Fundament ein einziges Mal und stellen jede Fachanwendung darauf. Was schon steht, nutzt die nächste Anwendung einfach mit.
+          AtonotA ist eine Holding mit einer einfachen Haltung: Gute Software entsteht dort, wo ein Team lange genug an einer Sache bleiben darf. Statt viele kleine Wetten zu platzieren, beteiligt sich AtonotA an wenigen Unternehmen und begleitet sie über Jahre. Zwei davon sind {{product}} und {{idp}}.
 
-          Eine Netto-Umsatzbindung von 112 Prozent zeigt, dass bestehende Mandanten mit uns wachsen. Unsere Schwerpunkte sind Deutschland, die Türkei und Großbritannien. Der Code bleibt Open Source unter der MIT-Lizenz.
+          Die beiden Produkte gehören zusammen wie Fundament und Haustür. {{product}} ist das offene Fundament für SaaS-Anwendungen auf Frappe. {{idp}} ist der Identitätsdienst, über den sich Menschen an diesen Anwendungen anmelden. AtonotA hält beide in einer Hand und sorgt dafür, dass sie miteinander sprechen, ohne einander zu verschlucken.
+
+          Mehr über die Holding erfahren Sie auf [atonota.com](https://atonota.com).
+      thesis:
+        title: "Die Investmentthese"
+        quote: "Wer das Fundament einmal richtig gießt, baut jedes weitere Haus schneller, sicherer und billiger. Genau diese Wette gehen wir ein, und zwar zweimal: beim Fundament und bei der Tür, durch die jeder hineinkommt."
+        cite: "Investmentthese von AtonotA"
+      funds:
+        title: "Was die Investition bewegt"
+        text: "Jeder Euro hat eine Aufgabe. Vier Felder teilen das Kapital unter sich auf."
+      fund-product:
+        title: "Produkt"
+        text: "Das Fundament wird fertig gebaut: Mandanten, Berechtigungen, das Headless Panel und der KI-Assistent mit Freigabe. Erst danach kommen neue Fachanwendungen."
+      fund-team:
+        title: "Team"
+        text: "Neue Stellen in Entwicklung, Betrieb und technischer Redaktion. Wer bei uns anfängt, bekommt Zeit für gründliche Arbeit statt Feuerwehreinsätze."
+      fund-markets:
+        title: "Märkte"
+        text: "Deutschland, die Türkei und Großbritannien zuerst. Drei Sprachen, eine Währung und ein Vertragspartner, egal von wo aus Sie kaufen."
+      fund-trust:
+        title: "Sicherheit und Compliance"
+        text: "Unabhängige Prüfungen, ein Trust Center mit offenen Dokumenten und Datenschutz nach DSGVO und KVKK, bevor der erste Mandant live geht."
+      family:
+        title: "AtonotA, {{product}} und {{idp}}"
+        text: "Eine Holding, zwei Produkte und ein Kreislauf, in dem jedes Produkt das andere stärkt."
+      fam-holding:
+        title: "AtonotA hält und begleitet"
+        text: "Die Holding stellt Kapital, eine gemeinsame Rechts- und Finanzabteilung und einen langen Atem. Über Fahrpläne und Code entscheiden die Produktteams selbst."
+      fam-product:
+        title: "{{product}} baut das Fundament"
+        text: "Mandanten, Berechtigungen, Panel und KI mit Freigabe: das Fundament, auf dem SaaS-Anwendungen entstehen."
+      fam-idp:
+        title: "{{idp}} öffnet die Tür"
+        text: "Der Identitätsdienst auf Basis von Keycloak meldet Menschen über OIDC an, sicher und austauschbar."
+      fam-loop:
+        title: "Ein Kreislauf statt einer Abhängigkeit"
+        text: "{{product}} bezieht die Anmeldung von {{idp}}. Der Frappe-Teil von {{idp}} wiederum ist mit {{product}} gebaut. Jede Verbesserung auf der einen Seite kommt der anderen zugute, und trotzdem lässt sich der Anmeldedienst jederzeit austauschen."
+      rounds:
+        title: "Die Beteiligung in Zahlen"
+        text: "Beide Finanzierungsrunden kamen vollständig von AtonotA. Weitere Investoren sind derzeit nicht beteiligt."
+        caption: "Finanzierungsrunden von AtonotA"
+        columns: ["Runde", "Datum", "Volumen", "Verwendung"]
+        rows:
+          - ["Gründungsinvestition", "16. Februar 2026", "2,4 Mio. €", "Fundament, erste sechs Stellen, Infrastruktur bei Hetzner"]
+          - ["Zweite Tranche", "15. Juni 2026", "3,6 Mio. €", "{{idp}} als eigenes Produkt, Markteintritt in Großbritannien, Sicherheitsprüfungen"]
+      timeline:
+        title: "Der Weg der Beteiligung"
+      tl-seed:
+        title: "AtonotA steigt ein"
+        text: "Die Gründungsinvestition wird unterzeichnet. Das Team hat ab jetzt Kapital für zwei ruhige Jahre."
+      tl-start:
+        title: "Der erste Spatenstich"
+        text: "Die Arbeit am gemeinsamen Fundament beginnt, offen und mit Tests von der ersten Zeile an."
+      tl-follow:
+        title: "Die zweite Tranche"
+        text: "AtonotA legt nach. Die Anmeldung wächst zu einem eigenen Produkt heran."
+      tl-idp:
+        title: "{{idp}} wird eigenständig"
+        text: "Der Identitätsdienst bekommt Namen, Website und eigenes Team, bleibt aber Teil der Familie."
+      partner:
+        title: "Stimme des Investors"
+        quote: "Wir haben nicht in eine Folie investiert, sondern in Menschen, die lieber ein Fundament prüfen, als eine Fassade zu streichen. Unsere Aufgabe ist es, ihnen dafür Zeit zu kaufen."
+        role: "Managing Partner"
+      governance:
+        title: "Wie AtonotA mitredet und wo nicht"
+        text: "Eine gute Beteiligung hat klare Grenzen. Diese vier Regeln stehen im Gesellschaftervertrag."
+      gov-seats:
+        title: "Ein Sitz, kein Übergewicht"
+        text: "AtonotA hält in jeder Produktgesellschaft einen Sitz im Gesellschafterausschuss. Der Beirat bleibt mit drei externen Mitgliedern unabhängig."
+      gov-rhythm:
+        title: "Fester Berichtsrhythmus"
+        text: "Monatlich gehen die wichtigsten Kennzahlen an die Holding, jedes Quartal folgt ein ausführlicher Bericht mit Risiken und Fortschritt."
+      gov-independence:
+        title: "Unabhängige Produktteams"
+        text: "Fahrplan, Architektur und Einstellungen entscheiden die Teams selbst. AtonotA stimmt nur mit, wenn das Budget den Plan deutlich übersteigt."
+      gov-licence:
+        title: "Open Source bleibt Open Source"
+        text: "Der eigene Code von {{product}} steht unter der MIT-Lizenz, und dabei bleibt es. Diese Zusage ist vertraglich festgehalten."
+      links:
+        title: "Weiterlesen"
+      link-atonota:
+        title: "AtonotA besuchen"
+        text: "Die Website der Holding: Haltung, Beteiligungen und Kontakt."
+      link-news:
+        title: "Die Ankündigung lesen"
+        text: "Wie AtonotA in {{product}} und {{idp}} investiert hat und was daraus folgt."
+      link-governance:
+        title: "Unternehmensführung"
+        text: "Gremien, Richtlinien und die Rolle der Gesellschafter im Überblick."
       contact:
         title: "Sprechen Sie mit uns"
-        md: "Ihre Fragen beantworten wir gern persönlich. Schreiben Sie uns über das Kontaktformular. Innerhalb von zwei Werktagen erhalten Sie eine Antwort."
+        md: "Ihre Fragen zur Beteiligung beantworten wir gern persönlich. Schreiben Sie uns über das Kontaktformular. Innerhalb von zwei Werktagen erhalten Sie eine Antwort."
         button: "Kontakt aufnehmen"
   en-GB:
     status: published
     title: "Investor relations"
-    summary: "Our thesis is simple: one foundation that every new application shares carries further than a string of separate solutions. Here you will find key figures, our strategy and a direct line to us."
+    summary: "{{product}} is backed by AtonotA, the holding company that also stands behind {{idp}}. Read why AtonotA invested, what the capital sets in motion and how two products grow independently yet together."
     texts:
       highlights:
         title: "Key figures at a glance"
@@ -57,20 +188,108 @@ translations:
         title: "net revenue retention"
       inv-customers:
         title: "tenants on the platform"
-      story:
-        title: "How we grow"
+      atonota:
+        title: "AtonotA: who stands behind us"
         md: |
-          Many SaaS providers lay the same groundwork again for every product: tenants, sign-in, billing. We pour that foundation once and set each business application on top of it. Whatever already stands, the next application simply shares.
+          AtonotA is a holding company with a simple conviction: good software is made where a team is allowed to stay with one thing for long enough. Rather than scattering small bets, AtonotA takes stakes in a handful of companies and walks beside them for years. Two of them are {{product}} and {{idp}}.
 
-          Net revenue retention of 112 per cent shows that existing tenants grow with us. Our focus markets are Germany, Turkey and the United Kingdom. The code stays open source under the MIT licence.
+          The two products belong together like a foundation and a front door. {{product}} is the open foundation for SaaS applications on Frappe. {{idp}} is the identity service through which people sign in to those applications. AtonotA holds both in one hand and makes sure they talk to each other without swallowing each other.
+
+          You can learn more about the holding at [atonota.com](https://atonota.com).
+      thesis:
+        title: "The investment thesis"
+        quote: "Pour the foundation properly once, and every house you build on it goes up faster, safer and cheaper. That is the bet we are making, and we are making it twice: on the foundation and on the door everyone walks through."
+        cite: "AtonotA's investment thesis"
+      funds:
+        title: "What the investment sets in motion"
+        text: "Every euro has a job. Four areas share the capital between them."
+      fund-product:
+        title: "Product"
+        text: "Finishing the foundation: tenants, permissions, the headless panel and the AI assistant with approval. New business applications come only after that."
+      fund-team:
+        title: "Team"
+        text: "New roles in engineering, operations and technical writing. Whoever joins us gets time for careful work rather than constant firefighting."
+      fund-markets:
+        title: "Markets"
+        text: "Germany, Turkey and the United Kingdom first. Three languages, one currency and one contracting party, wherever you buy from."
+      fund-trust:
+        title: "Security and compliance"
+        text: "Independent audits, a trust centre with open documents and data protection under the GDPR and KVKK, before the first tenant goes live."
+      family:
+        title: "AtonotA, {{product}} and {{idp}}"
+        text: "One holding, two products and a cycle in which each product strengthens the other."
+      fam-holding:
+        title: "AtonotA holds and supports"
+        text: "The holding provides capital, a shared legal and finance team and a long breath. Roadmaps and code remain the product teams' own decision."
+      fam-product:
+        title: "{{product}} lays the foundation"
+        text: "Tenants, permissions, panel and AI with approval: the groundwork on which SaaS applications are built."
+      fam-idp:
+        title: "{{idp}} opens the door"
+        text: "The Keycloak-based identity service signs people in over OIDC, securely and replaceably."
+      fam-loop:
+        title: "A cycle, not a dependency"
+        text: "{{product}} takes its sign-in from {{idp}}. The Frappe part of {{idp}}, in turn, is built with {{product}}. Every improvement on one side benefits the other, and yet the sign-in service can be swapped out at any time."
+      rounds:
+        title: "The investment in figures"
+        text: "Both funding rounds came entirely from AtonotA. No other investors are involved at present."
+        caption: "AtonotA funding rounds"
+        columns: ["Round", "Date", "Amount", "Use of funds"]
+        rows:
+          - ["Founding investment", "16 February 2026", "€2.4m", "Foundation, first six roles, infrastructure at Hetzner"]
+          - ["Second tranche", "15 June 2026", "€3.6m", "{{idp}} as a product in its own right, UK market entry, security audits"]
+      timeline:
+        title: "How the investment unfolded"
+      tl-seed:
+        title: "AtonotA comes on board"
+        text: "The founding investment is signed. From now on the team has capital for two calm years."
+      tl-start:
+        title: "Breaking ground"
+        text: "Work on the shared foundation begins, in the open and with tests from the very first line."
+      tl-follow:
+        title: "The second tranche"
+        text: "AtonotA invests again. Sign-in grows into a product of its own."
+      tl-idp:
+        title: "{{idp}} stands on its own feet"
+        text: "The identity service gets a name, a website and its own team, while remaining part of the family."
+      partner:
+        title: "The investor's view"
+        quote: "We did not invest in a slide deck. We invested in people who would rather test a foundation than paint a facade. Our job is to buy them the time to do it."
+        role: "Managing Partner"
+      governance:
+        title: "Where AtonotA has a say, and where it does not"
+        text: "A good investment has clear limits. These four rules are written into the shareholders' agreement."
+      gov-seats:
+        title: "One seat, no excess weight"
+        text: "AtonotA holds one seat on the shareholders' committee of each product company. The advisory board stays independent, with three external members."
+      gov-rhythm:
+        title: "A fixed reporting rhythm"
+        text: "The key figures go to the holding every month, and every quarter brings a full report on risks and progress."
+      gov-independence:
+        title: "Independent product teams"
+        text: "The teams decide roadmap, architecture and hiring themselves. AtonotA votes only when spending would clearly exceed the plan."
+      gov-licence:
+        title: "Open source stays open source"
+        text: "{{product}}'s own code is licensed under MIT, and so it remains. That promise is written into the contract."
+      links:
+        title: "Read on"
+      link-atonota:
+        title: "Visit AtonotA"
+        text: "The holding's website: its outlook, its holdings and how to reach it."
+      link-news:
+        title: "Read the announcement"
+        text: "How AtonotA invested in {{product}} and {{idp}}, and what follows from it."
+      link-governance:
+        title: "Corporate governance"
+        text: "Bodies, policies and the role of the shareholders at a glance."
       contact:
         title: "Talk to us"
-        md: "We are glad to answer your questions in person. Write to us through the contact form and you will hear back within two working days."
+        md: "We are glad to answer your questions about the investment in person. Write to us through the contact form and you will hear back within two working days."
         button: "Get in touch"
   tr-TR:
     status: published
     title: "Yatırımcı ilişkileri"
-    summary: "Tezimiz yalın. Her yeni uygulamanın ortak kullandığı tek bir temel, birbirinden kopuk bir dizi çözümden çok daha uzağa taşır. Burada temel rakamları, stratejimizi ve bize doğrudan ulaşmanın yolunu bulursunuz."
+    summary: "{{product}} ürününün arkasında, {{idp}} ürününü de taşıyan holding AtonotA duruyor. AtonotA'nın neden yatırım yaptığını, sermayenin neyi harekete geçirdiğini ve iki ürünün nasıl bağımsız ama birlikte büyüdüğünü burada okuyabilirsiniz."
     texts:
       highlights:
         title: "Bir bakışta temel rakamlar"
@@ -83,13 +302,101 @@ translations:
         title: "net gelir tutma oranı"
       inv-customers:
         title: "platformda çalışan kiracı"
-      story:
-        title: "Nasıl büyüyoruz"
+      atonota:
+        title: "AtonotA: arkamızda kim duruyor?"
         md: |
-          Pek çok SaaS sağlayıcısı her yeni ürün için aynı temel duvarları yeniden örer: kiracılar, giriş, faturalama. Biz bu temeli bir kez döker, her iş uygulamasını onun üzerine oturturuz. Ayakta duran ne varsa, sıradaki uygulama onu da paylaşır.
+          AtonotA, yalın bir inanca sahip bir holding. İyi yazılım, bir ekibin tek bir işin başında yeterince uzun kalabildiği yerde doğar. AtonotA bu yüzden pek çok küçük bahse girmek yerine az sayıda şirkete ortak olur ve onlara yıllarca eşlik eder. Bu şirketlerden ikisi {{product}} ve {{idp}}.
 
-          Yüzde 112'lik net gelir tutma oranı, mevcut kiracılarımızın bizimle birlikte büyüdüğünü gösteriyor. Odak pazarlarımız Almanya, Türkiye ve Birleşik Krallık. Kod, MIT lisansıyla açık kaynak olarak kalıyor.
+          İki ürün, bir evin temeliyle kapısı gibi birbirini tamamlar. {{product}}, Frappe üzerinde kurulan SaaS uygulamaları için açık bir temeldir. {{idp}} ise insanların bu uygulamalara giriş yaptığı kimlik hizmetidir. AtonotA ikisini tek elde tutar ve birbirleriyle konuşmalarını, ama birbirlerini yutmamalarını sağlar.
+
+          Holding hakkında daha fazlasını [atonota.com](https://atonota.com) adresinde bulabilirsiniz.
+      thesis:
+        title: "Yatırım tezi"
+        quote: "Temeli bir kez doğru dökerseniz, üzerine kurduğunuz her ev daha hızlı, daha güvenli ve daha ucuza yükselir. Bu bahse giriyoruz, hem de iki kez: temele ve herkesin içeri girdiği kapıya."
+        cite: "AtonotA'nın yatırım tezi"
+      funds:
+        title: "Yatırım neyi harekete geçiriyor?"
+        text: "Her avronun bir görevi var. Sermaye dört alan arasında paylaşılıyor."
+      fund-product:
+        title: "Ürün"
+        text: "Temelin tamamlanması: kiracılar, yetkiler, headless panel ve onaylı çalışan AI asistanı. Yeni iş uygulamaları ancak bundan sonra gelir."
+      fund-team:
+        title: "Ekip"
+        text: "Geliştirme, işletim ve teknik yazım alanlarında yeni kadrolar. Aramıza katılan herkes yangın söndürmek yerine özenli çalışmaya zaman bulur."
+      fund-markets:
+        title: "Pazarlar"
+        text: "Önce Almanya, Türkiye ve Birleşik Krallık. Nereden satın alırsanız alın üç dil, tek para birimi ve tek sözleşme tarafı."
+      fund-trust:
+        title: "Güvenlik ve uyum"
+        text: "İlk kiracı canlıya geçmeden önce bağımsız denetimler, belgeleri açık bir güven merkezi ve KVKK ile GDPR uyarınca veri koruma."
+      family:
+        title: "AtonotA, {{product}} ve {{idp}}"
+        text: "Bir holding, iki ürün ve her ürünün ötekini güçlendirdiği bir döngü."
+      fam-holding:
+        title: "AtonotA sahip çıkar ve eşlik eder"
+        text: "Holding sermayeyi, ortak bir hukuk ve finans ekibini ve uzun soluklu bir sabrı sağlar. Yol haritasına ve koda ürün ekipleri kendileri karar verir."
+      fam-product:
+        title: "{{product}} temeli atar"
+        text: "Kiracılar, yetkiler, panel ve onaylı AI: SaaS uygulamalarının üzerinde yükseldiği temel."
+      fam-idp:
+        title: "{{idp}} kapıyı açar"
+        text: "Keycloak tabanlı kimlik hizmeti, insanları OIDC üzerinden güvenle giriş yaptırır. Hizmet gerektiğinde başkasıyla değiştirilebilir."
+      fam-loop:
+        title: "Bağımlılık değil, bir döngü"
+        text: "{{product}} girişi {{idp}} üzerinden alır. {{idp}} ürününün Frappe tarafı da {{product}} ile kurulur. Bir taraftaki her iyileştirme ötekine de yarar. Yine de giriş hizmeti dilediğiniz an değiştirilebilir."
+      rounds:
+        title: "Rakamlarla ortaklık"
+        text: "İki yatırım turunun tamamı AtonotA'dan geldi. Bugün başka bir yatırımcı ortak değil."
+        caption: "AtonotA yatırım turları"
+        columns: ["Tur", "Tarih", "Tutar", "Kullanım alanı"]
+        rows:
+          - ["Kuruluş yatırımı", "16 Şubat 2026", "2,4 milyon €", "Temel, ilk altı kadro, Hetzner üzerindeki altyapı"]
+          - ["İkinci dilim", "15 Haziran 2026", "3,6 milyon €", "{{idp}} ürününün bağımsızlaşması, Birleşik Krallık pazarına giriş, güvenlik denetimleri"]
+      timeline:
+        title: "Ortaklığın yolculuğu"
+      tl-seed:
+        title: "AtonotA yola katılıyor"
+        text: "Kuruluş yatırımı imzalanıyor. Ekibin artık iki sakin yıl yetecek sermayesi var."
+      tl-start:
+        title: "İlk kazma"
+        text: "Ortak temel üzerindeki çalışma başlıyor. Çalışma açık yürüyor ve ilk satırdan itibaren testlerle korunuyor."
+      tl-follow:
+        title: "İkinci dilim"
+        text: "AtonotA yeniden yatırım yapıyor. Giriş hizmeti kendi başına bir ürüne dönüşmeye başlıyor."
+      tl-idp:
+        title: "{{idp}} kendi ayakları üzerinde"
+        text: "Kimlik hizmeti bir ada, bir siteye ve kendi ekibine kavuşuyor. Ailenin bir parçası olmayı da sürdürüyor."
+      partner:
+        title: "Yatırımcının gözünden"
+        quote: "Biz bir sunum dosyasına yatırım yapmadık. Bir cepheyi boyamak yerine temeli sınamayı seçen insanlara yatırım yaptık. Bizim görevimiz onlara bunun için zaman kazandırmak."
+        role: "Yönetici ortak"
+      governance:
+        title: "AtonotA nerede söz sahibi, nerede değil?"
+        text: "İyi bir ortaklığın sınırları açıktır. Bu dört kural ortaklık sözleşmesinde yazılıdır."
+      gov-seats:
+        title: "Bir koltuk, fazlası değil"
+        text: "AtonotA her ürün şirketinin ortaklar komitesinde bir koltuğa sahiptir. Danışma kurulu ise üç dış üyesiyle bağımsız kalır."
+      gov-rhythm:
+        title: "Düzenli raporlama"
+        text: "Temel rakamlar her ay holdinge gider. Her çeyrekte riskleri ve ilerlemeyi anlatan ayrıntılı bir rapor bunu izler."
+      gov-independence:
+        title: "Bağımsız ürün ekipleri"
+        text: "Yol haritasına, mimariye ve işe alımlara ekipler kendileri karar verir. AtonotA yalnız harcama planı belirgin biçimde aştığında oy kullanır."
+      gov-licence:
+        title: "Açık kaynak, açık kaynak kalır"
+        text: "{{product}} ürününün kendi kodu MIT lisansıyla yayımlanır ve öyle kalır. Bu söz sözleşmeye yazılmıştır."
+      links:
+        title: "Okumaya devam edin"
+      link-atonota:
+        title: "AtonotA sitesini ziyaret edin"
+        text: "Holdingin sitesi: bakış açısı, ortaklıkları ve iletişim bilgileri."
+      link-news:
+        title: "Duyuruyu okuyun"
+        text: "AtonotA'nın {{product}} ve {{idp}} ürünlerine nasıl yatırım yaptığını ve bunun ardından neler geldiğini anlatıyor."
+      link-governance:
+        title: "Kurumsal yönetim"
+        text: "Kurullar, politikalar ve ortakların rolü bir bakışta."
       contact:
         title: "Bizimle konuşun"
-        md: "Sorularınızı birebir yanıtlamaktan memnuniyet duyarız. İletişim formundan bize yazın. Yanıtımız iki iş günü içinde size ulaşır."
+        md: "Ortaklıkla ilgili sorularınızı birebir yanıtlamaktan memnuniyet duyarız. İletişim formundan bize yazın. Yanıtımız iki iş günü içinde size ulaşır."
         button: "Bize yazın"

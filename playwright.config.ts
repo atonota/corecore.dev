@@ -6,6 +6,17 @@ import { SITE_BASE } from './src/site.config.mjs';
 const PORT = process.env.PW_PORT ? Number(process.env.PW_PORT) : 4467;
 if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) throw new Error(`Invalid PW_PORT: ${process.env.PW_PORT}`);
 export const BASE_URL = `http://127.0.0.1:${PORT}${SITE_BASE}/`;
+// Most tests check the page itself, so the visitor has already made a cookie choice and the
+// consent banner stays closed. tests/consent.spec.ts starts with empty storage instead.
+export const STORED_CONSENT = {
+  cookies: [],
+  origins: [
+    {
+      origin: `http://127.0.0.1:${PORT}`,
+      localStorage: [{ name: 'corecore-consent', value: JSON.stringify({ v: 1, necessary: true, analytics: false, marketing: false, date: '2026-12-01T00:00:00.000Z' }) }],
+    },
+  ],
+};
 
 export default defineConfig({
   testDir: './tests',
@@ -23,6 +34,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     locale: 'tr-TR',
+    storageState: STORED_CONSENT,
   },
   webServer: {
     command: `npx astro preview --ignore-lock --host 127.0.0.1 --port ${PORT}`,

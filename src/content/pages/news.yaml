@@ -5,7 +5,15 @@ image: head-news
 demo: true
 sections:
   - { id: list, type: collection, source: news, count: true }
-  - { id: press, type: cta, target: contact, intent: media, band: true }
+  - id: topics
+    type: iconlist
+    band: true
+    items:
+      - { id: top-product, icon: layers }
+      - { id: top-trust, icon: shield }
+      - { id: top-partners, icon: handshake }
+      - { id: top-events, icon: users }
+  - { id: press, type: cta, target: contact, intent: media }
 translations:
   de-DE:
     status: published
@@ -14,6 +22,21 @@ translations:
     texts:
       list:
         title: "Alle Neuigkeiten"
+      topics:
+        title: "Worüber wir berichten"
+        text: "Vier Themen ziehen sich durch unsere Meldungen. Jede davon erzählt, was gebaut, geprüft oder entschieden wurde."
+      top-product:
+        title: "Produkt und Fahrplan"
+        text: "Neue Fähigkeiten, geänderte Statusangaben und die nächsten Schritte auf dem Weg zum Start."
+      top-trust:
+        title: "Sicherheit und Datenschutz"
+        text: "Prüfungen, neue Dokumente im Trust Center und alles, was Ihre Daten betrifft."
+      top-partners:
+        title: "Partner und Pilotkunden"
+        text: "Wer mit uns baut, wer neu dazukommt und was die Pilotteams gelernt haben."
+      top-events:
+        title: "Veranstaltungen"
+        text: "Konferenzen, Webinare und Workshops, auf denen Sie uns treffen und ausfragen können."
       press:
         title: "Für die Presse"
         md: "Sie schreiben über {{product}}? Wir nehmen uns Zeit für Gespräche, liefern Hintergründe und erklären die Architektur so oft, bis sie sitzt."
@@ -25,6 +48,21 @@ translations:
     texts:
       list:
         title: "All news"
+      topics:
+        title: "What we report on"
+        text: "Four themes run through our news. Each item tells you what was built, tested or decided."
+      top-product:
+        title: "Product and roadmap"
+        text: "New capabilities, changed statuses and the next steps on the road to launch."
+      top-trust:
+        title: "Security and data protection"
+        text: "Audits, new documents in the trust centre and everything that touches your data."
+      top-partners:
+        title: "Partners and pilot customers"
+        text: "Who builds with us, who has just joined and what the pilot teams have learned."
+      top-events:
+        title: "Events"
+        text: "Conferences, webinars and workshops where you can meet us and ask us anything."
       press:
         title: "For the press"
         md: "Writing about {{product}}? We make time for interviews, provide background and will explain the architecture as often as it takes."
@@ -36,6 +74,21 @@ translations:
     texts:
       list:
         title: "Bütün haberler"
+      topics:
+        title: "Neleri anlatıyoruz?"
+        text: "Haberlerimizin içinden dört konu geçer. Her haber neyin kurulduğunu, sınandığını ya da karara bağlandığını anlatır."
+      top-product:
+        title: "Ürün ve yol haritası"
+        text: "Yeni yetenekler, değişen durum etiketleri ve yayına giden yoldaki sonraki adımlar."
+      top-trust:
+        title: "Güvenlik ve veri koruma"
+        text: "Denetimler, güven merkezine eklenen yeni belgeler ve verilerinize dokunan her konu."
+      top-partners:
+        title: "İş ortakları ve pilot müşteriler"
+        text: "Bizimle kimlerin inşa ettiği, aramıza kimlerin katıldığı ve pilot ekiplerin neler öğrendiği."
+      top-events:
+        title: "Etkinlikler"
+        text: "Bizimle tanışabileceğiniz ve aklınıza takılan her şeyi sorabileceğiniz konferanslar, webinarlar ve çalıştaylar."
       press:
         title: "Basın için"
         md: "{{product}} üzerine bir yazı mı hazırlıyorsunuz? Görüşmeye vakit ayırır, arka planı anlatır, mimariyi de taşlar yerine oturana kadar sabırla yeniden açıklarız."

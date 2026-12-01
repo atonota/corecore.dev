@@ -1,5 +1,8 @@
 ---
-// Human sitemap: the published pages of the current locale, grouped under the main sections.
+// Human sitemap: the published pages of the current locale in clear groups. Each group has a
+// heading, a short description and a page count; a jump row at the top links to the groups.
+// Wide screens show the groups in balanced columns; at 320 px they stack.
+import Icon from './Icon.astro';
 import { registryLabel } from '../lib/registry.mjs';
 import { sortByText } from '../i18n/index.mjs';
 
@@ -9,38 +12,55 @@ interface Props {
 const { ctx } = Astro.props;
 const { locale, routes } = ctx;
 const GROUPS = [
-  { key: 'explore', pages: [['products', 'products'], ['services', 'services'], ['solutions', 'solutions'], ['customers', 'customer_stories']] },
-  { key: 'resources', pages: [['resources', 'resources'], ['news', 'news'], ['support', null]] },
-  { key: 'company', pages: [['company', null], ['careers', 'jobs'], ['partners', null], ['suppliers', null], ['responsibility', null], ['governance', null], ['investors', null], ['speak_up', null], ['contact', null]] },
-  { key: 'trust', pages: [['trust', null], ['data_processing', null], ['subprocessors', null]] },
-  { key: 'legal', pages: [['privacy', null], ['cookies', null], ['terms', null], ['impressum', null], ['accessibility', null], ['site_map', null]] },
+  { key: 'explore', icon: 'layers', pages: [['products', 'products'], ['services', 'services'], ['solutions', 'solutions'], ['customers', 'customer_stories']] },
+  { key: 'resources', icon: 'book', pages: [['resources', 'resources'], ['news', 'news'], ['support', null]] },
+  { key: 'company', icon: 'building', pages: [['company', null], ['careers', 'jobs'], ['partners', null], ['suppliers', null], ['responsibility', null], ['governance', null], ['investors', null], ['speak_up', null], ['contact', null]] },
+  { key: 'trust', icon: 'shield', pages: [['trust', null], ['data_processing', null], ['subprocessors', null]] },
+  { key: 'legal', icon: 'scale', pages: [['privacy', null], ['cookies', null], ['terms', null], ['impressum', null], ['accessibility', null], ['site_map', null]] },
 ];
 const mine = routes.filter((r: any) => r.locale === locale && r.indexable);
-const groups = GROUPS.map((g) => ({
-  title: ctx.t(`sitemap.${g.key}`),
-  pages: g.pages
+const groups = GROUPS.map((g) => {
+  const pages = g.pages
     .map(([id, template]) => {
       const page = mine.find((r: any) => r.kind === 'page' && r.id === id);
       if (!page) return null;
       const children = template ? sortByText(locale, mine.filter((r: any) => r.kind === 'detail' && r.template === template), (r: any) => r.record.translations[locale].title) : [];
       return { label: registryLabel(id as string, locale), href: page.path, children: children.map((c: any) => ({ label: c.record.translations[locale].title, href: c.path })) };
     })
-    .filter(Boolean) as any[],
-})).filter((g) => g.pages.length);
+    .filter(Boolean) as any[];
+  const count = pages.reduce((n, p) => n + 1 + p.children.length, 0);
+  return { key: g.key, icon: g.icon, title: ctx.t(`sitemap.${g.key}`), text: ctx.t(`sitemap.${g.key}Text`), pages, count };
+}).filter((g) => g.pages.length);
+const total = groups.reduce((n, g) => n + g.count, 0);
 ---
-<div class="section">
+<div class="section sitemap-section">
   <div class="wrap">
+    <div class="sitemap-intro">
+      <p class="sitemap-total"><data value={String(total)}>{ctx.tp('sitemap.total', total)}</data></p>
+      <nav class="sitemap-jump" aria-label={ctx.t('sitemap.jump')}>
+        <ul role="list">
+          {groups.map((g) => <li><a class="chip-link" href={`#sitemap-${g.key}`}>{g.title}</a></li>)}
+        </ul>
+      </nav>
+    </div>
     <div class="sitemap-grid">
       {
-        groups.map((g, i) => (
-          <nav class="sitemap-group" aria-labelledby={`sitemap-g-${i}`}>
-            <h2 id={`sitemap-g-${i}`}>{g.title}</h2>
-            <ul>
+        groups.map((g) => (
+          <nav class="sitemap-group" id={`sitemap-${g.key}`} aria-labelledby={`sitemap-h-${g.key}`}>
+            <div class="sitemap-group-head">
+              <span class="icon-badge"><Icon name={g.icon} /></span>
+              <div>
+                <h2 id={`sitemap-h-${g.key}`}>{g.title}</h2>
+                <p class="sitemap-count">{ctx.tp('sitemap.pages', g.count)}</p>
+              </div>
+            </div>
+            <p class="sitemap-text">{g.text}</p>
+            <ul class="sitemap-pages" role="list">
               {g.pages.map((p: any) => (
-                <li>
-                  <a class="map-link" href={p.href}>{p.label}</a>
+                <li class="sitemap-page">
+                  <a class="map-link map-link-main" href={p.href}><span>{p.label}</span><Icon name="arrow" /></a>
                   {p.children.length > 0 && (
-                    <ul>
+                    <ul class="sitemap-children" role="list">
                       {p.children.map((c: any) => <li><a class="map-link" href={c.href}>{c.label}</a></li>)}
                     </ul>
                   )}

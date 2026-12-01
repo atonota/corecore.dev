@@ -13,6 +13,7 @@ translations:
     slug: anmeldung-mit-jedem-oidc-anbieter
     title: Anmeldung mit jedem OIDC-Anbieter
     summary: "Standard ist {{idp}}. Sie können aber jeden Anbieter einsetzen, der OIDC unterstützt, und Ihre Leute melden sich so an, wie sie es gewohnt sind."
+    outcome: "Bestehender Identitätsdienst an einem Nachmittag angebunden"
     blocks:
       audience:
         md: |
@@ -32,6 +33,7 @@ translations:
     slug: sign-in-with-any-oidc-provider
     title: Sign-in with any OIDC provider
     summary: "{{idp}} is the default. But you can use any provider that supports OIDC, and your people sign in just as they always have."
+    outcome: "Your existing identity service connected in an afternoon"
     blocks:
       audience:
         md: |
@@ -51,6 +53,7 @@ translations:
     slug: her-oidc-saglayicisiyla-giris
     title: Her OIDC sağlayıcısıyla giriş
     summary: "Varsayılan sağlayıcı {{idp}} ürünüdür. Yine de OIDC destekleyen her sağlayıcıyı kullanabilirsiniz ve ekibiniz alıştığı yoldan giriş yapmaya devam eder."
+    outcome: "Mevcut kimlik hizmetiniz bir öğleden sonrada bağlanır"
     blocks:
       audience:
         md: |

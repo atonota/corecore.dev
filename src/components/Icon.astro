@@ -30,6 +30,21 @@ const paths: Record<string, string> = {
   building: '<path d="M4 21V3h11v5h5v13h-6v-4h-3v4zm3-14v2h2V7zm4 0v2h2V7zm-4 4v2h2v-2zm4 0v2h2v-2zm6 1v2h2v-2zm-10 3v2h2v-2zm4 0v2h2v-2zm6 1v2h2v-2z" fill="currentColor"/>',
   doc: '<path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h6v-2z" fill="currentColor"/>',
   draft: '<path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 1.5V8h4.5z" fill="currentColor"/>',
+  heart: '<path d="M12 21 3.8 12.9A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 8.2 6.5z" fill="currentColor"/>',
+  leaf: '<path d="M20 3c0 9-4.5 15-12 15-1 0-2-.2-2.8-.5L3.4 20.4 2 19l2.1-2.1C3.4 15.8 3 14.5 3 13 3 7 9 3 20 3zM7.6 15.8C10 11.6 13 9 16.6 7.6 12 8.4 8.8 11 6.6 14.8z" fill="currentColor"/>',
+  clock: '<path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 5v6.4l5 3 1-1.7-4-2.4V7z" fill="currentColor"/>',
+  euro: '<path d="M15 4c1.6 0 3 .4 4.2 1.2l-1.1 1.7A5.6 5.6 0 0 0 15 6c-2.5 0-4.6 1.6-5.4 4H15v2H9.1l-.1 1 .1 1H15v2H9.6c.8 2.4 2.9 4 5.4 4 1.1 0 2.2-.3 3.1-.9l1.1 1.7A7.6 7.6 0 0 1 7.5 16H5v-2h2.1L7 13l.1-1H5v-2h2.5A7.6 7.6 0 0 1 15 4z" fill="currentColor"/>',
+  handshake: '<path d="M2 7h4l3-2h3l2 1.5L16 5h2l4 2v6l-2 1-6 5.5a1.8 1.8 0 0 1-2.6 0L11 19l-1 .4a1.8 1.8 0 0 1-2.2-.7L7 17.6a1.8 1.8 0 0 1-1.6-2.2L2 13zm9.4 1L9 10.5a1.4 1.4 0 0 0 2 2l2.5-2.3 5 4.6L20 14V8.3L17.6 7h-1.2z" fill="currentColor"/>',
+  scale: '<path d="M11 3h2v2h6l3 7a4 4 0 0 1-8 0l2.7-6H13v13h4v2H7v-2h4V6H7.3L10 12a4 4 0 0 1-8 0l3-7h6zm7 4.4L16.2 11h3.6zM6 7.4 4.2 11h3.6z" fill="currentColor"/>',
+  server: '<path d="M4 3h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 3v2h2V6zm-2 7h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1zm2 3v2h2v-2z" fill="currentColor"/>',
+  compass: '<path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm4.5 5.5-6.3 2.7-2.7 6.3 6.3-2.7zM12 10.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z" fill="currentColor"/>',
+  book: '<path d="M4 4.5C4 3.7 4.7 3 5.5 3H11v16H5.5c-.6 0-1.1.1-1.5.4zM13 3h5.5c.8 0 1.5.7 1.5 1.5v14.9c-.4-.3-.9-.4-1.5-.4H13zM4 21h7v-1H5.5a1 1 0 0 0 0 1zm9 0h7a1 1 0 0 0-1.5-1H13z" fill="currentColor"/>',
+  home: '<path d="M12 3 2 11.5l1.3 1.5L5 11.6V21h5v-6h4v6h5v-9.4l1.7 1.4 1.3-1.5z" fill="currentColor"/>',
+  minus: '<rect x="5" y="11" width="14" height="2" rx="1" fill="currentColor"/>',
+  partial: '<path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 2v14a7 7 0 0 0 0-14z" fill="currentColor"/>',
+  quote: '<path d="M4 18v-5.5C4 8.4 6.2 5.6 10 5l.6 1.9C8.4 7.6 7.4 9 7.3 11H10v7zm10 0v-5.5c0-4.1 2.2-6.9 6-7.5l.6 1.9c-2.2.7-3.2 2.1-3.3 4.1H20v7z" fill="currentColor"/>',
+  cookie: '<path d="M12 2a10 10 0 1 0 10 10 3.5 3.5 0 0 1-4-3.5 3.5 3.5 0 0 1-3.5-3.5A3.5 3.5 0 0 1 12 2zM8 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm6 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-6 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" fill="currentColor"/>',
+  star: '<path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/>',
 };
 if (!paths[name]) throw new Error(`Unknown icon: ${name}`);
 ---

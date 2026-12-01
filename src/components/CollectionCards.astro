@@ -1,8 +1,13 @@
 ---
 // Cards for the published records of a collection in the page locale.
 // "news" means resources whose kind is news; "resources" leaves news out.
+// Each collection has its own character: product cards, solution tiles with an outcome over the
+// photo, editorial story cards with a highlighted metric, resources with type filter chips (no
+// JavaScript: radio buttons and :has()) and a featured guide, news as a featured story followed by
+// a timeline. `listing` is set on the collection's own listing page (featured item, filters).
 import Badge from './Badge.astro';
 import Photo from './Photo.astro';
+import Icon from './Icon.astro';
 import { collectionRecords } from '../lib/site-data.mjs';
 
 interface Props {
@@ -16,48 +21,175 @@ interface Props {
   /** Records to show instead of the whole collection (used for relations). */
   only?: any[];
   headingLevel?: 3 | 4;
+  /** The collection's own listing page: featured item, filters and timeline. */
+  listing?: boolean;
 }
-const { ctx, collection, kind, limit, group, count = false, exclude = [], only, headingLevel = 3 } = Astro.props;
+const { ctx, collection, kind, limit, group, count = false, exclude = [], only, headingLevel = 3, listing = false } = Astro.props;
 const source = collection === 'news' ? 'resources' : collection;
 let list = only ?? collectionRecords(ctx.records, collection, ctx.locale, { kind, exclude });
 if (limit) list = list.slice(0, limit);
-const KIND_ORDER = ['guide', 'article', 'report', 'event'];
-const groups = group === 'kind' ? KIND_ORDER.map((k) => ({ kind: k, items: list.filter((r) => r.kind === k) })).filter((g) => g.items.length) : [{ kind: '', items: list }];
 const H = headingLevel === 4 ? 'h4' : 'h3';
-const G = headingLevel === 4 ? 'h3' : 'h3';
+const G = 'h3';
+const KIND_ORDER = ['guide', 'article', 'report', 'event'];
+
+// The featured record leads the listing of resources and news.
+const featured = listing && collection === 'resources' && list.length > 3 ? list[0] : null;
+const rest = featured ? list.slice(1) : list;
+const groups = group === 'kind' ? KIND_ORDER.map((k) => ({ kind: k, items: rest.filter((r) => r.kind === k) })).filter((g) => g.items.length) : [{ kind: '', items: rest }];
+const filterKinds = listing && group === 'kind' ? KIND_ORDER.filter((k) => list.some((r) => r.kind === k)) : [];
+const filterName = `filter-${collection}`;
+
+// The first figure of a story's results is its highlighted metric.
+const metricOf = (r: any) => {
+  const stats = (r.sections ?? []).find((s: any) => s.type === 'stats');
+  const item = stats?.items?.[0];
+  if (!item) return null;
+  const label = ctx.tr(r).texts?.[item.id]?.title;
+  if (!label) return null;
+  const value = item.unit === 'percent' ? ctx.number(item.value / 100, { style: 'percent', maximumFractionDigits: 2 }) : item.unit === 'eur' ? ctx.money(item.value) : ctx.number(item.value, { maximumFractionDigits: 1 });
+  return { value: `${item.prefix ?? ''}${value}${item.suffix ?? ''}`, label };
+};
+const variant = source === 'solutions' ? 'tile' : source === 'customer_stories' ? 'story' : collection === 'news' && listing ? 'timeline' : 'card';
 ---
 {count && <p class="count muted">{ctx.tp('listing.count', list.length)}</p>}
-{
-  groups.map((g) => (
-    <div class="collection-group">
-      {g.kind && <G class="group-title">{ctx.t(`resource.kinds.${g.kind}`)}</G>}
-      <ul class="grid" role="list">
-        {g.items.map((r: any) => {
+<div class={`collection collection-${collection}${filterKinds.length ? ' filterable' : ''}`}>
+  {filterKinds.length > 0 && (
+    <fieldset class="filter-chips">
+      <legend class="filter-legend">{ctx.t('listing.filter')}</legend>
+      <div class="chips">
+        <label class="choice chip-choice"><input type="radio" name={filterName} value="all" checked /><span>{ctx.t('listing.all')}</span></label>
+        {filterKinds.map((k) => (
+          <label class="choice chip-choice"><input type="radio" name={filterName} value={k} /><span>{ctx.t(`resource.kinds.${k}`)}</span></label>
+        ))}
+      </div>
+    </fieldset>
+  )}
+
+  {featured && (() => {
+    const tr = ctx.tr(featured);
+    return (
+      <a class="featured" href={ctx.record(source, featured.id)} data-kind={featured.kind}>
+        {featured.image && <span class="featured-media"><Photo ctx={ctx} id={featured.image} preset="head" decorative where={`${source}/${featured.id}`} /></span>}
+        <span class="featured-copy">
+          <span class="chip-row">
+            <span class="chip chip-accent">{ctx.t('listing.featured')}</span>
+            <span class="chip">{ctx.t(`resource.kind.${featured.kind}`)}</span>
+          </span>
+          <H class="featured-title">{tr.title}</H>
+          <span class="featured-text">{tr.summary}</span>
+          {featured.date && <time class="card-date" datetime={featured.date}>{ctx.date(featured.date)}</time>}
+          <span class="card-more">{ctx.t('listing.readMore')} <Icon name="arrow" /></span>
+        </span>
+      </a>
+    );
+  })()}
+
+  {variant === 'timeline' ? (
+    <>
+      {rest.length > 0 && (() => {
+        const lead = rest[0];
+        const tr = ctx.tr(lead);
+        return (
+          <a class="featured featured-news" href={ctx.record(source, lead.id)}>
+            {lead.image && <span class="featured-media"><Photo ctx={ctx} id={lead.image} preset="head" decorative where={`${source}/${lead.id}`} /></span>}
+            <span class="featured-copy">
+              <span class="chip-row"><span class="chip chip-accent">{ctx.t('listing.latest')}</span></span>
+              {lead.date && <time class="card-date" datetime={lead.date}>{ctx.date(lead.date)}</time>}
+              <H class="featured-title">{tr.title}</H>
+              <span class="featured-text">{tr.summary}</span>
+              <span class="card-more">{ctx.t('listing.readMore')} <Icon name="arrow" /></span>
+            </span>
+          </a>
+        );
+      })()}
+      <ol class="news-timeline">
+        {rest.slice(1).map((r: any) => {
           const tr = ctx.tr(r);
-          const href = ctx.record(source, r.id);
           return (
-            <li>
-              <a class={`card${r.image ? ' card-with-media' : ''}`} href={href}>
-                {r.image && <span class="card-media"><Photo ctx={ctx} id={r.image} preset="card" decorative where={`${source}/${r.id}`} /></span>}
-                {source === 'solutions' && <span class="eyebrow">{ctx.t(`collection.kind.${r.kind}`)}</span>}
-                {source === 'customer_stories' && <span class="eyebrow">{r.company}</span>}
-                {source === 'resources' && r.kind !== 'news' && <span class="eyebrow">{ctx.t(`resource.kind.${r.kind}`)}</span>}
-                {r.date && (source === 'resources') && <time class="card-date" datetime={r.date}>{ctx.date(r.date)}</time>}
-                <H class="card-title">{tr.title}</H>
-                {source === 'jobs' && (
-                  <span class="card-meta">
-                    <span>{tr.location}</span>
-                    <span>{tr.employment}</span>
-                  </span>
-                )}
-                <p>{tr.summary}</p>
-                {r.readiness && <Badge ctx={ctx} status={r.readiness} />}
-                <span class="card-more">{ctx.t('listing.readMore')}</span>
+            <li class="news-entry">
+              <time class="news-date" datetime={r.date}>{ctx.date(r.date)}</time>
+              <a class="news-card" href={ctx.record(source, r.id)}>
+                {r.image && <span class="news-thumb"><Photo ctx={ctx} id={r.image} preset="card" decorative where={`${source}/${r.id}`} /></span>}
+                <span class="news-copy">
+                  <H class="card-title">{tr.title}</H>
+                  <span class="news-text">{tr.summary}</span>
+                  <span class="card-more">{ctx.t('listing.readMore')}</span>
+                </span>
               </a>
             </li>
           );
         })}
-      </ul>
-    </div>
-  ))
-}
+      </ol>
+    </>
+  ) : (
+    groups.map((g) => (
+      <div class="collection-group" data-kind={g.kind || undefined}>
+        {g.kind && <G class="group-title">{ctx.t(`resource.kinds.${g.kind}`)}</G>}
+        <ul class={`grid grid-3 grid-${variant}`} role="list">
+          {g.items.map((r: any) => {
+            const tr = ctx.tr(r);
+            const href = ctx.record(source, r.id);
+            if (variant === 'tile') {
+              return (
+                <li>
+                  <a class={`tile${r.image ? ' tile-photo' : ''}`} href={href}>
+                    {r.image && <span class="tile-media"><Photo ctx={ctx} id={r.image} preset="square" decorative where={`${source}/${r.id}`} /></span>}
+                    <span class="tile-copy">
+                      <span class="chip chip-inverse">{ctx.t(`collection.kind.${r.kind}`)}</span>
+                      <H class="tile-title">{tr.title}</H>
+                      {tr.outcome && <span class="tile-outcome"><Icon name="chart" />{tr.outcome}</span>}
+                      <span class="tile-more">{ctx.t('listing.readMore')} <Icon name="arrow" /></span>
+                    </span>
+                  </a>
+                </li>
+              );
+            }
+            if (variant === 'story') {
+              const metric = metricOf(r);
+              return (
+                <li>
+                  <a class="story-card" href={href}>
+                    {r.image && <span class="card-media story-media"><Photo ctx={ctx} id={r.image} preset="card" decorative where={`${source}/${r.id}`} /></span>}
+                    <span class="story-copy">
+                      <span class="eyebrow">{r.company}</span>
+                      {metric && (
+                        <span class="story-metric"><span class="story-metric-value">{metric.value}</span><span class="story-metric-label">{metric.label}</span></span>
+                      )}
+                      <H class="story-title">{tr.title}</H>
+                      {tr.industry && <span class="card-meta"><span>{tr.industry}</span></span>}
+                      <span class="card-more">{ctx.t('listing.readStory')} <Icon name="arrow" /></span>
+                    </span>
+                  </a>
+                </li>
+              );
+            }
+            return (
+              <li data-kind={source === 'resources' ? r.kind : undefined}>
+                <a class={`card${r.image ? ' card-with-media' : ''}`} href={href}>
+                  {r.image && <span class="card-media"><Photo ctx={ctx} id={r.image} preset="card" decorative where={`${source}/${r.id}`} /></span>}
+                  {source === 'resources' && (
+                    <span class="chip-row">
+                      <span class="chip">{ctx.t(`resource.kind.${r.kind}`)}</span>
+                      {r.date && <time class="card-date" datetime={r.date}>{ctx.date(r.date)}</time>}
+                    </span>
+                  )}
+                  {source === 'products' && r.readiness && <Badge ctx={ctx} status={r.readiness} />}
+                  <H class="card-title">{tr.title}</H>
+                  {source === 'jobs' && (
+                    <span class="card-meta">
+                      <span>{tr.location}</span>
+                      <span>{tr.employment}</span>
+                    </span>
+                  )}
+                  <p>{tr.summary}</p>
+                  {source !== 'products' && r.readiness && <Badge ctx={ctx} status={r.readiness} />}
+                  <span class="card-more">{ctx.t('listing.readMore')} <Icon name="arrow" /></span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))
+  )}
+</div>

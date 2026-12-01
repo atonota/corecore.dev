@@ -29,6 +29,7 @@ test.describe('contact form', () => {
   test('intent and context come from the query; fields follow the intent', async ({ page }) => {
     await open(page, 'de/kontakt?intent=partnership&product_id=sdk&solution_id=nicht-vorhanden');
     await expect(page.locator('input[data-field="intent"][value="partnership"]')).toBeChecked();
+    await expect(page.locator('#form-contact-intent-combo')).toContainText('Partnerschaft');
     const context = page.locator('[data-context]');
     await expect(context).toBeVisible();
     await expect(context).toContainText('Partnerschaft');
@@ -37,7 +38,8 @@ test.describe('contact form', () => {
     await expect(context).not.toContainText('nicht-vorhanden');
     await expect(page.locator('[data-field-box="partner_type"]')).toBeVisible();
     await expect(page.locator('[data-field-box="publication"]')).toBeHidden();
-    await page.locator('label.choice:has(input[value="media"])').click();
+    await page.locator('#form-contact-intent-combo').click();
+    await page.getByRole('option', { name: 'Presse und Medien' }).click();
     await expect(page.locator('[data-field-box="publication"]')).toBeVisible();
     await expect(page.locator('[data-field-box="partner_type"]')).toBeHidden();
   });
@@ -75,13 +77,22 @@ test.describe('contact form', () => {
     expect(requests.some((r) => r.includes('erika') || r.includes('Mustermann'))).toBe(false);
   });
 
-  test('keyboard: radio options and the submit button show the focus bar', async ({ page }) => {
+  test('keyboard: the topic combobox and the submit button show the focus bar', async ({ page }) => {
     await open(page, 'tr/iletisim');
-    await page.locator('#form-contact-intent').focus();
+    const combo = page.locator('#form-contact-intent-combo');
+    await combo.focus();
     await page.keyboard.press(KEYS.next);
     await page.keyboard.press(KEYS.prev);
+    await expect(combo).toBeFocused();
+    expect(await focusIndicatorProblem(page)).toBe('');
     await page.keyboard.press('ArrowDown');
+    await expect(combo).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(combo).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('input[data-field="intent"]:checked')).toHaveCount(1);
+    await expect(combo).toBeFocused();
+    await page.locator('#form-contact button[type="submit"]').focus();
     expect(await focusIndicatorProblem(page)).toBe('');
   });
 });

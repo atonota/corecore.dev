@@ -9,6 +9,9 @@ import Photo from './Photo.astro';
 import ArchDiagram from './ArchDiagram.astro';
 import DependencyDiagram from './DependencyDiagram.astro';
 import CollectionCards from './CollectionCards.astro';
+import Tabs from './Tabs.astro';
+import Compare from './Compare.astro';
+import RolesTable from './RolesTable.astro';
 import { repositories, site } from '../site.config.mjs';
 import glossary from '../i18n/glossary.json';
 import { collectionRecords } from '../lib/site-data.mjs';
@@ -55,7 +58,9 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
   sections.map((s: any, index: number) => {
     const head = text(s.id);
     const hid = `sec-${s.id}`;
-    const cls = `section section-${s.type}${s.band ? ' band' : ''}`;
+    const cls = `section section-${s.type}${s.band ? ' band' : ''}${s.type === 'cta' ? ' cta-band' : ''}`;
+    // Section types whose heading is visually hidden: the content itself carries the message.
+    const hiddenHead = s.type === 'notice' || s.type === 'quote' || s.type === 'pullquote';
     if (s.type === 'hero') {
       return (
         <section class="hero" aria-labelledby="page-title">
@@ -83,13 +88,99 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
       <section class={cls} id={s.id} aria-labelledby={hid}>
         <div class="wrap">
           {s.type !== 'diagram' && (
-            <div class={`section-head${s.type === 'notice' ? ' sr-only' : ''}`}>
+            <div class={`section-head${hiddenHead ? ' sr-only' : ''}`}>
               <h2 id={hid}>{head.title}</h2>
               {head.text && <p>{head.text}</p>}
             </div>
           )}
 
           {s.type === 'prose' && <div class="prose" set:html={ctx.html(head.html, where)} />}
+
+          {s.type === 'iconlist' && (
+            <ul class="icon-list" role="list">
+              {s.items.map((item: any) => (
+                <li class="icon-item">
+                  <span class="icon-badge"><Icon name={item.icon ?? 'check'} /></span>
+                  <div>
+                    <h3>{text(item.id).title}</h3>
+                    {text(item.id).text && <p>{text(item.id).text}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'bento' && (
+            <ul class="bento" role="list">
+              {s.items.map((item: any) => (
+                <li class={`bento-tile${item.size === 'wide' ? ' bento-wide' : ''}${item.photo ? ' bento-photo' : ''}`}>
+                  {item.photo && <span class="bento-media"><Photo ctx={ctx} id={item.photo} preset="card" decorative where={`${where} ${item.id}`} /></span>}
+                  <div class="bento-copy">
+                    {item.icon && <span class="icon-badge"><Icon name={item.icon} /></span>}
+                    <h3>{text(item.id).title}</h3>
+                    <p>{text(item.id).text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'tabs' && <Tabs ctx={ctx} id={s.id} items={s.items.map((item: any) => ({ id: item.id, icon: item.icon, title: text(item.id).title, html: ctx.html(text(item.id).html, where) }))} />}
+
+          {s.type === 'compare' && <Compare ctx={ctx} section={s} text={text} />}
+
+          {s.type === 'roles' && <RolesTable ctx={ctx} caption={head.title} />}
+
+          {s.type === 'quote' && (
+            <figure class="quote-hero">
+              <Icon name="quote" class="quote-mark" />
+              <blockquote><p>{head.quote}</p></blockquote>
+              <figcaption class="person">
+                {s.photo ? (
+                  <span class="person-photo avatar-photo"><Photo ctx={ctx} id={s.photo} preset="avatar" decorative where={`${where} ${s.id}`} /></span>
+                ) : (
+                  <span class="avatar" aria-hidden="true">{initials(s.person)}</span>
+                )}
+                <span><strong>{s.person}</strong><span class="muted">{head.role}, {s.company}</span></span>
+              </figcaption>
+            </figure>
+          )}
+
+          {s.type === 'pullquote' && (
+            <figure class="pull-quote">
+              <blockquote><p>{head.quote}</p></blockquote>
+              {head.cite && <figcaption>{head.cite}</figcaption>}
+            </figure>
+          )}
+
+          {s.type === 'statusboard' && (
+            <ul class="status-board" role="list">
+              {s.items.map((item: any) => (
+                <li class={`status-row status-${item.state}`}>
+                  <span class="status-light" aria-hidden="true"></span>
+                  <div>
+                    <h3>{text(item.id).title}</h3>
+                    {text(item.id).text && <p>{text(item.id).text}</p>}
+                  </div>
+                  <span class="status-state">{ctx.t(`statusboard.${item.state}`)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {s.type === 'certs' && (
+            <ul class="cert-grid" role="list">
+              {s.items.map((item: any) => (
+                <li class="cert-card">
+                  <span class="cert-seal" aria-hidden="true"><Icon name="shield" /></span>
+                  <p class="cert-code"><code>{item.code}</code></p>
+                  <h3>{text(item.id).title}</h3>
+                  <p>{text(item.id).text}</p>
+                  <span class={`chip chip-${item.state}`}>{ctx.t(`certs.${item.state}`)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {s.type === 'notice' && (
             <Notice title={head.notice_title ?? head.title} tone={s.tone ?? 'accent'} icon={s.icon ?? 'info'}>
@@ -222,7 +313,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
             <div class="faq">
               {s.items.map((item: any) => (
                 <details>
-                  <summary>{text(item.id).title}</summary>
+                  <summary><span class="faq-q">{text(item.id).title}</span></summary>
                   <div class="prose"><p>{text(item.id).text}</p></div>
                 </details>
               ))}
@@ -242,7 +333,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
             </ul>
           )}
 
-          {s.type === 'collection' && <CollectionCards ctx={ctx} collection={s.source} kind={s.kind} limit={s.limit} group={s.group} count={s.count} />}
+          {s.type === 'collection' && <CollectionCards ctx={ctx} collection={s.source} kind={s.kind} limit={s.limit} group={s.group} count={s.count} listing={!!s.count} />}
 
           {s.type === 'table' && (
             <div class="table-wrap" role="region" aria-label={head.caption} tabindex="0">
@@ -251,7 +342,11 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                 <thead><tr>{head.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
                 <tbody>
                   {head.rows.map((row: string[]) => (
-                    <tr>{row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>
+                    <tr>{row.map((cell, i) => {
+                      // Technical names such as cookie names (with an underscore) are code: never hyphenated.
+                      const body = /^[\w<>.-]*_[\w<>.-]*$/.test(cell) ? <code>{cell}</code> : cell;
+                      return i === 0 ? <th scope="row">{body}</th> : <td>{body}</td>;
+                    })}</tr>
                   ))}
                 </tbody>
               </table>

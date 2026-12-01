@@ -13,7 +13,7 @@ sections:
       - { id: s-step-contract }
       - { id: s-step-review }
   - id: requirements
-    type: features
+    type: iconlist
     demo: true
     band: true
     items:
@@ -21,7 +21,22 @@ sections:
       - { id: req-privacy, icon: lock }
       - { id: req-ethics, icon: users }
       - { id: req-invoice, icon: doc }
-  - { id: cta, type: cta, target: contact, intent: supplier }
+      - { id: req-climate, icon: leaf }
+      - { id: req-continuity, icon: server }
+  - id: supplier-faq
+    type: faq
+    demo: true
+    items:
+      - { id: sfaq-who }
+      - { id: sfaq-duration }
+      - { id: sfaq-payment }
+      - { id: sfaq-small }
+      - { id: sfaq-review }
+  - id: cta
+    type: cta
+    target: contact
+    intent: supplier
+    band: true
 translations:
   de-DE:
     status: published
@@ -60,6 +75,30 @@ translations:
         title: "Zeigen Sie uns, was Sie können"
         md: "Beschreiben Sie Ihre Leistung in wenigen Sätzen. Innerhalb von fünf Werktagen hören Sie von uns."
         button: "Angebot einreichen"
+      req-climate:
+        title: "Klimabewusstsein"
+        text: "Wir fragen nach Ihrem Strom, Ihren Wegen und Ihren Zielen. Ein Zertifikat verlangen wir nicht, wohl aber einen ehrlichen Plan."
+      req-continuity:
+        title: "Belastbarer Betrieb"
+        text: "Wer Teile unserer Plattform trägt, braucht einen erprobten Notfallplan und eine Vertretung, die auch im Urlaub erreichbar ist."
+      supplier-faq:
+        title: "Fragen von Lieferanten"
+        text: "Was Unternehmen wissen möchten, bevor sie mit uns zusammenarbeiten."
+      sfaq-who:
+        title: "Welche Lieferanten suchen wir?"
+        text: "Rechenzentren und Hosting, Sicherheitsprüfungen, Übersetzung und Lokalisierung, Barrierefreiheitstests sowie Büro- und Reisedienstleistungen. Andere Angebote prüfen wir gern, wenn sie zu unserer Arbeit passen."
+      sfaq-duration:
+        title: "Wie lange dauert die Aufnahme?"
+        text: "Meist zwischen zwei und vier Wochen. Den größten Teil der Zeit beansprucht die Sicherheits- und Datenschutzprüfung, die wir gemeinsam mit Ihnen durchgehen."
+      sfaq-payment:
+        title: "Wann zahlen Sie Rechnungen?"
+        text: "Innerhalb von 30 Tagen nach Eingang einer vollständigen Rechnung, in Euro und per Überweisung. Elektronische Rechnungen im Format XRechnung oder ZUGFeRD sind uns am liebsten."
+      sfaq-small:
+        title: "Arbeiten Sie auch mit kleinen Unternehmen?"
+        text: "Sehr gern. Viele unserer besten Partner sind Teams mit wenigen Menschen. Wir passen den Umfang der Prüfung an das an, was Sie für uns tun."
+      sfaq-review:
+        title: "Wie oft wird die Zusammenarbeit überprüft?"
+        text: "Einmal im Jahr in einem kurzen Gespräch, bei kritischen Dienstleistungen zusätzlich nach jeder größeren Änderung. Wir sagen offen, was gut lief und was wir uns anders wünschen."
   en-GB:
     status: published
     title: "Working with suppliers"
@@ -97,6 +136,30 @@ translations:
         title: "Show us what you do"
         md: "Describe your service in a few sentences. You will hear from us within five working days."
         button: "Submit an offer"
+      req-climate:
+        title: "Climate awareness"
+        text: "We ask about your electricity, your journeys and your targets. We do not demand a certificate, but we do want an honest plan."
+      req-continuity:
+        title: "Resilient operations"
+        text: "Anyone who carries part of our platform needs a tested contingency plan and a deputy who can be reached during the holidays as well."
+      supplier-faq:
+        title: "Questions from suppliers"
+        text: "What companies want to know before they work with us."
+      sfaq-who:
+        title: "Which suppliers are we looking for?"
+        text: "Data centres and hosting, security audits, translation and localisation, accessibility testing, and office and travel services. We are happy to consider other offers if they fit our work."
+      sfaq-duration:
+        title: "How long does onboarding take?"
+        text: "Usually between two and four weeks. The security and data protection review takes most of that time, and we work through it together with you."
+      sfaq-payment:
+        title: "When do you pay invoices?"
+        text: "Within 30 days of receiving a complete invoice, in euros and by bank transfer. We prefer electronic invoices in the XRechnung or ZUGFeRD format."
+      sfaq-small:
+        title: "Do you work with small companies too?"
+        text: "Gladly. Many of our best partners are teams of just a few people. We scale the review to what you actually do for us."
+      sfaq-review:
+        title: "How often is the relationship reviewed?"
+        text: "Once a year in a short conversation, and for critical services also after every major change. We say openly what went well and what we would like done differently."
   tr-TR:
     status: published
     title: "Tedarikçilerimizle birlikte çalışmak"
@@ -134,3 +197,27 @@ translations:
         title: "Neler yapabildiğinizi bize gösterin"
         md: "Hizmetinizi birkaç cümleyle anlatın. Beş iş günü içinde bizden haber alırsınız."
         button: "Teklif gönderin"
+      req-climate:
+        title: "İklim bilinci"
+        text: "Elektriğinizi, yolculuklarınızı ve hedeflerinizi sorarız. Sertifika şart koşmayız, ama dürüst bir plan görmek isteriz."
+      req-continuity:
+        title: "Dayanıklı işletim"
+        text: "Platformumuzun bir parçasını taşıyan her tedarikçinin denenmiş bir acil durum planı olmalı. Tatil günlerinde bile ulaşılabilen bir yedek kişi de gerekir."
+      supplier-faq:
+        title: "Tedarikçilerden gelen sorular"
+        text: "Şirketlerin bizimle çalışmadan önce bilmek istedikleri."
+      sfaq-who:
+        title: "Hangi tedarikçileri arıyoruz?"
+        text: "Veri merkezi ve barındırma, güvenlik denetimi, çeviri ve yerelleştirme, erişilebilirlik testleri, ofis ve seyahat hizmetleri. İşimize uyan başka teklifleri de memnuniyetle değerlendiririz."
+      sfaq-duration:
+        title: "Kayıt süreci ne kadar sürer?"
+        text: "Çoğunlukla iki ile dört hafta arasında. Sürenin büyük bölümünü güvenlik ve veri koruma incelemesi alır. Bu incelemeyi sizinle birlikte yürütürüz."
+      sfaq-payment:
+        title: "Faturaları ne zaman ödüyorsunuz?"
+        text: "Eksiksiz bir fatura elimize ulaştıktan sonraki 30 gün içinde, avro olarak ve banka havalesiyle öderiz. En çok XRechnung ya da ZUGFeRD biçimindeki elektronik faturaları tercih ederiz."
+      sfaq-small:
+        title: "Küçük şirketlerle de çalışıyor musunuz?"
+        text: "Memnuniyetle. En iyi ortaklarımızın çoğu birkaç kişilik ekiplerdir. İncelemenin kapsamını, bizim için yaptığınız işin büyüklüğüne göre ayarlarız."
+      sfaq-review:
+        title: "İş birliği ne sıklıkla gözden geçirilir?"
+        text: "Yılda bir kez kısa bir görüşmeyle. Kritik hizmetlerde ayrıca her büyük değişiklikten sonra. Neyin iyi gittiğini ve neyi farklı görmek istediğimizi açıkça söyleriz."

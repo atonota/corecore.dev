@@ -93,7 +93,7 @@ Siteyi arama motorlarına açmak için şu adımları izleyin:
 Yayından önce şu bilgileri de tamamlayın:
 
 1. Örnek içerikleri değiştirin ve `demo: true` satırlarını silin. `npm run demo:report` komutu kalan örnek içeriği listeler.
-2. `src/site.config.mjs` dosyasında `legal_company_name`, `registered_address` ve `registration_number` alanlarına gerçek bilgileri yazın. Bugün bu alanlarda "Muster" ile başlayan örnek değerler var. Sonra aynı bölümdeki `demo: true` satırını silin. Alt bilgideki telif satırı şirket adından ve yıldan oluşur.
+2. `src/site.config.mjs` dosyasında `legal_company_name` ve `registered_address` alanlarına gerçek bilgileri yazın. Bugün bu alanlarda "Muster" ile başlayan örnek değerler var. Sonra aynı bölümdeki `demo: true` satırını silin. Alt bilgideki telif satırı şirket adından ve yıldan oluşur. Sicil numarası (`registration_number`) sitede gösterilmez. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
 3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
 4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
 5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
@@ -141,3 +141,62 @@ Bir çeviri taslaksa o dil menüde görünmez. Dil seçicide o dil "Henüz mevcu
 ## Impressum
 
 Almanca yayın için Impressum sayfası gerekir. Sayfa `src/content/pages/impressum.yaml` dosyasındadır. Sayfadaki şirket bilgileri bugün yer tutucudur. Gerçek şirket bilgilerini yayından önce yazın.
+
+Sicil ve vergi bilgileri bölümü kaldırıldı. Şirketi temsil eden kişi bölümü de kaldırıldı. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır. Alman hukuku bu bilgileri isteyebilir. Yayından önce bir hukukçuya sorun.
+
+## Çerez onay bandı
+
+Siteyi ilk kez açan ziyaretçi alt kenarda bir onay bandı görür. Bant ekranın yüzde 30 ile 45 arasını kaplar. Bantta üç düğme vardır:
+
+- "Tümünü kabul et" düğmesi bütün kategorilere onay verir.
+- "Tümünü reddet" düğmesi bütün kategorileri reddeder. Bu iki düğme aynı büyüklükte ve aynı renktedir. GDPR bunu ister.
+- "Ayarlar" düğmesi kategorileri açar. Zorunlu kategori her zaman açıktır. İstatistik ve pazarlama kategorilerini ziyaretçi seçer.
+
+Seçim yalnız ziyaretçinin tarayıcısında saklanır. Saklama adı `corecore-consent` olur. Seçim hiçbir sunucuya gitmez. Ziyaretçi alt bilgideki "Çerez ayarları" bağlantısıyla bandı yeniden açar.
+
+Site bugün hiçbir izleme aracı yüklemez. Bant yalnız seçimi kaydeder. İleride bir araç eklenirse kod seçimi `window.consent` üzerinden okur. Seçim değişince `consentchange` olayı gelir. Bir aracı yalnız onay varsa yükleyin.
+
+Bandın metinleri `src/i18n` klasöründeki dosyalarda `consent` başlığı altındadır. Bandın kodu `src/components/ConsentBanner.astro` dosyasındadır.
+
+## Çerez politikası
+
+Çerez politikası `src/content/pages/cookies.yaml` dosyasındadır. Metin altı hizmeti anlatır: Yandex Metrica, Google Analytics, Meta Pixel, Criteo, AdRoll ve Taboola. Metin GDPR ve KVKK kurallarına göre yazıldı.
+
+Bu metin bir taslaktır. Bir hukukçu metni okumadan yayımlamayın. Çerez adları ve süreleri hizmetlerin Aralık 2026 belgelerinden alındı. Hizmetler bu bilgileri değiştirebilir. Siteye bir hizmet eklemeden önce tabloyu yeniden kontrol edin.
+
+Gizlilik bildirimi çerez politikasına bağlantı verir.
+
+## Bölüm türleri
+
+Her sayfa `sections` listesinden oluşur. Bir bölümün türünü `type` satırı belirler. Bölümün metinleri aynı dosyanın `texts` alanındadır. Kullanabileceğiniz türler şunlardır:
+
+- `prose` türü düz metin gösterir.
+- `stats` türü büyük rakamlar gösterir.
+- `features` türü özellikleri kartlarla gösterir.
+- `iconlist` türü simgeli kısa bir liste gösterir.
+- `bento` türü farklı boyutlarda kutular gösterir. Bir kutu `size: wide` ile geniş olur. Kutuya `photo` ile fotoğraf eklenir.
+- `tabs` türü sekmeler gösterir. Her sekmenin başlığı ve metni vardır.
+- `compare` türü bir karşılaştırma tablosu gösterir. Hücre değeri `yes`, `no` ya da `partial` olur. Yazı gereken hücrede `{ text: kimlik }` kullanın.
+- `quote` türü büyük bir alıntı gösterir. `pullquote` türü metin içinde vurgulu bir alıntı gösterir.
+- `statusboard` türü bir durum panosu gösterir. Durum `operational`, `monitoring` ya da `planned` olur.
+- `certs` türü sertifika kartları gösterir. Durum `valid`, `audit` ya da `planned` olur.
+- `roles` türü açık pozisyonları tabloyla gösterir. Tablo `jobs` klasöründen kendiliğinden dolar.
+- `steps`, `faq`, `milestones`, `team`, `offices`, `pricing`, `table`, `cards`, `logos`, `testimonials` ve `cta` türleri önceden vardı.
+
+Bir bölümün arka planı `band: true` ile renklenir. Uydurma bilgi taşıyan bölüme `demo: true` yazın.
+
+Liste sayfaları kayıtları kendiliğinden gösterir. Çözümler fotoğraflı kutularla görünür. Kutudaki sonuç satırı kaydın `outcome` alanından gelir. Müşteri hikâyesi kartı, hikâyenin ilk rakamını büyük gösterir. Kaynaklar sayfasında türe göre süzme düğmeleri vardır. Haberler sayfası en yeni haberi büyük gösterir. Diğer haberler tarih sırasıyla altta durur.
+
+## Formlardaki seçim kutuları
+
+Formlarda konu seçimi açılır bir kutudur. Kutu klavyeyle de çalışır. JavaScript kapalıysa aynı seçim düğmelerle yapılır. Seçenekleri `src/lib/forms.mjs` dosyası belirler. Seçeneklerin adları `src/i18n` dosyalarındadır.
+
+## Renkler
+
+Sitenin ana rengi turkuaz yeşildir. Renk kodu `#1DB992` olur. Bu renk düğmelerin dolgusunda kullanılır. Düğme yazısı koyu renktir. Bağlantılar ve küçük yazılar daha koyu bir yeşil kullanır. Bu renk kodu `#0B7258` olur. Böylece yazılar okunaklı kalır.
+
+Bütün renkler `src/styles/tokens.css` dosyasındadır. Bileşenler renkleri yalnız bu dosyadan alır.
+
+## AtonotA
+
+AtonotA, ürüne ve kimlik ürününe yatırım yapan holdingdir. Yatırım hikâyesi yatırımcı ilişkileri sayfasındadır. Şirket sayfası ve kurumsal yönetim sayfası da AtonotA'yı anlatır. Haberler arasında bir yatırım duyurusu vardır. Bu sayfalardaki rakamlar, tarihler ve alıntılar örnektir. Hepsi `demo: true` taşır. Yayından önce gerçek bilgilerle değiştirin.

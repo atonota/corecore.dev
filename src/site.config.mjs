@@ -60,7 +60,7 @@ export const site = {
   githubPrivacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
 
   // Browser UI colour per scheme: the same values as --c-bg in tokens.css (a test compares them).
-  themeColor: { light: '#f6f5f1', dark: '#0f1115' },
+  themeColor: { light: '#f5f7f6', dark: '#0d1211' },
 
   // Date this site's statements were checked against the project documents (ISO date).
   asOf: '2026-11-30',

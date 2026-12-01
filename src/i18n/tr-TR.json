@@ -29,7 +29,7 @@
     "resources": "Kaynaklar",
     "company": "Şirket",
     "trust": "Güven ve sorumluluk",
-    "cookieSettings": "Çerez tercihleri",
+    "cookieSettings": "Çerez ayarları",
     "summary": "{product}, Frappe üzerinde çalışan açık kaynak bir SaaS SDK'sıdır. Ürün geliştiriliyor ve henüz canlı değil.",
     "licence": "{product} kodu MIT lisanslıdır.",
     "noTracking": "Bu site çerez ve analiz aracı kullanmaz.",
@@ -59,7 +59,12 @@
       "one": "{count} kayıt",
       "other": "{count} kayıt"
     },
-    "readMore": "Ayrıntıyı okuyun"
+    "readMore": "Ayrıntıyı okuyun",
+    "filter": "Türe göre süzün",
+    "all": "Tümü",
+    "featured": "Öne çıkan",
+    "latest": "En yeni haber",
+    "readStory": "Hikâyeyi okuyun"
   },
   "detail": {
     "back": {
@@ -182,7 +187,21 @@
     "resources": "Kaynaklar",
     "company": "Şirket",
     "trust": "Güven",
-    "legal": "Yasal ve hizmet sayfaları"
+    "legal": "Yasal ve hizmet sayfaları",
+    "exploreText": "Ürünler, hizmetler, çözümler ve müşterilerimizin hikâyeleri.",
+    "resourcesText": "Rehberler, haberler ve hızlı yardımın yolu.",
+    "companyText": "Kim olduğumuz, nasıl çalıştığımız ve bizimle nasıl çalışabileceğiniz.",
+    "trustText": "Güvenlik, veri koruma ve veri işleme sözleşmeleri.",
+    "legalText": "Yasal metinler, erişilebilirlik ve bu genel bakış.",
+    "total": {
+      "one": "Bu sitede {count} sayfa var",
+      "other": "Bu sitede {count} sayfa var"
+    },
+    "pages": {
+      "one": "{count} sayfa",
+      "other": "{count} sayfa"
+    },
+    "jump": "Doğrudan bir bölüme gidin"
   },
   "notFound": {
     "eyebrow": "Hata 404",
@@ -312,6 +331,46 @@
       "support": "Destek talebini gönder",
       "speakup": "Bildirimi gönder",
       "application": "Başvuruyu gönder"
-    }
+    },
+    "choose": "Lütfen seçin"
+  },
+  "compare": {
+    "yes": "Dahil",
+    "partial": "Kısmen ya da geliştiriliyor",
+    "no": "Dahil değil",
+    "recommended": "Önerilen"
+  },
+  "statusboard": {
+    "operational": "Çalışıyor",
+    "monitoring": "İzleniyor",
+    "planned": "Planlandı"
+  },
+  "certs": {
+    "valid": "Geçerli",
+    "audit": "Denetim sürüyor",
+    "planned": "Planlandı"
+  },
+  "roles": {
+    "title": "Pozisyon",
+    "location": "Konum",
+    "employment": "Çalışma biçimi",
+    "table": "Açık pozisyonlar tablosu"
+  },
+  "consent": {
+    "eyebrow": "Gizlilik",
+    "title": "Verileriniz, kararınız",
+    "text": "Bu site bugün çerez kullanmıyor. Analiz ya da reklam hizmeti de yüklemiyor. Yine de şimdiden soruyoruz. Böyle bir hizmet ileride eklenirse yalnız sizin seçiminiz geçerli olur. Seçiminizi alt bilgideki Çerez ayarları bağlantısıyla dilediğiniz an değiştirebilirsiniz.",
+    "policyLink": "Çerez politikasını okuyun",
+    "categoriesTitle": "Kategoriler",
+    "necessary": "Zorunlu (her zaman açık)",
+    "necessaryText": "Yalnız tema ve onay seçiminizi bu cihazda saklar.",
+    "analytics": "İstatistik",
+    "analyticsText": "Sitenin nasıl kullanıldığını anlamamıza yardım eder. Bugün kullanılmıyor.",
+    "marketing": "Pazarlama",
+    "marketingText": "Kampanyaları ölçer ve başka sitelerde ilgili reklam gösterir. Bugün kullanılmıyor.",
+    "acceptAll": "Tümünü kabul et",
+    "rejectAll": "Tümünü reddet",
+    "settings": "Ayarlar",
+    "save": "Seçimimi kaydet"
   }
 }

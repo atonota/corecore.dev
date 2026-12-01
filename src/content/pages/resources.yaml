@@ -23,7 +23,15 @@ doc_links:
   - { id: doc-idp, path: atonota-login/ }
 sections:
   - { id: list, type: collection, source: resources, group: kind, count: true }
-  - { id: docs, type: docs, band: true }
+  - id: start
+    type: iconlist
+    band: true
+    items:
+      - { id: start-new, icon: compass }
+      - { id: start-architecture, icon: layers }
+      - { id: start-signin, icon: lock }
+      - { id: start-roadmap, icon: chart }
+  - { id: docs, type: docs }
 translations:
   de-DE:
     status: published
@@ -88,6 +96,21 @@ translations:
       doc-idp:
         title: "{{idp}}"
         text: "Der Steckbrief des eigenständigen Anmeldeprodukts."
+      start:
+        title: "Wo Sie anfangen"
+        text: "Vier Wege in das Thema, je nachdem, mit welcher Frage Sie heute kommen."
+      start-new:
+        title: "Zum ersten Mal hier?"
+        text: "Der Einstieg für Entwicklerinnen und Entwickler erklärt in einer halben Stunde, was {{product}} ist, was es nicht ist und wo Sie im Code beginnen."
+      start-architecture:
+        title: "Sie wollen das Ganze verstehen?"
+        text: "Der Leitfaden zur Architektur führt Schicht für Schicht vom Frappe-Backend über Press bis zum Headless Panel."
+      start-signin:
+        title: "Sie planen die Anmeldung?"
+        text: "Der Leitfaden zu OIDC und {{idp}} zeigt, wie Anmeldung und Berechtigungen zusammenspielen und wie Sie den Anbieter austauschen."
+      start-roadmap:
+        title: "Sie fragen, was als Nächstes kommt?"
+        text: "Der Fahrplan ordnet die Phasen P0 bis P7 nach ihren Abhängigkeiten, ohne Termine zu versprechen, die niemand halten kann."
   en-GB:
     status: published
     title: Resources
@@ -151,6 +174,21 @@ translations:
       doc-idp:
         title: "{{idp}}"
         text: "A profile of the stand-alone sign-in product."
+      start:
+        title: "Where to start"
+        text: "Four ways into the subject, depending on the question you bring with you today."
+      start-new:
+        title: "New here?"
+        text: "The getting-started guide for developers explains in half an hour what {{product}} is, what it is not and where to begin in the code."
+      start-architecture:
+        title: "Want to understand the whole?"
+        text: "The architecture guide leads layer by layer from the Frappe backend through Press to the headless panel."
+      start-signin:
+        title: "Planning sign-in?"
+        text: "The guide to OIDC and {{idp}} shows how sign-in and permissions work together and how to swap the provider."
+      start-roadmap:
+        title: "Wondering what comes next?"
+        text: "The roadmap orders phases P0 to P7 by their dependencies, without promising dates that nobody could keep."
   tr-TR:
     status: published
     title: Kaynaklar
@@ -214,3 +252,18 @@ translations:
       doc-idp:
         title: "{{idp}}"
         text: "Bağımsız giriş ürününün kimlik kartı."
+      start:
+        title: "Nereden başlamalı?"
+        text: "Bugün aklınızdaki soruya göre konuya girmenin dört yolu."
+      start-new:
+        title: "İlk kez mi buradasınız?"
+        text: "Geliştiriciler için başlangıç rehberi, {{product}} ürününün ne olduğunu, ne olmadığını ve koda nereden başlayacağınızı yarım saatte anlatır."
+      start-architecture:
+        title: "Bütünü mü anlamak istiyorsunuz?"
+        text: "Mimari rehberi, Frappe arka ucundan Press'e ve oradan başsız panele kadar sizi katman katman gezdirir."
+      start-signin:
+        title: "Girişi mi planlıyorsunuz?"
+        text: "OIDC ve {{idp}} rehberi, giriş ile yetkilerin nasıl birlikte çalıştığını ve sağlayıcıyı nasıl değiştirebileceğinizi gösterir."
+      start-roadmap:
+        title: "Sırada ne var diye mi merak ediyorsunuz?"
+        text: "Yol haritası P0 ile P7 arasındaki aşamaları bağımlılıklarına göre sıralar. Kimsenin tutamayacağı tarihler vermez."

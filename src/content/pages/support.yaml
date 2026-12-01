@@ -6,12 +6,18 @@ sections:
   - { id: issues, type: issues }
   - { id: form, type: form, form: support, band: true }
   - id: levels
-    type: features
+    type: compare
     demo: true
-    items:
-      - { id: level-community, icon: users }
-      - { id: level-standard, icon: check }
-      - { id: level-premium, icon: shield }
+    highlight: level-standard
+    columns: [ level-community, level-standard, level-premium ]
+    rows:
+      - { id: l-channel, values: [ { text: l-github }, { text: l-form }, { text: l-form-phone } ] }
+      - { id: l-hours, values: [ { text: l-best-effort }, { text: l-office }, { text: l-always } ] }
+      - { id: l-response, values: [ { text: l-none }, { text: l-one-day }, { text: l-one-hour } ] }
+      - { id: l-public, values: [ yes, no, no ] }
+      - { id: l-languages, values: [ partial, yes, yes ] }
+      - { id: l-named, values: [ no, no, yes ] }
+      - { id: l-review, values: [ no, partial, yes ] }
   - { id: signin, type: prose, band: true }
   - id: faq
     type: faq
@@ -35,7 +41,8 @@ translations:
         text: "Für alle Fragen rund um Ihren Arbeitsbereich. Bitte senden Sie niemals Passwörter oder Zugangsdaten mit."
       levels:
         title: Support-Stufen
-        text: "Welche Hilfe Sie mit welchem Tarif erhalten."
+        text: "Welche Hilfe Sie mit welchem Tarif erhalten, Seite an Seite. Die Community-Stufe steht allen offen, auch ohne Vertrag."
+        caption: "Leistungen der Support-Stufen Community, Standard und Premium"
       level-community:
         title: "Community"
         text: "Öffentliche Issues auf GitHub. Antworten kommen vom Team und aus der Community und bleiben für alle sichtbar, die später dieselbe Frage haben."
@@ -67,6 +74,38 @@ translations:
       faq-language:
         title: "In welchen Sprachen gibt es Support?"
         text: "Auf Deutsch, Englisch und Türkisch."
+      l-channel:
+        title: "Kanal"
+      l-github:
+        title: "GitHub Issues"
+      l-form:
+        title: "Support-Formular"
+      l-form-phone:
+        title: "Formular und Telefon"
+      l-hours:
+        title: "Erreichbarkeit"
+      l-best-effort:
+        title: "Nach Kräften"
+      l-office:
+        title: "Mo bis Fr, 9 bis 17 Uhr"
+      l-always:
+        title: "Rund um die Uhr bei kritischen Störungen"
+      l-response:
+        title: "Erste Antwort"
+      l-none:
+        title: "Ohne Zusage"
+      l-one-day:
+        title: "Innerhalb eines Werktags"
+      l-one-hour:
+        title: "Innerhalb einer Stunde"
+      l-public:
+        title: "Antworten öffentlich sichtbar"
+      l-languages:
+        title: "Deutsch, Englisch und Türkisch"
+      l-named:
+        title: "Feste Ansprechperson"
+      l-review:
+        title: "Regelmäßiger Rückblick auf Ihre Anfragen"
   en-GB:
     status: published
     title: Support
@@ -80,7 +119,8 @@ translations:
         text: "For any question about your workspace. Please never include passwords or access details."
       levels:
         title: Support levels
-        text: "Which help you receive with which plan."
+        text: "Which help you receive with which plan, side by side. The community level is open to everyone, with or without a contract."
+        caption: "Benefits of the Community, Standard and Premium support levels"
       level-community:
         title: "Community"
         text: "Public issues on GitHub. Answers come from the team and the community and stay visible to everyone who has the same question later."
@@ -112,6 +152,38 @@ translations:
       faq-language:
         title: "In which languages is support available?"
         text: "In German, English and Turkish."
+      l-channel:
+        title: "Channel"
+      l-github:
+        title: "GitHub issues"
+      l-form:
+        title: "Support form"
+      l-form-phone:
+        title: "Form and telephone"
+      l-hours:
+        title: "Availability"
+      l-best-effort:
+        title: "Best effort"
+      l-office:
+        title: "Mon to Fri, 9:00 to 17:00"
+      l-always:
+        title: "Around the clock for critical incidents"
+      l-response:
+        title: "First reply"
+      l-none:
+        title: "No commitment"
+      l-one-day:
+        title: "Within one working day"
+      l-one-hour:
+        title: "Within one hour"
+      l-public:
+        title: "Answers publicly visible"
+      l-languages:
+        title: "German, English and Turkish"
+      l-named:
+        title: "A named contact"
+      l-review:
+        title: "Regular review of your requests"
   tr-TR:
     status: published
     title: Destek
@@ -125,7 +197,8 @@ translations:
         text: "Çalışma alanınızla ilgili bütün sorular için. Lütfen hiçbir zaman parola veya erişim bilgisi göndermeyin."
       levels:
         title: Destek düzeyleri
-        text: "Hangi planla hangi desteği aldığınızı burada görürsünüz."
+        text: "Hangi planla hangi desteği aldığınızı yan yana görürsünüz. Topluluk düzeyi, sözleşmesi olsun olmasın herkese açıktır."
+        caption: "Topluluk, Standart ve Premium destek düzeylerinin sundukları"
       level-community:
         title: "Topluluk"
         text: "GitHub'da herkese açık kayıtlar. Yanıtlar ekipten ve topluluktan gelir. Aynı soruyu sonradan soracak herkes de bu yanıtları görür."
@@ -157,3 +230,35 @@ translations:
       faq-language:
         title: "Destek hangi dillerde verilir?"
         text: "Almanca, İngilizce ve Türkçe."
+      l-channel:
+        title: "Kanal"
+      l-github:
+        title: "GitHub kayıtları"
+      l-form:
+        title: "Destek formu"
+      l-form-phone:
+        title: "Form ve telefon"
+      l-hours:
+        title: "Ulaşılabilirlik"
+      l-best-effort:
+        title: "Elimizden geldiğince"
+      l-office:
+        title: "Pazartesiden cumaya, 09.00 ile 17.00 arası"
+      l-always:
+        title: "Kritik arızalarda günün her saati"
+      l-response:
+        title: "İlk yanıt"
+      l-none:
+        title: "Süre taahhüdü yok"
+      l-one-day:
+        title: "Bir iş günü içinde"
+      l-one-hour:
+        title: "Bir saat içinde"
+      l-public:
+        title: "Yanıtlar herkese açık"
+      l-languages:
+        title: "Almanca, İngilizce ve Türkçe"
+      l-named:
+        title: "Size ayrılmış bir ilgili kişi"
+      l-review:
+        title: "Taleplerinizin düzenli değerlendirmesi"

@@ -13,6 +13,7 @@ sections:
       - { id: body-security, icon: shield }
       - { id: body-ethics, icon: check }
   - { id: policies, type: prose, demo: true, band: true }
+  - { id: shareholders, type: prose, demo: true }
 translations:
   de-DE:
     status: published
@@ -42,6 +43,12 @@ translations:
           - Richtlinie zur Informationssicherheit
           - Richtlinie zum Umgang mit Interessenkonflikten
           - Richtlinie zum Hinweisgebersystem
+      shareholders:
+        title: "Gesellschafter und Investorin"
+        md: |
+          Gesellschafterin ist die Holding [AtonotA](https://atonota.com), die auch hinter {{idp}} steht. AtonotA hält einen Sitz im Gesellschafterausschuss, erhält jeden Monat die wichtigsten Kennzahlen und jedes Quartal einen ausführlichen Bericht. Über Fahrplan, Architektur und Einstellungen entscheidet die Geschäftsführung selbst. Der Beirat bleibt unabhängig, und die MIT-Lizenz des eigenen Codes ist im Gesellschaftervertrag festgeschrieben.
+
+          [Mehr auf der Seite für Investor Relations](/~page/investors)
   en-GB:
     status: published
     title: "Governance with clear roles"
@@ -70,6 +77,12 @@ translations:
           - Information security policy
           - Conflict of interest policy
           - Speak-up policy
+      shareholders:
+        title: "Shareholder and investor"
+        md: |
+          The shareholder is the holding company [AtonotA](https://atonota.com), which also stands behind {{idp}}. AtonotA holds one seat on the shareholders' committee, receives the key figures every month and a full report every quarter. Roadmap, architecture and hiring remain decisions for the management board. The advisory board stays independent, and the MIT licence of our own code is written into the shareholders' agreement.
+
+          [More on the investor relations page](/~page/investors)
   tr-TR:
     status: published
     title: "Rolleri açık, kuralları yazılı kurumsal yönetim"
@@ -98,3 +111,9 @@ translations:
           - Bilgi güvenliği politikası
           - Çıkar çatışması politikası
           - Etik bildirim politikası
+      shareholders:
+        title: "Ortak ve yatırımcı"
+        md: |
+          Şirketin ortağı, {{idp}} ürününün de arkasında duran holding [AtonotA](https://atonota.com). AtonotA ortaklar komitesinde bir koltuğa sahip. Temel rakamları her ay, ayrıntılı raporu her çeyrekte alıyor. Yol haritasına, mimariye ve işe alımlara yönetim kendisi karar veriyor. Danışma kurulu bağımsız kalıyor. Kendi kodumuzun MIT lisansı da ortaklık sözleşmesine yazılmış durumda.
+
+          [Yatırımcı ilişkileri sayfasında daha fazlası](/~page/investors)

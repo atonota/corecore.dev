@@ -13,10 +13,25 @@ sections:
       - { id: tier-registered, plan: Registered, price: null }
       - { id: tier-silver, plan: Silver, price: null, featured: true }
       - { id: tier-gold, plan: Gold, price: null }
+  - id: matrix
+    type: compare
+    demo: true
+    band: true
+    highlight: tier-silver
+    columns: [ tier-registered, tier-silver, tier-gold ]
+    rows:
+      - { id: m-portal, values: [ yes, yes, yes ] }
+      - { id: m-directory, values: [ yes, yes, yes ] }
+      - { id: m-training, values: [ { text: m-self }, { text: m-guided }, { text: m-onsite } ] }
+      - { id: m-discount, values: [ no, { text: m-15 }, { text: m-25 } ] }
+      - { id: m-demos, values: [ no, yes, yes ] }
+      - { id: m-contact, values: [ no, yes, yes ] }
+      - { id: m-leads, values: [ no, partial, yes ] }
+      - { id: m-marketing, values: [ no, no, yes ] }
+      - { id: m-early, values: [ no, no, yes ] }
   - id: types
     type: features
     demo: true
-    band: true
     items:
       - { id: type-reseller, icon: chart }
       - { id: type-implementation, icon: layers }
@@ -24,10 +39,16 @@ sections:
   - id: steps
     type: steps
     demo: true
+    band: true
     items:
       - { id: p-step-apply }
       - { id: p-step-onboard }
       - { id: p-step-certify }
+  - id: partner-voice
+    type: quote
+    demo: true
+    person: Malte Ohlsen
+    company: Nordstern IT-Beratung GmbH
   - { id: cta, type: cta, target: contact, intent: partnership, band: true }
 translations:
   de-DE:
@@ -41,13 +62,16 @@ translations:
         text: "Sie wachsen von Stufe zu Stufe, und jede Stufe behält alles, was die vorige bot."
       tier-registered:
         text: "Der erste Schritt: Sie lernen das Produkt kennen und werden sichtbar."
-        features: ["Zugang zum Partnerportal", "Schulungsunterlagen zum Selbststudium", "Eintrag im Partnerverzeichnis"]
+        features: [ "Zugang zum Partnerportal", "Schulungsunterlagen zum Selbststudium", "Eintrag im Partnerverzeichnis" ]
+        title: "Registered"
       tier-silver:
         text: "Für Partner, deren erste Kundenprojekte bereits laufen."
-        features: ["Alles aus Registered", "15 % Partnerrabatt", "Gemeinsame Kundenvorführungen", "Eine feste Ansprechperson"]
+        features: [ "Alles aus Registered", "15 % Partnerrabatt", "Gemeinsame Kundenvorführungen", "Eine feste Ansprechperson" ]
+        title: "Silver"
       tier-gold:
         text: "Für Partner, die ein eigenes Team für {{product}} aufgebaut haben."
-        features: ["Alles aus Silver", "25 % Partnerrabatt", "Gemeinsame Marketingaktionen", "Früher Zugang zu neuen Funktionen"]
+        features: [ "Alles aus Silver", "25 % Partnerrabatt", "Gemeinsame Marketingaktionen", "Früher Zugang zu neuen Funktionen" ]
+        title: "Gold"
       types:
         title: "Drei Wege zur Zusammenarbeit"
       type-reseller:
@@ -74,6 +98,42 @@ translations:
         title: "Am Anfang steht ein Gespräch"
         md: "Erzählen Sie uns, wer Sie sind und welche Kunden Sie begleiten. Das erste Gespräch verpflichtet Sie zu nichts."
         button: "Partnerschaft anfragen"
+      matrix:
+        title: "Die Stufen im direkten Vergleich"
+        text: "Was jede Stufe bietet, Zeile für Zeile. Der Aufstieg folgt Ihren Projekten, nicht einem Kaufvertrag."
+        caption: "Leistungen der Partnerstufen Registered, Silver und Gold"
+      m-portal:
+        title: "Zugang zum Partnerportal"
+      m-directory:
+        title: "Eintrag im Partnerverzeichnis"
+      m-training:
+        title: "Schulung"
+      m-self:
+        title: "Selbststudium"
+      m-guided:
+        title: "Begleitete Kurse"
+      m-onsite:
+        title: "Workshops vor Ort"
+      m-discount:
+        title: "Partnerrabatt"
+      m-15:
+        title: "15 %"
+      m-25:
+        title: "25 %"
+      m-demos:
+        title: "Gemeinsame Kundenvorführungen"
+      m-contact:
+        title: "Feste Ansprechperson"
+      m-leads:
+        title: "Weitergeleitete Kundenanfragen"
+      m-marketing:
+        title: "Gemeinsame Marketingaktionen"
+      m-early:
+        title: "Früher Zugang zu neuen Funktionen"
+      partner-voice:
+        title: "Aus der Sicht eines Partners"
+        quote: "Wir haben schon viele Partnerprogramme erlebt, die vor allem Logos sammeln. Hier sitzen wir mit am Tisch, wenn über die nächsten Schritte entschieden wird, und unsere Kunden spüren das."
+        role: "Geschäftsführer"
   en-GB:
     status: published
     title: "Become a partner and build with us"
@@ -85,13 +145,16 @@ translations:
         text: "You grow from tier to tier, and each tier keeps everything the one before it offered."
       tier-registered:
         text: "The first step: you get to know the product and become visible."
-        features: ["Access to the partner portal", "Self-study training material", "Listing in the partner directory"]
+        features: [ "Access to the partner portal", "Self-study training material", "Listing in the partner directory" ]
+        title: "Registered"
       tier-silver:
         text: "For partners whose first customer projects are already under way."
-        features: ["Everything in Registered", "15% partner discount", "Joint customer demonstrations", "A named contact"]
+        features: [ "Everything in Registered", "15% partner discount", "Joint customer demonstrations", "A named contact" ]
+        title: "Silver"
       tier-gold:
         text: "For partners who have built their own {{product}} team."
-        features: ["Everything in Silver", "25% partner discount", "Joint marketing campaigns", "Early access to new features"]
+        features: [ "Everything in Silver", "25% partner discount", "Joint marketing campaigns", "Early access to new features" ]
+        title: "Gold"
       types:
         title: "Three ways to work together"
       type-reseller:
@@ -118,6 +181,42 @@ translations:
         title: "It starts with a conversation"
         md: "Tell us who you are and which customers you look after. The first conversation commits you to nothing."
         button: "Ask about a partnership"
+      matrix:
+        title: "The tiers side by side"
+        text: "What each tier offers, line by line. You move up as your projects grow, not because you signed a purchase order."
+        caption: "Benefits of the Registered, Silver and Gold partner tiers"
+      m-portal:
+        title: "Access to the partner portal"
+      m-directory:
+        title: "Listing in the partner directory"
+      m-training:
+        title: "Training"
+      m-self:
+        title: "Self-study"
+      m-guided:
+        title: "Guided courses"
+      m-onsite:
+        title: "On-site workshops"
+      m-discount:
+        title: "Partner discount"
+      m-15:
+        title: "15%"
+      m-25:
+        title: "25%"
+      m-demos:
+        title: "Joint customer demonstrations"
+      m-contact:
+        title: "A named contact"
+      m-leads:
+        title: "Referred customer enquiries"
+      m-marketing:
+        title: "Joint marketing campaigns"
+      m-early:
+        title: "Early access to new features"
+      partner-voice:
+        title: "Through a partner's eyes"
+        quote: "We have seen plenty of partner programmes that mainly collect logos. Here we sit at the table when the next steps are decided, and our customers can feel the difference."
+        role: "Managing Director"
   tr-TR:
     status: published
     title: "İş ortağımız olun, birlikte inşa edelim"
@@ -129,13 +228,16 @@ translations:
         text: "Düzeyden düzeye ilerlersiniz ve her düzey, bir öncekinin sunduğu her şeyi yanında taşır."
       tier-registered:
         text: "İlk adım: ürünü yakından tanır, ortaklar arasında görünür olursunuz."
-        features: ["Ortak portalına erişim", "Bireysel çalışma için eğitim belgeleri", "Ortaklar dizininde yer"]
+        features: [ "Ortak portalına erişim", "Bireysel çalışma için eğitim belgeleri", "Ortaklar dizininde yer" ]
+        title: "Registered"
       tier-silver:
         text: "İlk müşteri projeleri yola çıkmış ortaklar için."
-        features: ["Registered düzeyindeki her şey", "Yüzde 15 ortak indirimi", "Müşterilere birlikte tanıtım", "Size ayrılmış bir ilgili kişi"]
+        features: [ "Registered düzeyindeki her şey", "Yüzde 15 ortak indirimi", "Müşterilere birlikte tanıtım", "Size ayrılmış bir ilgili kişi" ]
+        title: "Silver"
       tier-gold:
         text: "{{product}} için kendi ekibini kurmuş ortaklar için."
-        features: ["Silver düzeyindeki her şey", "Yüzde 25 ortak indirimi", "Ortak pazarlama kampanyaları", "Yeni özelliklere erken erişim"]
+        features: [ "Silver düzeyindeki her şey", "Yüzde 25 ortak indirimi", "Ortak pazarlama kampanyaları", "Yeni özelliklere erken erişim" ]
+        title: "Gold"
       types:
         title: "Birlikte çalışmanın üç yolu"
       type-reseller:
@@ -162,3 +264,39 @@ translations:
         title: "Her şey bir sohbetle başlar"
         md: "Bize kim olduğunuzu ve hangi müşterilerin yanında durduğunuzu anlatın. İlk görüşme sizi hiçbir şeye bağlamaz."
         button: "Ortaklık için başvurun"
+      matrix:
+        title: "Düzeyler yan yana"
+        text: "Her düzeyin sunduklarını satır satır görürsünüz. Bir üst düzeye satın alma siparişiyle değil, projeleriniz büyüdükçe geçersiniz."
+        caption: "Registered, Silver ve Gold ortaklık düzeylerinin sundukları"
+      m-portal:
+        title: "Ortak portalına erişim"
+      m-directory:
+        title: "Ortaklar dizininde yer"
+      m-training:
+        title: "Eğitim"
+      m-self:
+        title: "Bireysel çalışma"
+      m-guided:
+        title: "Eğitmenli kurslar"
+      m-onsite:
+        title: "Yerinde atölyeler"
+      m-discount:
+        title: "Ortak indirimi"
+      m-15:
+        title: "Yüzde 15"
+      m-25:
+        title: "Yüzde 25"
+      m-demos:
+        title: "Müşterilere birlikte tanıtım"
+      m-contact:
+        title: "Size ayrılmış bir ilgili kişi"
+      m-leads:
+        title: "Size yönlendirilen müşteri talepleri"
+      m-marketing:
+        title: "Ortak pazarlama kampanyaları"
+      m-early:
+        title: "Yeni özelliklere erken erişim"
+      partner-voice:
+        title: "Bir ortağın gözünden"
+        quote: "Daha önce çoğu yalnız logo toplayan pek çok ortaklık programı gördük. Burada sonraki adımlara karar verilirken biz de masadayız. Müşterilerimiz de bu farkı hissediyor."
+        role: "Genel müdür"

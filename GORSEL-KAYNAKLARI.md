@@ -147,7 +147,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Jakub Żerdzicki (https://unsplash.com/@jakubzerdzicki)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/investors.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/investors.yaml` (sayfa görseli ve kart görseli), `src/content/resources/news-atonota-investment.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 15. head-support
@@ -187,7 +187,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Anthony Riera (https://unsplash.com/@frenchriera)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/products/sdk.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/home.yaml` (bölüm görseli, why/why-open), `src/content/products/sdk.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 19. product-panel
@@ -347,7 +347,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Anna Berdnik (https://unsplash.com/@aberdni)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-istanbul)
+- Kullanıldığı yerler: `src/content/pages/careers.yaml` (bölüm görseli, benefits/ben-remote), `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-istanbul)
 - Durum: örnek içerik (`demo: true`)
 
 ## 35. office-london
@@ -567,7 +567,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Christian Buehner (https://unsplash.com/@christianbuehner)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/customer_stories/atlas-olcum.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-2)
+- Kullanıldığı yerler: `src/content/customer_stories/atlas-olcum.yaml` (kişi fotoğrafı, quote/story-quote)
 - Durum: örnek içerik (`demo: true`)
 
 ## 57. portrait-emre-yildiz

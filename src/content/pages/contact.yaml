@@ -28,7 +28,17 @@ sections:
     demo: true
     items:
       - id: office-berlin
-        address: ["Musterfirma GmbH", "Musterstraße 1, 12345 Musterstadt", "+49 30 1234567", "info@example.com"]
+        address: [ "Musterfirma GmbH", "Musterstraße 1, 12345 Musterstadt", "+49 30 1234567", "info@example.com" ]
+  - id: contact-faq
+    type: faq
+    demo: true
+    band: true
+    items:
+      - { id: cfaq-response }
+      - { id: cfaq-demo }
+      - { id: cfaq-partner }
+      - { id: cfaq-data }
+      - { id: cfaq-language }
 translations:
   de-DE:
     status: published
@@ -76,6 +86,24 @@ translations:
       office-berlin:
         title: "Hauptsitz"
         text: "Erreichbar montags bis freitags von 9 bis 17 Uhr."
+      contact-faq:
+        title: "Bevor Sie schreiben"
+        text: "Die Fragen, die uns vor einer ersten Nachricht am häufigsten erreichen."
+      cfaq-response:
+        title: "Wie schnell antworten Sie?"
+        text: "Innerhalb von zwei Werktagen, meist deutlich früher. Anfragen zu Sicherheitslücken gehören nicht in dieses Formular, sondern in den vertraulichen Meldeweg im Trust Center."
+      cfaq-demo:
+        title: "Wie läuft eine Vorführung ab?"
+        text: "Eine Stunde per Video, mit einer Person aus dem Produktteam statt aus dem Vertrieb. Wir zeigen das, was es heute gibt, und sagen ehrlich, was noch in Arbeit ist."
+      cfaq-partner:
+        title: "Wir möchten Partner werden. Wo beginnen wir?"
+        text: "Wählen Sie im Formular das Anliegen „Partnerschaft“ und nennen Sie die Partnerart. Innerhalb einer Woche melden wir uns mit einem Termin für ein erstes Gespräch."
+      cfaq-data:
+        title: "Was geschieht mit meinen Angaben?"
+        text: "Solange kein Empfänger eingerichtet ist, verlässt das Formular Ihren Browser nicht. Später nutzen wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, wenn der Zweck erfüllt ist."
+      cfaq-language:
+        title: "In welcher Sprache darf ich schreiben?"
+        text: "Auf Deutsch, Englisch oder Türkisch. Wir antworten in der Sprache, in der Sie uns schreiben."
   en-GB:
     status: published
     title: Contact us
@@ -122,6 +150,24 @@ translations:
       office-berlin:
         title: "Head office"
         text: "Available Monday to Friday, 9:00 to 17:00."
+      contact-faq:
+        title: "Before you write"
+        text: "The questions we hear most often before a first message."
+      cfaq-response:
+        title: "How quickly do you reply?"
+        text: "Within two working days, usually much sooner. Reports of security vulnerabilities do not belong in this form but in the confidential reporting channel in the trust centre."
+      cfaq-demo:
+        title: "What does a demonstration look like?"
+        text: "One hour by video, with someone from the product team rather than from sales. We show what exists today and say honestly what is still in progress."
+      cfaq-partner:
+        title: "We would like to become a partner. Where do we start?"
+        text: "Choose the enquiry type “Partnership” in the form and name the kind of partner you are. Within a week we will come back to you with a date for a first conversation."
+      cfaq-data:
+        title: "What happens to my details?"
+        text: "As long as no recipient is set up, the form does not leave your browser. Later we will use your details only to answer your enquiry and delete them once that purpose is fulfilled."
+      cfaq-language:
+        title: "Which language may I write in?"
+        text: "German, English or Turkish. We reply in the language you write to us in."
   tr-TR:
     status: published
     title: İletişim
@@ -168,3 +214,21 @@ translations:
       office-berlin:
         title: "Merkez ofis"
         text: "Pazartesiden cumaya, 09.00 ile 17.00 arasında bize ulaşabilirsiniz."
+      contact-faq:
+        title: "Yazmadan önce"
+        text: "İlk mesajdan önce bize en sık sorulan sorular."
+      cfaq-response:
+        title: "Ne kadar sürede yanıt veriyorsunuz?"
+        text: "İki iş günü içinde, çoğu zaman çok daha erken. Güvenlik açığı bildirimleri bu forma değil, güven merkezindeki gizli bildirim kanalına aittir."
+      cfaq-demo:
+        title: "Bir tanıtım nasıl geçer?"
+        text: "Satış ekibinden değil, ürün ekibinden biriyle bir saatlik bir görüntülü görüşme yaparız. Bugün var olanı gösterir, hâlâ üzerinde çalıştıklarımızı dürüstçe söyleriz."
+      cfaq-partner:
+        title: "İş ortağı olmak istiyoruz. Nereden başlamalıyız?"
+        text: "Formda “İş ortaklığı” konusunu seçin ve ortaklık türünüzü belirtin. Bir hafta içinde ilk görüşme için bir tarih önererek size döneriz."
+      cfaq-data:
+        title: "Bilgilerime ne olur?"
+        text: "Bir alıcı adres tanımlanmadığı sürece form tarayıcınızdan dışarı çıkmaz. İleride bilgilerinizi yalnız talebinizi yanıtlamak için kullanır, amaç yerine gelince sileriz."
+      cfaq-language:
+        title: "Hangi dilde yazabilirim?"
+        text: "Almanca, İngilizce ya da Türkçe. Size, bize yazdığınız dilde yanıt veririz."

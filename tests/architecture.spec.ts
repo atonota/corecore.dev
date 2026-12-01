@@ -352,6 +352,12 @@ test('the footer shows company information and the copyright line from the setti
       expect(footer).not.toContain('<address');
       expect(footer).not.toContain('©');
     }
-    expect(footer).not.toMatch(/Cookie-Einstellungen|Cookie settings|Çerez tercihleri/);
+    // Register and tax details are not shown (owner's decision, 1 December 2026).
+    expect(footer).not.toContain(company.registration_number);
+    expect(footer).not.toMatch(/HRB|Registergericht|Amtsgericht/);
+    // The cookie settings link reopens the consent banner; without JavaScript it leads to the policy.
+    const settings = footer.match(/<a[^>]*data-consent-open-link[^>]*>([^<]+)<\/a>/);
+    expect(settings?.[1]).toBe({ 'de-DE': 'Cookie-Einstellungen', 'en-GB': 'Cookie settings', 'tr-TR': 'Çerez ayarları' }[locale]);
+    expect(settings?.[0]).toContain(`href="${localPath(locale, registryPath('cookies', locale))}"`);
   }
 });

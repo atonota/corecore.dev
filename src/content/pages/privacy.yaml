@@ -6,6 +6,7 @@ sections:
   - { id: summary, type: prose }
   - { id: hosting, type: prose }
   - { id: storage, type: prose }
+  - { id: cookies, type: prose }
   - { id: forms, type: prose }
   - { id: controller, type: prose, demo: true }
   - { id: rights, type: prose }
@@ -33,6 +34,12 @@ translations:
           Wenn Sie über die Schaltfläche ein helles oder dunkles Design wählen, speichert Ihr Browser diese Wahl lokal. Die Angabe verlässt Ihr Gerät nicht. Nutzen Sie die Schaltfläche nicht, wird nichts gespeichert.
 
           Die Schriften liefert diese Website selbst aus. Eine Anfrage an einen Schriftendienst findet nicht statt.
+      cookies:
+        title: Cookies und Ihre Einwilligung
+        md: |
+          Wie wir mit Cookies und ähnlichen Techniken umgehen, beschreibt unsere [Cookie-Richtlinie](/~page/cookies) ausführlich.
+
+          Beim ersten Besuch fragt Sie ein Hinweis am unteren Bildschirmrand nach Ihrer Einwilligung. Ihre Wahl speichert der Browser ausschließlich im lokalen Speicher Ihres Geräts, unter dem Schlüssel `corecore-consent`. Sie wird an keinen Server gesendet. Ändern oder widerrufen können Sie sie jederzeit über den Link „Cookie-Einstellungen“ im Fußbereich jeder Seite.
       forms:
         title: Formulare
         md: Die Formulare dieser Website senden derzeit keine Daten. Nach dem Absenden sehen Sie lediglich eine Dankeseite.
@@ -71,6 +78,12 @@ translations:
           If you choose a light or dark theme with the button, your browser stores that choice locally. The setting never leaves your device. If you do not use the button, nothing is stored.
 
           The fonts are served by this website itself. No request is made to a font service.
+      cookies:
+        title: Cookies and your consent
+        md: |
+          Our [cookie policy](/~page/cookies) sets out in detail how we handle cookies and similar technologies.
+
+          On your first visit, a notice at the bottom of the screen asks for your consent. Your browser stores that choice only in your device's local storage, under the key `corecore-consent`. It is never sent to a server. You can change or withdraw it at any time through the "Cookie settings" link in the footer of every page.
       forms:
         title: Forms
         md: The forms on this website do not currently send any data. After you submit one, you simply see a thank-you page.
@@ -109,6 +122,12 @@ translations:
           Düğmeyle açık ya da koyu temayı seçerseniz tarayıcınız bu seçimi yerel olarak saklar. Bu bilgi cihazınızdan dışarı çıkmaz. Düğmeyi kullanmazsanız hiçbir şey saklanmaz.
 
           Yazı tiplerini bu site kendisi sunar. Herhangi bir yazı tipi hizmetine istek gönderilmez.
+      cookies:
+        title: Çerezler ve onayınız
+        md: |
+          Çerezleri ve benzer teknikleri nasıl ele aldığımızı [çerez politikamız](/~page/cookies) ayrıntısıyla anlatır.
+
+          İlk ziyaretinizde ekranın altındaki bir bildirim onayınızı sorar. Tarayıcınız bu seçimi yalnızca cihazınızın yerel depolama alanında, `corecore-consent` anahtarıyla saklar. Seçiminiz hiçbir sunucuya gönderilmez. Seçiminizi her sayfanın alt bilgisindeki “Çerez ayarları” bağlantısıyla dilediğiniz an değiştirebilir ya da geri alabilirsiniz.
       forms:
         title: Formlar
         md: Bu sitedeki formlar şu anda hiçbir veri göndermez. Formu gönderdiğinizde yalnızca bir teşekkür sayfası görürsünüz.

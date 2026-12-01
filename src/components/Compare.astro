@@ -1,0 +1,53 @@
+---
+// Comparison table (feature matrix): columns are offers, rows are capabilities. Each cell is
+// yes, no, partial or a short text. Icons carry a text alternative; colour is never the only cue.
+import Icon from './Icon.astro';
+interface Props {
+  ctx: any;
+  section: any;
+  text: (id: string) => any;
+}
+const { ctx, section, text } = Astro.props;
+const head = text(section.id);
+const caption = head.caption ?? head.title;
+const cell = (v: any) => {
+  if (v && typeof v === 'object') return { kind: 'text', label: text(v.text).title };
+  const kind = v === true || v === 'yes' ? 'yes' : v === 'partial' ? 'partial' : 'no';
+  return { kind, label: ctx.t(`compare.${kind}`) };
+};
+const icon = { yes: 'check', partial: 'partial', no: 'minus' } as Record<string, string>;
+---
+<div class="table-wrap compare-wrap" role="region" aria-label={caption} tabindex="0">
+  <table class="compare">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr>
+        <td class="compare-corner"></td>
+        {section.columns.map((col: string) => (
+          <th scope="col" class={col === section.highlight ? 'compare-highlight' : undefined}>
+            {col === section.highlight && <span class="compare-flag">{ctx.t('compare.recommended')}</span>}
+            <span class="compare-col">{text(col).title}</span>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {section.rows.map((row: any) => (
+        <tr>
+          <th scope="row">{text(row.id).title}</th>
+          {row.values.map((v: any, i: number) => {
+            const c = cell(v);
+            return (
+              <td class={`compare-cell compare-${c.kind}${section.columns[i] === section.highlight ? ' compare-highlight' : ''}`}>
+                {c.kind === 'text' ? <span>{c.label}</span> : <><Icon name={icon[c.kind]} /><span class="sr-only">{c.label}</span></>}
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<ul class="compare-key" role="list">
+  {['yes', 'partial', 'no'].map((k) => <li><span class={`compare-cell compare-${k}`}><Icon name={icon[k]} /></span>{ctx.t(`compare.${k}`)}</li>)}
+</ul>

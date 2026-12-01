@@ -59,7 +59,12 @@
       "one": "{count} Eintrag",
       "other": "{count} Einträge"
     },
-    "readMore": "Mehr erfahren"
+    "readMore": "Mehr erfahren",
+    "filter": "Nach Art filtern",
+    "all": "Alle",
+    "featured": "Empfohlen",
+    "latest": "Neueste Meldung",
+    "readStory": "Geschichte lesen"
   },
   "detail": {
     "back": {
@@ -182,7 +187,21 @@
     "resources": "Ressourcen",
     "company": "Unternehmen",
     "trust": "Vertrauen",
-    "legal": "Rechtliches und Service"
+    "legal": "Rechtliches und Service",
+    "exploreText": "Produkte, Dienstleistungen, Lösungen und die Geschichten unserer Kundschaft.",
+    "resourcesText": "Leitfäden, Neuigkeiten und der Weg zu schneller Hilfe.",
+    "companyText": "Wer wir sind, wie wir arbeiten und wie Sie mit uns zusammenarbeiten.",
+    "trustText": "Sicherheit, Datenschutz und die Verträge zur Auftragsverarbeitung.",
+    "legalText": "Rechtliche Hinweise, Barrierefreiheit und diese Übersicht.",
+    "total": {
+      "one": "{count} Seite auf dieser Website",
+      "other": "{count} Seiten auf dieser Website"
+    },
+    "pages": {
+      "one": "{count} Seite",
+      "other": "{count} Seiten"
+    },
+    "jump": "Direkt zu einem Bereich"
   },
   "notFound": {
     "eyebrow": "Fehler 404",
@@ -312,6 +331,46 @@
       "support": "Support-Anfrage senden",
       "speakup": "Hinweis abgeben",
       "application": "Bewerbung senden"
-    }
+    },
+    "choose": "Bitte wählen"
+  },
+  "compare": {
+    "yes": "Enthalten",
+    "partial": "Teilweise oder in Arbeit",
+    "no": "Nicht enthalten",
+    "recommended": "Empfohlen"
+  },
+  "statusboard": {
+    "operational": "In Betrieb",
+    "monitoring": "Unter Beobachtung",
+    "planned": "Geplant"
+  },
+  "certs": {
+    "valid": "Gültig",
+    "audit": "Audit läuft",
+    "planned": "Geplant"
+  },
+  "roles": {
+    "title": "Stelle",
+    "location": "Standort",
+    "employment": "Anstellung",
+    "table": "Tabelle der offenen Stellen"
+  },
+  "consent": {
+    "eyebrow": "Datenschutz",
+    "title": "Ihre Daten, Ihre Entscheidung",
+    "text": "Diese Website setzt heute keine Cookies und lädt keine Analyse- oder Werbedienste. Wir fragen trotzdem schon jetzt: Falls wir solche Dienste später einführen, gilt allein Ihre Wahl. Sie können sie jederzeit in den Cookie-Einstellungen im Fußbereich ändern.",
+    "policyLink": "Cookie-Richtlinie lesen",
+    "categoriesTitle": "Kategorien",
+    "necessary": "Notwendig (immer aktiv)",
+    "necessaryText": "Speichert nur Ihre Design- und Einwilligungswahl auf diesem Gerät.",
+    "analytics": "Statistik",
+    "analyticsText": "Hilft uns zu verstehen, wie die Website genutzt wird. Heute nicht im Einsatz.",
+    "marketing": "Marketing",
+    "marketingText": "Misst Kampagnen und zeigt passende Werbung auf anderen Websites. Heute nicht im Einsatz.",
+    "acceptAll": "Alle akzeptieren",
+    "rejectAll": "Alle ablehnen",
+    "settings": "Einstellungen",
+    "save": "Auswahl speichern"
   }
 }

@@ -3,6 +3,16 @@ type: page
 owner: site-team
 image: head-trust
 sections:
+  - id: status
+    type: statusboard
+    band: true
+    items:
+      - { id: st-website, state: operational }
+      - { id: st-api, state: planned }
+      - { id: st-identity, state: planned }
+      - { id: st-press, state: planned }
+      - { id: st-backups, state: planned }
+      - { id: st-statuspage, state: planned }
   - id: principles
     type: features
     items:
@@ -30,12 +40,12 @@ sections:
       - { id: cont-rto, value: 4 }
       - { id: cont-backup, value: 30 }
   - id: certificates
-    type: features
+    type: certs
     demo: true
     items:
-      - { id: cert-27001, icon: shield }
-      - { id: cert-27701, icon: shield }
-      - { id: cert-c5, icon: shield }
+      - { id: cert-27001, code: ISO/IEC 27001, state: audit }
+      - { id: cert-27701, code: ISO/IEC 27701, state: planned }
+      - { id: cert-c5, code: BSI C5, state: planned }
   - id: documents
     type: cards
     band: true
@@ -44,6 +54,15 @@ sections:
       - { id: doc-sub, target: "/~page/subprocessors" }
       - { id: doc-privacy, target: "/~page/privacy" }
       - { id: doc-a11y, target: "/~page/accessibility" }
+  - id: security-faq
+    type: faq
+    demo: true
+    items:
+      - { id: tfaq-encryption }
+      - { id: tfaq-location }
+      - { id: tfaq-pentest }
+      - { id: tfaq-ai }
+      - { id: tfaq-incident }
 translations:
   de-DE:
     status: published
@@ -134,6 +153,45 @@ translations:
       doc-a11y:
         title: "Barrierefreiheit"
         text: "Unsere Erklärung zur Barrierefreiheit dieser Website."
+      status:
+        title: "Betriebsstatus"
+        text: "Ein ehrlicher Blick auf jeden Baustein. Das Produkt ist noch nicht live, deshalb steht bei den meisten Diensten heute „geplant“."
+      st-website:
+        title: "Website"
+        text: "Diese Website wird über GitHub Pages ausgeliefert und ist erreichbar."
+      st-api:
+        title: "API"
+        text: "Die Programmierschnittstelle des Backends entsteht gerade. Sie geht mit der ersten Mandanten-Site in Betrieb."
+      st-identity:
+        title: "Anmeldung mit {{idp}}"
+        text: "Der Identitätsdienst ist in Entwicklung. Erst nach seinem Start melden sich Menschen produktiv an."
+      st-press:
+        title: "Press und Mandanten-Sites"
+        text: "Die Verwaltung der Mandanten-Sites wird auf Servern bei Hetzner eingerichtet."
+      st-backups:
+        title: "Datensicherung"
+        text: "Sicherungen und ihre regelmäßige Wiederherstellungsprobe beginnen mit dem ersten produktiven Mandanten."
+      st-statuspage:
+        title: "Öffentliche Statusseite"
+        text: "Eine eigene Statusseite mit Störungsverlauf folgt, sobald es Dienste gibt, über die sie berichten kann."
+      security-faq:
+        title: "Häufige Fragen zur Sicherheit"
+        text: "Was Einkaufsabteilungen und Sicherheitsverantwortliche uns am häufigsten fragen, kurz und ohne Umschweife beantwortet."
+      tfaq-encryption:
+        title: "Werden Daten verschlüsselt?"
+        text: "Ja. Verbindungen laufen ausschließlich über TLS 1.2 oder neuer. Datenbanken und Sicherungen werden im Ruhezustand mit AES-256 verschlüsselt, die Schlüssel liegen getrennt von den Daten."
+      tfaq-location:
+        title: "Wo liegen unsere Daten?"
+        text: "In Rechenzentren von Hetzner in Deutschland und Finnland, also innerhalb der Europäischen Union. Jeder Mandant erhält eine eigene Frappe-Site mit eigener Datenbank."
+      tfaq-pentest:
+        title: "Gibt es Penetrationstests?"
+        text: "Ein unabhängiger Penetrationstest ist vor dem Start der ersten produktiven Mandanten fest eingeplant und wird danach jährlich wiederholt. Eine Zusammenfassung stellen wir Kunden unter Vertraulichkeit zur Verfügung."
+      tfaq-ai:
+        title: "Was darf der KI-Assistent?"
+        text: "Er schlägt Aktionen nur vor. Ausgeführt wird erst, wenn eine berechtigte Person zustimmt, und zwar mit genau deren Rechten. Jede Aktion landet im Protokoll."
+      tfaq-incident:
+        title: "Was passiert bei einem Sicherheitsvorfall?"
+        text: "Wir dämmen den Vorfall ein, sichern Spuren und informieren betroffene Kunden ohne unnötige Verzögerung, spätestens innerhalb von 48 Stunden. Meldepflichten gegenüber Behörden erfüllen wir fristgerecht."
   en-GB:
     status: published
     title: Trust centre
@@ -223,6 +281,45 @@ translations:
       doc-a11y:
         title: "Accessibility"
         text: "Our accessibility statement for this website."
+      status:
+        title: "Service status"
+        text: "An honest look at every building block. The product is not live yet, so most services read “planned” today."
+      st-website:
+        title: "Website"
+        text: "This website is served through GitHub Pages and is reachable."
+      st-api:
+        title: "API"
+        text: "The backend's programming interface is being built. It goes into service with the first tenant site."
+      st-identity:
+        title: "Sign-in with {{idp}}"
+        text: "The identity service is in development. People sign in for real only once it has launched."
+      st-press:
+        title: "Press and tenant sites"
+        text: "Tenant site management is being set up on servers at Hetzner."
+      st-backups:
+        title: "Backups"
+        text: "Backups and their regular restore drills begin with the first production tenant."
+      st-statuspage:
+        title: "Public status page"
+        text: "A dedicated status page with an incident history follows as soon as there are services for it to report on."
+      security-faq:
+        title: "Frequently asked security questions"
+        text: "What procurement teams and security officers ask us most often, answered briefly and without detours."
+      tfaq-encryption:
+        title: "Is data encrypted?"
+        text: "Yes. Connections run over TLS 1.2 or newer only. Databases and backups are encrypted at rest with AES-256, and the keys are kept apart from the data."
+      tfaq-location:
+        title: "Where is our data stored?"
+        text: "In Hetzner data centres in Germany and Finland, so within the European Union. Every tenant receives its own Frappe site with its own database."
+      tfaq-pentest:
+        title: "Do you run penetration tests?"
+        text: "An independent penetration test is firmly scheduled before the first production tenants go live, and it is repeated every year after that. We share a summary with customers under confidentiality."
+      tfaq-ai:
+        title: "What may the AI assistant do?"
+        text: "It only proposes actions. Nothing runs until an authorised person approves, and then only with that person's own permissions. Every action is written to the log."
+      tfaq-incident:
+        title: "What happens in a security incident?"
+        text: "We contain the incident, preserve the evidence and inform affected customers without undue delay, within 48 hours at the latest. We meet our duties to notify the authorities on time."
   tr-TR:
     status: published
     title: Güven merkezi
@@ -312,3 +409,42 @@ translations:
       doc-a11y:
         title: "Erişilebilirlik"
         text: "Bu sitenin erişilebilirlik beyanı."
+      status:
+        title: "Hizmet durumu"
+        text: "Her yapı taşına dürüst bir bakış. Ürün henüz yayında değil. Bu yüzden hizmetlerin çoğunda bugün “planlandı” yazıyor."
+      st-website:
+        title: "Web sitesi"
+        text: "Bu site GitHub Pages üzerinden sunuluyor ve erişilebilir durumda."
+      st-api:
+        title: "API"
+        text: "Arka ucun programlama arayüzü şu anda inşa ediliyor. İlk kiracı sitesiyle birlikte hizmete girecek."
+      st-identity:
+        title: "{{idp}} ile giriş"
+        text: "Kimlik hizmeti geliştiriliyor. Gerçek girişler ancak bu hizmet başladıktan sonra yapılacak."
+      st-press:
+        title: "Press ve kiracı siteleri"
+        text: "Kiracı sitelerinin yönetimi Hetzner sunucularında kuruluyor."
+      st-backups:
+        title: "Yedekleme"
+        text: "Yedekler ve düzenli geri yükleme denemeleri ilk canlı kiracıyla birlikte başlayacak."
+      st-statuspage:
+        title: "Herkese açık durum sayfası"
+        text: "Arıza geçmişini de gösteren ayrı bir durum sayfası, raporlayacağı hizmetler devreye girer girmez yayımlanacak."
+      security-faq:
+        title: "Güvenlikle ilgili sık sorulan sorular"
+        text: "Satın alma ekiplerinin ve güvenlik sorumlularının bize en sık sorduğu sorular, kısa ve dolambaçsız yanıtlarıyla."
+      tfaq-encryption:
+        title: "Veriler şifreleniyor mu?"
+        text: "Evet. Bağlantılar yalnız TLS 1.2 ya da daha yeni bir sürümle kurulur. Veritabanları ve yedekler, dururken AES-256 ile şifrelenir. Anahtarlar verilerden ayrı saklanır."
+      tfaq-location:
+        title: "Verilerimiz nerede duruyor?"
+        text: "Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde, yani Avrupa Birliği sınırları içinde. Her kiracı, kendi veritabanına sahip ayrı bir Frappe sitesi alır."
+      tfaq-pentest:
+        title: "Sızma testi yapılıyor mu?"
+        text: "İlk canlı kiracılar başlamadan önce bağımsız bir sızma testi kesin olarak planlandı. Test sonrasında her yıl tekrarlanacak. Özetini gizlilik şartıyla müşterilerimizle paylaşırız."
+      tfaq-ai:
+        title: "Yapay zekâ asistanı neler yapabilir?"
+        text: "Asistan yalnız eylem önerir. Yetkili bir kişi onay vermeden hiçbir eylem çalışmaz. Onaydan sonra da eylem yalnız o kişinin yetkileriyle çalışır. Her eylem kayda geçer."
+      tfaq-incident:
+        title: "Bir güvenlik olayında ne olur?"
+        text: "Olayı sınırlar, izleri güvenceye alır ve etkilenen müşterileri gereksiz gecikme olmadan, en geç 48 saat içinde bilgilendiririz. Resmî makamlara bildirim yükümlülüklerimizi de süresi içinde yerine getiririz."

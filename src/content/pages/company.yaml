@@ -47,6 +47,7 @@ sections:
       - { id: ms-identity, date: "2026-11-24" }
       - { id: ms-ai, date: "2026-11-25" }
       - { id: ms-languages, date: "2026-11-30" }
+  - { id: investor, type: prose }
   - { id: cta, type: cta, target: careers }
 translations:
   de-DE:
@@ -132,6 +133,14 @@ translations:
       ms-languages:
         title: "Drei Sprachen für die Websites"
         text: "Die Websites sprechen zuerst Deutsch, danach Englisch und Türkisch."
+      investor:
+        title: "AtonotA, unsere Investorin"
+        md: |
+          Hinter {{product}} steht AtonotA, eine Holding, die sich an wenigen Softwareunternehmen beteiligt und sie über Jahre begleitet. AtonotA hat auch in {{idp}} investiert, den Identitätsdienst, über den sich Menschen bei {{product}} anmelden. So wachsen zwei Produkte unter einem Dach, jedes mit eigenem Team und eigenem Fahrplan.
+
+          [Die Geschichte der Beteiligung lesen](/~page/investors)
+
+          [AtonotA besuchen](https://atonota.com)
       cta:
         title: Bauen Sie mit
         md: Am Fundament wird noch gebaut, und es gibt Platz für weitere Hände. Wenn Sie offene Software lieben, sehen Sie sich unsere offenen Stellen an.
@@ -219,6 +228,14 @@ translations:
       ms-languages:
         title: "Three languages for the websites"
         text: "The websites speak German first, then English and Turkish."
+      investor:
+        title: "AtonotA, our investor"
+        md: |
+          {{product}} is backed by AtonotA, a holding company that takes stakes in a handful of software businesses and stays with them for years. AtonotA has also invested in {{idp}}, the identity service through which people sign in to {{product}}. Two products thus grow under one roof, each with its own team and its own roadmap.
+
+          [Read the story of the investment](/~page/investors)
+
+          [Visit AtonotA](https://atonota.com)
       cta:
         title: Build with us
         md: Work on the foundation is still under way, and there is room for more hands. If you love open software, take a look at our open positions.
@@ -306,6 +323,14 @@ translations:
       ms-languages:
         title: "Siteler için üç dil"
         text: "Siteler önce Almanca, ardından İngilizce ve Türkçe konuşuyor."
+      investor:
+        title: "Yatırımcımız AtonotA"
+        md: |
+          {{product}} ürününün arkasında AtonotA duruyor. AtonotA, az sayıda yazılım şirketine ortak olan ve onlara yıllarca eşlik eden bir holding. AtonotA, insanların {{product}} ürününe giriş yaptığı kimlik hizmeti {{idp}} ürününe de yatırım yaptı. Böylece iki ürün aynı çatı altında büyüyor. Her birinin kendi ekibi ve kendi yol haritası var.
+
+          [Ortaklığın hikâyesini okuyun](/~page/investors)
+
+          [AtonotA sitesini ziyaret edin](https://atonota.com)
       cta:
         title: Bizimle birlikte inşa edin
         md: Temelde çalışma sürüyor ve yeni ellere yer var. Açık yazılımı seviyorsanız açık pozisyonlarımıza bir göz atın.

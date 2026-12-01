@@ -5,8 +5,6 @@ legal: true
 demo: true
 sections:
   - { id: provider, type: prose, demo: true }
-  - { id: register, type: prose, demo: true }
-  - { id: responsible, type: prose, demo: true }
 translations:
   de-DE:
     status: published
@@ -19,15 +17,6 @@ translations:
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
 
           Telefon: +49 30 1234567. E-Mail: info@example.com
-      register:
-        title: Register und Steuern
-        md: |
-          Registergericht: Amtsgericht Musterstadt, HRB 123456
-
-          Umsatzsteuer-Identifikationsnummer: DE123456789
-      responsible:
-        title: Vertreten durch
-        md: "Geschäftsführung: Erika Mustermann"
   en-GB:
     status: published
     title: Legal notice
@@ -39,15 +28,6 @@ translations:
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
 
           Telephone: +49 30 1234567. E-mail: info@example.com
-      register:
-        title: Registration and VAT
-        md: |
-          Register court: Amtsgericht Musterstadt, HRB 123456
-
-          VAT identification number: DE123456789
-      responsible:
-        title: Represented by
-        md: "Managing director: Erika Mustermann"
   tr-TR:
     status: published
     title: Künye
@@ -59,12 +39,3 @@ translations:
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
 
           Telefon: +49 30 1234567. E-posta: info@example.com
-      register:
-        title: Sicil ve vergi bilgileri
-        md: |
-          Sicil mahkemesi: Amtsgericht Musterstadt, HRB 123456
-
-          Katma değer vergisi kimlik numarası: DE123456789
-      responsible:
-        title: Şirketi temsil eden
-        md: "Genel müdür: Erika Mustermann"

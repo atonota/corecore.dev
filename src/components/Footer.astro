@@ -17,7 +17,9 @@ const columns = FOOTER_COLUMNS.map((col) => ({
 })).filter((col) => col.links.length);
 const bottom = FOOTER_BOTTOM.map((id) => ({ href: ctx.page(id), label: registryLabel(id, locale) })).filter((l) => l.href);
 const social = company.social_links.filter((s) => s.url && s.platform);
-const companyInfo = [company.legal_company_name, company.registered_address, company.registration_number].filter(Boolean);
+// Register and tax details are not shown (owner's decision, 1 December 2026); name and address stay.
+const companyInfo = [company.legal_company_name, company.registered_address].filter(Boolean);
+const cookiePolicy = ctx.page('cookies');
 const year = new Date().getUTCFullYear();
 ---
 <footer class="site-footer">
@@ -57,6 +59,7 @@ const year = new Date().getUTCFullYear();
       <nav aria-label={ctx.t('meta.legalNav')}>
         <ul class="footer-inline">
           {bottom.map((link) => <li><a class="footer-link" href={link.href}>{link.label}</a></li>)}
+          {cookiePolicy && <li><a class="footer-link" href={cookiePolicy} data-consent-open-link>{ctx.t('footer.cookieSettings')}</a></li>}
         </ul>
       </nav>
       {social.length > 0 && (

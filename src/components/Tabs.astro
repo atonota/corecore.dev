@@ -1,0 +1,67 @@
+---
+// Tabs (WAI-ARIA APG, automatic activation). Without JavaScript every panel is shown in order
+// under its own heading; the script adds the tab list, hides the other panels and moves focus
+// with the arrow keys, Home and End.
+import Icon from './Icon.astro';
+interface Props {
+  ctx: any;
+  id: string;
+  items: { id: string; icon?: string; title: string; html: string }[];
+}
+const { id, items } = Astro.props;
+const base = `tabs-${id}`;
+---
+<div class="tabs" data-tabs id={base}>
+  <div class="tab-list" role="tablist" hidden>
+    {items.map((item, i) => (
+      <button class="tab" type="button" role="tab" id={`${base}-tab-${i}`} aria-controls={`${base}-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'}>
+        {item.icon && <Icon name={item.icon} />}<span>{item.title}</span>
+      </button>
+    ))}
+  </div>
+  {items.map((item, i) => (
+    <div class="tab-panel" id={`${base}-panel-${i}`} data-index={i}>
+      <h3 class="tab-heading">{item.title}</h3>
+      <div class="prose" set:html={item.html} />
+    </div>
+  ))}
+</div>
+<script is:inline define:vars={{ base }}>
+  (function () {
+    var root = document.getElementById(base);
+    if (!root) return;
+    var list = root.querySelector('[role="tablist"]');
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.tab-panel'));
+    panels.forEach(function (p, i) {
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', tabs[i].id);
+      p.setAttribute('tabindex', '0');
+    });
+    var select = function (i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length, next = -1;
+        if (e.key === 'ArrowRight') next = (i + 1) % n;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + n) % n;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = n - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+    list.hidden = false;
+    root.setAttribute('data-ready', '');
+    select(0, false);
+  })();
+</script>

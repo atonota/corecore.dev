@@ -2,7 +2,7 @@
 
 Bu liste `npm run demo:report` komutuyla üretilir. Listeyi elle düzenlemeyin.
 
-Listede 150 örnek içerik var. Her içerik `demo: true` işaretini taşır.
+Listede 189 örnek içerik var. Her içerik `demo: true` işaretini taşır.
 
 Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.
 
@@ -31,7 +31,10 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Site Reliability Engineer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
 - Technische Redakteurin oder Technischer Redakteur (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
 - Arbeit, die man herzeigen kann: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
+- Woran wir uns halten: bölüm `values`. Dosya: `src/content/pages/careers.yaml`
 - Was Sie bei uns erwartet: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
+- Das Team in Zahlen: bölüm `numbers`. Dosya: `src/content/pages/careers.yaml`
+- Eine Stimme aus dem Team: bölüm `voice`. Dosya: `src/content/pages/careers.yaml`
 - So läuft die Bewerbung: bölüm `process`. Dosya: `src/content/pages/careers.yaml`
 - Wie alles begann: bölüm `story`. Dosya: `src/content/pages/company.yaml`
 - Das Team in Zahlen: bölüm `numbers`. Dosya: `src/content/pages/company.yaml`
@@ -40,8 +43,25 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Wegmarken: bölüm `milestones`. Dosya: `src/content/pages/company.yaml`
 - Wobei können wir helfen?: bölüm `intents`. Dosya: `src/content/pages/contact.yaml`
 - Kontaktdaten: bölüm `details`. Dosya: `src/content/pages/contact.yaml`
+- Bevor Sie schreiben: bölüm `contact-faq`. Dosya: `src/content/pages/contact.yaml`
+- Cookie-Richtlinie: kaydın tamamı. Dosya: `src/content/pages/cookies.yaml`
+- Rechtsgrundlage: bölüm `basis`. Dosya: `src/content/pages/cookies.yaml`
+- Yandex Metrica (Analyse): bölüm `yandex`. Dosya: `src/content/pages/cookies.yaml`
+- Google Analytics 4 (Analyse): bölüm `google`. Dosya: `src/content/pages/cookies.yaml`
+- Meta-Pixel für Facebook und Instagram (Marketing): bölüm `meta`. Dosya: `src/content/pages/cookies.yaml`
+- Criteo (Marketing): bölüm `criteo`. Dosya: `src/content/pages/cookies.yaml`
+- AdRoll (Marketing): bölüm `adroll`. Dosya: `src/content/pages/cookies.yaml`
+- Taboola (Marketing): bölüm `taboola`. Dosya: `src/content/pages/cookies.yaml`
+- Cookies im Überblick: bölüm `table`. Dosya: `src/content/pages/cookies.yaml`
+- Übermittlung in Drittländer: bölüm `transfers`. Dosya: `src/content/pages/cookies.yaml`
+- Speicherung Ihrer Entscheidung: bölüm `retention`. Dosya: `src/content/pages/cookies.yaml`
+- Ihre Rechte: bölüm `rights`. Dosya: `src/content/pages/cookies.yaml`
+- Verantwortliche Stelle: bölüm `controller`. Dosya: `src/content/pages/cookies.yaml`
 - Kundengeschichten: kaydın tamamı. Dosya: `src/content/pages/customers.yaml`
+- Was die Pilotteams gemeinsam erreicht haben: bölüm `impact`. Dosya: `src/content/pages/customers.yaml`
+- Die Stimme hinter einer Geschichte: bölüm `highlight`. Dosya: `src/content/pages/customers.yaml`
 - Teams, die schon mit {{product}} planen: bölüm `logos`. Dosya: `src/content/pages/customers.yaml`
+- Was alle drei Geschichten verbindet: bölüm `lesson`. Dosya: `src/content/pages/customers.yaml`
 - Auftragsverarbeitungsvertrag: kaydın tamamı. Dosya: `src/content/pages/data_processing.yaml`
 - Gegenstand und Dauer: bölüm `subject`. Dosya: `src/content/pages/data_processing.yaml`
 - Pflichten des Auftragsverarbeiters: bölüm `duties`. Dosya: `src/content/pages/data_processing.yaml`
@@ -50,45 +70,64 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Unternehmensführung mit klaren Rollen: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
 - Gremien und ihre Aufgaben: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
 - Unsere Richtlinien: bölüm `policies`. Dosya: `src/content/pages/governance.yaml`
+- Gesellschafter und Investorin: bölüm `shareholders`. Dosya: `src/content/pages/governance.yaml`
 - Diese Teams planen schon mit {{product}}: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
 - {{product}} in Zahlen: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
+- Was es kostet: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
+- Stimme aus dem Pilotbetrieb: bölüm `highlight`. Dosya: `src/content/pages/home.yaml`
 - Was Pilotteams erzählen: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
+- Häufige Fragen: bölüm `faq`. Dosya: `src/content/pages/home.yaml`
 - Impressum: kaydın tamamı. Dosya: `src/content/pages/impressum.yaml`
 - Anbieter: bölüm `provider`. Dosya: `src/content/pages/impressum.yaml`
-- Register und Steuern: bölüm `register`. Dosya: `src/content/pages/impressum.yaml`
-- Vertreten durch: bölüm `responsible`. Dosya: `src/content/pages/impressum.yaml`
 - Investor Relations: kaydın tamamı. Dosya: `src/content/pages/investors.yaml`
 - Kennzahlen auf einen Blick: bölüm `highlights`. Dosya: `src/content/pages/investors.yaml`
-- Wie wir wachsen: bölüm `story`. Dosya: `src/content/pages/investors.yaml`
+- Die Investmentthese: bölüm `thesis`. Dosya: `src/content/pages/investors.yaml`
+- Was die Investition bewegt: bölüm `funds`. Dosya: `src/content/pages/investors.yaml`
+- Die Beteiligung in Zahlen: bölüm `rounds`. Dosya: `src/content/pages/investors.yaml`
+- Der Weg der Beteiligung: bölüm `timeline`. Dosya: `src/content/pages/investors.yaml`
+- Stimme des Investors: bölüm `partner`. Dosya: `src/content/pages/investors.yaml`
+- Wie AtonotA mitredet und wo nicht: bölüm `governance`. Dosya: `src/content/pages/investors.yaml`
 - Sprechen Sie mit uns: bölüm `contact`. Dosya: `src/content/pages/investors.yaml`
 - Neuigkeiten: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
 - Partner werden: gemeinsam weiterbauen: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
 - Drei Stufen, ein Weg: bölüm `tiers`. Dosya: `src/content/pages/partners.yaml`
+- Die Stufen im direkten Vergleich: bölüm `matrix`. Dosya: `src/content/pages/partners.yaml`
 - Drei Wege zur Zusammenarbeit: bölüm `types`. Dosya: `src/content/pages/partners.yaml`
 - Vom ersten Gespräch zur eigenen Stufe: bölüm `steps`. Dosya: `src/content/pages/partners.yaml`
+- Aus der Sicht eines Partners: bölüm `partner-voice`. Dosya: `src/content/pages/partners.yaml`
 - Verantwortliche Stelle: bölüm `controller`. Dosya: `src/content/pages/privacy.yaml`
 - Verantwortung, die man nachlesen kann: kaydın tamamı. Dosya: `src/content/pages/responsibility.yaml`
 - Wo wir Verantwortung tragen: bölüm `areas`. Dosya: `src/content/pages/responsibility.yaml`
 - Das vergangene Jahr in Zahlen: bölüm `figures`. Dosya: `src/content/pages/responsibility.yaml`
+- Unser Versprechen: bölüm `pledge`. Dosya: `src/content/pages/responsibility.yaml`
 - Der jährliche Bericht: bölüm `report`. Dosya: `src/content/pages/responsibility.yaml`
 - Dienstleistungen: kaydın tamamı. Dosya: `src/content/pages/services.yaml`
+- Was in jedem Auftrag steckt: bölüm `included`. Dosya: `src/content/pages/services.yaml`
 - So arbeiten wir zusammen: bölüm `how`. Dosya: `src/content/pages/services.yaml`
+- Pakete und Preise: bölüm `packages`. Dosya: `src/content/pages/services.yaml`
+- Häufige Fragen zu unseren Leistungen: bölüm `faq`. Dosya: `src/content/pages/services.yaml`
+- Was sich messbar verändert: bölüm `outcomes`. Dosya: `src/content/pages/solutions.yaml`
 - Hinweisgebersystem: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
 - Der Weg Ihrer Meldung: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
+- Was Sie melden können: bölüm `reportable`. Dosya: `src/content/pages/speak_up.yaml`
 - Wie wir Sie schützen: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
+- Fragen zum Hinweisgebersystem: bölüm `speakup-faq`. Dosya: `src/content/pages/speak_up.yaml`
 - Unterauftragsverarbeiter: kaydın tamamı. Dosya: `src/content/pages/subprocessors.yaml`
 - Aktuelle Liste: bölüm `list`. Dosya: `src/content/pages/subprocessors.yaml`
 - Änderungen: bölüm `changes`. Dosya: `src/content/pages/subprocessors.yaml`
 - Zusammenarbeit mit Lieferanten: kaydın tamamı. Dosya: `src/content/pages/suppliers.yaml`
 - In vier Schritten zur Zusammenarbeit: bölüm `steps`. Dosya: `src/content/pages/suppliers.yaml`
 - Was wir erwarten: bölüm `requirements`. Dosya: `src/content/pages/suppliers.yaml`
+- Fragen von Lieferanten: bölüm `supplier-faq`. Dosya: `src/content/pages/suppliers.yaml`
 - Support-Stufen: bölüm `levels`. Dosya: `src/content/pages/support.yaml`
 - Häufige Fragen: bölüm `faq`. Dosya: `src/content/pages/support.yaml`
 - Vertragspartner für den Dienst: bölüm `service`. Dosya: `src/content/pages/terms.yaml`
 - Verfügbarkeit und Kontinuität: bölüm `continuity`. Dosya: `src/content/pages/trust.yaml`
 - Zertifikate und Prüfungen: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
+- Häufige Fragen zur Sicherheit: bölüm `security-faq`. Dosya: `src/content/pages/trust.yaml`
 - {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
 - Tarife: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- AtonotA investiert in {{product}} und {{idp}}: kaydın tamamı. Dosya: `src/content/resources/news-atonota-investment.yaml`
 - Musterkonferenz 2026: Mauern zwischen Mandanten: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
 - Entwurf: Erste Version veröffentlicht (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
 - {{app}} startet in die Pilotphase: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
@@ -125,7 +164,10 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Site Reliability Engineer: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
 - Technical Writer: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
 - Work you can show the world: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
+- What we hold to: bölüm `values`. Dosya: `src/content/pages/careers.yaml`
 - What awaits you: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
+- The team in numbers: bölüm `numbers`. Dosya: `src/content/pages/careers.yaml`
+- A voice from the team: bölüm `voice`. Dosya: `src/content/pages/careers.yaml`
 - How applying works: bölüm `process`. Dosya: `src/content/pages/careers.yaml`
 - How it all began: bölüm `story`. Dosya: `src/content/pages/company.yaml`
 - The team in numbers: bölüm `numbers`. Dosya: `src/content/pages/company.yaml`
@@ -134,8 +176,25 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Milestones: bölüm `milestones`. Dosya: `src/content/pages/company.yaml`
 - How can we help?: bölüm `intents`. Dosya: `src/content/pages/contact.yaml`
 - Contact details: bölüm `details`. Dosya: `src/content/pages/contact.yaml`
+- Before you write: bölüm `contact-faq`. Dosya: `src/content/pages/contact.yaml`
+- Cookie policy: kaydın tamamı. Dosya: `src/content/pages/cookies.yaml`
+- Legal basis: bölüm `basis`. Dosya: `src/content/pages/cookies.yaml`
+- Yandex Metrica (analytics): bölüm `yandex`. Dosya: `src/content/pages/cookies.yaml`
+- Google Analytics 4 (analytics): bölüm `google`. Dosya: `src/content/pages/cookies.yaml`
+- Meta pixel for Facebook and Instagram (marketing): bölüm `meta`. Dosya: `src/content/pages/cookies.yaml`
+- Criteo (marketing): bölüm `criteo`. Dosya: `src/content/pages/cookies.yaml`
+- AdRoll (marketing): bölüm `adroll`. Dosya: `src/content/pages/cookies.yaml`
+- Taboola (marketing): bölüm `taboola`. Dosya: `src/content/pages/cookies.yaml`
+- Cookies at a glance: bölüm `table`. Dosya: `src/content/pages/cookies.yaml`
+- Transfers to third countries: bölüm `transfers`. Dosya: `src/content/pages/cookies.yaml`
+- How your decision is kept: bölüm `retention`. Dosya: `src/content/pages/cookies.yaml`
+- Your rights: bölüm `rights`. Dosya: `src/content/pages/cookies.yaml`
+- Controller: bölüm `controller`. Dosya: `src/content/pages/cookies.yaml`
 - Customer stories: kaydın tamamı. Dosya: `src/content/pages/customers.yaml`
+- What the pilot teams achieved together: bölüm `impact`. Dosya: `src/content/pages/customers.yaml`
+- The voice behind a story: bölüm `highlight`. Dosya: `src/content/pages/customers.yaml`
 - Teams already planning with {{product}}: bölüm `logos`. Dosya: `src/content/pages/customers.yaml`
+- What all three stories share: bölüm `lesson`. Dosya: `src/content/pages/customers.yaml`
 - Data processing agreement: kaydın tamamı. Dosya: `src/content/pages/data_processing.yaml`
 - Subject and duration: bölüm `subject`. Dosya: `src/content/pages/data_processing.yaml`
 - Duties of the processor: bölüm `duties`. Dosya: `src/content/pages/data_processing.yaml`
@@ -144,45 +203,64 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Governance with clear roles: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
 - Bodies and their duties: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
 - Our policies: bölüm `policies`. Dosya: `src/content/pages/governance.yaml`
+- Shareholder and investor: bölüm `shareholders`. Dosya: `src/content/pages/governance.yaml`
 - Teams already planning with {{product}}: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
 - {{product}} in numbers: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
+- What it costs: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
+- A voice from the pilot: bölüm `highlight`. Dosya: `src/content/pages/home.yaml`
 - What pilot teams tell us: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
+- Frequently asked questions: bölüm `faq`. Dosya: `src/content/pages/home.yaml`
 - Legal notice: kaydın tamamı. Dosya: `src/content/pages/impressum.yaml`
 - Provider: bölüm `provider`. Dosya: `src/content/pages/impressum.yaml`
-- Registration and VAT: bölüm `register`. Dosya: `src/content/pages/impressum.yaml`
-- Represented by: bölüm `responsible`. Dosya: `src/content/pages/impressum.yaml`
 - Investor relations: kaydın tamamı. Dosya: `src/content/pages/investors.yaml`
 - Key figures at a glance: bölüm `highlights`. Dosya: `src/content/pages/investors.yaml`
-- How we grow: bölüm `story`. Dosya: `src/content/pages/investors.yaml`
+- The investment thesis: bölüm `thesis`. Dosya: `src/content/pages/investors.yaml`
+- What the investment sets in motion: bölüm `funds`. Dosya: `src/content/pages/investors.yaml`
+- The investment in figures: bölüm `rounds`. Dosya: `src/content/pages/investors.yaml`
+- How the investment unfolded: bölüm `timeline`. Dosya: `src/content/pages/investors.yaml`
+- The investor's view: bölüm `partner`. Dosya: `src/content/pages/investors.yaml`
+- Where AtonotA has a say, and where it does not: bölüm `governance`. Dosya: `src/content/pages/investors.yaml`
 - Talk to us: bölüm `contact`. Dosya: `src/content/pages/investors.yaml`
 - News: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
 - Become a partner and build with us: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
 - Three tiers, one path: bölüm `tiers`. Dosya: `src/content/pages/partners.yaml`
+- The tiers side by side: bölüm `matrix`. Dosya: `src/content/pages/partners.yaml`
 - Three ways to work together: bölüm `types`. Dosya: `src/content/pages/partners.yaml`
 - From first conversation to your own tier: bölüm `steps`. Dosya: `src/content/pages/partners.yaml`
+- Through a partner's eyes: bölüm `partner-voice`. Dosya: `src/content/pages/partners.yaml`
 - Controller: bölüm `controller`. Dosya: `src/content/pages/privacy.yaml`
 - Responsibility on the record: kaydın tamamı. Dosya: `src/content/pages/responsibility.yaml`
-- Where we take responsibility: bölüm `areas`. Dosya: `src/content/pages/responsibility.yaml`
+- Where we carry responsibility: bölüm `areas`. Dosya: `src/content/pages/responsibility.yaml`
 - The past year in figures: bölüm `figures`. Dosya: `src/content/pages/responsibility.yaml`
+- Our promise: bölüm `pledge`. Dosya: `src/content/pages/responsibility.yaml`
 - The annual report: bölüm `report`. Dosya: `src/content/pages/responsibility.yaml`
 - Services: kaydın tamamı. Dosya: `src/content/pages/services.yaml`
+- What every engagement includes: bölüm `included`. Dosya: `src/content/pages/services.yaml`
 - How we work together: bölüm `how`. Dosya: `src/content/pages/services.yaml`
+- Packages and prices: bölüm `packages`. Dosya: `src/content/pages/services.yaml`
+- Frequently asked questions about our services: bölüm `faq`. Dosya: `src/content/pages/services.yaml`
+- What changes, measurably: bölüm `outcomes`. Dosya: `src/content/pages/solutions.yaml`
 - Speak up: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
 - The path of your report: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
+- What you can report: bölüm `reportable`. Dosya: `src/content/pages/speak_up.yaml`
 - How we protect you: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
+- Questions about speaking up: bölüm `speakup-faq`. Dosya: `src/content/pages/speak_up.yaml`
 - Sub-processors: kaydın tamamı. Dosya: `src/content/pages/subprocessors.yaml`
 - Current list: bölüm `list`. Dosya: `src/content/pages/subprocessors.yaml`
 - Changes: bölüm `changes`. Dosya: `src/content/pages/subprocessors.yaml`
 - Working with suppliers: kaydın tamamı. Dosya: `src/content/pages/suppliers.yaml`
 - Four steps to working together: bölüm `steps`. Dosya: `src/content/pages/suppliers.yaml`
 - What we expect: bölüm `requirements`. Dosya: `src/content/pages/suppliers.yaml`
+- Questions from suppliers: bölüm `supplier-faq`. Dosya: `src/content/pages/suppliers.yaml`
 - Support levels: bölüm `levels`. Dosya: `src/content/pages/support.yaml`
 - Frequently asked questions: bölüm `faq`. Dosya: `src/content/pages/support.yaml`
 - Contracting party for the service: bölüm `service`. Dosya: `src/content/pages/terms.yaml`
 - Availability and continuity: bölüm `continuity`. Dosya: `src/content/pages/trust.yaml`
 - Certificates and audits: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
+- Frequently asked security questions: bölüm `security-faq`. Dosya: `src/content/pages/trust.yaml`
 - {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
 - Plans: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- AtonotA invests in {{product}} and {{idp}}: kaydın tamamı. Dosya: `src/content/resources/news-atonota-investment.yaml`
 - Sample Conference 2026: walls between tenants: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
 - Draft: first release published (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
 - {{app}} enters its pilot phase: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
@@ -219,7 +297,10 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Site Güvenilirlik Mühendisi: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
 - Teknik Yazar: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
 - Dünyaya gösterebileceğiniz bir iş: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
+- Bağlı kaldığımız ilkeler: bölüm `values`. Dosya: `src/content/pages/careers.yaml`
 - Sizi neler bekliyor?: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
+- Rakamlarla ekibimiz: bölüm `numbers`. Dosya: `src/content/pages/careers.yaml`
+- Ekipten bir ses: bölüm `voice`. Dosya: `src/content/pages/careers.yaml`
 - Başvuru nasıl ilerler?: bölüm `process`. Dosya: `src/content/pages/careers.yaml`
 - Her şey nasıl başladı?: bölüm `story`. Dosya: `src/content/pages/company.yaml`
 - Rakamlarla ekip: bölüm `numbers`. Dosya: `src/content/pages/company.yaml`
@@ -228,8 +309,25 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Kilometre taşları: bölüm `milestones`. Dosya: `src/content/pages/company.yaml`
 - Size nasıl yardım edebiliriz?: bölüm `intents`. Dosya: `src/content/pages/contact.yaml`
 - İletişim bilgileri: bölüm `details`. Dosya: `src/content/pages/contact.yaml`
+- Yazmadan önce: bölüm `contact-faq`. Dosya: `src/content/pages/contact.yaml`
+- Çerez politikası: kaydın tamamı. Dosya: `src/content/pages/cookies.yaml`
+- Hukuki dayanak: bölüm `basis`. Dosya: `src/content/pages/cookies.yaml`
+- Yandex Metrica (analiz): bölüm `yandex`. Dosya: `src/content/pages/cookies.yaml`
+- Google Analytics 4 (analiz): bölüm `google`. Dosya: `src/content/pages/cookies.yaml`
+- Facebook ve Instagram için Meta pikseli (pazarlama): bölüm `meta`. Dosya: `src/content/pages/cookies.yaml`
+- Criteo (pazarlama): bölüm `criteo`. Dosya: `src/content/pages/cookies.yaml`
+- AdRoll (pazarlama): bölüm `adroll`. Dosya: `src/content/pages/cookies.yaml`
+- Taboola (pazarlama): bölüm `taboola`. Dosya: `src/content/pages/cookies.yaml`
+- Bir bakışta çerezler: bölüm `table`. Dosya: `src/content/pages/cookies.yaml`
+- Üçüncü ülkelere aktarım: bölüm `transfers`. Dosya: `src/content/pages/cookies.yaml`
+- Kararınızın saklanması: bölüm `retention`. Dosya: `src/content/pages/cookies.yaml`
+- Haklarınız: bölüm `rights`. Dosya: `src/content/pages/cookies.yaml`
+- Veri sorumlusu: bölüm `controller`. Dosya: `src/content/pages/cookies.yaml`
 - Müşteri hikâyeleri: kaydın tamamı. Dosya: `src/content/pages/customers.yaml`
+- Pilot ekiplerin birlikte vardığı yer: bölüm `impact`. Dosya: `src/content/pages/customers.yaml`
+- Bir hikâyenin ardındaki ses: bölüm `highlight`. Dosya: `src/content/pages/customers.yaml`
 - Şimdiden {{product}} ile plan yapan ekipler: bölüm `logos`. Dosya: `src/content/pages/customers.yaml`
+- Üç hikâyeyi birbirine bağlayan şey: bölüm `lesson`. Dosya: `src/content/pages/customers.yaml`
 - Veri işleme sözleşmesi: kaydın tamamı. Dosya: `src/content/pages/data_processing.yaml`
 - Konu ve süre: bölüm `subject`. Dosya: `src/content/pages/data_processing.yaml`
 - Veri işleyenin yükümlülükleri: bölüm `duties`. Dosya: `src/content/pages/data_processing.yaml`
@@ -238,45 +336,64 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Rolleri açık, kuralları yazılı kurumsal yönetim: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
 - Kurullar ve görevleri: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
 - Politikalarımız: bölüm `policies`. Dosya: `src/content/pages/governance.yaml`
+- Ortak ve yatırımcı: bölüm `shareholders`. Dosya: `src/content/pages/governance.yaml`
 - Şimdiden {{product}} ile plan kuran ekipler: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
 - Rakamlarla {{product}}: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
+- Ne kadar tutar?: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
+- Pilot çalışmadan bir ses: bölüm `highlight`. Dosya: `src/content/pages/home.yaml`
 - Pilot ekipler anlatıyor: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
+- Sık sorulan sorular: bölüm `faq`. Dosya: `src/content/pages/home.yaml`
 - Künye: kaydın tamamı. Dosya: `src/content/pages/impressum.yaml`
 - Sağlayıcı: bölüm `provider`. Dosya: `src/content/pages/impressum.yaml`
-- Sicil ve vergi bilgileri: bölüm `register`. Dosya: `src/content/pages/impressum.yaml`
-- Şirketi temsil eden: bölüm `responsible`. Dosya: `src/content/pages/impressum.yaml`
 - Yatırımcı ilişkileri: kaydın tamamı. Dosya: `src/content/pages/investors.yaml`
 - Bir bakışta temel rakamlar: bölüm `highlights`. Dosya: `src/content/pages/investors.yaml`
-- Nasıl büyüyoruz: bölüm `story`. Dosya: `src/content/pages/investors.yaml`
+- Yatırım tezi: bölüm `thesis`. Dosya: `src/content/pages/investors.yaml`
+- Yatırım neyi harekete geçiriyor?: bölüm `funds`. Dosya: `src/content/pages/investors.yaml`
+- Rakamlarla ortaklık: bölüm `rounds`. Dosya: `src/content/pages/investors.yaml`
+- Ortaklığın yolculuğu: bölüm `timeline`. Dosya: `src/content/pages/investors.yaml`
+- Yatırımcının gözünden: bölüm `partner`. Dosya: `src/content/pages/investors.yaml`
+- AtonotA nerede söz sahibi, nerede değil?: bölüm `governance`. Dosya: `src/content/pages/investors.yaml`
 - Bizimle konuşun: bölüm `contact`. Dosya: `src/content/pages/investors.yaml`
 - Haberler: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
 - İş ortağımız olun, birlikte inşa edelim: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
 - Üç düzey, tek yol: bölüm `tiers`. Dosya: `src/content/pages/partners.yaml`
+- Düzeyler yan yana: bölüm `matrix`. Dosya: `src/content/pages/partners.yaml`
 - Birlikte çalışmanın üç yolu: bölüm `types`. Dosya: `src/content/pages/partners.yaml`
 - İlk konuşmadan kendi düzeyinize: bölüm `steps`. Dosya: `src/content/pages/partners.yaml`
+- Bir ortağın gözünden: bölüm `partner-voice`. Dosya: `src/content/pages/partners.yaml`
 - Veri sorumlusu: bölüm `controller`. Dosya: `src/content/pages/privacy.yaml`
 - Okuyup denetleyebileceğiniz sorumluluk: kaydın tamamı. Dosya: `src/content/pages/responsibility.yaml`
 - Sorumluluk taşıdığımız alanlar: bölüm `areas`. Dosya: `src/content/pages/responsibility.yaml`
 - Geride kalan yıl, rakamlarla: bölüm `figures`. Dosya: `src/content/pages/responsibility.yaml`
+- Sözümüz: bölüm `pledge`. Dosya: `src/content/pages/responsibility.yaml`
 - Yıllık rapor: bölüm `report`. Dosya: `src/content/pages/responsibility.yaml`
 - Hizmetler: kaydın tamamı. Dosya: `src/content/pages/services.yaml`
+- Her işte yanınızda gelenler: bölüm `included`. Dosya: `src/content/pages/services.yaml`
 - Birlikte nasıl çalışırız?: bölüm `how`. Dosya: `src/content/pages/services.yaml`
+- Paketler ve fiyatlar: bölüm `packages`. Dosya: `src/content/pages/services.yaml`
+- Hizmetlerimizle ilgili sık sorulan sorular: bölüm `faq`. Dosya: `src/content/pages/services.yaml`
+- Ölçülebilir biçimde neler değişiyor?: bölüm `outcomes`. Dosya: `src/content/pages/solutions.yaml`
 - Etik bildirim: gördüğünüzü güvenle anlatın: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
 - Bildiriminizin izlediği yol: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
+- Neleri bildirebilirsiniz?: bölüm `reportable`. Dosya: `src/content/pages/speak_up.yaml`
 - Sizi nasıl koruyoruz: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
+- Etik bildirim hakkında sorular: bölüm `speakup-faq`. Dosya: `src/content/pages/speak_up.yaml`
 - Alt veri işleyenler: kaydın tamamı. Dosya: `src/content/pages/subprocessors.yaml`
 - Güncel liste: bölüm `list`. Dosya: `src/content/pages/subprocessors.yaml`
 - Değişiklikler: bölüm `changes`. Dosya: `src/content/pages/subprocessors.yaml`
 - Tedarikçilerimizle birlikte çalışmak: kaydın tamamı. Dosya: `src/content/pages/suppliers.yaml`
 - İş birliğine dört adım: bölüm `steps`. Dosya: `src/content/pages/suppliers.yaml`
 - Sizden beklediklerimiz: bölüm `requirements`. Dosya: `src/content/pages/suppliers.yaml`
+- Tedarikçilerden gelen sorular: bölüm `supplier-faq`. Dosya: `src/content/pages/suppliers.yaml`
 - Destek düzeyleri: bölüm `levels`. Dosya: `src/content/pages/support.yaml`
 - Sık sorulan sorular: bölüm `faq`. Dosya: `src/content/pages/support.yaml`
 - Hizmetin sözleşme tarafı: bölüm `service`. Dosya: `src/content/pages/terms.yaml`
 - Hizmetin sürekliliği: bölüm `continuity`. Dosya: `src/content/pages/trust.yaml`
 - Sertifikalar ve denetimler: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
+- Güvenlikle ilgili sık sorulan sorular: bölüm `security-faq`. Dosya: `src/content/pages/trust.yaml`
 - {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
 - Planlar: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- AtonotA, {{product}} ve {{idp}} ürünlerine yatırım yaptı: kaydın tamamı. Dosya: `src/content/resources/news-atonota-investment.yaml`
 - Örnek Konferans 2026: kiracılar arasındaki duvarlar: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
 - Taslak: ilk sürüm yayımlandı (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
 - {{app}} pilot dönemine adım attı: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
