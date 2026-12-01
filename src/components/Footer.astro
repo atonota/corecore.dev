@@ -1,5 +1,5 @@
 ---
-import Mark from './Mark.astro';
+import Logo from './Logo.astro';
 import DateText from './DateText.astro';
 import { site, company } from '../site.config.mjs';
 import { FOOTER_BOTTOM, FOOTER_COLUMNS, registryLabel } from '../lib/registry.mjs';
@@ -27,8 +27,7 @@ const year = new Date().getUTCFullYear();
     <div class="footer-grid">
       <div class="footer-brand">
         <p class="footer-mark">
-          <Mark />
-          <span class="wordmark" lang="en">{site.wordmark.lead}<span class="wordmark-accent">{site.wordmark.accent}</span></span>
+          <Logo />
         </p>
         <p class="muted">{ctx.t('footer.summary')}</p>
         {companyInfo.length > 0 && (

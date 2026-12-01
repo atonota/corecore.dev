@@ -1,0 +1,78 @@
+/*
+ * Motion design (HAREKET.md). Every curve is the contract easing var(--ease) and every duration
+ * comes from the central tokens. Only transform and opacity move. Reduced motion shows the final
+ * state at once, and nothing stays hidden without JavaScript.
+ */
+:root {
+  --logo-stagger: 45ms;
+  --logo-rise: 0.32em;
+}
+
+/* ---------- 7. Animated logo (Logo.astro) ----------
+   The mark assembles and the letters rise one after another. It plays once (under 1 second) when the
+   logo first comes into view, and again on hover of the logo or focus of its link. The final frame is
+   the still logo. The letters only move, they never fade, so the text keeps its contrast. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.logo-letter {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo.is-playing .mark-outer,
+  .logo.is-playing .mark-inner {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .logo.is-playing .mark-outer {
+    animation: logo-outer calc(var(--dur) * 2) var(--ease) both;
+  }
+
+  .logo.is-playing .mark-inner {
+    animation: logo-inner calc(var(--dur) * 3) var(--ease) var(--dur-fast) both;
+  }
+
+  .logo.is-playing .logo-letter {
+    animation: logo-letter calc(var(--dur) * 2) var(--ease) calc(var(--dur-fast) + var(--i) * var(--logo-stagger)) both;
+  }
+}
+
+@keyframes logo-outer {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes logo-inner {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.2);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes logo-letter {
+  from {
+    transform: translateY(var(--logo-rise));
+  }
+
+  to {
+    transform: none;
+  }
+}

@@ -59,3 +59,45 @@ test('disclosure state changes at once, before any visual transition ends', asyn
   });
   expect(states).toEqual(['true', 'false']);
 });
+
+const logoAnimations = (page: import('@playwright/test').Page, scope: string) =>
+  page.evaluate((sel) => document.getAnimations()
+    .filter((a) => ((a.effect as KeyframeEffect)?.target as Element)?.closest?.(sel))
+    .map((a) => ({ state: a.playState, end: (a.effect as KeyframeEffect).getComputedTiming().endTime as number })), scope);
+
+test('animated logo: plays once within 5 seconds, rests still, replays on hover and focus; link name unchanged', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await open(page, 'de');
+  const brand = page.locator('.site-header .brand');
+  await expect(brand.locator('svg.mark')).toHaveAttribute('aria-hidden', 'true');
+  await expect(brand).toHaveAccessibleName(/corecore/i);
+  const box = await brand.boundingBox();
+  const first = await logoAnimations(page, '.site-header .logo');
+  expect(first.length).toBeGreaterThan(0);
+  for (const a of first) expect(a.end).toBeLessThanOrEqual(5000);
+  // It rests on the final logo: no animation keeps running.
+  await expect.poll(async () => (await logoAnimations(page, '.site-header .logo')).filter((a) => a.state === 'running').length, { timeout: 6000 }).toBe(0);
+  // No layout shift: the link box did not move or grow while the logo played.
+  expect(await brand.boundingBox()).toEqual(box);
+  await page.mouse.move(0, 400);
+  await brand.hover();
+  expect((await logoAnimations(page, '.site-header .logo')).filter((a) => a.state === 'running').length).toBeGreaterThan(0);
+  await expect.poll(async () => (await logoAnimations(page, '.site-header .logo')).filter((a) => a.state === 'running').length, { timeout: 6000 }).toBe(0);
+  await brand.focus();
+  expect((await logoAnimations(page, '.site-header .logo')).filter((a) => a.state === 'running').length).toBeGreaterThan(0);
+});
+
+for (const [name, options] of [['reduced motion', { reducedMotion: 'reduce' as const }], ['no JavaScript', { javaScriptEnabled: false }]] as const) {
+  test.describe(`animated logo with ${name}`, () => {
+    test.use(options);
+    test('shows the still, complete logo', async ({ page }) => {
+      await open(page, 'en-gb');
+      expect(await logoAnimations(page, '.logo')).toEqual([]);
+      for (const sel of ['.site-header .mark-inner', '.site-footer .mark-inner', '.site-header .logo-letter >> nth=0']) {
+        const style = await page.locator(sel).evaluate((el) => [getComputedStyle(el).opacity, getComputedStyle(el).transform]);
+        expect(style).toEqual(['1', 'none']);
+      }
+      await expect(page.locator('.site-header .wordmark')).toHaveText('corecore');
+    });
+  });
+}

@@ -1,7 +1,6 @@
 ---
-import Mark from './Mark.astro';
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site } from '../site.config.mjs';
 import { HEADER_NAV, LOCALES, PRIMARY_ACTION, registryLabel } from '../lib/registry.mjs';
 
 interface Props {
@@ -42,8 +41,7 @@ const current = LOCALES.find((l) => l.code === locale)!;
   <div class="wrap header-wrap">
     <div class="header-main">
       <a class="brand" href={ctx.page('home')}>
-        <Mark />
-        <span class="wordmark" lang="en">{site.wordmark.lead}<span class="wordmark-accent">{site.wordmark.accent}</span></span>
+        <Logo />
         <span class="sr-only">, {ctx.t('meta.homeName')}</span>
       </a>
 

@@ -1,0 +1,23 @@
+---
+// The corecore logo: the mark (two rounded squares) as an animated inline SVG plus the wordmark.
+// HAREKET.md section 7: the mark assembles and the letters rise with a short stagger. It plays once
+// when the logo first comes into view (well under 5 seconds) and rests on the final logo; hovering
+// the logo or focusing its link replays it. Reduced motion and no JavaScript show the still logo.
+// Only transform and opacity of the graphic move; the letters move with transform only, so the text
+// keeps its full contrast at every frame. One letter per box would make screen readers spell the
+// name, so the moving letters are hidden from them and a plain text copy carries the name.
+// This is the only place the logo is drawn: the official animated logo can replace this component.
+import { site } from '../site.config.mjs';
+
+const letters = (word: string, offset: number) => [...word].map((ch, i) => ({ ch, i: i + offset }));
+const lead = letters(site.wordmark.lead, 0);
+const accent = letters(site.wordmark.accent, lead.length);
+---
+<span class="logo" data-logo>
+  <svg class="mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+    <rect class="mark-outer" x="0" y="0" width="28" height="28" rx="7" />
+    <rect class="mark-inner" x="8" y="8" width="12" height="12" rx="3" />
+  </svg>
+  <span class="sr-only" lang="en">{site.wordmark.lead}{site.wordmark.accent}</span>
+  <span class="wordmark" aria-hidden="true">{lead.map((l) => <span class="logo-letter" style={`--i: ${l.i}`}>{l.ch}</span>)}<span class="wordmark-accent">{accent.map((l) => <span class="logo-letter" style={`--i: ${l.i}`}>{l.ch}</span>)}</span></span>
+</span>

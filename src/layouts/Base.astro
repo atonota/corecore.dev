@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/components.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeoHead from '../components/SeoHead.astro';
@@ -169,6 +170,29 @@ const theme = {
             var p = panelOf(b);
             if (!b.contains(e.target) && !(p && p.contains(e.target))) setOpen(b, false);
           });
+        });
+
+        // Animated logo: plays once when it first comes into view, again on hover of the logo or focus
+        // of its link. The class restarts the CSS animation; reduced motion keeps the logo still in CSS.
+        var play = function (logo) {
+          logo.classList.remove('is-playing');
+          void logo.offsetWidth;
+          logo.classList.add('is-playing');
+        };
+        var logos = Array.prototype.slice.call(document.querySelectorAll('[data-logo]'));
+        var seen = 'IntersectionObserver' in window && new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            seen.unobserve(e.target);
+            play(e.target);
+          });
+        });
+        logos.forEach(function (logo) {
+          if (seen) seen.observe(logo);
+          else play(logo);
+          var link = logo.closest('a');
+          (link || logo).addEventListener('mouseenter', function () { play(logo); });
+          if (link) link.addEventListener('focus', function () { play(logo); });
         });
 
         // Wide header only when the navigation really fits; otherwise the menu disclosure is used.
