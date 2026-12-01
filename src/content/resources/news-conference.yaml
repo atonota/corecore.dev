@@ -31,6 +31,6 @@ translations:
     title: "Örnek Konferans 2026: kiracılar arasındaki duvarlar"
     summary: "Örnek Konferans 2026'da ekibimiz, Frappe üzerinde kurulan çok kiracılı SaaS ürünlerinin müşteri verisini birbirinden nasıl temiz bir çizgiyle ayırdığını gösterdi."
     body: |
-      Teknoloji direktörümüz {{product}} mimarisini perde perde açarken salon arka sıralara kadar doluydu. Konuşmanın merkezinde iki fikir duruyordu: her kiracıya ayrı bir veritabanı ve ancak onay aldıktan sonra harekete geçen bir AI.
+      Teknoloji direktörümüz {{product}} mimarisini perde perde açarken salon arka sıralara kadar doluydu. Konuşmanın merkezinde iki fikir duruyordu: her kiracıya ayrı bir veri tabanı ve ancak onay aldıktan sonra harekete geçen bir AI.
 
       Kapanış cümlesi ise salondan çıkanların aklında kaldı: “Güven, gösterebildiğiniz sınırlardan doğar.”

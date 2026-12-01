@@ -269,7 +269,7 @@ translations:
         text: Fragen und Fehler landen öffentlich in den GitHub-Issues. Für verbindliche Antwortzeiten, Einführung und Betrieb gibt es unsere Dienstleistungen zu Festpreisen in Euro.
       faq-price:
         title: Was kostet {{product}}?
-        text: Das SDK kostet nichts. Für {{product}} Cloud planen wir Tarife ab 49 Euro pro Mandant und Monat zuzüglich Umsatzsteuer. Der Dienst ist noch nicht live. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
+        text: Das SDK kostet nichts. Für {{product}} Cloud planen wir Tarife ab 49 € pro Mandant und Monat zuzüglich Umsatzsteuer. Der Dienst ist noch nicht live. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
       cta:
         title: Was möchten Sie darauf bauen?
         md: Erzählen Sie uns von Ihrem Vorhaben, ob Skizze auf dem Bierdeckel oder ausgearbeitetes Konzept. Wir zeigen Ihnen ehrlich, wie {{product}} dazu passt und an welchen Stellen noch gebaut wird.
@@ -455,7 +455,7 @@ translations:
         text: The SDK costs nothing. For {{product}} Cloud we plan prices from €49 per tenant per month, excluding VAT. The service is not live yet. The prices are provisional. The final price list is not published yet.
       cta:
         title: What would you like to build on it?
-        md: Tell us what you have in mind, whether a sketch on the back of an envelope or a fully worked-out plan. We will show you honestly how {{product}} fits and where building is still under way.
+        md: Tell us what you have in mind, whether a sketch on the back of an envelope or a fully worked-out plan. We will show you honestly how {{product}} fits and which parts we are still building.
         button: Talk to our team
   tr-TR:
     status: published
@@ -499,11 +499,11 @@ translations:
         md: |
           Her şey DocType ile başlar. DocType, Frappe'nin yapı planıdır. Bir izin talebi ya da bir ölçüm cihazı gibi iş dünyanızdaki bir nesneyi alanları, kuralları ve yetkileriyle birlikte tarif eder.
 
-          Tabloları elle yazmazsınız, formları da çizmezsiniz. Veritabanı, API ve arayüz aynı modelden, tek bir kaynaktan doğar.
+          Tabloları elle yazmazsınız, formları da çizmezsiniz. Veri tabanı, API ve arayüz aynı modelden, tek bir kaynaktan doğar.
       how-tenants:
         title: Kiracı sitelerini açın
         md: |
-          Frappe'nin site yöneticisi Press, her müşteriye kendi veritabanıyla birlikte ayrı bir site açar. Planları ve faturaları da Press yönetir.
+          Frappe'nin site yöneticisi Press, her müşteriye kendi veri tabanıyla birlikte ayrı bir site açar. Planları ve faturaları da Press yönetir.
 
           Ortak `platform_core` uygulaması kimliği, yetkileri ve menüleri her siteye taşır. Böylece her kiracı kendi evinde oturur ama aynı mahallenin bir parçası olarak kalır.
       how-signin:
@@ -542,7 +542,7 @@ translations:
         text: Panel arka uçla yalnızca API üzerinden konuşur, başka hiçbir kapıdan girmez. Böylece iki taraf kendi hızında ilerler ve arayüz baştan aşağı yenilense bile temelde tek bir taş yerinden oynamaz.
       why-tenants:
         title: Her kiracıya kendi evi
-        text: "Kiracının, yani platformu kullanan her müşterinin kendi Frappe sitesi ve kendi veritabanı vardır. Aralarında perde değil duvar var. Veriler ait oldukları yerde kalır."
+        text: "Kiracının, yani platformu kullanan her müşterinin kendi Frappe sitesi ve kendi veri tabanı vardır. Aralarında perde değil duvar var. Veriler ait oldukları yerde kalır."
       why-ai:
         title: Önce izin isteyen AI
         text: AI önerir, kararı bir insan verir. O kişi onay vermeden hiçbir şey olmaz ve atılan her adım kayda geçer.
@@ -562,7 +562,7 @@ translations:
 
           1. **Giriş.** Varsayılan olarak {{idp}} ile OIDC üzerinden yapılır. Dilerseniz başka bir OIDC sağlayıcısını da kullanabilirsiniz.
           2. **Panel ve AI.** Headless panel verisini yalnızca API üzerinden alır.
-          3. **Kiracı siteleri.** Her kiracı, kendi veritabanı olan ayrı bir Frappe sitesinde yaşar.
+          3. **Kiracı siteleri.** Her kiracı, kendi veri tabanı olan ayrı bir Frappe sitesinde yaşar.
           4. **Press ve sunucular.** Press siteleri, planları ve faturaları yönetir. Sunucular Hetzner'de durur.
 
           [Mimarinin ayrıntılarını okuyun](/~resources/architecture-layers)
@@ -626,7 +626,7 @@ translations:
         text: Hayır. {{product}} ürününü kendi sunucularınızda çalıştırabilirsiniz. {{product}} Cloud, işletimi devretmek isteyenler için ek bir seçenektir.
       faq-data:
         title: Verilerimiz nerede durur?
-        text: Bulutta, Hetzner'in Almanya ve Finlandiya'daki sunucularında durur. Her kiracının kendi veritabanı vardır. Kendi sunucunuzda çalıştırırsanız yeri siz seçersiniz.
+        text: Bulutta, Hetzner'in Almanya ve Finlandiya'daki sunucularında durur. Her kiracının kendi veri tabanı vardır. Kendi sunucunuzda çalıştırırsanız yeri siz seçersiniz.
       faq-migration:
         title: Var olan bir uygulamayı taşıyabilir miyim?
         text: Evet, adım adım taşıyabilirsiniz. Verilerinizi DocType olarak modelleriz, ana verileri içe aktarırız ve tek bir büyük geçiş gününü beklemeden bölüm bölüm ilerleriz.

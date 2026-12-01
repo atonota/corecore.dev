@@ -59,7 +59,7 @@ translations:
           Bu çözüm, birden çok markası ya da şubesi olan perakendeciler içindir.
       approach:
         md: |
-          - **CRM ve Webshop**, {{product}} üzerinde çalışacak uygulamalar olarak planlandı. İkisi de {{app}} uygulamasının geçtiği kontrol listesinden geçecek.
-          - **Her markaya bir kiracı** ve her kiracıya kendi veritabanı. Böylece her markanın verisi kendi içinde kalır.
+          - **CRM ve Webshop**, {{product}} üzerinde çalışacak uygulamalar olarak planlandı. İkisi de {{app}} uygulamasıyla aynı kontrol listesinden geçecek.
+          - **Her markaya bir kiracı** ve her kiracıya kendi veri tabanı. Böylece her markanın verisi kendi içinde kalır.
           - **Ödeme, abonelik ve e-belgeler** ticari katmandan gelir.
-          - **Bulutta işletim**, alpha ortamından production ortamına uzanan dört ortamda yürür.
+          - **Bulutta işletim**, alpha'dan production'a uzanan dört ortamda yürür.

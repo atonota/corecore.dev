@@ -224,7 +224,7 @@ translations:
       cell-inherits:
         title: Kişinin yetkilerini devralır
       row-tenancy:
-        title: Her kiracıya ayrı site ve veritabanı
+        title: Her kiracıya ayrı site ve veri tabanı
       row-signin:
         title: "{{idp}} ile OIDC üzerinden giriş"
       row-permissions:
@@ -248,10 +248,10 @@ translations:
         text: "{{product}} üzerindeki bir uygulama dört duraktan geçer. Bu durakların hiçbiri sizden temeli yeniden icat etmenizi istemez."
       path-model:
         title: Modelleyin
-        text: İş dünyanızı alanları, kuralları ve yetkileriyle DocType olarak tarif edersiniz. Veritabanı ve API bu tariften doğar.
+        text: İş dünyanızı alanları, kuralları ve yetkileriyle DocType olarak tarif edersiniz. Veri tabanı ve API bu tariften doğar.
       path-tenant:
         title: Kiracı sitelerini açın
-        text: Press her müşteriye kendi veritabanıyla ayrı bir Frappe sitesi açar. Planları ve faturaları da Press yönetir.
+        text: Press her müşteriye kendi veri tabanıyla ayrı bir Frappe sitesi açar. Planları ve faturaları da Press yönetir.
       path-signin:
         title: Girişi bağlayın
         text: "{{idp}} kişileri OIDC üzerinden içeri alır. Dilerseniz başka bir OIDC sağlayıcısı onun yerini alır."

@@ -39,7 +39,7 @@ translations:
         md: |
           This solution is for teams that already have an identity service or must use a specific one.
 
-          Nobody wants to remember yet another password, and no IT department wants to look after yet another account for every person. OIDC is the standard that applications use to verify a sign-in. If an application is tied to a single provider, changing later becomes expensive and laborious.
+          Nobody wants to remember yet another password, and no IT department wants to look after yet another account for every person. OIDC is the standard that applications use to verify a sign-in. If an application is tied to a single provider, switching later becomes costly and laborious.
       approach:
         md: |
           - **{{idp}} by default.** {{idp}} is the project's identity product, based on Keycloak.

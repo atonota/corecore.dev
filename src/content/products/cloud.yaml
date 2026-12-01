@@ -130,7 +130,7 @@ translations:
     status: published
     slug: bulut
     title: "{{product}} Cloud"
-    summary: "{{product}} ürününü yönetilen bir hizmet olarak sunmaya hazırlanıyoruz. Kiracı sitelerinizi Hetzner üzerinde biz çalıştırırız, siz bütün dikkatinizi uygulamanıza verirsiniz."
+    summary: "{{product}} ürününü yönetilen bir hizmet olarak sunmaya hazırlanıyoruz. Kiracı sitelerinizi Hetzner üzerinde biz çalıştıracağız, siz de bütün dikkatinizi uygulamanıza verebileceksiniz."
     blocks:
       problem:
         md: Çok kiracılı bir sistemi kendiniz işletmek, zamanınızı sessizce kemirir. Sunucular, yedekler, güncellemeler ve izleme başlı başına bir ekip ister ve o ekibin uykusu nadiren rahat geçer. {{product}} Cloud ile bu yükü sizin yerinize biz taşırız.
@@ -159,7 +159,7 @@ translations:
         text: "Arızalar, kullanıcılarınız fark etmeden yakalanır."
       plans:
         title: "Geçici fiyatlar"
-        text: "Aboneliği dilediğiniz ay iptal edebileceksiniz. Fiyatlar kiracı başınadır. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı."
+        text: "Aboneliği dilediğiniz ay iptal edebileceksiniz. Her kiracı ayrı ücretlendirilir. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı."
       plan-trial:
         text: "Hizmet açılınca bütün işlevleri 14 gün boyunca deneyebileceksiniz."
         features: [1 kiracı, 5 kullanıcı, Topluluk desteği]
@@ -174,6 +174,6 @@ translations:
         features: [Sınırsız kiracı, Kendi kimlik sağlayıcınız, Premium destek, Veri işleme sözleşmesi]
     faq:
       - q: Verilerimiz nerede durur?
-        a: Verileriniz Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde durur. Her kiracının kendi veritabanı vardır.
+        a: Verileriniz Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde durur. Her kiracının kendi veri tabanı vardır.
       - q: Sonra kendi sunucumda çalıştırabilir miyim?
         a: Evet. Kod MIT lisansı altındadır, yani bize bağlı kalmazsınız. Kendi sunucularınıza geçerken bu yolda size eşlik ederiz.

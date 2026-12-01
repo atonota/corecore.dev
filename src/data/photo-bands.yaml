@@ -42,7 +42,7 @@ bands:
       en-GB:
         title: "Let's talk about your project"
         text: "Tell us what you want to build. A person from our team replies within two working days."
-        button: "Ask for a conversation"
+        button: "Arrange a conversation"
       tr-TR:
         title: "Projenizi birlikte konuşalım"
         text: "Ne kurmak istediğinizi bize anlatın. Ekibimizden biri size iki iş günü içinde yanıt verir."
@@ -80,14 +80,14 @@ bands:
         stat: "Mandanten mit eigener Datenbank"
       en-GB:
         title: "How other teams work with it"
-        text: "Three organisations tell us what their problem was and what has changed since."
+        text: "Three organisations describe the problem they had and what has changed since."
         button: "Read the customer stories"
         stat: "tenants with their own database"
       tr-TR:
         title: "Başka ekipler bununla nasıl çalışıyor?"
         text: "Üç kuruluş yaşadıkları sorunu anlatıyor. Neyin değiştiğini de paylaşıyor."
         button: "Hikâyeleri oku"
-        stat: "kiracı kendi veritabanıyla çalışıyor"
+        stat: "kiracı kendi veri tabanıyla çalışıyor"
   resources:
     photo: head-resources
     alt_photos: [hero-team-laptop, office-istanbul]
@@ -138,14 +138,14 @@ bands:
         button: "Offene Stellen ansehen"
         stat: "Standorte in drei Ländern"
       en-GB:
-        title: "Build it with us"
+        title: "Build {{product}} with us"
         text: "We are looking for people who take open software seriously. Our teams work in Berlin, Istanbul and London."
         button: "See the open roles"
         stat: "offices in three countries"
       tr-TR:
-        title: "Bizimle birlikte geliştirin"
+        title: "{{product}} ürününü bizimle geliştirin"
         text: "Açık yazılımı ciddiye alan insanlar arıyoruz. Ekiplerimiz Berlin, İstanbul ve Londra'da çalışıyor."
-        button: "Açık ilanları gör"
+        button: "Açık pozisyonları gör"
         stat: "ülkede ofislerimiz var"
   investors:
     photo: head-investors
@@ -159,12 +159,12 @@ bands:
         button: "Zu Investor Relations"
       en-GB:
         title: "Who is behind {{product}}?"
-        text: "Read who invests in us and how we are funded. You will also find the person to contact."
+        text: "Find out who invests in us and how we are funded. You will also find the person to contact."
         button: "Go to investor relations"
       tr-TR:
         title: "{{product}} ürününün arkasında kim var?"
         text: "Bize kimin yatırım yaptığını ve nasıl finanse edildiğimizi okuyun. Kime soracağınızı da bulursunuz."
-        button: "Yatırımcı ilişkilerine git"
+        button: "Yatırımcı ilişkileri sayfasına git"
   partners:
     photo: head-partners
     alt_photos: [office-berlin, head-solutions]
@@ -173,7 +173,7 @@ bands:
     texts:
       de-DE:
         title: "Werden Sie Partner"
-        text: "Sie setzen {{product}} bei Ihren Kunden ein? Wir unterstützen Sie mit Schulung, Technik und gemeinsamen Projekten."
+        text: "Sie setzen {{product}} bei Ihren Kunden ein? Wir unterstützen Sie mit Schulungen, technischer Hilfe und gemeinsamen Projekten."
         button: "Partner werden"
       en-GB:
         title: "Become a partner"
@@ -199,8 +199,8 @@ bands:
         button: "Go to support"
       tr-TR:
         title: "Nereden yardım alırım?"
-        text: "Destek ekibimiz hatalarda ve giriş sorularında size yardım eder."
-        button: "Desteğe git"
+        text: "Destek ekibimiz hatalarda, giriş sorularında ve ikisinin arasında kalan her konuda size yardım eder."
+        button: "Destek sayfasına git"
   about:
     photo: office-london
     alt_photos: [head-company, office-istanbul]

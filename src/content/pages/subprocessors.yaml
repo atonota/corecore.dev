@@ -51,7 +51,7 @@ translations:
         caption: Alt veri işleyenler, işleme amaçları ve verilerin bulunduğu yer
         columns: [Hizmet sağlayıcı, Amaç, Verinin bulunduğu yer]
         rows:
-          - [Hetzner Online GmbH, Platformun ve kiracı veritabanlarının barındırılması, Almanya ve Finlandiya]
+          - [Hetzner Online GmbH, Platformun ve kiracı veri tabanlarının barındırılması, Almanya ve Finlandiya]
           - [Brightmail Relay Ltd. (Demo), Sistem e-postalarının gönderilmesi, İrlanda]
           - [Nordwatch Monitoring GmbH (Demo), Hizmet sürekliliğinin izlenmesi, Almanya]
           - [Kalkan Destek A.Ş. (Demo), Türkçe destek, Türkiye]

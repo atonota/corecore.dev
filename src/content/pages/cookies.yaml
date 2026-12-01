@@ -146,7 +146,7 @@ translations:
         md: |
           Einige Anbieter verarbeiten Daten auch außerhalb der Europäischen Union. Google, Meta, NextRoll und Taboola übermitteln Daten in die USA. Soweit ein Anbieter unter dem EU-US Data Privacy Framework zertifiziert ist, stützt sich die Übermittlung auf den Angemessenheitsbeschluss der EU-Kommission. Andernfalls gelten die Standardvertragsklauseln der Kommission.
 
-          Bei Yandex Metrica können Daten in Russland verarbeitet werden. Für Russland besteht kein Angemessenheitsbeschluss. Eine Übermittlung erfolgt dann nur auf Grundlage Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO, und wir weisen Sie im Einwilligungshinweis auf dieses Risiko hin.
+          Bei Yandex Metrica können Daten in Russland verarbeitet werden. Für Russland besteht kein Angemessenheitsbeschluss. Wir übermitteln Daten dorthin nur, wenn Sie ausdrücklich eingewilligt haben (Art. 49 Abs. 1 lit. a DSGVO), und weisen Sie im Einwilligungshinweis auf dieses Risiko hin.
 
           Für Übermittlungen aus der Türkei ins Ausland gilt Art. 9 KVKK. Sie erfolgen nur mit Ihrer ausdrücklichen Einwilligung oder mit den dort vorgesehenen Garantien.
       consent:
@@ -389,7 +389,7 @@ translations:
 
           **Amaç:** Google Analytics sitenin nasıl kullanıldığını değerlendirir. Örneğin hangi sayfaların okunduğunu ve hangi formların açıldığını gösterir. IP adresi AB içinde kısaltılır ve saklanmaz.
 
-          **Hukuki dayanak:** Onayınız. **Saklama süresi:** Çerezler en fazla iki yıl kalır. Olay verilerini en fazla 14 ay saklarız.
+          **Hukuki dayanak:** Onayınız. **Saklama süresi:** Çerezler en fazla iki yıl kalır. Google Analytics'i kullanmaya başlarsak olay verilerini en fazla 14 ay saklarız.
 
           **Daha fazla bilgi:** [Google gizlilik politikası](https://policies.google.com/privacy) ve [Google Analytics çerezleri](https://support.google.com/analytics/answer/11397207)
       meta:

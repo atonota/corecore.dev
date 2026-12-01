@@ -69,7 +69,7 @@ translations:
           - **The same permissions as in the panel.** The server decides what is allowed.
           - **A log of every action.** Who did what, and when, is recorded.
       pricing:
-        md: The assistant is part of {{product}} and is released under the MIT licence. Running it as a service follows the provisional prices of {{product}} Cloud. The final price list is not published yet.
+        md: The assistant is part of {{product}} and is released under the MIT licence. If you run it as a service, the provisional prices of {{product}} Cloud apply. The final price list is not published yet.
     texts:
       approval:
         title: "Propose and approve"

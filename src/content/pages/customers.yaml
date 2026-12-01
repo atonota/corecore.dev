@@ -105,7 +105,7 @@ translations:
       imp-people:
         title: "kişi her gün {{product}} üzerinde çalışıyor"
       imp-tenants:
-        title: "kiracı, her biri kendi veritabanıyla"
+        title: "kiracı, her biri kendi veri tabanıyla"
       imp-queries:
         title: "insan kaynaklarına daha az soru"
       imp-countries:
@@ -123,4 +123,4 @@ translations:
       cta:
         title: "Sıradaki hikâye sizin mi olacak?"
         md: "Bir tanıtım gösteriminde {{product}} ürününün planlarınıza nasıl oturduğunu birlikte görelim. Sorularınızı da getirin. Acele etmeden hepsini konuşalım."
-        button: "Tanıtım isteyin"
+        button: "Tanıtım iste"

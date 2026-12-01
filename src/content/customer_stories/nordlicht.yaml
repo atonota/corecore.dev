@@ -67,7 +67,7 @@ translations:
       approach:
         title: "The turning point"
         md: |
-          The {{product}} team rolled out {{app}} and imported the roles from the existing directory. People sign in through the company's identity service, so nobody needed a new password. Today a forklift driver files a request during a break, and it is often approved before the next shift begins.
+          Our team rolled out {{app}} and imported the roles from the existing directory. People sign in through Nordlicht's identity service, so nobody needed a new password. Today a forklift driver files a request during a break, and it is often approved before the next shift begins.
       results:
         title: "What changed"
       res-weeks:
@@ -95,7 +95,7 @@ translations:
       approach:
         title: "Dönüm noktası"
         md: |
-          {{product}} ekibi {{app}} uygulamasını devreye aldı ve rolleri şirketin var olan dizininden olduğu gibi aktardı. Çalışanlar şirketin kendi kimlik hizmetiyle giriş yapıyor, kimsenin yeni bir parola ezberlemesi gerekmedi. Bugün bir forklift operatörü talebini mola sırasında gönderiyor ve talep çoğu zaman bir sonraki vardiya başlamadan onaylanmış oluyor.
+          Ekibimiz {{app}} uygulamasını devreye aldı ve rolleri şirketin var olan dizininden olduğu gibi aktardı. Çalışanlar Nordlicht'in kendi kimlik hizmetiyle giriş yapıyor, kimsenin yeni bir parola ezberlemesi gerekmedi. Bugün bir forklift operatörü talebini mola sırasında gönderiyor ve talep çoğu zaman bir sonraki vardiya başlamadan onaylanmış oluyor.
       results:
         title: "Neler değişti?"
       res-weeks:

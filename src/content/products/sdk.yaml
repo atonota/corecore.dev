@@ -248,10 +248,10 @@ translations:
     texts:
       tenants:
         title: "Kiracılar ve planlar"
-        text: "Her kiracı kendi evinde oturur: kendi veritabanı olan ayrı bir sitede. Siteleri, planları ve faturaları Press yönetir."
+        text: "Her kiracı kendi evinde oturur: kendi veri tabanı olan ayrı bir sitede. Siteleri, planları ve faturaları Press yönetir."
       site-per-tenant:
         title: "Kiracı başına ayrı site"
-        text: "Press her kiracı için kendi veritabanı olan ayrı bir Frappe sitesi açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
+        text: "Press her kiracı için kendi veri tabanı olan ayrı bir Frappe sitesi açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
       plans-trial:
         title: "Planlar ve deneme"
         text: "Proje belgeleri üç plan sayar: Başlangıç, Büyüme ve Kurumsal. Bunlara bir deneme planı eşlik eder. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı."
@@ -315,4 +315,4 @@ translations:
       - q: "Giriş için {{idp}} kullanmak zorunda mıyım?"
         a: "Hayır. {{idp}} varsayılan seçenektir, bir zorunluluk değildir. OIDC destekleyen başka herhangi bir sağlayıcı onun yerine geçebilir."
       - q: "Bir kiracının verisi nerede durur?"
-        a: "Her kiracının kendi sitesi ve kendi veritabanı vardır. Platform Hetzner sunucularında çalışır."
+        a: "Her kiracının kendi sitesi ve kendi veri tabanı vardır. Platform Hetzner sunucularında çalışır."

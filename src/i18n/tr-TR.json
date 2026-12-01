@@ -147,7 +147,7 @@
   },
   "trust": {
     "reportButton": "Güvenlik açığını gizli kanaldan bildir",
-    "securityTxt": "security.txt dosyasını açın"
+    "securityTxt": "security.txt dosyasını aç"
   },
   "support": {
     "issuesFor": "{repo} kayıtları",
@@ -220,7 +220,7 @@
   },
   "arch": {
     "title": "{product} mimarisi, yukarıdan aşağıya",
-    "desc": "Kullanıcı tarayıcıdan gelir. Giriş {idp} ile OIDC üzerinden yapılır. Headless panel ve AI asistanı kiracı sitelerine yalnız API ile bağlanır. Her kiracının kendi Frappe sitesi ve veritabanı vardır. Press siteleri, planları ve faturaları yönetir. Hepsi Hetzner sunucularında çalışır.",
+    "desc": "Kullanıcı tarayıcıdan gelir. Giriş {idp} ile OIDC üzerinden yapılır. Headless panel ve AI asistanı kiracı sitelerine yalnız API ile bağlanır. Her kiracının kendi Frappe sitesi ve veri tabanı vardır. Press siteleri, planları ve faturaları yönetir. Hepsi Hetzner sunucularında çalışır.",
     "user": "Tarayıcıdaki kullanıcı",
     "signIn": "Giriş: {idp}",
     "oidc": "OIDC standardıyla",
@@ -230,7 +230,7 @@
     "aiNote": "Her işlemi bir kişi onaylar",
     "api": "Yalnız API",
     "tenants": "Kiracı siteleri",
-    "tenantsDb": "Her kiracıya ayrı veritabanı",
+    "tenantsDb": "Her kiracıya ayrı veri tabanı",
     "tenantsStack": "Frappe 16 ve ERPNext 16",
     "tenantsCore": "platform_core her sitede",
     "press": "Press",

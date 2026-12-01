@@ -69,7 +69,7 @@ translations:
     status: published
     slug: kiraci-modeli
     title: "Kiracı modeli"
-    summary: "Her kiracıya bir site, her siteye bir veritabanı. {{product}} müşterilerinin verisini ortak bir tablodaki etiketlerle değil, duvarlarla ayırır."
+    summary: "Her kiracıya bir site, her siteye bir veri tabanı. {{product}} müşterilerinin verisini ortak bir tablodaki etiketlerle değil, duvarlarla ayırır."
     body: |
       ## Kiracı nedir?
 
@@ -77,7 +77,7 @@ translations:
 
       ## Her kiracıya bir site
 
-      Press her kiracı için ayrı bir Frappe sitesi açar ve her site kendi veritabanını alır. Yani ayrım bir süzgeç ayarına bırakılmamıştır, binanın projesine işlenmiştir. Bu yüzden bir kiracının verisi başka bir siteye geçmez.
+      Press her kiracı için ayrı bir Frappe sitesi açar ve her site kendi veri tabanını alır. Yani ayrım bir süzgeç ayarına bırakılmamıştır, binanın projesine işlenmiştir. Bu yüzden bir kiracının verisi başka bir siteye geçmez.
 
       ## Her sitedeki ortak parçalar
 

@@ -82,7 +82,7 @@ translations:
         md: |
           - Her sayfa, açık ve koyu temada axe ile otomatik olarak denetlenir.
           - Klavyeyle kullanım denenir: odak görünür, menüler Escape tuşuyla kapanır, bir atlama bağlantısı doğrudan içeriğe götürür.
-          - Sayfalar 320, 360, 375 ve 390 piksel genişlikte, yatay telefonda, tablette ve masaüstünde denenir.
+          - Sayfalar 320, 360, 375 ve 390 piksel genişlikte, yatay telefonda, tablette ve masaüstünde sınanır.
           - Denetimler Chromium ve WebKit tarayıcı motorlarında yapılır.
       limits:
         title: Bilinen sınırlar

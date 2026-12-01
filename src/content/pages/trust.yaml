@@ -113,7 +113,7 @@ translations:
         md: |
           - **Getrennte Datenbanken.** Jeder Mandant hat seine eigene Datenbank. Die Daten eines Mandanten gelangen nie auf die Site eines anderen.
           - **Hosting bei Hetzner.** Die Plattformdaten liegen auf Servern von Hetzner.
-          - **Werkzeuge nach KVKK.** KVKK ist das türkische Datenschutzgesetz. Aufbewahrungsfristen, Anfragen betroffener Personen und die Löschung beim Austritt eines Mandanten sind Teil der Plattform.
+          - **Werkzeuge nach KVKK.** KVKK ist das türkische Datenschutzgesetz. Aufbewahrungsfristen, Anfragen betroffener Personen und die Löschung beim Austritt eines Mandanten sind als Teil der Plattform vorgesehen.
           - **Diese Website.** Sie setzt keine Cookies, verzichtet auf Analysewerkzeuge und erhebt keine personenbezogenen Daten.
       continuity:
         title: Verfügbarkeit und Kontinuität
@@ -241,7 +241,7 @@ translations:
         md: |
           - **Separate databases.** Every tenant has a database of its own. One tenant's data never reaches another tenant's site.
           - **Hosting at Hetzner.** Platform data is hosted on Hetzner servers.
-          - **KVKK tools.** KVKK is the Turkish data protection law. Retention periods, data subject requests and deletion when a tenant leaves are part of the platform.
+          - **KVKK tools.** KVKK is the Turkish data protection law. Retention periods, data subject requests and deletion when a tenant leaves are designed as part of the platform.
           - **This website.** It sets no cookies, uses no analytics and collects no personal data.
       continuity:
         title: Availability and continuity
@@ -313,7 +313,7 @@ translations:
         text: "In Hetzner data centres in Germany and Finland, that is, within the European Union. Every tenant receives its own Frappe site with its own database."
       tfaq-pentest:
         title: "Do you run penetration tests?"
-        text: "An independent penetration test is firmly scheduled before the first production tenants go live, and it is repeated every year after that. We share a summary with customers under confidentiality."
+        text: "An independent penetration test is firmly scheduled before the first production tenants go live, and it will be repeated every year after that. We share a summary with customers under confidentiality."
       tfaq-ai:
         title: "What is the AI assistant allowed to do?"
         text: "It only proposes actions. Nothing runs until an authorised person approves, and then only with that person's own permissions. Every action is written to the log."
@@ -353,7 +353,7 @@ translations:
 
           1. {{product}} deposundaki bildirim formunu açın. Bunun için bir GitHub hesabınız olmalı.
           2. Açığı adım adım anlatın: nerede olduğunu, neye yol açtığını ve nasıl tekrarlanabileceğini yazın.
-          3. Açığı herkese açık bir yerde paylaşmayın. Issues, PR ve sosyal medya da buna dâhildir.
+          3. Açığı herkesin görebileceği bir yerde paylaşmayın. Issues, PR ve sosyal medya da buna dâhildir.
 
           Kapsama {{product}} ve idpass depolarındaki kod, bu site ve müşteri sitesi girer. Frappe, ERPNext, Press veya Keycloak içindeki açıkları lütfen doğrudan ilgili projeye bildirin.
       report-links:
@@ -367,15 +367,15 @@ translations:
       data:
         title: Kişisel verilerin korunması
         md: |
-          - **Ayrı veritabanları.** Her kiracının kendine ait bir veritabanı vardır. Bir kiracının verisi hiçbir zaman başka bir kiracının sitesine ulaşmaz.
+          - **Ayrı veri tabanları.** Her kiracının kendine ait bir veri tabanı vardır. Bir kiracının verisi hiçbir zaman başka bir kiracının sitesine ulaşmaz.
           - **Hetzner üzerinde barındırma.** Platform verileri Hetzner sunucularında durur.
-          - **KVKK araçları.** KVKK, Türkiye'nin Kişisel Verilerin Korunması Kanunu'dur. Saklama süreleri, ilgili kişilerin başvuruları ve bir kiracı ayrıldığında verilerin silinmesi platformun parçasıdır.
+          - **KVKK araçları.** KVKK, Türkiye'nin Kişisel Verilerin Korunması Kanunu'dur. Saklama süreleri, ilgili kişilerin başvuruları ve bir kiracı ayrıldığında verilerin silinmesi platformun parçası olarak tasarlandı.
           - **Bu site.** Çerez kullanmaz, analiz aracına yer vermez ve kişisel veri toplamaz.
       continuity:
         title: Hizmetin sürekliliği
         text: "İşletim için belirlediğimiz hedef değerler. Platformun dört ortamı vardır: alpha, beta, rc ve production."
       cont-uptime:
-        title: "aylık hedef çalışma oranı"
+        title: "aylık hedef kullanılabilirlik"
       cont-rpo:
         title: "dakikalık veri kaybı, en kötü durumda (RPO)"
       cont-rto:
@@ -435,13 +435,13 @@ translations:
         text: "Satın alma ekiplerinin ve güvenlik sorumlularının bize en sık sorduğu sorular, kısa ve dolambaçsız yanıtlarıyla."
       tfaq-encryption:
         title: "Veriler şifreleniyor mu?"
-        text: "Evet. Bağlantılar yalnız TLS 1.2 ya da daha yeni bir sürümle kurulur. Veritabanları ve yedekler, depolanırken AES-256 ile şifrelenir. Anahtarlar verilerden ayrı saklanır."
+        text: "Evet, böyle planlıyoruz. Bağlantılar yalnız TLS 1.2 ya da daha yeni bir sürümle kurulacak. Veri tabanları ve yedekler, depolanırken AES-256 ile şifrelenecek. Anahtarlar verilerden ayrı saklanacak."
       tfaq-location:
         title: "Verilerimiz nerede duruyor?"
-        text: "Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde, yani Avrupa Birliği sınırları içinde. Her kiracı, kendi veritabanı olan ayrı bir Frappe sitesi alır."
+        text: "Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde, yani Avrupa Birliği sınırları içinde. Her kiracı, kendi veri tabanı olan ayrı bir Frappe sitesi alır."
       tfaq-pentest:
         title: "Sızma testi yapılıyor mu?"
-        text: "İlk kiracılar canlıya geçmeden önce bağımsız bir sızma testi kesin olarak planlandı. Bu test daha sonra her yıl tekrarlanacak. Raporun özetini gizlilik sözleşmesi imzalayan müşterilerimizle paylaşacağız."
+        text: "İlk kiracılar canlıya geçmeden önce bağımsız bir sızma testi yaptırmayı kesinleştirdik. Bu test daha sonra her yıl tekrarlanacak. Raporun özetini gizlilik sözleşmesi imzalayan müşterilerimizle paylaşacağız."
       tfaq-ai:
         title: "AI asistanı neler yapabilir?"
         text: "Asistan yalnız eylem önerir. Yetkili bir kişi onay vermeden hiçbir eylem çalışmaz. Onaydan sonra da eylem yalnız o kişinin yetkileriyle çalışır. Her eylem kayda geçer."

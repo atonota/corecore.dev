@@ -39,7 +39,7 @@ translations:
       approach:
         title: "Der Wendepunkt"
         md: |
-          Über OIDC wurde der vorhandene Dienst an {{product}} angebunden, an einem einzigen Nachmittag. Danach folgte ein Schulungstag. Heute nutzen zwölf Teams den KI-Assistenten für ihre Berichte: Er schlägt Änderungen vor, und das Team gibt jede einzelne selbst frei. Berichte, die früher den Montag verschluckten, sind jetzt oft vor der Mittagspause fertig.
+          An einem einzigen Nachmittag war der vorhandene Dienst über OIDC an {{product}} angebunden. Danach folgte ein Schulungstag. Heute nutzen zwölf Teams den KI-Assistenten für ihre Berichte: Er schlägt Änderungen vor, und das Team gibt jede einzelne selbst frei. Berichte, die früher den Montag verschluckten, sind jetzt oft vor der Mittagspause fertig.
       results:
         title: "Was sich verändert hat"
       res-afternoon:
@@ -63,7 +63,7 @@ translations:
       challenge:
         title: "Where it started"
         md: |
-          Monday morning, stand-up in the analytics team. For every tool on the list, the team signs in through the same identity service, and that was how it should stay. A second sign-in system with passwords of its own was out of the question.
+          Monday morning, stand-up in the analytics team. For every tool on the list, the team signed in through the same identity service, and that was how it was meant to stay. A second sign-in system with passwords of its own was out of the question.
       approach:
         title: "The turning point"
         md: |

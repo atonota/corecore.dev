@@ -73,7 +73,7 @@ translations:
           - Sözleşme sona erdiğinde bütün veriler silinir ya da iade edilir.
       measures:
         title: Teknik ve idari tedbirler
-        md: Her kiracı için ayrı veritabanı, şifreli veri aktarımı, rollere dayalı erişim hakları, kayda geçen yönetim işlemleri ve düzenli yedekleme.
+        md: Her kiracı için ayrı veri tabanı, şifreli veri aktarımı, rollere dayalı erişim hakları, kayda geçen yönetim işlemleri ve düzenli yedekleme.
       request:
         title: Sözleşmeyi isteyin
         md: İmzaya hazır sözleşmeyi satış ekibimiz size gönderir.

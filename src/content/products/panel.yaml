@@ -127,7 +127,7 @@ translations:
         md: |
           The panel is part of {{product}} and is released under the MIT licence.
 
-          Running it as a service follows the provisional prices of {{product}} Cloud. The final price list is not published yet.
+          If you run it as a service, the provisional prices of {{product}} Cloud apply. The final price list is not published yet.
     texts:
       shell:
         title: Shell and core features

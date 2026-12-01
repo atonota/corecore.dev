@@ -84,22 +84,22 @@ translations:
   tr-TR:
     status: published
     slug: atlas-olcum
-    title: "40 müşteri, 40 ayrı veritabanı"
-    summary: "Atlas Ölçüm, kalibrasyon denetimi uygulamasını her birinin kendi veritabanı olan 40 müşteri için çalıştırıyor. İlk yılda tek bir veri güvenliği olayı bile yaşanmadı."
+    title: "40 müşteri, 40 ayrı veri tabanı"
+    summary: "Atlas Ölçüm, kalibrasyon denetimi uygulamasını her birinin kendi veri tabanı olan 40 müşteri için çalıştırıyor. İlk yılda tek bir veri güvenliği olayı bile yaşanmadı."
     industry: "Metroloji, İzmir"
     texts:
       challenge:
         title: "Her şey nasıl başladı?"
         md: |
-          İzmir'deki laboratuvarda her kalibrasyon sertifikası bir seri numarası ve bir imza taşır. Müşteriler ölçüm verilerinin de aynı titizlikle birbirinden ayrı tutulmasını istiyordu. Oysa eski çözüm bütün müşterilerin verilerini ortak bir veritabanına koyuyordu ve her denetim aynı tedirgin edici soruyla açılıyordu.
+          İzmir'deki laboratuvarda her kalibrasyon sertifikası bir seri numarası ve bir imza taşır. Müşteriler ölçüm verilerinin de aynı titizlikle birbirinden ayrı tutulmasını istiyordu. Oysa eski çözüm bütün müşterilerin verilerini ortak bir veri tabanına koyuyordu ve her denetim aynı tedirgin edici soruyla açılıyordu.
       approach:
         title: "Dönüm noktası"
         md: |
-          Ekip denetim yazılımını bir Frappe uygulaması olarak baştan yazdı. O günden beri Press her müşteriye kendi veritabanı olan ayrı bir site açıyor, işletimi ise {{product}} Cloud üstleniyor. Teknik müdür bugün o tedirgin edici soruyu site listesine tek bir bakışla yanıtlıyor.
+          Ekip denetim yazılımını bir Frappe uygulaması olarak baştan yazdı. O günden beri Press her müşteriye kendi veri tabanı olan ayrı bir site açıyor, işletimi ise {{product}} Cloud üstleniyor. Teknik müdür bugün o tedirgin edici soruyu site listesine tek bir bakışla yanıtlıyor.
       results:
         title: "Neler değişti?"
       res-tenants:
-        title: "kiracı, her biri kendi veritabanıyla"
+        title: "kiracı, her biri kendi veri tabanıyla"
       res-uptime:
         title: "ilk yıldaki kullanılabilirlik"
       res-incidents:
@@ -107,5 +107,5 @@ translations:
       quote:
         title: "Kendi sözleriyle"
       story-quote:
-        quote: "Müşterilerimiz özellik sormuyor. Şunu soruyorlar: Verilerim nerede duruyor ve onlara kim ulaşabiliyor? Her müşteri kendi veritabanına kavuştuğundan beri bu sohbet birkaç cümlede bitiyor."
+        quote: "Müşterilerimiz özellik sormuyor. Şunu soruyorlar: Verilerim nerede duruyor ve onlara kim ulaşabiliyor? Her müşteri kendi veri tabanına kavuştuğundan beri bu sohbet birkaç cümlede bitiyor."
         role: "Teknik Müdür"

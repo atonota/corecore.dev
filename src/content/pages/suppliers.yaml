@@ -196,7 +196,7 @@ translations:
       cta:
         title: "Neler yapabildiğinizi bize gösterin"
         md: "Hizmetinizi birkaç cümleyle anlatın. Beş iş günü içinde bizden haber alırsınız."
-        button: "Teklif gönderin"
+        button: "Teklif gönder"
       req-climate:
         title: "İklim bilinci"
         text: "Elektriğinizi nereden aldığınızı, iş seyahatlerinizi ve iklim hedeflerinizi sorarız. Sertifika şart koşmayız, ama dürüst bir plan görmek isteriz."

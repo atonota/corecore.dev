@@ -223,7 +223,7 @@ translations:
     summary: "{{product}} ürününün satışını üstlenebilir, müşterilerinizde kurulumunu yapabilir ya da kendi ürününüzü ona bağlayabilirsiniz. Yazılım, onu bir adım öteye taşıyan insanlarla büyür. Üç ortaklık düzeyi, sizi neyin beklediğini açıkça ortaya koyar."
     texts:
       tiers:
-        button: "Ortaklık için başvurun"
+        button: "Ortaklık için başvur"
         title: "Üç düzey, tek yol"
         text: "Düzeyden düzeye ilerlersiniz ve her düzey, bir öncekinin sunduğu her şeyi yanında taşır."
       tier-registered:
@@ -263,7 +263,7 @@ translations:
       cta:
         title: "Her şey bir sohbetle başlar"
         md: "Bize kim olduğunuzu ve hangi müşterilerin yanında durduğunuzu anlatın. İlk görüşme sizi hiçbir şeye bağlamaz."
-        button: "Ortaklık için başvurun"
+        button: "Ortaklık için başvur"
       matrix:
         title: "Düzeyler yan yana"
         text: "Her düzeyin sunduklarını satır satır görürsünüz. Bir üst düzeye satın alma siparişiyle değil, projeleriniz büyüdükçe geçersiniz."
