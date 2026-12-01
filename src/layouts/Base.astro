@@ -63,6 +63,21 @@ const theme = {
         var off = function () { d.removeAttribute('data-kbd'); };
         addEventListener('pointerdown', off, { capture: true, passive: true });
         addEventListener('touchstart', off, { capture: true, passive: true });
+        // Some browsers have no hyphenation dictionary for the page language (Linux WebKit, for
+        // example). WebKit then ignores overflow-wrap while hyphens is auto, so a long word would
+        // push the page sideways. A long word in a narrow test box shows whether hyphenation works;
+        // if not, html.no-hyphenation switches the text to the last-resort word break.
+        var check = window.checkHyphenation = function () {
+          var t = document.createElement('span');
+          t.lang = d.lang;
+          t.style.cssText = 'position:absolute;visibility:hidden;display:block;width:6em;font-size:16px;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:auto;-webkit-hyphens:auto;';
+          var words = { en: 'internationalisation', tr: 'sorumluluklarımızdan' };
+          t.textContent = words[d.lang.slice(0, 2)] || 'Auftragsverarbeitungsvertrag';
+          d.appendChild(t);
+          d.classList.toggle('no-hyphenation', t.scrollWidth > t.clientWidth + 1);
+          d.removeChild(t);
+        };
+        check();
       })();
     </script>
   </head>

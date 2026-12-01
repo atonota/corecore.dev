@@ -45,3 +45,35 @@ test('no German word of ten letters or fewer is hyphenated at 320 px', async ({ 
   console.log(`[${browserName}] hyphenation support ${JSON.stringify(support)}; short-word breaks: ${problems.length}`);
   expect(problems).toEqual([]);
 });
+
+// Linux WebKit (GitHub Actions) has no German hyphenation dictionary, and WebKit ignores
+// overflow-wrap while hyphens is auto, so long German words pushed pages sideways at 200 % text.
+// Simulated here by giving the page a language without a dictionary: the head script must notice
+// that hyphenation does not work and switch to the last-resort word break (never break-all).
+for (const path of ['de/unternehmen', 'de/trust-center', 'de/kontakt', 'de/rechtliches/datenschutz', 'de/rechtliches/auftragsverarbeitungsvertrag', 'de/sitemap', 'de/unternehmen/hinweisgebersystem']) {
+  test(`without a hyphenation dictionary /${path} still fits 320 px at 200 % text`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, path);
+    await page.evaluate(() => {
+      document.documentElement.lang = 'zz-ZZ';
+      document.documentElement.style.fontSize = '200%';
+      (window as any).checkHyphenation?.();
+    });
+    await page.waitForTimeout(50);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('no-hyphenation')), 'fallback switched on').toBe(true);
+    const overflow = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    const forced = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('body *')).some((el) => {
+        const s = getComputedStyle(el);
+        return s.wordBreak === 'break-all' || s.overflowWrap === 'anywhere';
+      }),
+    );
+    expect(forced, 'no forced break rules').toBe(false);
+  });
+}
+
+test('where hyphenation works, the fallback stays off', async ({ page }) => {
+  await open(page, 'de/unternehmen');
+  expect(await page.evaluate(() => document.documentElement.classList.contains('no-hyphenation'))).toBe(false);
+});

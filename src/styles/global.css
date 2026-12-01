@@ -99,6 +99,40 @@ summary,
   -webkit-hyphenate-limit-after: 5;
 }
 
+/* No hyphenation dictionary for the page language (detected in the head script of Base.astro):
+   WebKit ignores overflow-wrap while hyphens is auto, so hyphenation is switched off and the
+   body's overflow-wrap: break-word breaks only words that are longer than a whole line. */
+html.no-hyphenation :is(h1, h2, h3, h4, p, li, dt, dd, th, td, figcaption, legend, label, summary, .btn, .nav-link, .nav-group-btn, .badge) {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* overflow-wrap: break-word does not lower a flex item's minimum width, so a link or button (a flex
+   box with bare text) could not shrink below its longest word. As a grid whose text column may
+   shrink to zero, the control narrows to the space it has and the word breaks inside. */
+html.no-hyphenation :is(.footer-link, .map-link, .crumb, .dg-link, .form-errors a, .lang-option) {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
+  align-items: center;
+}
+
+/* Text followed by an icon: the text column may shrink, the icon keeps its size. */
+html.no-hyphenation :is(.link-row-title, .btn, .nav-group-btn, .faq summary) {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-template-columns: minmax(0, max-content);
+  grid-auto-columns: max-content;
+  align-items: center;
+}
+
+/* A dot (::before) followed by text: the dot keeps its size, the text column may shrink. */
+html.no-hyphenation :is(.badge, .status-pill) {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-template-columns: max-content minmax(0, max-content);
+  align-items: center;
+}
+
 h1,
 h2,
 h3,
