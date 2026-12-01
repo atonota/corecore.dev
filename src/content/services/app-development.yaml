@@ -9,34 +9,34 @@ translations:
     status: published
     slug: anwendungsentwicklung
     title: "Entwicklung von Fachanwendungen"
-    summary: "Wir bauen Ihre Fachanwendung als Frappe-App auf {{product}}. Mit Tests von Anfang an."
+    summary: "Wir bauen Ihre Fachanwendung als Frappe-App auf {{product}}. Mit Tests vom ersten Tag an."
     body: |
       ## Was wir übernehmen
 
-      - Fachliches Modell als DocType-Definitionen.
+      - Das fachliche Modell, gegossen in DocType-Definitionen.
       - Abläufe mit Freigaben und Berechtigungen.
       - Oberflächen im Headless Panel.
       - Automatische Tests für jede Funktion.
 
       ## Ergebnis
 
-      Eine Anwendung, die auf jeder Mandanten-Site läuft und dieselbe Prüfliste wie {{app}} besteht.
+      Eine Anwendung, die auf jeder Mandanten-Site läuft und dieselbe Prüfliste besteht wie {{app}}. Ohne Sonderweg und ohne Ausnahme.
   en-GB:
     status: published
     slug: application-development
     title: "Business application development"
-    summary: "We build your business application as a Frappe app on {{product}}. With tests from the start."
+    summary: "We build your business application as a Frappe app on {{product}}, with tests from day one."
     body: |
       ## What we take on
 
-      - The business model as DocType definitions.
+      - The business model, cast in DocType definitions.
       - Processes with approvals and permissions.
       - Screens in the headless panel.
       - Automated tests for every feature.
 
       ## Outcome
 
-      An application that runs on every tenant site and passes the same checklist as {{app}}.
+      An application that runs on every tenant site and passes the same checklist as {{app}}. No special route, no exceptions.
   tr-TR:
     status: published
     slug: uygulama-gelistirme

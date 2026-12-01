@@ -33,64 +33,64 @@ translations:
     status: published
     slug: headless-panel
     title: Headless Panel
-    summary: Eine eigenständige Oberfläche mit React und Ant Design. Sie spricht nur über die API mit dem Backend und baut Listen und Formulare aus Metadaten.
+    summary: Eine eigenständige Oberfläche aus React und Ant Design. Sie spricht ausschließlich über die API mit dem Backend und baut Listen und Formulare aus Metadaten.
     blocks:
       problem:
         md: |
-          Viele Verwaltungsoberflächen hängen fest am Backend. Jede Änderung im Backend kann dann die Oberfläche brechen.
+          Viele Verwaltungsoberflächen sind mit ihrem Backend verwachsen wie Efeu mit einer alten Mauer. Dann kann jede Änderung hinter den Kulissen die Oberfläche aus dem Tritt bringen, oft genau dort, wo niemand hinsieht.
 
-          Headless bedeutet: Die Oberfläche läuft getrennt vom Backend. Das Panel kennt nur den API-Vertrag. Listen und Formulare entstehen aus den DocType-Definitionen. Ein DocType beschreibt in Frappe eine Art von Datensatz.
+          Headless bedeutet: Die Oberfläche lebt getrennt vom Backend. Das Panel kennt den API-Vertrag und sonst nichts. Listen und Formulare entstehen aus den DocType-Definitionen. Ein DocType beschreibt in Frappe eine Art von Datensatz, etwa einen Urlaubsantrag.
       integrations:
         md: |
-          - **React und die Ant-Design-Familie** für die Oberfläche.
-          - **OpenAPI-Verträge** als einzige Verbindung zum Backend.
-          - **Frappe-Metadaten** für Listen, Formulare, Menüs und Suche.
+          - **React und die Ant-Design-Familie** formen die Oberfläche.
+          - **OpenAPI-Verträge** sind die einzige Brücke zum Backend.
+          - **Frappe-Metadaten** liefern den Stoff für Listen, Formulare, Menüs und Suche.
           - **Anmeldung über OIDC**, standardmäßig mit {{idp}}.
       pricing:
         md: |
-          Das Panel ist Teil von {{product}} und steht unter der MIT-Lizenz.
+          Das Panel gehört zu {{product}} und steht unter der MIT-Lizenz.
 
           Preise für den Betrieb als Dienst sind noch nicht veröffentlicht.
     texts:
       shell:
         title: Rahmen und Grundfunktionen
-        text: Das Panel ist eine eigene React-Anwendung. Sie spricht nur über die API mit dem Backend.
+        text: Das Panel ist eine eigene React-Anwendung. Mit dem Backend verständigt es sich ausschließlich über die API.
       metadata-ui:
         title: Listen und Formulare aus Metadaten
-        text: Das Panel baut Listen und Formulare aus den DocType-Definitionen.
+        text: Statt jede Maske von Hand zu zeichnen, liest das Panel die DocType-Definitionen und baut daraus Listen und Formulare.
       api-only:
         title: Nur über die API verbunden
-        text: Das Panel liest und schreibt Daten nur über die API. Es hängt nicht an den Oberflächen des Backends.
+        text: Das Panel liest und schreibt Daten nur über die API. An den Oberflächen des Backends hängt es nicht.
       shell-search:
         title: Menü, Suche und Befehle
-        text: Das Seitenmenü kommt aus den Metadaten. Globale Suche und Befehlspalette gehören zum Rahmen.
+        text: Das Seitenmenü wächst aus den Metadaten. Globale Suche und Befehlspalette gehören fest zum Rahmen.
       users-roles:
         title: Nutzer und Rollen
-        text: Die Administration verwaltet Personen, Rollen und Rechte im Panel.
+        text: Die Administration verwaltet Personen, Rollen und Rechte direkt im Panel.
       ai-area:
         title: KI-Bereich im Panel
         text: Neben dem Panel öffnet sich ein KI-Bereich. Dort bittet die Person um Vorschläge.
       reports:
         title: Berichte und Druck
-        text: Berichte, Dashboards und Druckansichten entstehen ebenfalls aus Metadaten.
+        text: Auch Berichte, Dashboards und Druckansichten entstehen aus Metadaten.
       reports-list:
         title: Berichte
-        text: Personen filtern, gruppieren und summieren Datensätze. Berichte folgen denselben Berechtigungen.
+        text: Personen filtern, gruppieren und summieren Datensätze. Berichte folgen denselben Berechtigungen wie alles andere.
       dashboards:
         title: Dashboards
-        text: Ein Dashboard zeigt die wichtigsten Zahlen auf einem Bildschirm.
+        text: Ein Dashboard versammelt die wichtigsten Zahlen auf einem Bildschirm.
       print-views:
         title: Druckansichten
-        text: Belege öffnen sich fertig zum Drucken und als PDF-Datei.
+        text: Belege öffnen sich druckfertig und als PDF-Datei.
       settings:
         title: Einstellungen und Datenimport
-        text: Die Administration richtet das System im Panel ein und übernimmt alte Daten per Datei.
+        text: Die Administration richtet das System im Panel ein und übernimmt Altdaten aus Dateien.
       customise:
         title: Einstellungen und Anpassung
-        text: Die Administration ändert Einstellungen und Felder im Panel. Änderungen laufen über einen geregelten Weg.
+        text: Die Administration ändert Einstellungen und Felder im Panel. Jede Änderung nimmt einen geregelten Weg.
       data-import:
         title: Datenimport
-        text: Personen übernehmen Datensätze gesammelt aus einer Datei.
+        text: Personen übernehmen Datensätze gesammelt aus einer Datei, statt sie einzeln abzutippen.
       help:
         title: Hilfe und Touren
         text: Die Hilfe erscheint dort, wo gerade gearbeitet wird. Beim ersten Besuch führt eine kurze Tour durch den Bildschirm.
@@ -99,28 +99,28 @@ translations:
         text: Neben jedem Bildschirm öffnet sich der passende Hilfetext.
       guided-tour:
         title: Geführte Tour
-        text: Die Tour zeigt neuen Personen Schritt für Schritt die Bereiche eines Bildschirms.
+        text: Schritt für Schritt zeigt die Tour neuen Personen, was auf einem Bildschirm wo zu finden ist.
     faq:
       - q: Kann ich das Panel ohne Frappe nutzen?
-        a: Das Panel kennt nur den API-Vertrag. Heute ist das Backend von {{product}} auf Frappe die einzige Umsetzung dieses Vertrags.
+        a: Das Panel kennt nur den API-Vertrag. Heute ist das Backend von {{product}} auf Frappe allerdings die einzige Umsetzung dieses Vertrags.
       - q: Wo liegt der Code des Panels?
         a: Im Repository {{panel_repo_name}}. Dieses Repository ist noch nicht angelegt.
   en-GB:
     status: published
     slug: headless-panel
     title: Headless panel
-    summary: A separate interface built with React and Ant Design. It talks to the back end only through the API and builds lists and forms from metadata.
+    summary: A self-contained interface built with React and Ant Design. It speaks to the back end only through the API and builds lists and forms from metadata.
     blocks:
       problem:
         md: |
-          Many admin interfaces are tied tightly to the back end. Any change in the back end can then break the interface.
+          Many admin interfaces have grown into their back end like ivy into an old wall. Then every change behind the scenes can knock the interface off its stride, often exactly where nobody is looking.
 
-          Headless means that the interface runs separately from the back end. The panel only knows the API contract. Lists and forms come from the DocType definitions. In Frappe, a DocType describes one kind of record.
+          Headless means that the interface lives apart from the back end. The panel knows the API contract and nothing else. Lists and forms come from the DocType definitions. In Frappe, a DocType describes one kind of record, such as a leave request.
       integrations:
         md: |
-          - **React and the Ant Design family** for the interface.
-          - **OpenAPI contracts** as the only connection to the back end.
-          - **Frappe metadata** for lists, forms, menus and search.
+          - **React and the Ant Design family** shape the interface.
+          - **OpenAPI contracts** are the only bridge to the back end.
+          - **Frappe metadata** supplies the material for lists, forms, menus and search.
           - **Sign-in over OIDC**, with {{idp}} by default.
       pricing:
         md: |
@@ -130,55 +130,55 @@ translations:
     texts:
       shell:
         title: Shell and core features
-        text: The panel is a separate React application. It talks to the back end only through the API.
+        text: The panel is a React application in its own right. It talks to the back end through the API and nothing else.
       metadata-ui:
         title: Lists and forms from metadata
-        text: The panel builds lists and forms from the DocType definitions.
+        text: Rather than drawing every screen by hand, the panel reads the DocType definitions and builds lists and forms from them.
       api-only:
         title: Connected only through the API
-        text: The panel reads and writes data only through the API. It does not depend on the back end's screens.
+        text: The panel reads and writes data only through the API. It is not tied to the back end's screens.
       shell-search:
         title: Menu, search and commands
-        text: The side menu comes from the metadata. Global search and a command palette are part of the shell.
+        text: The side menu grows out of the metadata. Global search and a command palette are built into the shell.
       users-roles:
         title: Users and roles
-        text: Administrators manage people, roles and rights in the panel.
+        text: Administrators manage people, roles and rights directly in the panel.
       ai-area:
         title: AI area in the panel
         text: An AI area opens beside the panel. There the person asks for suggestions.
       reports:
         title: Reports and printing
-        text: Reports, dashboards and print views are also built from metadata.
+        text: Reports, dashboards and print views are built from metadata as well.
       reports-list:
         title: Reports
-        text: People filter, group and total records. Reports follow the same permission rules.
+        text: People filter, group and total records. Reports obey the same permission rules as everything else.
       dashboards:
         title: Dashboards
-        text: A dashboard brings the key figures together on one screen.
+        text: A dashboard gathers the key figures on a single screen.
       print-views:
         title: Print views
-        text: Documents open ready for printing and as PDF files.
+        text: Documents open ready to print and as PDF files.
       settings:
         title: Settings and data import
-        text: Administrators set up the system in the panel and bring in old data from files.
+        text: Administrators set up the system in the panel and bring in legacy data from files.
       customise:
         title: Settings and customisation
-        text: Administrators change settings and fields in the panel. Changes follow a controlled path.
+        text: Administrators change settings and fields in the panel. Every change follows a controlled path.
       data-import:
         title: Data import
-        text: People import records in bulk from a file.
+        text: People import records in bulk from a file instead of typing them in one by one.
       help:
         title: Help and tours
-        text: Help appears where the work happens. A short tour guides first-time visitors.
+        text: Help appears where the work happens. On a first visit, a short tour walks through the screen.
       screen-help:
         title: On-screen help
-        text: The help text for each screen opens beside it.
+        text: The right help text opens beside every screen.
       guided-tour:
         title: Guided tour
-        text: The tour shows new people the parts of a screen step by step.
+        text: Step by step, the tour shows newcomers what lives where on a screen.
     faq:
       - q: Can I use the panel without Frappe?
-        a: The panel only knows the API contract. Today the {{product}} back end on Frappe is the only implementation of that contract.
+        a: The panel knows only the API contract. Today, however, the {{product}} back end on Frappe is the only implementation of that contract.
       - q: Where is the panel's code?
         a: In the {{panel_repo_name}} repository. That repository has not been created yet.
   tr-TR:

@@ -14,28 +14,28 @@ translations:
   de-DE:
     status: published
     title: Kundengeschichten
-    summary: Wie Teams aus Logistik, Messtechnik und Analyse mit {{product}} arbeiten.
+    summary: "Ein Lager in Hamburg, ein Kalibrierlabor in Izmir, ein Analyseteam in Manchester. Drei Teams erzählen, wie sie mit {{product}} arbeiten und was sich dadurch verändert hat."
     texts:
       list:
         title: "Alle Geschichten"
       logos:
-        title: "Teams, die mit {{product}} planen"
+        title: "Teams, die schon mit {{product}} planen"
       cta:
-        title: "Ihre Geschichte als Nächstes?"
-        md: "Wir zeigen Ihnen in einer Vorführung, wie {{product}} zu Ihrem Vorhaben passt."
+        title: "Wird Ihre Geschichte die nächste?"
+        md: "In einer Vorführung zeigen wir Ihnen, wie {{product}} zu Ihrem Vorhaben passt. Bringen Sie Ihre Fragen mit. Wir nehmen uns die Zeit."
         button: "Vorführung anfragen"
   en-GB:
     status: published
     title: Customer stories
-    summary: How teams in logistics, metrology and analytics work with {{product}}.
+    summary: "A warehouse in Hamburg, a calibration lab in Izmir, an analytics team in Manchester. Three teams tell how they work with {{product}} and what changed along the way."
     texts:
       list:
         title: "All stories"
       logos:
-        title: "Teams planning with {{product}}"
+        title: "Teams already planning with {{product}}"
       cta:
-        title: "Your story next?"
-        md: "We will show you in a demonstration how {{product}} fits your plans."
+        title: "Will yours be the next story?"
+        md: "In a demonstration we show you how {{product}} fits your plans. Bring your questions. We will make the time."
         button: "Request a demonstration"
   tr-TR:
     status: published

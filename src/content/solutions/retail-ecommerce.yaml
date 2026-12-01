@@ -12,32 +12,36 @@ translations:
     status: published
     slug: handel-und-e-commerce
     title: "Handel und E-Commerce"
-    summary: "Kundenbeziehungen und Onlineshop auf einem Fundament. CRM und Webshop sind für Phase P5 geplant."
+    summary: "Kundenbeziehungen und Onlineshop auf einem gemeinsamen Fundament. CRM und Webshop sind für Phase P5 geplant."
     blocks:
       audience:
         md: |
-          Diese Lösung richtet sich an Händler mit mehreren Marken oder Filialen. Kundendaten, Bestellungen und Rechnungen liegen oft in getrennten Systemen. Jede Schnittstelle kostet Pflege.
+          Eine Kundin bestellt online und reklamiert in der Filiale. Zwei Systeme kennen je eine Hälfte ihrer Geschichte, keines das Ganze. Kundendaten, Bestellungen und Rechnungen leben getrennt, und jede Schnittstelle dazwischen will gepflegt werden.
+
+          Diese Lösung richtet sich an Händler mit mehreren Marken oder Filialen.
       approach:
         md: |
           - **CRM und Webshop** als Anwendungen auf {{product}}. Beide durchlaufen dieselbe Prüfliste wie {{app}}.
-          - **Ein Mandant je Marke** mit eigener Datenbank.
+          - **Ein Mandant je Marke**, jeder mit eigener Datenbank. So bleiben die Daten jeder Marke unter sich.
           - **Bezahlung, Abonnements und E-Belege** aus der kaufmännischen Schicht.
-          - **Betrieb in der Cloud** mit vier Umgebungen.
+          - **Betrieb in der Cloud** über vier Umgebungen, von alpha bis production.
   en-GB:
     status: published
     slug: retail-and-e-commerce
     title: "Retail and e-commerce"
-    summary: "Customer relationships and an online shop on one foundation. CRM and Webshop are planned for phase P5."
+    summary: "Customer relationships and an online shop on one shared foundation. CRM and Webshop are planned for phase P5."
     blocks:
       audience:
         md: |
-          This solution is for retailers with several brands or branches. Customer data, orders and invoices often sit in separate systems. Every interface needs maintenance.
+          A customer orders online and brings her complaint to a branch. Two systems each know half of her story, and neither knows the whole. Customer data, orders and invoices live apart, and every interface in between needs looking after.
+
+          This solution is for retailers with several brands or branches.
       approach:
         md: |
           - **CRM and Webshop** as applications on {{product}}. Both go through the same checklist as {{app}}.
-          - **One tenant per brand** with its own database.
-          - **Payment, subscriptions and e-documents** from the commercial layer.
-          - **Operation in the cloud** with four environments.
+          - **One tenant per brand**, each with its own database, so every brand keeps its data to itself.
+          - **Payments, subscriptions and e-documents** from the commercial layer.
+          - **Operation in the cloud** across four environments, from alpha to production.
   tr-TR:
     status: published
     slug: perakende-ve-e-ticaret

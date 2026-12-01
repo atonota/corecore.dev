@@ -10,69 +10,73 @@ translations:
   de-DE:
     status: published
     slug: architektur-in-schichten
-    title: Die Architektur in Schichten
-    summary: Von der Anmeldung bis zum Server. Jede Schicht von {{product}} hat genau eine Aufgabe.
+    title: "Die Architektur, Schicht für Schicht"
+    summary: "Von der Anmeldung bis zum Server: Jede Schicht von {{product}} hat genau eine Aufgabe. Ein Rundgang von der Haustür bis hinunter zum Fundament."
     body: |
       ## Anmeldung mit {{idp}} und OIDC
 
-      {{product}} bezieht die Anmeldung standardmäßig von {{idp}}. {{idp}} ist das Identitätsprodukt des Projekts auf Basis von Keycloak. OIDC ist der Standard, mit dem Anwendungen eine Anmeldung prüfen. Der Anbieter ist austauschbar.
+      Jeder Besuch beginnt an der Tür. {{product}} bezieht die Anmeldung standardmäßig von {{idp}}, dem Identitätsprodukt des Projekts auf Basis von Keycloak. Beide verständigen sich über OIDC, den Standard, mit dem Anwendungen eine Anmeldung prüfen. Das Schloss ist genormt, deshalb bleibt der Anbieter austauschbar.
 
       ## Headless Panel
 
-      Das Panel ist eine eigene React-Anwendung mit der Ant-Design-Familie. Es spricht nur über die API mit dem Backend. Listen und Formulare entstehen aus den DocType-Definitionen.
+      Hinter der Tür liegt das, was Menschen tatsächlich sehen: das Panel. Es ist eine eigene React-Anwendung, gebaut mit der Ant-Design-Familie, und es spricht mit dem Backend ausschließlich über die API. Einen Seiteneingang gibt es nicht. Listen und Formulare zeichnet das Panel nicht von Hand, es leitet sie aus den DocType-Definitionen ab.
 
       ## KI-Schicht
 
-      Der KI-Assistent arbeitet mit den Rechten der Person und schlägt Aktionen vor. Ohne Freigabe durch einen Menschen läuft keine schreibende Aktion. Jede KI-Aktion wird protokolliert.
+      Gleich neben dem Panel arbeitet der KI-Assistent. Er handelt mit den Rechten der Person, die ihn fragt, und schlägt Aktionen vor. Das letzte Wort hat er nicht: Ohne Freigabe durch einen Menschen läuft keine schreibende Aktion, und jede KI-Aktion hinterlässt einen Eintrag im Protokoll.
 
       ## platform_core
 
-      platform_core ist eine gemeinsame Frappe-App auf jeder Mandanten-Site. Sie bringt Identität, Berechtigungen und Menüdaten auf jede Site.
+      Darunter verläuft das gemeinsame Rückgrat. platform_core ist eine Frappe-App, die auf jeder Mandanten-Site installiert ist. Sie trägt Identität, Berechtigungen und Menüdaten auf jede Site, damit überall dieselben Regeln gelten.
 
       ## Mandanten-Sites
 
-      Ein Mandant ist eine Kundenorganisation, die das Produkt nutzt. Jeder Mandant hat eine eigene Frappe-Site und eine eigene Datenbank. Die Sites laufen auf Frappe 16 und ERPNext 16.
+      Ein Mandant ist eine Kundenorganisation, die das Produkt nutzt. Jeder Mandant wohnt für sich, in einer eigenen Frappe-Site mit einer eigenen Datenbank. Die Sites laufen auf Frappe 16 und ERPNext 16.
 
       ## Press
 
-      Press ist ein Frappe-Werkzeug. Es legt die Mandanten-Sites an und verwaltet sie. Auch Tarife und Rechnungen verwaltet Press.
+      Press ist so etwas wie die Hausverwaltung. Das Frappe-Werkzeug legt die Mandanten-Sites an, verwaltet sie und kümmert sich auch um Tarife und Rechnungen.
 
       ## Server und Umgebungen
 
-      Die Plattformdaten liegen auf Servern bei Hetzner. Es gibt vier Umgebungen: alpha, beta, rc und production. rc steht für Release Candidate. production ist die Live-Umgebung für Kundinnen und Kunden.
+      Ganz unten liegt das Fundament. Die Plattformdaten liegen auf Servern bei Hetzner. Es gibt vier Umgebungen: alpha, beta, rc und production. rc steht für Release Candidate, production ist die Live-Umgebung für Kundinnen und Kunden.
+
+      Damit schließt sich der Rundgang. Von der Tür bis zum Fundament erledigt jede Schicht genau eine Aufgabe, und keine pfuscht der anderen ins Handwerk.
   en-GB:
     status: published
     slug: architecture-layers
-    title: The layered architecture
-    summary: From sign-in to the servers. Each layer of {{product}} has exactly one job.
+    title: "The architecture, layer by layer"
+    summary: "From sign-in to the servers: each layer of {{product}} has exactly one job. A walk from the front door down to the foundations."
     body: |
       ## Sign-in with {{idp}} and OIDC
 
-      {{product}} takes its sign-in from {{idp}} by default. {{idp}} is the project's identity product, based on Keycloak. OIDC is the standard that applications use to verify a sign-in. The provider can be replaced.
+      Every visit begins at the door. By default, {{product}} takes its sign-in from {{idp}}, the project's Keycloak-based identity product. The two speak OIDC, the standard that applications use to verify a sign-in. Because the lock follows a standard, the provider can be replaced.
 
       ## Headless panel
 
-      The panel is a separate React application built with the Ant Design family. It talks to the back end only through the API. Lists and forms come from the DocType definitions.
+      Behind the door lies what people actually see: the panel. It is a separate React application built with the Ant Design family, and it talks to the back end only through the API. There is no side entrance. The panel does not draw lists and forms by hand. It derives them from the DocType definitions.
 
       ## AI layer
 
-      The AI assistant works with the person's own rights and proposes actions. No write action runs without a person's approval. Every AI action is logged.
+      Right beside the panel works the AI assistant. It acts with the rights of the person who asks it, and it proposes actions. It never has the last word: no write action runs without a person's approval, and every AI action leaves an entry in the log.
 
       ## platform_core
 
-      platform_core is a shared Frappe app installed on every tenant site. It carries identity, permissions and menu data to every site.
+      Beneath them runs the shared backbone. platform_core is a Frappe app installed on every tenant site. It carries identity, permissions and menu data to every site, so the same rules apply everywhere.
 
       ## Tenant sites
 
-      A tenant is a customer organisation that uses the product. Each tenant has its own Frappe site and its own database. The sites run on Frappe 16 and ERPNext 16.
+      A tenant is a customer organisation that uses the product. Each tenant lives on its own, in a Frappe site with its own database. The sites run on Frappe 16 and ERPNext 16.
 
       ## Press
 
-      Press is a Frappe tool. It creates and manages the tenant sites. Press also manages plans and invoices.
+      Press is something like the building manager. This Frappe tool creates and manages the tenant sites, and it also looks after plans and invoices.
 
       ## Servers and environments
 
-      Platform data is hosted on Hetzner servers. There are four environments: alpha, beta, rc and production. rc stands for release candidate. production is the live environment for customers.
+      At the very bottom lie the foundations. Platform data is hosted on Hetzner servers. There are four environments: alpha, beta, rc and production. rc stands for release candidate, and production is the live environment for customers.
+
+      That completes the walk. From the door to the foundations, each layer does exactly one job, and none meddles in another's work.
   tr-TR:
     status: published
     slug: katmanli-mimari

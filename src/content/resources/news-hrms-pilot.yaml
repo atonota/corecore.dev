@@ -11,20 +11,20 @@ translations:
     status: published
     slug: hrms-tr-pilotphase
     title: "{{app}} startet in die Pilotphase"
-    summary: "Drei Unternehmen testen Urlaubsanträge mit Freigabe im Alltag."
+    summary: "Drei Unternehmen erproben Urlaubsanträge mit Freigabe im ganz normalen Arbeitsalltag."
     body: |
-      In der Pilotphase arbeiten drei Unternehmen mit {{app}}. Im Mittelpunkt stehen Urlaubsanträge, Freigaben und die Rollen der Teamleitungen.
+      Montag, kurz nach acht: Eine Mitarbeiterin beantragt Urlaub, und ihre Teamleitung gibt ihn frei, bevor der Kaffee kalt ist. So erproben drei Unternehmen {{app}} in der Pilotphase. Im Mittelpunkt stehen Urlaubsanträge, Freigaben und die Rollen der Teamleitungen.
 
-      Die Rückmeldungen fließen direkt in die nächsten Versionen ein.
+      Jede Rückmeldung fließt direkt in die nächsten Versionen ein. Der Pilot ist eine Werkstatt, kein Schaufenster.
   en-GB:
     status: published
     slug: hrms-tr-pilot
     title: "{{app}} enters its pilot phase"
-    summary: "Three companies test leave requests with approval in daily use."
+    summary: "Three companies are testing leave requests with approval in the ordinary working week."
     body: |
-      During the pilot, three companies work with {{app}}. The focus is on leave requests, approvals and the roles of team leads.
+      Monday, just after eight: an employee requests leave, and her team lead approves it before the coffee has gone cold. This is how three companies are trying out {{app}} during the pilot. The focus is on leave requests, approvals and the roles of team leads.
 
-      The feedback goes straight into the next versions.
+      Every piece of feedback goes straight into the next versions. The pilot is a workshop, not a shop window.
   tr-TR:
     status: published
     slug: hrms-tr-pilot-donemi

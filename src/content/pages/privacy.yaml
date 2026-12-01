@@ -13,7 +13,7 @@ translations:
   de-DE:
     status: published
     title: Datenschutzhinweis
-    summary: Dieser Hinweis erklärt, welche Daten beim Besuch dieser Website anfallen und was damit geschieht.
+    summary: Dieser Hinweis erklärt, welche Daten beim Besuch dieser Website anfallen und was mit ihnen geschieht.
     texts:
       summary:
         title: Kurz gesagt
@@ -24,18 +24,18 @@ translations:
       hosting:
         title: Hosting durch GitHub Pages
         md: |
-          Diese Website wird über GitHub Pages ausgeliefert. GitHub Pages ist der Website-Dienst von GitHub.
+          Diese Website wird über GitHub Pages ausgeliefert, den Website-Dienst von GitHub.
 
-          Beim Aufruf kann GitHub die IP-Adresse aus Sicherheitsgründen speichern. Die IP-Adresse ist die Adresse Ihres Geräts im Internet. Diese Daten speichert GitHub, nicht wir. Einzelheiten stehen in der [Datenschutzerklärung von GitHub]({{github_privacy}}).
+          Beim Aufruf einer Seite kann GitHub Ihre IP-Adresse aus Sicherheitsgründen speichern. Die IP-Adresse ist die Adresse Ihres Geräts im Internet. Diese Daten speichert GitHub, nicht wir. Einzelheiten finden Sie in der [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
         title: Gespeicherte Einstellung im Browser
         md: |
-          Wählen Sie über die Schaltfläche ein helles oder dunkles Design, speichert Ihr Browser diese Wahl lokal. Die Angabe verlässt Ihr Gerät nicht. Wenn Sie die Schaltfläche nicht nutzen, wird nichts gespeichert.
+          Wenn Sie über die Schaltfläche ein helles oder dunkles Design wählen, speichert Ihr Browser diese Wahl lokal. Die Angabe verlässt Ihr Gerät nicht. Nutzen Sie die Schaltfläche nicht, wird nichts gespeichert.
 
-          Die Schriften werden von dieser Website selbst geladen. Es gibt keine Anfrage an einen Schriftendienst.
+          Die Schriften liefert diese Website selbst aus. Eine Anfrage an einen Schriftendienst findet nicht statt.
       forms:
         title: Formulare
-        md: Die Formulare auf dieser Website senden derzeit keine Daten. Nach dem Absenden sehen Sie nur eine Dankeseite.
+        md: Die Formulare dieser Website senden derzeit keine Daten. Nach dem Absenden sehen Sie lediglich eine Dankeseite.
       controller:
         title: Verantwortliche Stelle
         md: |
@@ -45,13 +45,13 @@ translations:
       rights:
         title: Ihre Rechte
         md: |
-          Sie haben nach der DSGVO und nach dem türkischen Gesetz KVKK Rechte. Dazu gehören Auskunft, Berichtigung, Löschung und Widerspruch.
+          Nach der DSGVO und nach dem türkischen Datenschutzgesetz KVKK stehen Ihnen Rechte zu, darunter Auskunft, Berichtigung, Löschung und Widerspruch.
 
-          Fragen zu diesem Hinweis können Sie öffentlich in den [Issues dieser Website]({{issues}}) stellen. Teilen Sie dort bitte keine persönlichen Angaben.
+          Fragen zu diesem Hinweis können Sie öffentlich in den [Issues dieser Website]({{issues}}) stellen. Bitte teilen Sie dort keine persönlichen Angaben.
   en-GB:
     status: published
     title: Privacy notice
-    summary: This notice explains which data arises when you visit this website and what happens to it.
+    summary: This notice explains what data arises when you visit this website and what happens to it.
     texts:
       summary:
         title: In short
@@ -62,18 +62,18 @@ translations:
       hosting:
         title: Hosting by GitHub Pages
         md: |
-          This website is served through GitHub Pages, GitHub's website service.
+          This website is served through GitHub Pages, GitHub's website hosting service.
 
-          When you visit, GitHub may store your IP address for security reasons. The IP address is your device's address on the internet. GitHub stores this data, not us. Details are in [GitHub's privacy statement]({{github_privacy}}).
+          When you open a page, GitHub may store your IP address for security reasons. Your IP address is your device's address on the internet. This data is stored by GitHub, not by us. You will find the details in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: A setting stored in your browser
         md: |
           If you choose a light or dark theme with the button, your browser stores that choice locally. The setting never leaves your device. If you do not use the button, nothing is stored.
 
-          The fonts are loaded from this website itself. No request goes to a font service.
+          The fonts are served by this website itself. No request is made to a font service.
       forms:
         title: Forms
-        md: The forms on this website do not send any data at present. After you submit, you only see a thank-you page.
+        md: The forms on this website do not currently send any data. After you submit one, you simply see a thank-you page.
       controller:
         title: Controller
         md: |
@@ -83,9 +83,9 @@ translations:
       rights:
         title: Your rights
         md: |
-          You have rights under the GDPR and under KVKK, the Turkish data protection law. They include access, correction, erasure and objection.
+          Under the GDPR and under KVKK, the Turkish data protection law, you have rights including access, rectification, erasure and objection.
 
-          You can ask questions about this notice in public in [this website's issues]({{issues}}). Please do not share personal details there.
+          You may ask questions about this notice publicly in [this website's issues]({{issues}}). Please do not share personal details there.
   tr-TR:
     status: published
     title: Gizlilik bildirimi

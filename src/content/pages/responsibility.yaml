@@ -23,64 +23,64 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Unsere Verantwortung
-    summary: Offene Software, barrierefreie Oberflächen und ein schonender Betrieb. So übernehmen wir Verantwortung.
+    title: "Verantwortung, die man nachlesen kann"
+    summary: "Verantwortung zeigt sich nicht im Leitbild, sondern im Alltag: im Code, den jeder lesen kann, in Oberflächen, die niemanden ausschließen, und in Servern, die mit erneuerbarem Strom laufen."
     texts:
       areas:
-        title: "Handlungsfelder"
+        title: "Wo wir Verantwortung tragen"
       area-open:
         title: "Offenes Wissen"
-        text: "Unser Code und unsere Entscheidungen sind öffentlich. Andere können darauf aufbauen."
+        text: "Unser Code und unsere Entscheidungen liegen offen. Wer möchte, baut darauf auf, statt bei null zu beginnen."
       area-access:
         title: "Barrierefreiheit"
-        text: "Jede Oberfläche richtet sich nach WCAG 2.2 AA. Auch unsere Websites."
+        text: "Jede Oberfläche richtet sich nach WCAG 2.2 AA, auch unsere Websites. Tastatur und Screenreader sind für uns Ausgangspunkt, kein Nachtrag."
       area-climate:
         title: "Klima"
-        text: "Unsere Server laufen in Rechenzentren mit Strom aus erneuerbaren Quellen."
+        text: "Unsere Server laufen in Rechenzentren mit Strom aus erneuerbaren Quellen. Die sauberste Kilowattstunde bleibt trotzdem die, die schlanker Code gar nicht erst braucht."
       area-education:
         title: "Bildung"
-        text: "Wir bieten kostenlose Workshops für Studierende und Ausbildungsbetriebe."
+        text: "In kostenlosen Workshops zeigen wir Studierenden und Ausbildungsbetrieben, wie echte Software entsteht, mit allen Umwegen."
       figures:
-        title: "Ergebnisse im letzten Jahr"
+        title: "Das vergangene Jahr in Zahlen"
       fig-renewable:
-        title: "Strom aus erneuerbaren Quellen im Hosting"
+        title: "Erneuerbarer Strom im Hosting"
       fig-hours:
-        title: "Stunden Arbeit an Open-Source-Projekten anderer"
+        title: "Stunden für Open-Source-Projekte anderer"
       fig-students:
         title: "Studierende in unseren Workshops"
       report:
-        title: Bericht
-        md: Unser Verantwortungsbericht erscheint einmal im Jahr. Er beschreibt Ziele, Maßnahmen und Ergebnisse.
+        title: "Der jährliche Bericht"
+        md: "Einmal im Jahr legen wir Rechenschaft ab. Der Verantwortungsbericht nennt Ziele, Maßnahmen und Ergebnisse, auch dort, wo wir hinter unseren Vorsätzen zurückgeblieben sind."
   en-GB:
     status: published
-    title: Our responsibility
-    summary: Open software, accessible interfaces and careful operation. This is how we take responsibility.
+    title: "Responsibility on the record"
+    summary: "Responsibility shows itself not in a mission statement but in daily work: in code that anyone can read, in interfaces that shut nobody out, and in servers that run on renewable electricity."
     texts:
       areas:
-        title: "Areas of action"
+        title: "Where we take responsibility"
       area-open:
         title: "Open knowledge"
-        text: "Our code and our decisions are public. Others can build on them."
+        text: "Our code and our decisions are out in the open. Anyone who wishes can build on them instead of starting from scratch."
       area-access:
         title: "Accessibility"
-        text: "Every interface follows WCAG 2.2 AA. Our websites too."
+        text: "Every interface follows WCAG 2.2 AA, our websites included. For us, keyboard and screen reader are where design begins, not a late addition."
       area-climate:
         title: "Climate"
-        text: "Our servers run in data centres powered by renewable electricity."
+        text: "Our servers run in data centres powered by renewable electricity. Still, the cleanest kilowatt-hour is the one that lean code never needs."
       area-education:
         title: "Education"
-        text: "We run free workshops for students and training companies."
+        text: "In free workshops we show students and training companies how real software is made, detours included."
       figures:
-        title: "Results in the last year"
+        title: "The past year in figures"
       fig-renewable:
         title: "renewable electricity in hosting"
       fig-hours:
-        title: "hours of work on other open-source projects"
+        title: "hours given to other people's open-source projects"
       fig-students:
         title: "students in our workshops"
       report:
-        title: Report
-        md: Our responsibility report appears once a year. It describes goals, measures and results.
+        title: "The annual report"
+        md: "Once a year we give an account of ourselves. The responsibility report sets out goals, measures and results, including where we fell short of our own intentions."
   tr-TR:
     status: published
     title: Sorumluluklarımız

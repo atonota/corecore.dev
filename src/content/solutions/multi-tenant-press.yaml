@@ -11,35 +11,35 @@ translations:
     status: published
     slug: mandantenfaehiges-hosting-mit-press
     title: Mandantenfähiges Hosting mit Press
-    summary: Jeder Mandant erhält eine eigene Frappe-Site und eine eigene Datenbank. Press verwaltet Sites, Tarife und Rechnungen.
+    summary: "Jeder Mandant wohnt in seinem eigenen Haus: eigene Frappe-Site, eigene Datenbank. Press verwaltet Sites, Tarife und Rechnungen."
     blocks:
       audience:
         md: |
           Diese Lösung richtet sich an Teams, die viele Kunden auf einer Plattform betreiben. Mandant heißt hier: eine Kundenorganisation, die das Produkt nutzt.
 
-          Teilen sich alle Kunden eine Datenbank, kann ein Fehler Daten vermischen. Das Projekt trennt die Mandanten deshalb von Anfang an.
+          Teilen sich alle Kunden eine Datenbank, genügt eine vergessene Filterbedingung, und Kunde A sieht die Rechnungen von Kunde B. Verlorenes Vertrauen kehrt danach nur schwer zurück. Das Projekt trennt die Mandanten deshalb von Anfang an.
       approach:
         md: |
           - **Eine Site und eine Datenbank je Mandant.** Daten eines Mandanten gelangen nicht auf eine andere Site.
           - **Press als Steuerung.** Press legt Sites an und verwaltet Tarife und Rechnungen.
-          - **Vier Umgebungen bei Hetzner.** alpha, beta, rc und production. rc steht für Release Candidate, also einen Kandidaten für die nächste Version.
+          - **Vier Umgebungen bei Hetzner:** alpha, beta, rc und production. Das Kürzel rc steht für Release Candidate, den Kandidaten für die nächste Version.
           - **Austritt mit Löschung.** Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht. Diese Arbeit ist in Entwicklung.
   en-GB:
     status: published
     slug: multi-tenant-hosting-with-press
     title: Multi-tenant hosting with Press
-    summary: Each tenant gets its own Frappe site and its own database. Press manages sites, plans and invoices.
+    summary: "Every tenant lives in a house of its own: its own Frappe site, its own database. Press manages sites, plans and invoices."
     blocks:
       audience:
         md: |
           This solution is for teams that run many customers on one platform. Here a tenant means a customer organisation that uses the product.
 
-          If all customers share one database, a single mistake can mix their data. That is why the project separates tenants from the start.
+          If all customers share one database, a single forgotten filter is enough for customer A to see customer B’s invoices. Trust lost that way is hard to win back. That is why the project separates tenants from the start.
       approach:
         md: |
-          - **One site and one database per tenant.** One tenant's data never reaches another site.
+          - **One site and one database per tenant.** One tenant’s data never reaches another site.
           - **Press as the control plane.** Press creates sites and manages plans and invoices.
-          - **Four environments at Hetzner.** alpha, beta, rc and production. rc stands for release candidate, a candidate for the next version.
+          - **Four environments at Hetzner:** alpha, beta, rc and production. The abbreviation rc stands for release candidate, the candidate for the next version.
           - **Leaving with deletion.** When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
   tr-TR:
     status: published

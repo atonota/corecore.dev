@@ -27,129 +27,129 @@ translations:
   de-DE:
     status: published
     title: Ressourcen
-    summary: Leitfäden, Artikel, Berichte und Veranstaltungen rund um {{product}}. Dazu die technische Dokumentation des Projekts.
+    summary: "Leitfäden, Artikel, Berichte und Veranstaltungen rund um {{product}}, griffbereit wie Werkzeug an der Werkbank. Darunter beginnt die technische Dokumentation: jede Anforderung, jede Entscheidung, jede Phase."
     texts:
       list:
         title: Alle Ressourcen
       docs:
-        title: Technisches Dokumentationszentrum
+        title: "Der Maschinenraum: technische Dokumentation"
       doc-requirements:
         title: "Anforderungen"
-        text: "Alle Anforderungen, filterbar nach Phase und Status."
+        text: "Jede einzelne Anforderung, nach Phase und Status zu filtern."
       doc-decisions:
         title: "Feste Entscheidungen"
-        text: "Die festen Entscheidungen und der Umfang des Projekts."
+        text: "Was beschlossen ist und wo der Umfang des Projekts endet."
       doc-catalogue:
         title: "Entscheidungskatalog"
-        text: "Entscheidungen zu Identität, KI, Oberfläche und Qualität."
+        text: "Entscheidungen zu Identität, KI, Oberfläche und Qualität, sauber geordnet."
       doc-open:
         title: "Offene Entscheidungen"
-        text: "Offene Fragen, Risiken und externe Abhängigkeiten."
+        text: "Was noch offen ist: Fragen, Risiken und Abhängigkeiten von außen."
       doc-rails:
         title: "Arbeitsbereiche im Überblick"
-        text: "Die sechs Arbeitsbereiche mit Verantwortung und Grenzen."
+        text: "Sechs Arbeitsbereiche, jeder mit klarer Verantwortung und klaren Grenzen."
       doc-press:
         title: "Bereich 1: Press"
-        text: "Abonnements, Tarife und Bezahlung."
+        text: "Hier laufen Abonnements, Tarife und Bezahlung zusammen."
       doc-config:
         title: "Bereich 2: Mandanten-Konfiguration"
-        text: "Gemeinsame Einstellungen der Mandanten-Sites."
+        text: "Die Einstellungen, die alle Mandanten-Sites miteinander teilen."
       doc-core:
         title: "Bereich 2: platform_core"
-        text: "Berechtigungslogik, Meta-API und Ereigniswarteschlange."
+        text: "Berechtigungslogik, Meta-API und Ereigniswarteschlange unter einem Dach."
       doc-panel:
         title: "Bereich 3: Headless Panel"
-        text: "Das Panel aus Metadaten und sein Rahmen."
+        text: "Wie das Panel aus Metadaten entsteht und welcher Rahmen es hält."
       doc-identity:
         title: "Bereich 4: Identität"
-        text: "Keycloak, Einmalanmeldung und Identitätsabgleich."
+        text: "Keycloak, Einmalanmeldung und der Abgleich von Identitäten."
       doc-ai:
         title: "Bereich 5: KI"
-        text: "Agentendienst, Vorschau und Freigabe."
+        text: "Agentendienst, Vorschau und die Freigabe durch einen Menschen."
       doc-ops:
         title: "Bereich 6: Betrieb"
-        text: "Betreiberaufgaben, Support und Buchhaltung."
+        text: "Betreiberaufgaben, Support und Buchhaltung im täglichen Betrieb."
       doc-roadmap:
         title: "Fahrplan"
-        text: "Die Phasen P0 bis P7 und ihre Abhängigkeiten."
+        text: "Die Phasen P0 bis P7, geordnet allein nach ihren Abhängigkeiten."
       doc-quality:
         title: "Qualitätsregeln"
-        text: "Regeln für Sicherheit, Leistung und Wartbarkeit."
+        text: "Die Maßstäbe für Sicherheit, Leistung und Wartbarkeit."
       doc-app:
         title: "Anwendungsrahmen"
-        text: "Die gemeinsame Vorlage für jede Anwendung."
+        text: "Die gemeinsame Vorlage, nach der jede Anwendung entsteht."
       doc-shell:
         title: "Verwaltungsrahmen"
-        text: "Was jedes Verwaltungspanel enthalten muss."
+        text: "Was in keinem Verwaltungspanel fehlen darf."
       doc-help:
         title: "Hilfe und Touren"
-        text: "Regeln für Hilfe am Bildschirm und geführte Touren."
+        text: "Regeln für Hilfe direkt am Bildschirm und für geführte Touren."
       doc-idp:
         title: "{{idp}}"
-        text: "Beschreibung des eigenständigen Anmeldeprodukts."
+        text: "Der Steckbrief des eigenständigen Anmeldeprodukts."
   en-GB:
     status: published
     title: Resources
-    summary: Guides, articles, reports and events about {{product}}. Plus the project's technical documentation.
+    summary: "Guides, articles, reports and events about {{product}}, laid out like tools on a workbench. Below them begins the technical documentation: every requirement, every decision, every phase."
     texts:
       list:
         title: All resources
       docs:
-        title: Technical documentation centre
+        title: "The engine room: technical documentation"
       doc-requirements:
         title: "Requirements"
-        text: "Every requirement, filterable by phase and status."
+        text: "Every single requirement, filterable by phase and status."
       doc-decisions:
         title: "Fixed decisions"
-        text: "The fixed decisions and the scope of the project."
+        text: "What has been decided, and where the project's scope ends."
       doc-catalogue:
         title: "Decision catalogue"
-        text: "Decisions on identity, AI, interface and quality."
+        text: "Decisions on identity, AI, interface and quality, neatly ordered."
       doc-open:
         title: "Open decisions"
-        text: "Open questions, risks and external dependencies."
+        text: "What is still open: questions, risks and outside dependencies."
       doc-rails:
         title: "Work streams overview"
-        text: "The six work streams with their owners and limits."
+        text: "Six work streams, each with clear ownership and clear limits."
       doc-press:
         title: "Stream 1: Press"
-        text: "Subscriptions, plans and payment."
+        text: "Where subscriptions, plans and payment come together."
       doc-config:
         title: "Stream 2: Tenant configuration"
-        text: "Shared settings of the tenant sites."
+        text: "The settings that every tenant site shares."
       doc-core:
         title: "Stream 2: platform_core"
-        text: "Permission engine, meta API and event queue."
+        text: "Permission engine, meta API and event queue under one roof."
       doc-panel:
         title: "Stream 3: Headless panel"
-        text: "The metadata-driven panel and its shell."
+        text: "How the panel grows out of metadata, and the shell that holds it."
       doc-identity:
         title: "Stream 4: Identity"
-        text: "Keycloak, single sign-in and identity sync."
+        text: "Keycloak, single sign-in and keeping identities in sync."
       doc-ai:
         title: "Stream 5: AI"
-        text: "Agent service, preview and approval."
+        text: "Agent service, preview and approval by a person."
       doc-ops:
         title: "Stream 6: Operations"
-        text: "Operator tasks, support and accounting."
+        text: "Operator tasks, support and accounting in day-to-day running."
       doc-roadmap:
         title: "Roadmap"
-        text: "Phases P0 to P7 and their dependencies."
+        text: "Phases P0 to P7, ordered by their dependencies alone."
       doc-quality:
         title: "Quality rules"
-        text: "Rules for security, performance and maintainability."
+        text: "The standards for security, performance and maintainability."
       doc-app:
         title: "Application framework"
-        text: "The shared template every application follows."
+        text: "The shared template every application is built from."
       doc-shell:
         title: "Admin shell"
-        text: "What every admin panel must contain."
+        text: "What no admin panel may be without."
       doc-help:
         title: "Help and tours"
-        text: "Rules for on-screen help and guided tours."
+        text: "Rules for on-screen help and for guided tours."
       doc-idp:
         title: "{{idp}}"
-        text: "Definition of the stand-alone sign-in product."
+        text: "A profile of the stand-alone sign-in product."
   tr-TR:
     status: published
     title: Kaynaklar

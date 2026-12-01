@@ -5,11 +5,11 @@ translations:
   de-DE:
     status: published
     title: Sitemap
-    summary: Alle veröffentlichten Seiten dieser Sprache, nach Bereichen geordnet.
+    summary: Alle veröffentlichten Seiten in dieser Sprache, übersichtlich nach Bereichen geordnet.
   en-GB:
     status: published
     title: Sitemap
-    summary: Every published page in this language, grouped by section.
+    summary: Every published page in this language at a glance, grouped by section.
   tr-TR:
     status: published
     title: Site haritası

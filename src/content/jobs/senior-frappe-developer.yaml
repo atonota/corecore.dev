@@ -8,21 +8,21 @@ translations:
     status: published
     slug: senior-frappe-entwickler
     title: "Senior Frappe Developer (m/w/d)"
-    summary: "Sie bauen den Plattformkern und Fachanwendungen auf Frappe."
+    summary: "Sie arbeiten am Herzstück: am Plattformkern und an den Fachanwendungen auf Frappe. Was Sie hier schreiben, läuft später auf jeder Mandanten-Site, und genau so sorgfältig gehen Sie damit um."
     location: "Berlin oder remote"
     employment: "Vollzeit, unbefristet"
     body: |
       ## Ihre Aufgaben
 
-      - Sie entwickeln platform_core und Fachanwendungen wie {{app}}.
-      - Sie schreiben zuerst Tests und dann den Code.
-      - Sie prüfen Pull Requests aus dem Team und der Community.
+      - Sie entwickeln platform_core, das Identität, Berechtigungen und Menüdaten zu jeder Site trägt, und Fachanwendungen wie {{app}}.
+      - Sie schreiben zuerst den Test, sehen ihn scheitern und schreiben dann den Code, der ihn bestehen lässt.
+      - Sie prüfen Pull Requests aus dem Team und der Community, gründlich und freundlich zugleich.
 
       ## Ihr Profil
 
       - Mehrere Jahre Erfahrung mit Python und Frappe oder einem ähnlichen Framework.
-      - Erfahrung mit Berechtigungen, Datenmodellen und APIs.
-      - Sie arbeiten gern öffentlich und dokumentieren sauber.
+      - Erfahrung mit Berechtigungen, Datenmodellen und APIs, auch dort, wo es unbequem wird.
+      - Sie arbeiten gern öffentlich und dokumentieren so, dass Ihre Entscheidungen auch ohne Sie verständlich bleiben.
 
       ## Unser Angebot
 
@@ -32,21 +32,21 @@ translations:
     status: published
     slug: senior-frappe-developer
     title: "Senior Frappe Developer"
-    summary: "You build the platform core and business applications on Frappe."
+    summary: "You work at the heart of it all: the platform core and the business applications on Frappe. What you write here will run on every tenant site, and you treat it with matching care."
     location: "Berlin or remote"
     employment: "Full time, permanent"
     body: |
       ## Your tasks
 
-      - You develop platform_core and business applications such as {{app}}.
-      - You write the tests first, then the code.
-      - You review pull requests from the team and the community.
+      - You develop platform_core, which carries identity, permissions and menu data to every site, as well as business applications such as {{app}}.
+      - You write the test first, watch it fail and then write the code that makes it pass.
+      - You review pull requests from the team and the community, thoroughly and kindly at once.
 
       ## Your profile
 
       - Several years of experience with Python and Frappe or a similar framework.
-      - Experience with permissions, data models and APIs.
-      - You enjoy working in the open and document carefully.
+      - Experience with permissions, data models and APIs, including the places where they get awkward.
+      - You enjoy working in the open and document your decisions so that they make sense without you in the room.
 
       ## What we offer
 

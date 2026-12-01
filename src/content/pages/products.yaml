@@ -9,29 +9,29 @@ translations:
   de-DE:
     status: published
     title: Produkte
-    summary: Das SDK, das Headless Panel, der KI-Assistent und der Betrieb in der Cloud. Jedes Produkt zeigt seinen aktuellen Status.
+    summary: "Vier Bausteine, ein Gedanke: das SDK, das Headless Panel, der KI-Assistent und der Betrieb in der Cloud. Jedes Produkt sagt offen, wo es heute steht."
     texts:
       list:
         title: Alle Produkte
       legend:
         title: Was bedeuten die Statusangaben?
-        text: Die Angaben stammen aus der Anforderungsliste der Richtlinien-Website.
+        text: Die Angaben stammen aus der Anforderungsliste der Richtlinien-Website. Dort werden sie gepflegt, hier werden sie nur gezeigt.
       cta:
         title: Welches Produkt passt zu Ihnen?
-        md: Wir helfen Ihnen bei der Auswahl. Schreiben Sie uns über die Kontaktseite.
+        md: Erzählen Sie uns von Ihrem Vorhaben, und wir helfen Ihnen bei der Auswahl. Schreiben Sie uns über die Kontaktseite.
   en-GB:
     status: published
     title: Products
-    summary: The SDK, the headless panel, the AI assistant and running it in the cloud. Each product shows its current status.
+    summary: "Four building blocks, one idea: the SDK, the headless panel, the AI assistant and running it all in the cloud. Each product states plainly where it stands today."
     texts:
       list:
         title: All products
       legend:
         title: What do the statuses mean?
-        text: The statuses come from the requirements list on the guideline site.
+        text: The statuses come from the requirements list on the guideline site. They are maintained there and simply shown here.
       cta:
         title: Which product suits you?
-        md: We will help you choose. Write to us through the contact page.
+        md: Tell us about your plans, and we will help you choose. Write to us through the contact page.
   tr-TR:
     status: published
     title: Ürünler

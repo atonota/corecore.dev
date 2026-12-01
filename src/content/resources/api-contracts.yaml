@@ -10,44 +10,44 @@ translations:
     status: published
     slug: api-vertraege-mit-openapi
     title: API-Verträge mit OpenAPI
-    summary: Backend und Panel sind nur über API-Verträge verbunden. Die Verträge sind OpenAPI-Dateien.
+    summary: "Backend und Panel reichen einander nie direkt die Hand. Zwischen ihnen steht ein Vertrag, festgehalten in OpenAPI-Dateien."
     body: |
       ## Was ist ein API-Vertrag?
 
-      Ein API-Vertrag beschreibt, welche Endpunkte es gibt und welche Daten sie annehmen und liefern. OpenAPI ist ein verbreitetes Dateiformat für solche Beschreibungen.
+      Ein API-Vertrag beschreibt, welche Endpunkte es gibt und welche Daten sie annehmen und liefern. Man kann ihn sich wie die Norm für Stecker und Steckdose vorstellen: Was sich daran hält, passt zusammen. OpenAPI ist ein verbreitetes Dateiformat für solche Beschreibungen.
 
       ## Warum Verträge?
 
-      Das Headless Panel kennt nur den Vertrag. Ändert sich das Backend hinter dem Vertrag, arbeitet das Panel weiter. Ändert sich der Vertrag, sehen beide Seiten die Änderung in derselben Datei.
+      Das Headless Panel kennt nur den Vertrag, nicht das, was dahinter geschieht. Ändert sich das Backend hinter dem Vertrag, arbeitet das Panel weiter, als wäre nichts gewesen. Ändert sich der Vertrag selbst, sehen beide Seiten die Änderung in derselben Datei, schwarz auf weiß.
 
       ## Wo liegen die Verträge?
 
-      Die OpenAPI-Dateien erscheinen zusammen mit dem Backend-Code im Repository [{{backend_repo_name}}]({{backend_repo}}). Das Repository ist angelegt. Code gibt es dort noch nicht.
+      Die OpenAPI-Dateien erscheinen zusammen mit dem Backend-Code im Repository [{{backend_repo_name}}]({{backend_repo}}). Das Repository ist angelegt, doch Code liegt dort noch nicht.
 
       ## Berechtigungen bleiben auf dem Server
 
-      Jeder Aufruf über die API folgt denselben Berechtigungen wie das Panel, Berichte, Exporte und die KI. Die Entscheidung fällt immer auf dem Server.
+      Ein Vertrag regelt die Form eines Aufrufs, nicht das Recht dazu. Jeder Aufruf über die API folgt denselben Berechtigungen wie das Panel, Berichte, Exporte und die KI. Die Entscheidung fällt immer auf dem Server, ganz gleich, durch welche Tür eine Anfrage kommt.
   en-GB:
     status: published
     slug: api-contracts-with-openapi
     title: API contracts with OpenAPI
-    summary: The back end and the panel are joined only by API contracts. The contracts are OpenAPI files.
+    summary: "The back end and the panel never shake hands directly. Between them stands a contract, set down in OpenAPI files."
     body: |
       ## What is an API contract?
 
-      An API contract describes which endpoints exist and which data they accept and return. OpenAPI is a widely used file format for such descriptions.
+      An API contract describes which endpoints exist and which data they accept and return. Think of it as the standard for plug and socket: whatever follows it fits together. OpenAPI is a widely used file format for such descriptions.
 
       ## Why contracts?
 
-      The headless panel only knows the contract. If the back end changes behind the contract, the panel keeps working. If the contract changes, both sides see the change in the same file.
+      The headless panel knows only the contract, not what happens behind it. If the back end changes behind the contract, the panel carries on as if nothing had happened. If the contract itself changes, both sides see the change in the same file, in black and white.
 
       ## Where are the contracts?
 
-      The OpenAPI files are published with the back-end code in the [{{backend_repo_name}}]({{backend_repo}}) repository. The repository exists. It has no code yet.
+      The OpenAPI files will be published with the back-end code in the [{{backend_repo_name}}]({{backend_repo}}) repository. The repository exists, but it holds no code yet.
 
       ## Permissions stay on the server
 
-      Every call through the API follows the same permission rules as the panel, reports, exports and AI. The decision is always made on the server.
+      A contract governs the shape of a call, not the right to make it. Every call through the API follows the same permission rules as the panel, reports, exports and AI. The decision is always made on the server, whichever door a request comes through.
   tr-TR:
     status: published
     slug: openapi-ile-api-sozlesmeleri

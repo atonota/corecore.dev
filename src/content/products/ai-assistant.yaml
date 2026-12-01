@@ -16,80 +16,80 @@ translations:
     status: published
     slug: ki-assistent
     title: KI-Assistent mit Freigabe
-    summary: Ein Assistent, der Aktionen vorschlägt und erst nach Ihrer Freigabe ausführt. Mit den Rechten der Person und vollständigem Protokoll.
+    summary: Ein Assistent, der Aktionen vorschlägt und sie erst nach Ihrer Freigabe ausführt. Er handelt mit den Rechten der Person und hinterlässt ein vollständiges Protokoll.
     blocks:
       problem:
         md: |
-          KI kann Routinearbeit abnehmen. Ohne Kontrolle kann sie aber Daten ändern, die niemand prüfen wollte.
+          KI kann viel Routinearbeit vom Schreibtisch räumen. Ohne Aufsicht aber ändert sie womöglich Daten, bevor ein Mensch hingesehen hat, und am Montagmorgen rätselt das Team, wer da was getan hat.
 
-          Der Assistent von {{product}} arbeitet deshalb mit festen Regeln. Er sieht nur, was die Person sehen darf. Jede schreibende Aktion zeigt zuerst eine Vorschau. Erst nach der Freigabe läuft sie, und der Server prüft diese Freigabe.
+          Deshalb folgt der Assistent von {{product}} festen Regeln. Er sieht nur, was die Person sehen darf. Jede schreibende Aktion zeigt er zuerst als Vorschau. Erst nach der Freigabe läuft sie, und der Server prüft diese Freigabe.
       integrations:
         md: |
-          - **Austauschbare KI-Anbieter.** Die Administration trägt den Anbieter über ein Formular ein.
+          - **Austauschbare KI-Anbieter.** Die Administration hinterlegt den Anbieter in einem Formular.
           - **Dieselben Berechtigungen wie im Panel.** Die Entscheidung fällt auf dem Server.
-          - **Protokoll aller Aktionen.** Wer, wann und was wird festgehalten.
+          - **Protokoll aller Aktionen.** Festgehalten wird, wer wann was getan hat.
       pricing:
         md: Der Assistent ist Teil von {{product}} und steht unter der MIT-Lizenz. Preise für den Betrieb als Dienst sind noch nicht veröffentlicht.
     texts:
       approval:
         title: "Vorschlagen und freigeben"
-        text: "Der Assistent schlägt vor, ein Mensch entscheidet."
+        text: "Der Assistent schlägt vor, ein Mensch entscheidet. An dieser Reihenfolge rüttelt nichts."
       preview-approve:
         title: "Vorschau und Freigabe"
         text: "Die KI zeigt zuerst eine Vorschau der Änderung. Erst nach der Freigabe läuft die Aktion."
       ai-provider:
         title: "Anbindung des KI-Anbieters"
-        text: "Die Administration trägt den KI-Anbieter über ein Formular ein. Der Schlüssel wird verschlüsselt gespeichert."
+        text: "Die Administration hinterlegt den KI-Anbieter in einem Formular. Den Zugangsschlüssel speichert das System verschlüsselt."
       ai-log:
         title: "Protokoll der KI-Aktionen"
-        text: "Jede KI-Aktion wird mit Person, Zeitpunkt und Inhalt protokolliert."
+        text: "Jede KI-Aktion wird protokolliert: wer sie ausgelöst hat, wann und mit welchem Inhalt."
       ai-area:
         title: "KI-Bereich im Panel"
         text: "Neben dem Panel öffnet sich ein Bereich für Fragen und Vorschläge."
     faq:
       - q: Kann die KI ohne mich Daten ändern?
-        a: Nein. Jede schreibende Aktion braucht Ihre Freigabe. Der Server prüft sie.
+        a: Nein. Jede schreibende Aktion braucht Ihre Freigabe, und der Server prüft sie.
       - q: Welche KI-Anbieter werden unterstützt?
-        a: Die Administration trägt den Anbieter über ein Formular ein. Der Schlüssel wird verschlüsselt gespeichert.
+        a: Der Anbieter ist austauschbar. Die Administration trägt ihn über ein Formular ein, den Schlüssel speichert das System verschlüsselt.
   en-GB:
     status: published
     slug: ai-assistant
     title: AI assistant with approval
-    summary: An assistant that proposes actions and runs them only after your approval. With the person's own rights and a complete log.
+    summary: An assistant that proposes actions and carries them out only after your approval. It acts with the person's own rights and leaves a complete log.
     blocks:
       problem:
         md: |
-          AI can take routine work off your hands. Without control, however, it can change data nobody meant to check.
+          AI can lift a good deal of routine work off your desk. Left unsupervised, though, it may change data before a human has looked, and on Monday morning the team is left wondering who did what.
 
-          That is why the {{product}} assistant follows fixed rules. It sees only what the person may see. Every write action shows a preview first. It runs only after approval, and the server checks that approval.
+          That is why the {{product}} assistant follows fixed rules. It sees only what the person may see. Every write action appears first as a preview. It runs only after approval, and the server checks that approval.
       integrations:
         md: |
-          - **Replaceable AI providers.** An administrator adds the provider through a form.
-          - **The same permissions as the panel.** The decision is made on the server.
-          - **A log of every action.** Who, when and what is recorded.
+          - **Replaceable AI providers.** An administrator registers the provider through a form.
+          - **The same permissions as in the panel.** The decision is made on the server.
+          - **A log of every action.** Who did what, and when, is recorded.
       pricing:
         md: The assistant is part of {{product}} and is released under the MIT licence. Prices for running it as a service have not been announced.
     texts:
       approval:
         title: "Propose and approve"
-        text: "The assistant proposes, a person decides."
+        text: "The assistant proposes, a person decides. Nothing shakes that order."
       preview-approve:
         title: "Preview and approve"
         text: "The AI first shows a preview of the change. The action runs only after approval."
       ai-provider:
         title: "AI provider connection"
-        text: "An administrator adds the AI provider through a form. The key is stored encrypted."
+        text: "An administrator registers the AI provider through a form. The access key is stored encrypted."
       ai-log:
         title: "AI action log"
-        text: "Every AI action is logged with the person, the time and what it did."
+        text: "Every AI action is logged: who triggered it, when, and what it did."
       ai-area:
         title: "AI area in the panel"
         text: "An area for questions and suggestions opens beside the panel."
     faq:
       - q: Can the AI change data without me?
-        a: No. Every write action needs your approval. The server checks it.
+        a: No. Every write action needs your approval, and the server checks it.
       - q: Which AI providers are supported?
-        a: An administrator adds the provider through a form. The key is stored encrypted.
+        a: The provider is replaceable. An administrator registers it through a form, and the key is stored encrypted.
   tr-TR:
     status: published
     slug: ai-asistani

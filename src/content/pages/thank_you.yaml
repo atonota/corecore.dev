@@ -11,38 +11,38 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Vielen Dank für Ihre Nachricht
-    summary: Wir haben Ihre Angaben erhalten und melden uns so bald wie möglich bei Ihnen.
+    title: Danke, dass Sie uns geschrieben haben
+    summary: Wir haben Ihre Angaben erhalten. Jemand aus unserem Team meldet sich so bald wie möglich persönlich bei Ihnen.
     texts:
       next:
-        title: Wie geht es weiter?
-        text: Bis dahin finden Sie hier weitere Informationen.
+        title: Bis wir uns melden
+        text: Falls Sie die Zeit bis dahin nutzen möchten, finden Sie hier guten Lesestoff.
       next-home:
         title: "Startseite"
-        text: "Zurück zum Überblick."
+        text: "Zurück zum Anfang und zum großen Überblick."
       next-resources:
         title: "Ressourcen"
-        text: "Leitfäden und Artikel lesen."
+        text: "Leitfäden und Artikel für alle, die tiefer einsteigen wollen."
       next-products:
         title: "Produkte"
-        text: "Alle Produkte und ihren Status ansehen."
+        text: "Alle Produkte auf einen Blick, jedes mit seinem ehrlichen Status."
   en-GB:
     status: published
-    title: Thank you for your message
-    summary: We have received your details and will get back to you as soon as possible.
+    title: Thank you for writing to us
+    summary: We have received your details. Someone from our team will get back to you personally as soon as possible.
     texts:
       next:
-        title: What happens next?
-        text: In the meantime you can find more information here.
+        title: Until we reply
+        text: If you would like to make use of the time in between, here is some good reading.
       next-home:
         title: "Home"
-        text: "Back to the overview."
+        text: "Back to the beginning and the bigger picture."
       next-resources:
         title: "Resources"
-        text: "Read guides and articles."
+        text: "Guides and articles for anyone who wants to dig deeper."
       next-products:
         title: "Products"
-        text: "See every product and its status."
+        text: "Every product at a glance, each with its honest status."
   tr-TR:
     status: published
     title: Mesajınız için teşekkür ederiz

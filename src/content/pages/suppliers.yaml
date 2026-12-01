@@ -24,77 +24,77 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Lieferanten
-    summary: Sie möchten uns Leistungen oder Produkte anbieten? So läuft die Aufnahme als Lieferant.
+    title: "Zusammenarbeit mit Lieferanten"
+    summary: "Eine Plattform ist nur so verlässlich wie die Hände, durch die sie geht. Deshalb wählen wir unsere Lieferanten sorgfältig aus und bleiben mit ihnen im Gespräch. So läuft die Aufnahme."
     texts:
       steps:
-        title: "Aufnahme in vier Schritten"
+        title: "In vier Schritten zur Zusammenarbeit"
       s-step-contact:
         title: "Kontakt"
-        text: "Sie senden uns Ihr Angebot über das Kontaktformular."
+        text: "Sie senden uns Ihr Angebot über das Kontaktformular. Ein klarer Absatz sagt oft mehr als ein Stapel Anhänge."
       s-step-check:
         title: "Prüfung"
-        text: "Wir prüfen Angebot, Sicherheit und Datenschutz. Das dauert etwa zwei Wochen."
+        text: "Wir prüfen Ihr Angebot, Ihre Sicherheitsvorkehrungen und den Datenschutz. Das dauert etwa zwei Wochen."
       s-step-contract:
         title: "Vertrag"
-        text: "Wir schließen einen Rahmenvertrag und bei Bedarf einen Auftragsverarbeitungsvertrag."
+        text: "Ein Rahmenvertrag regelt die Zusammenarbeit. Verarbeiten Sie Daten in unserem Auftrag, kommt ein Auftragsverarbeitungsvertrag hinzu."
       s-step-review:
         title: "Jährliche Bewertung"
-        text: "Einmal im Jahr sprechen wir über Qualität und Zusammenarbeit."
+        text: "Einmal im Jahr setzen wir uns zusammen: Was lief gut, was soll besser werden?"
       requirements:
         title: "Was wir erwarten"
       req-security:
         title: "Informationssicherheit"
-        text: "Ein dokumentiertes Sicherheitskonzept und benannte Verantwortliche."
+        text: "Ein schriftliches Sicherheitskonzept und Menschen mit Namen, die dafür einstehen."
       req-privacy:
         title: "Datenschutz"
-        text: "Verarbeitung personenbezogener Daten nur nach DSGVO und KVKK."
+        text: "Personenbezogene Daten verarbeiten Sie nur nach der DSGVO und dem türkischen Datenschutzgesetz KVKK."
       req-ethics:
         title: "Faire Arbeit"
-        text: "Einhaltung unseres Verhaltenskodex für Lieferanten."
+        text: "Sie halten unseren Verhaltenskodex für Lieferanten ein. Er steht für faire Bedingungen und ehrliches Geschäft."
       req-invoice:
         title: "Elektronische Rechnung"
-        text: "Rechnungen in Euro und als elektronische Rechnung."
+        text: "Sie rechnen in Euro und elektronisch ab, damit keine Rechnung auf einem Schreibtisch liegen bleibt."
       cta:
-        title: "Angebot einreichen"
-        md: "Beschreiben Sie Ihre Leistung kurz. Wir melden uns innerhalb von fünf Werktagen."
+        title: "Zeigen Sie uns, was Sie können"
+        md: "Beschreiben Sie Ihre Leistung in wenigen Sätzen. Innerhalb von fünf Werktagen hören Sie von uns."
         button: "Angebot einreichen"
   en-GB:
     status: published
-    title: Suppliers
-    summary: Would you like to offer us services or products? This is how supplier onboarding works.
+    title: "Working with suppliers"
+    summary: "A platform is only as dependable as the hands it passes through. That is why we choose our suppliers with care and stay in conversation with them. This is how onboarding works."
     texts:
       steps:
-        title: "Onboarding in four steps"
+        title: "Four steps to working together"
       s-step-contact:
         title: "Contact"
-        text: "You send us your offer through the contact form."
+        text: "You send us your offer through the contact form. One clear paragraph often says more than a pile of attachments."
       s-step-check:
         title: "Review"
-        text: "We review the offer, security and data protection. This takes about two weeks."
+        text: "We review your offer, your security measures and data protection. This takes about two weeks."
       s-step-contract:
         title: "Contract"
-        text: "We sign a framework contract and, where needed, a data processing agreement."
+        text: "A framework contract governs our work together. If you process data on our behalf, a data processing agreement is added."
       s-step-review:
         title: "Yearly review"
-        text: "Once a year we talk about quality and cooperation."
+        text: "Once a year we sit down together: what went well, and what should get better?"
       requirements:
         title: "What we expect"
       req-security:
         title: "Information security"
-        text: "A documented security concept and named people responsible."
+        text: "A written security concept, and named people who stand behind it."
       req-privacy:
         title: "Data protection"
-        text: "Personal data processed only under the GDPR and KVKK."
+        text: "You process personal data only under the GDPR and KVKK, Turkey's data protection law."
       req-ethics:
         title: "Fair work"
-        text: "Compliance with our supplier code of conduct."
+        text: "You follow our supplier code of conduct. It stands for fair conditions and honest business."
       req-invoice:
         title: "Electronic invoices"
-        text: "Invoices in euro and as electronic invoices."
+        text: "You invoice in euro and electronically, so no invoice is left gathering dust on a desk."
       cta:
-        title: "Submit an offer"
-        md: "Describe your service briefly. We reply within five working days."
+        title: "Show us what you do"
+        md: "Describe your service in a few sentences. You will hear from us within five working days."
         button: "Submit an offer"
   tr-TR:
     status: published

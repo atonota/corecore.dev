@@ -12,32 +12,36 @@ translations:
     status: published
     slug: personalwesen
     title: "Personalwesen"
-    summary: "Personalanwendungen mit Freigaben, Rollen und Datenschutz nach KVKK und DSGVO. Auf Basis von {{app}}."
+    summary: "Personalanwendungen mit Freigaben, Rollen und Datenschutz nach KVKK und DSGVO. Gebaut auf {{app}}, damit kein Antrag mehr im Postfach verstaubt."
     blocks:
       audience:
         md: |
-          Diese Lösung richtet sich an Personalabteilungen und an Anbieter von Personalsoftware. Urlaubsanträge, Bescheinigungen und Stammdaten laufen oft noch über E-Mail und Tabellen. Freigaben bleiben liegen, und niemand weiß, wer was geändert hat.
+          Montagmorgen in der Personalabteilung: Urlaubsanträge stecken in E-Mail-Verläufen, Bescheinigungen warten in Tabellen, Stammdaten gibt es in drei Fassungen. Eine Freigabe bleibt liegen, weil die Teamleitung selbst im Urlaub ist. Und wer hat eigentlich die Adresse geändert? Das kann niemand sagen.
+
+          Diese Lösung richtet sich an Personalabteilungen und an Anbieter von Personalsoftware, die diesen Zustand hinter sich lassen wollen.
       approach:
         md: |
-          1. {{app}} bringt Urlaubsanträge mit Freigabe als ersten Baustein.
-          2. Rollen und Berechtigungen je Datensatz und Feld schützen Personaldaten.
-          3. Der KI-Assistent bereitet Anträge vor. Freigeben darf nur ein Mensch.
-          4. Werkzeuge nach KVKK regeln Aufbewahrung und Löschung.
+          1. {{app}} legt den Grundstein mit Urlaubsanträgen und ihrer Freigabe.
+          2. Rollen und Berechtigungen bis hinunter zu einzelnen Datensätzen und Feldern schützen Personaldaten. Wer ein Gehalt nicht sehen darf, sieht es auch nicht.
+          3. Der KI-Assistent bereitet Anträge vor. Freigeben darf nur ein Mensch, und jede Aktion wird protokolliert.
+          4. Werkzeuge nach KVKK regeln Aufbewahrung und Löschung, damit Daten nicht länger bleiben, als sie dürfen.
   en-GB:
     status: published
     slug: human-resources
     title: "Human resources"
-    summary: "HR applications with approvals, roles and data protection under KVKK and the GDPR. Built on {{app}}."
+    summary: "HR applications with approvals, roles and data protection under KVKK and the GDPR. Built on {{app}}, so no request is left gathering dust in an inbox."
     blocks:
       audience:
         md: |
-          This solution is for HR departments and HR software vendors. Leave requests, certificates and master data often still run through e-mail and spreadsheets. Approvals get stuck, and nobody knows who changed what.
+          Monday morning in HR: leave requests are buried in e-mail threads, certificates wait in spreadsheets, and master data exists in three versions. An approval stalls because the team lead is on holiday too. And who changed that address? Nobody can say.
+
+          This solution is for HR departments and HR software vendors who are ready to leave all that behind.
       approach:
         md: |
-          1. {{app}} brings leave requests with approval as its first building block.
-          2. Roles and record and field permissions protect personnel data.
-          3. The AI assistant prepares requests. Only a person may approve.
-          4. KVKK tools manage retention and deletion.
+          1. {{app}} lays the foundation with leave requests and their approval.
+          2. Roles and permissions, down to individual records and fields, protect personnel data. If someone may not see a salary, they never see it.
+          3. The AI assistant prepares requests. Only a person may approve, and every action is logged.
+          4. KVKK tools govern retention and deletion, so data stays no longer than it is allowed to.
   tr-TR:
     status: published
     slug: insan-kaynaklari

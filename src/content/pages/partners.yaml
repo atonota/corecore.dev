@@ -31,91 +31,91 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Partner werden
-    summary: Verkaufen, implementieren oder integrieren Sie {{product}}. Drei Partnerstufen mit klaren Leistungen.
+    title: "Partner werden: gemeinsam weiterbauen"
+    summary: "Ob Sie {{product}} verkaufen, bei Kunden einführen oder Ihr eigenes Produkt anbinden: Software wächst mit den Menschen, die sie weitertragen. Drei Partnerstufen zeigen klar, was Sie erwarten dürfen."
     texts:
       tiers:
         button: "Partnerschaft anfragen"
-        title: "Partnerstufen"
-        text: "Jede Stufe baut auf der vorherigen auf."
+        title: "Drei Stufen, ein Weg"
+        text: "Sie wachsen von Stufe zu Stufe, und jede Stufe behält alles, was die vorige bot."
       tier-registered:
-        text: "Für den Einstieg ins Programm."
-        features: [Zugang zum Partnerportal, Schulungsunterlagen, Nennung im Partnerverzeichnis]
+        text: "Der erste Schritt: Sie lernen das Produkt kennen und werden sichtbar."
+        features: ["Zugang zum Partnerportal", "Schulungsunterlagen zum Selbststudium", "Eintrag im Partnerverzeichnis"]
       tier-silver:
-        text: "Für Partner mit ersten Projekten."
-        features: [Alles aus Registered, 15 % Partnerrabatt, Gemeinsame Vorführungen, Feste Ansprechperson]
+        text: "Für Partner, deren erste Kundenprojekte bereits laufen."
+        features: ["Alles aus Registered", "15 % Partnerrabatt", "Gemeinsame Kundenvorführungen", "Eine feste Ansprechperson"]
       tier-gold:
-        text: "Für Partner mit eigenem Team für {{product}}."
-        features: [Alles aus Silver, 25 % Partnerrabatt, Gemeinsame Marketingaktionen, Frühzugang zu neuen Funktionen]
+        text: "Für Partner, die ein eigenes Team für {{product}} aufgebaut haben."
+        features: ["Alles aus Silver", "25 % Partnerrabatt", "Gemeinsame Marketingaktionen", "Früher Zugang zu neuen Funktionen"]
       types:
-        title: "Arten der Partnerschaft"
+        title: "Drei Wege zur Zusammenarbeit"
       type-reseller:
         title: "Vertriebspartner"
-        text: "Sie verkaufen {{product}} an Ihre Kunden und betreuen sie im Alltag."
+        text: "Sie bringen {{product}} zu Ihren Kunden und bleiben deren erste Adresse, wenn im Alltag Fragen aufkommen."
       type-implementation:
         title: "Implementierungspartner"
-        text: "Sie führen {{product}} bei Kunden ein und bauen Fachanwendungen."
+        text: "Sie führen {{product}} bei Kunden ein und bauen darauf Fachanwendungen, die zu deren Abläufen passen."
       type-technology:
         title: "Technologiepartner"
-        text: "Sie verbinden Ihr Produkt über die API mit {{product}}."
+        text: "Sie verbinden Ihr Produkt über die API mit {{product}}. Ihre Kunden erhalten zwei Werkzeuge, die einander verstehen."
       steps:
-        title: "So werden Sie Partner"
+        title: "Vom ersten Gespräch zur eigenen Stufe"
       p-step-apply:
         title: "Anfrage"
-        text: "Sie schreiben uns über das Kontaktformular."
+        text: "Sie schreiben uns über das Kontaktformular, gern mit einem Satz zu Ihren Kunden."
       p-step-onboard:
         title: "Einführung"
-        text: "Zwei Workshops zu Produkt, Architektur und Vertrieb."
+        text: "In zwei Workshops lernen Sie Produkt, Architektur und Vertrieb aus erster Hand kennen."
       p-step-certify:
         title: "Zertifizierung"
-        text: "Nach dem ersten gemeinsamen Projekt erhalten Sie Ihre Stufe."
+        text: "Das erste gemeinsame Projekt ist Ihre Bewährungsprobe. Danach erhalten Sie Ihre Stufe."
       cta:
-        title: "Partnerschaft anfragen"
-        md: "Erzählen Sie uns von Ihrem Unternehmen und Ihren Kunden."
+        title: "Am Anfang steht ein Gespräch"
+        md: "Erzählen Sie uns, wer Sie sind und welche Kunden Sie begleiten. Das erste Gespräch verpflichtet Sie zu nichts."
         button: "Partnerschaft anfragen"
   en-GB:
     status: published
-    title: Partner with us
-    summary: Sell, implement or integrate {{product}}. Three partner tiers with clear benefits.
+    title: "Become a partner and build with us"
+    summary: "Whether you sell {{product}}, roll it out for customers or connect your own product: software grows through the people who carry it further. Three partner tiers set out exactly what you can expect."
     texts:
       tiers:
         button: "Ask about a partnership"
-        title: "Partner tiers"
-        text: "Each tier builds on the one before."
+        title: "Three tiers, one path"
+        text: "You grow from tier to tier, and each tier keeps everything the one before it offered."
       tier-registered:
-        text: "For joining the programme."
-        features: [Access to the partner portal, Training material, Listing in the partner directory]
+        text: "The first step: you get to know the product and become visible."
+        features: ["Access to the partner portal", "Self-study training material", "Listing in the partner directory"]
       tier-silver:
-        text: "For partners with their first projects."
-        features: [Everything in Registered, 15% partner discount, Joint demonstrations, A named contact]
+        text: "For partners whose first customer projects are already under way."
+        features: ["Everything in Registered", "15% partner discount", "Joint customer demonstrations", "A named contact"]
       tier-gold:
-        text: "For partners with their own {{product}} team."
-        features: [Everything in Silver, 25% partner discount, Joint marketing, Early access to new features]
+        text: "For partners who have built their own {{product}} team."
+        features: ["Everything in Silver", "25% partner discount", "Joint marketing campaigns", "Early access to new features"]
       types:
-        title: "Types of partnership"
+        title: "Three ways to work together"
       type-reseller:
         title: "Reseller"
-        text: "You sell {{product}} to your customers and support them day to day."
+        text: "You bring {{product}} to your customers and remain their first port of call when questions arise day to day."
       type-implementation:
         title: "Implementation partner"
-        text: "You roll out {{product}} for customers and build business applications."
+        text: "You roll out {{product}} for customers and build business applications on it that fit the way they work."
       type-technology:
         title: "Technology partner"
-        text: "You connect your product to {{product}} through the API."
+        text: "You connect your product to {{product}} through the API. Your customers gain two tools that understand each other."
       steps:
-        title: "How to become a partner"
+        title: "From first conversation to your own tier"
       p-step-apply:
         title: "Enquiry"
-        text: "You write to us through the contact form."
+        text: "You write to us through the contact form, ideally with a line about your customers."
       p-step-onboard:
         title: "Onboarding"
-        text: "Two workshops on the product, the architecture and sales."
+        text: "In two workshops you learn the product, the architecture and the sales approach first-hand."
       p-step-certify:
         title: "Certification"
-        text: "After the first joint project you receive your tier."
+        text: "Your first joint project is the proving ground. After it, you receive your tier."
       cta:
-        title: "Ask about a partnership"
-        md: "Tell us about your company and your customers."
+        title: "It starts with a conversation"
+        md: "Tell us who you are and which customers you look after. The first conversation commits you to nothing."
         button: "Ask about a partnership"
   tr-TR:
     status: published

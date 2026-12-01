@@ -14,7 +14,7 @@ translations:
     texts:
       list:
         title: Aktuelle Liste
-        caption: Unterauftragsverarbeiter mit Zweck und Standort
+        caption: Unterauftragsverarbeiter mit Zweck und Standort der Daten
         columns: [Dienstleister, Zweck, Standort der Daten]
         rows:
           - [Hetzner Online GmbH, Hosting der Plattform und der Mandantendatenbanken, Deutschland und Finnland]
@@ -23,7 +23,7 @@ translations:
           - [Kalkan Destek A.Ş. (Demo), Support in türkischer Sprache, Türkei]
       changes:
         title: Änderungen
-        md: Neue Unterauftragsverarbeiter kündigen wir mindestens 30 Tage vorher an. Kunden können der Änderung widersprechen.
+        md: Neue Unterauftragsverarbeiter kündigen wir mindestens 30 Tage im Voraus an. Kunden können der Änderung widersprechen.
   en-GB:
     status: published
     title: Sub-processors
@@ -31,7 +31,7 @@ translations:
     texts:
       list:
         title: Current list
-        caption: Sub-processors with purpose and location
+        caption: Sub-processors with their purpose and data location
         columns: [Provider, Purpose, Data location]
         rows:
           - [Hetzner Online GmbH, Hosting of the platform and the tenant databases, Germany and Finland]
@@ -40,7 +40,7 @@ translations:
           - [Kalkan Destek A.Ş. (Demo), Support in Turkish, Turkey]
       changes:
         title: Changes
-        md: We announce new sub-processors at least 30 days in advance. Customers may object to the change.
+        md: We announce new sub-processors at least 30 days in advance. Customers may object to such a change.
   tr-TR:
     status: published
     title: Alt veri işleyenler

@@ -9,31 +9,31 @@ translations:
   de-DE:
     status: published
     title: Lösungen
-    summary: Für Branchen und für typische Aufgaben. Jede Lösung verbindet Produkte und Dienstleistungen zu einem Weg.
+    summary: "Jede Lösung beginnt bei einer Aufgabe, die im Alltag Zeit und Nerven kostet. Sie bündelt passende Produkte und Dienstleistungen zu einem Weg, den Sie Schritt für Schritt gehen können."
     texts:
       industries:
         title: Nach Branche
-        text: Lösungen für Branchen mit besonderen Anforderungen.
+        text: "Für Branchen, in denen Vorschriften, Freigaben und vertrauliche Daten den Takt vorgeben."
       usecases:
         title: Nach Anwendungsfall
-        text: Lösungen für Aufgaben, die in jedem SaaS-Produkt vorkommen.
+        text: "Für Aufgaben, vor denen jedes SaaS-Produkt früher oder später steht."
       cta:
-        title: Ihr Fall ist nicht dabei?
-        md: Beschreiben Sie uns Ihr Vorhaben. Wir melden uns mit einem Vorschlag.
+        title: "Ihr Vorhaben passt in keine Schublade?"
+        md: "Erzählen Sie uns, was Sie bauen wollen. Wir lesen genau, fragen nach, wo es nötig ist, und melden uns mit einem konkreten Vorschlag."
   en-GB:
     status: published
     title: Solutions
-    summary: For industries and for typical tasks. Each solution combines products and services into one path.
+    summary: "Every solution starts with a task that eats into the working day. It brings the right products and services together on a path you can walk one step at a time."
     texts:
       industries:
         title: By industry
-        text: Solutions for industries with special requirements.
+        text: "For industries where regulation, approvals and confidential data set the pace."
       usecases:
         title: By use case
-        text: Solutions for tasks that every SaaS product has.
+        text: "For tasks that every SaaS product meets sooner or later."
       cta:
-        title: Your case is not listed?
-        md: Describe your plans to us. We will come back with a proposal.
+        title: "None of these quite fits?"
+        md: "Tell us what you want to build. We read carefully, ask where we need to, and come back with a concrete proposal."
   tr-TR:
     status: published
     title: Çözümler

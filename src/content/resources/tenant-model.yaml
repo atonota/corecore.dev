@@ -10,60 +10,60 @@ translations:
     status: published
     slug: mandantenmodell
     title: Das Mandantenmodell
-    summary: Eine Site und eine Datenbank je Mandant. So hält {{product}} die Daten der Kunden getrennt.
+    summary: "Eine Site und eine Datenbank je Mandant. So hält {{product}} die Daten seiner Kunden auseinander, nicht mit Etiketten in einer gemeinsamen Tabelle, sondern mit Wänden."
     body: |
       ## Was ist ein Mandant?
 
-      Ein Mandant ist eine Kundenorganisation, die das Produkt nutzt. Jeder Mandant arbeitet in einem eigenen Arbeitsbereich.
+      Ein Mandant ist eine Kundenorganisation, die das Produkt nutzt. Stellen Sie sich zwei Firmen vor, die am selben Tag mit {{product}} beginnen: Jede arbeitet in ihrem eigenen Arbeitsbereich, und keine bekommt von der anderen etwas zu sehen.
 
       ## Eine Site je Mandant
 
-      Press legt für jeden Mandanten eine eigene Frappe-Site an. Jede Site hat eine eigene Datenbank. Daten eines Mandanten gelangen so nicht auf eine andere Site.
+      Press legt für jeden Mandanten eine eigene Frappe-Site an, und jede Site bekommt eine eigene Datenbank. Die Trennung ist also keine Frage von Filtern, sie steckt im Bauplan. Daten eines Mandanten gelangen so nicht auf eine andere Site.
 
       ## Gemeinsame Teile auf jeder Site
 
-      Die App platform_core läuft auf jeder Mandanten-Site. Sie bringt Identität, Berechtigungen und Menüdaten mit. Jede Site folgt damit denselben Regeln.
+      Getrennt heißt nicht beliebig. Die App platform_core läuft auf jeder Mandanten-Site und bringt Identität, Berechtigungen und Menüdaten mit. So folgt jede Site denselben Regeln, so wie die Wohnungen eines Hauses derselben Hausordnung.
 
       ## Tarife
 
-      Die Projektunterlagen nennen die Tarife Başlangıç, Büyüme und Kurumsal sowie einen Testtarif. Die Preise sind eine offene Entscheidung.
+      Die Projektunterlagen nennen die Tarife Başlangıç, Büyüme und Kurumsal sowie einen Testtarif. Die Preise sind noch eine offene Entscheidung.
 
       ## Anmeldung je Site
 
-      Eine Sitzung gilt nur auf ihrer eigenen Site. Die Anmeldung kommt über OIDC, standardmäßig von {{idp}}.
+      Eine Sitzung gilt nur auf ihrer eigenen Site, wie ein Schlüssel, der genau eine Tür öffnet. Die Anmeldung kommt über OIDC, standardmäßig von {{idp}}.
 
       ## Austritt
 
-      Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht. Diese Arbeit ist in Entwicklung.
+      Auch der Abschied soll geordnet verlaufen. Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht. Diese Arbeit ist in Entwicklung.
   en-GB:
     status: published
     slug: tenant-model
     title: The tenant model
-    summary: One site and one database per tenant. This is how {{product}} keeps customer data apart.
+    summary: "One site and one database per tenant. This is how {{product}} keeps its customers' data apart: not with labels in a shared table, but with walls."
     body: |
       ## What is a tenant?
 
-      A tenant is a customer organisation that uses the product. Each tenant works in its own workspace.
+      A tenant is a customer organisation that uses the product. Picture two companies starting with {{product}} on the same day: each works in its own workspace, and neither gets to see anything of the other.
 
       ## One site per tenant
 
-      Press creates a separate Frappe site for each tenant. Each site has its own database. One tenant's data therefore never reaches another site.
+      Press creates a separate Frappe site for each tenant, and each site gets its own database. The separation is therefore not a matter of filters. It is part of the blueprint. One tenant's data never reaches another site.
 
       ## Shared parts on every site
 
-      The platform_core app runs on every tenant site. It brings identity, permissions and menu data. Every site therefore follows the same rules.
+      Separate does not mean arbitrary. The platform_core app runs on every tenant site and brings identity, permissions and menu data with it. Every site therefore follows the same rules, just as the flats in one building follow the same house rules.
 
       ## Plans
 
-      The project documents name the Başlangıç, Büyüme and Kurumsal plans and a trial plan. Prices are an open decision.
+      The project documents name the Başlangıç, Büyüme and Kurumsal plans and a trial plan. Prices are still an open decision.
 
       ## Sign-in per site
 
-      A session is valid only on its own site. Sign-in comes over OIDC, from {{idp}} by default.
+      A session is valid only on its own site, like a key cut for a single door. Sign-in comes over OIDC, from {{idp}} by default.
 
       ## Leaving
 
-      When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
+      Even the farewell should be orderly. When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
   tr-TR:
     status: published
     slug: kiraci-modeli

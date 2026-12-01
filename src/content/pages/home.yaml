@@ -50,26 +50,26 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Ein offenes Fundament für SaaS-Produkte
-    summary: "{{product}} ist ein Open-Source-SaaS-SDK auf Basis von Frappe. Mandanten, Anmeldung, Berechtigungen und ein Headless Panel sind schon eingebaut."
+    title: Bauen Sie Ihr Haus, nicht schon wieder den Keller
+    summary: "{{product}} ist ein Open-Source-SaaS-SDK auf Basis von Frappe. Mandanten, Anmeldung, Berechtigungen und ein Headless Panel sind schon eingebaut, damit Ihr Team dort anfängt, wo Ihr Produkt wirklich beginnt: bei dem, was es unverwechselbar macht."
     texts:
       hero:
         eyebrow: In Entwicklung, noch nicht live
-        md: Ein SDK ist ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler eigene Software bauen. Der Code steht unter der MIT-Lizenz.
-        primary: Produkte ansehen
-        secondary: Kontakt aufnehmen
+        md: "Ein SDK ist ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler ihre eigene Software bauen. Der Code steht unter der MIT-Lizenz: offen zum Lesen, Ändern und Weitergeben."
+        primary: Produkte entdecken
+        secondary: Schreiben Sie uns
       logos:
-        title: Teams, die mit {{product}} planen
+        title: Diese Teams planen schon mit {{product}}
       status:
         title: Stand der Entwicklung
         notice_title: In Entwicklung, noch nicht live
         md: "{{product}} ist noch nicht live. Registrierung, Bezahlung und Kundenarbeitsbereiche gibt es noch nicht. Jede Funktion auf dieser Website zeigt ihren aktuellen Status."
       products:
         title: Produkte
-        text: Vom SDK bis zum Betrieb in der Cloud. Jede Karte zeigt den aktuellen Status.
+        text: Vom Werkzeugkasten bis zum Betrieb in der Cloud. Jede Karte verrät, wie weit das Produkt gediehen ist.
       stats:
         title: "{{product}} in Zahlen"
-        text: Werte aus dem Pilotbetrieb.
+        text: Was der Pilotbetrieb bisher zeigt.
       stat-tenants:
         title: Mandanten im Pilotbetrieb
       stat-uptime:
@@ -79,98 +79,98 @@ translations:
       stat-languages:
         title: Sprachen auf der Oberfläche
       why:
-        title: Warum {{product}}?
-        text: Sechs Entscheidungen prägen das Fundament.
+        title: Sechs tragende Entscheidungen
+        text: Ein Fundament ist nur so gut wie die Entscheidungen, die man in seinen Beton gießt. Diese sechs tragen alles, was darauf entsteht.
       why-open:
-        title: Open Source unter MIT
-        text: Sie dürfen den Code nutzen, ändern und weitergeben. Ohne Lizenzgebühr.
+        title: Offen unter MIT-Lizenz
+        text: Lesen Sie jede Zeile, ändern Sie, was Sie brauchen, und geben Sie es weiter. Eine Lizenzgebühr fällt nicht an.
       why-headless:
         title: Headless von Anfang an
-        text: Das Panel spricht nur über die API mit dem Backend. Oberfläche und Backend entwickeln sich unabhängig.
+        text: Das Panel spricht mit dem Backend ausschließlich über die API. So gehen beide ihr eigenes Tempo, und die Oberfläche kann sich wandeln, ohne dass am Fundament ein Stein wackelt.
       why-tenants:
-        title: Getrennte Mandanten
-        text: Jeder Mandant hat eine eigene Site und eine eigene Datenbank. Daten vermischen sich nicht.
+        title: Jeder Mandant für sich
+        text: "Jeder Mandant bekommt eine eigene Frappe-Site und eine eigene Datenbank. Wände statt Vorhänge: Daten bleiben, wo sie hingehören."
       why-ai:
-        title: KI mit Freigabe
-        text: Die KI schlägt vor, ein Mensch gibt frei. Jede Aktion wird protokolliert.
+        title: KI, die erst fragt
+        text: Die KI schlägt vor, ein Mensch entscheidet. Erst nach seiner Freigabe geschieht etwas, und jede Aktion landet im Protokoll.
       why-signin:
         title: Anmeldung über OIDC
-        text: Standard ist {{idp}}. Jeder andere OIDC-Anbieter kann ihn ersetzen.
+        text: OIDC ist der verbreitete Standard, mit dem Anwendungen eine Anmeldung prüfen. Voreingestellt ist {{idp}}, doch jeder andere OIDC-Anbieter kann seinen Platz einnehmen.
       why-kvkk:
-        title: Datenschutz eingebaut
-        text: Aufbewahrungsfristen, Anfragen betroffener Personen und Löschung beim Austritt sind Teil des Fundaments.
+        title: Datenschutz von Grund auf
+        text: Aufbewahrungsfristen, Anfragen betroffener Personen und das Löschen beim Austritt eines Mandanten gehören zum Fundament. Nachträglich angebaut wird hier nichts.
       solutions:
         title: Lösungen
-        text: Wofür Teams {{product}} einsetzen.
+        text: Was Teams auf diesem Fundament errichten.
       arch:
-        title: Eine Architektur in Schichten
+        title: Vier Schichten, ein klarer Bauplan
         md: |
-          Jede Schicht hat genau eine Aufgabe. Die Schichten sind über klare Verträge verbunden.
+          Jede Schicht erledigt genau eine Aufgabe und spricht mit ihren Nachbarn nur über festgelegte Verträge. So bleibt das Ganze verständlich und prüfbar, Stockwerk für Stockwerk.
 
-          1. **Anmeldung.** Standardmäßig über {{idp}} mit OIDC.
-          2. **Panel und KI.** Das Headless Panel holt Daten nur über die API.
-          3. **Mandanten-Sites.** Eigene Frappe-Site und Datenbank je Mandant.
-          4. **Press und Server.** Sites, Tarife und Rechnungen auf Servern bei Hetzner.
+          1. **Anmeldung.** Voreingestellt über {{idp}} mit OIDC, auf Wunsch über einen anderen OIDC-Anbieter.
+          2. **Panel und KI.** Das Headless Panel holt seine Daten ausschließlich über die API.
+          3. **Mandanten-Sites.** Jeder Mandant wohnt in einer eigenen Frappe-Site mit eigener Datenbank.
+          4. **Press und Server.** Press verwaltet Sites, Tarife und Rechnungen. Die Server stehen bei Hetzner.
 
-          [Mehr über die Architektur lesen](/~resources/architecture-layers)
+          [Die Architektur im Detail lesen](/~resources/architecture-layers)
       quotes:
-        title: Stimmen aus der Pilotphase
+        title: Was Pilotteams erzählen
       quote-1:
-        quote: Wir haben unsere Urlaubsanträge in drei Wochen auf {{app}} umgestellt. Die Freigaben laufen jetzt ohne Papier und ohne Rückfragen.
+        quote: Früher wanderte jeder Urlaubsantrag als Zettel durch das halbe Haus. In drei Wochen haben wir auf {{app}} umgestellt, und seitdem laufen die Freigaben ohne Papier und ohne Rückfragen.
         role: Leiterin Personal
       quote-2:
-        quote: Jeder Kunde hat seine eigene Datenbank. Das war für unsere Auftraggeber im Messwesen das wichtigste Argument.
+        quote: Unsere Auftraggeber im Messwesen fragen immer zuerst, wo ihre Daten liegen. Seit jeder Kunde seine eigene Datenbank hat, genügt als Antwort ein einziger Satz.
         role: Technischer Leiter
       quote-3:
-        quote: Wir haben unseren bestehenden Identitätsdienst an einem Nachmittag angebunden. OIDC macht den Unterschied.
+        quote: Wir hatten mit Wochen gerechnet. Unser bestehender Identitätsdienst war an einem Nachmittag angebunden, denn OIDC ist ein Standard und kein Versprechen.
         role: Leiterin Plattformentwicklung
       stories:
         title: Kundengeschichten
-        text: Wie Teams mit {{product}} arbeiten.
+        text: Wie Teams mit {{product}} arbeiten und was sich dadurch für sie verändert hat.
       news:
-        title: Neuigkeiten
-        text: Aktuelles aus dem Projekt.
+        title: Neues von der Baustelle
+        text: Was wir zuletzt gebaut, geprüft und entschieden haben.
       links:
-        title: Weiter lesen
-        text: Dokumentation, Code und die Website für Kunden.
+        title: Tiefer einsteigen
+        text: "Für alle, die es genau wissen wollen: Dokumentation, Quellcode und unsere Website für Kunden."
       link-resources:
         title: Ressourcen
-        text: Leitfäden zu Architektur, Mandanten, Anmeldung und API-Verträgen.
+        text: Praxisnahe Leitfäden zu Architektur, Mandanten, Anmeldung und API-Verträgen.
       link-github:
         title: GitHub
-        text: Repositories und Issues der Organisation.
+        text: Alle Repositories und Issues der Organisation, offen für jeden Blick.
       link-appsite:
         title: Website für Kunden
-        text: Die Vorstellung für Unternehmen und Fachabteilungen.
+        text: Die Vorstellung für Unternehmen und Fachabteilungen, in der Sprache des Alltags.
       link-guideline:
         title: Richtlinien-Website
-        text: Alle Anforderungen und Entscheidungen des Projekts. Nur auf Türkisch.
+        text: Jede Anforderung und jede Entscheidung des Projekts, sorgfältig festgehalten. Nur auf Türkisch verfügbar.
       cta:
-        title: Bereit für Ihr eigenes SaaS-Produkt?
-        md: Erzählen Sie uns von Ihrem Vorhaben. Wir zeigen Ihnen, wie {{product}} dazu passt.
+        title: Was möchten Sie darauf bauen?
+        md: Erzählen Sie uns von Ihrem Vorhaben, ob Skizze auf dem Bierdeckel oder ausgearbeitetes Konzept. Wir zeigen Ihnen ehrlich, wie {{product}} dazu passt und an welchen Stellen noch gebaut wird.
         button: Mit unserem Team sprechen
   en-GB:
     status: published
-    title: An open foundation for SaaS products
-    summary: "{{product}} is an open-source SaaS SDK built on Frappe. Tenants, sign-in, permissions and a headless panel are already built in."
+    title: Build your house, not yet another basement
+    summary: "{{product}} is an open-source SaaS SDK built on Frappe. Tenants, sign-in, permissions and a headless panel are already built in, so your team can start where your product truly begins: with whatever makes it unmistakably yours."
     texts:
       hero:
         eyebrow: In development, not live yet
-        md: An SDK is a toolkit that developers use to build their own software. The code is released under the MIT licence.
-        primary: View products
-        secondary: Get in touch
+        md: "An SDK is a toolkit that developers use to build their own software. The code is released under the MIT licence: open to read, change and pass on."
+        primary: Explore the products
+        secondary: Write to us
       logos:
-        title: Teams planning with {{product}}
+        title: Teams already planning with {{product}}
       status:
         title: Development status
         notice_title: In development, not live yet
         md: "{{product}} is not live yet. Sign-up, payment and customer workspaces are not available. Every capability on this site shows its current status."
       products:
         title: Products
-        text: From the SDK to running it in the cloud. Each card shows the current status.
+        text: From the toolkit to running in the cloud. Each card tells you how far the product has come.
       stats:
         title: "{{product}} in numbers"
-        text: Figures from the pilot.
+        text: What the pilot has shown so far.
       stat-tenants:
         title: tenants in the pilot
       stat-uptime:
@@ -180,75 +180,75 @@ translations:
       stat-languages:
         title: interface languages
       why:
-        title: Why {{product}}?
-        text: Six decisions shape the foundation.
+        title: Six load-bearing decisions
+        text: A foundation is only as good as the decisions poured into its concrete. These six carry everything that rises on top.
       why-open:
-        title: Open source under MIT
-        text: You may use, change and share the code. No licence fee.
+        title: Open under the MIT licence
+        text: Read every line, change whatever you need and pass it on. There is no licence fee.
       why-headless:
         title: Headless from the start
-        text: The panel talks to the back end only through the API. Interface and back end evolve independently.
+        text: The panel talks to the back end through the API and nothing else. Each side keeps its own pace, and the interface can be reshaped without a single stone of the foundation shifting.
       why-tenants:
-        title: Separate tenants
-        text: Each tenant has its own site and its own database. Data never mixes.
+        title: Every tenant on its own
+        text: "Each tenant gets its own Frappe site and its own database. Walls, not curtains: data stays where it belongs."
       why-ai:
-        title: AI with approval
-        text: The AI proposes, a person approves. Every action is logged.
+        title: AI that asks first
+        text: The AI proposes, a person decides. Nothing happens until that person approves, and every action goes into the log.
       why-signin:
         title: Sign-in over OIDC
-        text: "{{idp}} is the default. Any other OIDC provider can replace it."
+        text: OIDC is the widely used standard that lets applications verify a sign-in. {{idp}} is the default, but any other OIDC provider can take its place.
       why-kvkk:
-        title: Data protection built in
-        text: Retention periods, data subject requests and deletion when a tenant leaves are part of the foundation.
+        title: Data protection from the ground up
+        text: Retention periods, data subject requests and deletion when a tenant leaves belong to the foundation. Nothing here is bolted on afterwards.
       solutions:
         title: Solutions
-        text: What teams use {{product}} for.
+        text: What teams are raising on this foundation.
       arch:
-        title: A layered architecture
+        title: Four layers, one clear blueprint
         md: |
-          Each layer has exactly one job. The layers are joined by clear contracts.
+          Each layer does exactly one job and talks to its neighbours only through agreed contracts. That keeps the whole easy to understand and easy to test, floor by floor.
 
-          1. **Sign-in.** By default through {{idp}} over OIDC.
-          2. **Panel and AI.** The headless panel gets data only through the API.
-          3. **Tenant sites.** A Frappe site and database for each tenant.
-          4. **Press and servers.** Sites, plans and invoices on Hetzner servers.
+          1. **Sign-in.** By default through {{idp}} over OIDC, or through another OIDC provider if you prefer.
+          2. **Panel and AI.** The headless panel fetches its data through the API alone.
+          3. **Tenant sites.** Every tenant lives in its own Frappe site with its own database.
+          4. **Press and servers.** Press manages sites, plans and invoices. The servers are hosted at Hetzner.
 
-          [Read more about the architecture](/~resources/architecture-layers)
+          [Read the architecture in detail](/~resources/architecture-layers)
       quotes:
-        title: Voices from the pilot
+        title: What pilot teams tell us
       quote-1:
-        quote: We moved our leave requests to {{app}} in three weeks. Approvals now run without paper and without follow-up questions.
+        quote: Every leave request used to travel on paper through half the building. We moved to {{app}} in three weeks, and since then approvals have run without paper and without follow-up questions.
         role: Head of HR
       quote-2:
-        quote: Every customer has its own database. For our clients in metrology, that was the deciding argument.
+        quote: Our clients in metrology always ask first where their data lives. Now that every customer has its own database, a single sentence answers the question.
         role: Technical Director
       quote-3:
-        quote: We connected our existing identity service in one afternoon. OIDC makes the difference.
+        quote: We had expected it to take weeks. Our existing identity service was connected in a single afternoon, because OIDC is a standard, not a promise.
         role: Head of Platform Engineering
       stories:
         title: Customer stories
-        text: How teams work with {{product}}.
+        text: How teams work with {{product}} and what has changed for them.
       news:
-        title: News
-        text: The latest from the project.
+        title: News from the building site
+        text: What we have recently built, tested and decided.
       links:
-        title: Read on
-        text: Documentation, code and the website for customers.
+        title: Go deeper
+        text: "For anyone who wants the detail: documentation, source code and our website for customers."
       link-resources:
         title: Resources
-        text: Guides on architecture, tenants, sign-in and API contracts.
+        text: Practical guides on architecture, tenants, sign-in and API contracts.
       link-github:
         title: GitHub
-        text: Repositories and issues of the organisation.
+        text: Every repository and issue of the organisation, open for anyone to see.
       link-appsite:
         title: Customer website
-        text: The introduction for companies and business teams.
+        text: The introduction for companies and business teams, in everyday language.
       link-guideline:
         title: Guideline site
-        text: Every requirement and decision of the project. Turkish only.
+        text: Every requirement and every decision of the project, carefully recorded. Available in Turkish only.
       cta:
-        title: Ready for your own SaaS product?
-        md: Tell us about your plans. We will show you how {{product}} fits.
+        title: What would you like to build on it?
+        md: Tell us about your plans, whether a sketch on the back of an envelope or a fully worked-out concept. We will show you honestly how {{product}} fits and where building is still under way.
         button: Talk to our team
   tr-TR:
     status: published

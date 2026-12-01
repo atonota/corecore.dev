@@ -9,34 +9,34 @@ translations:
     status: published
     slug: einfuehrung-und-migration
     title: "Einführung und Migration"
-    summary: "Wir bringen Ihre bestehende Anwendung und Ihre Daten auf {{product}}. Mit festem Plan und ohne Stillstand."
+    summary: "Wir ziehen Ihre bestehende Anwendung samt Daten auf {{product}} um. Nach festem Plan und ohne dass Ihr Betrieb stillsteht."
     body: |
       ## Was wir übernehmen
 
-      - Bestandsaufnahme Ihrer Daten, Rollen und Abläufe.
-      - Übernahme der Daten in die Mandanten-Sites.
-      - Anbindung Ihres Identitätsanbieters über OIDC.
-      - Schulung der Administration.
+      - Eine gründliche Bestandsaufnahme Ihrer Daten, Rollen und Abläufe.
+      - Die Übernahme der Daten in die Mandanten-Sites.
+      - Die Anbindung Ihres Identitätsanbieters über OIDC.
+      - Die Schulung Ihrer Administration.
 
       ## Ergebnis
 
-      Nach sechs bis zehn Wochen arbeitet Ihr Team im neuen System. Die alte Lösung läuft bis zum Stichtag parallel weiter.
+      Nach sechs bis zehn Wochen arbeitet Ihr Team im neuen System. Bis zum Stichtag läuft die alte Lösung parallel weiter, als Sicherheitsnetz, das im besten Fall niemand braucht.
   en-GB:
     status: published
     slug: implementation-and-migration
     title: "Implementation and migration"
-    summary: "We move your existing application and your data to {{product}}. With a fixed plan and without downtime."
+    summary: "We move your existing application, data and all, to {{product}}. To a fixed plan and without bringing your business to a standstill."
     body: |
       ## What we take on
 
-      - An inventory of your data, roles and processes.
+      - A thorough inventory of your data, roles and processes.
       - Migration of the data into the tenant sites.
       - Connection of your identity provider over OIDC.
       - Training for your administrators.
 
       ## Outcome
 
-      After six to ten weeks your team works in the new system. The old solution keeps running in parallel until the cut-over date.
+      After six to ten weeks your team is working in the new system. Until the cut-over date the old solution keeps running in parallel, a safety net that, with luck, nobody will need.
   tr-TR:
     status: published
     slug: kurulum-ve-tasima

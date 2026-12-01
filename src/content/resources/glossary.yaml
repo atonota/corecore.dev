@@ -10,7 +10,7 @@ translations:
     status: published
     slug: glossar
     title: "Glossar"
-    summary: "Die vereinbarten Begriffe in Deutsch, Englisch und Türkisch. So bleiben alle drei Sprachen einheitlich."
+    summary: "Damit ein Mandant in jeder Sprache derselbe Mandant bleibt: Hier stehen die vereinbarten Begriffe auf Deutsch, Englisch und Türkisch, Seite an Seite."
     texts:
       terms:
         title: "Begriffe"
@@ -18,7 +18,7 @@ translations:
     status: published
     slug: glossary
     title: "Glossary"
-    summary: "The agreed terms in German, English and Turkish. This keeps all three languages consistent."
+    summary: "So that a tenant remains the same tenant in every language: here are the agreed terms in German, English and Turkish, side by side."
     texts:
       terms:
         title: "Terms"

@@ -8,50 +8,50 @@ translations:
     status: published
     slug: frontend-engineer-react
     title: "Frontend Engineer React (m/w/d)"
-    summary: "Sie entwickeln das Headless Panel mit React und Ant Design."
+    summary: "Sie geben dem Headless Panel sein Gesicht, mit React und der Ant-Design-Familie. Ein typischer Morgen beginnt mit einer DocType-Definition und endet mit einem Formular, das auf Deutsch, Englisch und Türkisch gleich gut sitzt."
     location: "Istanbul oder remote"
     employment: "Vollzeit, unbefristet"
     body: |
       ## Ihre Aufgaben
 
-      - Sie bauen Listen, Formulare und Berichte aus Metadaten.
-      - Sie sorgen für Barrierefreiheit nach WCAG 2.2 AA.
-      - Sie testen Oberflächen in mehreren Browsern und Bildschirmgrößen.
+      - Sie bauen Listen, Formulare und Berichte, die das Panel aus Metadaten erzeugt, also aus den DocType-Definitionen des Backends.
+      - Sie sorgen dafür, dass jede Ansicht WCAG 2.2 AA erfüllt, ob mit Tastatur, mit Bildschirmleser oder auf einem schmalen Telefon.
+      - Sie testen Oberflächen automatisiert in mehreren Browsern und Bildschirmgrößen, bevor ein Kunde sie zu Gesicht bekommt.
 
       ## Ihr Profil
 
-      - Erfahrung mit React und TypeScript.
-      - Gefühl für klare Oberflächen in mehreren Sprachen.
-      - Erfahrung mit automatischen Tests im Browser.
+      - Erfahrung mit React und TypeScript, gern auch mit großen Formularen und vielen Zuständen.
+      - Gespür für klare Oberflächen in mehreren Sprachen, auch wenn ein deutsches Wort doppelt so lang ist wie sein englisches Gegenstück.
+      - Erfahrung mit automatischen Tests im Browser und die Geduld, einen wackeligen Test bis zu seiner Ursache zu verfolgen.
 
       ## Unser Angebot
 
       - Gehalt zwischen 55.000 € und 70.000 € im Jahr.
-      - Ein eigener Arbeitsplatz im Büro in Istanbul.
+      - Ein eigener Arbeitsplatz im Büro in Istanbul, wann immer Sie Gesellschaft suchen.
   en-GB:
     status: published
     slug: frontend-engineer-react
     title: "Frontend Engineer, React"
-    summary: "You develop the headless panel with React and Ant Design."
+    summary: "You give the headless panel its face, using React and the Ant Design family. A typical morning starts with a DocType definition and ends with a form that sits equally well in German, English and Turkish."
     location: "Istanbul or remote"
     employment: "Full time, permanent"
     body: |
       ## Your tasks
 
-      - You build lists, forms and reports from metadata.
-      - You ensure accessibility to WCAG 2.2 AA.
-      - You test interfaces in several browsers and screen sizes.
+      - You build the lists, forms and reports that the panel generates from metadata, in other words from the back end's DocType definitions.
+      - You make sure every view meets WCAG 2.2 AA, whether it is used with a keyboard, a screen reader or on a narrow phone.
+      - You test interfaces automatically across several browsers and screen sizes before any customer sets eyes on them.
 
       ## Your profile
 
-      - Experience with React and TypeScript.
-      - A feel for clear interfaces in several languages.
-      - Experience with automated browser tests.
+      - Experience with React and TypeScript, ideally with large forms and plenty of state.
+      - A feel for clear interfaces in several languages, even when a German word is twice as long as its English counterpart.
+      - Experience with automated browser tests and the patience to chase a flaky test down to its cause.
 
       ## What we offer
 
       - A salary between €55,000 and €70,000 a year.
-      - Your own desk in the Istanbul office.
+      - Your own desk in the Istanbul office, whenever you fancy some company.
   tr-TR:
     status: published
     slug: react-on-yuz-muhendisi

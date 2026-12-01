@@ -16,21 +16,21 @@ translations:
     texts:
       subject:
         title: Gegenstand und Dauer
-        md: Wir verarbeiten personenbezogene Daten nur, um den vereinbarten Dienst zu erbringen. Der Vertrag gilt für die Laufzeit des Hauptvertrags.
+        md: Wir verarbeiten personenbezogene Daten ausschließlich, um den vereinbarten Dienst zu erbringen. Der Vertrag gilt für die Laufzeit des Hauptvertrags.
       duties:
         title: Pflichten des Auftragsverarbeiters
         md: |
-          - Verarbeitung nur auf dokumentierte Weisung des Kunden.
-          - Vertraulichkeit aller Personen mit Zugriff auf die Daten.
+          - Verarbeitung ausschließlich auf dokumentierte Weisung des Kunden.
+          - Verpflichtung aller Personen mit Zugriff auf die Daten zur Vertraulichkeit.
           - Unterstützung bei Anfragen betroffener Personen.
           - Meldung von Datenschutzverletzungen ohne unangemessene Verzögerung.
           - Löschung oder Rückgabe aller Daten nach Vertragsende.
       measures:
         title: Technische und organisatorische Maßnahmen
-        md: Getrennte Datenbanken je Mandant, verschlüsselte Übertragung, rollenbasierte Zugriffe, protokollierte Verwaltungsaktionen und regelmäßige Sicherungen.
+        md: Getrennte Datenbanken je Mandant, verschlüsselte Übertragung, rollenbasierte Zugriffsrechte, protokollierte Verwaltungsaktionen und regelmäßige Sicherungen.
       request:
         title: Vertrag anfordern
-        md: Den unterschriftsreifen Vertrag erhalten Sie über das Vertriebsteam.
+        md: Den unterschriftsreifen Vertrag erhalten Sie von unserem Vertriebsteam.
         button: Vertrag anfordern
   en-GB:
     status: published
@@ -39,21 +39,21 @@ translations:
     texts:
       subject:
         title: Subject and duration
-        md: We process personal data only to provide the agreed service. The agreement runs for the term of the main contract.
+        md: We process personal data solely to provide the agreed service. The agreement runs for the term of the main contract.
       duties:
         title: Duties of the processor
         md: |
-          - Processing only on documented instructions from the customer.
-          - Confidentiality of everyone with access to the data.
-          - Support with requests from data subjects.
+          - Processing solely on documented instructions from the customer.
+          - A duty of confidentiality for everyone with access to the data.
+          - Assistance with requests from data subjects.
           - Notification of personal data breaches without undue delay.
           - Deletion or return of all data when the contract ends.
       measures:
         title: Technical and organisational measures
-        md: Separate databases per tenant, encrypted transfer, role-based access, logged admin actions and regular backups.
+        md: Separate databases per tenant, encrypted transfer, role-based access rights, logged administrative actions and regular backups.
       request:
         title: Request the agreement
-        md: You receive the agreement ready for signature from our sales team.
+        md: Our sales team will send you the agreement ready for signature.
         button: Request the agreement
   tr-TR:
     status: published

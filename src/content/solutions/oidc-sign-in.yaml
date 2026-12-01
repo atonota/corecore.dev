@@ -11,38 +11,38 @@ translations:
     status: published
     slug: anmeldung-mit-jedem-oidc-anbieter
     title: Anmeldung mit jedem OIDC-Anbieter
-    summary: Standard ist {{idp}}. Sie können jeden Anbieter einsetzen, der OIDC unterstützt.
+    summary: "Standard ist {{idp}}. Sie können aber jeden Anbieter einsetzen, der OIDC unterstützt, und Ihre Leute melden sich so an, wie sie es gewohnt sind."
     blocks:
       audience:
         md: |
           Diese Lösung richtet sich an Teams, die bereits einen Identitätsdienst haben oder einen bestimmten Dienst nutzen müssen.
 
-          OIDC ist der Standard, mit dem Anwendungen eine Anmeldung prüfen. Bindet sich eine Anwendung fest an einen Anbieter, ist ein späterer Wechsel teuer.
+          Niemand möchte sich ein weiteres Passwort merken, und keine IT-Abteilung möchte für jede Person ein weiteres Konto pflegen. OIDC ist der Standard, mit dem Anwendungen eine Anmeldung prüfen. Bindet sich eine Anwendung fest an einen einzigen Anbieter, wird ein späterer Wechsel teuer und mühsam.
       approach:
         md: |
           - **Standard mit {{idp}}.** {{idp}} ist das Identitätsprodukt des Projekts auf Basis von Keycloak.
-          - **Austauschbarer Anbieter.** {{product}} spricht OIDC. Ein anderer Anbieter kann {{idp}} ersetzen.
-          - **Einmal anmelden und abmelden.** Diese Funktion ist verfügbar: Code und Tests sind fertig, live ist sie noch nicht.
-          - **Dauerhafte Kennung.** Jede Person wird über Aussteller und Kennung des Anbieters zugeordnet. Eine neue E-Mail-Adresse ändert das nicht.
+          - **Austauschbarer Anbieter.** {{product}} spricht OIDC. Ein anderer Anbieter kann {{idp}} ersetzen, die Wahl bleibt bei Ihnen.
+          - **Einmal anmelden, einmal abmelden.** Diese Funktion ist verfügbar: Code und Tests sind fertig, live ist sie noch nicht.
+          - **Dauerhafte Kennung.** Jede Person wird über Aussteller und Kennung des Anbieters zugeordnet. Eine neue E-Mail-Adresse, etwa nach einer Namensänderung oder einem Domainwechsel, ändert daran nichts.
 
-          [Leitfaden zu OIDC und {{idp}} lesen](/~resources/oidc-guide)
+          [Den Leitfaden zu OIDC und {{idp}} lesen](/~resources/oidc-guide)
   en-GB:
     status: published
     slug: sign-in-with-any-oidc-provider
     title: Sign-in with any OIDC provider
-    summary: "{{idp}} is the default. You can use any provider that supports OIDC."
+    summary: "{{idp}} is the default. But you can use any provider that supports OIDC, and your people sign in just as they always have."
     blocks:
       audience:
         md: |
           This solution is for teams that already have an identity service or must use a specific one.
 
-          OIDC is the standard that applications use to verify a sign-in. If an application is tied to one provider, changing provider later is expensive.
+          Nobody wants to remember yet another password, and no IT department wants to look after yet another account for every person. OIDC is the standard that applications use to verify a sign-in. If an application is tied to a single provider, changing later becomes expensive and laborious.
       approach:
         md: |
-          - **{{idp}} by default.** {{idp}} is the project's identity product, based on Keycloak.
-          - **A replaceable provider.** {{product}} speaks OIDC. Another provider can replace {{idp}}.
-          - **Single sign-in and sign-out.** This capability is available: code and tests are done, but it is not live yet.
-          - **A permanent identifier.** Each person is matched by the provider's issuer and subject identifier. A new e-mail address does not change that.
+          - **{{idp}} by default.** {{idp}} is the project’s identity product, based on Keycloak.
+          - **A replaceable provider.** {{product}} speaks OIDC. Another provider can replace {{idp}}, and the choice stays with you.
+          - **Sign in once, sign out once.** This capability is available: code and tests are done, but it is not live yet.
+          - **A permanent identifier.** Each person is matched by the provider’s issuer and subject identifier. A new e-mail address, after a change of name or domain for instance, changes nothing.
 
           [Read the guide on OIDC and {{idp}}](/~resources/oidc-guide)
   tr-TR:

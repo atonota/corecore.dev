@@ -8,48 +8,48 @@ translations:
     status: published
     slug: site-reliability-engineer
     title: "Site Reliability Engineer (m/w/d)"
-    summary: "Sie betreiben die Plattform bei Hetzner und machen sie robuster."
+    summary: "Sie halten die Plattform bei Hetzner am Laufen und machen sie Woche für Woche ein Stück robuster. Ihr bester Tag ist einer, an dem niemand bemerkt, wie viel Sie gearbeitet haben."
     location: "Berlin, Istanbul oder remote"
     employment: "Vollzeit, unbefristet"
     body: |
       ## Ihre Aufgaben
 
-      - Sie betreiben die Umgebungen alpha, beta, rc und production.
-      - Sie automatisieren Sicherungen, Updates und Überwachung.
-      - Sie leiten die Aufarbeitung von Störungen.
+      - Sie betreiben die Umgebungen alpha, beta, rc und production und kennen jede von ihnen wie Ihre Westentasche.
+      - Sie automatisieren Sicherungen, Updates und Überwachung, bis kein Handgriff mehr am Gedächtnis eines Einzelnen hängt.
+      - Sie leiten die Aufarbeitung von Störungen, ohne Schuldige zu suchen, und sorgen dafür, dass derselbe Fehler kein zweites Mal passiert.
 
       ## Ihr Profil
 
       - Erfahrung mit Linux, Containern und Infrastruktur als Code.
-      - Ruhe in Störungen und Freude an sauberen Abläufen.
+      - Ruhe, wenn mitten in der Nacht der Alarm schrillt, und Freude an Abläufen, die so sauber sind, dass er selten schrillt.
 
       ## Unser Angebot
 
       - Gehalt zwischen 65.000 € und 80.000 € im Jahr.
-      - Bezahlte Rufbereitschaft nach festem Plan.
+      - Bezahlte Rufbereitschaft nach festem Plan, lange im Voraus bekannt.
   en-GB:
     status: published
     slug: site-reliability-engineer
     title: "Site Reliability Engineer"
-    summary: "You run the platform at Hetzner and make it more robust."
+    summary: "You keep the platform at Hetzner running and make it a little more robust week by week. Your best day is one on which nobody notices how much you did."
     location: "Berlin, Istanbul or remote"
     employment: "Full time, permanent"
     body: |
       ## Your tasks
 
-      - You run the alpha, beta, rc and production environments.
-      - You automate backups, updates and monitoring.
-      - You lead the review of incidents.
+      - You run the alpha, beta, rc and production environments and know each of them like the back of your hand.
+      - You automate backups, updates and monitoring until no step depends on one person's memory.
+      - You lead blameless reviews of incidents and make sure the same fault does not strike twice.
 
       ## Your profile
 
       - Experience with Linux, containers and infrastructure as code.
-      - Calm during incidents and a liking for clean processes.
+      - Calm when the alarm goes off in the middle of the night, and a love of processes so clean that it seldom does.
 
       ## What we offer
 
       - A salary between €65,000 and €80,000 a year.
-      - Paid on-call duty on a fixed rota.
+      - Paid on-call duty on a fixed rota, published well in advance.
   tr-TR:
     status: published
     slug: site-guvenilirlik-muhendisi

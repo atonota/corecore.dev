@@ -9,13 +9,13 @@ translations:
     status: published
     slug: schulungen
     title: "Schulungen und Workshops"
-    summary: "Praxisnahe Schulungen für Entwicklung, Administration und Fachbereiche. Vor Ort oder online."
+    summary: "Praxisnahe Schulungen für Entwicklung, Administration und Fachbereiche. Vor Ort oder online, mit Übungen am System statt Folienschlachten."
     body: |
       ## Formate
 
-      - **Entwicklung:** zwei Tage zu Frappe, platform_core und API-Verträgen.
+      - **Entwicklung:** zwei Tage rund um Frappe, platform_core und API-Verträge.
       - **Administration:** ein Tag zu Mandanten, Rollen und Sicherungen.
-      - **Fachbereiche:** ein halber Tag zum Arbeiten mit Panel und KI-Assistent.
+      - **Fachbereiche:** ein halber Tag für die tägliche Arbeit mit Panel und KI-Assistent.
 
       ## Sprachen
 
@@ -24,13 +24,13 @@ translations:
     status: published
     slug: training
     title: "Training and workshops"
-    summary: "Hands-on training for developers, administrators and business teams. On site or online."
+    summary: "Hands-on training for developers, administrators and business teams. On site or online, with exercises on the system rather than endless slides."
     body: |
       ## Formats
 
       - **Developers:** two days on Frappe, platform_core and API contracts.
       - **Administrators:** one day on tenants, roles and backups.
-      - **Business teams:** half a day on working with the panel and the AI assistant.
+      - **Business teams:** half a day on everyday work with the panel and the AI assistant.
 
       ## Languages
 

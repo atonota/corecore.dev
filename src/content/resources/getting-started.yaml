@@ -12,20 +12,20 @@ translations:
     status: published
     slug: einstieg-fuer-entwickler
     title: "Einstieg für Entwicklerinnen und Entwickler"
-    summary: "So beginnen Sie heute mit {{product}}: Dokumentation, Repositories, API-Verträge und Beiträge."
+    summary: "Ein installierbares Paket gibt es noch nicht. Anfangen können Sie trotzdem schon heute: mit der Dokumentation, den Repositories, den API-Verträgen und dem Weg zu Ihrem ersten Beitrag."
     body: |
       ## Wie Sie heute beginnen
 
-      1. **Dokumentation lesen.** Anforderungen, Entscheidungen und Fahrplan stehen auf der [Richtlinien-Website]({{guideline}}).
-      2. **Repositories ansehen.** Der Code liegt in der GitHub-Organisation. Die Liste steht unten.
-      3. **API-Verträge lesen.** Die Verträge sind OpenAPI-Dateien. [Mehr dazu](/~resources/api-contracts)
-      4. **Fragen stellen.** Öffnen Sie ein Issue im passenden Repository.
+      1. **Dokumentation lesen.** Anforderungen, Entscheidungen und Fahrplan stehen auf der [Richtlinien-Website]({{guideline}}). Dort verschaffen Sie sich am schnellsten einen Überblick.
+      2. **Repositories ansehen.** Der Code liegt in der GitHub-Organisation. Die Liste finden Sie weiter unten.
+      3. **API-Verträge lesen.** Die Verträge sind OpenAPI-Dateien und beschreiben, wie Panel und Backend miteinander sprechen. [Mehr dazu](/~resources/api-contracts)
+      4. **Fragen stellen.** Öffnen Sie ein Issue im passenden Repository. Auch kleine Fragen sind willkommen.
 
       Wie das SDK verpackt und verteilt wird, ist noch offen. Heute können Sie es nicht als Paket installieren.
 
       ## So tragen Sie bei
 
-      1. **Zuerst den Test schreiben.** Er beschreibt das gewünschte Verhalten und schlägt zunächst fehl.
+      1. **Zuerst den Test schreiben.** Er beschreibt das gewünschte Verhalten und schlägt zunächst fehl, wie eine Latte, die noch niemand übersprungen hat.
       2. **Dann den Code schreiben.** Der neue und alle bestehenden Tests müssen durchlaufen.
       3. **Pull Request öffnen.** Das Team prüft die Änderung und lässt die Tests laufen.
 
@@ -37,20 +37,20 @@ translations:
     status: published
     slug: getting-started-for-developers
     title: "Getting started for developers"
-    summary: "How to start with {{product}} today: documentation, repositories, API contracts and contributions."
+    summary: "There is no installable package yet. You can still start today: with the documentation, the repositories, the API contracts and the path to your first contribution."
     body: |
       ## How to start today
 
-      1. **Read the documentation.** Requirements, decisions and the roadmap are on the [guideline site]({{guideline}}).
-      2. **Look at the repositories.** The code lives in the GitHub organisation. The list is below.
-      3. **Read the API contracts.** The contracts are OpenAPI files. [More about them](/~resources/api-contracts)
-      4. **Ask questions.** Open an issue in the matching repository.
+      1. **Read the documentation.** Requirements, decisions and the roadmap are on the [guideline site]({{guideline}}). It is the quickest place to get your bearings.
+      2. **Look at the repositories.** The code lives in the GitHub organisation. You will find the list further down.
+      3. **Read the API contracts.** The contracts are OpenAPI files that describe how the panel and the back end talk to each other. [More about them](/~resources/api-contracts)
+      4. **Ask questions.** Open an issue in the matching repository. Small questions are welcome too.
 
       How the SDK will be packaged and distributed is still open. Today you cannot install it as a package.
 
       ## How to contribute
 
-      1. **Write the test first.** It describes the behaviour you want and fails at first.
+      1. **Write the test first.** It describes the behaviour you want and fails at first, like a bar that nobody has cleared yet.
       2. **Then write the code.** The new test and every existing test must pass.
       3. **Open a pull request.** The team reviews the change and runs the tests.
 

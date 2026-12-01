@@ -27,20 +27,20 @@ translations:
   de-DE:
     status: published
     slug: brightwell-analytics
-    title: "Bestehende Anmeldung an einem Nachmittag angebunden"
-    summary: "Brightwell Analytics nutzt seinen eigenen Identitätsdienst und den KI-Assistenten mit Freigabe."
+    title: "Ein Nachmittag, und die Anmeldung stand"
+    summary: "Brightwell Analytics nutzt seinen eigenen Identitätsdienst und den KI-Assistenten mit Freigabe. Zwölf Teams arbeiten heute damit, und die Verwaltungsarbeit ist um 35 Prozent geschrumpft."
     industry: "Datenanalyse, Manchester"
     texts:
       challenge:
         title: "Die Ausgangslage"
         md: |
-          Brightwell hatte bereits einen Identitätsdienst für alle Werkzeuge. Ein zweites Anmeldesystem kam nicht infrage.
+          Montagmorgen, Stand-up im Analyseteam. Für jedes Werkzeug auf der Liste meldet sich das Team über denselben Identitätsdienst an, und so sollte es auch bleiben. Ein zweites Anmeldesystem mit eigenen Passwörtern kam nicht infrage.
       approach:
-        title: "Das Vorgehen"
+        title: "Der Wendepunkt"
         md: |
-          Über OIDC wurde der vorhandene Dienst an {{product}} angebunden. Nach einer Schulung nutzen zwölf Teams den KI-Assistenten für Berichte. Jede Änderung geben sie selbst frei.
+          Über OIDC wurde der vorhandene Dienst an {{product}} angebunden, an einem einzigen Nachmittag. Danach folgte ein Schulungstag. Heute nutzen zwölf Teams den KI-Assistenten für ihre Berichte: Er schlägt Änderungen vor, und das Team gibt jede einzelne selbst frei. Berichte, die früher den Montag verschluckten, sind jetzt oft vor der Mittagspause fertig.
       results:
-        title: "Ergebnisse"
+        title: "Was sich verändert hat"
       res-afternoon:
         title: "Nachmittag für die Anbindung"
       res-admin:
@@ -48,27 +48,27 @@ translations:
       res-teams:
         title: "Teams arbeiten mit dem KI-Assistenten"
       quote:
-        title: "Stimme aus dem Projekt"
+        title: "Im O-Ton"
       story-quote:
-        quote: "Wir haben unseren bestehenden Identitätsdienst an einem Nachmittag angebunden. OIDC macht den Unterschied."
+        quote: "Ich hatte mir dafür mehrere Tage freigehalten. Fertig waren wir an einem Nachmittag. Das ist eben OIDC: Man muss nichts erfinden, man muss es nur sauber einstellen."
         role: "Leiterin Plattformentwicklung"
   en-GB:
     status: published
     slug: brightwell-analytics
-    title: "Existing sign-in connected in one afternoon"
-    summary: "Brightwell Analytics uses its own identity service and the AI assistant with approval."
+    title: "Sign-in connected in a single afternoon"
+    summary: "Brightwell Analytics uses its own identity service and the AI assistant with approval. Twelve teams now work with it, and admin work has shrunk by 35 per cent."
     industry: "Data analytics, Manchester"
     texts:
       challenge:
-        title: "The challenge"
+        title: "Where it started"
         md: |
-          Brightwell already had one identity service for all its tools. A second sign-in system was out of the question.
+          Monday morning, stand-up in the analytics team. For every tool on the list, the team signs in through the same identity service, and that was how it should stay. A second sign-in system with passwords of its own was out of the question.
       approach:
-        title: "The approach"
+        title: "The turning point"
         md: |
-          The existing service was connected to {{product}} over OIDC. After a training day, twelve teams use the AI assistant for reports. They approve every change themselves.
+          The existing service was connected to {{product}} over OIDC in a single afternoon. A training day followed. Today twelve teams use the AI assistant for their reports: it proposes changes, and the team approves each one itself. Reports that used to swallow Monday are now often finished before lunch.
       results:
-        title: "Results"
+        title: "What changed"
       res-afternoon:
         title: "afternoon to connect"
       res-admin:
@@ -76,9 +76,9 @@ translations:
       res-teams:
         title: "teams work with the AI assistant"
       quote:
-        title: "In their words"
+        title: "In her own words"
       story-quote:
-        quote: "We connected our existing identity service in one afternoon. OIDC makes the difference."
+        quote: "I’d blocked out several days for it. We were done in an afternoon. That’s OIDC for you: you don’t have to invent anything, you just have to configure it properly."
         role: "Head of Platform Engineering"
   tr-TR:
     status: published

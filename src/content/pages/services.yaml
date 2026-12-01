@@ -18,53 +18,53 @@ translations:
   de-DE:
     status: published
     title: Dienstleistungen
-    summary: Von der Einführung bis zum Betrieb. Unser Team begleitet Sie auf dem Weg zu Ihrem SaaS-Produkt.
+    summary: Von der Einführung bis zum laufenden Betrieb. Unser Team begleitet Sie auf dem Weg zu Ihrem SaaS-Produkt, so weit Sie es wünschen.
     texts:
       list:
         title: "Unser Angebot"
       how:
         title: "So arbeiten wir zusammen"
-        text: "Vier Schritte vom ersten Gespräch bis zum laufenden Betrieb."
+        text: "Vier Schritte führen vom ersten Gespräch bis zum laufenden Betrieb."
       step-talk:
         title: "Kennenlernen"
-        text: "Wir verstehen Ihr Vorhaben, Ihre Daten und Ihre Ziele."
+        text: "Wir hören zu, bevor wir planen. Wir wollen Ihr Vorhaben, Ihre Daten und Ihre Ziele wirklich verstehen."
       step-plan:
         title: "Planen"
-        text: "Wir schlagen Architektur, Umfang und Ablauf vor. Mit festen Ergebnissen je Abschnitt."
+        text: "Wir schlagen Architektur, Umfang und Ablauf vor. Jeder Abschnitt endet mit einem festen, greifbaren Ergebnis."
       step-build:
         title: "Umsetzen"
-        text: "Wir bauen mit Ihrem Team. Jede Änderung kommt mit Tests."
+        text: "Wir bauen Seite an Seite mit Ihrem Team. Jede Änderung kommt mit Tests."
       step-run:
         title: "Betreiben"
-        text: "Wir übernehmen den Betrieb oder übergeben ihn geordnet an Ihr Team."
+        text: "Wir übernehmen den Betrieb selbst oder übergeben ihn geordnet an Ihr Team, wie ein Haus, bei dem jeder Schlüssel am richtigen Haken hängt."
       cta:
         title: "Ein Angebot für Ihr Vorhaben"
-        md: "Beschreiben Sie uns Ihr Projekt. Sie erhalten ein Angebot in Euro."
+        md: "Beschreiben Sie uns Ihr Projekt in ein paar Sätzen. Sie erhalten ein Angebot in Euro."
   en-GB:
     status: published
     title: Services
-    summary: From roll-out to operation. Our team supports you on the way to your SaaS product.
+    summary: From roll-out to day-to-day operation. Our team walks beside you on the way to your SaaS product, as far as you want us to.
     texts:
       list:
         title: "What we offer"
       how:
         title: "How we work together"
-        text: "Four steps from the first conversation to live operation."
+        text: "Four steps lead from the first conversation to live operation."
       step-talk:
-        title: "Get to know"
-        text: "We understand your plans, your data and your goals."
+        title: "Listen"
+        text: "We listen before we plan. We want to truly understand your project, your data and your goals."
       step-plan:
         title: "Plan"
-        text: "We propose architecture, scope and schedule, with fixed results for each stage."
+        text: "We propose the architecture, scope and schedule. Every stage ends with a fixed, tangible result."
       step-build:
         title: "Build"
-        text: "We build with your team. Every change comes with tests."
+        text: "We build side by side with your team. Every change comes with tests."
       step-run:
         title: "Run"
-        text: "We take over operation or hand it over to your team in an orderly way."
+        text: "We take over operation ourselves or hand it to your team in good order, like a house with every key on its proper hook."
       cta:
         title: "A quote for your project"
-        md: "Describe your project to us. You will receive a quote in euro."
+        md: "Describe your project to us in a few sentences. You will receive a quote in euro."
   tr-TR:
     status: published
     title: Hizmetler

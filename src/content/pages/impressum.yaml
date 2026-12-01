@@ -27,11 +27,11 @@ translations:
           Umsatzsteuer-Identifikationsnummer: DE123456789
       responsible:
         title: Vertreten durch
-        md: Geschäftsführung Erika Mustermann
+        md: "Geschäftsführung: Erika Mustermann"
   en-GB:
     status: published
     title: Legal notice
-    summary: Information on the provider of this website.
+    summary: Information about the provider of this website, as required by § 5 of the German Digitale-Dienste-Gesetz (DDG).
     texts:
       provider:
         title: Provider
@@ -40,14 +40,14 @@ translations:
 
           Telephone: +49 30 1234567. E-mail: info@example.com
       register:
-        title: Register and tax
+        title: Registration and VAT
         md: |
           Register court: Amtsgericht Musterstadt, HRB 123456
 
           VAT identification number: DE123456789
       responsible:
         title: Represented by
-        md: Managing director Erika Mustermann
+        md: "Managing director: Erika Mustermann"
   tr-TR:
     status: published
     title: Künye

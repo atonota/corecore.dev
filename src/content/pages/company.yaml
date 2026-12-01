@@ -50,34 +50,34 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Über uns
-    summary: Wir bauen ein offenes Fundament für SaaS-Produkte. Mit einem Team in drei Ländern und Code, den jeder lesen kann.
+    title: Wir bauen das Fundament, das uns selbst gefehlt hat
+    summary: Ein Team in drei Ländern, ein offenes Fundament für SaaS-Produkte und Code, den jeder lesen kann. Hier erzählen wir, wie es dazu kam.
     texts:
       story:
-        title: Wer wir sind
+        title: Wie alles begann
         md: |
-          Hinter {{product}} steht ein Team aus Entwicklung, Design und Betrieb. Wir haben selbst SaaS-Produkte gebaut und dabei immer wieder dieselben Grundlagen neu geschrieben: Mandanten, Anmeldung, Berechtigungen, Abrechnung.
+          Hinter {{product}} steht ein Team aus Entwicklung, Design und Betrieb. Wir alle haben schon SaaS-Produkte gebaut, und jedes Mal begann die Arbeit im Keller: Mandanten, Anmeldung, Berechtigungen, Abrechnung. Dieselben Mauern, immer wieder neu hochgezogen.
 
-          Mit {{product}} schreiben wir diese Grundlagen ein einziges Mal, offen und geprüft. Unsere erste eigene Anwendung ist {{app}}, eine Personalanwendung für Unternehmen in der Türkei und in Europa.
+          An einem Montag im März beschlossen wir, dieses Fundament ein einziges Mal zu gießen, offen und geprüft, für uns und für alle, die nach uns kommen. Das erste Haus darauf bauen wir selbst: {{app}}, eine Personalanwendung für Unternehmen in der Türkei und in Europa. Sie beginnt mit Urlaubsanträgen und ihrer Freigabe.
       approach:
         title: Wie wir arbeiten
-        text: Vier Grundsätze bestimmen unsere tägliche Arbeit.
+        text: Vier Grundsätze, die bei uns nicht an der Wand hängen, sondern jeden Tag gelten.
       approach-open:
         title: "Offen"
-        text: "Der Code steht unter der MIT-Lizenz. Entscheidungen und Anforderungen sind öffentlich nachlesbar."
+        text: "Der Code steht unter der MIT-Lizenz. Auch unsere Anforderungen und Entscheidungen liegen öffentlich aus, für alle zum Nachlesen."
       approach-tests:
         title: "Erst der Test"
-        text: "Jede neue Funktion beginnt mit einem Test, der zunächst fehlschlägt. Erst dann folgt der Code."
+        text: "Jede neue Funktion beginnt mit einem Test, der zunächst scheitert. Erst wenn feststeht, woran wir Erfolg messen, schreiben wir den Code."
       approach-languages:
         title: "Drei Sprachen"
-        text: "Deutsch, Englisch und Türkisch sind von Anfang an gleichwertig."
+        text: "Deutsch, Englisch und Türkisch sind von Anfang an gleichberechtigt. Keine Sprache muss sich hinten anstellen."
       approach-approval:
         title: "Menschen entscheiden"
-        text: "Die KI macht Vorschläge. Freigeben darf nur ein Mensch."
+        text: "Die KI darf vorschlagen, so viel sie will. Freigeben darf nur ein Mensch."
       numbers:
         title: Das Team in Zahlen
       num-people:
-        title: "Personen im Team"
+        title: "Menschen im Team"
       num-offices:
         title: "Standorte"
       num-languages:
@@ -86,81 +86,81 @@ translations:
         title: "öffentliche Repositories"
       team:
         title: Leitung
-        text: Die Menschen, die {{product}} verantworten.
+        text: Sechs Menschen, die für {{product}} geradestehen.
       team-ceo:
         title: "Geschäftsführerin"
-        text: "Verantwortet Strategie und Partnerschaften. Zuvor zehn Jahre im Aufbau von B2B-Software."
+        text: "Verantwortet Strategie und Partnerschaften. Hat zuvor zehn Jahre lang B2B-Software aufgebaut und weiß, wo Fundamente nachgeben."
       team-cto:
         title: "Technischer Leiter"
-        text: "Verantwortet Architektur und Plattform. Arbeitet seit vielen Jahren mit Frappe."
+        text: "Verantwortet Architektur und Plattform. Kennt Frappe seit vielen Jahren bis in die unterste Schicht."
       team-product:
         title: "Leiter Produkt"
-        text: "Übersetzt Kundenbedürfnisse in Anforderungen und Prioritäten."
+        text: "Hört Kundinnen und Kunden genau zu und übersetzt ihre Wünsche in Anforderungen und eine klare Reihenfolge."
       team-design:
         title: "Leiterin Design"
-        text: "Verantwortet Oberfläche, Barrierefreiheit und das Designsystem."
+        text: "Verantwortet Oberfläche, Barrierefreiheit und das Designsystem. Misst jeden Entwurf daran, ob ihn alle bedienen können."
       team-success:
         title: "Leiter Kundenerfolg"
-        text: "Begleitet Kunden von der Einführung bis zum Betrieb."
+        text: "Begleitet Kunden von der ersten Einführung bis in einen gelassenen Alltag."
       team-security:
         title: "Leiterin Informationssicherheit"
-        text: "Verantwortet Sicherheitsprozesse, Prüfungen und Notfallpläne."
+        text: "Verantwortet Sicherheitsprozesse, Prüfungen und Notfallpläne. Denkt an den Ernstfall, damit andere ruhig schlafen."
       offices:
         title: Standorte
-        text: Wir arbeiten verteilt und treffen uns an drei Orten.
+        text: Wir arbeiten verteilt und finden doch zusammen, an drei Orten mit jeweils eigenem Charakter.
       office-berlin:
         title: "Berlin"
-        text: "Hauptsitz. Vertrieb, Produkt und Kundenerfolg."
+        text: "Unser Hauptsitz. Hier arbeiten Vertrieb, Produkt und Kundenerfolg Tür an Tür."
       office-istanbul:
         title: "Istanbul"
-        text: "Entwicklung und Betrieb. Nähe zu unseren Kunden in der Türkei."
+        text: "Entwicklung und Betrieb, nah an unseren Kunden in der Türkei."
       office-london:
         title: "London"
-        text: "Partnerschaften und Kunden in Großbritannien und Irland."
+        text: "Unser Tor zu Partnern und Kunden in Großbritannien und Irland."
       milestones:
-        title: Meilensteine
+        title: Wegmarken
       ms-start:
-        title: "Projektstart"
-        text: "Das Team beginnt mit der Arbeit am gemeinsamen Fundament."
+        title: "Der erste Spatenstich"
+        text: "Das Team beginnt, das gemeinsame Fundament zu legen."
       ms-identity:
         title: "Identitätsabgleich fertig"
         text: "Ereignisse aus Keycloak werden mit Press und Frappe abgeglichen. Code und Tests sind fertig."
       ms-ai:
-        title: "Anbindung von KI-Anbietern fertig"
-        text: "KI-Anbieter werden per Formular angebunden. Der Schlüssel wird verschlüsselt gespeichert."
+        title: "Anbindung der KI-Anbieter fertig"
+        text: "Ein KI-Anbieter lässt sich über ein Formular anbinden. Sein Schlüssel wird verschlüsselt gespeichert."
       ms-languages:
         title: "Drei Sprachen für die Websites"
-        text: "Die Websites erscheinen zuerst auf Deutsch, dann auf Englisch und Türkisch."
+        text: "Die Websites sprechen zuerst Deutsch, danach Englisch und Türkisch."
       cta:
-        title: Arbeiten Sie mit uns
-        md: Wir suchen Menschen, die offene Software lieben. Sehen Sie sich unsere offenen Stellen an.
+        title: Bauen Sie mit
+        md: Am Fundament wird noch gebaut, und es gibt Platz für weitere Hände. Wenn Sie offene Software lieben, sehen Sie sich unsere offenen Stellen an.
         button: Offene Stellen ansehen
   en-GB:
     status: published
-    title: About us
-    summary: We build an open foundation for SaaS products. With a team in three countries and code that anyone can read.
+    title: We are building the foundation we always missed
+    summary: A team in three countries, an open foundation for SaaS products and code that anyone can read. This is how it came about.
     texts:
       story:
-        title: Who we are
+        title: How it all began
         md: |
-          Behind {{product}} is a team of engineers, designers and operators. We have built SaaS products ourselves and kept rewriting the same foundations: tenants, sign-in, permissions, billing.
+          Behind {{product}} is a team of engineers, designers and operators. Each of us had built SaaS products before, and every time the work began in the basement: tenants, sign-in, permissions, billing. The same walls, raised again and again.
 
-          With {{product}} we write these foundations once, openly and tested. Our first own application is {{app}}, an HR application for companies in Turkey and Europe.
+          One Monday in March we decided to pour that foundation once and for all, openly and tested, for ourselves and for everyone who comes after us. The first house on it we are building ourselves: {{app}}, an HR application for companies in Turkey and Europe. It starts with leave requests and their approval.
       approach:
         title: How we work
-        text: Four principles shape our daily work.
+        text: Four principles that do not hang on a wall but hold every day.
       approach-open:
         title: "Open"
-        text: "The code is released under the MIT licence. Decisions and requirements can be read in public."
+        text: "The code is released under the MIT licence. Our requirements and decisions are public too, for anyone to read."
       approach-tests:
         title: "Test first"
-        text: "Every new feature starts with a test that fails at first. The code follows."
+        text: "Every new feature starts with a test that fails. Only once we know how success will be measured do we write the code."
       approach-languages:
         title: "Three languages"
-        text: "German, English and Turkish are equal from the start."
+        text: "German, English and Turkish have stood on equal footing from the start. No language has to wait its turn."
       approach-approval:
         title: "People decide"
-        text: "The AI makes suggestions. Only a person may approve."
+        text: "The AI may suggest as much as it likes. Only a person may approve."
       numbers:
         title: The team in numbers
       num-people:
@@ -173,54 +173,54 @@ translations:
         title: "public repositories"
       team:
         title: Leadership
-        text: The people responsible for {{product}}.
+        text: Six people who answer for {{product}}.
       team-ceo:
         title: "Chief Executive Officer"
-        text: "Leads strategy and partnerships. Previously ten years building B2B software."
+        text: "Leads strategy and partnerships. Spent ten years building B2B software and knows where foundations give way."
       team-cto:
         title: "Chief Technology Officer"
-        text: "Leads architecture and the platform. Has worked with Frappe for many years."
+        text: "Leads architecture and the platform. Has known Frappe for many years, down to the lowest layer."
       team-product:
         title: "Head of Product"
-        text: "Turns customer needs into requirements and priorities."
+        text: "Listens closely to customers and turns their wishes into requirements and a clear order of work."
       team-design:
         title: "Head of Design"
-        text: "Leads the interface, accessibility and the design system."
+        text: "Leads the interface, accessibility and the design system. Judges every draft by whether everyone can use it."
       team-success:
         title: "Head of Customer Success"
-        text: "Supports customers from roll-out to daily operation."
+        text: "Supports customers from the first roll-out to a calm working day."
       team-security:
         title: "Head of Information Security"
-        text: "Leads security processes, audits and incident plans."
+        text: "Leads security processes, audits and incident plans. Thinks about the worst case so that others can sleep soundly."
       offices:
         title: Offices
-        text: We work remotely and meet in three places.
+        text: We work remotely and still come together in three places, each with a character of its own.
       office-berlin:
         title: "Berlin"
-        text: "Head office. Sales, product and customer success."
+        text: "Our head office. Sales, product and customer success work side by side here."
       office-istanbul:
         title: "Istanbul"
-        text: "Engineering and operations. Close to our customers in Turkey."
+        text: "Engineering and operations, close to our customers in Turkey."
       office-london:
         title: "London"
-        text: "Partnerships and customers in the UK and Ireland."
+        text: "Our door to partners and customers in the UK and Ireland."
       milestones:
         title: Milestones
       ms-start:
-        title: "Project start"
-        text: "The team starts work on the shared foundation."
+        title: "Breaking ground"
+        text: "The team begins to lay the shared foundation."
       ms-identity:
-        title: "Identity sync done"
+        title: "Identity sync complete"
         text: "Keycloak events are synchronised with Press and Frappe. Code and tests are done."
       ms-ai:
-        title: "AI provider connection done"
-        text: "AI providers are connected through a form. The key is stored encrypted."
+        title: "AI provider connection complete"
+        text: "An AI provider can be connected through a form. Its key is stored encrypted."
       ms-languages:
         title: "Three languages for the websites"
-        text: "The websites appear in German first, then in English and Turkish."
+        text: "The websites speak German first, then English and Turkish."
       cta:
-        title: Work with us
-        md: We are looking for people who love open software. Have a look at our open positions.
+        title: Build with us
+        md: Work on the foundation is still under way, and there is room for more hands. If you love open software, take a look at our open positions.
         button: View open positions
   tr-TR:
     status: published

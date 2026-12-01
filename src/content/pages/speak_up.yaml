@@ -23,70 +23,70 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Hinweisgebersystem
-    summary: Melden Sie Verstöße gegen Gesetze oder unsere Regeln. Vertraulich und auf Wunsch anonym.
+    title: "Hinweisgebersystem"
+    summary: "Wer einen Missstand bemerkt, soll ihn ohne Sorge ansprechen können. Hier melden Sie Verstöße gegen Gesetze oder unsere Regeln, vertraulich und auf Wunsch anonym."
     texts:
       process:
-        title: "So läuft eine Meldung ab"
+        title: "Der Weg Ihrer Meldung"
       su-report:
         title: "Hinweis abgeben"
-        text: "Sie beschreiben den Vorfall im Formular. Eine E-Mail-Adresse ist freiwillig."
+        text: "Sie schildern den Vorfall im Formular in Ihren eigenen Worten. Eine E-Mail-Adresse ist freiwillig."
       su-confirm:
         title: "Eingangsbestätigung"
-        text: "Innerhalb von sieben Tagen bestätigen wir den Eingang."
+        text: "Innerhalb von sieben Tagen bestätigen wir, dass Ihr Hinweis bei uns angekommen ist."
       su-review:
         title: "Prüfung"
-        text: "Eine unabhängige Stelle prüft den Hinweis und klärt den Sachverhalt."
+        text: "Eine unabhängige Stelle prüft Ihren Hinweis gründlich und klärt den Sachverhalt."
       su-feedback:
         title: "Rückmeldung"
-        text: "Spätestens nach drei Monaten erfahren Sie, welche Maßnahmen wir ergriffen haben."
+        text: "Spätestens nach drei Monaten erfahren Sie, welche Maßnahmen wir ergriffen haben oder planen."
       protection:
-        title: "Ihr Schutz"
+        title: "Wie wir Sie schützen"
       prot-anonymous:
         title: "Anonym möglich"
-        text: "Sie müssen Ihren Namen nicht nennen."
+        text: "Sie müssen Ihren Namen nicht nennen. Ihr Hinweis zählt auch ohne Absender."
       prot-retaliation:
         title: "Keine Nachteile"
-        text: "Wer in gutem Glauben meldet, hat keine Nachteile zu befürchten."
+        text: "Wer in gutem Glauben meldet, hat keine Nachteile zu befürchten. Darauf können Sie sich verlassen."
       prot-independent:
         title: "Unabhängige Prüfung"
-        text: "Hinweise prüft eine Stelle außerhalb der betroffenen Abteilung."
+        text: "Hinweise prüft eine Stelle außerhalb der betroffenen Abteilung. Niemand urteilt in eigener Sache."
       form:
         title: "Hinweis abgeben"
-        text: "Bitte nennen Sie nur Angaben, die für den Vorfall wichtig sind."
+        text: "Nehmen Sie sich Zeit. Bitte nennen Sie nur Angaben, die für den Vorfall wichtig sind."
   en-GB:
     status: published
-    title: Speak up
-    summary: Report breaches of the law or of our rules. Confidentially and, if you wish, anonymously.
+    title: "Speak up"
+    summary: "Anyone who notices wrongdoing should be able to raise it without fear. Here you can report breaches of the law or of our rules, confidentially and, if you wish, anonymously."
     texts:
       process:
-        title: "How a report is handled"
+        title: "The path of your report"
       su-report:
         title: "Submit a report"
-        text: "You describe the incident in the form. An e-mail address is optional."
+        text: "You describe the incident in the form, in your own words. An e-mail address is optional."
       su-confirm:
         title: "Acknowledgement"
-        text: "We confirm receipt within seven days."
+        text: "Within seven days we confirm that your report has reached us."
       su-review:
         title: "Review"
-        text: "An independent function reviews the report and establishes the facts."
+        text: "An independent function reviews your report thoroughly and establishes the facts."
       su-feedback:
         title: "Feedback"
-        text: "Within three months at the latest you learn which measures we have taken."
+        text: "Within three months at the latest you learn which measures we have taken or are planning."
       protection:
-        title: "Your protection"
+        title: "How we protect you"
       prot-anonymous:
         title: "Anonymous if you wish"
-        text: "You do not have to give your name."
+        text: "You do not have to give your name. Your report counts just as much without one."
       prot-retaliation:
         title: "No retaliation"
-        text: "Anyone who reports in good faith has nothing to fear."
+        text: "Anyone who reports in good faith has nothing to fear. You can rely on that."
       prot-independent:
         title: "Independent review"
-        text: "Reports are reviewed outside the department concerned."
+        text: "Reports are reviewed outside the department concerned. Nobody judges their own case."
       form:
         title: "Submit a report"
-        text: "Please only include details that matter for the incident."
+        text: "Take your time. Please include only the details that matter for the incident."
   tr-TR:
     status: published
     title: Etik bildirim

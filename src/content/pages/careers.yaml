@@ -24,76 +24,76 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Karriere
-    summary: Bauen Sie mit uns ein offenes Fundament für SaaS-Produkte. Remote, in Berlin, Istanbul oder London.
+    title: Arbeit, die man herzeigen kann
+    summary: Bei uns entsteht ein offenes Fundament für SaaS-Produkte, und jede Zeile, die Sie dazu beitragen, ist öffentlich. Arbeiten Sie remote oder in Berlin, Istanbul oder London.
     texts:
       list:
         title: "Offene Stellen"
       benefits:
-        title: "Was wir bieten"
+        title: "Was Sie bei uns erwartet"
       ben-remote:
         title: "Ortsunabhängig"
-        text: "Arbeiten Sie von zu Hause oder in einem unserer drei Büros."
+        text: "Arbeiten Sie im eigenen Arbeitszimmer, am Küchentisch oder in einem unserer drei Büros, ganz wie es Ihr Tag verlangt."
       ben-open:
         title: "Open Source im Alltag"
-        text: "Ihr Code ist öffentlich. Sie dürfen ihn in Ihrem Lebenslauf zeigen."
+        text: "Ihr Code ist öffentlich und trägt Ihren Namen. Zeigen Sie ihn im Lebenslauf, statt ihn nur zu beschreiben."
       ben-learning:
         title: "Lernbudget"
-        text: "1.500 € pro Jahr für Kurse, Bücher und Konferenzen."
+        text: "1.500 € pro Jahr für Kurse, Bücher und Konferenzen. Wohin das Geld fließt, bestimmt Ihre Neugier."
       ben-time:
         title: "Planbare Zeiten"
-        text: "Kernzeit von 10 bis 15 Uhr. Der Rest ist flexibel."
+        text: "Kernzeit von 10 bis 15 Uhr, damit Gespräche einen festen Platz haben. Den Rest des Tages ordnen Sie selbst."
       process:
         title: "So läuft die Bewerbung"
-        text: "Vier Schritte, meist in drei Wochen abgeschlossen."
+        text: "Vier Schritte, meist in drei Wochen abgeschlossen. Bei jedem Schritt wissen Sie, woran Sie sind."
       proc-apply:
         title: "Bewerbung"
-        text: "Ein paar Zeilen über Sie genügen. Ein Lebenslauf ist kein Muss."
+        text: "Ein paar ehrliche Zeilen über Sie genügen. Ein Lebenslauf ist willkommen, aber kein Muss."
       proc-call:
         title: "Kennenlernen"
-        text: "Ein Gespräch von 30 Minuten mit der Teamleitung."
+        text: "Ein Gespräch von 30 Minuten mit der Teamleitung. Sie dürfen uns mindestens so viel fragen wie wir Sie."
       proc-task:
         title: "Praxisaufgabe"
-        text: "Eine kleine bezahlte Aufgabe aus unserem Alltag."
+        text: "Eine kleine, bezahlte Aufgabe aus unserem echten Alltag statt eines ausgedachten Rätsels."
       proc-offer:
         title: "Angebot"
-        text: "Wir melden uns innerhalb einer Woche mit einer Entscheidung."
+        text: "Innerhalb einer Woche hören Sie von uns, mit einer klaren Entscheidung und auf Wunsch mit ihrer Begründung."
   en-GB:
     status: published
-    title: Careers
-    summary: Build an open foundation for SaaS products with us. Remote, in Berlin, Istanbul or London.
+    title: Work you can show the world
+    summary: We are building an open foundation for SaaS products, and every line you contribute to it is public. Work remotely or in Berlin, Istanbul or London.
     texts:
       list:
         title: "Open positions"
       benefits:
-        title: "What we offer"
+        title: "What awaits you"
       ben-remote:
         title: "Work from anywhere"
-        text: "Work from home or in one of our three offices."
+        text: "Work from your study, the kitchen table or one of our three offices, whatever your day calls for."
       ben-open:
         title: "Open source every day"
-        text: "Your code is public. You may show it in your CV."
+        text: "Your code is public and bears your name. Show it in your CV instead of merely describing it."
       ben-learning:
         title: "Learning budget"
-        text: "€1,500 per year for courses, books and conferences."
+        text: "€1,500 per year for courses, books and conferences. Your curiosity decides where the money goes."
       ben-time:
         title: "Predictable hours"
-        text: "Core hours from 10:00 to 15:00. The rest is flexible."
+        text: "Core hours from 10:00 to 15:00, so that conversations have a fixed place. The rest of the day is yours to arrange."
       process:
-        title: "How the application works"
-        text: "Four steps, usually finished within three weeks."
+        title: "How applying works"
+        text: "Four steps, usually finished within three weeks. At every stage you know where you stand."
       proc-apply:
         title: "Application"
-        text: "A few lines about you are enough. A CV is not required."
+        text: "A few honest lines about yourself are enough. A CV is welcome but not required."
       proc-call:
         title: "First conversation"
-        text: "A 30-minute conversation with the team lead."
+        text: "A 30-minute conversation with the team lead. You may ask us at least as much as we ask you."
       proc-task:
         title: "Practical task"
-        text: "A small paid task from our daily work."
+        text: "A small, paid task from our real working day rather than an invented puzzle."
       proc-offer:
         title: "Offer"
-        text: "We come back with a decision within one week."
+        text: "Within one week you will hear from us, with a clear decision and, if you wish, the reasons behind it."
   tr-TR:
     status: published
     title: Kariyer

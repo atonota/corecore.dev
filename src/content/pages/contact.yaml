@@ -32,38 +32,38 @@ translations:
   de-DE:
     status: published
     title: Kontakt
-    summary: Vertrieb, Vorführung, Partnerschaft, Lieferanten, Presse oder eine allgemeine Frage. Wählen Sie Ihr Anliegen, wir melden uns.
+    summary: "Jede Zusammenarbeit beginnt mit einer ersten Nachricht. Ob Vertrieb, Vorführung, Partnerschaft, Lieferanten, Presse oder eine allgemeine Frage: Wählen Sie Ihr Anliegen, und wir melden uns bei Ihnen."
     texts:
       form:
         title: Schreiben Sie uns
-        text: Felder mit dem Hinweis Pflichtfeld müssen ausgefüllt werden. Weitere Felder erscheinen je nach Anliegen.
+        text: "Felder mit dem Hinweis „Pflichtfeld“ müssen ausgefüllt sein. Je nach Anliegen kommen passende Felder hinzu, damit Ihre Nachricht gleich vollständig bei uns ankommt."
       intents:
         title: Wobei können wir helfen?
-        text: So bearbeiten wir die einzelnen Anliegen.
+        text: "So gehen wir mit den einzelnen Anliegen um."
       intent-sales:
         title: "Vertrieb"
-        text: "Fragen zu Tarifen, Angeboten und Verträgen. Antwort innerhalb eines Werktags."
+        text: "Fragen zu Tarifen, Angeboten und Verträgen. Eine Antwort erhalten Sie innerhalb eines Werktags."
       intent-demo:
         title: "Vorführung"
-        text: "Eine Vorführung von 45 Minuten mit Ihrem Anwendungsfall. Termine von Montag bis Freitag."
+        text: "Eine Vorführung von 45 Minuten, zugeschnitten auf Ihren Anwendungsfall. Termine gibt es von Montag bis Freitag."
       intent-partnership:
         title: "Partnerschaft"
-        text: "Vertrieb, Implementierung oder Technologie. Wir stellen Ihnen das Partnerprogramm vor."
+        text: "Ob Vertrieb, Implementierung oder Technologie: Wir stellen Ihnen das Partnerprogramm vor."
       intent-supplier:
         title: "Lieferanten"
-        text: "Angebote für Leistungen und Produkte. Wir prüfen sie nach unserem Lieferantenprozess."
+        text: "Angebote für Leistungen und Produkte. Wir prüfen sie sorgfältig nach unserem Lieferantenprozess."
       intent-media:
         title: "Presse und Medien"
         text: "Interviews, Hintergrundgespräche und Bildmaterial für Redaktionen."
       intent-general:
         title: "Allgemeine Frage"
-        text: "Alles andere. Wir leiten Ihre Nachricht an die richtige Stelle weiter."
+        text: "Alles, was sonst nirgends hineinpasst. Wir leiten Ihre Nachricht an die richtige Stelle weiter."
       channels:
         title: Weitere Wege zu uns
-        text: Für Support und Sicherheit gibt es eigene Kanäle.
+        text: "Support und Sicherheit haben eigene Kanäle. So landet nichts im falschen Postfach."
       channel-support:
         title: "Support"
-        text: "Hilfe bei der Nutzung und Fehlermeldungen."
+        text: "Hilfe bei der Nutzung und bei Fehlermeldungen."
       channel-security:
         title: "Trust Center"
         text: "Sicherheitslücken vertraulich melden."
@@ -74,45 +74,45 @@ translations:
         title: Kontaktdaten
       office-berlin:
         title: "Hauptsitz"
-        text: "Erreichbar von Montag bis Freitag, 9 bis 17 Uhr."
+        text: "Erreichbar montags bis freitags von 9 bis 17 Uhr."
   en-GB:
     status: published
     title: Contact us
-    summary: Sales, a demonstration, partnership, suppliers, press or a general question. Choose your topic and we will get back to you.
+    summary: "Every collaboration begins with a first message. Whether it is sales, a demonstration, partnership, a supplier enquiry, press or a general question: choose your topic and we will get back to you."
     texts:
       form:
         title: Write to us
-        text: Fields marked required must be filled in. More fields appear depending on your topic.
+        text: "Fields marked “required” must be filled in. Depending on your topic, further fields appear so that your message reaches us complete."
       intents:
         title: How can we help?
-        text: This is how we handle each topic.
+        text: "This is how we handle each topic."
       intent-sales:
         title: "Sales"
-        text: "Questions about plans, quotes and contracts. Reply within one working day."
+        text: "Questions about plans, quotes and contracts. You will receive a reply within one working day."
       intent-demo:
         title: "Demonstration"
-        text: "A 45-minute demonstration with your use case. Slots from Monday to Friday."
+        text: "A 45-minute demonstration tailored to your use case. Slots are available from Monday to Friday."
       intent-partnership:
         title: "Partnership"
-        text: "Reselling, implementation or technology. We introduce the partner programme."
+        text: "Whether reselling, implementation or technology: we will introduce you to the partner programme."
       intent-supplier:
         title: "Suppliers"
-        text: "Offers for services and products. We review them through our supplier process."
+        text: "Offers for services and products. We review them carefully through our supplier process."
       intent-media:
         title: "Press and media"
-        text: "Interviews, background briefings and images for editors."
+        text: "Interviews, background briefings and images for editorial teams."
       intent-general:
         title: "General question"
-        text: "Everything else. We pass your message to the right person."
+        text: "Anything that fits nowhere else. We pass your message on to the right person."
       channels:
         title: Other ways to reach us
-        text: Support and security have their own channels.
+        text: "Support and security have channels of their own, so nothing lands in the wrong inbox."
       channel-support:
         title: "Support"
-        text: "Help with using the product and bug reports."
+        text: "Help with using the product and with bug reports."
       channel-security:
         title: "Trust centre"
-        text: "Report vulnerabilities privately."
+        text: "Report vulnerabilities in confidence."
       channel-github:
         title: "GitHub"
         text: "Ask technical questions in public issues."

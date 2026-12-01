@@ -20,17 +20,17 @@ translations:
     status: published
     slug: lizenzen
     title: "Lizenzen"
-    summary: "Der Code von {{product}} steht unter der MIT-Lizenz. Die eingesetzten Projekte haben eigene Lizenzen."
+    summary: "Der Code von {{product}} steht unter der MIT-Lizenz. Die Projekte, auf denen er aufbaut, bringen eigene Lizenzen mit, und nicht alle stellen dieselben Bedingungen."
     body: |
       ## Was erlaubt die MIT-Lizenz?
 
-      MIT ist eine kurze, freie Open-Source-Lizenz. Sie dürfen den Code kostenlos nutzen, ändern, weitergeben und verkaufen.
+      MIT ist eine kurze, freie Open-Source-Lizenz, die sich in einer Kaffeepause lesen lässt. Sie dürfen den Code kostenlos nutzen, ändern, weitergeben und verkaufen.
 
       Zwei Bedingungen gelten: Der Copyright-Hinweis und der Lizenztext gehören zum Code. Der Code wird ohne Gewähr bereitgestellt.
 
       ## Was bedeuten GPL-3.0 und AGPL-3.0?
 
-      Beide Lizenzen verlangen, dass der Quellcode weitergegeben wird. Wer den Code verteilt, gibt auch den Quellcode unter derselben Lizenz weiter. AGPL-3.0 verlangt das auch für Software, die über ein Netzwerk angeboten wird.
+      Beide Lizenzen verlangen, dass der Quellcode weitergegeben wird. Wer den Code verteilt, gibt auch den Quellcode unter derselben Lizenz weiter. Die Freiheit reist also mit. AGPL-3.0 verlangt das auch für Software, die über ein Netzwerk angeboten wird.
 
       Diese Zusammenfassung ist keine Rechtsberatung. Maßgeblich ist der vollständige Lizenztext.
     texts:
@@ -38,16 +38,16 @@ translations:
         title: "Projekte und ihre Lizenzen"
       frappe:
         title: "Frappe"
-        text: "Das Framework, auf dem das Backend aufbaut."
+        text: "Das Framework, auf dem das Backend ruht."
       erpnext:
         title: "ERPNext"
         text: "Die Geschäftsanwendung auf den Mandanten-Sites."
       hrms:
         title: "Frappe HRMS"
-        text: "Grundlage von {{app}}."
+        text: "Das Fundament, auf dem {{app}} steht."
       hrms-tr:
         title: "{{app}}"
-        text: "Die erste Anwendung auf Basis von Frappe HRMS."
+        text: "Die erste Anwendung, gebaut auf Frappe HRMS."
       press:
         title: "Press"
         text: "Verwaltet Mandanten-Sites, Tarife und Rechnungen."
@@ -56,7 +56,7 @@ translations:
         text: "Die Identitätsschicht von {{idp}}."
       outfit:
         title: "Schrift Outfit"
-        text: "Die Schrift dieser Website."
+        text: "Die Schrift, in der Sie gerade lesen."
       jetbrains:
         title: "Schrift JetBrains Mono"
         text: "Die Schrift für Codebeispiele."
@@ -64,17 +64,17 @@ translations:
     status: published
     slug: licences
     title: "Licences"
-    summary: "The {{product}} code is released under the MIT licence. The projects we use have their own licences."
+    summary: "The {{product}} code is released under the MIT licence. The projects it builds on bring licences of their own, and not all of them set the same conditions."
     body: |
       ## What does the MIT licence allow?
 
-      MIT is a short, permissive open-source licence. You may use, change, share and sell the code free of charge.
+      MIT is a short, permissive open-source licence that you can read over a cup of coffee. You may use, change, share and sell the code free of charge.
 
       Two conditions apply: the copyright notice and the licence text stay with the code. The code is provided without warranty.
 
       ## What do GPL-3.0 and AGPL-3.0 mean?
 
-      Both licences require the source code to be shared. Whoever distributes the code also shares the source code under the same licence. AGPL-3.0 requires this for software offered over a network too.
+      Both licences require the source code to be shared. Whoever distributes the code also shares the source code under the same licence. The freedom, in other words, travels with it. AGPL-3.0 requires this for software offered over a network too.
 
       This summary is not legal advice. The full licence text applies.
     texts:
@@ -82,13 +82,13 @@ translations:
         title: "Projects and their licences"
       frappe:
         title: "Frappe"
-        text: "The framework the back end is built on."
+        text: "The framework on which the back end rests."
       erpnext:
         title: "ERPNext"
         text: "The business application on the tenant sites."
       hrms:
         title: "Frappe HRMS"
-        text: "The basis of {{app}}."
+        text: "The foundation on which {{app}} stands."
       hrms-tr:
         title: "{{app}}"
         text: "The first application, built on Frappe HRMS."
@@ -100,7 +100,7 @@ translations:
         text: "The identity layer of {{idp}}."
       outfit:
         title: "Outfit typeface"
-        text: "The typeface of this website."
+        text: "The typeface you are reading right now."
       jetbrains:
         title: "JetBrains Mono typeface"
         text: "The typeface for code examples."

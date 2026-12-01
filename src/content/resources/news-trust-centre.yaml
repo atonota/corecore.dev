@@ -10,21 +10,21 @@ translations:
   de-DE:
     status: published
     slug: trust-center-online
-    title: "Trust Center ist online"
-    summary: "Sicherheitsgrundsätze, Meldewege und Dokumente zum Datenschutz stehen jetzt an einer Stelle."
+    title: "Das Trust Center ist online"
+    summary: "Wer Antworten zu Sicherheit und Datenschutz sucht, findet sie jetzt an einem Ort: Grundsätze, Meldewege und Dokumente."
     body: |
-      Ab heute bündelt das Trust Center alle Informationen zu Sicherheit und Datenschutz. Dazu gehören der Auftragsverarbeitungsvertrag und die Liste der Unterauftragsverarbeiter.
+      Bisher lagen die Antworten zu Sicherheit und Datenschutz hinter mehreren Türen. Ab heute genügt eine: Das Trust Center bündelt alle Informationen an einer Stelle, vom Auftragsverarbeitungsvertrag bis zur Liste der Unterauftragsverarbeiter.
 
-      Sicherheitslücken melden Sie weiterhin vertraulich über GitHub.
+      Eines bleibt, wie es war: Sicherheitslücken melden Sie weiterhin vertraulich über GitHub.
   en-GB:
     status: published
     slug: trust-centre-online
     title: "The trust centre is online"
-    summary: "Security principles, reporting paths and data protection documents are now in one place."
+    summary: "Anyone looking for answers on security and data protection now finds them in one place: principles, reporting paths and documents."
     body: |
-      From today the trust centre brings together all information on security and data protection. This includes the data processing agreement and the list of sub-processors.
+      Until now, the answers on security and data protection lay behind several doors. From today, one is enough: the trust centre brings all the information together in one place, from the data processing agreement to the list of sub-processors.
 
-      You still report vulnerabilities privately through GitHub.
+      One thing stays as it was: you still report vulnerabilities privately through GitHub.
   tr-TR:
     status: published
     slug: guven-merkezi-yayinda

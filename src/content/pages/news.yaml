@@ -9,24 +9,24 @@ translations:
   de-DE:
     status: published
     title: Neuigkeiten
-    summary: Neuigkeiten aus Produkt, Projekt und Team.
+    summary: "Was sich bewegt: Meldungen aus Produkt, Projekt und Team."
     texts:
       list:
         title: "Alle Neuigkeiten"
       press:
         title: "Für die Presse"
-        md: "Sie schreiben über {{product}}? Wir stehen für Gespräche und Hintergründe bereit."
-        button: "Presseanfrage stellen"
+        md: "Sie schreiben über {{product}}? Wir nehmen uns Zeit für Gespräche, liefern Hintergründe und erklären die Architektur so oft, bis sie sitzt."
+        button: "Presseanfrage senden"
   en-GB:
     status: published
     title: News
-    summary: News from the product, the project and the team.
+    summary: "What is moving: news from the product, the project and the team."
     texts:
       list:
         title: "All news"
       press:
         title: "For the press"
-        md: "Are you writing about {{product}}? We are available for interviews and background briefings."
+        md: "Writing about {{product}}? We make time for interviews, provide background and will explain the architecture as often as it takes."
         button: "Send a press enquiry"
   tr-TR:
     status: published

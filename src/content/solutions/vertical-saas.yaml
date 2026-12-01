@@ -10,41 +10,41 @@ translations:
   de-DE:
     status: published
     slug: branchen-saas-bauen
-    title: Eine Branchen-SaaS-Anwendung bauen
-    summary: Sie wollen eine Fachanwendung an viele Unternehmen verkaufen. {{product}} liefert Mandanten, Anmeldung, Berechtigungen und das Panel.
+    title: Ihre Branchen-SaaS-Anwendung bauen
+    summary: "Sie wollen eine Fachanwendung an viele Unternehmen verkaufen. {{product}} liefert Mandanten, Anmeldung, Berechtigungen und das Panel, damit Sie Ihre Kraft in das stecken, was nur Sie bauen können."
     blocks:
       audience:
         md: |
-          Diese Lösung richtet sich an Teams, die eine Fachanwendung als Dienst anbieten wollen. Ein Beispiel ist eine Personalanwendung für viele Firmen.
+          Diese Lösung richtet sich an Teams, die eine Fachanwendung als Dienst anbieten wollen, etwa eine Personalanwendung für viele Firmen.
 
-          Jede solche Anwendung braucht Mandanten, Anmeldung, Berechtigungen, Tarife und eine Oberfläche. Diese Teile sind schwer und haben mit der eigentlichen Fachlogik wenig zu tun.
+          Die Idee ist schnell skizziert. Dann beginnt die Arbeit, die niemand ans Whiteboard gezeichnet hat: Mandanten, Anmeldung, Berechtigungen, Tarife und eine Oberfläche. Diese Teile sind schwer, und mit Ihrer eigentlichen Fachlogik haben sie wenig zu tun. Oft kosten sie mehr Mühe als die Idee selbst.
       approach:
         md: |
-          1. Sie schreiben Ihre Fachlogik als Frappe-App.
+          1. Sie schreiben Ihre Fachlogik als Frappe-App. Dort steckt Ihr eigentliches Wissen.
           2. platform_core bringt Identität, Berechtigungen und Menüdaten auf jede Mandanten-Site.
-          3. Das Headless Panel baut Listen und Formulare aus Ihren DocType-Definitionen.
+          3. Das Headless Panel baut Listen und Formulare aus Ihren DocType-Definitionen, und Sie müssen nicht jede Maske von Hand entwerfen.
           4. Press legt für jeden Mandanten eine eigene Site an.
 
-          {{app}} ist die erste Anwendung auf diesem Weg. Ihr erster Ausschnitt sind Urlaubsanträge mit Freigabe. {{app}} ist in Entwicklung.
+          {{app}} ist die erste Anwendung, die diesen Weg geht. Ihr erster Ausschnitt sind Urlaubsanträge mit Freigabe. {{app}} ist in Entwicklung.
   en-GB:
     status: published
     slug: build-a-vertical-saas-app
-    title: Build a vertical SaaS app
-    summary: You want to sell one business application to many companies. {{product}} provides tenants, sign-in, permissions and the panel.
+    title: Build your vertical SaaS app
+    summary: "You want to sell one business application to many companies. {{product}} provides tenants, sign-in, permissions and the panel, so you can put your energy into the part only you can build."
     blocks:
       audience:
         md: |
-          This solution is for teams that want to offer a business application as a service. One example is an HR application for many companies.
+          This solution is for teams that want to offer a business application as a service, such as an HR application for many companies.
 
-          Every such application needs tenants, sign-in, permissions, plans and an interface. These parts are hard to build and have little to do with the business logic itself.
+          The idea is quickly sketched. Then comes the work nobody drew on the whiteboard: tenants, sign-in, permissions, plans and an interface. These parts are hard to build, and they have little to do with your actual business logic. They often take more effort than the idea itself.
       approach:
         md: |
-          1. You write your business logic as a Frappe app.
+          1. You write your business logic as a Frappe app. That is where your real expertise lives.
           2. platform_core brings identity, permissions and menu data to every tenant site.
-          3. The headless panel builds lists and forms from your DocType definitions.
+          3. The headless panel builds lists and forms from your DocType definitions, so you do not have to build every form by hand.
           4. Press creates a separate site for each tenant.
 
-          {{app}} is the first application built this way. Its first slice is leave requests with approval. {{app}} is in development.
+          {{app}} is the first application to take this path. Its first slice is leave requests with approval. {{app}} is in development.
   tr-TR:
     status: published
     slug: dikey-saas-uygulamasi-kurun

@@ -21,27 +21,27 @@ translations:
     status: published
     slug: fahrplan
     title: "Fahrplan: Phasen P0 bis P7"
-    summary: "Das Projekt hat acht Phasen. Ihre Reihenfolge ergibt sich nur aus den Abhängigkeiten. Es gibt keine Termine."
+    summary: "Das Projekt hat acht Phasen und keinen einzigen Termin. Die Reihenfolge ergibt sich allein aus den Abhängigkeiten, so wie beim Hausbau das Dach erst kommt, wenn die Mauern stehen."
     texts:
       how:
         title: "So lesen Sie den Fahrplan"
-        md: "Eine Phase beginnt, wenn die Phasen fertig sind, von denen sie abhängt. Phasen auf derselben Stufe warten nicht aufeinander. Die Nummer einer Phase ist keine Reihenfolge."
+        md: "Eine Phase beginnt, sobald alle Phasen fertig sind, von denen sie abhängt. Phasen auf derselben Stufe warten nicht aufeinander, sie können Seite an Seite laufen. Die Nummer einer Phase ist ein Name, kein Platz in einer Warteschlange: P6 kann beginnen, bevor P5 beginnt."
       phases:
         title: "Phasen nach Abhängigkeit"
       P0:
         title: "Infrastruktur"
         points:
           - "Das Team richtet die Server bei Hetzner ein."
-          - "Die Steuerung mit Press und die Auslieferung werden vorbereitet."
+          - "Die Steuerung mit Press und die Auslieferungsstrecke werden vorbereitet."
           - "Vier Umgebungen entstehen: alpha, beta, rc und production."
-          - "Sicherungen, Überwachung und Netzwerksicherheit kommen in dieser Phase."
+          - "Auch Sicherungen, Überwachung und Netzwerksicherheit gehören in diese Phase."
       P1:
         title: "Plattformkern"
         points:
           - "Die App platform_core wird eingerichtet."
-          - "Einmalanmeldung funktioniert auf den Mandanten-Sites."
-          - "Berechtigungslogik und Panel aus Metadaten kommen hinzu."
-          - "Hilfe und Designsystem gehören ebenfalls in diese Phase."
+          - "Die Einmalanmeldung funktioniert auf den Mandanten-Sites."
+          - "Berechtigungslogik und das Panel aus Metadaten kommen hinzu."
+          - "Auch Hilfe und Designsystem gehören in diese Phase."
       P2:
         title: "Kaufmännische Schicht"
         points:
@@ -54,38 +54,38 @@ translations:
         points:
           - "Agentendienst und Modell-Gateway werden eingerichtet."
           - "Jede schreibende Aktion zeigt zuerst eine Vorschau."
-          - "Erst nach der Freigabe läuft eine Aktion. Jede Aktion wird protokolliert."
+          - "Eine Aktion läuft erst nach der Freigabe, und jede Aktion wird protokolliert."
       P4:
         title: "Erste Anwendung: {{app}}"
         points:
-          - "Der Anwendungsrahmen wird zum ersten Mal mit {{app}} genutzt."
+          - "Mit {{app}} kommt der Anwendungsrahmen zum ersten Mal zum Einsatz."
           - "{{app}} ist eine Personalanwendung auf Basis von Frappe HRMS."
           - "Der erste Ausschnitt sind Urlaubsanträge mit Freigabe."
       P6:
         title: "Betriebsebene"
         points:
           - "CRM und Helpdesk für das Support-Team werden eingerichtet."
-          - "Betreiberansichten, doppelte Freigabe und Prüfprotokoll kommen hinzu."
-          - "Das Betreiberpanel folgt in dieser Phase nach dem MVP."
+          - "Betreiberansichten, doppelte Freigabe und ein Prüfprotokoll kommen hinzu."
+          - "Das Betreiberpanel folgt in dieser Phase, nach dem MVP."
       P5:
         title: "CRM und Webshop"
         points:
           - "CRM und Webshop gehen live."
-          - "Beide Anwendungen durchlaufen dieselbe Prüfliste wie {{app}}."
+          - "Beide durchlaufen dieselbe Prüfliste wie zuvor {{app}}."
       P7:
         title: "Produkt {{idp}}"
         points:
           - "{{idp}} geht als eigenständiges Anmeldeprodukt live."
-          - "Auch andere Anwendungen können die Anmeldung von dort beziehen."
+          - "Dann können auch andere Anwendungen ihre Anmeldung von dort beziehen."
   en-GB:
     status: published
     slug: roadmap
     title: "Roadmap: phases P0 to P7"
-    summary: "The project has eight phases. Only their dependencies decide the order. There are no dates."
+    summary: "The project has eight phases and not a single date. Only their dependencies decide the order, just as a house gets its roof once the walls are standing."
     texts:
       how:
         title: "How to read the roadmap"
-        md: "A phase starts when the phases it depends on are finished. Phases on the same level do not wait for each other. A phase number is not an order."
+        md: "A phase starts as soon as every phase it depends on is finished. Phases on the same level do not wait for each other and can run side by side. A phase number is a name, not a place in a queue: P6 can start before P5 does."
       phases:
         title: "Phases by dependency"
       P0:
@@ -94,14 +94,14 @@ translations:
           - "The team sets up the servers at Hetzner."
           - "The Press control plane and the delivery pipeline are prepared."
           - "Four environments are created: alpha, beta, rc and production."
-          - "Backups, monitoring and network security come in this phase."
+          - "Backups, monitoring and network security belong to this phase too."
       P1:
         title: "Platform core"
         points:
           - "The platform_core app is set up."
           - "Single sign-in works on the tenant sites."
           - "The permission engine and the metadata-driven panel arrive."
-          - "Help and the design system are also part of this phase."
+          - "Help and the design system are part of this phase too."
       P2:
         title: "Commercial layer"
         points:
@@ -114,11 +114,11 @@ translations:
         points:
           - "The agent service and the model gateway are set up."
           - "Every write action shows a preview first."
-          - "An action runs only after approval. Every action is logged."
+          - "An action runs only after approval, and every action is logged."
       P4:
         title: "First application: {{app}}"
         points:
-          - "The application framework is used for the first time with {{app}}."
+          - "With {{app}}, the application framework is put to work for the first time."
           - "{{app}} is an HR application built on Frappe HRMS."
           - "The first slice is leave requests with approval."
       P6:
@@ -131,12 +131,12 @@ translations:
         title: "CRM and Webshop"
         points:
           - "CRM and Webshop go live."
-          - "Both applications go through the same checklist as {{app}}."
+          - "Both go through the same checklist that {{app}} went through before them."
       P7:
         title: "{{idp}} product"
         points:
           - "{{idp}} goes live as a stand-alone sign-in product."
-          - "Other applications can take their sign-in from it too."
+          - "Other applications can then take their sign-in from it too."
   tr-TR:
     status: published
     slug: yol-haritasi

@@ -9,23 +9,23 @@ translations:
     status: published
     slug: betrieb-und-wartung
     title: "Betrieb und Wartung"
-    summary: "Wir betreiben Ihre Plattform, spielen Updates ein und reagieren auf Störungen. Mit klaren Zusagen."
+    summary: "Wir betreiben Ihre Plattform, spielen Updates ein und reagieren auf Störungen. Mit Zusagen, die schwarz auf weiß stehen."
     body: |
       ## Was wir übernehmen
 
       - Updates für Frappe, ERPNext und {{product}} nach festem Kalender.
       - Überwachung, Sicherungen und Wiederherstellungstests.
-      - Bearbeitung von Sicherheitsmeldungen.
-      - Monatlicher Bericht über Verfügbarkeit und Vorfälle.
+      - Die Bearbeitung von Sicherheitsmeldungen.
+      - Ein monatlicher Bericht über Verfügbarkeit und Vorfälle.
 
       ## Zusagen
 
-      99,9 % Verfügbarkeit pro Monat und Reaktion auf kritische Störungen innerhalb einer Stunde.
+      99,9 % Verfügbarkeit pro Monat. Auf kritische Störungen reagieren wir innerhalb einer Stunde.
   en-GB:
     status: published
     slug: managed-operations
     title: "Managed operations"
-    summary: "We run your platform, apply updates and respond to incidents. With clear commitments."
+    summary: "We run your platform, apply updates and respond to incidents, with commitments set down in black and white."
     body: |
       ## What we take on
 
@@ -36,7 +36,7 @@ translations:
 
       ## Commitments
 
-      99.9% availability per month and a response to critical incidents within one hour.
+      99.9% availability per month. Critical incidents receive a response within one hour.
   tr-TR:
     status: published
     slug: isletim-ve-bakim

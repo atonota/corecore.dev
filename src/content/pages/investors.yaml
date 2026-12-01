@@ -16,12 +16,12 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Investor Relations
-    summary: Kennzahlen, Strategie und Kontakt für Investorinnen und Investoren.
+    title: "Investor Relations"
+    summary: "Unsere These ist einfach: Ein Fundament, das jede neue Anwendung mitnutzt, trägt weiter als viele Einzellösungen. Hier finden Sie Kennzahlen, Strategie und den direkten Draht zu uns."
     texts:
       highlights:
-        title: "Kennzahlen"
-        text: "Stand Ende des letzten Geschäftsjahres."
+        title: "Kennzahlen auf einen Blick"
+        text: "Stand zum Ende des letzten Geschäftsjahres."
       inv-arr:
         title: "jährlich wiederkehrender Umsatz"
       inv-growth:
@@ -31,22 +31,22 @@ translations:
       inv-customers:
         title: "Mandanten auf der Plattform"
       story:
-        title: Strategie
+        title: "Wie wir wachsen"
         md: |
-          Wir wachsen mit Fachanwendungen auf einem gemeinsamen Fundament. Jede neue Anwendung nutzt Mandanten, Anmeldung und Abrechnung, die es schon gibt.
+          Viele SaaS-Anbieter bauen für jedes Produkt dieselben Grundmauern neu: Mandanten, Anmeldung, Abrechnung. Wir gießen dieses Fundament ein einziges Mal und stellen jede Fachanwendung darauf. Was schon steht, nutzt die nächste Anwendung einfach mit.
 
-          Unsere Schwerpunkte sind Deutschland, die Türkei und Großbritannien. Der Code bleibt Open Source unter der MIT-Lizenz.
+          Eine Netto-Umsatzbindung von 112 Prozent zeigt, dass bestehende Mandanten mit uns wachsen. Unsere Schwerpunkte sind Deutschland, die Türkei und Großbritannien. Der Code bleibt Open Source unter der MIT-Lizenz.
       contact:
-        title: "Kontakt für Investoren"
-        md: "Schreiben Sie uns über das Kontaktformular. Wir antworten innerhalb von zwei Werktagen."
+        title: "Sprechen Sie mit uns"
+        md: "Ihre Fragen beantworten wir gern persönlich. Schreiben Sie uns über das Kontaktformular. Innerhalb von zwei Werktagen erhalten Sie eine Antwort."
         button: "Kontakt aufnehmen"
   en-GB:
     status: published
-    title: Investor relations
-    summary: Key figures, strategy and contact for investors.
+    title: "Investor relations"
+    summary: "Our thesis is simple: one foundation that every new application shares carries further than a string of separate solutions. Here you will find key figures, our strategy and a direct line to us."
     texts:
       highlights:
-        title: "Key figures"
+        title: "Key figures at a glance"
         text: "As at the end of the last financial year."
       inv-arr:
         title: "annual recurring revenue"
@@ -57,14 +57,14 @@ translations:
       inv-customers:
         title: "tenants on the platform"
       story:
-        title: Strategy
+        title: "How we grow"
         md: |
-          We grow with business applications on one shared foundation. Every new application uses the tenants, sign-in and billing that already exist.
+          Many SaaS providers lay the same groundwork again for every product: tenants, sign-in, billing. We pour that foundation once and set each business application on top of it. Whatever already stands, the next application simply shares.
 
-          Our focus markets are Germany, Turkey and the United Kingdom. The code stays open source under the MIT licence.
+          Net revenue retention of 112 per cent shows that existing tenants grow with us. Our focus markets are Germany, Turkey and the United Kingdom. The code stays open source under the MIT licence.
       contact:
-        title: "Investor contact"
-        md: "Write to us through the contact form. We reply within two working days."
+        title: "Talk to us"
+        md: "We are glad to answer your questions in person. Write to us through the contact form and you will hear back within two working days."
         button: "Get in touch"
   tr-TR:
     status: published

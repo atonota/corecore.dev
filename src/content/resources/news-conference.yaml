@@ -9,17 +9,21 @@ translations:
   de-DE:
     status: published
     slug: vortrag-musterkonferenz
-    title: "Vortrag auf der Musterkonferenz 2026"
-    summary: "Unser Team sprach über mandantenfähige SaaS-Produkte auf Frappe."
+    title: "Musterkonferenz 2026: Mauern zwischen Mandanten"
+    summary: "Auf der Musterkonferenz 2026 zeigte unser Team, wie mandantenfähige SaaS-Produkte auf Frappe die Daten ihrer Kunden sauber trennen."
     body: |
-      Auf der Musterkonferenz 2026 in Musterstadt stellte unser technischer Leiter die Architektur von {{product}} vor. Im Mittelpunkt standen getrennte Datenbanken je Mandant und die KI mit Freigabe.
+      Der Saal in Musterstadt war bis in die hinteren Reihen besetzt, als unser technischer Leiter die Architektur von {{product}} vorstellte. Im Mittelpunkt standen getrennte Datenbanken je Mandant und eine KI, die erst nach Freigabe handelt.
+
+      Sein Schlusssatz blieb im Raum stehen: „Vertrauen entsteht aus Grenzen, die man zeigen kann.“
   en-GB:
     status: published
     slug: talk-at-sample-conference
-    title: "Talk at Sample Conference 2026"
-    summary: "Our team spoke about multi-tenant SaaS products on Frappe."
+    title: "Sample Conference 2026: walls between tenants"
+    summary: "At Sample Conference 2026 our team showed how multi-tenant SaaS products on Frappe keep their customers' data cleanly apart."
     body: |
-      At Sample Conference 2026 our technical director presented the {{product}} architecture. The focus was on separate databases per tenant and AI with approval.
+      The room was full to the back rows when our technical director presented the {{product}} architecture. The focus was on separate databases per tenant and on AI that acts only after approval.
+
+      His closing line stayed with the audience: “Trust grows from boundaries you can show.”
   tr-TR:
     status: published
     slug: ornek-konferans-konusmasi

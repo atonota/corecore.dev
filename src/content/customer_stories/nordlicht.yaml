@@ -27,58 +27,58 @@ translations:
   de-DE:
     status: published
     slug: nordlicht-logistik
-    title: "Urlaubsanträge in drei Wochen digital"
-    summary: "Nordlicht Logistik hat die Urlaubsanträge von 1.800 Beschäftigten auf {{app}} umgestellt."
+    title: "Drei Wochen bis zum letzten Urlaubszettel"
+    summary: "Nordlicht Logistik hat die Urlaubsanträge von 1.800 Beschäftigten auf {{app}} umgestellt. Heute landet jeder Antrag dort, wo er hingehört: bei der richtigen Teamleitung."
     industry: "Logistik, Hamburg"
     texts:
       challenge:
         title: "Die Ausgangslage"
         md: |
-          Urlaubsanträge kamen per Papier und E-Mail. Teamleitungen verloren den Überblick, und die Personalabteilung beantwortete jede Woche Dutzende Rückfragen.
+          Schichtwechsel im Hamburger Lager. Wer Urlaub wollte, schob der Teamleitung einen Zettel zu oder schrieb eine E-Mail, die zwischen Tourenplänen unterging. Die Teamleitungen verloren den Überblick. Die Personalabteilung beantwortete jede Woche Dutzende Rückfragen, und fast immer war es dieselbe: Ist mein Antrag angekommen?
       approach:
-        title: "Das Vorgehen"
+        title: "Der Wendepunkt"
         md: |
-          Das Team von {{product}} hat {{app}} eingeführt und die Rollen aus dem bestehenden Verzeichnis übernommen. Die Anmeldung läuft über den Identitätsdienst des Unternehmens.
+          Das Team von {{product}} führte {{app}} ein und übernahm die Rollen aus dem bestehenden Verzeichnis. Angemeldet wird über den Identitätsdienst des Unternehmens, ein neues Passwort brauchte niemand. Heute stellt ein Staplerfahrer seinen Antrag in der Pause, und oft ist er freigegeben, bevor die nächste Schicht beginnt.
       results:
-        title: "Ergebnisse"
+        title: "Was sich verändert hat"
       res-weeks:
         title: "Wochen bis zum Start"
       res-queries:
         title: "weniger Rückfragen an die Personalabteilung"
       res-people:
-        title: "Beschäftigte nutzen die Anwendung"
+        title: "Beschäftigte beantragen Urlaub digital"
       quote:
-        title: "Stimme aus dem Projekt"
+        title: "Im O-Ton"
       story-quote:
-        quote: "Wir haben unsere Urlaubsanträge in drei Wochen umgestellt. Die Freigaben laufen jetzt ohne Papier und ohne Rückfragen."
+        quote: "Früher lag montags ein Stapel Zettel auf meinem Schreibtisch, und manche davon konnte ich kaum lesen. Drei Wochen später war der Stapel weg. Heute fragt kaum noch jemand, ob sein Antrag angekommen ist. Man sieht es einfach."
         role: "Leiterin Personal"
   en-GB:
     status: published
     slug: nordlicht-logistik
-    title: "Leave requests digital in three weeks"
-    summary: "Nordlicht Logistik moved the leave requests of 1,800 employees to {{app}}."
+    title: "Three weeks to the last paper leave slip"
+    summary: "Nordlicht Logistik moved the leave requests of 1,800 employees to {{app}}. Today every request lands where it belongs: with the right team lead."
     industry: "Logistics, Hamburg"
     texts:
       challenge:
-        title: "The challenge"
+        title: "Where it started"
         md: |
-          Leave requests arrived on paper and by e-mail. Team leads lost track, and HR answered dozens of follow-up questions every week.
+          Shift change at the Hamburg warehouse. Anyone who wanted time off slipped a note to their team lead or sent an e-mail that sank somewhere between the route plans. Team leads lost track. Every week HR answered dozens of follow-up questions, and nearly all of them were the same: has my request arrived?
       approach:
-        title: "The approach"
+        title: "The turning point"
         md: |
-          The {{product}} team rolled out {{app}} and took over the roles from the existing directory. Sign-in runs through the company's identity service.
+          The {{product}} team rolled out {{app}} and took over the roles from the existing directory. People sign in through the company’s identity service, so nobody needed a new password. Today a forklift driver files a request during a break, and it is often approved before the next shift begins.
       results:
-        title: "Results"
+        title: "What changed"
       res-weeks:
         title: "weeks to go live"
       res-queries:
         title: "fewer follow-up questions to HR"
       res-people:
-        title: "employees use the application"
+        title: "employees request leave digitally"
       quote:
-        title: "In their words"
+        title: "In her own words"
       story-quote:
-        quote: "We moved our leave requests in three weeks. Approvals now run without paper and without follow-up questions."
+        quote: "Every Monday there used to be a pile of slips on my desk, and some of them I could barely read. Three weeks later the pile was gone. Hardly anyone asks now whether their request has arrived. They can just see it."
         role: "Head of HR"
   tr-TR:
     status: published

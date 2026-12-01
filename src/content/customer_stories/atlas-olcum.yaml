@@ -27,58 +27,58 @@ translations:
   de-DE:
     status: published
     slug: atlas-olcum
-    title: "Eine Prüf-App für 40 Auftraggeber"
-    summary: "Atlas Ölçüm betreibt seine Anwendung für Kalibrierprüfungen für 40 Auftraggeber, jeden mit eigener Datenbank."
+    title: "40 Auftraggeber, 40 getrennte Datenbanken"
+    summary: "Atlas Ölçüm betreibt seine Anwendung für Kalibrierprüfungen für 40 Auftraggeber, jeden mit eigener Datenbank. Im ersten Jahr gab es keinen einzigen Datenvorfall."
     industry: "Messtechnik, Izmir"
     texts:
       challenge:
         title: "Die Ausgangslage"
         md: |
-          Jeder Auftraggeber verlangte, dass seine Messdaten getrennt von anderen gespeichert werden. Die alte Lösung lief in einer gemeinsamen Datenbank.
+          Im Labor in Izmir trägt jeder Kalibrierschein eine Seriennummer und eine Unterschrift. Genauso sauber getrennt wollten die Auftraggeber ihre Messdaten wissen. Die alte Lösung legte jedoch alles in eine gemeinsame Datenbank, und jedes Audit begann mit derselben unbequemen Frage.
       approach:
-        title: "Das Vorgehen"
+        title: "Der Wendepunkt"
         md: |
-          Das Team hat die Prüf-App als Frappe-App neu gebaut. Press legt für jeden Auftraggeber eine eigene Site an. Den Betrieb übernimmt {{product}} Cloud.
+          Das Team baute die Prüf-App als Frappe-App neu. Seitdem legt Press für jeden Auftraggeber eine eigene Site mit eigener Datenbank an, und den Betrieb übernimmt {{product}} Cloud. Die unbequeme Frage beantwortet der technische Leiter heute mit einem Blick in die Liste der Sites.
       results:
-        title: "Ergebnisse"
+        title: "Was sich verändert hat"
       res-tenants:
         title: "Mandanten mit eigener Datenbank"
       res-uptime:
         title: "Verfügbarkeit im ersten Jahr"
       res-incidents:
-        title: "Datenvorfälle"
+        title: "Datenvorfälle im ersten Jahr"
       quote:
-        title: "Stimme aus dem Projekt"
+        title: "Im O-Ton"
       story-quote:
-        quote: "Jeder Kunde hat seine eigene Datenbank. Das war für unsere Auftraggeber das wichtigste Argument."
+        quote: "Unsere Kunden fragen nicht nach Funktionen. Sie fragen: Wo liegen meine Daten, und wer kommt da ran? Seit jeder seine eigene Datenbank hat, ist dieses Gespräch sehr kurz."
         role: "Technischer Leiter"
   en-GB:
     status: published
     slug: atlas-olcum
-    title: "One inspection app for 40 clients"
-    summary: "Atlas Ölçüm runs its calibration inspection app for 40 clients, each with its own database."
+    title: "40 clients, 40 separate databases"
+    summary: "Atlas Ölçüm runs its calibration inspection app for 40 clients, each with its own database. In the first year there was not a single data incident."
     industry: "Metrology, Izmir"
     texts:
       challenge:
-        title: "The challenge"
+        title: "Where it started"
         md: |
-          Every client required its measurement data to be stored apart from others. The old solution ran on one shared database.
+          In the Izmir lab, every calibration certificate carries a serial number and a signature. The clients wanted their measurement data kept just as cleanly apart. The old solution, however, put everything into one shared database, and every audit opened with the same uncomfortable question.
       approach:
-        title: "The approach"
+        title: "The turning point"
         md: |
-          The team rebuilt the inspection app as a Frappe app. Press creates a separate site for each client. {{product}} Cloud takes care of operation.
+          The team rebuilt the inspection app as a Frappe app. Press now creates a separate site with its own database for each client, and {{product}} Cloud takes care of operation. Today the technical director answers the uncomfortable question with a glance at the list of sites.
       results:
-        title: "Results"
+        title: "What changed"
       res-tenants:
         title: "tenants with their own database"
       res-uptime:
         title: "availability in the first year"
       res-incidents:
-        title: "data incidents"
+        title: "data incidents in the first year"
       quote:
-        title: "In their words"
+        title: "In his own words"
       story-quote:
-        quote: "Every customer has its own database. For our clients, that was the deciding argument."
+        quote: "Our clients don’t ask about features. They ask: where is my data, and who can get at it? Now that every client has a database of its own, that conversation is a very short one."
         role: "Technical Director"
   tr-TR:
     status: published
