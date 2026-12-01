@@ -19,11 +19,20 @@ test('the dist artifact between jobs keeps hidden files too', () => {
   assert.equal(String(dist[0].with['include-hidden-files']), 'true');
 });
 
-test('the deploy job runs the publish lock before uploading to Pages', () => {
+test('the deploy job checks the built site with the public demo lock before uploading to Pages', () => {
   const deploy = workflow.jobs.deploy.steps;
-  const lock = deploy.findIndex((s) => s.run === 'npm run check:publish');
+  const download = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/download-artifact@'));
+  const lock = deploy.findIndex((s) => s.run === 'npm run check:publish -- --demo-public');
   const upload = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/upload-pages-artifact@'));
-  assert.ok(lock >= 0 && upload > lock);
+  assert.ok(download >= 0 && lock > download && upload > lock);
+  assert.ok(deploy.some((s) => String(s.uses ?? '').startsWith('actions/deploy-pages@')));
+  assert.deepEqual(workflow.jobs.deploy.needs, ['build', 'test', 'pseudo']);
+});
+
+test('the build targets the custom domain at its root', () => {
+  assert.equal(workflow.env?.SITE_URL, 'https://corecore.dev');
+  assert.equal(workflow.env?.SITE_BASE, '/');
+  assert.equal(workflow.on.push.branches[0], 'main');
 });
 
 test('no built file name contains ".." (some proxies and CDNs reject such URLs)', async () => {

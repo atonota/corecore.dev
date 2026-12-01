@@ -2,7 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { demoItems, publishProblems } from '../scripts/demo-items.mjs';
 
 test('demo items are found in records and sections', () => {
@@ -48,4 +50,28 @@ test('invented company settings are demo items and appear in the report', () => 
   assert.ok(items.some((i) => i.collection === 'settings' && i.id === 'company'));
   const text = readFileSync('DEMO-ICERIK-LISTESI.md', 'utf8');
   assert.match(text, /src\/site\.config\.mjs/);
+});
+
+// Public demo mode: the strict lock keeps its meaning; --demo-public passes with demo content only
+// when every built page shows the notice bar and noindex and robots.txt disallows crawling.
+function fakeDist(withBar) {
+  const dir = mkdtempSync(join(tmpdir(), 'demo-public-'));
+  mkdirSync(join(dir, 'de'));
+  const page = (lang) =>
+    `<!doctype html><html lang="${lang}"><head>${withBar ? '<meta name="robots" content="noindex">' : ''}</head><body>${withBar ? '<aside class="demo-bar"><p>x</p></aside>' : ''}</body></html>`;
+  writeFileSync(join(dir, 'de.html'), page('de-DE'));
+  writeFileSync(join(dir, 'de', 'index.html'), page('de-DE'));
+  writeFileSync(join(dir, 'robots.txt'), withBar ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
+  return dir;
+}
+
+test('check:publish --demo-public passes with demo content when the bar, noindex and robots rule are in the build', () => {
+  const ok = spawnSync(process.execPath, ['scripts/check-publish.mjs', '--demo-public', '--dist', fakeDist(true)], { encoding: 'utf8' });
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /public demo/i);
+  const bad = spawnSync(process.execPath, ['scripts/check-publish.mjs', '--demo-public', '--dist', fakeDist(false)], { encoding: 'utf8' });
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /notice bar|noindex|robots/);
+  const strict = spawnSync(process.execPath, ['scripts/check-publish.mjs'], { encoding: 'utf8' });
+  assert.equal(strict.status, 1, 'the strict lock still fails while demo content remains');
 });
