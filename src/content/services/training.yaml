@@ -1,6 +1,7 @@
 id: training
 type: service
 owner: site-team
+image: service-training
 order: 3
 demo: true
 product_ids: [sdk, panel, ai-assistant]
@@ -39,14 +40,14 @@ translations:
     status: published
     slug: egitimler
     title: "Eğitimler ve çalıştaylar"
-    summary: "Yazılımcılar, yöneticiler ve iş ekipleri için uygulamalı eğitimler. Yerinde veya çevrim içi."
+    summary: "Yazılımcılar, yöneticiler ve iş ekipleri için uygulamaya dayalı eğitimler. Yerinde ya da çevrim içi, slayt yığınları yerine sistemin başında yapılan alıştırmalarla."
     body: |
       ## Eğitim türleri
 
-      - **Yazılımcılar** iki gün eğitim alır. Konular Frappe, platform_core ve API sözleşmeleridir.
-      - **Yöneticiler** bir gün eğitim alır. Konular kiracılar, roller ve yedeklerdir.
-      - **İş ekipleri** yarım gün eğitim alır. Konu panel ve AI asistanıyla çalışmaktır.
+      - **Yazılımcılar için** iki gün: Frappe, platform_core ve API sözleşmeleri.
+      - **Yöneticiler için** bir gün: kiracılar, roller ve yedekler.
+      - **İş ekipleri için** yarım gün: panel ve AI asistanıyla gündelik çalışma.
 
       ## Diller
 
-      Bütün eğitimler Almanca, İngilizce ve Türkçe verilir.
+      Bütün eğitimleri Almanca, İngilizce ve Türkçe olarak veriyoruz.

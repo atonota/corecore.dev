@@ -1,6 +1,7 @@
 id: resources
 type: page
 owner: site-team
+image: head-resources
 doc_links:
   - { id: doc-requirements, path: gereksinimler/ }
   - { id: doc-decisions, path: kararlar/ }
@@ -153,63 +154,63 @@ translations:
   tr-TR:
     status: published
     title: Kaynaklar
-    summary: "{{product}} hakkında rehberler, makaleler, raporlar ve etkinlikler. Projenin teknik belgeleri de burada."
+    summary: "{{product}} üzerine rehberler, makaleler, raporlar ve etkinlikler, bir atölyenin duvarındaki aletler gibi yerli yerinde. Biraz aşağıda teknik belgeler başlıyor ve her gereksinimi, her kararı, her fazı kayıt altında tutuyor."
     texts:
       list:
         title: Bütün kaynaklar
       docs:
-        title: Teknik belge merkezi
+        title: "Makine dairesi: teknik belgeler"
       doc-requirements:
         title: "Gereksinimler"
-        text: "Bütün gereksinimler. Faz ve duruma göre süzebilirsiniz."
+        text: "Her gereksinim tek tek kayıtlı, faza ve duruma göre süzülmeye hazır."
       doc-decisions:
         title: "Sabit kararlar"
-        text: "Projenin değişmeyen kararları ve kapsam sınırı."
+        text: "Neyin karara bağlandığı ve projenin sınırının nereden geçtiği."
       doc-catalogue:
         title: "Karar kataloğu"
-        text: "Kimlik, AI, arayüz ve kalite kararları."
+        text: "Kimlik, AI, arayüz ve kalite kararları, konu konu düzenlenmiş hâlde."
       doc-open:
         title: "Açık kararlar"
-        text: "Açık sorular, riskler ve dış bağımlılıklar."
+        text: "Henüz kapanmamış dosyalar: sorular, riskler ve dış bağımlılıklar."
       doc-rails:
         title: "Raylara genel bakış"
-        text: "Altı çalışma hattının sahipleri ve sınırları."
+        text: "Altı çalışma hattı, her birinin sahibi belli, sınırı net."
       doc-press:
         title: "Ray 1: Press"
-        text: "Abonelik, plan ve ödeme."
+        text: "Aboneliklerin, planların ve ödemenin buluştuğu yer."
       doc-config:
         title: "Ray 2: Kiracı yapılandırması"
-        text: "Kiracı sitelerinin ortak ayarları."
+        text: "Bütün kiracı sitelerinin paylaştığı ortak ayarlar."
       doc-core:
         title: "Ray 2: platform_core"
-        text: "Yetki motoru, meta API ve olay kuyruğu."
+        text: "Yetki motoru, meta API ve olay kuyruğu aynı çatı altında."
       doc-panel:
         title: "Ray 3: Headless panel"
-        text: "Meta veriden çalışan panel ve kabuk."
+        text: "Panelin meta veriden nasıl doğduğu ve onu taşıyan kabuk."
       doc-identity:
         title: "Ray 4: Kimlik"
-        text: "Keycloak, tek oturum ve kimlik eşitleme."
+        text: "Keycloak, tek oturum açma ve kimliklerin eşitlenmesi."
       doc-ai:
         title: "Ray 5: AI"
-        text: "Ajan servisi, önizleme ve onay akışı."
+        text: "Ajan servisi, önizleme ve son sözü söyleyen insan onayı."
       doc-ops:
         title: "Ray 6: Operasyon"
-        text: "Operatör işleri, destek ve muhasebe."
+        text: "Günlük işleyişin içinden operatör işleri, destek ve muhasebe."
       doc-roadmap:
         title: "Yol haritası"
-        text: "P0 ile P7 arasındaki fazlar ve bağımlılıkları."
+        text: "P0 ile P7 arasındaki fazlar, yalnızca bağımlılıklarına göre dizilmiş."
       doc-quality:
         title: "Kalite kuralları"
-        text: "Güvenlik, performans ve sürdürülebilirlik kuralları."
+        text: "Güvenlik, performans ve sürdürülebilirlikte çıtanın durduğu yer."
       doc-app:
         title: "Uygulama çerçevesi"
-        text: "Her uygulamanın uyduğu ortak şablon."
+        text: "Her uygulamanın aynı kalıptan çıktığı ortak şablon."
       doc-shell:
         title: "Yönetim kabuğu"
-        text: "Her yönetim panelinde bulunması gereken parçalar."
+        text: "Hiçbir yönetim panelinde eksik olmaması gereken parçalar."
       doc-help:
         title: "Yardım ve tur"
-        text: "Ekran içi yardım ve tur kuralları."
+        text: "Ekran içi yardım ve rehberli turlar için kurallar."
       doc-idp:
         title: "{{idp}}"
-        text: "Bağımsız giriş ürününün tanımı."
+        text: "Bağımsız giriş ürününün kimlik kartı."

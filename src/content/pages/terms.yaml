@@ -64,26 +64,26 @@ translations:
   tr-TR:
     status: published
     title: Kullanım koşulları
-    summary: Bu koşullar bu siteyi kullanırken geçerlidir.
+    summary: Bu koşullar, bu sitenin kullanımı için geçerlidir.
     texts:
       scope:
         title: Bu site ne sunar?
-        md: Bu site {{product}} hakkında bilgi verir. Bu site üzerinden sözleşme yapılmaz. Bu site hesap da açmaz.
+        md: Bu site {{product}} hakkında bilgi verir. Site üzerinden ne sözleşme yapılır ne de hesap açılır.
       currency:
         title: Bilgilerin güncelliği
         md: |
-          Bilgiler, belirtilen kontrol tarihindeki durumu anlatır. Ürün geliştikçe bilgiler değişebilir.
+          Bilgiler, belirtilen kontrol tarihindeki durumu yansıtır. Ürün geliştikçe bu bilgiler değişebilir.
 
-          Durum etiketleri bir söz değildir. Planlanan bir yetenek değişebilir veya kaldırılabilir.
+          Durum bilgileri bir taahhüt değildir. Planlanan bir yetenek değişebilir ya da kaldırılabilir.
       licence:
         title: Lisans
-        md: Bu sitenin kaynak kodu ve metinleri MIT lisanslıdır. Ayrıntı [lisans rehberindedir](/~resources/licences).
+        md: Bu sitenin kaynak kodu ve metinleri MIT lisansıyla yayımlanır. Ayrıntıları [lisans rehberinde](/~resources/licences) bulabilirsiniz.
       warranty:
         title: Garanti
         md: |
-          Site ve kod olduğu gibi verilir. Bilgilerin eksiksiz veya doğru olduğu garanti edilmez.
+          Site ve kod, olduğu gibi ve herhangi bir garanti verilmeden sunulur. Bilgilerin eksiksiz ve doğru olduğunu garanti etmeyiz.
 
-          Bağlantı verilen sitelerin içeriğinden o sitelerin sahipleri sorumludur.
+          Bağlantı verilen sitelerin içeriğinden o siteleri işletenler sorumludur.
       service:
         title: Hizmetin sözleşme tarafı
-        md: Hizmet için ayrı sözleşme koşulları geçerlidir. Sözleşme tarafı Musterfirma GmbH şirketidir. Adres Musterstraße 1, 12345 Musterstadt. Fiyatlar avro ile verilir.
+        md: Hizmet için ayrı sözleşme koşulları geçerlidir. Sözleşme tarafı, Musterstraße 1, 12345 Musterstadt adresindeki Musterfirma GmbH şirketidir. Bütün fiyatlar avro cinsindendir.

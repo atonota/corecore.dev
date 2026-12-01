@@ -1,6 +1,7 @@
 id: brightwell
 type: customer_story
 owner: site-team
+image: story-brightwell
 order: 3
 demo: true
 company: "Brightwell Analytics Ltd."
@@ -22,7 +23,7 @@ sections:
     type: testimonials
     demo: true
     items:
-      - { id: story-quote, person: Imogen Ashford, company: "Brightwell Analytics Ltd." }
+      - { id: story-quote, person: Imogen Ashford, company: "Brightwell Analytics Ltd.", photo: portrait-imogen-ashford }
 translations:
   de-DE:
     status: published
@@ -83,28 +84,28 @@ translations:
   tr-TR:
     status: published
     slug: brightwell-analytics
-    title: "Var olan giriş bir öğleden sonra bağlandı"
-    summary: "Brightwell Analytics kendi kimlik hizmetini ve onaylı AI asistanını kullanıyor."
+    title: "Bir öğleden sonra, giriş hazırdı"
+    summary: "Brightwell Analytics kendi kimlik hizmetini ve insan onayıyla çalışan AI asistanını kullanıyor. Bugün on iki ekip bu düzenle çalışıyor ve idari işlere harcanan zaman yüzde 35 azaldı."
     industry: "Veri analizi, Manchester"
     texts:
       challenge:
-        title: "Başlangıçtaki durum"
+        title: "Her şey nasıl başladı"
         md: |
-          Brightwell bütün araçları için tek bir kimlik hizmeti kullanıyordu. İkinci bir giriş sistemi istenmiyordu.
+          Pazartesi sabahı, analiz ekibinin ayak üstü toplantısı. Ekip listedeki her araca aynı kimlik hizmetiyle giriş yapıyordu ve bu düzenin bozulmasını kimse istemiyordu. Kendi parolalarıyla gelen ikinci bir giriş sistemi söz konusu bile değildi.
       approach:
-        title: "İzlenen yol"
+        title: "Dönüm noktası"
         md: |
-          Var olan hizmet OIDC ile {{product}} ürününe bağlandı. Bir eğitim gününden sonra on iki ekip raporlar için AI asistanını kullanıyor. Her değişikliği ekipler kendisi onaylıyor.
+          Var olan kimlik hizmeti tek bir öğleden sonrada OIDC ile {{product}} ürününe bağlandı. Ardından bir eğitim günü geldi. Bugün on iki ekip raporları için AI asistanını kullanıyor: Asistan değişiklik öneriyor, ekip her birini tek tek kendisi onaylıyor. Eskiden pazartesiyi baştan sona yutan raporlar artık çoğu zaman öğle arasından önce hazır.
       results:
-        title: "Sonuçlar"
+        title: "Neler değişti"
       res-afternoon:
-        title: "öğleden sonrada bağlantı"
+        title: "öğleden sonrada kurulan bağlantı"
       res-admin:
-        title: "yönetim işlerinde daha az zaman"
+        title: "idari işlere ayrılan zamanda azalma"
       res-teams:
         title: "ekip AI asistanıyla çalışıyor"
       quote:
-        title: "Projeden bir görüş"
+        title: "Kendi sözleriyle"
       story-quote:
-        quote: "Var olan kimlik hizmetimizi bir öğleden sonra bağladık. Farkı OIDC yaratıyor."
+        quote: "Bu iş için takvimimde birkaç gün ayırmıştım. Bir öğleden sonrada bitirdik. OIDC'nin güzelliği de bu: Hiçbir şeyi yeniden icat etmeniz gerekmiyor, yalnızca düzgün ayarlamanız yetiyor."
         role: "Platform Geliştirme Müdürü"

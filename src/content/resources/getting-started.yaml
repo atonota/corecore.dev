@@ -2,6 +2,7 @@ id: getting-started
 type: resource
 kind: guide
 owner: site-team
+image: guide-getting-started
 order: 6
 product_ids: [sdk]
 solution_ids: [vertical-saas]
@@ -61,25 +62,25 @@ translations:
   tr-TR:
     status: published
     slug: gelistiriciler-icin-baslangic
-    title: "Geliştiriciler için başlangıç"
-    summary: "{{product}} ile bugün nasıl başlarsınız? Belgeler, depolar, API sözleşmeleri ve katkı kuralları."
+    title: "Geliştiriciler için ilk adımlar"
+    summary: "Kurulabilir bir paket henüz yok. Yine de bugün başlayabilirsiniz: belgelerle, depolarla, API sözleşmeleriyle ve ilk katkınıza uzanan yolla."
     body: |
-      ## Bugün nasıl başlarsınız?
+      ## Bugün nereden başlarsınız?
 
-      1. **Belgeleri okuyun.** Gereksinimler, kararlar ve yol haritası [yönerge sitesindedir]({{guideline}}).
-      2. **Depoları inceleyin.** Kod GitHub kuruluşunda durur. Depo listesi aşağıdadır.
-      3. **API sözleşmelerini okuyun.** Sözleşmeler OpenAPI dosyalarıdır. [Ayrıntıyı okuyun](/~resources/api-contracts)
-      4. **Soru sorun.** İlgili depoda bir kayıt açın.
+      1. **Belgeleri okuyun.** Gereksinimler, kararlar ve yol haritası [yönerge sitesinde]({{guideline}}) duruyor. Projenin bütününü en hızlı orada kavrarsınız.
+      2. **Depolara göz atın.** Kod GitHub kuruluşunda yaşıyor. Depoların listesini sayfanın aşağısında bulacaksınız.
+      3. **API sözleşmelerini okuyun.** Sözleşmeler, panelle arka ucun birbiriyle nasıl konuştuğunu anlatan OpenAPI dosyalarıdır. [Ayrıntılar burada](/~resources/api-contracts)
+      4. **Soru sorun.** İlgili depoda bir kayıt (issue) açın. Küçük sorulara da kapımız açık.
 
-      SDK'nın paketlenmesi ve dağıtımı henüz açık bir karardır. SDK bugün bir paket olarak kurulamaz.
+      SDK'nın nasıl paketlenip dağıtılacağı henüz karara bağlanmadı. Bu yüzden SDK'yı bugün bir paket olarak kuramazsınız.
 
       ## Nasıl katkı verirsiniz?
 
-      1. **Önce testi yazın.** Test istediğiniz davranışı anlatır. Kod yazılmadan önce test başarısız olur.
-      2. **Sonra kodu yazın.** Yeni test ve var olan bütün testler geçmelidir.
-      3. **Bir PR açın.** PR, bir değişikliğin incelenmesi için açılan istektir. Ekip değişikliği inceler ve testleri çalıştırır.
+      1. **Önce testi yazın.** Test, istediğiniz davranışı tarif eder ve başta başarısız olur, tıpkı henüz kimsenin aşamadığı bir çıta gibi.
+      2. **Sonra kodu yazın.** Yeni test de var olan bütün testler de geçmeli.
+      3. **Bir PR açın.** PR (pull request), bir değişikliği incelemeye sunan istektir. Ekip değişikliğinizi inceler ve testleri çalıştırır.
 
-      Katkınız MIT lisansıyla yayımlanır. Parola, anahtar ve kişisel veri depoya eklenmez. Güvenlik açığını [güven merkezindeki](/~page/trust) gizli yolla bildirin.
+      Katkınız MIT lisansıyla yayımlanır. Parolalar, anahtarlar ve kişisel veriler hiçbir zaman bir depoya girmez. Güvenlik açıklarını [güven merkezi](/~page/trust) üzerinden gizlilik içinde bildirin.
     texts:
       repos:
         title: "Depolar"

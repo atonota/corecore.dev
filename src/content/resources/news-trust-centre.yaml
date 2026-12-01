@@ -2,6 +2,7 @@ id: news-trust-centre
 type: resource
 kind: news
 owner: site-team
+image: news-trust-centre
 order: 20
 demo: true
 date: "2026-11-28"
@@ -29,8 +30,8 @@ translations:
     status: published
     slug: guven-merkezi-yayinda
     title: "Güven merkezi yayında"
-    summary: "Güvenlik ilkeleri, bildirim yolları ve kişisel veri belgeleri artık tek bir yerde."
+    summary: "Güvenlik ve kişisel verilerin korunması üzerine yanıt arayanlar artık hepsini tek bir yerde buluyor: ilkeler, bildirim yolları ve belgeler."
     body: |
-      Güven merkezi bugünden itibaren güvenlik ve kişisel veri bilgilerini bir araya getiriyor. Veri işleme sözleşmesi ve alt veri işleyenler listesi de burada.
+      Güvenlik ve kişisel verilerle ilgili soruların yanıtları şimdiye kadar birkaç ayrı kapının ardındaydı. Bugünden itibaren tek bir kapı yetiyor: güven merkezi, veri işleme sözleşmesinden alt veri işleyenler listesine kadar bütün bilgiyi tek bir yerde topluyor.
 
-      Güvenlik açıklarını yine GitHub üzerinden gizli bildirebilirsiniz.
+      Bir şey ise olduğu gibi kalıyor: güvenlik açıklarını yine GitHub üzerinden, gizlilik içinde bildirebilirsiniz.

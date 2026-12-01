@@ -2,6 +2,7 @@ id: multi-tenant-press
 type: solution
 kind: use_case
 owner: site-team
+image: solution-multi-tenant-press
 order: 2
 readiness: progress
 service_ids: [managed-operations]
@@ -45,16 +46,16 @@ translations:
     status: published
     slug: press-ile-cok-kiracili-barindirma
     title: Press ile çok kiracılı barındırma
-    summary: Her kiracı kendi Frappe sitesini ve kendi veritabanını alır. Press siteleri, planları ve faturaları yönetir.
+    summary: "Her kiracı kendi evinde oturur: kendi Frappe sitesi, kendi veritabanı. Siteleri, planları ve faturaları Press yönetir."
     blocks:
       audience:
         md: |
-          Bu çözüm, birçok müşteriyi tek bir platformda çalıştıran ekipler içindir. Kiracı, ürünü kullanan müşteri kuruluştur.
+          Bu çözüm, birçok müşteriyi tek bir platformda ağırlayan ekipler içindir. Kiracı derken ürünü kullanan müşteri kuruluşunu kastediyoruz.
 
-          Bütün müşteriler tek bir veritabanını paylaşırsa tek bir hata verileri karıştırabilir. Bu yüzden proje kiracıları baştan ayırır.
+          Bütün müşteriler tek bir veritabanını paylaşıyorsa unutulmuş tek bir filtre koşulu yeter: A müşterisi, B müşterisinin faturalarını görür. Böyle yitirilen güveni geri kazanmak çok zordur. Proje bu yüzden kiracıları ilk günden birbirinden ayırır.
       approach:
         md: |
           - **Her kiracıya bir site ve bir veritabanı.** Bir kiracının verisi başka bir siteye geçmez.
-          - **Press kontrol düzlemidir.** Press siteleri açar. Planları ve faturaları da Press yönetir.
-          - **Hetzner üzerinde dört ortam.** Ortamlar alpha, beta, rc ve production adını taşır. rc, sürüm adayı demektir.
-          - **Ayrılınca silme.** Kiracı hizmetten ayrılınca verisi kurallı bir süreçle silinir. Bu iş geliştiriliyor.
+          - **Kontrol düzlemi olarak Press.** Siteleri Press açar, planları ve faturaları da o yönetir.
+          - **Hetzner üzerinde dört ortam:** alpha, beta, rc ve production. Kısaltması rc olan ortam, sürüm adayını, yani bir sonraki sürüme aday olan yapıyı barındırır.
+          - **Ayrılırken silme.** Bir kiracı hizmetten ayrıldığında verisi, kuralları önceden belli bir süreçle silinir. Bu iş geliştiriliyor.

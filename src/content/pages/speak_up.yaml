@@ -1,6 +1,7 @@
 id: speak_up
 type: page
 owner: site-team
+image: head-speak-up
 demo: true
 sections:
   - id: process
@@ -89,34 +90,34 @@ translations:
         text: "Take your time. Please include only the details that matter for the incident."
   tr-TR:
     status: published
-    title: Etik bildirim
-    summary: Yasalara veya kurallarımıza aykırı durumları bildirin. Bildiriminiz gizli tutulur. İsterseniz adınızı vermezsiniz.
+    title: "Etik bildirim: gördüğünüzü güvenle anlatın"
+    summary: "Bir usulsüzlüğü fark eden herkes, bunu kaygı duymadan dile getirebilmeli. Yasalara ya da kurallarımıza aykırı durumları burada gizlilik içinde, dilerseniz adınızı hiç vermeden bildirebilirsiniz."
     texts:
       process:
-        title: "Bildirim nasıl ilerler?"
+        title: "Bildiriminizin izlediği yol"
       su-report:
         title: "Bildirim yapın"
-        text: "Olayı formda anlatırsınız. E-posta adresi yazmak isteğe bağlıdır."
+        text: "Olayı formda kendi sözcüklerinizle anlatırsınız. E-posta adresi yazmak tamamen isteğe bağlıdır."
       su-confirm:
         title: "Alındı bildirimi"
-        text: "Yedi gün içinde bildiriminizi aldığımızı bildiririz."
+        text: "Bildiriminizin bize ulaştığını yedi gün içinde doğrularız."
       su-review:
         title: "İnceleme"
-        text: "Bağımsız bir birim bildirimi inceler ve olayı araştırır."
+        text: "Bağımsız bir birim bildiriminizi titizlikle inceler ve olayın aslını açıklığa kavuşturur."
       su-feedback:
         title: "Geri bildirim"
-        text: "En geç üç ay içinde hangi önlemleri aldığımızı size bildiririz."
+        text: "En geç üç ay içinde hangi önlemleri aldığımızı ya da almayı planladığımızı öğrenirsiniz."
       protection:
-        title: "Sizi nasıl koruruz?"
+        title: "Sizi nasıl koruyoruz"
       prot-anonymous:
         title: "Anonim bildirim"
-        text: "Adınızı vermek zorunda değilsiniz."
+        text: "Adınızı vermek zorunda değilsiniz. Altında bir ad olmasa da bildiriminiz aynı ciddiyetle ele alınır."
       prot-retaliation:
         title: "Zarar görmezsiniz"
-        text: "İyi niyetle bildirim yapan kişi zarar görmez."
+        text: "İyi niyetle bildirimde bulunan kimse bu yüzden hiçbir olumsuzlukla karşılaşmaz. Buna güvenebilirsiniz."
       prot-independent:
         title: "Bağımsız inceleme"
-        text: "Bildirimi ilgili bölümün dışındaki bir birim inceler."
+        text: "Bildirimleri, konunun ilgili olduğu bölümün dışındaki bir birim inceler. Kimse kendi davasında yargıç olmaz."
       form:
         title: "Bildirim yapın"
-        text: "Yalnız olayla ilgili bilgileri yazın."
+        text: "Acele etmeyin. Lütfen yalnız olayla ilgili önemli bilgileri yazın."

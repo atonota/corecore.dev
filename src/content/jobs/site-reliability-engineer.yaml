@@ -54,22 +54,22 @@ translations:
     status: published
     slug: site-guvenilirlik-muhendisi
     title: "Site Güvenilirlik Mühendisi"
-    summary: "Platformu Hetzner üzerinde çalıştırır ve daha dayanıklı hâle getirirsiniz."
+    summary: "Hetzner üzerindeki platformu ayakta tutar ve onu hafta hafta biraz daha dayanıklı hâle getirirsiniz. En iyi gününüz, ne kadar çok çalıştığınızı kimsenin fark etmediği gündür."
     location: "Berlin, İstanbul veya uzaktan"
-    employment: "Tam zamanlı, süresiz"
+    employment: "Tam zamanlı, belirsiz süreli"
     body: |
       ## Görevleriniz
 
-      - alpha, beta, rc ve production ortamlarını çalıştırırsınız.
-      - Yedekleri, güncellemeleri ve izlemeyi otomatik hâle getirirsiniz.
-      - Arızaların incelenmesine öncülük edersiniz.
+      - alpha, beta, rc ve production ortamlarını işletirsiniz ve her birini avucunuzun içi gibi bilirsiniz.
+      - Yedeklemeyi, güncellemeleri ve izlemeyi, hiçbir adım tek bir kişinin hafızasına bağlı kalmayana dek otomatikleştirirsiniz.
+      - Arızaların suçlu aramadan incelenmesine öncülük eder, aynı hatanın ikinci kez yaşanmamasını sağlarsınız.
 
-      ## Aradığımız özellikler
+      ## Aradığımız kişi
 
-      - Linux, konteyner ve kod olarak altyapı deneyimi.
-      - Arıza sırasında sakin kalırsınız. Düzenli süreçleri seversiniz.
+      - Linux, konteynerler ve kod olarak altyapı deneyimi.
+      - Gecenin bir yarısı alarm çaldığında sakin kalabilmek ve alarmı nadiren çaldıracak kadar temiz süreçlerden keyif almak.
 
       ## Sunduklarımız
 
       - Yıllık 65.000 € ile 80.000 € arasında maaş.
-      - Belli bir plana göre ücretli nöbet.
+      - Sabit ve çok önceden duyurulan bir çizelgeye göre ücretli nöbet.

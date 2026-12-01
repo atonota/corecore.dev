@@ -1,6 +1,7 @@
 id: panel
 type: product
 owner: site-team
+image: product-panel
 order: 2
 readiness: progress
 capabilities:
@@ -185,75 +186,75 @@ translations:
     status: published
     slug: headless-panel
     title: Headless panel
-    summary: React ve Ant Design ile yazılan ayrı bir arayüz. Arka uca yalnız API ile bağlanır. Listeleri ve formları meta veriden kurar.
+    summary: React ve Ant Design ile kurulmuş, kendi ayakları üzerinde duran bir arayüz. Arka uçla yalnızca API üzerinden konuşur, listeleri ve formları meta veriden örer.
     blocks:
       problem:
         md: |
-          Birçok yönetim ekranı arka uca sıkı bağlıdır. Arka uçtaki bir değişiklik bu ekranı bozabilir.
+          Pek çok yönetim ekranı, arka ucuyla tek gövdeden çıkmış iki dal gibidir: biri sarsılınca öteki de titrer. Perde arkasındaki küçük bir değişiklik ekranı tökezletebilir, hem de çoğu zaman kimsenin bakmadığı bir köşede.
 
-          Headless, arayüzün arka uçtan ayrı çalışması demektir. Panel yalnız API sözleşmesini bilir. Listeler ve formlar DocType tanımlarından gelir. DocType, Frappe içinde bir kayıt türünün tanımıdır.
+          Headless, arayüzün arka uçtan ayrı yaşaması demektir. Panel API sözleşmesini bilir, başka hiçbir şeyi bilmez. Listeler ve formlar DocType tanımlarından doğar. DocType, Frappe içinde bir kayıt türünü tarif eder, örneğin bir izin talebini.
       integrations:
         md: |
-          - **React ve Ant Design ailesi** arayüzü oluşturur.
-          - **OpenAPI sözleşmeleri** arka uçla tek bağlantıdır.
-          - **Frappe meta verisi** listeleri, formları, menüyü ve aramayı besler.
-          - **Giriş OIDC ile yapılır.** Varsayılan sağlayıcı {{idp}} ürünüdür.
+          - **React ve Ant Design ailesi** arayüze biçim verir.
+          - **OpenAPI sözleşmeleri** arka uca uzanan tek köprüdür.
+          - **Frappe meta verisi** listelerin, formların, menülerin ve aramanın malzemesini sağlar.
+          - **OIDC ile giriş.** Varsayılan sağlayıcı {{idp}} ürünüdür.
       pricing:
         md: |
-          Panel {{product}} ürününün parçasıdır. Panel kodu MIT lisanslıdır.
+          Panel {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur.
 
-          Hizmet olarak kullanım fiyatları henüz açıklanmadı.
+          Hizmet olarak işletimin fiyatları henüz açıklanmadı.
     texts:
       shell:
-        title: Kabuk ve temel işler
-        text: Panel ayrı bir React uygulamasıdır. Arka uca yalnız API ile bağlanır.
+        title: Kabuk ve temel işlevler
+        text: Panel kendi başına bir React uygulamasıdır. Arka uçla API dışında hiçbir yoldan konuşmaz.
       metadata-ui:
         title: Meta veriden liste ve form
-        text: Panel listeleri ve formları DocType tanımlarından kurar.
+        text: Panel her ekranı elle çizmek yerine DocType tanımlarını okur, listeleri ve formları bu tanımlardan kurar.
       api-only:
-        title: Yalnız API ile bağlantı
-        text: Panel veriyi yalnız API üzerinden okur ve yazar. Arka ucun ekranlarına bağlı kalmaz.
+        title: Yalnızca API ile bağlı
+        text: Panel veriyi yalnızca API üzerinden okur ve yazar. Arka ucun kendi ekranlarına bağımlı değildir.
       shell-search:
         title: Menü, arama ve komutlar
-        text: Yan menü meta veriden gelir. Genel arama ve komut paleti kabuğun parçasıdır.
+        text: Yan menü meta veriden filizlenir. Genel arama ve komut paleti kabuğun ayrılmaz parçasıdır.
       users-roles:
-        title: Kullanıcı ve rol ekranları
-        text: Yönetici kullanıcıları, rolleri ve yetkileri panelden yönetir.
+        title: Kullanıcılar ve roller
+        text: Yönetici kişileri, rolleri ve yetkileri doğrudan panelden yönetir.
       ai-area:
         title: Paneldeki AI alanı
-        text: Panelin yanında bir AI alanı açılır. Kullanıcı bu alandan öneri ister.
+        text: Panelin yanında bir AI alanı açılır. Kişi önerilerini orada ister.
       reports:
         title: Raporlar ve yazdırma
-        text: Panel raporları, gösterge panolarını ve yazdırma görünümlerini de meta veriden kurar.
+        text: Raporlar, gösterge panoları ve yazdırma görünümleri de meta veriden doğar.
       reports-list:
         title: Raporlar
-        text: Kullanıcı kayıtları süzer, gruplar ve toplar. Rapor aynı yetki kurallarına uyar.
+        text: Kişiler kayıtları süzer, gruplar ve toplar. Raporlar da geri kalan her şeyle aynı yetki kurallarına uyar.
       dashboards:
         title: Gösterge panoları
-        text: Gösterge panosu önemli sayıları tek ekranda toplar.
+        text: Bir gösterge panosu en önemli sayıları tek ekranda bir araya getirir.
       print-views:
         title: Yazdırma görünümleri
-        text: Belgeler yazdırmaya ve PDF dosyasına hazır biçimde açılır.
+        text: Belgeler hem yazdırmaya hazır hem de PDF dosyası olarak açılır.
       settings:
         title: Ayarlar ve veri aktarımı
-        text: Yönetici sistemi panelden ayarlar. Eski verisini dosyayla içeri aktarır.
+        text: Yönetici sistemi panelden kurar ve eski verileri dosyalardan içeri alır.
       customise:
         title: Ayarlar ve özelleştirme
-        text: Yönetici ayarları ve alanları panelden değiştirir. Değişiklikler kurallı bir yoldan geçer.
+        text: Yönetici ayarları ve alanları panelden değiştirir. Her değişiklik, kuralları belli bir yoldan geçer.
       data-import:
         title: Veri içe aktarma
-        text: Kullanıcı kayıtlarını bir dosyadan toplu olarak içeri aktarır.
+        text: Kişiler kayıtları tek tek yazmak yerine bir dosyadan topluca içeri alır.
       help:
         title: Yardım ve turlar
-        text: Kullanıcı yardım metnini çalıştığı ekranda okur. İlk ziyarette kısa bir tur yol gösterir.
+        text: Yardım, işin yapıldığı yerde belirir. İlk ziyarette kısa bir tur, ekranı baştan sona gezdirir.
       screen-help:
         title: Ekran içi yardım
-        text: Her ekranın yanında o ekranın yardım metni açılır.
+        text: Her ekranın yanında ona uygun yardım metni açılır.
       guided-tour:
         title: Rehberli tur
-        text: Tur, yeni kullanıcıya ekranın bölümlerini adım adım gösterir.
+        text: Tur, yeni gelen kişiye bir ekranda neyin nerede durduğunu adım adım gösterir.
     faq:
       - q: Paneli Frappe olmadan kullanabilir miyim?
-        a: Panel yalnız API sözleşmesini bilir. Bugün bu sözleşmenin tek uygulaması Frappe üzerindeki {{product}} arka ucudur.
+        a: "Panel yalnızca API sözleşmesini tanır. Ne var ki bugün bu sözleşmenin tek uygulaması, Frappe üzerindeki {{product}} arka ucudur."
       - q: Panelin kodu nerede?
-        a: Kod {{panel_repo_name}} deposunda olacak. Bu depo henüz açılmadı.
+        a: "Kod {{panel_repo_name}} deposunda yer alacak. Bu depo henüz açılmadı."

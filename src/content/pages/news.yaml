@@ -1,6 +1,7 @@
 id: news
 type: page
 owner: site-team
+image: head-news
 demo: true
 sections:
   - { id: list, type: collection, source: news, count: true }
@@ -31,11 +32,11 @@ translations:
   tr-TR:
     status: published
     title: Haberler
-    summary: Üründen, projeden ve ekipten haberler.
+    summary: "Üründen, projeden ve ekipten haberler: neyin yola çıktığını, neyin yol aldığını buradan izleyin."
     texts:
       list:
         title: "Bütün haberler"
       press:
         title: "Basın için"
-        md: "{{product}} hakkında mı yazıyorsunuz? Görüşme ve bilgilendirme için buradayız."
+        md: "{{product}} üzerine bir yazı mı hazırlıyorsunuz? Görüşmeye vakit ayırır, arka planı anlatır, mimariyi de taşlar yerine oturana kadar sabırla yeniden açıklarız."
         button: "Basın talebi gönderin"

@@ -2,6 +2,7 @@ id: oidc-sign-in
 type: solution
 kind: use_case
 owner: site-team
+image: solution-oidc-sign-in
 order: 3
 readiness: progress
 service_ids: [implementation]
@@ -49,18 +50,18 @@ translations:
     status: published
     slug: her-oidc-saglayicisiyla-giris
     title: Her OIDC sağlayıcısıyla giriş
-    summary: Varsayılan sağlayıcı {{idp}} ürünüdür. OIDC destekleyen her sağlayıcıyı kullanabilirsiniz.
+    summary: "Varsayılan sağlayıcı {{idp}} ürünüdür. Yine de OIDC destekleyen her sağlayıcıyı kullanabilirsiniz ve ekibiniz alıştığı yoldan giriş yapmaya devam eder."
     blocks:
       audience:
         md: |
-          Bu çözüm, zaten bir kimlik hizmeti kullanan ekipler içindir. Belirli bir hizmeti kullanmak zorunda olan ekipler için de uygundur.
+          Bu çözüm, hâlihazırda bir kimlik hizmeti olan ya da belirli bir hizmeti kullanmak zorunda olan ekipler içindir.
 
-          OIDC, uygulamaların girişi doğrulamak için kullandığı standarttır. Bir uygulama tek bir sağlayıcıya sıkı bağlanırsa sağlayıcıyı sonra değiştirmek pahalı olur.
+          Kimse aklında bir parola daha tutmak istemez. Hiçbir bilgi işlem ekibi de her kişi için bir hesap daha yönetmeye heves etmez. OIDC, uygulamaların bir girişi doğrulamak için kullandığı standarttır. Tek bir sağlayıcıya sıkı sıkıya bağlanan bir uygulamada sağlayıcıyı sonradan değiştirmek hem pahalı hem de zahmetli bir işe dönüşür.
       approach:
         md: |
-          - **Varsayılan sağlayıcı {{idp}}.** {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür.
-          - **Sağlayıcı değiştirilebilir.** {{product}} OIDC kullanır. Başka bir sağlayıcı {{idp}} yerine geçebilir.
-          - **Tek oturum açma ve kapatma.** Bu yetenek hazırdır. Kodu ve testleri bitti. Henüz canlıda çalışmıyor.
-          - **Kalıcı kimlik.** Her kişi sağlayıcının verdiği kimlikle eşlenir. E-posta adresi değişse de eşleşme aynı kalır.
+          - **Varsayılan olarak {{idp}}.** {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür.
+          - **Değiştirilebilir sağlayıcı.** {{product}} OIDC dilini konuşur. {{idp}} yerine başka bir sağlayıcı geçebilir ve seçim her zaman sizde kalır.
+          - **Bir kez giriş, bir kez çıkış.** Bu yetenek hazır: kodu ve testleri tamamlandı, ancak henüz canlıda çalışmıyor.
+          - **Kalıcı kimlik.** Her kişi, sağlayıcının yayıncı bilgisiyle ve o kişiye verdiği kalıcı kimlikle eşleşir. Ad ya da alan adı değiştiği için e-posta adresi yenilense bile bu eşleşme bozulmaz.
 
           [OIDC ve {{idp}} rehberini okuyun](/~resources/oidc-guide)

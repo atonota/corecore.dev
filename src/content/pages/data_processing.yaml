@@ -62,19 +62,19 @@ translations:
     texts:
       subject:
         title: Konu ve süre
-        md: Kişisel verileri yalnız anlaşılan hizmeti vermek için işleriz. Sözleşme, ana sözleşme sürdüğü sürece geçerlidir.
+        md: Kişisel verileri yalnızca kararlaştırılan hizmeti sunmak için işleriz. Bu sözleşme, ana sözleşme yürürlükte kaldığı sürece geçerlidir.
       duties:
-        title: Veri işleyenin görevleri
+        title: Veri işleyenin yükümlülükleri
         md: |
-          - Veriler yalnız müşterinin yazılı talimatıyla işlenir.
-          - Verilere erişen herkes gizlilik kurallarına uyar.
-          - Kişilerin veri taleplerinde müşteriye yardım edilir.
-          - Veri ihlali gecikmeden bildirilir.
-          - Sözleşme bitince bütün veriler silinir veya geri verilir.
+          - Veriler yalnızca müşterinin belgelenmiş talimatıyla işlenir.
+          - Verilere erişen herkes gizlilik yükümlülüğü altındadır.
+          - İlgili kişilerin başvurularında müşteriye destek olunur.
+          - Kişisel veri ihlalleri gereksiz bir gecikme olmadan bildirilir.
+          - Sözleşme sona erdiğinde bütün veriler silinir ya da iade edilir.
       measures:
-        title: Teknik ve idari önlemler
-        md: Her kiracı için ayrı veritabanı kullanılır. Veriler şifreli aktarılır. Erişim rollere göre verilir. Yönetim işlemleri kayda geçer. Düzenli yedek alınır.
+        title: Teknik ve idari tedbirler
+        md: Her kiracı için ayrı veritabanı, şifreli veri aktarımı, rollere dayalı erişim hakları, kayda geçen yönetim işlemleri ve düzenli yedekleme.
       request:
         title: Sözleşmeyi isteyin
-        md: İmzaya hazır sözleşmeyi satış ekibimizden alabilirsiniz.
+        md: İmzaya hazır sözleşmeyi satış ekibimiz size gönderir.
         button: Sözleşmeyi isteyin

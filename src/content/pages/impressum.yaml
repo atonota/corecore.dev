@@ -51,7 +51,7 @@ translations:
   tr-TR:
     status: published
     title: Künye
-    summary: Bu sitenin sağlayıcısı hakkında bilgiler.
+    summary: Almanya Dijital Hizmetler Kanunu'nun (DDG) 5. maddesi uyarınca bu sitenin sağlayıcısına ilişkin bilgiler.
     texts:
       provider:
         title: Sağlayıcı
@@ -64,7 +64,7 @@ translations:
         md: |
           Sicil mahkemesi: Amtsgericht Musterstadt, HRB 123456
 
-          Katma değer vergisi numarası: DE123456789
+          Katma değer vergisi kimlik numarası: DE123456789
       responsible:
-        title: Temsil eden
-        md: Genel müdür Erika Mustermann
+        title: Şirketi temsil eden
+        md: "Genel müdür: Erika Mustermann"

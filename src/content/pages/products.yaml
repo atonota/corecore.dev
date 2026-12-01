@@ -1,6 +1,7 @@
 id: products
 type: page
 owner: site-team
+image: head-products
 sections:
   - { id: list, type: collection, source: products, count: true }
   - { id: legend, type: legend, band: true }
@@ -35,13 +36,13 @@ translations:
   tr-TR:
     status: published
     title: Ürünler
-    summary: SDK, headless panel, AI asistanı ve bulutta çalışma. Her ürün bugünkü durumunu gösterir.
+    summary: "Dört yapı taşı, tek bir fikir: SDK, headless panel, AI asistanı ve bulutta işletim. Her ürün bugün nerede durduğunu açık yüreklilikle söyler."
     texts:
       list:
         title: Bütün ürünler
       legend:
         title: Durum etiketleri ne anlama gelir?
-        text: Durumlar yönerge sitesindeki gereksinim listesinden alındı.
+        text: Etiketlerin kaynağı, yönerge sitesindeki gereksinim listesidir. Durumlar orada güncellenir, bu sayfa yalnızca onların aynasını tutar.
       cta:
         title: Size hangi ürün uyar?
-        md: Seçim yaparken size yardım edelim. Bize iletişim sayfasından yazın.
+        md: Bize planınızdan söz edin, seçimi birlikte yapalım. İletişim sayfasından yazmanız yeterli.

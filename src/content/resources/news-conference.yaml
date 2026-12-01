@@ -2,6 +2,7 @@ id: news-conference
 type: resource
 kind: news
 owner: site-team
+image: news-conference
 order: 23
 demo: true
 date: "2026-09-15"
@@ -27,7 +28,9 @@ translations:
   tr-TR:
     status: published
     slug: ornek-konferans-konusmasi
-    title: "Örnek Konferans 2026 konuşması"
-    summary: "Ekibimiz Frappe üzerinde çok kiracılı SaaS ürünlerini anlattı."
+    title: "Örnek Konferans 2026: kiracılar arasındaki duvarlar"
+    summary: "Örnek Konferans 2026'da ekibimiz, Frappe üzerinde kurulan çok kiracılı SaaS ürünlerinin müşteri verisini birbirinden nasıl temiz bir çizgiyle ayırdığını gösterdi."
     body: |
-      Örnek Konferans 2026 etkinliğinde teknoloji direktörümüz {{product}} mimarisini anlattı. Odakta her kiracıya ayrı veritabanı ve onaylı AI vardı.
+      Teknoloji direktörümüz {{product}} mimarisini perde perde açarken salon arka sıralara kadar doluydu. Konuşmanın merkezinde iki fikir duruyordu: her kiracıya ayrı bir veritabanı ve ancak onay aldıktan sonra harekete geçen bir AI.
+
+      Kapanış cümlesi ise salondan çıkanların aklında kaldı: “Güven, gösterebildiğiniz sınırlardan doğar.”

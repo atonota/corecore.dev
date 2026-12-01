@@ -2,6 +2,7 @@ id: retail-ecommerce
 type: solution
 kind: industry
 owner: site-team
+image: solution-retail-ecommerce
 order: 5
 demo: true
 readiness: planned
@@ -46,14 +47,16 @@ translations:
     status: published
     slug: perakende-ve-e-ticaret
     title: "Perakende ve e-ticaret"
-    summary: "Müşteri ilişkileri ve çevrim içi mağaza tek bir çekirdek üzerinde. CRM ve Webshop P5 fazında planlandı."
+    summary: "Müşteri ilişkileri ve çevrim içi mağaza, ortak tek bir temel üzerinde. CRM ve Webshop, P5 fazı için planlandı."
     blocks:
       audience:
         md: |
-          Bu çözüm birden çok markası veya şubesi olan perakendeciler içindir. Müşteri verisi, siparişler ve faturalar çoğu zaman ayrı sistemlerde durur. Her bağlantının bakımı ayrı iş çıkarır.
+          Bir müşteri siparişini internetten veriyor, şikâyetini ise şubeye getiriyor. İki sistemin her biri hikâyenin yarısını biliyor, hiçbiri tamamını. Müşteri verisi, siparişler ve faturalar ayrı adalarda yaşıyor ve aradaki her bağlantı ayrı bir bakım istiyor.
+
+          Bu çözüm, birden çok markası ya da şubesi olan perakendeciler içindir.
       approach:
         md: |
-          - **CRM ve Webshop** {{product}} üzerinde çalışan uygulamalardır. İkisi de {{app}} ile aynı kontrol listesinden geçer.
-          - **Her markaya bir kiracı.** Her kiracının kendi veritabanı vardır.
-          - **Ödeme, abonelik ve e-belge** ticari katmandan gelir.
-          - **Bulutta işletim.** Dört ortam vardır.
+          - **CRM ve Webshop**, {{product}} üzerinde çalışacak uygulamalar olarak planlandı. İkisi de {{app}} uygulamasının geçtiği kontrol listesinden geçecek.
+          - **Her markaya bir kiracı** ve her kiracıya kendi veritabanı. Böylece her markanın verisi kendi içinde kalır.
+          - **Ödeme, abonelik ve e-belgeler** ticari katmandan gelir.
+          - **Bulutta işletim**, alpha ortamından production ortamına uzanan dört ortamda yürür.

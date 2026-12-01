@@ -2,6 +2,7 @@ id: news-partner-programme
 type: resource
 kind: news
 owner: site-team
+image: news-partner-programme
 order: 21
 demo: true
 date: "2026-11-12"
@@ -27,9 +28,9 @@ translations:
   tr-TR:
     status: published
     slug: ortaklik-programi-basladi
-    title: "Ortaklık programı üç düzeyle başladı"
-    summary: "Satış, kurulum ve teknoloji ortakları artık başvurabilir."
+    title: "Ortaklık programı üç düzeyle yola çıktı"
+    summary: "Satış, kurulum ve teknoloji ortakları bugünden itibaren başvurabilir."
     body: |
-      Yeni ortaklık programının üç düzeyi var. Düzeylerin adları Registered, Silver ve Gold. Ortaklar eğitim, ortak tanıtım gösterimleri ve belirli bir ilgili kişi alır.
+      {{product}} ürününü müşterisine taşıyan hiç kimse bu yola tek başına çıkmamalı. Yeni ortaklık programı bu yüzden üç düzeyden oluşuyor: Registered, Silver ve Gold. Ortaklar eğitim alıyor, tanıtım gösterimlerini bizimle birlikte yapıyor ve adı belli bir muhatapla çalışıyor.
 
-      İlk ortaklar Lindenberg Bau Software ve Marmara Lojistik Teknoloji oldu.
+      İlk adımı Lindenberg Bau Software ile Marmara Lojistik Teknoloji attı. Biri inşaat dünyasından geliyor, öteki lojistikten. Masa kuruldu, yeni ortaklara da yer var.

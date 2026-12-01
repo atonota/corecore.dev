@@ -69,29 +69,29 @@ translations:
   tr-TR:
     status: published
     title: Erişilebilirlik
-    summary: Bu sitenin erişilebilirlik beyanı. Hedefimiz WCAG 2.2 AA düzeyine uymaktır.
+    summary: Bu sitenin erişilebilirlik beyanı. Hedefimiz, WCAG 2.2 yönergelerine AA düzeyinde uymaktır.
     texts:
       target:
         title: Hedefimiz
         md: |
-          Bu site WCAG 2.2 AA düzeyine uymayı hedefler. WCAG, erişilebilir web içeriği için uluslararası yönergelerdir.
+          Bu site, WCAG 2.2 yönergelerini AA düzeyinde karşılamayı hedefler. WCAG, erişilebilir web içeriği için hazırlanmış uluslararası yönergelerdir.
 
-          Sayfalar JavaScript olmadan da çalışır. Sayfalar klavyeyle kullanılabilir. Sayfalar 320 piksel genişlikten itibaren düzgün görünür. Yazılar en az 14 pikseldir. Site, azaltılmış hareket tercihine uyar.
+          Sayfalar JavaScript olmadan da çalışır, klavyeyle kullanılabilir ve 320 piksel genişlikten itibaren düzgün görünür. Yazılar en az 14 piksel boyutundadır. Site, azaltılmış hareket ayarına uyar.
       testing:
         title: Nasıl test ediyoruz?
         md: |
-          - Her sayfa açık ve koyu temada axe ile otomatik denetlenir.
-          - Klavye kullanımı denenir. Odak görünür. Menüler Escape tuşuyla kapanır. İçeriğe geçiş bağlantısı vardır.
-          - Sayfalar 320, 360, 375 ve 390 piksel genişlikte denenir. Yatay telefon, tablet ve masaüstü de denenir.
-          - Testler Chromium ve WebKit ile yapılır.
+          - Her sayfa, açık ve koyu temada axe ile otomatik olarak denetlenir.
+          - Klavyeyle kullanım denenir: odak görünür, menüler Escape tuşuyla kapanır, bir atlama bağlantısı doğrudan içeriğe götürür.
+          - Sayfalar 320, 360, 375 ve 390 piksel genişlikte, yatay telefonda, tablette ve masaüstünde denenir.
+          - Denetimler Chromium ve WebKit tarayıcı motorlarında yapılır.
       limits:
         title: Bilinen sınırlar
         md: |
           - Gerçek iOS ve Android cihazlarda henüz deneme yapılmadı.
-          - Ekran okuyucuyla ayrıntılı deneme henüz yapılmadı.
-          - Yönerge sitesindeki teknik belgeler yalnız Türkçedir.
+          - Ekran okuyucularla kapsamlı bir deneme henüz yapılmadı.
+          - Yönerge sitesindeki teknik belgeler yalnızca Türkçe olarak sunulur.
 
-          Otomatik denetimler gereksinimlerin yalnız bir kısmını kapsar. Bu denetimler tam uyumun kanıtı değildir.
+          Otomatik denetimler gereksinimlerin yalnızca bir bölümünü kapsar. Tam uyumu kanıtlamazlar.
       report:
         title: Engel bildirin
-        md: Bir engel mi fark ettiniz? Sorunu [sitenin GitHub kayıtlarında]({{issues}}) anlatın. Kayıtlar herkese açıktır. Kişisel bilgi paylaşmayın.
+        md: Bir engelle mi karşılaştınız? Sorunu [sitenin GitHub kayıtlarında]({{issues}}) anlatın. Kayıtlar herkese açıktır, lütfen orada kişisel bilgi paylaşmayın.

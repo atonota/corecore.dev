@@ -1,6 +1,7 @@
 id: partners
 type: page
 owner: site-team
+image: head-partners
 demo: true
 sections:
   - id: tiers
@@ -119,45 +120,45 @@ translations:
         button: "Ask about a partnership"
   tr-TR:
     status: published
-    title: İş ortaklığı
-    summary: "{{product}} ürününü satın, kurun veya kendi ürününüze bağlayın. Üç ortaklık düzeyi vardır."
+    title: "İş ortağımız olun, birlikte inşa edelim"
+    summary: "{{product}} ürününün satışını üstlenebilir, müşterilerinizde kurulumunu yapabilir ya da kendi ürününüzü ona bağlayabilirsiniz. Yazılım, onu bir adım öteye taşıyan insanlarla büyür. Üç ortaklık düzeyi, sizi neyin beklediğini açıkça ortaya koyar."
     texts:
       tiers:
         button: "Ortaklık için başvurun"
-        title: "Ortaklık düzeyleri"
-        text: "Her düzey bir öncekinin üzerine kurulur."
+        title: "Üç düzey, tek yol"
+        text: "Düzeyden düzeye ilerlersiniz ve her düzey, bir öncekinin sunduğu her şeyi yanında taşır."
       tier-registered:
-        text: "Programa katılmak için."
-        features: [Ortak portalına erişim, Eğitim belgeleri, Ortaklar listesinde yer]
+        text: "İlk adım: ürünü yakından tanır, ortaklar arasında görünür olursunuz."
+        features: ["Ortak portalına erişim", "Bireysel çalışma için eğitim belgeleri", "Ortaklar dizininde yer"]
       tier-silver:
-        text: "İlk projelerini yapan ortaklar için."
-        features: [Registered düzeyindeki her şey, Yüzde 15 ortak indirimi, Ortak tanıtım gösterimleri, Belirli bir ilgili kişi]
+        text: "İlk müşteri projeleri yola çıkmış ortaklar için."
+        features: ["Registered düzeyindeki her şey", "Yüzde 15 ortak indirimi", "Müşterilere birlikte tanıtım", "Size ayrılmış bir ilgili kişi"]
       tier-gold:
-        text: "Kendi {{product}} ekibi olan ortaklar için."
-        features: [Silver düzeyindeki her şey, Yüzde 25 ortak indirimi, Ortak pazarlama çalışmaları, Yeni yeteneklere erken erişim]
+        text: "{{product}} için kendi ekibini kurmuş ortaklar için."
+        features: ["Silver düzeyindeki her şey", "Yüzde 25 ortak indirimi", "Ortak pazarlama kampanyaları", "Yeni özelliklere erken erişim"]
       types:
-        title: "Ortaklık türleri"
+        title: "Birlikte çalışmanın üç yolu"
       type-reseller:
         title: "Satış ortağı"
-        text: "{{product}} ürününü müşterilerinize satarsınız. Müşterilerinize günlük destek verirsiniz."
+        text: "{{product}} ürününü müşterilerinize siz ulaştırırsınız. Günlük işte bir soru belirdiğinde de ilk başvuracakları adres siz olursunuz."
       type-implementation:
         title: "Kurulum ortağı"
-        text: "{{product}} ürününü müşterilerde kurarsınız. İş uygulamaları yazarsınız."
+        text: "{{product}} ürününü müşterilerinizde hayata geçirir, üzerine onların iş akışına tam oturan iş uygulamaları kurarsınız."
       type-technology:
         title: "Teknoloji ortağı"
-        text: "Kendi ürününüzü API ile {{product}} ürününe bağlarsınız."
+        text: "Kendi ürününüzü API üzerinden {{product}} ürününe bağlarsınız. Böylece müşterileriniz birbirinin dilinden anlayan iki araca kavuşur."
       steps:
-        title: "Nasıl ortak olursunuz?"
+        title: "İlk konuşmadan kendi düzeyinize"
       p-step-apply:
         title: "Başvuru"
-        text: "İletişim formundan bize yazarsınız."
+        text: "İletişim formundan bize yazarsınız. Müşterilerinizi anlatan tek bir cümle bile çok şey söyler."
       p-step-onboard:
         title: "Tanışma eğitimi"
-        text: "Ürün, mimari ve satış üzerine iki çalıştay yapılır."
+        text: "İki çalıştayda ürünü, mimariyi ve satış yaklaşımını ilk elden öğrenirsiniz."
       p-step-certify:
         title: "Sertifika"
-        text: "İlk ortak projeden sonra düzeyiniz belirlenir."
+        text: "Birlikte yürüttüğümüz ilk proje, neler yapabildiğinizi sahada gösterdiğiniz yerdir. Ardından düzeyiniz belirlenir."
       cta:
-        title: "Ortaklık için başvurun"
-        md: "Bize şirketinizi ve müşterilerinizi anlatın."
+        title: "Her şey bir sohbetle başlar"
+        md: "Bize kim olduğunuzu ve hangi müşterilerin yanında durduğunuzu anlatın. İlk görüşme sizi hiçbir şeye bağlamaz."
         button: "Ortaklık için başvurun"

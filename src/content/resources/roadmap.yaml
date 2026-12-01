@@ -2,6 +2,7 @@ id: roadmap
 type: resource
 kind: guide
 owner: site-team
+image: guide-roadmap
 order: 5
 product_ids: [sdk, panel]
 phases:
@@ -140,60 +141,60 @@ translations:
   tr-TR:
     status: published
     slug: yol-haritasi
-    title: "Yol haritası: P0 ile P7 arasındaki fazlar"
-    summary: "Proje sekiz fazdan oluşur. Fazların sırasını yalnız bağımlılıklar belirler. Tarih yoktur."
+    title: "Yol haritası: P0'dan P7'ye fazlar"
+    summary: "Projede sekiz faz var ve tek bir tarih yok. Sırayı yalnızca bağımlılıklar belirler, tıpkı bir evde çatının ancak duvarlar yükseldikten sonra gelmesi gibi."
     texts:
       how:
-        title: "Yol haritası nasıl okunur?"
-        md: "Bir faz, bağlı olduğu fazlar bitince başlar. Aynı sıradaki fazlar birbirini beklemez. Faz numarası iş sırası değildir."
+        title: "Yol haritasını nasıl okursunuz?"
+        md: "Bir faz, bağlı olduğu bütün fazlar biter bitmez başlar. Aynı basamaktaki fazlar birbirini beklemez, yan yana yürüyebilir. Faz numarası bir addır, kuyruktaki bir sıra değil: P6, P5 başlamadan önce başlayabilir."
       phases:
         title: "Bağımlılığa göre fazlar"
       P0:
         title: "Altyapı"
         points:
-          - "Ekip sunucuları Hetzner üzerinde kurar."
+          - "Ekip, sunucuları Hetzner üzerinde kurar."
           - "Press kontrol düzlemi ve dağıtım hattı hazırlanır."
-          - "Dört ortam açılır. Ortamların adları alpha, beta, rc ve production."
-          - "Yedekleme, izleme ve ağ güvenliği bu fazda kurulur."
+          - "Dört ortam kurulur: alpha, beta, rc ve production."
+          - "Yedekleme, izleme ve ağ güvenliği de bu fazın işidir."
       P1:
         title: "Platform çekirdeği"
         points:
           - "platform_core uygulaması kurulur."
-          - "Kiracı sitelerinde tek oturum açma çalışır."
-          - "Yetki motoru ve meta veriden çalışan panel gelir."
-          - "Yardım katmanı ve tasarım sistemi de bu fazdadır."
+          - "Kiracı sitelerinde tek oturum açma çalışır hâle gelir."
+          - "Yetki motoru ve meta veriden doğan panel eklenir."
+          - "Yardım katmanı ve tasarım sistemi de bu fazın parçasıdır."
       P2:
         title: "Ticari katman"
         points:
-          - "Türk lirası ile fiyat ve ödeme gelir."
-          - "Abonelik, fatura ve e-belge akışı kurulur."
-          - "Sözleşme ve KVKK onayları kayda geçer."
-        gate: "P1 fazındaki Keycloak adımı bitince başlar."
+          - "Türk lirasıyla fiyatlandırma ve ödeme eklenir."
+          - "Abonelikler, faturalar ve e-belgeler kurulur."
+          - "Sözleşme ve KVKK onayları kayda geçirilir."
+        gate: "Ancak P1 fazındaki Keycloak adımı tamamlandığında başlar."
       P3:
         title: "AI"
         points:
           - "AI ajan servisi ve model geçidi kurulur."
-          - "Her yazma işlemi önce önizleme gösterir."
-          - "Kişi onaylarsa işlem çalışır. Her işlem kayda geçer."
+          - "Her yazma işlemi önce bir önizleme gösterir."
+          - "Bir işlem ancak onaydan sonra çalışır ve her işlem kayda geçer."
       P4:
         title: "İlk uygulama: {{app}}"
         points:
-          - "Uygulama çerçevesi ilk kez {{app}} ile kullanılır."
+          - "Uygulama çerçevesi ilk kez {{app}} ile sahaya iner."
           - "{{app}}, Frappe HRMS üzerine kurulan bir insan kaynakları uygulamasıdır."
-          - "İlk dilim izin talepleri ve onay akışıdır."
+          - "İlk dilimi onaylı izin talepleri oluşturur."
       P6:
         title: "Operasyon düzlemi"
         points:
           - "Destek ekibi için CRM ve Helpdesk kurulur."
-          - "Operatör ekranları, çift onay ve denetim kaydı gelir."
-          - "Operatör paneli MVP sürümünden sonra bu fazda gelir."
+          - "Operatör ekranları, çift onay ve denetim kaydı eklenir."
+          - "Operatör paneli de bu fazda, MVP sürümünden sonra gelir."
       P5:
         title: "CRM ve Webshop"
         points:
-          - "CRM ve Webshop uygulamaları yayına çıkar."
-          - "İki uygulama da {{app}} ile aynı kontrol listesinden geçer."
+          - "CRM ve Webshop yayına çıkar."
+          - "İkisi de daha önce {{app}} uygulamasının geçtiği kontrol listesinden geçer."
       P7:
         title: "{{idp}} ürünü"
         points:
-          - "{{idp}} bağımsız bir giriş ürünü olarak yayına çıkar."
-          - "Başka uygulamalar da girişi bu üründen alabilir."
+          - "{{idp}}, bağımsız bir giriş ürünü olarak yayına çıkar."
+          - "Bundan sonra başka uygulamalar da girişlerini bu üründen alabilir."

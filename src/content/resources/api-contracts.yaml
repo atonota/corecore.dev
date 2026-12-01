@@ -2,6 +2,7 @@ id: api-contracts
 type: resource
 kind: guide
 owner: site-team
+image: guide-api-contracts
 order: 4
 product_ids: [panel, sdk]
 solution_ids: [vertical-saas]
@@ -51,21 +52,21 @@ translations:
   tr-TR:
     status: published
     slug: openapi-ile-api-sozlesmeleri
-    title: OpenAPI ile API sözleşmeleri
-    summary: Arka uç ile panel yalnız API sözleşmeleriyle bağlanır. Sözleşmeler OpenAPI dosyalarıdır.
+    title: "OpenAPI ile API sözleşmeleri"
+    summary: "Arka uç ile panel hiçbir zaman doğrudan el sıkışmaz. Aralarında, OpenAPI dosyalarına yazılmış bir sözleşme durur."
     body: |
       ## API sözleşmesi nedir?
 
-      API sözleşmesi hangi uçların olduğunu anlatır. Her ucun hangi veriyi aldığını ve verdiğini de anlatır. OpenAPI, bu tanımlar için yaygın bir dosya biçimidir.
+      API sözleşmesi, hangi uçların bulunduğunu ve her ucun hangi veriyi alıp hangi veriyi döndürdüğünü tarif eder. Onu fişle prizin ölçülerini belirleyen bir standart gibi düşünebilirsiniz: bu ölçülere uyan her parça ötekine oturur. OpenAPI, bu tür tanımlar için yaygın kullanılan bir dosya biçimidir.
 
       ## Neden sözleşme?
 
-      Headless panel yalnız sözleşmeyi bilir. Sözleşmenin arkasındaki arka uç değişirse panel çalışmaya devam eder. Sözleşme değişirse iki taraf da değişikliği aynı dosyada görür.
+      Headless panel yalnızca sözleşmeyi tanır, ardında olup biteni bilmez. Arka uç sözleşmenin gerisinde değişirse panel hiçbir şey olmamış gibi çalışmayı sürdürür. Sözleşmenin kendisi değişirse iki taraf da bu değişikliği aynı dosyada, satır satır görür.
 
       ## Sözleşmeler nerede?
 
-      OpenAPI dosyaları arka uç koduyla birlikte [{{backend_repo_name}}]({{backend_repo}}) deposunda yayımlanır. Depo açıldı. Depoda henüz kod yok.
+      OpenAPI dosyaları arka uç koduyla birlikte [{{backend_repo_name}}]({{backend_repo}}) deposunda yayımlanacak. Depo açıldı, ama içinde henüz kod yok.
 
       ## Yetki sunucuda kalır
 
-      API üzerinden gelen her istek aynı yetki kurallarına uyar. Panel, rapor, dışa aktarım ve AI da aynı kuralları kullanır. Karar her zaman sunucuda verilir.
+      Sözleşme bir çağrının biçimini belirler, o çağrıyı yapma hakkını değil. API üzerinden gelen her çağrı, panel, raporlar, dışa aktarımlar ve AI ile aynı yetki kurallarına uyar. Bir istek hangi kapıdan gelirse gelsin, karar her zaman sunucuda verilir.

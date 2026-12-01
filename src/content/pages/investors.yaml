@@ -1,6 +1,7 @@
 id: investors
 type: page
 owner: site-team
+image: head-investors
 demo: true
 sections:
   - id: highlights
@@ -68,11 +69,11 @@ translations:
         button: "Get in touch"
   tr-TR:
     status: published
-    title: Yatırımcı ilişkileri
-    summary: Yatırımcılar için temel rakamlar, strateji ve iletişim.
+    title: "Yatırımcı ilişkileri"
+    summary: "Tezimiz yalın. Her yeni uygulamanın ortak kullandığı tek bir temel, birbirinden kopuk bir dizi çözümden çok daha uzağa taşır. Burada temel rakamları, stratejimizi ve bize doğrudan ulaşmanın yolunu bulursunuz."
     texts:
       highlights:
-        title: "Temel rakamlar"
+        title: "Bir bakışta temel rakamlar"
         text: "Son mali yılın sonundaki durum."
       inv-arr:
         title: "yıllık tekrarlayan gelir"
@@ -81,14 +82,14 @@ translations:
       inv-retention:
         title: "net gelir tutma oranı"
       inv-customers:
-        title: "platformdaki kiracı sayısı"
+        title: "platformda çalışan kiracı"
       story:
-        title: Strateji
+        title: "Nasıl büyüyoruz"
         md: |
-          Ortak bir çekirdek üzerinde iş uygulamalarıyla büyüyoruz. Her yeni uygulama var olan kiracı, giriş ve faturalama parçalarını kullanır.
+          Pek çok SaaS sağlayıcısı her yeni ürün için aynı temel duvarları yeniden örer: kiracılar, giriş, faturalama. Biz bu temeli bir kez döker, her iş uygulamasını onun üzerine oturturuz. Ayakta duran ne varsa, sıradaki uygulama onu da paylaşır.
 
-          Odak pazarlarımız Almanya, Türkiye ve Birleşik Krallık'tır. Kod MIT lisansıyla açık kaynak kalır.
+          Yüzde 112'lik net gelir tutma oranı, mevcut kiracılarımızın bizimle birlikte büyüdüğünü gösteriyor. Odak pazarlarımız Almanya, Türkiye ve Birleşik Krallık. Kod, MIT lisansıyla açık kaynak olarak kalıyor.
       contact:
-        title: "Yatırımcı iletişimi"
-        md: "İletişim formundan bize yazın. İki iş günü içinde yanıt veririz."
+        title: "Bizimle konuşun"
+        md: "Sorularınızı birebir yanıtlamaktan memnuniyet duyarız. İletişim formundan bize yazın. Yanıtımız iki iş günü içinde size ulaşır."
         button: "Bize yazın"

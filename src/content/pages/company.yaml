@@ -1,6 +1,7 @@
 id: company
 type: page
 owner: site-team
+image: head-company
 sections:
   - { id: story, type: prose, demo: true }
   - id: approach
@@ -24,19 +25,19 @@ sections:
     demo: true
     band: true
     items:
-      - { id: team-ceo, name: Lena Hartmann }
-      - { id: team-cto, name: Emre Yıldız }
-      - { id: team-product, name: Oliver Pemberton }
-      - { id: team-design, name: Selin Aydın }
-      - { id: team-success, name: Jonas Weidner }
-      - { id: team-security, name: Charlotte Byrne }
+      - { id: team-ceo, name: Lena Hartmann, photo: portrait-lena-hartmann }
+      - { id: team-cto, name: Emre Yıldız, photo: portrait-emre-yildiz }
+      - { id: team-product, name: Oliver Pemberton, photo: portrait-oliver-pemberton }
+      - { id: team-design, name: Selin Aydın, photo: portrait-selin-aydin }
+      - { id: team-success, name: Jonas Weidner, photo: portrait-jonas-weidner }
+      - { id: team-security, name: Charlotte Byrne, photo: portrait-charlotte-byrne }
   - id: offices
     type: offices
     demo: true
     items:
-      - { id: office-berlin, address: "Musterstraße 1, 10115 Berlin, Deutschland" }
-      - { id: office-istanbul, address: "Örnek Caddesi 1, 34000 İstanbul, Türkiye" }
-      - { id: office-london, address: "1 Example Street, London EC1A 1AA, United Kingdom" }
+      - { id: office-berlin, address: "Musterstraße 1, 10115 Berlin, Deutschland", photo: office-berlin }
+      - { id: office-istanbul, address: "Örnek Caddesi 1, 34000 İstanbul, Türkiye", photo: office-istanbul }
+      - { id: office-london, address: "1 Example Street, London EC1A 1AA, United Kingdom", photo: office-london }
   - id: milestones
     type: milestones
     demo: true
@@ -224,30 +225,30 @@ translations:
         button: View open positions
   tr-TR:
     status: published
-    title: Hakkımızda
-    summary: SaaS ürünleri için açık bir çekirdek yazıyoruz. Üç ülkedeki ekibimizle ve herkesin okuyabileceği kodla çalışıyoruz.
+    title: Hep aradığımız temeli şimdi kendimiz kuruyoruz
+    summary: Üç ülkeye yayılmış bir ekip, SaaS ürünleri için açık bir temel ve herkesin okuyabileceği bir kod. Bu sayfada işin nasıl başladığını anlatıyoruz.
     texts:
       story:
-        title: Biz kimiz?
+        title: Her şey nasıl başladı?
         md: |
-          {{product}} ürününün arkasında yazılım, tasarım ve işletim ekibi var. Biz de SaaS ürünleri yazdık. Her üründe aynı temel parçaları yeniden yazdık. Bu parçalar kiracılar, giriş, yetki ve faturalamadır.
+          {{product}} ürününün ardında yazılım, tasarım ve işletim alanlarından gelen bir ekip var. Hepimiz daha önce SaaS ürünleri geliştirdik ve her seferinde iş bodrum katta başladı: kiracılar, giriş, yetkiler, faturalama. Aynı duvarları defalarca, sıfırdan yeniden ördük.
 
-          {{product}} ile bu parçaları bir kez yazıyoruz. Kod açık ve testli. İlk uygulamamız {{app}}. {{app}}, Türkiye ve Avrupa'daki şirketler için bir insan kaynakları uygulamasıdır.
+          Bir mart pazartesisinde bu temeli bir kez ve kalıcı olarak dökmeye karar verdik. Açık olacaktı, sınanmış olacaktı ve hem bizim hem de bizden sonra gelecek herkesin işine yarayacaktı. Üzerindeki ilk evi kendimiz kuruyoruz. {{app}}, Türkiye ve Avrupa'daki şirketler için bir insan kaynakları uygulaması. İlk adımını izin talepleri ve onaylarıyla atıyor.
       approach:
-        title: Nasıl çalışırız?
-        text: Günlük işimizi dört ilke belirler.
+        title: Nasıl çalışıyoruz?
+        text: Duvarda asılı duran değil, her gün yaşattığımız dört ilke.
       approach-open:
         title: "Açık"
-        text: "Kod MIT lisanslıdır. Kararları ve gereksinimleri herkes okuyabilir."
+        text: "Kod MIT lisansıyla yayımlanır. Gereksinimlerimiz ve kararlarımız da ortada, isteyen herkes okuyabilir."
       approach-tests:
         title: "Önce test"
-        text: "Her yeni yetenek önce başarısız olan bir testle başlar. Kod testten sonra yazılır."
+        text: "Her yeni yetenek, ilk çalıştırıldığında başarısız olan bir testle başlar. Başarıyı neyle ölçeceğimiz netleşmeden tek satır kod yazmayız."
       approach-languages:
         title: "Üç dil"
-        text: "Almanca, İngilizce ve Türkçe baştan eşit tutulur."
+        text: "Almanca, İngilizce ve Türkçe ilk günden eşit haklara sahip. Hiçbir dil kapıda sırasını beklemez."
       approach-approval:
         title: "Kararı insan verir"
-        text: "AI öneri yapar. Onayı yalnız bir kişi verir."
+        text: "AI dilediği kadar öneride bulunabilir. Onay vermek ise yalnızca bir insanın işidir."
       numbers:
         title: Rakamlarla ekip
       num-people:
@@ -260,52 +261,52 @@ translations:
         title: "herkese açık depo"
       team:
         title: Yönetim
-        text: "{{product}} ürününden sorumlu kişiler."
+        text: "{{product}} için sorumluluğu omuzlayan altı kişi."
       team-ceo:
         title: "Genel Müdür"
-        text: "Strateji ve iş ortaklıklarından sorumludur. Daha önce on yıl B2B yazılım işinde çalıştı."
+        text: "Stratejiyi ve iş ortaklıklarını yönetir. Daha önce on yıl boyunca B2B yazılımlar kurdu ve temellerin nereden çatladığını iyi bilir."
       team-cto:
         title: "Teknoloji Direktörü"
-        text: "Mimari ve platformdan sorumludur. Uzun yıllardır Frappe ile çalışır."
+        text: "Mimariyi ve platformu yönetir. Frappe'yi uzun yıllardır, en alt katmanına kadar tanır."
       team-product:
         title: "Ürün Direktörü"
-        text: "Müşteri ihtiyaçlarını gereksinimlere ve önceliklere dönüştürür."
+        text: "Müşterileri dikkatle dinler, isteklerini gereksinimlere ve net bir iş sırasına dönüştürür."
       team-design:
         title: "Tasarım Direktörü"
-        text: "Arayüzden, erişilebilirlikten ve tasarım sisteminden sorumludur."
+        text: "Arayüzü, erişilebilirliği ve tasarım sistemini yönetir. Her taslağı, herkesin onu kullanıp kullanamayacağına bakarak tartar."
       team-success:
         title: "Müşteri Başarısı Direktörü"
-        text: "Müşterilere kurulumdan günlük kullanıma kadar eşlik eder."
+        text: "Müşterilere ilk kurulumdan sakin ve düzenli bir iş gününe varana dek eşlik eder."
       team-security:
         title: "Bilgi Güvenliği Direktörü"
-        text: "Güvenlik süreçlerinden, denetimlerden ve acil durum planlarından sorumludur."
+        text: "Güvenlik süreçlerini, denetimleri ve acil durum planlarını yönetir. Başkaları rahat uyusun diye en kötü senaryoyu o düşünür."
       offices:
         title: Ofisler
-        text: Uzaktan çalışırız. Üç şehirde buluşuruz.
+        text: Dağınık çalışıyoruz, ama yollarımız her birinin kendine özgü bir havası olan üç şehirde kesişiyor.
       office-berlin:
         title: "Berlin"
-        text: "Merkez ofis. Satış, ürün ve müşteri başarısı ekipleri burada."
+        text: "Merkez ofisimiz. Satış, ürün ve müşteri başarısı ekipleri burada kapı komşusu."
       office-istanbul:
         title: "İstanbul"
-        text: "Yazılım ve işletim ekipleri burada. Türkiye'deki müşterilerimize yakınız."
+        text: "Yazılım ve işletim ekiplerimizin evi. Türkiye'deki müşterilerimizin hemen yanı başında."
       office-london:
         title: "Londra"
-        text: "Birleşik Krallık ve İrlanda'daki ortaklar ve müşteriler."
+        text: "Birleşik Krallık ve İrlanda'daki ortaklarımıza ve müşterilerimize açılan kapımız."
       milestones:
-        title: Önemli adımlar
+        title: Kilometre taşları
       ms-start:
-        title: "Projenin başlangıcı"
-        text: "Ekip ortak çekirdek üzerinde çalışmaya başladı."
+        title: "İlk kazma vuruldu"
+        text: "Ekip, ortak temeli atmaya başladı."
       ms-identity:
         title: "Kimlik eşitleme tamamlandı"
-        text: "Keycloak olayları Press ve Frappe ile eşitlenir. Kod ve testler bitti."
+        text: "Keycloak olayları artık Press ve Frappe ile eşitleniyor. Kod ve testler hazır."
       ms-ai:
         title: "AI sağlayıcı bağlantısı tamamlandı"
-        text: "AI sağlayıcısı bir formla bağlanır. Anahtar şifreli saklanır."
+        text: "Bir AI sağlayıcısı artık bir form üzerinden bağlanabiliyor. Sağlayıcının anahtarı şifrelenerek saklanıyor."
       ms-languages:
         title: "Siteler için üç dil"
-        text: "Siteler önce Almanca, sonra İngilizce ve Türkçe yayımlanır."
+        text: "Siteler önce Almanca, ardından İngilizce ve Türkçe konuşuyor."
       cta:
-        title: Bizimle çalışın
-        md: Açık yazılımı seven kişileri arıyoruz. Açık pozisyonlarımıza göz atın.
+        title: Bizimle birlikte inşa edin
+        md: Temelde çalışma sürüyor ve yeni ellere yer var. Açık yazılımı seviyorsanız açık pozisyonlarımıza bir göz atın.
         button: Açık pozisyonları görün

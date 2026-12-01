@@ -50,20 +50,20 @@ translations:
   tr-TR:
     status: published
     title: Çerez politikası
-    summary: Bu site çerez kullanmaz. Bu yüzden sitede çerez onay penceresi yoktur.
+    summary: Bu site çerez kullanmaz. Bu yüzden bir çerez onay penceresine de ihtiyaç yoktur.
     texts:
       none:
         title: Çerez yok
         md: |
-          Çerez, bir sitenin tarayıcınıza bıraktığı küçük bir dosyadır. Bu site çerez bırakmaz.
+          Çerez, bir web sitesinin tarayıcınıza bıraktığı küçük bir dosyadır. Bu site hiçbir çerez bırakmaz.
 
-          Bu site, çerez yazabilecek başka şirketlerin betiklerini de yüklemez. Bu yüzden onay penceresine gerek yoktur.
+          Çerez yazabilecek başka sağlayıcıların betiklerini de yüklemez. Bu nedenle bir onay penceresine ihtiyaç duymaz.
       theme:
         title: Tema tercihi çerez değildir
         md: |
-          Bir tema seçerseniz tarayıcınız bu seçimi yerel depoda saklar. Bu bilgi hiçbir sunucuya gönderilmez.
+          Bir tema seçtiğinizde tarayıcınız bu seçimi yerel depolama alanında saklar. Bu bilgi hiçbir sunucuya gönderilmez.
 
-          Seçimi silmek için sistem temasını yeniden seçin. Tarayıcı verilerini silmek de seçimi siler.
+          Seçimi silmek için yeniden sistem temasını seçin. Tarayıcı verilerinizi temizlediğinizde de seçim silinir.
       hosting:
         title: Barındırma
-        md: Siteyi GitHub Pages sunar. GitHub'ın verilerle ne yaptığını [GitHub gizlilik bildirimi]({{github_privacy}}) anlatır.
+        md: Site, GitHub Pages üzerinden sunulur. GitHub'ın verileri nasıl işlediğini [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.

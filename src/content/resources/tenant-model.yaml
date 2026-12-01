@@ -2,6 +2,7 @@ id: tenant-model
 type: resource
 kind: guide
 owner: site-team
+image: guide-tenant-model
 order: 2
 product_ids: [sdk]
 solution_ids: [multi-tenant-press, vertical-saas]
@@ -67,29 +68,29 @@ translations:
   tr-TR:
     status: published
     slug: kiraci-modeli
-    title: Kiracı modeli
-    summary: Her kiracıya bir site ve bir veritabanı. {{product}} müşteri verisini böyle ayrı tutar.
+    title: "Kiracı modeli"
+    summary: "Her kiracıya bir site, her siteye bir veritabanı. {{product}} müşterilerinin verisini ortak bir tablodaki etiketlerle değil, duvarlarla ayırır."
     body: |
       ## Kiracı nedir?
 
-      Kiracı, ürünü kullanan müşteri kuruluştur. Her kiracı kendi çalışma alanında çalışır.
+      Kiracı, ürünü kullanan müşteri kuruluştur. Aynı gün {{product}} ile çalışmaya başlayan iki şirket düşünün: her biri kendi çalışma alanında işini görür ve hiçbiri ötekinin tek bir kaydını bile göremez.
 
       ## Her kiracıya bir site
 
-      Press her kiracı için ayrı bir Frappe sitesi açar. Her sitenin kendi veritabanı vardır. Bu yüzden bir kiracının verisi başka bir siteye geçmez.
+      Press her kiracı için ayrı bir Frappe sitesi açar ve her site kendi veritabanını alır. Yani ayrım bir süzgeç ayarına bırakılmamıştır, binanın projesine işlenmiştir. Bu yüzden bir kiracının verisi başka bir siteye geçmez.
 
       ## Her sitedeki ortak parçalar
 
-      platform_core uygulaması her kiracı sitesinde çalışır. Kimlik, yetki ve menü verisini getirir. Böylece her site aynı kurallara uyar.
+      Ayrı olmak, kuralsız olmak demek değildir. platform_core uygulaması her kiracı sitesinde çalışır ve kimliği, yetkileri, menü verisini beraberinde getirir. Böylece her site aynı kurallara uyar, tıpkı bir apartmandaki dairelerin aynı yönetim planına uyması gibi.
 
       ## Planlar
 
-      Proje belgelerinde Başlangıç, Büyüme ve Kurumsal planları var. Bir deneme planı da var. Fiyatlar açık bir karardır.
+      Proje belgeleri Başlangıç, Büyüme ve Kurumsal planlarını, bir de deneme planını sayar. Fiyatlar ise hâlâ açık bir karardır.
 
       ## Her sitede ayrı giriş
 
-      Bir oturum yalnız kendi sitesinde geçerlidir. Giriş OIDC ile yapılır. Varsayılan sağlayıcı {{idp}} ürünüdür.
+      Bir oturum yalnızca kendi sitesinde geçerlidir, tek bir kapı için kesilmiş bir anahtar gibi. Giriş OIDC ile gelir ve varsayılan sağlayıcı {{idp}} ürünüdür.
 
       ## Ayrılma
 
-      Kiracı hizmetten ayrılınca verisi kurallı bir süreçle silinir. Bu iş geliştiriliyor.
+      Vedanın da düzenli olması gerekir. Bir kiracı hizmetten ayrıldığında verisi, adımları önceden belirlenmiş bir süreçle silinir. Bu iş hâlâ geliştiriliyor.

@@ -89,29 +89,29 @@ translations:
   tr-TR:
     status: published
     title: Gizlilik bildirimi
-    summary: Bu bildirim, bu siteyi ziyaret ettiğinizde hangi verilerin oluştuğunu anlatır. Bu verilere ne olduğunu da anlatır.
+    summary: Bu bildirim, siteyi ziyaret ettiğinizde hangi verilerin oluştuğunu ve bu verilere ne olduğunu açıklar.
     texts:
       summary:
         title: Kısaca
         md: |
-          - Bu site kendisi kişisel veri toplamaz.
-          - Bu site çerez ve analiz aracı kullanmaz.
-          - Bu site başka şirketlerden betik, yazı tipi veya görsel yüklemez.
+          - Bu site kendi başına hiçbir kişisel veri toplamaz.
+          - Bu site çerez ya da analiz aracı kullanmaz.
+          - Bu site başka sağlayıcılardan betik, yazı tipi veya görsel yüklemez.
       hosting:
         title: GitHub Pages ile barındırma
         md: |
-          Bu siteyi GitHub Pages sunar. GitHub Pages, GitHub şirketinin site barındırma hizmetidir.
+          Bu site, GitHub'ın web sitesi barındırma hizmeti olan GitHub Pages üzerinden sunulur.
 
-          GitHub, siteyi sunarken IP adresinizi güvenlik için kaydedebilir. IP adresi, cihazınızın internetteki adresidir. Bu kaydı biz değil GitHub tutar. Ayrıntı [GitHub gizlilik bildirimindedir]({{github_privacy}}).
+          Bir sayfayı açtığınızda GitHub, güvenlik amacıyla IP adresinizi kaydedebilir. IP adresi, cihazınızın internetteki adresidir. Bu kaydı biz değil, GitHub tutar. Ayrıntıları [GitHub gizlilik bildiriminde]({{github_privacy}}) bulabilirsiniz.
       storage:
         title: Tarayıcınızda saklanan tercih
         md: |
-          Tema düğmesiyle açık veya koyu temayı seçerseniz tarayıcınız bu seçimi saklar. Bu bilgi cihazınızdan çıkmaz. Düğmeyi kullanmazsanız hiçbir şey saklanmaz.
+          Düğmeyle açık ya da koyu temayı seçerseniz tarayıcınız bu seçimi yerel olarak saklar. Bu bilgi cihazınızdan dışarı çıkmaz. Düğmeyi kullanmazsanız hiçbir şey saklanmaz.
 
-          Yazı tipleri bu siteden yüklenir. Başka bir yazı tipi hizmetine istek gitmez.
+          Yazı tiplerini bu site kendisi sunar. Herhangi bir yazı tipi hizmetine istek gönderilmez.
       forms:
         title: Formlar
-        md: Bu sitedeki formlar şu anda veri göndermez. Formu gönderince yalnız bir teşekkür sayfası açılır.
+        md: Bu sitedeki formlar şu anda hiçbir veri göndermez. Formu gönderdiğinizde yalnızca bir teşekkür sayfası görürsünüz.
       controller:
         title: Veri sorumlusu
         md: |
@@ -121,6 +121,6 @@ translations:
       rights:
         title: Haklarınız
         md: |
-          KVKK ve Avrupa Birliği veri koruma tüzüğü size haklar verir. Örneğin verinizin işlenip işlenmediğini öğrenebilirsiniz. Verinizin düzeltilmesini veya silinmesini de isteyebilirsiniz.
+          Avrupa Birliği Genel Veri Koruma Tüzüğü ve Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK) size çeşitli haklar tanır. Bunlar arasında bilgi alma, düzeltme, silme ve itiraz hakları bulunur.
 
-          Bu bildirimle ilgili sorularınızı [sitenin GitHub kayıtlarında]({{issues}}) sorabilirsiniz. Kayıtlar herkese açıktır. Kişisel bilgi paylaşmayın.
+          Bu bildirimle ilgili sorularınızı [sitenin GitHub kayıtlarında]({{issues}}) herkese açık olarak sorabilirsiniz. Lütfen orada kişisel bilgi paylaşmayın.

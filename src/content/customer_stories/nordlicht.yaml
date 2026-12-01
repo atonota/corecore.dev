@@ -1,6 +1,7 @@
 id: nordlicht
 type: customer_story
 owner: site-team
+image: story-nordlicht
 order: 1
 demo: true
 company: "Nordlicht Logistik GmbH"
@@ -22,7 +23,7 @@ sections:
     type: testimonials
     demo: true
     items:
-      - { id: story-quote, person: Johanna Brandt, company: "Nordlicht Logistik GmbH" }
+      - { id: story-quote, person: Johanna Brandt, company: "Nordlicht Logistik GmbH", photo: portrait-johanna-brandt }
 translations:
   de-DE:
     status: published
@@ -83,28 +84,28 @@ translations:
   tr-TR:
     status: published
     slug: nordlicht-logistik
-    title: "İzin talepleri üç haftada dijital"
-    summary: "Nordlicht Logistik, 1.800 çalışanının izin taleplerini {{app}} uygulamasına taşıdı."
+    title: "Kâğıt izin formuna üç haftada veda"
+    summary: "Nordlicht Logistik, 1.800 çalışanının izin taleplerini {{app}} uygulamasına taşıdı. Bugün her talep olması gereken yere, doğru ekip liderinin önüne düşüyor."
     industry: "Lojistik, Hamburg"
     texts:
       challenge:
-        title: "Başlangıçtaki durum"
+        title: "Her şey nasıl başladı"
         md: |
-          İzin talepleri kâğıtla ve e-postayla geliyordu. Ekip liderleri takibi kaybediyordu. İnsan kaynakları her hafta onlarca soruya yanıt veriyordu.
+          Hamburg'daki depoda vardiya değişimi. İzin isteyen, ekip liderine bir kâğıt uzatıyor ya da sefer planlarının arasında kaybolup giden bir e-posta yazıyordu. Ekip liderleri işin izini çoktan kaybetmişti. İnsan kaynakları her hafta onlarca soruyu yanıtlıyordu ve bu soruların neredeyse hepsi aynıydı: Talebim ulaştı mı?
       approach:
-        title: "İzlenen yol"
+        title: "Dönüm noktası"
         md: |
-          {{product}} ekibi {{app}} uygulamasını kurdu. Roller var olan dizinden alındı. Giriş şirketin kimlik hizmetiyle yapılıyor.
+          {{product}} ekibi {{app}} uygulamasını devreye aldı ve rolleri şirketin var olan dizininden olduğu gibi aktardı. Çalışanlar şirketin kendi kimlik hizmetiyle giriş yapıyor, kimsenin yeni bir parola ezberlemesi gerekmedi. Bugün bir forklift operatörü talebini mola sırasında gönderiyor ve talep çoğu zaman bir sonraki vardiya başlamadan onaylanmış oluyor.
       results:
-        title: "Sonuçlar"
+        title: "Neler değişti"
       res-weeks:
-        title: "haftada canlıya geçiş"
+        title: "haftada kullanıma geçiş"
       res-queries:
-        title: "insan kaynaklarına daha az soru"
+        title: "insan kaynaklarına gelen soruda azalma"
       res-people:
-        title: "çalışan uygulamayı kullanıyor"
+        title: "çalışan izin talebini dijital olarak veriyor"
       quote:
-        title: "Projeden bir görüş"
+        title: "Kendi sözleriyle"
       story-quote:
-        quote: "İzin taleplerimizi üç haftada taşıdık. Onaylar artık kâğıtsız ve sorusuz ilerliyor."
+        quote: "Eskiden pazartesileri masamda bir yığın kâğıt beni beklerdi, bazılarını okumakta bile zorlanırdım. Üç hafta sonra o yığın ortadan kalktı. Artık neredeyse kimse talebinin ulaşıp ulaşmadığını sormuyor. Herkes kendi gözüyle görüyor."
         role: "İnsan Kaynakları Müdürü"

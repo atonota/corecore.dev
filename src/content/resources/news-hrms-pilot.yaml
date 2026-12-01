@@ -2,6 +2,7 @@ id: news-hrms-pilot
 type: resource
 kind: news
 owner: site-team
+image: news-hrms-pilot
 order: 22
 demo: true
 date: "2026-10-20"
@@ -28,9 +29,9 @@ translations:
   tr-TR:
     status: published
     slug: hrms-tr-pilot-donemi
-    title: "{{app}} pilot döneme başladı"
-    summary: "Üç şirket onaylı izin taleplerini günlük işinde deniyor."
+    title: "{{app}} pilot dönemine adım attı"
+    summary: "Üç şirket, onaylı izin taleplerini sıradan bir iş haftasının tam ortasında deniyor."
     body: |
-      Pilot dönemde üç şirket {{app}} ile çalışıyor. Odakta izin talepleri, onaylar ve ekip liderlerinin rolleri var.
+      Pazartesi sabahı, saat sekizi az geçiyor. Bir çalışan izin talebini gönderiyor, ekip lideri de çayı soğumadan onaylıyor. Üç şirket {{app}} uygulamasını pilot dönemde tam olarak böyle, gündelik işin akışı içinde deniyor. Odakta izin talepleri, onaylar ve ekip liderlerinin rolleri var.
 
-      Geri bildirimler doğrudan sonraki sürümlere giriyor.
+      Gelen her geri bildirim doğrudan sonraki sürümlere işleniyor. Bu pilot bir vitrin değil, bir atölye.

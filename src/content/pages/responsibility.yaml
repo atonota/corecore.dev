@@ -1,6 +1,7 @@
 id: responsibility
 type: page
 owner: site-team
+image: head-responsibility
 demo: true
 sections:
   - id: areas
@@ -83,31 +84,31 @@ translations:
         md: "Once a year we give an account of ourselves. The responsibility report sets out goals, measures and results, including where we fell short of our own intentions."
   tr-TR:
     status: published
-    title: Sorumluluklarımız
-    summary: Açık yazılım, erişilebilir arayüzler ve dikkatli işletim. Sorumluluğumuzu böyle üstleniyoruz.
+    title: "Okuyup denetleyebileceğiniz sorumluluk"
+    summary: "Sorumluluk bir ilke metninde değil, gündelik işte kendini gösterir: herkesin okuyabildiği kodda, kimseyi kapının dışında bırakmayan arayüzlerde ve yenilenebilir elektrikle çalışan sunucularda."
     texts:
       areas:
-        title: "Çalışma alanları"
+        title: "Sorumluluk taşıdığımız alanlar"
       area-open:
         title: "Açık bilgi"
-        text: "Kodumuz ve kararlarımız herkese açıktır. Başkaları bunların üzerine kurabilir."
+        text: "Kodumuz da kararlarımız da herkesin gözü önünde duruyor. Dileyen, sıfırdan başlamak yerine bunların üzerine inşa eder."
       area-access:
         title: "Erişilebilirlik"
-        text: "Her arayüz WCAG 2.2 AA yönergelerine uyar. Sitelerimiz de uyar."
+        text: "Web sitelerimiz dâhil her arayüzümüz WCAG 2.2 AA yönergelerini izler. Klavye ve ekran okuyucu bizim için sonradan akla gelen bir ek değil, tasarımın başladığı yerdir."
       area-climate:
         title: "İklim"
-        text: "Sunucularımız yenilenebilir elektrik kullanan veri merkezlerinde çalışır."
+        text: "Sunucularımız, yenilenebilir kaynaklardan gelen elektrikle çalışan veri merkezlerinde duruyor. Yine de en temiz kilovatsaat, yalın kodun hiç ihtiyaç duymadığı kilovatsaattir."
       area-education:
         title: "Eğitim"
-        text: "Öğrenciler ve meslek eğitimi veren şirketler için ücretsiz çalıştaylar düzenleriz."
+        text: "Ücretsiz çalıştaylarda öğrencilere ve meslek eğitimi veren şirketlere gerçek yazılımın nasıl doğduğunu, bütün dolambaçlı yollarıyla birlikte gösteririz."
       figures:
-        title: "Geçen yılın sonuçları"
+        title: "Geride kalan yıl, rakamlarla"
       fig-renewable:
         title: "barındırmada yenilenebilir elektrik"
       fig-hours:
-        title: "saat başka açık kaynak projelerine katkı"
+        title: "saat başkalarının açık kaynak projelerine ayrıldı"
       fig-students:
-        title: "öğrenci çalıştaylarımıza katıldı"
+        title: "öğrenci çalıştaylarımızda bizimle buluştu"
       report:
-        title: Rapor
-        md: Sorumluluk raporumuz yılda bir kez yayımlanır. Raporda hedefler, önlemler ve sonuçlar yer alır.
+        title: "Yıllık rapor"
+        md: "Yılda bir kez hesap veririz. Sorumluluk raporumuz hedefleri, önlemleri ve sonuçları ortaya koyar. Kendi niyetlerimizin gerisinde kaldığımız yerleri de saklamaz."

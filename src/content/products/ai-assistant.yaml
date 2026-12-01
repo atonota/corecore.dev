@@ -1,6 +1,7 @@
 id: ai-assistant
 type: product
 owner: site-team
+image: product-ai-assistant
 order: 3
 readiness: progress
 capabilities:
@@ -94,38 +95,38 @@ translations:
     status: published
     slug: ai-asistani
     title: Onaylı AI asistanı
-    summary: İşlem öneren ve işlemi yalnız sizin onayınızla çalıştıran bir asistan. Asistan kişinin yetkisiyle çalışır. Her işlem kayda geçer.
+    summary: İşlemleri öneren, ama onları ancak sizin onayınızla yürüten bir asistan. Kişinin kendi yetkileriyle hareket eder ve ardında eksiksiz bir kayıt bırakır.
     blocks:
       problem:
         md: |
-          AI rutin işleri üstlenebilir. Denetim olmazsa AI, kimsenin kontrol etmediği verileri değiştirebilir.
+          AI, masanızdaki rutin işlerin hatırı sayılır bir kısmını üstlenebilir. Başıboş bırakıldığında ise bir insan bakmadan verileri değiştirebilir. Pazartesi sabahı da ekip, kimin neyi değiştirdiğini bulmaya çalışarak güne başlar.
 
-          Bu yüzden {{product}} asistanı sabit kurallarla çalışır. Asistan yalnız kişinin görebildiği verileri görür. Her yazma işlemi önce bir önizleme gösterir. İşlem yalnız onaydan sonra çalışır. Onayı sunucu denetler.
+          Bu yüzden {{product}} asistanı değişmez kurallara bağlıdır. Yalnızca kişinin görmeye yetkili olduğu verileri görür. Veri yazan her işlemi önce bir önizleme olarak gösterir. İşlem ancak onaydan sonra çalışır ve bu onayı sunucu denetler.
       integrations:
         md: |
-          - **Değiştirilebilir AI sağlayıcıları.** Yönetici sağlayıcıyı bir formla ekler.
-          - **Panelle aynı yetkiler.** Karar sunucuda verilir.
-          - **Her işlemin kaydı.** Kim, ne zaman ve ne yaptı bilgisi saklanır.
+          - **Değiştirilebilir AI sağlayıcıları.** Yönetici sağlayıcıyı bir form üzerinden tanımlar.
+          - **Paneldekiyle aynı yetkiler.** Karar sunucuda verilir.
+          - **Her işlemin kaydı.** Kimin, ne zaman, ne yaptığı not edilir.
       pricing:
-        md: Asistan {{product}} ürününün parçasıdır ve MIT lisanslıdır. Hizmet olarak kullanım fiyatları henüz açıklanmadı.
+        md: Asistan {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur. Hizmet olarak işletimin fiyatları henüz açıklanmadı.
     texts:
       approval:
         title: "Öner ve onayla"
-        text: "Asistan önerir, kararı bir kişi verir."
+        text: "Asistan önerir, kararı bir insan verir. Bu sıralamayı hiçbir şey sarsamaz."
       preview-approve:
         title: "Önizle ve onayla"
-        text: "AI önce değişikliğin önizlemesini gösterir. İşlem yalnız onaydan sonra çalışır."
+        text: "AI önce değişikliğin bir önizlemesini gösterir. İşlem ancak onaydan sonra çalışır."
       ai-provider:
         title: "AI sağlayıcı bağlantısı"
-        text: "Yönetici AI sağlayıcısını bir formla ekler. Anahtar şifreli saklanır."
+        text: "Yönetici AI sağlayıcısını bir form üzerinden tanımlar. Sistem erişim anahtarını şifreleyerek saklar."
       ai-log:
         title: "AI işlem kaydı"
-        text: "Her AI işlemi kim, ne zaman ve ne yaptı bilgisiyle kayda geçer."
+        text: "Her AI işlemi kayda geçer. Kayıt, işlemi kimin başlattığını, ne zaman başlattığını ve içeriğini saklar."
       ai-area:
         title: "Paneldeki AI alanı"
-        text: "Panelin yanında sorular ve öneriler için bir alan açılır."
+        text: "Panelin yanında, sorularınıza ve önerilere ayrılmış bir alan açılır."
     faq:
       - q: AI benim onayım olmadan veri değiştirebilir mi?
-        a: Hayır. Her yazma işlemi sizin onayınızı ister. Onayı sunucu denetler.
+        a: Hayır. Veri yazan her işlem sizin onayınızı bekler ve sunucu bu onayı denetler.
       - q: Hangi AI sağlayıcıları destekleniyor?
-        a: Yönetici sağlayıcıyı bir formla ekler. Anahtar şifreli saklanır.
+        a: Sağlayıcı değiştirilebilir. Yönetici onu bir form üzerinden tanımlar, sistem de anahtarı şifreleyerek saklar.

@@ -1,6 +1,7 @@
 id: trust
 type: page
 owner: site-team
+image: head-trust
 sections:
   - id: principles
     type: features
@@ -225,89 +226,89 @@ translations:
   tr-TR:
     status: published
     title: Güven merkezi
-    summary: Güvenliğe, kişisel verilere ve hizmetin sürekliliğine nasıl yaklaştığımızı anlatır. Güvenlik açığını gizli bildirme yolunu da gösterir.
+    summary: "Güvenlik iddia edilmez, kanıtlanır. Bu sayfada güvenliğe, kişisel verilerin korunmasına ve hizmetin sürekliliğine nasıl yaklaştığımızı görürsünüz. Bir güvenlik açığını bize gizlilik içinde nasıl bildirebileceğinizi de burada bulursunuz."
     texts:
       principles:
-        title: Bilgi güvenliği ilkeleri
-        text: Bu ilkeler projenin kalite kurallarından gelir. İlkeler {{product}} ürününün her katmanında geçerlidir.
+        title: Bilgi güvenliğinin ilkeleri
+        text: "Bu ilkeler projenin kalite kurallarından doğdu. Sunucudan tarayıcıya kadar {{product}} ürününün her katmanında geçerlidir."
       pr-identity:
-        title: "Önce kimlik ve kiracı sınırı"
-        text: "Her kişinin kalıcı bir kimliği vardır. Her oturum yalnız kendi sitesinde geçerlidir."
+        title: "Önce kimlik, önce kiracı sınırı"
+        text: "Her kişi kalıcı bir kimlik taşır. Her oturum yalnız kendisi için açıldığı sitede geçerlidir, başka hiçbir sitede işe yaramaz."
       pr-permissions:
-        title: "Yetki sunucuda verilir"
-        text: "API, rapor, dışa aktarım, dosya ve AI aynı yetki kararını kullanır. Karar sunucuda verilir."
+        title: "Yetkiye sunucu karar verir"
+        text: "API, raporlar, dışa aktarımlar, dosyalar ve AI asistanı aynı tek karara uyar. Bu karar her zaman sunucuda verilir."
       pr-ai:
-        title: "Onaysız AI işlemi yok"
-        text: "Her yazma işlemi önce bir önizleme gösterir. Onayı sunucu denetler."
+        title: "Onay olmadan AI işlemi yok"
+        text: "Veri yazan her işlem önce bir önizleme gösterir. İşlemi bir insan onaylar. Sunucu bu onayı denetlemeden hiçbir şey gerçekleşmez."
       pr-tokens:
         title: "Tarayıcıda kalıcı belirteç yok"
-        text: "Belirteç, oturumu kanıtlayan kısa bir veridir. Tarayıcı belirteci kalıcı olarak saklamaz."
+        text: "Belirteç (token), bir oturumu kanıtlayan kısa ömürlü bir veridir. Tarayıcı onu hiçbir zaman kalıcı olarak saklamaz."
       pr-deps:
-        title: "Sabitlenmiş ve taranmış bağımlılıklar"
-        text: "Her PR gizli değer ve bilinen açık taramasından geçer. Eylemler sabit sürümlere bağlanır."
+        title: "Sabit sürümler, taranmış bağımlılıklar"
+        text: "Her değişiklik isteği (PR), parola ve anahtar gibi gizli değerlere ve bilinen açıklara karşı taranır. Denetim akışlarındaki eylemler (actions) sabit sürümlere bağlanır."
       pr-patch:
         title: "Kritik açık beklemez"
-        text: "Kritik açık hemen kapatılır. Her yüksek açık için bir karar kaydı tutulur."
+        text: "Kritik açıklar hemen kapatılır. Önem derecesi yüksek her açık için belgelenmiş bir karar vardır."
       report:
         title: Güvenlik açığı bildirin
         md: |
-          Güvenlik açıklarını GitHub'ın gizli bildirim özelliğiyle bildirin. Bildirimi yalnız siz ve depo yöneticileri görür.
+          Bir açığı ilk fark eden kişi, o açığı başkası kötüye kullanmadan kapatmamıza yardım eder. Bu yüzden güvenlik açıklarını lütfen GitHub'ın gizli bildirim özelliğiyle, gizlilik içinde bildirin. Bildiriminizi yalnız siz ve deponun sorumluları görebilir.
 
-          1. {{product}} deposundaki bildirim formunu açın. Bunun için bir GitHub hesabı gerekir.
-          2. Açığı adım adım anlatın. Açığın yerini ve etkisini yazın. Açığı nasıl tekrar ettiğinizi de yazın.
-          3. Açığı Issues, PR veya sosyal medyada paylaşmayın.
+          1. {{product}} deposundaki bildirim formunu açın. Bunun için bir GitHub hesabınız olmalı.
+          2. Açığı adım adım anlatın: nerede olduğunu, neye yol açtığını ve nasıl yeniden üretilebileceğini yazın.
+          3. Açığı herkese açık bir yerde paylaşmayın. Issues, PR ve sosyal medya da buna dahildir.
 
-          Kapsamda {{product}} ve idpass depolarının kodu var. Bu site ve müşteri sitesi de kapsamdadır. Frappe, ERPNext, Press veya Keycloak açıklarını ilgili projeye bildirin.
+          Kapsama {{product}} ve idpass depolarındaki kod, bu site ve müşteri sitesi girer. Frappe, ERPNext, Press veya Keycloak içindeki açıkları lütfen doğrudan ilgili projeye bildirin.
       report-links:
         title: Bildirim yolları
       link-advisory:
         title: "GitHub üzerinden gizli bildirim"
-        text: "Gizli güvenlik bildirimi formunu açar."
+        text: "Gizli güvenlik bildirimleri için formu açar."
       link-securitytxt:
         title: "security.txt"
-        text: "Güvenlik araçları için RFC 9116 iletişim dosyası."
+        text: "Güvenlik araçlarının okuyabileceği, RFC 9116 biçimindeki iletişim dosyası."
       data:
         title: Kişisel verilerin korunması
         md: |
-          - **Ayrı veritabanları.** Her kiracının kendi veritabanı vardır. Bir kiracının verisi başka bir siteye geçmez.
-          - **Hetzner üzerinde barındırma.** Platform verisi Hetzner sunucularında durur.
-          - **KVKK araçları.** Saklama süreleri, kişilerin veri talepleri ve ayrılınca silme platformun parçasıdır.
-          - **Bu site.** Bu site çerez ve analiz aracı kullanmaz. Kişisel veri toplamaz.
+          - **Ayrı veritabanları.** Her kiracının kendine ait bir veritabanı vardır. Bir kiracının verisi hiçbir zaman başka bir kiracının sitesine ulaşmaz.
+          - **Hetzner üzerinde barındırma.** Platform verileri Hetzner sunucularında durur.
+          - **KVKK araçları.** KVKK, Türkiye'nin Kişisel Verilerin Korunması Kanunu'dur. Saklama süreleri, ilgili kişilerin başvuruları ve bir kiracı ayrıldığında verilerin silinmesi platformun parçasıdır.
+          - **Bu site.** Çerez kullanmaz, analiz aracına yer vermez ve kişisel veri toplamaz.
       continuity:
         title: Hizmetin sürekliliği
-        text: İşletim için hedef değerler. Dört ortam vardır. Ortamların adları alpha, beta, rc ve production.
+        text: "İşletim için belirlediğimiz hedef değerler. Platformun dört ortamı vardır: alpha, beta, rc ve production."
       cont-uptime:
         title: "aylık hedef çalışma oranı"
       cont-rpo:
-        title: "dakika en fazla veri kaybı (RPO)"
+        title: "dakikalık veri kaybı, en kötü durumda (RPO)"
       cont-rto:
-        title: "saat içinde yeniden çalışma (RTO)"
+        title: "saat içinde yeniden hizmette (RTO)"
       cont-backup:
-        title: "gün yedek saklama süresi"
+        title: "gün boyunca saklanan yedekler"
       certificates:
         title: Sertifikalar ve denetimler
-        text: Bağımsız kuruluşların belgeleri.
+        text: Bağımsız denetim kuruluşlarının verdiği belgeler.
       cert-27001:
         title: "ISO/IEC 27001 (Demo)"
         text: "Bilgi güvenliği yönetim sistemi."
       cert-27701:
         title: "ISO/IEC 27701 (Demo)"
-        text: "Kişisel veri yönetimi için ek standart."
+        text: "Kişisel verilerin yönetimi için tamamlayıcı standart."
       cert-c5:
         title: "BSI C5 (Demo)"
-        text: "Bulut hizmetleri için ölçüt listesi."
+        text: "Bulut hizmetleri için ölçüt kataloğu."
       documents:
         title: Belgeler
-        text: Kişisel verilerle ilgili sözleşmeler ve bildirimler.
+        text: "Sözleşmeler ve gizlilik bildirimleri, hepsi bir arada."
       doc-dpa:
         title: "Veri işleme sözleşmesi"
-        text: "Verileri sizin adınıza nasıl işlediğimizi anlatır."
+        text: "Verileri sizin adınıza nasıl işlediğimizi düzenler."
       doc-sub:
         title: "Alt veri işleyenler"
         text: "Verileri bizim adımıza işleyen bütün hizmet sağlayıcılar."
       doc-privacy:
         title: "Gizlilik bildirimi"
-        text: "Bu sitenin verilerle ne yaptığını anlatır."
+        text: "Bu sitenin verilerle ne yaptığını ve neyi yapmadığını anlatır."
       doc-a11y:
         title: "Erişilebilirlik"
-        text: "Erişilebilirlik beyanımız."
+        text: "Bu sitenin erişilebilirlik beyanı."

@@ -1,6 +1,7 @@
 id: managed-operations
 type: service
 owner: site-team
+image: service-managed-operations
 order: 4
 demo: true
 product_ids: [cloud]
@@ -41,15 +42,15 @@ translations:
     status: published
     slug: isletim-ve-bakim
     title: "İşletim ve bakım"
-    summary: "Platformunuzu biz çalıştırırız. Güncellemeleri yaparız ve arızalara müdahale ederiz. Sözlerimiz açıktır."
+    summary: "Platformunuzu biz işletir, güncellemeleri biz yapar, arızalara biz yanıt veririz. Sözlerimiz kâğıt üzerinde, açık seçik durur."
     body: |
       ## Neleri üstleniriz?
 
-      - Frappe, ERPNext ve {{product}} güncellemelerini belli bir takvimle yaparız.
-      - İzleme yapar, yedek alır ve geri yükleme denemesi yaparız.
+      - Frappe, ERPNext ve {{product}} güncellemelerini belli bir takvime göre yaparız.
+      - İzlemeyi, yedeklemeyi ve geri yükleme denemelerini üstleniriz.
       - Güvenlik bildirimlerini ele alırız.
-      - Her ay çalışma süresi ve olaylar hakkında rapor veririz.
+      - Her ay çalışma süresi ve olaylar üzerine bir rapor sunarız.
 
       ## Sözlerimiz
 
-      Aylık yüzde 99,9 çalışma süresi sözü veririz. Kritik arızalara bir saat içinde müdahale ederiz.
+      Platformun her ay yüzde 99,9 oranında ayakta kalacağına söz veririz. Kritik bir arıza olduğunda bir saat içinde müdahaleye başlarız.

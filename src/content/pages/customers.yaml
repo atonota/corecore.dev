@@ -1,6 +1,7 @@
 id: customers
 type: page
 owner: site-team
+image: head-customers
 demo: true
 sections:
   - { id: list, type: collection, source: customer_stories, count: true }
@@ -40,13 +41,13 @@ translations:
   tr-TR:
     status: published
     title: Müşteri hikâyeleri
-    summary: Lojistik, ölçüm ve analiz alanındaki ekipler {{product}} ile nasıl çalışıyor?
+    summary: "Hamburg'da bir depo, İzmir'de bir kalibrasyon laboratuvarı, Manchester'da bir analiz ekibi. Üç ekip, {{product}} ile nasıl çalıştığını ve yol boyunca nelerin değiştiğini anlatıyor."
     texts:
       list:
         title: "Bütün hikâyeler"
       logos:
-        title: "{{product}} ile plan yapan ekipler"
+        title: "Şimdiden {{product}} ile plan yapan ekipler"
       cta:
-        title: "Sıradaki hikâye sizin mi?"
-        md: "Bir tanıtım gösteriminde {{product}} ürününün planınıza nasıl uyduğunu gösterelim."
+        title: "Sıradaki hikâye sizin mi olacak?"
+        md: "Bir tanıtım gösteriminde {{product}} ürününün planlarınıza nasıl oturduğunu birlikte görelim. Sorularınızı da getirin. Acele etmeden hepsini konuşalım."
         button: "Gösterim isteyin"

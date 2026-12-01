@@ -2,6 +2,7 @@ id: hr-software
 type: solution
 kind: industry
 owner: site-team
+image: solution-hr-software
 order: 4
 demo: true
 readiness: progress
@@ -46,14 +47,16 @@ translations:
     status: published
     slug: insan-kaynaklari
     title: "İnsan kaynakları"
-    summary: "Onaylı, rollere göre çalışan ve KVKK kurallarına uyan insan kaynakları uygulamaları. Temeli {{app}} uygulamasıdır."
+    summary: "Onay akışları, roller ve KVKK ile GDPR çerçevesinde veri koruması taşıyan insan kaynakları uygulamaları. Hepsi {{app}} üzerine kurulur, böylece hiçbir talep bir e-posta kutusunun dibinde tozlanıp kalmaz."
     blocks:
       audience:
         md: |
-          Bu çözüm insan kaynakları bölümleri ve insan kaynakları yazılımı satan şirketler içindir. İzin talepleri, belgeler ve çalışan bilgileri çoğu zaman e-posta ve tablolarla yürür. Onaylar gecikir. Kimin neyi değiştirdiği bilinmez.
+          Pazartesi sabahı, insan kaynakları bölümü. İzin talepleri e-posta yazışmalarının arasında kaybolmuş, belgeler tablolarda sıra bekliyor, çalışan bilgilerinin üç ayrı sürümü ortalıkta dolaşıyor. Ekip lideri de izinde olduğu için bir onay günlerdir askıda. Peki o adresi kim değiştirdi? Bunu kimse söyleyemiyor.
+
+          Bu çözüm, o manzarayı geride bırakmaya hazır insan kaynakları bölümleri ve insan kaynakları yazılımı sunan şirketler içindir.
       approach:
         md: |
-          1. {{app}} ilk parça olarak onaylı izin taleplerini getirir.
-          2. Roller ile kayıt ve alan yetkisi çalışan verisini korur.
-          3. AI asistanı talepleri hazırlar. Onayı yalnız bir kişi verir.
-          4. KVKK araçları saklama ve silme kurallarını uygular.
+          1. Temeli {{app}} atar: izin talepleri ve bu taleplerin onay akışı.
+          2. Tek tek kayıtlara ve alanlara kadar inen roller ve yetkiler çalışan verisini korur. Bir maaşı görmemesi gereken kişi o maaşı hiçbir zaman görmez.
+          3. AI asistanı talepleri hazırlar. Onayı yalnız bir insan verir ve her işlem kayda geçer.
+          4. KVKK araçları saklama ve silme kurallarını yönetir. Böylece hiçbir veri, saklanmasına izin verilen süreyi aşmaz.

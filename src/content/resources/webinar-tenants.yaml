@@ -2,6 +2,7 @@ id: webinar-tenants
 type: resource
 kind: event
 owner: site-team
+image: event-webinar-tenants
 order: 9
 demo: true
 date: "2027-01-21"
@@ -45,15 +46,17 @@ translations:
   tr-TR:
     status: published
     slug: webinar-press-ile-kiracilar
-    title: "Webinar: Press ile kiracıları güvenle ayırmak"
-    summary: "Bir saatlik canlı gösterim ve soru cevap bölümü. Çevrim içi ve ücretsiz."
+    title: "Webinar: Press kiracıları nasıl güvenle ayırır?"
+    summary: "Bir saatlik canlı gösterim, ardından söz sizde. Çevrim içi ve ücretsiz."
     body: |
       ## Konular
 
+      Yeni bir müşteri aramıza katılıyor. Peki o anda perde arkasında neler oluyor? Bunu canlı olarak gösteriyoruz:
+
       - Press her kiracı için nasıl ayrı bir site açar?
-      - Yedekler ve güncellemeler her kiracı için nasıl çalışır?
-      - Platform ekibiyle soru cevap.
+      - Yedekler ve güncellemeler her kiracıda nasıl ayrı ayrı çalışır?
+      - Platform ekibiyle soru ve cevap.
 
       ## Katılım
 
-      Webinar çevrim içi yapılır ve 60 dakika sürer. Kaydınızı [iletişim sayfasından](/~page/contact) yapın.
+      Webinar çevrim içi yapılıyor ve 60 dakika sürüyor. Kaydınızı [iletişim sayfasından](/~page/contact) yapabilirsiniz. En çetrefil sorunuzu da yanınızda getirin, platform ekibi onu merakla bekliyor.

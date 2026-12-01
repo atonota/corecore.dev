@@ -1,6 +1,7 @@
 id: solutions
 type: page
 owner: site-team
+image: head-solutions
 sections:
   - { id: industries, type: collection, source: solutions, kind: industry }
   - { id: usecases, type: collection, source: solutions, kind: use_case, band: true }
@@ -37,14 +38,14 @@ translations:
   tr-TR:
     status: published
     title: Çözümler
-    summary: Sektörler ve sık görülen işler için çözümler. Her çözüm ürünleri ve hizmetleri tek bir yolda birleştirir.
+    summary: "Her çözüm, iş gününüzü sessizce kemiren bir görevle başlar. Doğru ürünleri ve hizmetleri, adım adım yürüyebileceğiniz tek bir yolda buluşturur."
     texts:
       industries:
         title: Sektöre göre
-        text: Özel ihtiyaçları olan sektörler için çözümler.
+        text: "Mevzuatın, onay zincirlerinin ve gizli verilerin işin temposunu belirlediği sektörler için."
       usecases:
         title: Kullanım alanına göre
-        text: Her SaaS ürününde görülen işler için çözümler.
+        text: "Her SaaS ürününün er ya da geç karşısına çıkan işler için."
       cta:
-        title: Sizin durumunuz listede yok mu?
-        md: Planınızı bize anlatın. Size bir öneriyle dönelim.
+        title: "Planınız hiçbir kalıba sığmıyor mu?"
+        md: "Ne kurmak istediğinizi bize anlatın. Dikkatle okur, gereken yerde soru sorar ve size somut bir öneriyle döneriz."

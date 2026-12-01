@@ -1,6 +1,7 @@
 id: suppliers
 type: page
 owner: site-team
+image: head-suppliers
 demo: true
 sections:
   - id: steps
@@ -98,38 +99,38 @@ translations:
         button: "Submit an offer"
   tr-TR:
     status: published
-    title: Tedarikçiler
-    summary: Bize hizmet veya ürün mü sunmak istiyorsunuz? Tedarikçi kabul süreci böyle işler.
+    title: "Tedarikçilerimizle birlikte çalışmak"
+    summary: "Bir platform, ancak içinden geçtiği eller kadar güvenilirdir. Bu yüzden tedarikçilerimizi özenle seçer, onlarla konuşmayı hiç bırakmayız. Kabul süreci şöyle işler."
     texts:
       steps:
-        title: "Dört adımda kabul"
+        title: "İş birliğine dört adım"
       s-step-contact:
         title: "İletişim"
-        text: "Teklifinizi iletişim formundan gönderirsiniz."
+        text: "Teklifinizi iletişim formundan gönderirsiniz. Açık yazılmış tek bir paragraf, çoğu zaman bir yığın ekten daha çok şey anlatır."
       s-step-check:
         title: "İnceleme"
-        text: "Teklifi, güvenliği ve kişisel veri korumasını inceleriz. İnceleme yaklaşık iki hafta sürer."
+        text: "Teklifinizi, güvenlik önlemlerinizi ve kişisel verileri nasıl koruduğunuzu inceleriz. Bu inceleme yaklaşık iki hafta sürer."
       s-step-contract:
         title: "Sözleşme"
-        text: "Bir çerçeve sözleşme imzalarız. Gerekirse veri işleme sözleşmesi de imzalarız."
+        text: "İş birliğimizin kurallarını bir çerçeve sözleşme belirler. Verileri bizim adımıza işliyorsanız buna bir veri işleme sözleşmesi eklenir."
       s-step-review:
         title: "Yıllık değerlendirme"
-        text: "Yılda bir kez kaliteyi ve iş birliğini konuşuruz."
+        text: "Yılda bir kez bir araya gelir, neyin iyi gittiğini ve neyin daha iyi olması gerektiğini birlikte konuşuruz."
       requirements:
-        title: "Beklentilerimiz"
+        title: "Sizden beklediklerimiz"
       req-security:
         title: "Bilgi güvenliği"
-        text: "Yazılı bir güvenlik planı ve belirli sorumlu kişiler."
+        text: "Yazılı bir güvenlik planı ve bu planın arkasında duran, adı belli kişiler."
       req-privacy:
         title: "Kişisel veriler"
-        text: "Kişisel veriler yalnız KVKK ve Avrupa veri koruma kurallarına göre işlenir."
+        text: "Kişisel verileri yalnız Avrupa Birliği'nin Genel Veri Koruma Tüzüğü'ne (GDPR) ve Türkiye'deki Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlersiniz."
       req-ethics:
         title: "Adil çalışma"
-        text: "Tedarikçi davranış kurallarımıza uyulur."
+        text: "Tedarikçi davranış kurallarımıza uyarsınız. Bu kurallar, adil koşulların ve dürüst ticaretin yanında durur."
       req-invoice:
         title: "Elektronik fatura"
-        text: "Faturalar avro cinsinden ve elektronik olarak kesilir."
+        text: "Faturalarınızı avro cinsinden ve elektronik olarak kesersiniz. Böylece hiçbir fatura bir masanın köşesinde unutulup tozlanmaz."
       cta:
-        title: "Teklif gönderin"
-        md: "Hizmetinizi kısaca anlatın. Beş iş günü içinde dönüş yaparız."
+        title: "Neler yapabildiğinizi bize gösterin"
+        md: "Hizmetinizi birkaç cümleyle anlatın. Beş iş günü içinde bizden haber alırsınız."
         button: "Teklif gönderin"

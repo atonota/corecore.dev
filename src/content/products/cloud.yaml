@@ -1,6 +1,7 @@
 id: cloud
 type: product
 owner: site-team
+image: product-cloud
 order: 4
 readiness: planned
 demo: true
@@ -129,50 +130,50 @@ translations:
     status: published
     slug: bulut
     title: "{{product}} Cloud"
-    summary: "{{product}} yönetilen bir hizmet olarak. Kiracı sitelerinizi Hetzner üzerinde biz çalıştırırız. Siz uygulamanızla ilgilenirsiniz."
+    summary: "{{product}}, yönetilen bir hizmet olarak. Kiracı sitelerinizi Hetzner üzerinde biz çalıştırırız, siz bütün dikkatinizi uygulamanıza verirsiniz."
     blocks:
       problem:
-        md: Çok kiracılı bir sistemi kendiniz çalıştırmak zaman alır. Sunucular, yedekler, güncellemeler ve izleme ayrı bir ekip ister. {{product}} Cloud ile bu işi biz üstleniriz.
+        md: Çok kiracılı bir sistemi kendiniz işletmek, zamanınızı sessizce kemirir. Sunucular, yedekler, güncellemeler ve izleme başlı başına bir ekip ister ve o ekibin uykusu nadiren rahat geçer. {{product}} Cloud ile bu yükü sizin yerinize biz taşırız.
       integrations:
         md: |
           - **Hetzner üzerinde barındırma.** Veri merkezleri Almanya ve Finlandiya'dadır.
-          - **Dört ortam.** Ortamların adları alpha, beta, rc ve production.
-          - **OIDC ile giriş.** {{idp}} veya kendi sağlayıcınızı kullanabilirsiniz.
+          - **Dört ortam:** alpha, beta, rc ve production.
+          - **OIDC ile giriş.** {{idp}} ürününü ya da kendi sağlayıcınızı kullanabilirsiniz.
       pricing:
-        md: Bütün fiyatlar kiracı başına, aylık ve avro cinsindendir. Fiyatlara KDV dahil değildir.
+        md: Bütün fiyatlar kiracı başına, aylık ve avro cinsindendir. KDV fiyatlara dahil değildir.
     texts:
       hosting:
         title: "Yönetilen işletim"
-        text: "Kiracı sitelerinizi biz çalıştırır, yedekler ve izleriz."
+        text: "Kiracı sitelerinizi biz çalıştırır, yedekler ve izleriz. Bu yük sizin omzunuzda kalmaz."
       managed-sites:
         title: "Tek tıkla site"
-        text: "Yeni kiracı siteleri Press ile kendiliğinden açılır."
+        text: "Yeni kiracı siteleri Press aracılığıyla kendiliğinden kurulur."
       backups:
         title: "Günlük yedek"
-        text: "Her gün yedek alınır. Yedekler 30 gün saklanır."
+        text: "Her gün bir yedek alınır ve her yedek 30 gün saklanır."
       environments:
         title: "Dört ortam"
-        text: "Değişiklikler alpha, beta ve rc ortamlarından geçip production ortamına gelir."
+        text: "Her değişiklik alpha, beta ve rc duraklarından geçerek production ortamına ulaşır."
       monitoring:
-        title: "Günün her saatinde izleme"
-        text: "Arızalar kullanıcılarınız fark etmeden yakalanır."
+        title: "Gece gündüz izleme"
+        text: "Arızalar, kullanıcılarınız fark etmeden yakalanır."
       plans:
         title: "Planlar"
         text: "Her ay iptal edebilirsiniz. Fiyatlar kiracı başınadır."
       plan-trial:
-        text: "Bütün yetenekleri 14 gün deneyin."
+        text: "Bütün işlevleri 14 gün boyunca deneyin."
         features: [1 kiracı, 5 kişi, Topluluk desteği]
       plan-start:
-        text: "Tek uygulaması olan küçük ekipler için."
+        text: "Tek bir uygulamayla yola çıkan küçük ekipler için."
         features: [1 kiracı, 25 kişi, Günlük yedek, Standart destek]
       plan-growth:
-        text: "Birden çok uygulaması olan büyüyen ekipler için."
+        text: "Birden çok uygulamayı yürüten, büyüyen ekipler için."
         features: [En fazla 5 kiracı, 250 kişi, AI asistanı, Standart destek]
       plan-enterprise:
-        text: "Kendi ihtiyaçları olan büyük kurumlar için."
+        text: "Kendi kuralları ve gereksinimleri olan büyük kurumlar için."
         features: [Sınırsız kiracı, Kendi kimlik sağlayıcınız, Premium destek, Veri işleme sözleşmesi]
     faq:
       - q: Verilerim nerede durur?
-        a: Almanya ve Finlandiya'daki Hetzner veri merkezlerinde durur. Her kiracının kendi veritabanı vardır.
+        a: Verileriniz Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde durur. Her kiracının kendi veritabanı vardır.
       - q: Sonra kendi sunucumda çalıştırabilir miyim?
-        a: Evet. Kod MIT lisanslıdır. Kendi işletiminize geçerken size yardım ederiz.
+        a: Evet. Kod MIT lisansı altındadır, yani bize bağlı kalmazsınız. Kendi işletiminize geçerken bu yolculukta size eşlik ederiz.

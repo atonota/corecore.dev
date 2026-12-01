@@ -1,6 +1,7 @@
 id: implementation
 type: service
 owner: site-team
+image: service-implementation
 order: 1
 demo: true
 product_ids: [sdk, panel, cloud]
@@ -41,15 +42,15 @@ translations:
     status: published
     slug: kurulum-ve-tasima
     title: "Kurulum ve taşıma"
-    summary: "Var olan uygulamanızı ve verilerinizi {{product}} ürününe taşırız. Plan bellidir ve iş durmaz."
+    summary: "Mevcut uygulamanızı verileriyle birlikte {{product}} ürününe taşırız. Belli bir plana göre ve işinizi durdurmadan."
     body: |
       ## Neleri üstleniriz?
 
-      - Verilerinizi, rollerinizi ve iş akışlarınızı inceleriz.
-      - Verileri kiracı sitelerine taşırız.
+      - Verilerinizin, rollerinizin ve iş akışlarınızın titiz bir dökümünü çıkarırız.
+      - Verileri kiracı sitelerine aktarırız.
       - Kimlik sağlayıcınızı OIDC ile bağlarız.
-      - Yöneticilerinize eğitim veririz.
+      - Yöneticilerinizi eğitiriz.
 
       ## Sonuç
 
-      Altı ile on hafta sonra ekibiniz yeni sistemde çalışır. Eski çözüm geçiş gününe kadar yan yana çalışmaya devam eder.
+      Altı ile on hafta sonra ekibiniz yeni sistemde çalışır. Geçiş gününe kadar eski çözüm de yan yana çalışmayı sürdürür. Bu, en iyi ihtimalle kimsenin ihtiyaç duymayacağı bir güvenlik ağıdır.

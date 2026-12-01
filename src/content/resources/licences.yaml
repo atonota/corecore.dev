@@ -2,6 +2,7 @@ id: licences
 type: resource
 kind: article
 owner: site-team
+image: guide-licences
 order: 7
 product_ids: [sdk, panel]
 licences:
@@ -108,31 +109,31 @@ translations:
     status: published
     slug: lisanslar
     title: "Lisanslar"
-    summary: "{{product}} kodu MIT lisanslıdır. Kullandığımız projelerin kendi lisansları var."
+    summary: "{{product}} kodu MIT lisansıyla yayımlanır. Üzerine kurulduğu projeler ise kendi lisanslarını beraberinde getirir ve hepsi aynı koşulları koymaz."
     body: |
       ## MIT lisansı neye izin verir?
 
-      MIT kısa ve serbest bir açık kaynak lisansıdır. Kodu ücretsiz kullanabilir, değiştirebilir, dağıtabilir ve satabilirsiniz.
+      MIT, bir çay molasında baştan sona okunabilecek kadar kısa ve serbest bir açık kaynak lisansıdır. Kodu ücretsiz kullanabilir, değiştirebilir, paylaşabilir ve satabilirsiniz.
 
-      Lisansın iki koşulu var. Telif satırı ve lisans metni kodla birlikte verilir. Kod garanti olmadan verilir.
+      Karşılığında iki koşul var. Telif bildirimi ve lisans metni kodla birlikte kalır. Kod hiçbir garanti verilmeden sunulur.
 
       ## GPL-3.0 ve AGPL-3.0 ne anlama gelir?
 
-      İki lisans da kaynak kodunun paylaşılmasını ister. Kodu dağıtan kişi kaynak kodunu da aynı lisansla verir. AGPL-3.0 aynı şartı ağ üzerinden sunulan yazılım için de ister.
+      İki lisans da kaynak kodunun paylaşılmasını şart koşar. Kodu dağıtan, kaynak kodunu da aynı lisansla birlikte verir. Başka bir deyişle özgürlük, kodla birlikte yolculuk eder. AGPL-3.0 bu şartı ağ üzerinden sunulan yazılımlara da uygular.
 
-      Bu özet hukuki danışmanlık değildir. Lisansın tam metni geçerlidir.
+      Bu özet hukuki danışmanlık yerine geçmez. Bağlayıcı olan, lisansın tam metnidir.
     texts:
       table:
         title: "Projeler ve lisansları"
       frappe:
         title: "Frappe"
-        text: "Arka ucun üzerine kurulduğu çatı."
+        text: "Arka ucun üzerinde yükseldiği çatı."
       erpnext:
         title: "ERPNext"
-        text: "Kiracı sitelerindeki iş uygulaması."
+        text: "Kiracı sitelerinde çalışan iş uygulaması."
       hrms:
         title: "Frappe HRMS"
-        text: "{{app}} uygulamasının temeli."
+        text: "{{app}} uygulamasının üzerinde durduğu temel."
       hrms-tr:
         title: "{{app}}"
         text: "Frappe HRMS üzerine kurulan ilk uygulama."
@@ -144,7 +145,7 @@ translations:
         text: "{{idp}} ürününün kimlik katmanı."
       outfit:
         title: "Outfit yazı tipi"
-        text: "Bu sitenin yazı tipi."
+        text: "Şu anda okuduğunuz yazı tipi."
       jetbrains:
         title: "JetBrains Mono yazı tipi"
         text: "Kod örneklerinin yazı tipi."

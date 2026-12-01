@@ -2,6 +2,7 @@ id: oidc-guide
 type: resource
 kind: guide
 owner: site-team
+image: guide-oidc
 order: 3
 component: dep
 product_ids: [sdk]
@@ -64,27 +65,27 @@ translations:
   tr-TR:
     status: published
     slug: oidc-ile-giris
-    title: OIDC ve {{idp}} ile giriş
-    summary: "{{product}} girişi nereden alır? {{product}} ve {{idp}} neden birbirine bağlıdır?"
+    title: "OIDC ve {{idp}} ile giriş"
+    summary: "Giriş yapan içeri girmek ister, {{product}} ise kapıyı çalanın kim olduğunu bilmek. Bu yanıtın nereden geldiğini ve {{product}} ile {{idp}} ürünlerinin neden birbirine ihtiyaç duyduğunu burada bulacaksınız."
     body: |
       ## Tek cümlede OIDC
 
-      OIDC, bir uygulamanın kimin giriş yaptığını doğrulamak için kullandığı standarttır. Uygulama bir kimlik sağlayıcısına sorar. Sağlayıcı doğrulanmış bir yanıt verir.
+      OIDC, bir uygulamanın kimin giriş yaptığını doğrulamak için kullandığı standarttır. Uygulama bir kimlik sağlayıcısına danışır ve doğrulanmış bir yanıt alır. Kendisi kimlik kartı basmayan ama kartı basan kuruma güvenen bir resepsiyon görevlisini düşünün.
 
       ## Varsayılan sağlayıcı {{idp}}
 
-      {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. {{product}} girişi varsayılan olarak {{idp}} ürününden alır. OIDC destekleyen başka bir sağlayıcı {{idp}} yerine geçebilir.
+      {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. {{product}} girişi varsayılan olarak oradan alır. Ama bu seçim bağlayıcı değildir: OIDC destekleyen başka herhangi bir sağlayıcı {{idp}} ürününün yerini alabilir.
 
       ## Bugün hazır olanlar
 
-      - Keycloak ile tek oturum açma ve kapatma.
-      - Her kişi için kalıcı bir kimlik. E-posta değişse de kimlik aynı kalır.
-      - Kayıt ve alan yetkisi. Karar sunucuda verilir.
+      - Keycloak üzerinden tek oturum açma ve kapatma.
+      - Her kişi için kalıcı bir kimlik. Kişi e-posta adresini değiştirse bile bu kimlik yerinde kalır.
+      - Kayıt ve alan düzeyinde yetkiler. Kararı her zaman sunucu verir.
 
-      Hazır, kodun ve testlerin bittiği anlamına gelir. Henüz hiçbir şey canlı değil.
+      Buradaki “hazır” sözcüğü, kodun ve testlerin bittiğini anlatır. Henüz hiçbir şey canlı değil.
 
       ## Karşılıklı bağ
 
-      İki ürün tasarım gereği birbirine bağlıdır. Ürün çalışırken {{product}} girişi {{idp}} ürününden alır. Geliştirme sırasında {{idp}} ürününün Frappe parçası {{product}} ile yazılır.
+      Bağ iki yönlüdür ve bilerek böyle kurulmuştur. Ürün çalışırken {{product}} girişi {{idp}} ürününden alır. Geliştirme sırasında ise {{idp}} ürününün Frappe parçası {{product}} ile yazılır.
 
-      {{idp}} yol haritasında P7 fazındadır. Bu faz P1 ve P2 bitince başlar.
+      {{idp}}, yol haritasında P7 fazında yer alır. Bu faz, P1 ve P2 tamamlandığında başlar.

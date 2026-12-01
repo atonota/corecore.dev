@@ -2,6 +2,7 @@ id: vertical-saas
 type: solution
 kind: use_case
 owner: site-team
+image: solution-vertical-saas
 order: 1
 readiness: progress
 service_ids: [app-development, training]
@@ -48,19 +49,19 @@ translations:
   tr-TR:
     status: published
     slug: dikey-saas-uygulamasi-kurun
-    title: Dikey bir SaaS uygulaması kurun
-    summary: Bir iş uygulamasını birçok şirkete satmak istiyorsunuz. {{product}} kiracıları, girişi, yetkiyi ve paneli hazır verir.
+    title: "Dikey SaaS uygulamanızı kurun"
+    summary: "Tek bir iş uygulamasını birçok şirkete satmak istiyorsunuz. {{product}} kiracıları, girişi, yetkileri ve paneli hazır getirir, siz de gücünüzü yalnız sizin kurabileceğiniz kısma ayırırsınız."
     blocks:
       audience:
         md: |
-          Bu çözüm, bir iş uygulamasını hizmet olarak sunmak isteyen ekipler içindir. Örneğin birçok şirkete satılan bir insan kaynakları uygulaması böyledir.
+          Bu çözüm, bir iş uygulamasını hizmet olarak sunmak isteyen ekipler içindir. Aynı anda birçok şirkete satılan bir insan kaynakları uygulaması buna iyi bir örnektir.
 
-          Böyle her uygulama kiracılara, girişe, yetkiye, planlara ve bir arayüze ihtiyaç duyar. Bu parçaları yazmak zordur. Bu parçaların uygulamanın asıl iş kurallarıyla ilgisi azdır.
+          Fikir kâğıda çabucak dökülür. Sonra kimsenin beyaz tahtaya çizmediği iş başlar: kiracılar, giriş, yetkiler, planlar ve bir arayüz. Bu parçaları kurmak zordur ve asıl iş kurallarınızla pek ilgileri yoktur. Çoğu zaman fikrin kendisinden daha fazla emek isterler.
       approach:
         md: |
-          1. İş kurallarınızı bir Frappe uygulaması olarak yazın.
-          2. platform_core kimlik, yetki ve menü verisini her kiracı sitesine taşır.
-          3. Headless panel listeleri ve formları DocType tanımlarınızdan kurar.
+          1. İş kurallarınızı bir Frappe uygulaması olarak yazarsınız. Asıl uzmanlığınız orada yaşar.
+          2. platform_core kimliği, yetkileri ve menü verisini her kiracı sitesine taşır.
+          3. Yalnız API üzerinden konuşan headless panel, listeleri ve formları DocType tanımlarınızdan kendisi kurar. Her ekranı elle çizmeniz gerekmez.
           4. Press her kiracı için ayrı bir site açar.
 
-          {{app}} bu yolla kurulan ilk uygulamadır. İlk dilimi izin talepleri ve onay akışıdır. {{app}} geliştiriliyor.
+          {{app}} bu yoldan giden ilk uygulamadır. İlk dilimi, onay akışıyla birlikte izin talepleridir. {{app}} geliştiriliyor.

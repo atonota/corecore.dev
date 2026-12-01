@@ -1,6 +1,7 @@
 id: careers
 type: page
 owner: site-team
+image: head-careers
 demo: true
 sections:
   - { id: list, type: collection, source: jobs, count: true }
@@ -96,37 +97,37 @@ translations:
         text: "Within one week you will hear from us, with a clear decision and, if you wish, the reasons behind it."
   tr-TR:
     status: published
-    title: Kariyer
-    summary: SaaS ürünleri için açık bir çekirdeği bizimle birlikte yazın. Uzaktan, Berlin'de, İstanbul'da veya Londra'da.
+    title: Dünyaya gösterebileceğiniz bir iş
+    summary: SaaS ürünleri için açık bir temel kuruyoruz ve bu temele eklediğiniz her satır herkesin gözü önünde duruyor. İster uzaktan çalışın, ister Berlin, İstanbul ya da Londra'daki ofislerimizden.
     texts:
       list:
         title: "Açık pozisyonlar"
       benefits:
-        title: "Neler sunuyoruz?"
+        title: "Sizi neler bekliyor?"
       ben-remote:
-        title: "Her yerden çalışma"
-        text: "Evden veya üç ofisimizden birinden çalışabilirsiniz."
+        title: "Yerden bağımsız"
+        text: "Çalışma odanızda, mutfak masanızda ya da üç ofisimizden birinde çalışın. Gününüz nereyi gerektiriyorsa orası sizin masanızdır."
       ben-open:
         title: "Her gün açık kaynak"
-        text: "Yazdığınız kod herkese açıktır. Kodu özgeçmişinizde gösterebilirsiniz."
+        text: "Yazdığınız kod herkese açık ve üzerinde sizin adınız var. Özgeçmişinizde onu anlatmakla kalmayın, doğrudan gösterin."
       ben-learning:
         title: "Eğitim bütçesi"
-        text: "Kurs, kitap ve konferanslar için yılda 1.500 €."
+        text: "Kurslar, kitaplar ve konferanslar için yılda 1.500 €. Paranın nereye gideceğine merakınız karar verir."
       ben-time:
-        title: "Belli çalışma saatleri"
-        text: "Ortak çalışma saatleri 10.00 ile 15.00 arasıdır. Diğer saatler esnektir."
+        title: "Öngörülebilir saatler"
+        text: "Ortak çalışma saatlerimiz 10.00 ile 15.00 arasında, böylece toplantıların sabit bir yeri olur. Günün geri kalanını siz düzenlersiniz."
       process:
         title: "Başvuru nasıl ilerler?"
-        text: "Dört adım vardır. Süreç çoğunlukla üç haftada biter."
+        text: "Dört adım, çoğunlukla üç hafta içinde tamamlanır. Her adımda nerede durduğunuzu bilirsiniz."
       proc-apply:
         title: "Başvuru"
-        text: "Kendinizi birkaç cümleyle anlatmanız yeterlidir. Özgeçmiş zorunlu değildir."
+        text: "Kendinizi anlatan birkaç içten cümle yeterli. Özgeçmiş gönderirseniz seviniriz, ama zorunlu değil."
       proc-call:
-        title: "Tanışma görüşmesi"
-        text: "Ekip lideriyle 30 dakikalık bir görüşme yapılır."
+        title: "Tanışma"
+        text: "Ekip lideriyle 30 dakikalık bir görüşme yaparız. Siz de bize en az bizim size sorduğumuz kadar soru sorabilirsiniz."
       proc-task:
         title: "Uygulama görevi"
-        text: "Günlük işimizden küçük ve ücretli bir görev verilir."
+        text: "Uydurma bir bulmaca yerine, gerçek iş günümüzden alınmış küçük ve ücretli bir görev."
       proc-offer:
         title: "Teklif"
-        text: "Bir hafta içinde kararımızı bildiririz."
+        text: "Bir hafta içinde size net bir kararla döneriz. İsterseniz kararın gerekçesini de paylaşırız."

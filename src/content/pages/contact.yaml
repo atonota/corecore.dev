@@ -1,6 +1,7 @@
 id: contact
 type: page
 owner: site-team
+image: head-contact
 sections:
   - id: form
     type: form
@@ -124,46 +125,46 @@ translations:
   tr-TR:
     status: published
     title: İletişim
-    summary: Satış, tanıtım gösterimi, iş ortaklığı, tedarik, basın veya genel bir soru. Konunuzu seçin. Size dönüş yapalım.
+    summary: "Her iş birliği ilk bir mesajla başlar. Satış, tanıtım gösterimi, iş ortaklığı, tedarik, basın ya da genel bir soru: konunuzu seçin, biz de size dönelim."
     texts:
       form:
         title: Bize yazın
-        text: Zorunlu yazan alanları doldurun. Konunuza göre başka alanlar da açılır.
+        text: "Yanında “zorunlu” yazan alanları doldurun. Konunuza göre yeni alanlar açılır. Böylece mesajınız bize ilk seferde eksiksiz ulaşır."
       intents:
         title: Size nasıl yardım edebiliriz?
-        text: Her konuyu şöyle ele alıyoruz.
+        text: "Her konuyu nasıl ele aldığımızı aşağıda bulursunuz."
       intent-sales:
         title: "Satış"
-        text: "Planlar, teklifler ve sözleşmeler hakkında sorular. Bir iş günü içinde yanıt veririz."
+        text: "Planlar, teklifler ve sözleşmelerle ilgili sorular. Yanıtımız bir iş günü içinde elinizde olur."
       intent-demo:
         title: "Tanıtım gösterimi"
-        text: "Sizin kullanım alanınızla 45 dakikalık bir gösterim. Pazartesiden cumaya kadar."
+        text: "Kendi kullanım senaryonuza göre hazırlanan, 45 dakikalık bir gösterim. Pazartesiden cumaya randevu alabilirsiniz."
       intent-partnership:
         title: "İş ortaklığı"
-        text: "Satış, kurulum veya teknoloji ortaklığı. Ortaklık programını size anlatırız."
+        text: "Satış, kurulum ya da teknoloji ortaklığı. Hangisini düşünüyorsanız ortaklık programımızı size tanıtalım."
       intent-supplier:
         title: "Tedarikçiler"
-        text: "Hizmet ve ürün teklifleri. Teklifleri tedarikçi sürecimizle inceleriz."
+        text: "Hizmet ve ürün teklifleri. Her teklifi tedarikçi sürecimize göre özenle inceleriz."
       intent-media:
         title: "Basın ve medya"
-        text: "Röportaj, bilgilendirme görüşmesi ve görseller."
+        text: "Yayın kuruluşları için röportaj, arka plan görüşmesi ve görsel malzeme."
       intent-general:
         title: "Genel soru"
-        text: "Diğer her konu. Mesajınızı doğru kişiye iletiriz."
+        text: "Başka hiçbir başlığa sığmayan her şey. Mesajınızı doğru kişiye biz ulaştırırız."
       channels:
         title: Bize ulaşmanın başka yolları
-        text: Destek ve güvenlik için ayrı kanallar var.
+        text: "Destek ve güvenliğin kendi kanalları var. Böylece hiçbir mesaj yanlış kutuya düşmez."
       channel-support:
         title: "Destek"
-        text: "Kullanım yardımı ve hata bildirimi."
+        text: "Kullanımla ilgili yardım ve hata bildirimleri."
       channel-security:
         title: "Güven merkezi"
-        text: "Güvenlik açığını gizli bildirin."
+        text: "Güvenlik açıklarını gizlilik içinde bildirin."
       channel-github:
         title: "GitHub"
-        text: "Teknik soruları herkese açık kayıtlarda sorun."
+        text: "Teknik sorularınızı herkese açık kayıtlarda sorun."
       details:
         title: İletişim bilgileri
       office-berlin:
         title: "Merkez ofis"
-        text: "Pazartesiden cumaya, 09.00 ile 17.00 arasında ulaşabilirsiniz."
+        text: "Pazartesiden cumaya, 09.00 ile 17.00 arasında bize ulaşabilirsiniz."

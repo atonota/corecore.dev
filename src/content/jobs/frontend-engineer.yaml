@@ -56,23 +56,23 @@ translations:
     status: published
     slug: react-on-yuz-muhendisi
     title: "Ön Yüz Mühendisi, React"
-    summary: "Headless paneli React ve Ant Design ile geliştirirsiniz."
+    summary: "Headless panelin yüzünü React ve Ant Design ailesiyle siz çizersiniz. Tipik bir sabah bir DocType tanımıyla başlar ve Almancada, İngilizcede ve Türkçede aynı rahatlıkla yerine oturan bir formla biter."
     location: "İstanbul veya uzaktan"
-    employment: "Tam zamanlı, süresiz"
+    employment: "Tam zamanlı, belirsiz süreli"
     body: |
       ## Görevleriniz
 
-      - Meta veriden listeler, formlar ve raporlar kurarsınız.
-      - Arayüzlerin WCAG 2.2 AA düzeyine uymasını sağlarsınız.
-      - Arayüzleri farklı tarayıcılarda ve ekran boyutlarında test edersiniz.
+      - Panelin meta veriden, yani arka ucun DocType tanımlarından ürettiği listeleri, formları ve raporları siz kurarsınız.
+      - Her görünümün WCAG 2.2 AA düzeyini karşılamasını sağlarsınız. Kullanıcı klavyeyle, ekran okuyucuyla ya da dar bir telefon ekranından gelse de fark etmez.
+      - Arayüzleri, hiçbir müşteri görmeden önce farklı tarayıcılarda ve ekran boyutlarında otomatik olarak sınarsınız.
 
-      ## Aradığımız özellikler
+      ## Aradığımız kişi
 
-      - React ve TypeScript deneyimi.
-      - Birden çok dilde açık arayüz kurma becerisi.
-      - Tarayıcıda otomatik test deneyimi.
+      - React ve TypeScript deneyimi, tercihen büyük formlar ve çok sayıda durumla.
+      - Birden çok dilde açık arayüz kurma sezgisi. Bir Almanca kelime İngilizce karşılığının iki katı uzun olduğunda bile.
+      - Tarayıcıda otomatik test deneyimi ve kararsız bir testi kökündeki nedene kadar izleyecek sabır.
 
       ## Sunduklarımız
 
       - Yıllık 55.000 € ile 70.000 € arasında maaş.
-      - İstanbul ofisinde size ait bir çalışma alanı.
+      - Ne zaman bir çalışma arkadaşı ortamı isterseniz, İstanbul ofisinde size ait bir masa.

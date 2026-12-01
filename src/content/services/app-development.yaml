@@ -1,6 +1,7 @@
 id: app-development
 type: service
 owner: site-team
+image: service-app-development
 order: 2
 demo: true
 product_ids: [sdk, panel]
@@ -41,15 +42,15 @@ translations:
     status: published
     slug: uygulama-gelistirme
     title: "İş uygulaması geliştirme"
-    summary: "İş uygulamanızı {{product}} üzerinde bir Frappe uygulaması olarak yazarız. Testler baştan yazılır."
+    summary: "İş uygulamanızı {{product}} üzerinde bir Frappe uygulaması olarak inşa ederiz. Testler ilk günden işin içindedir."
     body: |
       ## Neleri üstleniriz?
 
-      - İş modelini DocType tanımları olarak kurarız.
-      - Onaylı ve yetkili iş akışlarını kurarız.
+      - İş modelinizi DocType tanımlarına dökeriz.
+      - Onaylarla ve yetkilerle işleyen iş akışları kurarız.
       - Headless panelde ekranları hazırlarız.
-      - Her yetenek için otomatik test yazarız.
+      - Her işlev için otomatik testler yazarız.
 
       ## Sonuç
 
-      Her kiracı sitesinde çalışan bir uygulama elde edersiniz. Uygulama {{app}} ile aynı kontrol listesinden geçer.
+      Elinize, her kiracı sitesinde çalışan ve {{app}} ile aynı kontrol listesinden geçen bir uygulama geçer. Ne özel bir yol var ne de bir istisna.

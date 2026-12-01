@@ -45,18 +45,18 @@ translations:
         text: "Every product at a glance, each with its honest status."
   tr-TR:
     status: published
-    title: Mesajınız için teşekkür ederiz
-    summary: Bilgilerinizi aldık. Size en kısa sürede dönüş yapacağız.
+    title: Bize yazdığınız için teşekkür ederiz
+    summary: Bilgilerinizi aldık. Ekibimizden biri en kısa sürede size bizzat dönecek.
     texts:
       next:
-        title: Sonra ne olacak?
-        text: Bu arada buradan başka bilgilere ulaşabilirsiniz.
+        title: Biz size dönene kadar
+        text: Aradaki zamanı değerlendirmek isterseniz, işte birkaç güzel okuma önerisi.
       next-home:
         title: "Ana sayfa"
-        text: "Genel bakışa dönün."
+        text: "Başa ve büyük resme dönün."
       next-resources:
         title: "Kaynaklar"
-        text: "Rehberleri ve makaleleri okuyun."
+        text: "Daha derine inmek isteyenler için rehberler ve makaleler."
       next-products:
         title: "Ürünler"
-        text: "Bütün ürünleri ve durumlarını görün."
+        text: "Bütün ürünler tek bakışta. Her biri bugünkü durumunu dürüstçe gösterir."

@@ -1,6 +1,7 @@
 id: services
 type: page
 owner: site-team
+image: head-services
 demo: true
 sections:
   - { id: list, type: collection, source: services, count: true }
@@ -68,25 +69,25 @@ translations:
   tr-TR:
     status: published
     title: Hizmetler
-    summary: Kurulumdan işletime kadar. Ekibimiz SaaS ürününüze giden yolda size eşlik eder.
+    summary: İlk kurulumdan günlük işletime kadar yanınızdayız. SaaS ürününüze giden yolda, siz nereye kadar isterseniz oraya kadar size eşlik ederiz.
     texts:
       list:
         title: "Sunduklarımız"
       how:
         title: "Birlikte nasıl çalışırız?"
-        text: "İlk görüşmeden canlı işletime dört adım."
+        text: "İlk sohbetten canlı işletime dört adımda varırız."
       step-talk:
         title: "Tanışma"
-        text: "Planınızı, verinizi ve hedeflerinizi anlarız."
+        text: "Plan yapmadan önce dinleriz. Projenizi, verilerinizi ve hedeflerinizi gerçekten anlamak isteriz."
       step-plan:
         title: "Planlama"
-        text: "Mimariyi, kapsamı ve akışı öneririz. Her aşamanın sonucu bellidir."
+        text: "Mimariyi, kapsamı ve işin akışını öneririz. Her aşama, elle tutulur ve net bir sonuçla kapanır."
       step-build:
         title: "Kurulum"
-        text: "Ekibinizle birlikte kurarız. Her değişiklik testle gelir."
+        text: "Ekibinizle omuz omuza çalışırız. Her değişiklik yanında testleriyle gelir."
       step-run:
         title: "İşletim"
-        text: "İşletimi biz üstleniriz. İsterseniz işletimi düzenli biçimde ekibinize devrederiz."
+        text: "İşletimi ya biz üstleniriz ya da ekibinize düzenli bir devirle teslim ederiz. Devraldığınız sistem, her anahtarı kendi çivisinde asılı duran bir eve benzer."
       cta:
-        title: "Projeniz için teklif"
-        md: "Projenizi bize anlatın. Size avro cinsinden bir teklif gönderelim."
+        title: "Projeniz için bir teklif"
+        md: "Projenizi bize birkaç cümleyle anlatın. Size avro cinsinden bir teklif hazırlayalım."

@@ -1,6 +1,7 @@
 id: sdk
 type: product
 owner: site-team
+image: product-sdk
 order: 1
 readiness: progress
 capabilities:
@@ -226,92 +227,92 @@ translations:
     status: published
     slug: sdk
     title: "{{product}} SDK"
-    summary: Frappe üzerinde çok kiracılı SaaS uygulamaları için çekirdek. Giriş, yetki, kiracılar ve onaylı AI hazır gelir.
+    summary: Frappe üzerinde çok kiracılı SaaS uygulamaları için sağlam bir zemin. Giriş, yetki, kiracılar ve onaylı AI ilk günden yapının parçasıdır.
     blocks:
       problem:
         md: |
-          Her SaaS ürünü aynı temel parçalara ihtiyaç duyar. Bu parçalar kiracılar, giriş, yetki, planlar ve paneldir. Bu parçaları her uygulama için yeniden yazmak zaman kaybettirir. Yeniden yazmak hataya da yol açar.
+          Bu sahneyi tanıyorsunuz. Yeni bir SaaS projesi yola çıkar ve daha ilk iş kuralı yazılmadan ekibiniz yine aynı temeli döker: kiracılar, giriş, yetkiler, planlar ve bir panel. Beşinci seferde her hamle ezberdedir. Yine de hatalar her defasında başka bir köşeden içeri sızar ve haftalar avuçtan kayıp gider.
 
-          SDK bu parçaları bir kez yazar. Her uygulama aynı parçaları kullanır. Ekibiniz yalnız kendi uygulamasının iş kurallarını yazar.
+          {{product}} bu kısır döngüyü kırar. SDK yapı taşlarını bir kez ve her uygulama için aynı biçimde sunar. Ekibinize yalnızca uygulamanızı ötekilerden ayıran kısım kalır: iş mantığı.
       integrations:
         md: |
-          - **Frappe 16 ve ERPNext 16** her kiracı sitesinin temelidir.
-          - **Press** siteleri, planları ve faturaları yönetir.
-          - **OIDC** giriş için kullanılır. Varsayılan sağlayıcı Keycloak tabanlı {{idp}} ürünüdür. Başka bir OIDC sağlayıcısı da kullanılabilir.
-          - **OpenAPI** arka uç ile panel arasındaki API sözleşmelerini tanımlar.
+          - **Frappe 16 ve ERPNext 16** her kiracı sitesine dayanak olur.
+          - **Press** siteleri, planları ve faturaları tek elden yönetir.
+          - **OIDC** girişi düzenler. Varsayılan sağlayıcı, Keycloak üzerine kurulu {{idp}} ürünüdür. OIDC destekleyen başka bir sağlayıcı da onun yerini alabilir.
+          - **OpenAPI** arka uç ile panel arasındaki API sözleşmelerini yazıya döker.
       pricing:
         md: |
-          Kod MIT lisanslıdır. Kodu ücretsiz kullanabilirsiniz.
+          Kod MIT lisansı altındadır. Onu ücretsiz kullanabilirsiniz.
 
-          Hizmet olarak kullanım için planlar var. Belgelerde Başlangıç, Büyüme, Kurumsal ve bir deneme planı geçer. Fiyatlar açık bir karardır ve henüz açıklanmadı.
+          Hizmet olarak işletim için planlar hazırlanıyor: Başlangıç, Büyüme, Kurumsal ve bir deneme planı. Fiyatlar hâlâ açık bir karardır ve henüz açıklanmadı.
     texts:
       tenants:
         title: "Kiracılar ve planlar"
-        text: "Her kiracı kendi sitesinde ve kendi veritabanında çalışır. Press siteleri, planları ve faturaları yönetir."
+        text: "Her kiracı kendi evinde oturur: kendi veritabanı olan ayrı bir sitede. Siteleri, planları ve faturaları Press yönetir."
       site-per-tenant:
         title: "Kiracı başına ayrı site"
-        text: "Press her kiracı için ayrı bir Frappe sitesi açar. Her sitenin kendi veritabanı vardır."
+        text: "Press her kiracı için kendi veritabanına sahip ayrı bir Frappe sitesi açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
       plans-trial:
         title: "Planlar ve deneme"
-        text: "Belgelerde Başlangıç, Büyüme ve Kurumsal planları var. Bir deneme planı da var. Fiyatlar henüz açıklanmadı."
+        text: "Proje belgeleri üç plan sayar: Başlangıç, Büyüme ve Kurumsal. Bunlara bir deneme planı eşlik eder. Fiyatlar henüz açıklanmadı."
       billing:
         title: "Ödeme ve fatura"
-        text: "Ödeme, abonelik ve e-belge akışı ticari katmanla gelir. Bu katman P2 fazındadır."
+        text: "Ödeme, abonelik ve e-belge, P2 fazında ticari katmanla birlikte gelir."
       identity:
         title: "Kimlik ve yetki"
-        text: "Varsayılan giriş {{idp}} ile OIDC üzerinden yapılır. Sağlayıcı değiştirilebilir."
+        text: "Giriş varsayılan olarak {{idp}} üzerinden, OIDC ile yapılır. Sağlayıcıyı değiştirmek ise sizin elinizdedir."
       idp-sign-in:
         title: "{{idp}} ile giriş"
-        text: "{{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. {{product}} girişi bu üründen alır."
+        text: "{{idp}}, projenin Keycloak üzerine kurduğu kendi kimlik ürünüdür. {{product}} girişini bu kaynaktan alır."
       sso:
         title: "Tek oturum açma ve kapatma"
-        text: "Kullanıcı bir kez giriş yapar. Çıkış yapınca bağlı sitelerden de çıkar."
+        text: "Bir kez giriş yapan kişi, bağlı bütün sitelerde oturum açmış olur. Çıkış yaptığında da hepsinden birden çıkar."
       persistent-id:
         title: "Kalıcı kullanıcı kimliği"
-        text: "Her kullanıcı değişmeyen tek bir kimlikle eşlenir. E-posta değişse de kimlik aynı kalır."
+        text: "Her kişiye hiç değişmeyen bir kimlik verilir. E-posta adresi değişse bile bu kimlik yerinden kıpırdamaz."
       record-field-permissions:
         title: "Kayıt ve alan yetkisi"
-        text: "Yetki motoru her kayıt ve her alan için karar verir. Karar sunucuda verilir."
+        text: "Yetki mantığı her kaydı ve her alanı tek tek tartar. Hüküm tarayıcıda değil, sunucuda verilir."
       ai:
         title: "İnsan onaylı AI"
-        text: "AI asistanı kullanıcının yetkisiyle çalışır. Her yazma işleminden önce bir önizleme gösterir."
+        text: "AI asistanı, kendisine soru soran kişinin yetkileriyle çalışır, ne eksik ne fazla. Veri yazan her işlemden önce size bir önizleme sunar."
       preview-approve:
         title: "Önizle ve onayla"
-        text: "AI önce değişikliğin önizlemesini gösterir. Kişi onaylarsa işlem çalışır. Onay sunucuda denetlenir."
+        text: "AI önce neyin değişeceğini gösterir. İşlem ancak onaydan sonra çalışır ve sunucu bu onayın gerçekten verildiğini denetler."
       ai-provider:
         title: "AI sağlayıcı bağlantısı"
-        text: "Yönetici AI sağlayıcısını bir formla ekler. Anahtar şifreli saklanır."
+        text: "Yönetici AI sağlayıcısını bir form üzerinden tanımlar. Sistem erişim anahtarını şifreleyerek saklar."
       ai-log:
         title: "AI işlem kaydı"
-        text: "Her AI işlemi kim, ne zaman ve ne yaptı bilgisiyle kayda geçer."
+        text: "Her AI işlemi kayda geçer. Kayıt, işlemi kimin başlattığını, ne zaman başlattığını ve içeriğini saklar."
       kvkk:
         title: "KVKK araçları"
-        text: "KVKK, Türkiye'nin kişisel verileri koruma kanunudur. Bu araçlar kanunun gereklerini kayda bağlar."
+        text: "KVKK, Türkiye'deki Kişisel Verilerin Korunması Kanunu'dur. Bu araçlar kanunun isteklerini sistemin içinde karşılar."
       retention-requests:
-        title: "Saklama ayarları ve veri talepleri"
-        text: "Yönetici saklama sürelerini ayarlar. Kişilerin veri taleplerini kayıtla izler."
+        title: "Saklama ve veri talepleri"
+        text: "Verilerin ne kadar saklanacağına yönetici karar verir. İlgili kişilerden gelen talepler, izi sürülebilir biçimde ele alınır."
       tenant-exit:
         title: "Kiracı ayrılınca veri silme"
-        text: "Kiracı hizmetten ayrılınca verisi kurallı bir süreçle silinir."
+        text: "Bir kiracı hizmetten ayrıldığında vedası da düzenli olur: verileri, adımları önceden belirlenmiş bir süreçle silinir."
       consent-centre:
         title: "Rıza tercih merkezi"
-        text: "Kişi verdiği izinleri tek bir ekrandan görür ve değiştirir."
+        text: "Kişi verdiği rızaları tek bir yerden görür ve değiştirir."
       apps:
         title: "SDK üzerindeki uygulamalar"
-        text: "{{product}} üzerindeki her uygulama aynı kontrol listesinden geçer."
+        text: "{{product}} üzerindeki her uygulama aynı kontrol listesinden geçer. Kestirme yol yoktur."
       hrms-tr:
         title: "İlk uygulama: {{app}}"
-        text: "{{app}}, Frappe HRMS üzerine kurulan bir insan kaynakları uygulamasıdır. İlk dilimi izin talepleri ve onay akışıdır. {{app}} GPL-3.0 lisansını kullanır."
+        text: "{{app}}, Frappe HRMS üzerine kurulan bir insan kaynakları uygulamasıdır. Yolculuk, onay akışıyla işleyen izin talepleriyle başlar. {{app}} GPL-3.0 lisansıyla sunulur."
       crm-webshop:
         title: "CRM ve Webshop"
-        text: "CRM ve Webshop uygulamaları P5 fazında planlandı."
+        text: "CRM ve Webshop, P5 fazı için planlandı."
       operator-panel:
         title: "Operatör paneli"
-        text: "MVP sürümünde operatörler Frappe'nin yönetim ekranını kullanır. Operatör paneli MVP sürümünden sonra gelir. MVP, ürünün ilk kullanılabilir sürümüdür."
+        text: "Ürünün ilk kullanılabilir sürümü olan MVP'de operatörler Frappe'nin yönetim ekranında çalışır. Kendine ait bir operatör paneli MVP'den sonra gelir."
     faq:
-      - q: SDK'yı bugün kurabilir miyim?
-        a: Hayır. SDK'nın paketlenmesi ve dağıtımı henüz açık bir karardır. Kod GitHub kuruluşunun depolarında yayımlanır.
-      - q: Giriş için {{idp}} kullanmak zorunda mıyım?
-        a: Hayır. {{idp}} varsayılan sağlayıcıdır. OIDC destekleyen başka bir sağlayıcı onun yerine geçebilir.
-      - q: Bir kiracının verisi nerede durur?
-        a: Her kiracının kendi sitesi ve kendi veritabanı vardır. Platform Hetzner sunucularında çalışır.
+      - q: "SDK'yı bugün kurabilir miyim?"
+        a: "Henüz değil. SDK'nın nasıl paketlenip dağıtılacağı hâlâ açık bir karardır. Kod, GitHub kuruluşunun depolarında yayımlanır."
+      - q: "Giriş için {{idp}} kullanmak zorunda mıyım?"
+        a: "Hayır. {{idp}} varsayılan seçenektir, bir zorunluluk değildir. OIDC destekleyen başka herhangi bir sağlayıcı onun yerine geçebilir."
+      - q: "Bir kiracının verisi nerede durur?"
+        a: "Her kiracının kendi sitesi ve kendi veritabanı vardır. Platform Hetzner sunucularında çalışır."

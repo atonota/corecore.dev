@@ -1,6 +1,7 @@
 id: governance
 type: page
 owner: site-team
+image: head-governance
 demo: true
 sections:
   - id: bodies
@@ -71,26 +72,28 @@ translations:
           - Speak-up policy
   tr-TR:
     status: published
-    title: Kurumsal yönetim
-    summary: Kimin karar verdiği, kimin denetlediği ve hangi kuralların geçerli olduğu.
+    title: "Rolleri açık, kuralları yazılı kurumsal yönetim"
+    summary: "Güç paylaşıldığında ve her karar ikinci bir sesle buluştuğunda güven kendiliğinden filizlenir. Bu sayfada kimin karar verdiğini, kimin denetlediğini ve hangi kurallara bağlı kaldığımızı görebilirsiniz."
     texts:
       bodies:
-        title: "Kurullar"
+        title: "Kurullar ve görevleri"
       body-management:
         title: "Yönetim"
-        text: "İki kişi şirketi birlikte yönetir ve şirketi dışarıda temsil eder."
+        text: "Şirketi iki kişi birlikte yönetir ve dışarıda temsil eder. Önemli kararların yükünü ikisi omuz omuza taşır."
       body-advisory:
         title: "Danışma kurulu"
-        text: "Üç bağımsız üye yılda dört kez yönetime danışmanlık yapar."
+        text: "Üç bağımsız üye yılda dört kez yönetime danışmanlık yapar. Masaya dışarıdan bir bakış getirirler, rahatsız edici soruları sormaktan da çekinmezler."
       body-security:
         title: "Güvenlik kurulu"
-        text: "Riskleri ve güvenlik olaylarını değerlendirir. Her ay toplanır."
+        text: "Kurul her ay toplanır. Riskleri henüz küçükken, güvenlik olaylarını ise ortaya çıktıkları anda değerlendirir."
       body-ethics:
         title: "Uyum"
-        text: "Bir uyum sorumlusu yasalara ve iç kurallara uyulduğunu denetler."
+        text: "Bir uyum sorumlusu, büyük işlerde de küçük ayrıntılarda da yasalara ve iç kurallarımıza uyduğumuzdan emin olur."
       policies:
-        title: Politikalar
+        title: "Politikalarımız"
         md: |
+          Bizi ölçebileceğiniz çerçeveyi dört belge çizer:
+
           - Çalışanlar ve tedarikçiler için davranış kuralları
           - Bilgi güvenliği politikası
           - Çıkar çatışması politikası

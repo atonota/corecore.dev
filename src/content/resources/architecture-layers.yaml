@@ -2,6 +2,7 @@ id: architecture-layers
 type: resource
 kind: guide
 owner: site-team
+image: guide-architecture-layers
 order: 1
 component: arch
 product_ids: [sdk, panel]
@@ -80,33 +81,35 @@ translations:
   tr-TR:
     status: published
     slug: katmanli-mimari
-    title: Katmanlı mimari
-    summary: Girişten sunuculara kadar. {{product}} içinde her katmanın tek bir işi var.
+    title: "Katman katman mimari"
+    summary: "Girişten sunuculara kadar {{product}} içindeki her katmanın tek bir işi var. Sizi kapının eşiğinden temele kadar kısa bir gezintiye çıkarıyoruz."
     body: |
       ## {{idp}} ve OIDC ile giriş
 
-      {{product}} girişi varsayılan olarak {{idp}} ürününden alır. {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. OIDC, uygulamaların girişi doğrulamak için kullandığı standart yoldur. Giriş sağlayıcısı değiştirilebilir.
+      Her ziyaret kapıda başlar. {{product}}, girişi varsayılan olarak projenin Keycloak tabanlı kimlik ürünü {{idp}} üzerinden alır. İkisi OIDC ile anlaşır. OIDC, uygulamaların bir girişi doğrularken başvurduğu ortak standarttır. Kilit standart ölçülerle yapıldığı için anahtarı veren sağlayıcı da değiştirilebilir.
 
       ## Headless panel
 
-      Panel ayrı bir React uygulamasıdır. Panel Ant Design ailesiyle yazılır. Panel arka uca yalnız API ile bağlanır. Listeler ve formlar DocType tanımlarından gelir.
+      Kapının ardında insanların gerçekten gördüğü yüz durur: panel. Panel, Ant Design ailesiyle yazılmış ayrı bir React uygulamasıdır ve arka uçla yalnızca API üzerinden konuşur. Yan kapı yoktur. Listeleri ve formları da elle çizmez, onları DocType tanımlarından türetir.
 
       ## AI katmanı
 
-      AI asistanı kullanıcının yetkisiyle çalışır ve işlem önerir. Bir kişi onaylamadan yazma işlemi çalışmaz. Her AI işlemi kayda geçer.
+      Panelin hemen yanında AI asistanı çalışır. Asistan, kendisine soru soran kişinin yetkileriyle hareket eder ve işlem önerir. Ama son söz onun değildir: bir kişi onaylamadan hiçbir yazma işlemi çalışmaz ve her AI işlemi kayıtta iz bırakır.
 
       ## platform_core
 
-      platform_core, her kiracı sitesine kurulan ortak bir Frappe uygulamasıdır. Kimlik, yetki ve menü verisini her siteye taşır.
+      Bu katmanların altından ortak omurga geçer. platform_core, her kiracı sitesine kurulan bir Frappe uygulamasıdır. Kimliği, yetkileri ve menü verisini her siteye taşır, böylece her yerde aynı kurallar geçerli olur.
 
       ## Kiracı siteleri
 
-      Kiracı, ürünü kullanan müşteri kuruluştur. Her kiracının kendi Frappe sitesi ve veritabanı vardır. Siteler Frappe 16 ve ERPNext 16 üzerinde çalışır.
+      Kiracı, ürünü kullanan müşteri kuruluştur. Her kiracı kendi evinde oturur: kendi Frappe sitesinde, kendi veritabanıyla. Siteler Frappe 16 ve ERPNext 16 üzerinde çalışır.
 
       ## Press
 
-      Press bir Frappe aracıdır. Press kiracı sitelerini açar ve yönetir. Planları ve faturaları da Press yönetir.
+      Press'i bu binanın apartman yöneticisi gibi düşünebilirsiniz. Bu Frappe aracı kiracı sitelerini açar ve yönetir, planların ve faturaların takibini de üstlenir.
 
       ## Sunucular ve ortamlar
 
-      Platform verisi Hetzner sunucularında durur. Dört ortam vardır. Ortamların adları alpha, beta, rc ve production. rc, sürüm adayı demektir. production, müşterilerin kullanacağı canlı ortamdır.
+      En altta temel yatar. Platform verisi Hetzner sunucularında durur. Dört ortam vardır: alpha, beta, rc ve production. rc, sürüm adayı (release candidate) demektir. production ise müşterilerin kullanacağı canlı ortamdır.
+
+      Gezinti burada tamamlanıyor. Kapıdan temele kadar her katman tek bir işi üstlenir ve hiçbiri ötekinin işine burnunu sokmaz.

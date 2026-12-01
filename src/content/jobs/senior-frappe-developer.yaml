@@ -56,21 +56,21 @@ translations:
     status: published
     slug: kidemli-frappe-gelistirici
     title: "Kıdemli Frappe Geliştirici"
-    summary: "Platform çekirdeğini ve iş uygulamalarını Frappe üzerinde yazarsınız."
+    summary: "İşin tam kalbinde çalışırsınız: platform çekirdeğinde ve Frappe üzerindeki iş uygulamalarında. Burada yazdığınız kod yarın her kiracı sitesinde çalışacak, siz de ona bu özenle yaklaşırsınız."
     location: "Berlin veya uzaktan"
-    employment: "Tam zamanlı, süresiz"
+    employment: "Tam zamanlı, belirsiz süreli"
     body: |
       ## Görevleriniz
 
-      - platform_core ve {{app}} gibi iş uygulamalarını geliştirirsiniz.
-      - Önce testi, sonra kodu yazarsınız.
-      - Ekipten ve topluluktan gelen PR'ları incelersiniz.
+      - Kimliği, yetkileri ve menü verilerini her siteye taşıyan platform_core üzerinde ve {{app}} gibi iş uygulamalarında geliştirme yaparsınız.
+      - Önce testi yazar, onun başarısız olduğunu görür, sonra testi geçirecek kodu yazarsınız.
+      - Ekipten ve topluluktan gelen değişiklik önerilerini (pull request) hem titizlikle hem de güler yüzle incelersiniz.
 
-      ## Aradığımız özellikler
+      ## Aradığımız kişi
 
       - Python ve Frappe ya da benzer bir çatıyla birkaç yıllık deneyim.
-      - Yetki, veri modeli ve API deneyimi.
-      - Açık çalışmayı seversiniz. Yaptığınız işi düzenli belgelersiniz.
+      - Yetkiler, veri modelleri ve API'ler konusunda deneyim. İşin zorlaştığı köşeler de buna dâhil.
+      - Açıkta çalışmayı seversiniz. Kararlarınızı, siz odada olmasanız da anlaşılacak biçimde belgelersiniz.
 
       ## Sunduklarımız
 

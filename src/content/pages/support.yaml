@@ -1,6 +1,7 @@
 id: support
 type: page
 owner: site-team
+image: head-support
 sections:
   - { id: issues, type: issues }
   - { id: form, type: form, form: support, band: true }
@@ -114,45 +115,45 @@ translations:
   tr-TR:
     status: published
     title: Destek
-    summary: Sorular ve hata bildirimleri GitHub Issues veya destek formu üzerinden gelir. Doğru yolu burada bulursunuz.
+    summary: "Bir soru, bir hata ya da çalışma alanınızda takıldığınız bir nokta. Her birinin kendine uygun bir yolu var. O yolu burada bulursunuz: GitHub Issues üzerinden ya da destek formuyla."
     texts:
       issues:
         title: GitHub kayıtları
-        text: Issues, bir depoya soru ve hata kaydı açılan bölümdür. Sorunuza uyan depoyu seçin.
+        text: "Issues, bir depoya ait soruların ve hataların herkese açık olarak toplandığı kayıtlardır. Sorunuza uyan depoyu seçin. Böylece sorunuz dolambaçsız, kodun yazıldığı yere ulaşır."
       form:
         title: Destek talebi
-        text: Çalışma alanınızla ilgili sorular için kullanın. Parola veya erişim bilgisi göndermeyin.
+        text: "Çalışma alanınızla ilgili bütün sorular için. Lütfen hiçbir zaman parola veya erişim bilgisi göndermeyin."
       levels:
         title: Destek düzeyleri
-        text: Hangi planda hangi desteği alırsınız?
+        text: "Hangi planla hangi desteği aldığınızı burada görürsünüz."
       level-community:
         title: "Topluluk"
-        text: "GitHub üzerindeki herkese açık kayıtlar. Ekip ve topluluk yanıt verir."
+        text: "GitHub'da herkese açık kayıtlar. Yanıtlar ekipten ve topluluktan gelir. Aynı soruyu sonradan soracak herkes de bu yanıtları görür."
       level-standard:
         title: "Standart"
-        text: "Pazartesiden cumaya 09.00 ile 17.00 arasında form ile destek. Bir iş günü içinde yanıt."
+        text: "Pazartesiden cumaya, 09.00 ile 17.00 arasında form üzerinden destek. Yanıtınızı bir iş günü içinde alırsınız."
       level-premium:
         title: "Premium"
-        text: "Kritik arızalarda günün her saatinde destek. Ekibiniz için belirli bir kişi."
+        text: "Kritik arızalarda günün her saatinde ulaşabileceğiniz destek. Buna ek olarak ekibinize atanmış, sabit bir irtibat kişisi."
       signin:
         title: Kullanıcılar nasıl giriş yapar?
         md: |
-          Her kiracının kendi çalışma alanı ve kendi adresi vardır. Kullanıcı girişini her zaman bu adreste yapar.
+          Her kiracının kendi adresinde kendi çalışma alanı vardır. Giriş her zaman orada yapılır, başka hiçbir yerde değil.
 
-          Varsayılan giriş {{idp}} ile yapılır. {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. Bu sitede giriş formu yoktur. Bu site parola istemez.
+          Varsayılan giriş yöntemi {{idp}} hizmetidir. {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. Bu sitede giriş formu yoktur ve bu site sizden hiçbir zaman parola istemez.
 
-          Parolanızı isteyen bir sayfa görürseniz adres çubuğunu kontrol edin.
+          Buna rağmen bir sayfa parolanızı mı soruyor? O zaman bir an durun ve adres çubuğundaki adrese bakın.
       faq:
         title: Sık sorulan sorular
       faq-live:
         title: "{{product}} canlı mı?"
-        text: "Hayır. Ürün geliştiriliyor. Müşteri çalışma alanları henüz yok."
+        text: "Henüz canlı değil. {{product}} geliştiriliyor ve müşteriler için çalışma alanları henüz yok."
       faq-signin:
         title: "Nereden giriş yaparım?"
-        text: "Her zaman çalışma alanınızın adresinden giriş yaparsınız. Bu site bir giriş sayfası değildir."
+        text: "Her zaman kendi çalışma alanınızın adresinden. Bu site bir giriş sayfası değildir."
       faq-security:
         title: "Güvenlik açığını nasıl bildiririm?"
-        text: "Herkese açık bir kayıt açmayın. Güven merkezindeki gizli yolu kullanın."
+        text: "Lütfen herkese açık bir kayıt açmayın. Bunun yerine güven merkezindeki gizli bildirim yolunu kullanın."
       faq-language:
         title: "Destek hangi dillerde verilir?"
         text: "Almanca, İngilizce ve Türkçe."

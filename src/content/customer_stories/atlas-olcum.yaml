@@ -1,6 +1,7 @@
 id: atlas-olcum
 type: customer_story
 owner: site-team
+image: story-atlas-olcum
 order: 2
 demo: true
 company: "Atlas Ölçüm A.Ş."
@@ -22,7 +23,7 @@ sections:
     type: testimonials
     demo: true
     items:
-      - { id: story-quote, person: Kerem Aksoy, company: "Atlas Ölçüm A.Ş." }
+      - { id: story-quote, person: Kerem Aksoy, company: "Atlas Ölçüm A.Ş.", photo: portrait-kerem-aksoy }
 translations:
   de-DE:
     status: published
@@ -83,28 +84,28 @@ translations:
   tr-TR:
     status: published
     slug: atlas-olcum
-    title: "40 müşteri için tek bir denetim uygulaması"
-    summary: "Atlas Ölçüm, kalibrasyon denetimi uygulamasını 40 müşteri için çalıştırıyor. Her müşterinin kendi veritabanı var."
-    industry: "Ölçüm, İzmir"
+    title: "40 müşteri, 40 ayrı veritabanı"
+    summary: "Atlas Ölçüm, kalibrasyon denetimi uygulamasını her biri kendi veritabanına sahip 40 müşteri için çalıştırıyor. İlk yılda tek bir veri olayı bile yaşanmadı."
+    industry: "Metroloji, İzmir"
     texts:
       challenge:
-        title: "Başlangıçtaki durum"
+        title: "Her şey nasıl başladı"
         md: |
-          Her müşteri, ölçüm verisinin başkalarından ayrı saklanmasını istiyordu. Eski çözüm ortak bir veritabanında çalışıyordu.
+          İzmir'deki laboratuvarda her kalibrasyon sertifikası bir seri numarası ve bir imza taşır. Müşteriler ölçüm verilerinin de aynı titizlikle birbirinden ayrı tutulmasını istiyordu. Oysa eski çözüm her şeyi ortak bir veritabanına koyuyordu ve her denetim aynı huzursuz soruyla açılıyordu.
       approach:
-        title: "İzlenen yol"
+        title: "Dönüm noktası"
         md: |
-          Ekip denetim uygulamasını Frappe uygulaması olarak yeniden yazdı. Press her müşteri için ayrı bir site açıyor. İşletimi {{product}} Cloud üstleniyor.
+          Ekip denetim uygulamasını bir Frappe uygulaması olarak baştan yazdı. O günden beri Press her müşteri için kendi veritabanına sahip ayrı bir site açıyor, işletimi ise {{product}} Cloud üstleniyor. Teknik müdür bugün o huzursuz soruyu site listesine tek bir bakışla yanıtlıyor.
       results:
-        title: "Sonuçlar"
+        title: "Neler değişti"
       res-tenants:
-        title: "kiracının kendi veritabanı var"
+        title: "kiracı, her biri kendi veritabanıyla"
       res-uptime:
-        title: "ilk yıldaki çalışma oranı"
+        title: "ilk yıldaki erişilebilirlik"
       res-incidents:
-        title: "veri olayı"
+        title: "ilk yılda yaşanan veri olayı"
       quote:
-        title: "Projeden bir görüş"
+        title: "Kendi sözleriyle"
       story-quote:
-        quote: "Her müşterinin kendi veritabanı var. Müşterilerimiz için en önemli konu buydu."
+        quote: "Müşterilerimiz özellik sormuyor. Şunu soruyorlar: Verilerim nerede duruyor ve onlara kim ulaşabiliyor? Her müşteri kendi veritabanına kavuştuğundan beri bu sohbet birkaç cümlede bitiyor."
         role: "Teknik Müdür"
