@@ -76,3 +76,40 @@
     transform: none;
   }
 }
+
+/* ---------- 8. One soft scrim behind every overlay ----------
+   An open header dropdown, the mobile menu, the form dropdown or the consent settings dim and blur the
+   page behind them. The header (z-index 10), the open form field and the consent banner (z-index 50)
+   stay sharp above it. The state comes from the controls' aria-expanded, so it changes at once; only
+   the fade takes time, in both directions, and it reverses smoothly when the state flips again. */
+:root {
+  --scrim-blur: 2px;
+  --scrim-color: rgb(0 0 0 / 0.2);
+  --z-scrim: 8;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  background: var(--scrim-color);
+  -webkit-backdrop-filter: blur(var(--scrim-blur));
+  backdrop-filter: blur(var(--scrim-blur));
+  opacity: 0;
+  /* Hidden means not hit-tested. While it fades out it is still visible, so a second tap during the
+     fade lands on the scrim and never on a link below it. */
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease),
+    visibility var(--dur) var(--ease);
+}
+
+body:has(.site-header [data-disclosure][aria-expanded="true"], .combo-button[aria-expanded="true"], [data-consent-more][aria-expanded="true"]) .scrim {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The open form field and its list sit above the scrim, still below the sticky header. */
+.combo:has(.combo-button[aria-expanded="true"]) {
+  z-index: calc(var(--z-scrim) + 1);
+}

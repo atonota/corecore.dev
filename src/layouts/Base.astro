@@ -88,6 +88,7 @@ const theme = {
     <a class="skip-link" href="#main">{ctx.t('meta.skip')}</a>
     <ConsentBanner ctx={ctx} />
     {minimal ? <slot name="header" /> : <Header ctx={ctx} versions={versions} />}
+    <div class="scrim" aria-hidden="true" data-scrim></div>
     <main id="main" tabindex="-1">
       <slot />
     </main>
@@ -170,6 +171,15 @@ const theme = {
             var p = panelOf(b);
             if (!b.contains(e.target) && !(p && p.contains(e.target))) setOpen(b, false);
           });
+        });
+
+        // The shared scrim (motion.css) shows while an overlay is open. A press on it closes the header
+        // menu and dropdowns and folds the consent settings; a form dropdown already closes on blur.
+        var scrim = document.querySelector('[data-scrim]');
+        if (scrim) scrim.addEventListener('click', function () {
+          buttons.forEach(function (b) { if (b.getAttribute('aria-expanded') === 'true') setOpen(b, false); });
+          var more = document.querySelector('[data-consent-more][aria-expanded="true"]');
+          if (more) more.click();
         });
 
         // Animated logo: plays once when it first comes into view, again on hover of the logo or focus

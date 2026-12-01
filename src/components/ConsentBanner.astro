@@ -110,6 +110,13 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       more.setAttribute('aria-expanded', open ? 'true' : 'false');
       settings.hidden = !open;
     });
+    // Escape folds the open settings and returns the focus to the button that opened them.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || more.getAttribute('aria-expanded') !== 'true') return;
+      more.setAttribute('aria-expanded', 'false');
+      settings.hidden = true;
+      more.focus();
+    });
     // The footer comes after this script, so links are found when they are clicked.
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('[data-consent-open-link]');
