@@ -19,7 +19,8 @@ test('production addresses: the custom domain at its root', () => {
   const home = readFileSync(join(DIST, 'de.html'), 'utf8');
   expect(home).toContain('<link rel="canonical" href="https://corecore.dev/de">');
   expect(home).toContain('hreflang="x-default" href="https://corecore.dev/de"');
-  expect(home).not.toContain('/corecore.dev/');
+  // No address keeps the old project path (the repository link on github.com may contain the name).
+  expect(home).not.toMatch(/(href|src|srcset|content)="\/corecore\.dev\//);
   expect(readFileSync(join(DIST, 'index.html'), 'utf8')).toContain('<meta http-equiv="refresh" content="0; url=/de">');
 });
 
