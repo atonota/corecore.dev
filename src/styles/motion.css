@@ -77,6 +77,312 @@
   }
 }
 
+/* ---------- 1. Scroll-linked image parallax ----------
+   Card, hero and page-head photos sit in a fixed mask (their picture element). While the photo passes
+   through the viewport it moves upward inside the mask; the card frame does not move. The photo is
+   scaled a little (--parallax-scale) so no edge shows, and travels --parallax-shift up and down.
+   Scroll-linked progress maps the scroll position to the image position, so it is linear: this is
+   the one named exception to the contract easing (--ease-scroll). Only transform moves. Without
+   support for scroll-driven animations, or with reduced motion, the photo is still and fully shown. */
+:root {
+  --ease-scroll: linear;
+  --parallax-scale: 1.12;
+  --parallax-shift: 5%;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.hero-media, .page-head-media, .featured-media, .card-media, .bento-media, .tile-media, .news-thumb) picture {
+      display: block;
+      overflow: clip;
+    }
+
+    :is(.hero-media, .page-head-media, .featured-media, .news-thumb) picture {
+      border-radius: var(--r-card);
+    }
+
+    .card-media picture {
+      border-radius: var(--r-card) var(--r-card) 0 0;
+    }
+
+    /* The page-head photo keeps its shadow on the mask, outside the clip. */
+    .page-head-photo .page-head-media picture {
+      --elev: var(--sh-2);
+      box-shadow: var(--elev);
+    }
+
+    :is(.hero-media, .page-head-media, .featured-media, .card-media, .bento-media, .tile-media, .news-thumb) .photo {
+      scale: var(--parallax-scale);
+      animation: media-parallax var(--ease-scroll) both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes media-parallax {
+  from {
+    translate: 0 var(--parallax-shift);
+  }
+
+  to {
+    translate: 0 calc(-1 * var(--parallax-shift));
+  }
+}
+
+/* ---------- 2. Reveal on entering the viewport ----------
+   Sections, cards and figures rise a little and fade in the first time they come into view, with a
+   short stagger. Content is visible by default: the start state applies only while the script has
+   marked an element as waiting (data-reveal="wait"), which it does only with IntersectionObserver
+   and without reduced motion. Photo bands never move (their fixed photo needs an untransformed band). */
+:root {
+  --reveal-rise: 1rem;
+  --reveal-stagger: 60ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity var(--dur) var(--ease) calc(var(--reveal-i, 0) * var(--reveal-stagger)),
+      transform var(--dur) var(--ease) calc(var(--reveal-i, 0) * var(--reveal-stagger));
+  }
+
+  [data-reveal="wait"] {
+    opacity: 0;
+    transform: translateY(var(--reveal-rise));
+  }
+}
+
+/* ---------- 3. Micro-interactions ----------
+   Cards lift on hover and keyboard focus (shadow step and a small move) and their photo zooms gently
+   inside its mask. Buttons press down while held. Arrows nudge forward on call-to-action links. The
+   sticky header gains a deeper shadow once the page scrolls. Every change runs both ways. */
+:root {
+  --lift: -0.25rem;
+  --media-zoom: 1.04;
+  --press: 0.0625rem;
+  --nudge: 0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cards keep the reveal fade (opacity, transform) next to their own hover changes. */
+  :is(.card, .story-card, .featured, .news-card, .tile) {
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease),
+      box-shadow var(--dur) var(--ease),
+      translate var(--dur) var(--ease),
+      opacity var(--dur) var(--ease) calc(var(--reveal-i, 0) * var(--reveal-stagger)),
+      transform var(--dur) var(--ease) calc(var(--reveal-i, 0) * var(--reveal-stagger));
+  }
+
+  :is(a.card, .story-card, .featured, .news-card, .tile):is(:hover, :focus-visible) {
+    translate: 0 var(--lift);
+    --elev: var(--sh-2);
+  }
+
+  :is(.card, .story-card, .featured, .news-card, .tile) .photo {
+    transition: transform var(--dur) var(--ease);
+  }
+
+  :is(a.card, .story-card, .featured, .news-card, .tile):is(:hover, :focus-visible) .photo {
+    transform: scale(var(--media-zoom));
+  }
+
+  .btn {
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease),
+      translate var(--dur-fast) var(--ease);
+  }
+
+  .btn:active {
+    translate: 0 var(--press);
+  }
+
+  /* Card arrows already move with the card (components.css); buttons and "more" links get the same nudge. */
+  :is(.btn, .more) .icon {
+    transition: translate var(--dur-fast) var(--ease);
+  }
+
+  :is(.btn, .more):is(:hover, :focus-visible) .icon {
+    translate: var(--nudge) 0;
+  }
+
+  .site-header {
+    transition: box-shadow var(--dur) var(--ease);
+  }
+}
+
+html[data-scrolled] .site-header {
+  --elev: var(--sh-2);
+}
+
+/* ---------- 5. Sticky and scroll-linked layout ----------
+   --header-h is the height of the sticky header (set by the script while the header sticks, else 0).
+   Focused or linked content never hides under the header. Side media, tables of contents and summary
+   cards stick below the header on wide and tall screens only; on phones the columns stack and nothing
+   sticks. A short landscape screen or a 200 % text size makes the side column taller than the screen,
+   so stickiness also needs a tall viewport. */
+:root {
+  --header-h: 0px;
+  --sticky-gap: var(--sp-5);
+  --sticky-top: calc(var(--header-h) + var(--sticky-gap));
+  --aside-w: 22rem;
+  --progress-h: 3px;
+}
+
+html {
+  scroll-padding-block-start: calc(var(--header-h) + var(--sp-4));
+}
+
+/* Reading layout: the article and a side column with the photo and the table of contents. */
+.reading {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.reading-aside {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+  min-width: 0;
+}
+
+.reading-main {
+  min-width: 0;
+}
+
+.reading-media .photo {
+  --elev: var(--sh-2);
+  box-shadow: var(--elev);
+}
+
+.toc {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.toc-title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-strong);
+  color: var(--c-ink-2);
+}
+
+.toc ol {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: var(--hit);
+  padding-inline: var(--sp-3);
+  border-radius: var(--r-sm);
+  color: var(--c-ink-2);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.toc a:hover {
+  background: var(--c-surface-2);
+  color: var(--c-ink);
+}
+
+/* The current section: stronger text and a tinted surface, no enclosing line. */
+.toc a[aria-current="true"] {
+  background: var(--c-surface-2);
+  color: var(--c-ink);
+  font-weight: var(--fw-strong);
+}
+
+@media (min-width: 64rem) {
+  .reading {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    grid-template-areas: "main aside";
+    gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .reading-main {
+    grid-area: main;
+  }
+
+  .reading-aside {
+    grid-area: aside;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 40rem) {
+  .reading-aside,
+  .sticky-side {
+    position: sticky;
+    inset-block-start: var(--sticky-top);
+    align-self: start;
+  }
+
+  /* Product capability groups: the group's title and summary stay in view next to its long list. */
+  .cap-group {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    column-gap: var(--sp-7);
+  }
+
+  .cap-group-head {
+    position: sticky;
+    inset-block-start: var(--sticky-top);
+  }
+}
+
+/* Reading progress: a thin decorative bar under the header, linked to the page scroll. */
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-progress {
+      display: block;
+      position: fixed;
+      z-index: 11;
+      inset-inline: 0;
+      inset-block-start: var(--header-h);
+      height: var(--progress-h);
+      background: var(--c-primary);
+      transform-origin: 0 50%;
+      animation: reading-progress var(--ease-scroll) both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+  }
+}
+
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Sections inside the reading column use the column's width, not a page wrap of their own. */
+.reading-sections > .section {
+  padding-block: 0 var(--sp-6);
+}
+
+.reading-sections .wrap {
+  max-width: none;
+  padding-inline: 0;
+}
+
 /* ---------- 8. One soft scrim behind every overlay ----------
    An open header dropdown, the mobile menu, the form dropdown or the consent settings dim and blur the
    page behind them. The header (z-index 10), the open form field and the consent banner (z-index 50)

@@ -5,6 +5,7 @@ import DraftNotice from '../components/DraftNotice.astro';
 import Sections from '../components/Sections.astro';
 import SiteMapList from '../components/SiteMapList.astro';
 import { pageBands } from '../lib/photo-bands';
+import { TOC_MIN } from '../lib/toc.mjs';
 
 interface Props {
   ctx: any;
@@ -16,6 +17,9 @@ const tr = ctx.tr(record);
 const where = `pages/${record.id}`;
 const hero = record.sections?.[0]?.type === 'hero';
 const bands = pageBands(ctx, record, where);
+// Long legal texts: a sticky table of contents next to the sections (HAREKET.md 5).
+const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.[s.id]?.title).map((s: any) => ({ id: s.id, text: tr.texts[s.id].title })) : [];
+const reading = toc.length >= TOC_MIN;
 ---
 {!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} />}
 {
@@ -32,5 +36,22 @@ const bands = pageBands(ctx, record, where);
     </div>
   )
 }
-<Sections ctx={ctx} record={record} where={where} bands={bands} />
+{reading && <div class="reading-progress" aria-hidden="true" />}
+{
+  reading ? (
+    <div class="section">
+      <div class="wrap reading">
+        <div class="reading-aside">
+          <nav class="toc" aria-labelledby="toc-title" data-toc>
+            <h2 class="toc-title" id="toc-title">{ctx.t('detail.toc')}</h2>
+            <ol>{toc.map((h: any) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        </div>
+        <div class="reading-main reading-sections"><Sections ctx={ctx} record={record} where={where} bands={bands} /></div>
+      </div>
+    </div>
+  ) : (
+    <Sections ctx={ctx} record={record} where={where} bands={bands} />
+  )
+}
 {record.id === 'site_map' && <SiteMapList ctx={ctx} />}

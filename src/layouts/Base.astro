@@ -215,11 +215,72 @@ const theme = {
           Array.prototype.forEach.call(bands, function (b) { near.observe(b); });
         }
 
+        // Reveal on entering the view (motion.css 2). Only items still below the first view wait, so
+        // nothing above the fold is hidden; reduced motion and browsers without IntersectionObserver
+        // never hide anything. Each group staggers its items by index.
+        var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!calm && 'IntersectionObserver' in window) {
+          var groups = '.grid, .grid-3, .stats, .bento, .icon-list, .steps, .cap-items, .news-timeline';
+          var items = Array.prototype.slice.call(document.querySelectorAll(
+            'main .section-head, main :is(' + groups + ') > *, main .prose > :is(h2, figure, .table-wrap)'
+          )).filter(function (el) { return !el.closest('.photo-band, .hero, .page-head, .reading-aside'); });
+          var fold = innerHeight;
+          var waiting = items.filter(function (el) { return el.getBoundingClientRect().top > fold; });
+          var reveal = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              reveal.unobserve(e.target);
+              e.target.setAttribute('data-reveal', 'in');
+            });
+          }, { rootMargin: '0px 0px -8% 0px' });
+          waiting.forEach(function (el) {
+            var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+            if (el.parentElement.matches(groups)) el.style.setProperty('--reveal-i', String(Math.min(i, 5)));
+            el.setAttribute('data-reveal', 'wait');
+            reveal.observe(el);
+          });
+        }
+
+        // Table of contents: the link of the section in view is marked as current (aria-current).
+        var toc = document.querySelector('[data-toc]');
+        if (toc && 'IntersectionObserver' in window) {
+          var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+          var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+          var visible = new Set();
+          var mark = function () {
+            var current = -1;
+            targets.forEach(function (t, i) { if (t && visible.has(t)) current = current < 0 ? i : current; });
+            if (current < 0) return;
+            links.forEach(function (a, i) {
+              if (i === current) a.setAttribute('aria-current', 'true');
+              else a.removeAttribute('aria-current');
+            });
+          };
+          var watch = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
+            mark();
+          }, { rootMargin: '0px 0px -55% 0px' });
+          targets.forEach(function (t) { if (t) watch.observe(t); });
+        }
+
+        // The sticky header deepens its shadow once the page has scrolled (a sentinel at the top).
+        if ('IntersectionObserver' in window) {
+          var sentinel = document.createElement('div');
+          sentinel.setAttribute('aria-hidden', 'true');
+          sentinel.style.cssText = 'position:absolute;inset-block-start:0;inset-inline-start:0;width:1px;height:8px;pointer-events:none;';
+          document.body.prepend(sentinel);
+          new IntersectionObserver(function (entries) {
+            d.toggleAttribute('data-scrolled', !entries[0].isIntersecting);
+          }).observe(sentinel);
+        }
+
         // Wide header only when the navigation really fits; otherwise the menu disclosure is used.
         var header = document.querySelector('.site-header');
         var row = header && header.querySelector('.header-main');
         if (header && row && 'ResizeObserver' in window) {
           var check = function () {
+            // The sticky header's height places sticky side columns, the progress bar and scroll targets.
+            d.style.setProperty('--header-h', getComputedStyle(header).position === 'sticky' ? header.offsetHeight + 'px' : '0px');
             header.removeAttribute('data-compact');
             if (getComputedStyle(row).getPropertyValue('--wide').trim() !== '1') return;
             if (row.scrollWidth > row.clientWidth + 1) header.setAttribute('data-compact', '');

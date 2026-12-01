@@ -388,7 +388,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                 <h2 id={hid}>{head.title}</h2>
                 <div class="prose" set:html={ctx.html(head.html, where)} />
               </div>
-              {s.diagram === 'dep' ? <DependencyDiagram ctx={ctx} /> : <ArchDiagram ctx={ctx} id={`arch-${s.id}`} />}
+              <div class="sticky-side">{s.diagram === 'dep' ? <DependencyDiagram ctx={ctx} /> : <ArchDiagram ctx={ctx} id={`arch-${s.id}`} />}</div>
             </div>
           )}
 

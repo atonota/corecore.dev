@@ -15,6 +15,8 @@ import { forward, reverse } from '../lib/site-data.mjs';
 import { DETAIL_TEMPLATES } from '../lib/registry.mjs';
 import { site } from '../site.config.mjs';
 import { recordDate } from '../lib/record-date.mjs';
+import Photo from '../components/Photo.astro';
+import { headingsOf, TOC_MIN } from '../lib/toc.mjs';
 
 interface Props {
   ctx: any;
@@ -71,10 +73,14 @@ if (collection === 'resources') {
   add('solutions', ctx.t('resource.solutions'), 'solutions', forward(records, 'solutions', record.solution_ids, locale));
 }
 const band = detailBand(ctx, collection, record, where);
+// Long reading pages: the photo and a table of contents stay in view next to the article (HAREKET.md 5).
+const reading = (collection === 'resources' || collection === 'jobs') && !!tr.body_html;
+const toc = reading ? headingsOf(html(tr.body_html)) : [];
 const contextField = { products: 'product_id', services: 'service_id', solutions: 'solution_id' }[collection as string];
 const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]: record.id }) : null;
 ---
-<PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={record.image} where={where}>
+{reading && <div class="reading-progress" aria-hidden="true" />}
+<PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={reading ? undefined : record.image} where={where}>
   {(record.date || tr.location || tr.industry || record.readiness || collection === 'resources') && (
     <p class="detail-meta">
       {tr.industry && <span>{tr.industry}</span>}
@@ -145,7 +151,27 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
 }
 
 {
-  tr.body_html && (
+  reading && (
+    <div class="section">
+      <div class="wrap reading">
+        <div class="reading-aside">
+          {record.image && <div class="reading-media"><Photo ctx={ctx} id={record.image} preset="head" priority where={where} /></div>}
+          {toc.length >= TOC_MIN && (
+            <nav class="toc" aria-labelledby="toc-title" data-toc>
+              <h2 class="toc-title" id="toc-title">{ctx.t('detail.toc')}</h2>
+              <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          {collection === 'jobs' && <p><a class="btn btn-primary" href="#apply">{ctx.t('job.apply')}</a></p>}
+        </div>
+        <div class="reading-main prose" set:html={html(tr.body_html)} />
+      </div>
+    </div>
+  )
+}
+
+{
+  tr.body_html && !reading && (
     <div class="section">
       <div class="wrap"><div class="prose" set:html={html(tr.body_html)} /></div>
     </div>

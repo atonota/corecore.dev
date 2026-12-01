@@ -257,3 +257,43 @@ Bugün bantlar şu sayfalarda durur:
 - Her ayrıntı sayfası bir bant alır. Ürün, hizmet, çözüm, müşteri hikâyesi, rehber, haber ve iş ilanı sayfaları buna dahildir.
 
 Yasal sayfalarda, iletişim sayfasında, site haritasında ve teşekkür sayfasında bant yoktur. Bu sayfalarda okurun işi bellidir. Bant bu işi böler.
+
+## Hareket ve kaydırma
+
+Sitedeki hareketler kısa ve sakindir. Bütün hareketler aynı eğriyi ve aynı ortak süreleri kullanır. Ziyaretçi hareketi azaltmayı seçtiyse hareketler durur. Sayfanın içeriği yine tam görünür.
+
+- Kart, sayfa başı ve ana sayfa fotoğrafları kaydırırken çerçevelerinin içinde yavaşça yukarı kayar. Çerçeve yerinde durur.
+- Bölüm başlıkları, kartlar ve rakamlar ekrana ilk girdiklerinde hafifçe yükselir ve belirir. İlk ekrandaki içerik hiç gizlenmez.
+- Kartın üstüne gelince kart biraz yükselir. Kartın fotoğrafı da biraz büyür. İmleç çekilince kart eski yerine döner.
+- Düğmeye basınca düğme biraz aşağı iner. Düğmedeki ok imleç gelince öne kayar.
+- Sayfa kayınca üst bilgi çubuğunun gölgesi koyulaşır.
+
+### Logo
+
+Üst bilgideki ve alt bilgideki logo hareketlidir. Logo sayfa açılınca bir kez oynar. Hareket bir saniyeden kısa sürer. İmleç logonun üstüne gelince logo yeniden oynar. Klavyeyle logo bağlantısına gelince de yeniden oynar.
+
+Logonun bütün çizimi `src/components/Logo.astro` dosyasındadır. Resmî hareketli logo gelince yalnız bu dosya değişir. Sayfalara dokunmanız gerekmez.
+
+### Açılan parçaların arkası
+
+Üst menü, açılır liste, telefon menüsü ve çerez ayarları açılınca sayfanın geri kalanı hafifçe bulanıklaşır. Sayfa biraz da kararır. Bulanık alana dokunursanız açılan parça kapanır. Escape tuşu da açılan parçayı kapatır.
+
+### Yapışkan yan sütunlar
+
+Bazı sayfalarda yan sütun ekranda kalır. Metin kayarken yan sütun yerinden ayrılmaz. Bu davranış yalnız geniş ve yeterince yüksek ekranlarda çalışır. Telefonda sütunlar alt alta durur ve hiçbir şey yapışmaz.
+
+Bugün şu yerlerde yapışkan bir parça vardır:
+
+1. Rehber ve haber sayfalarında fotoğraf ve "Bu sayfada" listesi yan sütunda kalır. Örneğin "Geliştiriciler için ilk adımlar" sayfasında dizüstü bilgisayar fotoğrafı metin boyunca görünür.
+2. İş ilanlarında "Bu sayfada" listesi ve "Başvur" düğmesi yan sütunda kalır.
+3. Yasal sayfalarda "Bu sayfada" listesi yan sütunda kalır. Örneğin gizlilik bildirimi ve çerez politikası böyledir. Yasal metni en az üç bölümlü olan her sayfa bu listeyi alır.
+4. Ürün sayfalarında her yetenek grubunun başlığı ve özeti, uzun yetenek listesinin yanında kalır.
+5. Ana sayfada mimari çizimi, açıklama metni kayarken yanında kalır.
+
+"Bu sayfada" listesi okunan bölümü koyu yazıyla gösterir. Uzun okuma sayfalarında üst bilginin altında ince bir ilerleme çizgisi vardır. Çizgi sayfanın ne kadarının okunduğunu gösterir. Ekran okuyucu bu çizgiyi okumaz.
+
+Şu yerlerde yapışkan parça kullanmadık:
+
+- Fiyat bölümünde planlar yan yana durur. Uzun bir özellik listesi yoktur. Bu yüzden plan özetinin yapışması gerekmez.
+- İletişim formunun yanında ayrı bir sütun yoktur. Form tek sütundur.
+- Kart listeleri ve fotoğraflı bantlar tam genişliktedir. Bunlarda yan sütun yoktur.
