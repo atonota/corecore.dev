@@ -6,6 +6,9 @@ import { PAGES, SAMPLE_PAGES, label, open } from './helpers';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function violations(page: import('@playwright/test').Page) {
+  // Colours change with a short transition after a theme switch (both directions, by design).
+  // Contrast is measured on the settled colours, never in the middle of a transition.
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
   const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   return result.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).slice(0, 4).join(' | ')}`);
 }
