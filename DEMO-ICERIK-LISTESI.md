@@ -6,7 +6,7 @@ Listede 150 örnek içerik var. Her içerik `demo: true` işaretini taşır.
 
 Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.
 
-Taslak olarak işaretli maddeler sitede görünmez. Yayın kilidi bu maddeleri de sayar.
+Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de gösterir.
 
 ## Almanca (de-DE)
 

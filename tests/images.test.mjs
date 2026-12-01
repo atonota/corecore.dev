@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync, openSync, readSync, closeSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
-import { loadRegistry, imageReferences, photoLocked, IMAGE_DIR } from '../src/lib/image-registry.mjs';
+import { loadRegistry, imageReferences, photoIsDemo, IMAGE_DIR } from '../src/lib/image-registry.mjs';
 import { creditsMarkdown } from '../scripts/image-credits.mjs';
-import { demoItems, publishProblems } from '../scripts/demo-items.mjs';
+import { demoItems } from '../scripts/demo-items.mjs';
 
 const registry = loadRegistry();
 const walk = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
@@ -100,12 +100,12 @@ test('portraits next to a name, quote or job title come from Unsplash only', () 
   for (const r of people) assert.match(byId.get(r.id)?.page ?? '', /^https:\/\/unsplash\.com\/photos\//, `${r.path} ${r.where}: ${r.id}`);
 });
 
-test('every locked photo is a demo item: the report lists it and check:publish counts it', () => {
-  const locked = registry.filter(photoLocked);
+test('every demo photo is on the demo list (DEMO-ICERIK-LISTESI.md)', () => {
+  const locked = registry.filter(photoIsDemo);
   const items = demoItems().filter((i) => i.collection === 'images');
   assert.equal(items.length, locked.length);
-  const lock = publishProblems().filter((p) => p.kind === 'demo');
-  for (const e of locked) assert.ok(lock.some((p) => p.text.includes(e.file)), `check:publish counts ${e.file}`);
+  const report = readFileSync('DEMO-ICERIK-LISTESI.md', 'utf8');
+  for (const e of locked) assert.ok(report.includes(`src/assets/images/${e.file}`), `the demo list names ${e.file}`);
   // Today every photo is a downloaded stock photo marked demo.
   assert.equal(locked.length, registry.length);
   const raw = parse(readFileSync('src/data/images.yaml', 'utf8'));
@@ -113,12 +113,12 @@ test('every locked photo is a demo item: the report lists it and check:publish c
 });
 
 // One rule everywhere: removing demo: true alone never unlocks a stock photo.
-test('a stock photo stays locked until the owner writes approved: true; the owner\'s own photo does not', () => {
+test('a stock photo stays on the demo list until the owner writes approved: true; the owner\'s own photo does not', () => {
   const stock = { licence: 'Unsplash License' };
-  assert.equal(photoLocked({ ...stock, demo: true }), true);
-  assert.equal(photoLocked({ ...stock }), true);
-  assert.equal(photoLocked({ ...stock, approved: true }), false);
-  assert.equal(photoLocked({ ...stock, approved: true, demo: true }), true);
-  assert.equal(photoLocked({ licence: 'Own photo' }), false);
-  assert.equal(photoLocked({ licence: 'Own photo', demo: true }), true);
+  assert.equal(photoIsDemo({ ...stock, demo: true }), true);
+  assert.equal(photoIsDemo({ ...stock }), true);
+  assert.equal(photoIsDemo({ ...stock, approved: true }), false);
+  assert.equal(photoIsDemo({ ...stock, approved: true, demo: true }), true);
+  assert.equal(photoIsDemo({ licence: 'Own photo' }), false);
+  assert.equal(photoIsDemo({ licence: 'Own photo', demo: true }), true);
 });

@@ -10,6 +10,13 @@ export function normalizeBase(value) {
   return trimmed ? `/${trimmed}` : '';
 }
 
+/**
+ * Search engine indexing switch (owner's decision, 1 December 2026). While it is false, every page
+ * carries <meta name="robots"> and <meta name="googlebot"> with "noindex, nofollow"; robots.txt still
+ * allows crawling so that crawlers can read those tags. Set it to true when the owner says so.
+ */
+export const SEARCH_INDEXING = false;
+
 /** Origin of the deployed site, without a trailing slash. Production: the custom domain. */
 export const SITE_URL = String(env.SITE_URL || 'https://corecore.dev').replace(/\/+$/, '');
 
@@ -52,7 +59,7 @@ export const site = {
 /**
  * Company settings. The footer and the pages show a field only when it has a value.
  * Today the legal fields hold German placeholder ("Muster") values: `demo: true` marks them,
- * the demo report lists them and `npm run check:publish` fails until the owner replaces them
+ * and the demo report (npm run demo:report) lists them until the owner replaces them
  * with verified data and removes the flag.
  */
 export const company = {

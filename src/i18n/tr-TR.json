@@ -309,9 +309,5 @@
       "speakup": "Bildirimi gönder",
       "application": "Başvuruyu gönder"
     }
-  },
-  "demo": {
-    "notice": "Bu site yapım aşamasında. Müşteri hikâyeleri, kişiler, fiyatlar ve haberler örnek içeriktir.",
-    "label": "Bu site hakkında"
   }
 }

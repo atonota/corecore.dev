@@ -32,7 +32,7 @@ Her dosyada üç dil bölümü vardır. Bölümlerin adları `de-DE`, `en-GB` ve
 
 Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve rakamlar içerir. Bu metinler `demo: true` işaretini taşır.
 
-1. Listeyi üretin: `npm run demo:report`. Liste `DEMO-ICERIK-LISTESI.md` dosyasına yazılır. Listede taslak kayıtlar da vardır. Taslak kayıtlar sitede görünmez. Yayın kilidi taslak kayıtları da sayar.
+1. Listeyi üretin: `npm run demo:report`. Liste `DEMO-ICERIK-LISTESI.md` dosyasına yazılır. Listede taslak kayıtlar da vardır. Taslak kayıtlar sitede görünmez.
 2. Listedeki dosyayı açın.
 3. Örnek metni gerçek bilgiyle değiştirin. Bunu üç dilde de yapın.
 4. `demo: true` satırını silin.
@@ -40,7 +40,7 @@ Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve r
 
 ## Fotoğraflar nasıl değiştirilir?
 
-Sitedeki fotoğraflar ücretsiz fotoğraf sitelerinden indirildi. Hepsi örnek içeriktir. Yayın kilidi her fotoğrafı sayar.
+Sitedeki fotoğraflar ücretsiz fotoğraf sitelerinden indirildi. Hepsi örnek içeriktir. Örnek içerik listesi her fotoğrafı gösterir.
 
 Fotoğraf dosyaları `src/assets/images` klasöründedir. Her fotoğrafın bilgisi `src/data/images.yaml` dosyasındadır. Bu dosyada her fotoğrafın bir kimliği vardır. Örneğin ana sayfanın fotoğrafının kimliği `hero-team-laptop` olur.
 
@@ -54,7 +54,7 @@ Bir fotoğrafı değiştirmek için şu adımları izleyin:
 4. Kaynak bilgilerini yazın. Bu bilgiler `page`, `author`, `author_page`, `licence` ve `downloaded` satırlarıdır.
 5. Fotoğraf sizinse `licence` satırına `Own photo` yazın. `page` satırına fotoğrafın nereden geldiğini kısaca yazın.
 6. `alt` bölümüne fotoğrafın kısa açıklamasını üç dilde yazın. Görme engelli okurlar bu metni dinler.
-7. Fotoğraf yayına hazırsa `demo: true` satırını silin. Hazır bir fotoğrafı bırakırsanız aynı kayda `approved: true` yazın. Yayın kilidi onaysız hazır fotoğrafı saymaya devam eder.
+7. Fotoğraf yayına hazırsa `demo: true` satırını silin. Hazır bir fotoğrafı bırakırsanız aynı kayda `approved: true` yazın. Örnek içerik listesi onaysız hazır fotoğrafı göstermeye devam eder.
 8. Kaynak listesini yenileyin: `npm run images:credits`. Liste `GORSEL-KAYNAKLARI.md` dosyasına yazılır.
 9. Siteyi derleyin ve kontrol edin: `npm run build && npm run preview`.
 
@@ -64,7 +64,7 @@ Site her fotoğrafı kendisi küçültür. Telefon küçük dosyayı alır. Geni
 
 Ekip kartlarında ve müşteri sözlerinde bir ad, bir unvan ve bir fotoğraf yan yana durur. Bugün bu fotoğraflar hazır fotoğraflardır. Fotoğraftaki kişi o adın sahibi değildir. Bu kişi o sözü de söylemedi.
 
-Böyle bir fotoğrafı yayımlarsanız ziyaretçi yanılır. Fotoğraftaki kişinin de hakkı zarar görür. Pexels lisansı bunu açıkça yasaklar. Unsplash da bunu yapmamanızı önerir. Bu yüzden kişi fotoğraflarını yalnız Unsplash'ten seçtik. Yayın kilidi de bu fotoğrafları durdurur.
+Böyle bir fotoğrafı yayımlarsanız ziyaretçi yanılır. Fotoğraftaki kişinin de hakkı zarar görür. Pexels lisansı bunu açıkça yasaklar. Unsplash da bunu yapmamanızı önerir. Bu yüzden kişi fotoğraflarını yalnız Unsplash'ten seçtik. Örnek içerik listesi bu fotoğrafları da gösterir.
 
 Yayından önce şunu yapın:
 
@@ -72,43 +72,31 @@ Yayından önce şunu yapın:
 2. Kişiden fotoğrafın sitede kullanılması için izin alın.
 3. Gerçek kişi yoksa o kartı siteden kaldırın.
 
-## Yayından önce yapılacaklar
+## Yayın ve arama motorları
 
-`npm run check:publish` komutu yayın kilididir. Komut şu durumlarda hata verir:
+Site `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküdür. `main` dalına yapılan her gönderim siteyi günceller. GitHub üzerindeki yayın akışı önce testleri çalıştırır. Testler geçerse site yayımlanır.
 
-- Sitede `demo: true` işaretli bir içerik kaldıysa. Fotoğraflar da bu içeriğe dahildir.
-- İletişim formunun gönderim adresi boşsa.
-- Şirketin yasal bilgileri boşsa.
+Site bugün arama motorlarına kapalıdır. Bunu `src/site.config.mjs` dosyasındaki tek bir ayar belirler. Ayarın adı `SEARCH_INDEXING` olur.
 
-Bu sıkı kilit, örnek içerik kalmayınca geçerli olur. Örnek içerik kaldıkça yayın akışı aşağıdaki örnek içerik modunu denetler.
+- Ayar `false` ise her sayfada `noindex, nofollow` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller. Arama motoru sayfadaki bağlantıları da izlemez.
+- Ayar `true` ise bu etiket kalkar. Teşekkür sayfası ve bulunamayan sayfa yine arama sonuçlarına girmez.
 
-Kilidi açmak için şu adımları izleyin:
+`robots.txt` dosyası taramaya her iki durumda da izin verir. Arama motoru etiketi ancak sayfayı okursa görür.
 
-1. Bütün örnek içerikleri değiştirin ve `demo: true` satırlarını silin.
+Siteyi arama motorlarına açmak için şu adımları izleyin:
+
+1. `src/site.config.mjs` dosyasını açın.
+2. `SEARCH_INDEXING = false` satırını `SEARCH_INDEXING = true` yapın.
+3. `tests/scripts.test.mjs` dosyasında `the owner has not switched indexing on yet` satırını silin.
+4. Değişikliği `main` dalına gönderin.
+
+Yayından önce şu bilgileri de tamamlayın:
+
+1. Örnek içerikleri değiştirin ve `demo: true` satırlarını silin. `npm run demo:report` komutu kalan örnek içeriği listeler.
 2. `src/site.config.mjs` dosyasında `legal_company_name`, `registered_address` ve `registration_number` alanlarına gerçek bilgileri yazın. Bugün bu alanlarda "Muster" ile başlayan örnek değerler var. Sonra aynı bölümdeki `demo: true` satırını silin. Alt bilgideki telif satırı şirket adından ve yıldan oluşur.
 3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
 4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
 5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
-6. `npm run check:publish` komutunu çalıştırın. Komut hata vermemelidir.
-
-## Örnek içerikle yayın
-
-Site sahibi 1 Aralık 2026 Salı günü sitelerin hemen yayımlanmasına karar verdi. Sitede hâlâ örnek içerik var. Bu yüzden site şimdilik örnek içerik modunda yayımlanır.
-
-Site `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküdür.
-
-Örnek içerik modunda site şunları yapar:
-
-- Her sayfanın en üstünde ince bir şerit görünür. Şerit, sitenin yapım aşamasında olduğunu söyler. Şerit sayfanın dilinde yazılır.
-- Her sayfada `noindex` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller.
-- `robots.txt` dosyası arama motorlarının siteyi taramasını yasaklar.
-- Formlar hiçbir veri göndermez.
-
-Bu mod kendiliğinden açılır ve kapanır. Tek bir `demo: true` işareti kalsa bile mod açık kalır. Bütün örnek içerikleri değiştirdiğinizde şerit ve `noindex` etiketi kendiliğinden kalkar. Sonra sıkı yayın kilidi geçerli olur.
-
-GitHub üzerindeki yayın akışı şu komutu çalıştırır: `npm run check:publish -- --demo-public`. Komut derlenen her sayfada şeridi ve `noindex` etiketini arar. Biri eksikse site yayımlanmaz. Örnek içerik kalmadıysa komut sıkı kilidi uygular.
-
-Şeridin metni `src/i18n` klasöründeki üç dosyada `demo` bölümündedir.
 
 ## Formlar nasıl çalışır?
 

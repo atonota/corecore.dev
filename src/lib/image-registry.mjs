@@ -28,11 +28,11 @@ export function loadRegistry(root = '.') {
 }
 
 /**
- * A photo blocks publishing while it is marked demo, and a stock photo (anything but the owner's
- * own photo) also blocks until the owner writes `approved: true`. Used by the publish lock,
- * the demo report and the credits list, so all three say the same.
+ * A photo is demo content while it is marked demo, and a stock photo (anything but the owner's own
+ * photo) also stays on the demo list until the owner writes `approved: true`. Used by the demo
+ * report and the credits list, so both say the same.
  */
-export function photoLocked(entry) {
+export function photoIsDemo(entry) {
   return entry.demo === true || (entry.licence !== 'Own photo' && entry.approved !== true);
 }
 

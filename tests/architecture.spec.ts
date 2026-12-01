@@ -3,7 +3,8 @@ import { expect, test, type APIRequestContext } from '@playwright/test';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { BASE_URL } from '../playwright.config';
-import { SITE_URL, SITE_BASE, company } from '../src/site.config.mjs';
+import { SITE_URL, SITE_BASE, SEARCH_INDEXING, company } from '../src/site.config.mjs';
+import { robotsContent } from '../src/lib/seo.mjs';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localPath, registryPath, detailPath } from '../src/lib/registry.mjs';
 import { DATE_OPTIONS } from '../src/i18n/format.mjs';
 import { RECORDS, ROUTES, rel } from './site';
@@ -263,7 +264,7 @@ test('the root address sends visitors to the German home page without guessing',
   const home = localPath(DEFAULT_LOCALE, '');
   expect(doc).toContain(`<meta http-equiv="refresh" content="0; url=${home}">`);
   expect(doc).toContain(`<link rel="canonical" href="${abs(home)}">`);
-  expect(doc).toContain('<meta name="robots" content="noindex">');
+  expect(doc).toContain(`<meta name="robots" content="${robotsContent({ indexing: SEARCH_INDEXING, noindex: true })}">`);
   expect(doc).toContain(`href="${home}"`);
   expect(doc).not.toMatch(/navigator\.language|accept-language/i);
 });
@@ -282,7 +283,7 @@ for (const [path, lang, title, homeText] of [
     expect(await page.title()).toContain(title);
     await expect(page.locator('.nf-block').first()).toHaveAttribute('lang', lang);
     await expect(page.locator('.nf-block').first().getByRole('link', { name: homeText })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', robotsContent({ indexing: SEARCH_INDEXING, noindex: true })!);
     // A minimal header: the logo and the three locale homes, no German-only navigation.
     await expect(page.locator('.nav-main')).toHaveCount(0);
     for (const home of ['de', 'en-gb', 'tr']) {

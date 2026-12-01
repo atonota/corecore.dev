@@ -19,14 +19,15 @@ test('the dist artifact between jobs keeps hidden files too', () => {
   assert.equal(String(dist[0].with['include-hidden-files']), 'true');
 });
 
-test('the deploy job checks the built site with the public demo lock before uploading to Pages', () => {
+test('the deploy job publishes the tested build to Pages, with no publish lock', () => {
   const deploy = workflow.jobs.deploy.steps;
   const download = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/download-artifact@'));
-  const lock = deploy.findIndex((s) => s.run === 'npm run check:publish -- --demo-public');
   const upload = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/upload-pages-artifact@'));
-  assert.ok(download >= 0 && lock > download && upload > lock);
-  assert.ok(deploy.some((s) => String(s.uses ?? '').startsWith('actions/deploy-pages@')));
+  const pages = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/deploy-pages@'));
+  assert.ok(download >= 0 && upload > download && pages > upload);
   assert.deepEqual(workflow.jobs.deploy.needs, ['build', 'test', 'pseudo']);
+  assert.ok(!steps.some((s) => String(s.run ?? '').includes('check:publish')));
+  for (const s of steps.filter((x) => x.uses)) assert.match(s.uses, /@[0-9a-f]{40}$/, `${s.uses} is pinned to a commit`);
 });
 
 test('the build targets the custom domain at its root', () => {

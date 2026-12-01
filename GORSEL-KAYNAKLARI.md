@@ -6,7 +6,7 @@ Kaynak bilgisi `src/data/images.yaml` dosyasındadır. Bir fotoğrafı değişti
 
 Sitede 59 fotoğraf var. Bunların 59 tanesi ücretsiz bir fotoğraf sitesinden indirildi.
 
-Yayın kilidi 59 fotoğrafı sayıyor. Kilit, onaylanmamış her hazır fotoğrafı sayar.
+Örnek içerik listesinde 59 fotoğraf var. Liste, onaylanmamış her hazır fotoğrafı gösterir.
 
 Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 
@@ -18,7 +18,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/home.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 2. head-products
 
@@ -28,7 +28,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/products.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 3. head-services
 
@@ -38,7 +38,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/services.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 4. head-solutions
 
@@ -48,7 +48,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/solutions.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 5. head-customers
 
@@ -58,7 +58,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/customers.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 6. head-resources
 
@@ -68,7 +68,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/resources.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 7. head-news
 
@@ -78,7 +78,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/news.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 8. head-company
 
@@ -88,7 +88,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 9. head-careers
 
@@ -98,7 +98,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/careers.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 10. head-partners
 
@@ -108,7 +108,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/partners.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 11. head-suppliers
 
@@ -118,7 +118,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/suppliers.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 12. head-responsibility
 
@@ -128,7 +128,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/responsibility.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 13. head-governance
 
@@ -138,7 +138,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/governance.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 14. head-investors
 
@@ -148,7 +148,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/investors.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 15. head-support
 
@@ -158,7 +158,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/support.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 16. head-contact
 
@@ -168,7 +168,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/contact.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 17. head-speak-up
 
@@ -178,7 +178,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/speak_up.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 18. product-sdk
 
@@ -188,7 +188,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/sdk.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 19. product-panel
 
@@ -198,7 +198,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/panel.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 20. product-ai-assistant
 
@@ -208,7 +208,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/ai-assistant.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 21. service-implementation
 
@@ -218,7 +218,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/services/implementation.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 22. service-app-development
 
@@ -228,7 +228,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/services/app-development.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 23. service-managed-operations
 
@@ -238,7 +238,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/services/managed-operations.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 24. service-training
 
@@ -248,7 +248,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/services/training.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 25. solution-hr-software
 
@@ -258,7 +258,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/hr-software.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 26. solution-retail-ecommerce
 
@@ -268,7 +268,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/retail-ecommerce.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 27. solution-vertical-saas
 
@@ -278,7 +278,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/vertical-saas.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 28. solution-multi-tenant-press
 
@@ -288,7 +288,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/multi-tenant-press.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 29. solution-oidc-sign-in
 
@@ -298,7 +298,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/oidc-sign-in.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 30. story-nordlicht
 
@@ -308,7 +308,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/nordlicht.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 31. story-atlas-olcum
 
@@ -318,7 +318,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/atlas-olcum.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 32. story-brightwell
 
@@ -328,7 +328,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/brightwell.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 33. office-berlin
 
@@ -338,7 +338,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-berlin)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 34. office-istanbul
 
@@ -348,7 +348,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-istanbul)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 35. office-london
 
@@ -358,7 +358,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-london)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 36. news-conference
 
@@ -368,7 +368,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/news-conference.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 37. news-hrms-pilot
 
@@ -378,7 +378,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/news-hrms-pilot.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 38. news-partner-programme
 
@@ -388,7 +388,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/news-partner-programme.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 39. news-trust-centre
 
@@ -398,7 +398,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/news-trust-centre.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 40. event-webinar-tenants
 
@@ -408,7 +408,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/webinar-tenants.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 41. guide-architecture-layers
 
@@ -418,7 +418,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/architecture-layers.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 42. guide-tenant-model
 
@@ -428,7 +428,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/tenant-model.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 43. guide-oidc
 
@@ -438,7 +438,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/oidc-guide.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 44. guide-api-contracts
 
@@ -448,7 +448,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/api-contracts.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 45. guide-getting-started
 
@@ -458,7 +458,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/getting-started.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 46. guide-licences
 
@@ -468,7 +468,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/licences.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 47. guide-roadmap
 
@@ -478,7 +478,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/roadmap.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 48. guide-glossary
 
@@ -488,7 +488,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/glossary.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 49. head-trust
 
@@ -498,7 +498,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/trust.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 50. product-cloud
 
@@ -508,7 +508,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/cloud.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 51. portrait-johanna-brandt
 
@@ -518,7 +518,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/nordlicht.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-1)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 52. portrait-imogen-ashford
 
@@ -528,7 +528,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/brightwell.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-3)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 53. portrait-lena-hartmann
 
@@ -538,7 +538,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-ceo)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 54. portrait-selin-aydin
 
@@ -548,7 +548,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-design)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 55. portrait-charlotte-byrne
 
@@ -558,7 +558,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-security)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 56. portrait-kerem-aksoy
 
@@ -568,7 +568,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/atlas-olcum.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-2)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 57. portrait-emre-yildiz
 
@@ -578,7 +578,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-cto)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 58. portrait-oliver-pemberton
 
@@ -588,7 +588,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-product)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)
 
 ## 59. portrait-jonas-weidner
 
@@ -598,4 +598,4 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-success)
-- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
+- Durum: örnek içerik (`demo: true`)

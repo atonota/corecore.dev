@@ -1,11 +1,11 @@
 // Collects every demo item: content records and sections marked `demo: true` (drafts included),
-// invented site settings and downloaded photos. Shared by demo-report.mjs and check-publish.mjs,
-// so both count the same.
+// invented site settings and downloaded photos. demo-report.mjs writes them into
+// DEMO-ICERIK-LISTESI.md, the owner's editing checklist.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { company } from '../src/site.config.mjs';
-import { IMAGE_DIR, REGISTRY_FILE, loadRegistry, photoLocked } from '../src/lib/image-registry.mjs';
+import { IMAGE_DIR, REGISTRY_FILE, loadRegistry, photoIsDemo } from '../src/lib/image-registry.mjs';
 
 export const LOCALES = ['de-DE', 'en-GB', 'tr-TR'];
 
@@ -33,22 +33,9 @@ export function demoItems(root = 'src/content') {
   }
   // Every downloaded photo is demo content until the owner approves or replaces it.
   for (const image of loadRegistry()) {
-    if (!photoLocked(image)) continue;
+    if (!photoIsDemo(image)) continue;
     const titles = Object.fromEntries(LOCALES.map((l) => [l, `Fotoğraf: ${IMAGE_DIR}/${image.file}`]));
     items.push({ path: REGISTRY_FILE, collection: 'images', id: image.id, section: null, file: `${IMAGE_DIR}/${image.file}`, titles, published: LOCALES, drafts: [] });
   }
   return items;
-}
-
-/** Everything that blocks publishing. `kind: 'demo'` entries are exactly the demo items. */
-export function publishProblems() {
-  const problems = demoItems().map((i) => ({
-    kind: 'demo',
-    text: i.collection === 'images' ? `demo photo: ${i.file} (${i.path})` : `demo item: ${i.path}${i.section ? ` (section ${i.section})` : ''}`,
-  }));
-  if (!company.contact_channels.form_endpoint) problems.push({ kind: 'setting', text: 'contact_channels.form_endpoint is empty in src/site.config.mjs' });
-  for (const field of ['legal_company_name', 'registered_address', 'registration_number']) {
-    if (!company[field]) problems.push({ kind: 'setting', text: `company.${field} is empty in src/site.config.mjs` });
-  }
-  return problems;
 }

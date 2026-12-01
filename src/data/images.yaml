@@ -1,6 +1,6 @@
 # Every photograph on the site, one entry per file under src/assets/images.
 # Content refers to a photo by its id: `image:` on a record, `photo:` on team, quote and office items.
-# demo: true marks downloaded stock photos (demo content). npm run check:publish counts a photo while it
+# demo: true marks downloaded stock photos (demo content). npm run demo:report lists a photo while it
 # carries demo: true, and a stock photo also until it carries approved: true. To keep a stock photo, remove
 # demo: true and write approved: true. For the owner's own photo, write licence: Own photo.
 # crop: where the cover crop keeps the subject (sharp position: centre, north, south, east, west, attention).

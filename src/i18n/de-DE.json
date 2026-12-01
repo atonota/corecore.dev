@@ -309,9 +309,5 @@
       "speakup": "Hinweis abgeben",
       "application": "Bewerbung senden"
     }
-  },
-  "demo": {
-    "notice": "Diese Website ist im Aufbau. Kundengeschichten, Personen, Preise und Neuigkeiten sind Beispielinhalte.",
-    "label": "Hinweis zu dieser Website"
   }
 }

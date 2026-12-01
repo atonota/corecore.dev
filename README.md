@@ -2,7 +2,7 @@
 
 Bu depo, ürünün geliştiriciler ve teknik alıcılar için yazılan sitesidir. Site Astro ile üretilir. Site GitHub Pages üzerinde `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküdür.
 
-Sitede örnek içerik kaldıkça her sayfada bir uyarı şeridi ve `noindex` etiketi bulunur. Ayrıntı `ICERIK.md` dosyasındadır.
+Site bugün arama motorlarına kapalıdır. Her sayfada `noindex, nofollow` etiketi bulunur. Bunu `src/site.config.mjs` dosyasındaki `SEARCH_INDEXING` ayarı belirler. Ayrıntı `ICERIK.md` dosyasındadır.
 
 ## Diller
 
@@ -23,8 +23,7 @@ Kök adres ziyaretçiyi Almanca ana sayfaya gönderir. GitHub Pages gerçek bir 
 5. Yalancı yerelleştirme testini çalıştırın: `npm run build:pseudo && npm run test:pseudo`
 6. Betik testlerini çalıştırın: `npm run test:scripts`
 7. Örnek içerik listesini üretin: `npm run demo:report`
-8. Yayın kilidini denetleyin: `npm run check:publish`. Örnek içerikle yayın için derlemeden sonra `npm run check:publish -- --demo-public` çalıştırın.
-9. Fotoğraf kaynak listesini üretin: `npm run images:credits`
+8. Fotoğraf kaynak listesini üretin: `npm run images:credits`
 
 ## İçerik
 

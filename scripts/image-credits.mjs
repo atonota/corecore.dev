@@ -2,7 +2,7 @@
 // every photo, generated from src/data/images.yaml. Usage: npm run images:credits
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { IMAGE_DIR, imageReferences, loadRegistry, photoLocked } from '../src/lib/image-registry.mjs';
+import { IMAGE_DIR, imageReferences, loadRegistry, photoIsDemo } from '../src/lib/image-registry.mjs';
 
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
@@ -17,10 +17,10 @@ const ROLES = { head: 'sayfa görseli ve kart görseli', person: 'kişi fotoğra
 
 /** Status line of one photo, in the same terms as the publish lock. */
 function status(e) {
-  if (e.demo) return 'örnek içerik (`demo: true`), yayın kilidi sayar';
+  if (e.demo) return 'örnek içerik (`demo: true`)';
   if (e.licence === 'Own photo') return 'sahibin kendi fotoğrafı';
   if (e.approved) return 'sahibi onayladı (`approved: true`)';
-  return 'onay bekliyor, yayın kilidi sayar (`approved: true` yazılmadı)';
+  return 'onay bekliyor (`approved: true` yazılmadı)';
 }
 
 /** "2026-12-01" becomes "1 Aralık 2026 Salı". */
@@ -41,7 +41,7 @@ export function creditsMarkdown(root = '.') {
     '',
     `Sitede ${registry.length} fotoğraf var. Bunların ${registry.filter((e) => e.licence !== 'Own photo').length} tanesi ücretsiz bir fotoğraf sitesinden indirildi.`,
     '',
-    `Yayın kilidi ${registry.filter(photoLocked).length} fotoğrafı sayıyor. Kilit, onaylanmamış her hazır fotoğrafı sayar.`,
+    `Örnek içerik listesinde ${registry.filter(photoIsDemo).length} fotoğraf var. Liste, onaylanmamış her hazır fotoğrafı gösterir.`,
     '',
     'Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.',
     '',

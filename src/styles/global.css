@@ -351,20 +351,6 @@ textarea {
   }
 }
 
-/* ---------- Public demo notice ---------- */
-
-/* A slim bar above the header while demo content remains (src/lib/public-demo.mjs). */
-.demo-bar {
-  background: var(--c-ink);
-  color: var(--c-bg);
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-}
-
-.demo-bar p {
-  padding-block: var(--sp-2);
-}
-
 /* ---------- Skip link ---------- */
 
 .skip-link {
