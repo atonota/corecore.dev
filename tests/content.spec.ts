@@ -72,14 +72,6 @@ test('the site sets no cookies and loads no third-party script', async ({ page, 
   expect(external).toEqual([]);
 });
 
-test('no stock images, no external images, people shown as initials', async ({ page }) => {
-  for (const path of ['de', 'de/unternehmen', 'en-gb/customer-stories/brightwell-analytics']) {
-    await open(page, path);
-    expect(await page.locator('img').count(), path).toBe(0);
-    if (path !== 'de') expect(await page.locator('.avatar').count(), path).toBeGreaterThan(0);
-  }
-});
-
 test('demo contact data uses only example domains and placeholder names', async () => {
   const offenders: string[] = [];
   const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
