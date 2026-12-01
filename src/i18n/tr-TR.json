@@ -12,9 +12,9 @@
     "languageCurrent": "Dil: {language}",
     "notAvailable": "Henüz mevcut değil",
     "currentLanguage": "şu anki dil",
-    "themeToLight": "Açık temayı kullan",
-    "themeToDark": "Koyu temayı kullan",
-    "themeToAuto": "Sistem temasını kullan",
+    "themeToLight": "Açık temayı kullanın",
+    "themeToDark": "Koyu temayı kullanın",
+    "themeToAuto": "Sistem temasını kullanın",
     "asOf": "Tarih: {date}"
   },
   "nav": {

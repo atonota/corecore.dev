@@ -26,7 +26,8 @@ sections:
     type: offices
     demo: true
     items:
-      - { id: office-berlin, address: "Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt · +49 30 1234567 · info@example.com" }
+      - id: office-berlin
+        address: ["Musterfirma GmbH", "Musterstraße 1, 12345 Musterstadt", "+49 30 1234567", "info@example.com"]
 translations:
   de-DE:
     status: published

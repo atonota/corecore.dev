@@ -158,6 +158,11 @@ address {
   font-style: normal;
 }
 
+/* Each part of an address (street, telephone, e-mail) sits on its own line. */
+.address-line {
+  display: block;
+}
+
 a {
   color: var(--c-accent);
   text-decoration-line: underline;

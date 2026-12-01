@@ -157,7 +157,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
               {s.items.map((item: any) => (
                 <li class="card">
                   <h3>{text(item.id).title}</h3>
-                  <address>{item.address}</address>
+                  <address>{[item.address].flat().map((line: string) => <span class="address-line">{line}</span>)}</address>
                   <p>{text(item.id).text}</p>
                 </li>
               ))}

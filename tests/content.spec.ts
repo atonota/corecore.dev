@@ -127,3 +127,54 @@ test('product name, domains and repository links live only in the config file', 
   }
   expect(offenders).toEqual([]);
 });
+
+// Turkish addresses the reader with "siz". The three corecore sites use these exact strings.
+test('the Turkish theme button uses the "siz" form', async ({ page }) => {
+  const messages = JSON.parse(readFileSync('src/i18n/tr-TR.json', 'utf8'));
+  expect([messages.meta.themeToLight, messages.meta.themeToDark, messages.meta.themeToAuto]).toEqual([
+    'Açık temayı kullanın',
+    'Koyu temayı kullanın',
+    'Sistem temasını kullanın',
+  ]);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await open(page, 'tr');
+  const button = page.locator('.theme-toggle');
+  await expect(button).toHaveAccessibleName('Açık temayı kullanın');
+  await button.click();
+  await expect(button).toHaveAccessibleName('Koyu temayı kullanın');
+  await button.click();
+  await expect(button).toHaveAccessibleName('Sistem temasını kullanın');
+});
+
+// Plain Turkish never joins ideas with "·", "/" or "→". Code, links and standard names such as
+// "ISO/IEC" are exempt.
+test('Turkish main text joins no ideas with a middle dot, slash or arrow', async ({ page }) => {
+  const problems: string[] = [];
+  for (const path of PAGES.filter((p) => p === 'tr' || p.startsWith('tr/'))) {
+    await open(page, path);
+    const text = await page.evaluate(() => {
+      const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
+      main.querySelectorAll('code, pre, a, script, style, [lang]:not([lang="tr-TR"])').forEach((n) => n.remove());
+      return main.textContent || '';
+    });
+    const cleaned = text.replace(/\b[A-Z]{2,}\/[A-Z]{2,}\b/g, '');
+    if (cleaned.includes('·')) problems.push(`/${path}: middle dot`);
+    if (cleaned.includes('→')) problems.push(`/${path}: arrow`);
+    const slash = cleaned.match(/\p{L}\s*\/\s*\p{L}/u);
+    if (slash) problems.push(`/${path}: slash "${slash[0]}"`);
+  }
+  expect(problems).toEqual([]);
+});
+
+test('contact details put address, telephone and e-mail on separate lines in every language', async ({ page }) => {
+  for (const path of ['de/kontakt', 'en-gb/contact', 'tr/iletisim']) {
+    await open(page, path);
+    const address = page.locator('#details address').first();
+    await expect(address).toBeVisible();
+    expect(await address.innerText()).not.toContain('·');
+    const lines = await address.locator('.address-line').allInnerTexts();
+    expect(lines.length, path).toBeGreaterThanOrEqual(4);
+    const tops = await address.locator('.address-line').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(tops).size, `${path}: one line each`).toBe(tops.length);
+  }
+});
