@@ -100,8 +100,20 @@ const use = (ctx: any, key: string, layout: BandLayout | undefined, pick: Return
 };
 
 /** Bands of a registry page: the photo for its own cta section and the extra bands after sections. */
+/** Every photo id a record shows itself: its own image and the photos of its sections and items. */
+function photosOf(value: any, out: string[] = []): string[] {
+  if (Array.isArray(value)) value.forEach((v) => photosOf(v, out));
+  else if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      if ((k === 'image' || k === 'photo') && typeof v === 'string') out.push(v);
+      else if (k !== 'translations') photosOf(v, out);
+    }
+  }
+  return out;
+}
+
 export function pageBands(ctx: any, record: any, where: string) {
-  const pick = photoPicker(where, [record.image]);
+  const pick = photoPicker(where, photosOf(record));
   const sectionIds = new Set((record.sections ?? []).map((s: any) => s.id));
   const cta = data.cta?.[record.id];
   if (cta && !(record.sections ?? []).some((s: any) => s.type === 'cta')) throw new Error(`${WHERE} cta.${record.id}: the page has no cta section`);
@@ -119,7 +131,7 @@ export function detailBand(ctx: any, collection: string, record: any, where: str
   const key = collection === 'resources' && record.kind === 'news' ? 'news' : collection;
   const d = data.details?.[key];
   if (!d) return undefined;
-  return use(ctx, d.band, d.layout, photoPicker(where, [record.image]));
+  return use(ctx, d.band, d.layout, photoPicker(where, photosOf(record)));
 }
 
 /** Every band with demo facts, for the owner's demo checklist. */

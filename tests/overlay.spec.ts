@@ -75,7 +75,7 @@ test('mobile menu: scrim behind the open menu, a press on the scrim closes the m
   const toggle = page.locator('.nav-toggle');
   await toggle.click();
   expect((await scrimState(page)).opacity).toBe('1');
-  expect(await sharp(page, '.site-nav .nav-link')).toBe(true);
+  expect(await sharp(page, '.site-nav .nav-list > li > .nav-link')).toBe(true);
   // Press the page below the open menu (the header grows; on phones it is not sticky).
   const bottom = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().bottom);
   test.skip(bottom > 834, 'the open menu fills the whole viewport, no scrim area to press');
@@ -115,6 +115,7 @@ test.describe('consent settings', () => {
     await expect(more).toBeFocused();
     expect((await scrimState(page)).opacity).toBe('0');
     await more.click();
+    expect((await scrimState(page)).opacity).toBe('1');
     await page.mouse.click(683, 300);
     await expect(more).toHaveAttribute('aria-expanded', 'false');
   });
