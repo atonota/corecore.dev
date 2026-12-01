@@ -29,6 +29,8 @@ for (const path of PAGES.filter((p) => localeOfPath(p) === 'de-DE')) {
         const style = getComputedStyle(el);
         if (style.display === 'none' || style.visibility === 'hidden' || style.display === 'contents') continue;
         if (['auto', 'scroll'].includes(style.overflowX)) continue;
+        // A photo's mask (picture) clips its slightly scaled image on purpose (scroll parallax).
+        if (el.tagName === 'PICTURE' && style.overflowX === 'clip') continue;
         if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
           out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} ${el.scrollWidth}>${el.clientWidth} "${(el.textContent || '').trim().slice(0, 30)}"`);
         }

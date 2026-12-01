@@ -165,12 +165,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Cards keep the reveal fade (opacity, transform) next to their own hover changes. */
+  /* Cards keep the reveal fade (opacity, transform) next to their own hover changes. The shadow
+     does not transition: the keyboard focus bar is a box-shadow and must appear at once. */
   :is(.card, .story-card, .featured, .news-card, .tile) {
     transition:
       background-color var(--dur-fast) var(--ease),
       color var(--dur-fast) var(--ease),
-      box-shadow var(--dur) var(--ease),
       translate var(--dur) var(--ease),
       opacity var(--dur) var(--ease) calc(var(--reveal-i, 0) * var(--reveal-stagger)),
       transform var(--dur) var(--ease) calc(var(--reveal-i, 0) * var(--reveal-stagger));
@@ -277,11 +277,11 @@ html {
   list-style: none;
 }
 
+/* Block, not flex: a long German word in a heading can then hyphenate inside the link. */
 .toc a {
-  display: flex;
-  align-items: center;
+  display: block;
   min-height: var(--hit);
-  padding-inline: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
   border-radius: var(--r-sm);
   color: var(--c-ink-2);
   text-decoration: none;
