@@ -6,12 +6,8 @@ image: guide-licences
 order: 7
 product_ids: [sdk, panel]
 licences:
-  - { id: frappe, licence: "MIT" }
-  - { id: erpnext, licence: "GPL-3.0" }
-  - { id: hrms, licence: "GPL-3.0" }
+  - { id: core, licence: "MIT" }
   - { id: hrms-tr, licence: "GPL-3.0" }
-  - { id: press, licence: "AGPL-3.0" }
-  - { id: keycloak, licence: "Apache-2.0" }
   - { id: outfit, licence: "SIL OFL 1.1" }
   - { id: jetbrains, licence: "SIL OFL 1.1" }
 sections:
@@ -21,7 +17,7 @@ translations:
     status: published
     slug: lizenzen
     title: "Lizenzen"
-    summary: "Der Code von {{product}} steht unter der MIT-Lizenz. Die Projekte, auf denen er aufbaut, bringen eigene Lizenzen mit, und nicht alle stellen dieselben Bedingungen."
+    summary: "Der Code von {{product}} steht unter der MIT-Lizenz. Die Open-Source-Komponenten, auf denen er aufbaut, bringen eigene Lizenzen mit."
     body: |
       ## Was erlaubt die MIT-Lizenz?
 
@@ -29,32 +25,24 @@ translations:
 
       Eine Bedingung gilt: Der Copyright-Hinweis und der Lizenztext gehören zum Code. Außerdem wird der Code ohne Gewähr bereitgestellt.
 
-      ## Was bedeuten GPL-3.0 und AGPL-3.0?
+      ## Was bedeutet GPL-3.0?
 
-      Beide sind Copyleft-Lizenzen: Wer die Software verteilt, muss auch den Quellcode unter derselben Lizenz weitergeben. Die Freiheit reist also mit. AGPL-3.0 verlangt das auch für Software, die über ein Netzwerk angeboten wird.
+      GPL-3.0 ist eine Copyleft-Lizenz: Wer die Software verteilt, muss auch den Quellcode unter derselben Lizenz weitergeben. Die Freiheit reist also mit.
+
+      ## Auf welchen Komponenten baut {{product}} auf?
+
+      {{product}} baut auf Open-Source-Komponenten auf. Jede Komponente steht unter ihrer eigenen Lizenz. Die vollständige Liste der Komponenten und ihrer Lizenzen senden wir Ihnen auf Anfrage.
 
       Diese Zusammenfassung ist keine Rechtsberatung. Maßgeblich ist der vollständige Lizenztext.
     texts:
       table:
-        title: "Projekte und ihre Lizenzen"
-      frappe:
-        title: "Frappe"
-        text: "Das Framework, auf dem das Backend ruht."
-      erpnext:
-        title: "ERPNext"
-        text: "Die Geschäftsanwendung auf den Mandanten-Sites."
-      hrms:
-        title: "Frappe HRMS"
-        text: "Das Fundament, auf dem {{app}} steht."
+        title: "Unsere Projekte und ihre Lizenzen"
+      core:
+        title: "{{product}}"
+        text: "Der Kern: SDK, Mandantenverwaltung und Headless Panel."
       hrms-tr:
         title: "{{app}}"
-        text: "Die erste Anwendung, gebaut auf Frappe HRMS."
-      press:
-        title: "Press"
-        text: "Verwaltet Mandanten-Sites, Tarife und Rechnungen."
-      keycloak:
-        title: "Keycloak"
-        text: "Die Identitätsschicht von {{idp}}."
+        text: "Unsere erste Anwendung, für die Personalverwaltung."
       outfit:
         title: "Schrift Outfit"
         text: "Die Schrift, in der Sie gerade lesen."
@@ -65,7 +53,7 @@ translations:
     status: published
     slug: licences
     title: "Licences"
-    summary: "The {{product}} code is released under the MIT licence. The projects it builds on bring licences of their own, and not all of them set the same conditions."
+    summary: "The {{product}} code is released under the MIT licence. The open-source components it builds on bring licences of their own."
     body: |
       ## What does the MIT licence allow?
 
@@ -73,32 +61,24 @@ translations:
 
       Two conditions apply: the copyright notice and the licence text stay with the code. The code is provided without warranty.
 
-      ## What do GPL-3.0 and AGPL-3.0 mean?
+      ## What does GPL-3.0 mean?
 
-      Both licences require the source code to be shared. Anyone who distributes the code must pass the source on under the same licence. The freedom, in other words, travels with it. AGPL-3.0 requires this for software offered over a network too.
+      GPL-3.0 requires the source code to be shared. Anyone who distributes the code must pass the source on under the same licence. The freedom, in other words, travels with it.
+
+      ## Which components does {{product}} build on?
+
+      {{product}} builds on open-source components. Each component keeps its own licence. We send you the full list of components and their licences on request.
 
       This summary is not legal advice. The full licence text applies.
     texts:
       table:
-        title: "Projects and their licences"
-      frappe:
-        title: "Frappe"
-        text: "The framework on which the back end rests."
-      erpnext:
-        title: "ERPNext"
-        text: "The business application on the tenant sites."
-      hrms:
-        title: "Frappe HRMS"
-        text: "The foundation on which {{app}} stands."
+        title: "Our projects and their licences"
+      core:
+        title: "{{product}}"
+        text: "The core: SDK, tenant management and the headless panel."
       hrms-tr:
         title: "{{app}}"
-        text: "The first application, built on Frappe HRMS."
-      press:
-        title: "Press"
-        text: "Manages tenant sites, plans and invoices."
-      keycloak:
-        title: "Keycloak"
-        text: "The identity layer of {{idp}}."
+        text: "Our first application, for HR management."
       outfit:
         title: "Outfit typeface"
         text: "The typeface you are reading right now."
@@ -109,7 +89,7 @@ translations:
     status: published
     slug: lisanslar
     title: "Lisanslar"
-    summary: "{{product}} kodu MIT lisansıyla yayımlanır. Üzerine kurulduğu projeler ise kendi lisanslarını beraberinde getirir ve hepsi aynı koşulları koymaz."
+    summary: "{{product}} kodu MIT lisansıyla yayımlanır. Üzerine kurulduğu açık kaynak bileşenler kendi lisanslarını beraberinde getirir."
     body: |
       ## MIT lisansı neye izin verir?
 
@@ -117,32 +97,24 @@ translations:
 
       Karşılığında iki koşul var. Telif bildirimi ve lisans metni kodla birlikte kalır. Kod hiçbir garanti verilmeden sunulur.
 
-      ## GPL-3.0 ve AGPL-3.0 ne anlama gelir?
+      ## GPL-3.0 ne anlama gelir?
 
-      İki lisans da kaynak kodunun paylaşılmasını şart koşar. Kodu dağıtan, kaynak kodunu da aynı lisansla birlikte verir. Başka bir deyişle özgürlük, kodla birlikte yolculuk eder. AGPL-3.0 bu şartı ağ üzerinden sunulan yazılımlara da uygular.
+      GPL-3.0 kaynak kodunun paylaşılmasını şart koşar. Kodu dağıtan, kaynak kodunu da aynı lisansla birlikte verir. Başka bir deyişle özgürlük, kodla birlikte yolculuk eder.
+
+      ## {{product}} hangi bileşenlerin üzerine kurulu?
+
+      {{product}} açık kaynak bileşenlerin üzerine kuruludur. Her bileşen kendi lisansını korur. Bileşenlerin ve lisanslarının tam listesini istek üzerine size göndeririz.
 
       Bu özet hukuki danışmanlık yerine geçmez. Bağlayıcı olan, lisansın tam metnidir.
     texts:
       table:
-        title: "Projeler ve lisansları"
-      frappe:
-        title: "Frappe"
-        text: "Arka ucun üzerinde yükseldiği çatı."
-      erpnext:
-        title: "ERPNext"
-        text: "Kiracı sitelerinde çalışan iş uygulaması."
-      hrms:
-        title: "Frappe HRMS"
-        text: "{{app}} uygulamasının üzerinde durduğu temel."
+        title: "Projelerimiz ve lisansları"
+      core:
+        title: "{{product}}"
+        text: "Çekirdek ürün: SDK, kiracı yönetimi ve headless panel."
       hrms-tr:
         title: "{{app}}"
-        text: "Frappe HRMS üzerine kurulan ilk uygulama."
-      press:
-        title: "Press"
-        text: "Kiracı sitelerini, planları ve faturaları yönetir."
-      keycloak:
-        title: "Keycloak"
-        text: "{{idp}} ürününün kimlik katmanı."
+        text: "İK yönetimi için ilk uygulamamız."
       outfit:
         title: "Outfit yazı tipi"
         text: "Şu anda okuduğunuz yazı tipi."

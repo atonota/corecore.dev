@@ -22,10 +22,10 @@ translations:
           Die Idee ist schnell skizziert. Dann beginnt die Arbeit, die niemand ans Whiteboard gezeichnet hat: Mandanten, Anmeldung, Berechtigungen, Tarife und eine Oberfläche. Diese Teile sind schwer, und mit Ihrer eigentlichen Fachlogik haben sie wenig zu tun. Oft kosten sie mehr Mühe als die Idee selbst.
       approach:
         md: |
-          1. Sie schreiben Ihre Fachlogik als Frappe-App. Dort steckt Ihr eigentliches Wissen.
-          2. platform_core bringt Identität, Berechtigungen und Menüdaten auf jede Mandanten-Site.
-          3. Das Headless Panel baut Listen und Formulare aus Ihren DocType-Definitionen, und Sie müssen nicht jede Maske von Hand entwerfen.
-          4. Press legt für jeden Mandanten eine eigene Site an.
+          1. Sie schreiben Ihre Fachlogik als App. Dort steckt Ihr eigentliches Wissen.
+          2. Der Plattform-Kern bringt Identität, Berechtigungen und Menüdaten auf jede Mandanten-Site.
+          3. Das Headless Panel baut Listen und Formulare aus Ihren Datenmodell-Definitionen, und Sie müssen nicht jede Maske von Hand entwerfen.
+          4. Die Mandanten- und Instanzverwaltung legt für jeden Mandanten eine eigene Instanz an.
 
           {{app}} ist die erste Anwendung, die diesen Weg geht, und sie ist noch in Entwicklung. Als Erstes entsteht darin der Urlaubsantrag mit Freigabe.
   en-GB:
@@ -42,10 +42,10 @@ translations:
           The idea is quickly sketched. Then comes the work nobody drew on the whiteboard: tenants, sign-in, permissions, plans and an interface. These parts are hard to build, and they have little to do with your actual business logic. They often take more effort than the idea itself.
       approach:
         md: |
-          1. You write your business logic as a Frappe app. That is where your real expertise lives.
-          2. platform_core brings identity, permissions and menu data to every tenant site.
-          3. The headless panel builds lists and forms from your DocType definitions, so you do not have to build every form by hand.
-          4. Press creates a separate site for each tenant.
+          1. You write your business logic as an app. That is where your real expertise lives.
+          2. The platform core brings identity, permissions and menu data to every tenant site.
+          3. The headless panel builds lists and forms from your data model definitions, so you do not have to build every form by hand.
+          4. Tenant and site management creates a separate instance for each tenant.
 
           {{app}} is the first application to take this path. Its first slice is leave requests with approval. {{app}} is in development.
   tr-TR:
@@ -62,9 +62,9 @@ translations:
           Fikir kâğıda çabucak dökülür. Sonra kimsenin beyaz tahtaya çizmediği iş başlar: kiracılar, giriş, yetkiler, planlar ve bir arayüz. Bu parçaları kurmak zordur ve asıl iş kurallarınızla pek ilgileri yoktur. Çoğu zaman fikrin kendisinden daha fazla emek isterler.
       approach:
         md: |
-          1. İş kurallarınızı bir Frappe uygulaması olarak yazarsınız. Asıl uzmanlığınız orada yaşar.
-          2. platform_core kimliği, yetkileri ve menü verisini her kiracı sitesine taşır.
-          3. Yalnız API üzerinden konuşan headless panel, listeleri ve formları DocType tanımlarınızdan kendisi kurar. Her ekranı elle çizmeniz gerekmez.
-          4. Press her kiracı için ayrı bir site açar.
+          1. İş kurallarınızı bir uygulama olarak yazarsınız. Asıl uzmanlığınız orada yaşar.
+          2. Platform çekirdeği kimliği, yetkileri ve menü verisini her kiracı sitesine taşır.
+          3. Yalnız API üzerinden konuşan headless panel, listeleri ve formları veri modeli tanımlarınızdan kendisi kurar. Her ekranı elle çizmeniz gerekmez.
+          4. Kiracı ve site yönetimi her kiracı için ayrı bir site açar.
 
           {{app}} bu yoldan giden ilk uygulamadır. İlk dilimi, onay akışıyla birlikte izin talepleridir. {{app}} geliştiriliyor.

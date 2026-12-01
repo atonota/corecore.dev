@@ -136,7 +136,7 @@ test('job titles name level and stack; the roles table shows the level and filte
   const jobs = RECORDS.jobs;
   for (const r of jobs) {
     expect(['junior', 'mid', 'senior', 'lead'], r.id).toContain(r.level);
-    for (const l of ['de-DE', 'en-GB', 'tr-TR']) expect(r.translations[l].title, `${r.id} ${l}`).not.toMatch(/Frappe|Keycloak|ERPNext/);
+    // Product and vendor names never appear anywhere (white label): scripts/white-label.mjs checks every title.
   }
   const levels = new Set(jobs.map((r: any) => r.level));
   for (const l of ['junior', 'mid', 'senior']) expect(levels.has(l)).toBe(true);

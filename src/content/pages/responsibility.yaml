@@ -62,7 +62,7 @@ translations:
         text: "Was wir nicht erheben, kann niemand verlieren. Unsere Websites kommen heute ohne Cookies und Analysedienste aus, und die Plattform bringt Werkzeuge für Löschfristen gleich mit."
       area-community:
         title: "Gemeinschaft"
-        text: "Wir beantworten Fragen im Frappe-Forum, melden Fehler, die wir finden, und schicken Korrekturen zurück an die Projekte, auf denen wir stehen."
+        text: "Wir beantworten Fragen in den Foren der Open-Source-Projekte, melden Fehler, die wir finden, und schicken Korrekturen zurück an die Projekte, auf denen wir stehen."
       fig-audits:
         title: "Barrierefreiheitsprüfungen eigener Oberflächen"
       pledge:
@@ -105,7 +105,7 @@ translations:
         text: "What we never collect, nobody can lose. Our websites run without cookies or analytics tools, and the platform comes with tools for retention periods built in."
       area-community:
         title: "Community"
-        text: "We answer questions in the Frappe forum, report the bugs we find and send fixes back to the projects we build on."
+        text: "We answer questions in the forums of open-source projects, report the bugs we find and send fixes back to the projects we build on."
       fig-audits:
         title: "accessibility audits of our own interfaces"
       pledge:
@@ -148,7 +148,7 @@ translations:
         text: "Hiç toplamadığımız veriyi kimse kaybedemez. Sitelerimiz bugün çerez ve analiz aracı olmadan çalışır. Platform da saklama süreleri için gereken araçları baştan getirir."
       area-community:
         title: "Topluluk"
-        text: "Frappe forumunda soruları yanıtlar, bulduğumuz hataları bildirir ve üzerine kurduğumuz projelere düzeltmelerimizi geri göndeririz."
+        text: "Açık kaynak projelerin forumlarında soruları yanıtlar, bulduğumuz hataları bildirir ve üzerine kurduğumuz projelere düzeltmelerimizi geri göndeririz."
       fig-audits:
         title: "kendi arayüzlerimizde erişilebilirlik denetimi"
       pledge:

@@ -10,7 +10,6 @@ const origin = base.origin;
 const ALLOWED_HOSTS = new Set([
   'github.com',
   'docs.github.com',
-  new URL(site.guidelineUrl).host,
   new URL(site.appSiteUrl).host,
   // The investor (investor relations, company and news pages).
   'atonota.com',
@@ -85,13 +84,6 @@ async function externalLinks(page: Page) {
   return [...urls].sort();
 }
 
-test('every guideline site link answers HTTP 200 @external', async ({ page, request }) => {
-  test.skip(!process.env.EXTERNAL_LINKS, 'set EXTERNAL_LINKS=1 to check external links');
-  const guideline = (await externalLinks(page)).filter((u) => u.startsWith(site.guidelineUrl));
-  expect(guideline.length).toBeGreaterThan(15);
-  const failed: string[] = [];
-  for (const url of guideline) {
-    const res = await request.get(url, { maxRedirects: 5, failOnStatusCode: false });
     if (res.status() !== 200) failed.push(`${res.status()} ${url}`);
   }
   expect(failed).toEqual([]);
@@ -101,7 +93,7 @@ test('every guideline site link answers HTTP 200 @external', async ({ page, requ
 // This check records the answers for the report and does not fail.
 test('other external links are recorded @external', async ({ page, request }, testInfo) => {
   test.skip(!process.env.EXTERNAL_LINKS, 'set EXTERNAL_LINKS=1 to check external links');
-  for (const url of (await externalLinks(page)).filter((u) => !u.startsWith(site.guidelineUrl))) {
+  for (const url of (await externalLinks(page))) {
     const res = await request.get(url, { maxRedirects: 5, failOnStatusCode: false });
     testInfo.annotations.push({ type: 'external', description: `${res.status()} ${url}` });
     console.log(`external ${res.status()} ${url}`);

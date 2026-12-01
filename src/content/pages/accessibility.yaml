@@ -31,7 +31,6 @@ translations:
         md: |
           - Auf echten Geräten mit iOS und Android wurde noch nicht geprüft.
           - Ein ausführlicher Test mit Screenreadern hat noch nicht stattgefunden.
-          - Die technische Dokumentation auf der Richtlinien-Website gibt es nur auf Türkisch.
 
           Automatische Prüfungen decken nur einen Teil der Anforderungen ab. Volle Konformität weisen sie nicht nach.
       report:
@@ -60,7 +59,6 @@ translations:
         md: |
           - We have not yet tested on real iOS and Android devices.
           - We have not yet carried out an in-depth test with screen readers.
-          - The technical documentation on the guideline site is available in Turkish only.
 
           Automated checks cover only part of the requirements. They do not prove full conformance.
       report:
@@ -89,7 +87,6 @@ translations:
         md: |
           - Gerçek iOS ve Android cihazlarda henüz deneme yapılmadı.
           - Ekran okuyucularla kapsamlı bir deneme henüz yapılmadı.
-          - Yönerge sitesindeki teknik belgeler yalnızca Türkçe olarak sunulur.
 
           Otomatik denetimler gereksinimlerin yalnızca bir bölümünü kapsar. Tam uyumu kanıtlamazlar.
       report:

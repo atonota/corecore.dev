@@ -88,13 +88,12 @@ sections:
       - { id: link-resources, target: "/~page/resources" }
       - { id: link-github, target: "{{github}}" }
       - { id: link-appsite, target: "{{appsite}}" }
-      - { id: link-guideline, target: "{{guideline}}", hreflang: tr }
   - { id: cta, type: cta, target: contact, intent: sales, band: true }
 translations:
   de-DE:
     status: published
     title: Bauen Sie Ihr Haus, nicht schon wieder den Keller
-    summary: "{{product}} ist ein Open-Source-SaaS-SDK auf Basis von Frappe. Mandanten, Anmeldung, Berechtigungen und ein Headless Panel sind schon eingebaut, damit Ihr Team dort anfängt, wo Ihr Produkt wirklich beginnt: bei dem, was es unverwechselbar macht."
+    summary: "{{product}} ist ein Open-Source-SaaS-SDK auf Basis eines bewährten Anwendungs-Frameworks. Mandanten, Anmeldung, Berechtigungen und ein Headless Panel sind schon eingebaut, damit Ihr Team dort anfängt, wo Ihr Produkt wirklich beginnt: bei dem, was es unverwechselbar macht."
     texts:
       hero:
         eyebrow: In Entwicklung, noch nicht live
@@ -131,25 +130,25 @@ translations:
       how-model:
         title: Datenmodell entwerfen
         md: |
-          Alles beginnt mit DocTypes, den Bauplänen von Frappe. Ein DocType beschreibt ein Objekt Ihres Fachgebiets, etwa einen Urlaubsantrag oder ein Messgerät, mit seinen Feldern, Regeln und Berechtigungen.
+          Alles beginnt mit Datenmodellen, den Bauplänen Ihrer Anwendung. Ein Datenmodell beschreibt ein Objekt Ihres Fachgebiets, etwa einen Urlaubsantrag oder ein Messgerät, mit seinen Feldern, Regeln und Berechtigungen.
 
           Sie schreiben keine Tabellen von Hand und keine Formulare. Das Modell ist die einzige Quelle, aus der Datenbank, API und Oberfläche entstehen.
       how-tenants:
         title: Mandanten anlegen
         md: |
-          Press, die Hosting-Plattform von Frappe, legt für jeden Kunden eine eigene Site mit eigener Datenbank an. Tarife und Rechnungen verwaltet Press gleich mit.
+          Die Mandanten- und Instanzverwaltung legt für jeden Kunden eine eigene Instanz mit eigener Datenbank an. Tarife und Rechnungen verwaltet sie gleich mit.
 
-          Die gemeinsame App `platform_core` bringt Identität, Berechtigungen und Menüs auf jede Site. So bleibt jeder Mandant für sich und doch Teil eines Ganzen.
+          Die gemeinsame Plattform-Kern-App bringt Identität, Berechtigungen und Menüs auf jede Site. So bleibt jeder Mandant für sich und doch Teil eines Ganzen.
       how-signin:
         title: Anmeldung verbinden
         md: |
-          Die Anmeldung läuft über OIDC, den offenen Standard, mit dem Anwendungen eine Identität prüfen. Voreingestellt ist {{idp}}, unser Identitätsprodukt auf Basis von Keycloak.
+          Die Anmeldung läuft über OIDC, den offenen Standard, mit dem Anwendungen eine Identität prüfen. Voreingestellt ist {{idp}}, unser Produkt für Identitäts- und Zugriffsverwaltung.
 
           Hat Ihr Kunde schon einen eigenen Identitätsdienst, tritt dieser an die Stelle von {{idp}}. Am Code Ihrer Anwendung ändert sich dabei nichts.
       how-panel:
         title: Oberfläche entstehen lassen
         md: |
-          Das Headless Panel liest die DocType-Definitionen über die API und baut daraus Listen, Formulare, Berichte und Druckansichten. Eine eigene Oberfläche müssen Sie dafür nicht zeichnen.
+          Das Headless Panel liest die Definitionen der Datenmodelle über die API und baut daraus Listen, Formulare, Berichte und Druckansichten. Eine eigene Oberfläche müssen Sie dafür nicht zeichnen.
 
           - Neue Felder erscheinen, sobald das Modell sie kennt.
           - Der KI-Assistent schlägt Aktionen vor, ein Mensch gibt sie frei.
@@ -176,7 +175,7 @@ translations:
         text: Das Panel spricht mit dem Backend ausschließlich über die API. So gehen beide ihr eigenes Tempo, und die Oberfläche kann sich wandeln, ohne dass am Fundament ein Stein wackelt.
       why-tenants:
         title: Jeder Mandant für sich
-        text: "Jeder Mandant bekommt eine eigene Frappe-Site und eine eigene Datenbank. Wände statt Vorhänge: Daten bleiben, wo sie hingehören."
+        text: "Jeder Mandant bekommt eine eigene Instanz und eine eigene Datenbank. Wände statt Vorhänge: Daten bleiben, wo sie hingehören."
       why-ai:
         title: KI, die erst fragt
         text: Die KI schlägt vor, ein Mensch entscheidet. Erst nach seiner Freigabe geschieht etwas, und jede Aktion landet im Protokoll.
@@ -196,8 +195,8 @@ translations:
 
           1. **Anmeldung.** Voreingestellt über {{idp}} mit OIDC, auf Wunsch über einen anderen OIDC-Anbieter.
           2. **Panel und KI.** Das Headless Panel holt seine Daten ausschließlich über die API.
-          3. **Mandanten-Sites.** Jeder Mandant wohnt in einer eigenen Frappe-Site mit eigener Datenbank.
-          4. **Press und Server.** Press verwaltet Sites, Tarife und Rechnungen. Die Server stehen bei Hetzner.
+          3. **Mandanten-Sites.** Jeder Mandant wohnt in einer eigenen Instanz mit eigener Datenbank.
+          4. **Verwaltung und Betrieb.** Die Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen. Die Server stehen in Rechenzentren in Deutschland (EU).
 
           [Die Architektur im Detail lesen](/~resources/architecture-layers)
       quotes:
@@ -226,9 +225,6 @@ translations:
       link-appsite:
         title: Website für Kunden
         text: Die Vorstellung für Unternehmen und Fachabteilungen, in der Sprache des Alltags.
-      link-guideline:
-        title: Richtlinien-Website
-        text: Jede Anforderung und jede Entscheidung des Projekts, sorgfältig festgehalten. Nur auf Türkisch verfügbar.
       pricing:
         title: Vorläufige Preise
         text: Der Code ist frei. Wer den Betrieb lieber uns überlässt, zahlt für {{product}} Cloud einen festen Betrag pro Mandant und Monat. Der Dienst ist geplant. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
@@ -254,16 +250,16 @@ translations:
         text: Was Teams uns vor der ersten Zeile Code am häufigsten fragen.
       faq-licence:
         title: Unter welcher Lizenz steht {{product}}?
-        text: Der eigene Code von {{product}} steht unter der MIT-Lizenz. Sie dürfen ihn lesen, ändern, in eigene Produkte einbauen und weitergeben. Frappe steht unter MIT, ERPNext und {{app}} unter GPL-3.0, Press unter AGPL-3.0.
+        text: Der eigene Code von {{product}} steht unter der MIT-Lizenz. Sie dürfen ihn lesen, ändern, in eigene Produkte einbauen und weitergeben. {{app}} steht unter GPL-3.0. Die Open-Source-Komponenten darunter behalten ihre eigenen Lizenzen; die vollständige Liste senden wir auf Anfrage.
       faq-hosting:
         title: Muss ich die Cloud nutzen?
         text: Nein. Sie können {{product}} auf eigenen Servern betreiben. {{product}} Cloud ist ein zusätzliches Angebot für alle, die den Betrieb abgeben möchten.
       faq-data:
         title: Wo liegen unsere Daten?
-        text: In der Cloud auf Servern von Hetzner in Deutschland und Finnland. Jeder Mandant hat eine eigene Datenbank. Bei eigenem Betrieb entscheiden Sie selbst über den Standort.
+        text: In der Cloud, in Rechenzentren in Deutschland und Finnland (EU). Jeder Mandant hat eine eigene Datenbank. Bei eigenem Betrieb entscheiden Sie selbst über den Standort.
       faq-migration:
         title: Können wir eine bestehende Anwendung migrieren?
-        text: Ja, Schritt für Schritt. Wir bilden Ihre Daten als DocTypes ab, übernehmen Stammdaten über den Datenimport und schalten Bereich für Bereich um, ohne einen großen Stichtag.
+        text: Ja, Schritt für Schritt. Wir bilden Ihre Daten als Datenmodelle ab, übernehmen Stammdaten über den Datenimport und schalten Bereich für Bereich um, ohne einen großen Stichtag.
       faq-support:
         title: Welche Unterstützung bekommen wir?
         text: Fragen und Fehler landen öffentlich in den GitHub-Issues. Für verbindliche Antwortzeiten, Einführung und Betrieb gibt es unsere Dienstleistungen zu Festpreisen in Euro.
@@ -277,7 +273,7 @@ translations:
   en-GB:
     status: published
     title: Build your house, not yet another basement
-    summary: "{{product}} is an open-source SaaS SDK built on Frappe. Tenants, sign-in, permissions and a headless panel are already built in, so your team can start where your product truly begins: with whatever makes it unmistakably yours."
+    summary: "{{product}} is an open-source SaaS SDK built on a proven application framework. Tenants, sign-in, permissions and a headless panel are already built in, so your team can start where your product truly begins: with whatever makes it unmistakably yours."
     texts:
       hero:
         eyebrow: In development, not live yet
@@ -314,25 +310,25 @@ translations:
       how-model:
         title: Model your data
         md: |
-          Everything starts with DocTypes, Frappe's blueprints. A DocType describes a thing in your domain, a leave request or a measuring instrument, say, with its fields, rules and permissions.
+          Everything starts with data models, the blueprints of your application. A data model describes a thing in your domain, a leave request or a measuring instrument, say, with its fields, rules and permissions.
 
           You write neither tables nor forms by hand. The model is the single source from which the database, the API and the interface all grow.
       how-tenants:
         title: Create tenants
         md: |
-          Press, Frappe's site manager, gives every customer a site of its own with a database of its own. Press handles plans and invoices along the way.
+          Tenant and site management gives every customer an instance of its own with a database of its own. It handles plans and invoices along the way.
 
-          The shared `platform_core` app carries identity, permissions and menus to every site. Each tenant stays apart, yet remains part of one whole.
+          The shared platform core app carries identity, permissions and menus to every site. Each tenant stays apart, yet remains part of one whole.
       how-signin:
         title: Connect sign-in
         md: |
-          Sign-in runs over OIDC, the open standard applications use to verify an identity. The default is {{idp}}, our identity product built on Keycloak.
+          Sign-in runs over OIDC, the open standard applications use to verify an identity. The default is {{idp}}, our identity and access management product.
 
           If your customer already runs an identity service, it simply takes the place of {{idp}}. Your application's code does not change.
       how-panel:
         title: Generate the interface
         md: |
-          The headless panel reads the DocType definitions through the API and builds lists, forms, reports and print views from them. You never have to draw a screen of your own.
+          The headless panel reads the data model definitions through the API and builds lists, forms, reports and print views from them. You never have to draw a screen of your own.
 
           - New fields appear as soon as the model knows them.
           - The AI assistant proposes actions, and a person approves them.
@@ -359,7 +355,7 @@ translations:
         text: The panel talks to the back end through the API and nothing else. Each side keeps its own pace, and the interface can be reshaped without a single stone of the foundation shifting.
       why-tenants:
         title: Every tenant on its own
-        text: "Each tenant gets its own Frappe site and its own database. Walls, not curtains: data stays where it belongs."
+        text: "Each tenant gets its own instance and its own database. Walls, not curtains: data stays where it belongs."
       why-ai:
         title: AI that asks first
         text: The AI proposes, a person decides. Nothing happens until that person approves, and every action goes into the log.
@@ -379,8 +375,8 @@ translations:
 
           1. **Sign-in.** By default through {{idp}} over OIDC, or through another OIDC provider if you prefer.
           2. **Panel and AI.** The headless panel fetches its data through the API alone.
-          3. **Tenant sites.** Every tenant lives in its own Frappe site with its own database.
-          4. **Press and servers.** Press manages sites, plans and invoices. The servers are hosted at Hetzner.
+          3. **Tenant sites.** Every tenant lives in its own instance with its own database.
+          4. **Management and hosting.** Tenant and site management takes care of instances, plans and invoices. The servers are in data centres in Germany (EU).
 
           [Read the architecture in detail](/~resources/architecture-layers)
       quotes:
@@ -409,9 +405,6 @@ translations:
       link-appsite:
         title: Customer website
         text: The introduction for companies and business teams, in everyday language.
-      link-guideline:
-        title: Guideline site
-        text: Every requirement and every decision of the project, carefully recorded. Available in Turkish only.
       pricing:
         title: Provisional prices
         text: The code is free. If you would rather leave operations to us, {{product}} Cloud costs a fixed amount per tenant per month. The service is planned. The prices are provisional. The final price list is not published yet.
@@ -437,16 +430,16 @@ translations:
         text: What teams most often ask us before they write the first line of code.
       faq-licence:
         title: Which licence does {{product}} use?
-        text: The code of {{product}} itself is released under the MIT licence. You may read it, change it, build it into your own products and pass it on. Frappe is MIT, ERPNext and {{app}} are GPL-3.0, Press is AGPL-3.0.
+        text: The code of {{product}} itself is released under the MIT licence. You may read it, change it, build it into your own products and pass it on. {{app}} is GPL-3.0. The open-source components underneath keep their own licences; we send the full list on request.
       faq-hosting:
         title: Do we have to use the cloud?
         text: No. You can run {{product}} on servers of your own. {{product}} Cloud is an optional service for anyone who would rather hand over operations.
       faq-data:
         title: Where is our data stored?
-        text: In the cloud, on Hetzner servers in Germany and Finland. Every tenant has its own database. If you run it yourself, you choose the location.
+        text: In the cloud, in data centres in Germany and Finland (EU). Every tenant has its own database. If you run it yourself, you choose the location.
       faq-migration:
         title: Can we bring an existing application across?
-        text: Yes, step by step. We map your data to DocTypes, bring master data across with the data import and switch over area by area, with no big-bang cut-over day.
+        text: Yes, step by step. We map your data to data models, bring master data across with the data import and switch over area by area, with no big-bang cut-over day.
       faq-support:
         title: What support do we get?
         text: Questions and bugs go into the public GitHub issues. For guaranteed response times, roll-out and operations, our services come at fixed prices in euros.
@@ -460,7 +453,7 @@ translations:
   tr-TR:
     status: published
     title: Bu kez temeli değil, evinizi inşa edin
-    summary: "{{product}}, Frappe üzerine kurulmuş açık kaynaklı bir SaaS SDK'sıdır. Kiracılar, giriş, yetkiler ve headless panel pakette bir arada geliyor. Böylece ekibiniz işe, ürününüzü başkalarından ayıran noktadan başlar."
+    summary: "{{product}}, olgun bir uygulama çatısı üzerine kurulmuş açık kaynaklı bir SaaS SDK'sıdır. Kiracılar, giriş, yetkiler ve headless panel pakette bir arada geliyor. Böylece ekibiniz işe, ürününüzü başkalarından ayıran noktadan başlar."
     texts:
       hero:
         eyebrow: Geliştiriliyor, henüz canlı değil
@@ -497,25 +490,25 @@ translations:
       how-model:
         title: Veri modelinizi kurun
         md: |
-          Her şey DocType ile başlar. DocType, Frappe'nin yapı planıdır. Bir izin talebi ya da bir ölçüm cihazı gibi iş dünyanızdaki bir nesneyi alanları, kuralları ve yetkileriyle birlikte tarif eder.
+          Her şey veri modeliyle başlar. Veri modeli, uygulamanızın yapı planıdır. Bir izin talebi ya da bir ölçüm cihazı gibi iş dünyanızdaki bir nesneyi alanları, kuralları ve yetkileriyle birlikte tarif eder.
 
           Tabloları elle yazmazsınız, formları da çizmezsiniz. Veri tabanı, API ve arayüz aynı modelden, tek bir kaynaktan doğar.
       how-tenants:
         title: Kiracı sitelerini açın
         md: |
-          Frappe'nin site yöneticisi Press, her müşteriye kendi veri tabanıyla birlikte ayrı bir site açar. Planları ve faturaları da Press yönetir.
+          Kiracı ve site yönetimi, her müşteriye kendi veri tabanıyla birlikte ayrı bir site açar. Planları ve faturaları da bu katman yönetir.
 
-          Ortak `platform_core` uygulaması kimliği, yetkileri ve menüleri her siteye taşır. Böylece her kiracı kendi evinde oturur ama aynı mahallenin bir parçası olarak kalır.
+          Ortak platform çekirdeği uygulaması kimliği, yetkileri ve menüleri her siteye taşır. Böylece her kiracı kendi evinde oturur ama aynı mahallenin bir parçası olarak kalır.
       how-signin:
         title: Girişi bağlayın
         md: |
-          Giriş, uygulamaların bir kimliği doğrularken kullandığı açık standart OIDC üzerinden gelir. Varsayılan sağlayıcı, Keycloak üzerine kurulu kimlik ürünümüz {{idp}} olur.
+          Giriş, uygulamaların bir kimliği doğrularken kullandığı açık standart OIDC üzerinden gelir. Varsayılan sağlayıcı, kimlik ve erişim yönetimi ürünümüz {{idp}} olur.
 
           Müşterinizin zaten bir kimlik hizmeti varsa {{idp}} yerine o hizmet devreye girer. Uygulamanızın kodunda tek bir satır bile değişmez.
       how-panel:
         title: Arayüzü panele bırakın
         md: |
-          Headless panel, DocType tanımlarını API üzerinden okur. Listeleri, formları, raporları ve yazdırma görünümlerini bu tanımlardan kurar. Sizin ayrıca ekran çizmeniz gerekmez.
+          Headless panel, veri modeli tanımlarını API üzerinden okur. Listeleri, formları, raporları ve yazdırma görünümlerini bu tanımlardan kurar. Sizin ayrıca ekran çizmeniz gerekmez.
 
           - Yeni bir alan, model onu tanıdığı anda ekrana gelir.
           - AI asistanı eylem önerir, bir insan onaylar.
@@ -542,7 +535,7 @@ translations:
         text: Panel arka uçla yalnızca API üzerinden konuşur, başka hiçbir kapıdan girmez. Böylece iki taraf kendi hızında ilerler ve arayüz baştan aşağı yenilense bile temelde tek bir taş yerinden oynamaz.
       why-tenants:
         title: Her kiracıya kendi evi
-        text: "Kiracının, yani platformu kullanan her müşterinin kendi Frappe sitesi ve kendi veri tabanı vardır. Aralarında perde değil duvar var. Veriler ait oldukları yerde kalır."
+        text: "Kiracının, yani platformu kullanan her müşterinin kendi sitesi ve kendi veri tabanı vardır. Aralarında perde değil duvar var. Veriler ait oldukları yerde kalır."
       why-ai:
         title: Önce izin isteyen AI
         text: AI önerir, kararı bir insan verir. O kişi onay vermeden hiçbir şey olmaz ve atılan her adım kayda geçer.
@@ -562,8 +555,8 @@ translations:
 
           1. **Giriş.** Varsayılan olarak {{idp}} ile OIDC üzerinden yapılır. Dilerseniz başka bir OIDC sağlayıcısını da kullanabilirsiniz.
           2. **Panel ve AI.** Headless panel verisini yalnızca API üzerinden alır.
-          3. **Kiracı siteleri.** Her kiracı, kendi veri tabanı olan ayrı bir Frappe sitesinde yaşar.
-          4. **Press ve sunucular.** Press siteleri, planları ve faturaları yönetir. Sunucular Hetzner'de durur.
+          3. **Kiracı siteleri.** Her kiracı, kendi veri tabanı olan ayrı bir sitede yaşar.
+          4. **Yönetim ve barındırma.** Kiracı ve site yönetimi siteleri, planları ve faturaları yönetir. Sunucular Almanya'daki veri merkezlerinde (AB) durur.
 
           [Mimarinin ayrıntılarını okuyun](/~resources/architecture-layers)
       quotes:
@@ -592,9 +585,6 @@ translations:
       link-appsite:
         title: Müşteri sitesi
         text: Şirketler ve iş birimleri için gündelik dille yazılmış bir tanıtım.
-      link-guideline:
-        title: Yönerge sitesi
-        text: Projenin her gereksinimi ve her kararı özenle kayda geçirilmiş durumda. Yalnızca Türkçe.
       pricing:
         title: Geçici fiyatlar
         text: Kod ücretsizdir. İşletimi bize bırakmak isterseniz {{product}} Cloud için kiracı başına aylık sabit bir bedel ödersiniz. Hizmet planlanıyor. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
@@ -620,16 +610,16 @@ translations:
         text: Ekiplerin ilk kod satırını yazmadan önce bize en çok sorduğu sorular.
       faq-licence:
         title: "{{product}} hangi lisansla dağıtılıyor?"
-        text: "{{product}} ürününün kendi kodu MIT lisanslıdır. Kodu okuyabilir, değiştirebilir, kendi ürünlerinize katabilir ve başkalarıyla paylaşabilirsiniz. Frappe MIT, ERPNext ve {{app}} GPL-3.0, Press ise AGPL-3.0 lisanslıdır."
+        text: "{{product}} ürününün kendi kodu MIT lisanslıdır. Kodu okuyabilir, değiştirebilir, kendi ürünlerinize katabilir ve başkalarıyla paylaşabilirsiniz. {{app}} GPL-3.0 lisanslıdır. Alttaki açık kaynak bileşenler kendi lisanslarını korur. Tam listeyi istek üzerine göndeririz."
       faq-hosting:
         title: Bulutu kullanmak zorunda mıyım?
         text: Hayır. {{product}} ürününü kendi sunucularınızda çalıştırabilirsiniz. {{product}} Cloud, işletimi devretmek isteyenler için ek bir seçenektir.
       faq-data:
         title: Verilerimiz nerede durur?
-        text: Bulutta, Hetzner'in Almanya ve Finlandiya'daki sunucularında durur. Her kiracının kendi veri tabanı vardır. Kendi sunucunuzda çalıştırırsanız yeri siz seçersiniz.
+        text: Bulutta, Almanya ve Finlandiya'daki veri merkezlerinde (AB) durur. Her kiracının kendi veri tabanı vardır. Kendi sunucunuzda çalıştırırsanız yeri siz seçersiniz.
       faq-migration:
         title: Var olan bir uygulamayı taşıyabilir miyim?
-        text: Evet, adım adım taşıyabilirsiniz. Verilerinizi DocType olarak modelleriz, ana verileri içe aktarırız ve tek bir büyük geçiş gününü beklemeden bölüm bölüm ilerleriz.
+        text: Evet, adım adım taşıyabilirsiniz. Verilerinizi veri modeli olarak kurarız, ana verileri içe aktarırız ve tek bir büyük geçiş gününü beklemeden bölüm bölüm ilerleriz.
       faq-support:
         title: Nasıl destek alırım?
         text: Sorular ve hatalar herkese açık GitHub kayıtlarına yazılır. Garantili yanıt süreleri, kurulum ve işletim için avro cinsinden sabit fiyatlı hizmetlerimiz vardır.

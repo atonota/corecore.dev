@@ -6,7 +6,7 @@ order: 2
 demo: true
 company: "Atlas Ölçüm A.Ş."
 product_ids: [sdk, cloud]
-solution_ids: [multi-tenant-press, vertical-saas]
+solution_ids: [multi-tenant-hosting, vertical-saas]
 service_ids: [app-development, managed-operations]
 sections:
   - { id: challenge, type: prose, demo: true }
@@ -39,7 +39,7 @@ translations:
       approach:
         title: "Der Wendepunkt"
         md: |
-          Das Team baute die Prüf-App als Frappe-App neu. Seitdem legt Press für jeden Auftraggeber eine eigene Site mit eigener Datenbank an, und den Betrieb übernimmt {{product}} Cloud. Die unbequeme Frage beantwortet der technische Leiter heute mit einem Blick in die Liste der Sites.
+          Das Team baute die Prüf-App auf {{product}} neu. Seitdem legt die Mandanten- und Instanzverwaltung für jeden Auftraggeber eine eigene Instanz mit eigener Datenbank an, und den Betrieb übernimmt {{product}} Cloud. Die unbequeme Frage beantwortet der technische Leiter heute mit einem Blick in die Liste der Sites.
       results:
         title: "Was sich verändert hat"
       res-tenants:
@@ -67,7 +67,7 @@ translations:
       approach:
         title: "The turning point"
         md: |
-          The team rebuilt the inspection app as a Frappe app. Press now creates a separate site with its own database for each client, and {{product}} Cloud takes care of operation. Today the technical director answers the uncomfortable question with a glance at the list of sites.
+          The team rebuilt the inspection app on {{product}}. Tenant and site management now creates a separate instance with its own database for each client, and {{product}} Cloud takes care of operation. Today the technical director answers the uncomfortable question with a glance at the list of sites.
       results:
         title: "What changed"
       res-tenants:
@@ -95,7 +95,7 @@ translations:
       approach:
         title: "Dönüm noktası"
         md: |
-          Ekip denetim yazılımını bir Frappe uygulaması olarak baştan yazdı. O günden beri Press her müşteriye kendi veri tabanı olan ayrı bir site açıyor, işletimi ise {{product}} Cloud üstleniyor. Teknik müdür bugün o tedirgin edici soruyu site listesine tek bir bakışla yanıtlıyor.
+          Ekip denetim yazılımını {{product}} üzerinde baştan yazdı. O günden beri kiracı ve site yönetimi her müşteriye kendi veri tabanı olan ayrı bir site açıyor, işletimi ise {{product}} Cloud üstleniyor. Teknik müdür bugün o tedirgin edici soruyu site listesine tek bir bakışla yanıtlıyor.
       results:
         title: "Neler değişti?"
       res-tenants:

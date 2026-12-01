@@ -477,25 +477,6 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
             </div>
           )}
 
-          {s.type === 'docs' && (
-            <div class="stack">
-              <Notice title={ctx.t('resource.docsTitle')} tone="neutral">
-                <p>{ctx.t('resource.docsText')}</p>
-                <p>{ctx.t('resource.docsLanguage')}</p>
-              </Notice>
-              <ul class="grid" role="list">
-                {(record.doc_links ?? []).map((link: any) => (
-                  <li>
-                    <a class="link-row" href={`${site.guidelineUrl}${link.path}`} hreflang={site.guidelineLocale}>
-                      <span class="link-row-title">{text(link.id).title} <Icon name="arrow" /></span>
-                      <span class="link-row-text">{text(link.id).text}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p><a class="more" href={site.guidelineUrl} hreflang={site.guidelineLocale}>{ctx.t('resource.docsOpen')} <Icon name="arrow" /></a></p>
-            </div>
-          )}
         </div>
       </section>
       {after}

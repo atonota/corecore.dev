@@ -41,7 +41,7 @@ translations:
     status: published
     slug: sdk
     title: "{{product}} SDK"
-    summary: Das Fundament für mandantenfähige SaaS-Anwendungen auf Frappe. Anmeldung, Berechtigungen, Mandanten und KI mit Freigabe gehören von Anfang an dazu.
+    summary: Das Fundament für mandantenfähige SaaS-Anwendungen auf einem bewährten Anwendungs-Framework. Anmeldung, Berechtigungen, Mandanten und KI mit Freigabe gehören von Anfang an dazu.
     blocks:
       problem:
         md: |
@@ -50,9 +50,9 @@ translations:
           {{product}} durchbricht diese Schleife. Das SDK liefert die Bausteine einmal und für jede Anwendung gleich. Ihr Team schreibt nur noch das, was Ihre Anwendung von allen anderen unterscheidet: die Fachlogik.
       integrations:
         md: |
-          - **Frappe 16 und ERPNext 16** bilden das Fundament jeder Mandanten-Site.
-          - **Press** verwaltet Sites, Tarife und Rechnungen.
-          - **OIDC** regelt die Anmeldung. Standard ist {{idp}}, gebaut auf Keycloak. Jeder andere OIDC-Anbieter kann an seine Stelle treten.
+          - **Anwendungs-Framework und ERP** bilden das Fundament jeder Mandanten-Instanz.
+          - **Die Mandanten- und Instanzverwaltung** verwaltet Instanzen, Tarife und Rechnungen.
+          - **OIDC** regelt die Anmeldung. Standard ist {{idp}}, unser Produkt für Identitäts- und Zugriffsverwaltung. Jeder andere OIDC-Anbieter kann an seine Stelle treten.
           - **OpenAPI** hält die API-Verträge zwischen Backend und Panel fest.
       pricing:
         md: |
@@ -62,10 +62,10 @@ translations:
     texts:
       tenants:
         title: "Mandanten und Tarife"
-        text: "Jeder Mandant bekommt sein eigenes Haus: eine eigene Site mit eigener Datenbank. Press verwaltet Sites, Tarife und Rechnungen."
+        text: "Jeder Mandant bekommt sein eigenes Haus: eine eigene Instanz mit eigener Datenbank. Die Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen."
       site-per-tenant:
         title: "Eine Site je Mandant"
-        text: "Press legt für jeden Mandanten eine eigene Frappe-Site mit eigener Datenbank an. So bleiben die Daten der Mandanten sauber getrennt."
+        text: "Die Mandanten- und Instanzverwaltung legt für jeden Mandanten eine eigene Instanz mit eigener Datenbank an. So bleiben die Daten der Mandanten sauber getrennt."
       plans-trial:
         title: "Tarife und Testphase"
         text: "Die Projektunterlagen nennen drei Tarife, Başlangıç (Start), Büyüme (Wachstum) und Kurumsal (Unternehmen), dazu einen Testtarif. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht."
@@ -77,7 +77,7 @@ translations:
         text: "Die Anmeldung läuft standardmäßig über {{idp}} mit OIDC. Der Anbieter lässt sich austauschen."
       idp-sign-in:
         title: "Anmeldung mit {{idp}}"
-        text: "{{idp}} ist das hauseigene Identitätsprodukt des Projekts, gebaut auf Keycloak. {{product}} bezieht seine Anmeldung von dort."
+        text: "{{idp}} ist das hauseigene Produkt des Projekts für Identitäts- und Zugriffsverwaltung. {{product}} bezieht seine Anmeldung von dort."
       sso:
         title: "Einmal anmelden, einmal abmelden"
         text: "Wer sich einmal anmeldet, ist auf allen verbundenen Sites angemeldet. Und wer sich abmeldet, ist überall abgemeldet."
@@ -116,25 +116,25 @@ translations:
         text: "Jede Anwendung auf {{product}} durchläuft dieselbe Prüfliste, ohne Abkürzung."
       hrms-tr:
         title: "Erste Anwendung: {{app}}"
-        text: "{{app}} ist eine Personalanwendung auf Basis von Frappe HRMS. Den Anfang machen Urlaubsanträge mit Freigabe. {{app}} steht unter der Lizenz GPL-3.0."
+        text: "{{app}} ist unsere Anwendung für die Personalverwaltung. Den Anfang machen Urlaubsanträge mit Freigabe. {{app}} steht unter der Lizenz GPL-3.0."
       crm-webshop:
         title: "CRM und Webshop"
         text: "CRM und Webshop sind für Phase P5 geplant."
       operator-panel:
         title: "Betreiberpanel"
-        text: "Im MVP, der ersten nutzbaren Version, arbeiten Betreiber in der Verwaltungsoberfläche von Frappe. Ein eigenes Betreiberpanel folgt nach dem MVP."
+        text: "Im MVP, der ersten nutzbaren Version, arbeiten Betreiber in der Verwaltungsoberfläche des Anwendungs-Frameworks. Ein eigenes Betreiberpanel folgt nach dem MVP."
     faq:
       - q: Kann ich das SDK heute installieren?
         a: Noch nicht. Wie das SDK verpackt und verteilt wird, ist noch offen. Der Code erscheint in den Repositories der GitHub-Organisation.
       - q: Muss ich {{idp}} für die Anmeldung nutzen?
         a: Nein. {{idp}} ist der Standard, aber keine Pflicht. Jeder andere Anbieter mit OIDC kann ihn ersetzen.
       - q: Wo liegen die Daten eines Mandanten?
-        a: Jeder Mandant hat eine eigene Site und eine eigene Datenbank. Die Plattform läuft auf Servern bei Hetzner.
+        a: Jeder Mandant hat eine eigene Instanz und eine eigene Datenbank. Die Plattform läuft in Rechenzentren in Deutschland (EU).
   en-GB:
     status: published
     slug: sdk
     title: "{{product}} SDK"
-    summary: The groundwork for multi-tenant SaaS applications on Frappe. Sign-in, permissions, tenants and AI with approval are built in from the start.
+    summary: The groundwork for multi-tenant SaaS applications on a proven application framework. Sign-in, permissions, tenants and AI with approval are built in from the start.
     blocks:
       problem:
         md: |
@@ -143,9 +143,9 @@ translations:
           {{product}} breaks that loop. The SDK provides the building blocks once, and in the same way for every application. Your team writes only what sets your application apart from all the others: its business logic.
       integrations:
         md: |
-          - **Frappe 16 and ERPNext 16** form the base of every tenant site.
-          - **Press** manages sites, plans and invoices.
-          - **OIDC** handles sign-in. The default is {{idp}}, built on Keycloak. Any other OIDC provider can take its place.
+          - **An application framework and ERP** form the base of every tenant instance.
+          - **Tenant and site management** handles instances, plans and invoices.
+          - **OIDC** handles sign-in. The default is {{idp}}, our identity and access management product. Any other OIDC provider can take its place.
           - **OpenAPI** sets down the API contracts between the back end and the panel.
       pricing:
         md: |
@@ -155,10 +155,10 @@ translations:
     texts:
       tenants:
         title: "Tenants and plans"
-        text: "Every tenant gets a house of its own: a separate site with its own database. Press manages sites, plans and invoices."
+        text: "Every tenant gets a house of its own: a separate instance with its own database. Tenant and site management takes care of instances, plans and invoices."
       site-per-tenant:
         title: "One site per tenant"
-        text: "Press creates a separate Frappe site with its own database for each tenant. That keeps the tenants' data cleanly apart."
+        text: "Tenant and site management creates a separate instance with its own database for each tenant. That keeps the tenants' data cleanly apart."
       plans-trial:
         title: "Plans and trial"
         text: "The project documents name three plans, Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise), plus a trial plan. The prices are provisional. The final price list is not published yet."
@@ -170,7 +170,7 @@ translations:
         text: "Sign-in runs through {{idp}} over OIDC by default. The provider can be replaced."
       idp-sign-in:
         title: "Sign-in with {{idp}}"
-        text: "{{idp}} is the project's own identity product, built on Keycloak. {{product}} takes its sign-in from there."
+        text: "{{idp}} is the project's own identity and access management product. {{product}} takes its sign-in from there."
       sso:
         title: "Single sign-on and sign-out"
         text: "Sign in once, and you are signed in to every connected site. Sign out, and you are signed out of all of them."
@@ -209,25 +209,25 @@ translations:
         text: "Every application on {{product}} goes through the same checklist, with no shortcuts."
       hrms-tr:
         title: "{{app}}, the first application"
-        text: "{{app}} is an HR application built on Frappe HRMS. It begins with leave requests and an approval flow. {{app}} is licensed under GPL-3.0."
+        text: "{{app}} is our application for HR management. It begins with leave requests and an approval flow. {{app}} is licensed under GPL-3.0."
       crm-webshop:
         title: "CRM and Webshop"
         text: "CRM and Webshop are planned for phase P5."
       operator-panel:
         title: "Operator panel"
-        text: "In the MVP, the first usable version, operators work in the Frappe admin screen. A dedicated operator panel follows after the MVP."
+        text: "In the MVP, the first usable version, operators work in the admin screen of the application framework. A dedicated operator panel follows after the MVP."
     faq:
       - q: Can I install the SDK today?
         a: Not yet. How the SDK will be packaged and distributed is still open. The code is published in the repositories of the GitHub organisation.
       - q: Do I have to use {{idp}} for sign-in?
         a: No. {{idp}} is the default, not an obligation. Any other provider that supports OIDC can replace it.
       - q: Where is a tenant's data stored?
-        a: Each tenant has its own site and its own database. The platform runs on Hetzner servers.
+        a: Each tenant has its own instance and its own database. The platform runs in data centres in Germany (EU).
   tr-TR:
     status: published
     slug: sdk
     title: "{{product}} SDK"
-    summary: Frappe üzerinde çok kiracılı SaaS uygulamaları için sağlam bir zemin. Giriş, yetki, kiracılar ve onaylı AI ilk günden yapının parçasıdır.
+    summary: Olgun bir uygulama çatısı üzerinde çok kiracılı SaaS uygulamaları için sağlam bir zemin. Giriş, yetki, kiracılar ve onaylı AI ilk günden yapının parçasıdır.
     blocks:
       problem:
         md: |
@@ -236,9 +236,9 @@ translations:
           {{product}} bu kısır döngüyü kırar. SDK yapı taşlarını bir kez ve her uygulama için aynı biçimde sunar. Ekibinize yalnızca uygulamanızı ötekilerden ayıran kısım kalır: iş mantığı.
       integrations:
         md: |
-          - **Frappe 16 ve ERPNext 16** her kiracı sitesine dayanak olur.
-          - **Press** siteleri, planları ve faturaları tek elden yönetir.
-          - **OIDC** girişi düzenler. Varsayılan sağlayıcı, Keycloak üzerine kurulu {{idp}} ürünüdür. OIDC destekleyen başka bir sağlayıcı da onun yerini alabilir.
+          - **Uygulama çatısı ve ERP** her kiracı sitesine dayanak olur.
+          - **Kiracı ve site yönetimi** siteleri, planları ve faturaları tek elden yönetir.
+          - **OIDC** girişi düzenler. Varsayılan sağlayıcı, kimlik ve erişim yönetimi ürünümüz {{idp}} olur. OIDC destekleyen başka bir sağlayıcı da onun yerini alabilir.
           - **OpenAPI** arka uç ile panel arasındaki API sözleşmelerini yazıya döker.
       pricing:
         md: |
@@ -248,10 +248,10 @@ translations:
     texts:
       tenants:
         title: "Kiracılar ve planlar"
-        text: "Her kiracı kendi evinde oturur: kendi veri tabanı olan ayrı bir sitede. Siteleri, planları ve faturaları Press yönetir."
+        text: "Her kiracı kendi evinde oturur: kendi veri tabanı olan ayrı bir sitede. Siteleri, planları ve faturaları kiracı ve site yönetimi katmanı yönetir."
       site-per-tenant:
         title: "Kiracı başına ayrı site"
-        text: "Press her kiracı için kendi veri tabanı olan ayrı bir Frappe sitesi açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
+        text: "Kiracı ve site yönetimi, her kiracı için kendi veri tabanı olan ayrı bir site açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
       plans-trial:
         title: "Planlar ve deneme"
         text: "Proje belgeleri üç plan sayar: Başlangıç, Büyüme ve Kurumsal. Bunlara bir deneme planı eşlik eder. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı."
@@ -263,7 +263,7 @@ translations:
         text: "Giriş varsayılan olarak {{idp}} üzerinden, OIDC ile yapılır. Sağlayıcıyı değiştirmek ise sizin elinizdedir."
       idp-sign-in:
         title: "{{idp}} ile giriş"
-        text: "{{idp}}, projenin Keycloak üzerine kurduğu kendi kimlik ürünüdür. {{product}} girişini bu kaynaktan alır."
+        text: "{{idp}}, projenin kendi kimlik ve erişim yönetimi ürünüdür. {{product}} girişini bu kaynaktan alır."
       sso:
         title: "Tek oturum açma ve kapatma"
         text: "Bir kez giriş yapan kişi, bağlı bütün sitelerde oturum açmış olur. Çıkış yaptığında da hepsinden birden çıkar."
@@ -302,17 +302,17 @@ translations:
         text: "{{product}} üzerindeki her uygulama aynı kontrol listesinden geçer. Kestirme yol yoktur."
       hrms-tr:
         title: "İlk uygulama: {{app}}"
-        text: "{{app}}, Frappe HRMS üzerine kurulan bir insan kaynakları uygulamasıdır. Yolculuk, onay akışıyla işleyen izin talepleriyle başlar. {{app}} GPL-3.0 lisansıyla sunulur."
+        text: "{{app}}, İK yönetimi için geliştirdiğimiz uygulamadır. Yolculuk, onay akışıyla işleyen izin talepleriyle başlar. {{app}} GPL-3.0 lisansıyla sunulur."
       crm-webshop:
         title: "CRM ve Webshop"
         text: "CRM ve Webshop, P5 fazı için planlandı."
       operator-panel:
         title: "Operatör paneli"
-        text: "Ürünün ilk kullanılabilir sürümü olan MVP'de operatörler Frappe'nin yönetim ekranında çalışır. Kendine ait bir operatör paneli MVP'den sonra gelir."
+        text: "Ürünün ilk kullanılabilir sürümü olan MVP'de operatörler uygulama çatısının yönetim ekranında çalışır. Kendine ait bir operatör paneli MVP'den sonra gelir."
     faq:
       - q: "SDK'yı bugün kurabilir miyim?"
         a: "Henüz değil. SDK'yı nasıl paketleyip dağıtacağımıza karar vermedik. Kod, GitHub kuruluşumuzun depolarında yayımlanır."
       - q: "Giriş için {{idp}} kullanmak zorunda mıyım?"
         a: "Hayır. {{idp}} varsayılan seçenektir, bir zorunluluk değildir. OIDC destekleyen başka herhangi bir sağlayıcı onun yerine geçebilir."
       - q: "Bir kiracının verisi nerede durur?"
-        a: "Her kiracının kendi sitesi ve kendi veri tabanı vardır. Platform Hetzner sunucularında çalışır."
+        a: "Her kiracının kendi sitesi ve kendi veri tabanı vardır. Platform Almanya'daki veri merkezlerinde (AB) çalışır."

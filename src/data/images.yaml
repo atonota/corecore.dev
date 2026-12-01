@@ -357,8 +357,8 @@ images:
       de-DE: "Ein Team heftet Skizzen von App-Bildschirmen an eine lange weiße Wand."
       en-GB: "A team pins sketches of app screens along a long white wall."
       tr-TR: "Bir ekip uygulama ekranlarının çizimlerini uzun beyaz bir duvara asıyor."
-  - id: solution-multi-tenant-press
-    file: solutions/solution-multi-tenant-press.jpg
+  - id: solution-multi-tenant-hosting
+    file: solutions/solution-multi-tenant-hosting.jpg
     demo: true
     crop: centre
     page: https://unsplash.com/photos/yellow-high-rise-building-t-4xEHYhr2g

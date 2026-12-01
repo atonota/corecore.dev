@@ -67,3 +67,28 @@ test('the IndexNow key file matches the key, and the ping does nothing while ind
   assert.equal(run.status, 0);
   assert.match(run.stdout, /skipped/);
 });
+
+// White label (owner's order, 1 December 2026): the hashed deny list catches a planted name in the
+// sources, and the real sources are clean. The names themselves are never written in this repository.
+test('white-label guard: the sources are clean and a hashed name is caught', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const clean = spawnSync(process.execPath, ['scripts/white-label.mjs'], { encoding: 'utf8', env: { ...process.env, OUT_DIR: 'no-build-here' } });
+  assert.equal(clean.status, 0, clean.stderr);
+  const list = JSON.parse(readFileSync('scripts/white-label-hashes.json', 'utf8'));
+  assert.ok(Object.keys(list.families).length >= 6);
+  for (const f of Object.values(list.families)) for (const h of f.hashes) assert.match(h, /^[0-9a-f]{64}$/);
+  // A planted word whose hash is added to a copy of the list is found.
+  const dir = mkdtempSync(join(tmpdir(), 'wl-'));
+  mkdirSync(join(dir, 'src'));
+  writeFileSync(join(dir, 'src', 'page.md'), 'Runs on Zzplantedname servers.');
+  const hash = spawnSync(process.execPath, [join(process.cwd(), 'scripts/white-label.mjs'), 'hash', 'zzplantedname'], { encoding: 'utf8' }).stdout.split(' ')[0];
+  mkdirSync(join(dir, 'scripts'));
+  writeFileSync(join(dir, 'scripts', 'white-label-hashes.json'), JSON.stringify({ families: { test: { hashes: [hash] } } }));
+  writeFileSync(join(dir, 'scripts', 'white-label.mjs'), readFileSync('scripts/white-label.mjs'));
+  const dirty = spawnSync(process.execPath, ['scripts/white-label.mjs'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(dirty.status, 1);
+  assert.match(dirty.stderr, /src\/page\.md: test/);
+  assert.doesNotMatch(dirty.stderr, /zzplantedname/i);
+});

@@ -14,7 +14,7 @@ translations:
     body: |
       ## Formate
 
-      - **Entwicklung:** zwei Tage rund um Frappe, platform_core und API-Verträge.
+      - **Entwicklung:** zwei Tage rund um das Anwendungs-Framework, den Plattform-Kern und API-Verträge.
       - **Administration:** ein Tag zu Mandanten, Rollen und Sicherungen.
       - **Fachbereiche:** ein halber Tag für die tägliche Arbeit mit Panel und KI-Assistent.
 
@@ -29,7 +29,7 @@ translations:
     body: |
       ## Formats
 
-      - **Developers:** two days on Frappe, platform_core and API contracts.
+      - **Developers:** two days on the application framework, the platform core and API contracts.
       - **Administrators:** one day on tenants, roles and backups.
       - **Business teams:** half a day on everyday work with the panel and the AI assistant.
 
@@ -44,7 +44,7 @@ translations:
     body: |
       ## Eğitim türleri
 
-      - **Yazılımcılar için** iki gün: Frappe, platform_core ve API sözleşmeleri.
+      - **Yazılımcılar için** iki gün: uygulama çatısı, platform çekirdeği ve API sözleşmeleri.
       - **Yöneticiler için** bir gün: kiracılar, roller ve yedekler.
       - **İş ekipleri için** yarım gün: panel ve AI asistanıyla gündelik çalışma.
 

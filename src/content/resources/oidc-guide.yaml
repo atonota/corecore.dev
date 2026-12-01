@@ -20,11 +20,11 @@ translations:
 
       ## {{idp}} als Standard
 
-      {{idp}} ist das Identitätsprodukt des Projekts auf Basis von Keycloak. {{product}} bezieht die Anmeldung standardmäßig von dort. Bindend ist diese Wahl nicht: Jeder andere OIDC-Anbieter kann {{idp}} ersetzen.
+      {{idp}} ist das Produkt des Projekts für Identitäts- und Zugriffsverwaltung. {{product}} bezieht die Anmeldung standardmäßig von dort. Bindend ist diese Wahl nicht: Jeder andere OIDC-Anbieter kann {{idp}} ersetzen.
 
       ## Was schon verfügbar ist
 
-      - Einmal anmelden, einmal abmelden über Keycloak.
+      - Einmal anmelden, einmal abmelden über {{idp}}.
       - Eine dauerhafte Kennung je Person, die auch eine neue E-Mail-Adresse übersteht.
       - Berechtigungen je Datensatz und Feld, entschieden auf dem Server.
 
@@ -32,7 +32,7 @@ translations:
 
       ## Gegenseitige Abhängigkeit
 
-      Die Abhängigkeit läuft in beide Richtungen, und sie ist gewollt. Im Betrieb bezieht {{product}} die Anmeldung von {{idp}}. In der Entwicklung wird der Frappe-Teil von {{idp}} mit {{product}} gebaut.
+      Die Abhängigkeit läuft in beide Richtungen, und sie ist gewollt. Im Betrieb bezieht {{product}} die Anmeldung von {{idp}}. In der Entwicklung wird die Anwendungsschicht von {{idp}} mit {{product}} gebaut.
 
       {{idp}} steht im Fahrplan in Phase P7. Diese Phase beginnt, wenn P1 und P2 abgeschlossen sind.
   en-GB:
@@ -47,11 +47,11 @@ translations:
 
       ## {{idp}} as the default
 
-      {{idp}} is the project's identity product, based on Keycloak. {{product}} takes its sign-in from there by default. The choice is not binding: any other OIDC provider can replace {{idp}}.
+      {{idp}} is the project's identity and access management product. {{product}} takes its sign-in from there by default. The choice is not binding: any other OIDC provider can replace {{idp}}.
 
       ## What is already available
 
-      - Single sign-on and sign-out through Keycloak.
+      - Single sign-on and sign-out through {{idp}}.
       - A permanent identifier for each person, one that survives a new email address.
       - Record and field permissions, decided on the server.
 
@@ -59,7 +59,7 @@ translations:
 
       ## Mutual dependency
 
-      The dependency runs both ways, and it is deliberate. In operation, {{product}} takes its sign-in from {{idp}}. In development, the Frappe part of {{idp}} is built with {{product}}.
+      The dependency runs both ways, and it is deliberate. In operation, {{product}} takes its sign-in from {{idp}}. In development, the application layer of {{idp}} is built with {{product}}.
 
       {{idp}} sits in phase P7 of the roadmap. That phase starts when P1 and P2 are finished.
   tr-TR:
@@ -74,11 +74,11 @@ translations:
 
       ## Varsayılan sağlayıcı {{idp}}
 
-      {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. {{product}} girişi varsayılan olarak oradan alır. Ama bu seçim bağlayıcı değildir: OIDC destekleyen başka herhangi bir sağlayıcı {{idp}} ürününün yerini alabilir.
+      {{idp}}, projenin kimlik ve erişim yönetimi ürünüdür. {{product}} girişi varsayılan olarak oradan alır. Ama bu seçim bağlayıcı değildir: OIDC destekleyen başka herhangi bir sağlayıcı {{idp}} ürününün yerini alabilir.
 
       ## Bugün hazır olanlar
 
-      - Keycloak üzerinden tek oturum açma ve kapatma.
+      - {{idp}} üzerinden tek oturum açma ve kapatma.
       - Her kişi için kalıcı bir kimlik. Kişi e-posta adresini değiştirse bile bu kimlik yerinde kalır.
       - Kayıt ve alan düzeyinde yetkiler. Kararı her zaman sunucu verir.
 
@@ -86,6 +86,6 @@ translations:
 
       ## Karşılıklı bağ
 
-      Bağ iki yönlüdür ve bilerek böyle kurulmuştur. Ürün çalışırken {{product}} girişi {{idp}} ürününden alır. Geliştirme sırasında ise {{idp}} ürününün Frappe parçası {{product}} ile yazılır.
+      Bağ iki yönlüdür ve bilerek böyle kurulmuştur. Ürün çalışırken {{product}} girişi {{idp}} ürününden alır. Geliştirme sırasında ise {{idp}} ürününün uygulama katmanı {{product}} ile yazılır.
 
       {{idp}}, yol haritasında P7 fazında yer alır. Bu faz, P1 ve P2 tamamlandığında başlar.

@@ -14,7 +14,7 @@ translations:
     body: |
       ## Was wir übernehmen
 
-      - Updates für Frappe, ERPNext und {{product}} nach festem Kalender.
+      - Updates für Anwendungs-Framework, ERP und {{product}} nach festem Kalender.
       - Überwachung, Sicherungen und Wiederherstellungstests.
       - Die Bearbeitung von Sicherheitsmeldungen.
       - Ein monatlicher Bericht über Verfügbarkeit und Vorfälle.
@@ -30,7 +30,7 @@ translations:
     body: |
       ## What we take on
 
-      - Updates for Frappe, ERPNext and {{product}} on a fixed calendar.
+      - Updates for the application framework, ERP and {{product}} on a fixed calendar.
       - Monitoring, backups and restore tests.
       - Handling security advisories.
       - A monthly report on availability and incidents.
@@ -46,7 +46,7 @@ translations:
     body: |
       ## Neleri üstleniriz?
 
-      - Frappe, ERPNext ve {{product}} güncellemelerini belli bir takvime göre yaparız.
+      - Uygulama çatısı, ERP ve {{product}} güncellemelerini belli bir takvime göre yaparız.
       - İzlemeyi, yedeklemeyi ve geri yükleme denemelerini üstleniriz.
       - Güvenlik bildirimlerini ele alırız.
       - Her ay çalışma süresi ve olaylar üzerine bir rapor sunarız.

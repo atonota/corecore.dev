@@ -32,14 +32,14 @@ translations:
       P0:
         title: "Infrastruktur"
         points:
-          - "Das Team richtet die Server bei Hetzner ein."
-          - "Die Steuerung mit Press und die Auslieferungsstrecke werden vorbereitet."
+          - "Das Team richtet die Server in Rechenzentren in Deutschland (EU) ein."
+          - "Die Steuerung der Mandanten und Instanzen und die Auslieferungsstrecke werden vorbereitet."
           - "Vier Umgebungen entstehen: alpha, beta, rc und production."
           - "Auch Sicherungen, Überwachung und Netzwerksicherheit gehören in diese Phase."
       P1:
         title: "Plattformkern"
         points:
-          - "Die App platform_core wird eingerichtet."
+          - "Die Plattform-Kern-App wird eingerichtet."
           - "Single Sign-on funktioniert auf den Mandanten-Sites."
           - "Berechtigungslogik und das Panel aus Metadaten kommen hinzu."
           - "Auch Hilfe und Designsystem gehören in diese Phase."
@@ -49,7 +49,7 @@ translations:
           - "Preise und Bezahlung in türkischer Lira kommen hinzu."
           - "Abonnements, Rechnungen und E-Belege werden eingerichtet."
           - "Vertrags- und KVKK-Zustimmungen werden protokolliert."
-        gate: "Beginnt erst, wenn der Keycloak-Schritt aus P1 abgeschlossen ist."
+        gate: "Beginnt erst, wenn der Schritt zur Identitätsverwaltung aus P1 abgeschlossen ist."
       P3:
         title: "KI"
         points:
@@ -60,7 +60,7 @@ translations:
         title: "Erste Anwendung: {{app}}"
         points:
           - "Mit {{app}} kommt der Anwendungsrahmen zum ersten Mal zum Einsatz."
-          - "{{app}} ist eine Personalanwendung auf Basis von Frappe HRMS."
+          - "{{app}} ist eine Personalanwendung auf Basis von HRMS."
           - "Den Anfang machen Urlaubsanträge mit Freigabe."
       P6:
         title: "Betriebsebene"
@@ -92,14 +92,14 @@ translations:
       P0:
         title: "Infrastructure"
         points:
-          - "The team sets up the servers at Hetzner."
-          - "The Press control plane and the delivery pipeline are prepared."
+          - "The team sets up the servers in data centres in Germany (EU)."
+          - "The tenant management control plane and the delivery pipeline are prepared."
           - "Four environments are created: alpha, beta, rc and production."
           - "Backups, monitoring and network security belong to this phase too."
       P1:
         title: "Platform core"
         points:
-          - "The platform_core app is set up."
+          - "The platform core app is set up."
           - "Single sign-on works on the tenant sites."
           - "The permission engine and the metadata-driven panel arrive."
           - "Help and the design system are part of this phase too."
@@ -109,7 +109,7 @@ translations:
           - "Prices and payment in Turkish lira arrive."
           - "Subscriptions, invoices and e-documents are set up."
           - "Contract acceptance and KVKK consent are recorded."
-        gate: "Starts only when the Keycloak step of P1 is finished."
+        gate: "Starts only when the identity management step of P1 is finished."
       P3:
         title: "AI"
         points:
@@ -120,7 +120,7 @@ translations:
         title: "First application: {{app}}"
         points:
           - "With {{app}}, the application framework is put to work for the first time."
-          - "{{app}} is an HR application built on Frappe HRMS."
+          - "{{app}} is an HR application built on HRMS."
           - "The first slice is leave requests with approval."
       P6:
         title: "Operations plane"
@@ -152,14 +152,14 @@ translations:
       P0:
         title: "Altyapı"
         points:
-          - "Ekip, sunucuları Hetzner üzerinde kurar."
-          - "Press kontrol düzlemi ve dağıtım hattı hazırlanır."
+          - "Ekip, sunucuları Almanya'daki veri merkezlerinde (AB) kurar."
+          - "Kiracı yönetiminin kontrol düzlemi ve dağıtım hattı hazırlanır."
           - "Dört ortam kurulur: alpha, beta, rc ve production."
           - "Yedekleme, izleme ve ağ güvenliği de bu fazın işidir."
       P1:
         title: "Platform çekirdeği"
         points:
-          - "platform_core uygulaması kurulur."
+          - "Platform çekirdeği uygulaması kurulur."
           - "Kiracı sitelerinde tek oturum açma çalışır hâle gelir."
           - "Yetki motoru ve meta veriden doğan panel eklenir."
           - "Yardım katmanı ve tasarım sistemi de bu fazın parçasıdır."
@@ -169,7 +169,7 @@ translations:
           - "Türk lirasıyla fiyatlandırma ve ödeme eklenir."
           - "Abonelikler, faturalar ve e-belgeler kurulur."
           - "Sözleşme ve KVKK onayları kayda geçirilir."
-        gate: "Ancak P1 fazındaki Keycloak adımı tamamlandığında başlar."
+        gate: "Ancak P1 fazındaki kimlik yönetimi adımı tamamlandığında başlar."
       P3:
         title: "AI"
         points:
@@ -180,7 +180,7 @@ translations:
         title: "İlk uygulama: {{app}}"
         points:
           - "Uygulama çerçevesi ilk kez {{app}} ile sahaya iner."
-          - "{{app}}, Frappe HRMS üzerine kurulan bir insan kaynakları uygulamasıdır."
+          - "{{app}}, HRMS üzerine kurulan bir insan kaynakları uygulamasıdır."
           - "İlk dilimi onaylı izin talepleri oluşturur."
       P6:
         title: "Operasyon düzlemi"

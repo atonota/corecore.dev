@@ -10,8 +10,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "build:pseudo": "PSEUDO=1 OUT_DIR=dist-pseudo astro build",
+    "build": "astro build && node scripts/white-label.mjs",
+    "build:pseudo": "PSEUDO=1 OUT_DIR=dist-pseudo astro build && OUT_DIR=dist-pseudo node scripts/white-label.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test:e2e": "playwright test",
@@ -20,7 +20,8 @@
     "demo:report": "node scripts/demo-report.mjs",
     "test:scripts": "node --test tests/scripts.test.mjs tests/workflow.test.mjs tests/images.test.mjs tests/seo.test.mjs tests/sitemap.test.mjs",
     "images:credits": "node scripts/image-credits.mjs",
-    "brand:images": "node scripts/brand-images.mjs"
+    "brand:images": "node scripts/brand-images.mjs",
+    "check:white-label": "node scripts/white-label.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",

@@ -17,7 +17,7 @@ translations:
     body: |
       ## Wie Sie heute beginnen
 
-      1. **Dokumentation lesen.** Anforderungen, Entscheidungen und Fahrplan stehen auf der [Richtlinien-Website]({{guideline}}). Dort verschaffen Sie sich am schnellsten einen Überblick.
+      1. **Dokumentation lesen.** Beginnen Sie mit unseren [Anleitungen](/~page/resources) und dem [Fahrplan](/~resources/roadmap). Die technische Dokumentation mit Anforderungen und Entscheidungen senden wir Ihnen auf Anfrage.
       2. **Repositories ansehen.** Der Code liegt in der GitHub-Organisation. Die Liste finden Sie weiter unten.
       3. **API-Verträge lesen.** Die Verträge sind OpenAPI-Dateien und beschreiben, wie Panel und Backend miteinander sprechen. [Mehr über API-Verträge](/~resources/api-contracts)
       4. **Fragen stellen.** Öffnen Sie ein Issue im passenden Repository. Auch kleine Fragen sind willkommen.
@@ -42,7 +42,7 @@ translations:
     body: |
       ## How to start today
 
-      1. **Read the documentation.** Requirements, decisions and the roadmap are on the [guideline site]({{guideline}}). It is the quickest place to get your bearings.
+      1. **Read the documentation.** Start with our [guides](/~page/resources) and the [roadmap](/~resources/roadmap). We send you the technical documentation with requirements and decisions on request.
       2. **Look at the repositories.** The code lives in the GitHub organisation. You will find the list further down.
       3. **Read the API contracts.** The contracts are OpenAPI files that describe how the panel and the back end talk to each other. [More about API contracts](/~resources/api-contracts)
       4. **Ask questions.** Open an issue in the relevant repository. Small questions are welcome too.
@@ -67,7 +67,7 @@ translations:
     body: |
       ## Bugün nereden başlarım?
 
-      1. **Belgeleri okuyun.** Gereksinimler, kararlar ve yol haritası [yönerge sitesinde]({{guideline}}) duruyor. Projenin bütününü en hızlı orada kavrarsınız.
+      1. **Belgeleri okuyun.** Önce [rehberlerimizi](/~page/resources) ve [yol haritasını](/~resources/roadmap) okuyun. Gereksinimleri ve kararları içeren teknik belgeleri istek üzerine size göndeririz.
       2. **Depolara göz atın.** Kod GitHub kuruluşumuzda duruyor. Depoların listesini sayfanın aşağısında bulacaksınız.
       3. **API sözleşmelerini okuyun.** Sözleşmeler, panelle arka ucun birbiriyle nasıl konuştuğunu anlatan OpenAPI dosyalarıdır. [API sözleşmeleri rehberini oku](/~resources/api-contracts)
       4. **Soru sorun.** İlgili depoda bir kayıt (issue) açın. Küçük sorulara da kapımız açık.

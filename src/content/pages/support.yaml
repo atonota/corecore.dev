@@ -57,7 +57,7 @@ translations:
         md: |
           Jeder Mandant hat einen eigenen Arbeitsbereich unter einer eigenen Adresse. Angemeldet wird immer dort und nirgendwo sonst.
 
-          Standard für die Anmeldung ist {{idp}}, das Identitätsprodukt des Projekts auf Basis von Keycloak. Diese Website hat kein Anmeldeformular und fragt nie nach einem Passwort.
+          Standard für die Anmeldung ist {{idp}}, das Produkt des Projekts für Identitäts- und Zugriffsverwaltung. Diese Website hat kein Anmeldeformular und fragt nie nach einem Passwort.
 
           Fragt eine Seite trotzdem nach Ihrem Passwort? Dann halten Sie kurz inne und prüfen Sie die Adresszeile Ihres Browsers.
       faq:
@@ -135,7 +135,7 @@ translations:
         md: |
           Each tenant has its own workspace at its own address. People always sign in there and nowhere else.
 
-          The default sign-in is {{idp}}, the project's identity product based on Keycloak. This website has no sign-in form and never asks for a password.
+          The default sign-in is {{idp}}, the project's identity and access management product. This website has no sign-in form and never asks for a password.
 
           If a page asks for your password anyway, pause and check the address bar.
       faq:
@@ -213,7 +213,7 @@ translations:
         md: |
           Her kiracının kendi adresinde kendi çalışma alanı vardır. Giriş yalnız orada yapılır.
 
-          Varsayılan giriş yöntemi {{idp}} hizmetidir. {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. Bu sitede giriş formu yoktur ve bu site sizden hiçbir zaman parola istemez.
+          Varsayılan giriş yöntemi {{idp}} hizmetidir. {{idp}}, projenin kimlik ve erişim yönetimi ürünüdür. Bu sitede giriş formu yoktur ve bu site sizden hiçbir zaman parola istemez.
 
           Buna rağmen bir sayfa parolanızı mı soruyor? O zaman bir an durun ve adres çubuğundaki adrese bakın.
       faq:

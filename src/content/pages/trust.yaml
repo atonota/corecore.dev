@@ -10,7 +10,7 @@ sections:
       - { id: st-website, state: operational }
       - { id: st-api, state: planned }
       - { id: st-identity, state: planned }
-      - { id: st-press, state: planned }
+      - { id: st-sites, state: planned }
       - { id: st-backups, state: planned }
       - { id: st-statuspage, state: planned }
   - id: principles
@@ -99,7 +99,7 @@ translations:
           2. Beschreiben Sie die Lücke Schritt für Schritt: wo sie liegt, was sie bewirkt und wie man sie nachstellt.
           3. Machen Sie die Lücke nicht öffentlich, weder in Issues noch in Pull Requests noch in sozialen Medien.
 
-          Zum Geltungsbereich gehören der Code in den Repositories {{product}} und idpass, diese Website und die Website für Kunden. Lücken in Frappe, ERPNext, Press oder Keycloak melden Sie bitte direkt dem jeweiligen Projekt.
+          Zum Geltungsbereich gehören der Code in den Repositories {{product}} und idpass, diese Website und die Website für Kunden. Lücken in Open-Source-Komponenten anderer Projekte melden Sie bitte direkt dem jeweiligen Projekt. Wenn Sie unsicher sind, schreiben Sie uns.
       report-links:
         title: Meldewege
       link-advisory:
@@ -112,7 +112,7 @@ translations:
         title: Datenschutz
         md: |
           - **Getrennte Datenbanken.** Jeder Mandant hat seine eigene Datenbank. Die Daten eines Mandanten gelangen nie auf die Site eines anderen.
-          - **Hosting bei Hetzner.** Die Plattformdaten liegen auf Servern von Hetzner.
+          - **Hosting in der EU.** Die Plattformdaten liegen in Rechenzentren in Deutschland (EU).
           - **Werkzeuge nach KVKK.** KVKK ist das türkische Datenschutzgesetz. Die Plattform soll Aufbewahrungsfristen, Anfragen betroffener Personen und die Löschung beim Austritt eines Mandanten selbst abdecken.
           - **Diese Website.** Sie setzt keine Cookies, verzichtet auf Analysewerkzeuge und erhebt keine personenbezogenen Daten.
       continuity:
@@ -165,9 +165,9 @@ translations:
       st-identity:
         title: "Anmeldung mit {{idp}}"
         text: "Der Identitätsdienst ist in Entwicklung. Erst nach seinem Start melden sich Menschen produktiv an."
-      st-press:
-        title: "Press und Mandanten-Sites"
-        text: "Die Verwaltung der Mandanten-Sites wird auf Servern bei Hetzner eingerichtet."
+      st-sites:
+        title: "Mandanten- und Instanzverwaltung"
+        text: "Die Verwaltung der Mandanten-Instanzen wird in Rechenzentren in Deutschland (EU) eingerichtet."
       st-backups:
         title: "Datensicherung"
         text: "Sicherungen und ihre regelmäßige Wiederherstellungsprobe beginnen mit dem ersten produktiven Mandanten."
@@ -182,7 +182,7 @@ translations:
         text: "Ja, so ist es vorgesehen. Verbindungen laufen ausschließlich über TLS 1.2 oder neuer. Datenbanken und Sicherungen werden im Ruhezustand mit AES-256 verschlüsselt, die Schlüssel liegen getrennt von den Daten."
       tfaq-location:
         title: "Wo liegen unsere Daten?"
-        text: "In Rechenzentren von Hetzner in Deutschland und Finnland, also innerhalb der Europäischen Union. Jeder Mandant erhält eine eigene Frappe-Site mit eigener Datenbank."
+        text: "In Rechenzentren in Deutschland und Finnland, also innerhalb der Europäischen Union. Jeder Mandant erhält eine eigene Instanz mit eigener Datenbank."
       tfaq-pentest:
         title: "Gibt es Penetrationstests?"
         text: "Ein unabhängiger Penetrationstest ist vor dem Start der ersten produktiven Mandanten fest eingeplant und wird danach jährlich wiederholt. Eine Zusammenfassung geben wir Kunden vertraulich weiter."
@@ -227,7 +227,7 @@ translations:
           2. Describe the vulnerability step by step: where it occurs, what it does and how to reproduce it.
           3. Do not make the vulnerability public, whether in issues, in pull requests or on social media.
 
-          The scope covers the code in the {{product}} and idpass repositories, this website and the customer website. Please report vulnerabilities in Frappe, ERPNext, Press or Keycloak directly to the project concerned.
+          The scope covers the code in the {{product}} and idpass repositories, this website and the customer website. Please report vulnerabilities in open-source components of other projects directly to the project concerned. If you are unsure, write to us.
       report-links:
         title: Reporting routes
       link-advisory:
@@ -240,7 +240,7 @@ translations:
         title: Data protection
         md: |
           - **Separate databases.** Every tenant has a database of its own. One tenant's data never reaches another tenant's site.
-          - **Hosting at Hetzner.** Platform data is hosted on Hetzner servers.
+          - **Hosting in the EU.** Platform data is hosted in data centres in Germany (EU).
           - **KVKK tools.** KVKK is the Turkish data protection law. Retention periods, data subject requests and deletion when a tenant leaves are designed as part of the platform.
           - **This website.** It sets no cookies, uses no analytics and collects no personal data.
       continuity:
@@ -293,9 +293,9 @@ translations:
       st-identity:
         title: "Sign-in with {{idp}}"
         text: "The identity service is in development. People sign in for real only once it has launched."
-      st-press:
-        title: "Press and tenant sites"
-        text: "Tenant site management is being set up on servers at Hetzner."
+      st-sites:
+        title: "Tenant and site management"
+        text: "Tenant site management is being set up in data centres in Germany (EU)."
       st-backups:
         title: "Backups"
         text: "Backups and their regular restore drills begin with the first production tenant."
@@ -310,7 +310,7 @@ translations:
         text: "Yes. Connections will run over TLS 1.2 or newer only. Databases and backups will be encrypted at rest with AES-256, and the keys will be kept apart from the data."
       tfaq-location:
         title: "Where is our data stored?"
-        text: "In Hetzner data centres in Germany and Finland, that is, within the European Union. Every tenant receives its own Frappe site with its own database."
+        text: "In data centres in Germany and Finland, that is, within the European Union. Every tenant receives its own instance with its own database."
       tfaq-pentest:
         title: "Do you run penetration tests?"
         text: "An independent penetration test is firmly scheduled before the first production tenants go live, and it will be repeated every year after that. We share a summary with customers under confidentiality."
@@ -355,7 +355,7 @@ translations:
           2. Açığı adım adım anlatın: nerede olduğunu, neye yol açtığını ve nasıl tekrarlanabileceğini yazın.
           3. Açığı herkesin görebileceği bir yerde paylaşmayın. GitHub kayıtları, PR'lar ve sosyal medya da buna dâhildir.
 
-          Kapsama {{product}} ve idpass depolarındaki kod, bu site ve müşteri sitesi girer. Frappe, ERPNext, Press veya Keycloak içindeki açıkları lütfen doğrudan ilgili projeye bildirin.
+          Kapsama {{product}} ve idpass depolarındaki kod, bu site ve müşteri sitesi girer. Başka projelerin açık kaynak bileşenlerindeki açıkları lütfen doğrudan ilgili projeye bildirin. Emin değilseniz bize yazın.
       report-links:
         title: Bildirim yolları
       link-advisory:
@@ -368,7 +368,7 @@ translations:
         title: Kişisel verilerin korunması
         md: |
           - **Ayrı veri tabanları.** Her kiracının kendine ait bir veri tabanı vardır. Bir kiracının verisi hiçbir zaman başka bir kiracının sitesine ulaşmaz.
-          - **Hetzner üzerinde barındırma.** Platform verileri Hetzner sunucularında durur.
+          - **AB içinde barındırma.** Platform verileri Almanya'daki veri merkezlerinde (AB) durur.
           - **KVKK araçları.** KVKK, Türkiye'nin Kişisel Verilerin Korunması Kanunu'dur. Saklama süreleri, ilgili kişilerin başvuruları ve bir kiracı ayrıldığında verilerin silinmesi platformun parçası olarak tasarlandı.
           - **Bu site.** Çerez kullanmaz, analiz aracına yer vermez ve kişisel veri toplamaz.
       continuity:
@@ -421,9 +421,9 @@ translations:
       st-identity:
         title: "{{idp}} ile giriş"
         text: "Kimlik hizmeti geliştiriliyor. Gerçek girişler ancak bu hizmet başladıktan sonra yapılacak."
-      st-press:
-        title: "Press ve kiracı siteleri"
-        text: "Kiracı sitelerinin yönetimi Hetzner sunucularında kuruluyor."
+      st-sites:
+        title: "Kiracı ve site yönetimi"
+        text: "Kiracı sitelerinin yönetimi Almanya'daki veri merkezlerinde (AB) kuruluyor."
       st-backups:
         title: "Yedekleme"
         text: "Yedekler ve düzenli geri yükleme denemeleri ilk canlı kiracıyla birlikte başlayacak."
@@ -438,7 +438,7 @@ translations:
         text: "Evet, böyle planlıyoruz. Bağlantılar yalnız TLS 1.2 ya da daha yeni bir sürümle kurulacak. Veri tabanları ve yedekler, depolanırken AES-256 ile şifrelenecek. Anahtarlar verilerden ayrı saklanacak."
       tfaq-location:
         title: "Verilerimiz nerede duruyor?"
-        text: "Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde, yani Avrupa Birliği sınırları içinde. Her kiracı, kendi veri tabanı olan ayrı bir Frappe sitesi alır."
+        text: "Almanya ve Finlandiya'daki veri merkezlerinde, yani Avrupa Birliği sınırları içinde. Her kiracı, kendi veri tabanı olan ayrı bir site alır."
       tfaq-pentest:
         title: "Sızma testi yapılıyor mu?"
         text: "İlk kiracılar canlıya geçmeden önce bağımsız bir sızma testi yaptırmayı kesinleştirdik. Bu test daha sonra her yıl tekrarlanacak. Raporun özetini gizlilik sözleşmesi imzalayan müşterilerimizle paylaşacağız."

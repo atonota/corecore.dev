@@ -5,7 +5,7 @@ owner: site-team
 image: guide-tenant-model
 order: 2
 product_ids: [sdk]
-solution_ids: [multi-tenant-press, vertical-saas]
+solution_ids: [multi-tenant-hosting, vertical-saas]
 translations:
   de-DE:
     status: published
@@ -19,11 +19,11 @@ translations:
 
       ## Eine Site je Mandant
 
-      Press legt für jeden Mandanten eine eigene Frappe-Site an, und jede Site bekommt eine eigene Datenbank. Die Trennung ist also keine Frage von Filtern, sie steckt im Bauplan. Daten eines Mandanten gelangen so nicht auf eine andere Site.
+      Die Mandanten- und Instanzverwaltung legt für jeden Mandanten eine eigene Instanz an, und jede Instanz bekommt eine eigene Datenbank. Die Trennung ist also keine Frage von Filtern, sie steckt im Bauplan. Daten eines Mandanten gelangen so nicht auf eine andere Site.
 
       ## Gemeinsame Teile auf jeder Site
 
-      Getrennt heißt nicht beliebig. Die App platform_core läuft auf jeder Mandanten-Site und bringt Identität, Berechtigungen und Menüdaten mit. So folgt jede Site denselben Regeln, so wie die Wohnungen eines Hauses derselben Hausordnung.
+      Getrennt heißt nicht beliebig. Die Plattform-Kern-App läuft auf jeder Mandanten-Site und bringt Identität, Berechtigungen und Menüdaten mit. So folgt jede Site denselben Regeln, so wie die Wohnungen eines Hauses derselben Hausordnung.
 
       ## Tarife
 
@@ -48,11 +48,11 @@ translations:
 
       ## One site per tenant
 
-      Press creates a separate Frappe site for each tenant, and each site gets its own database. The separation is therefore not a matter of filters. It is part of the blueprint. One tenant's data never reaches another site.
+      Tenant and site management creates a separate instance for each tenant, and each instance gets its own database. The separation is therefore not a matter of filters. It is part of the blueprint. One tenant's data never reaches another site.
 
       ## Shared parts on every site
 
-      Separate does not mean arbitrary. The platform_core app runs on every tenant site and brings identity, permissions and menu data with it. Every site therefore follows the same rules, just as the flats in one building follow the same house rules.
+      Separate does not mean arbitrary. The platform core app runs on every tenant site and brings identity, permissions and menu data with it. Every site therefore follows the same rules, just as the flats in one building follow the same house rules.
 
       ## Plans
 
@@ -77,11 +77,11 @@ translations:
 
       ## Her kiracıya bir site
 
-      Press her kiracı için ayrı bir Frappe sitesi açar ve her site kendi veri tabanını alır. Yani ayrım bir süzgeç ayarına bırakılmamıştır, binanın projesine işlenmiştir. Bu yüzden bir kiracının verisi başka bir siteye geçmez.
+      Kiracı ve site yönetimi her kiracı için ayrı bir site açar ve her site kendi veri tabanını alır. Yani ayrım bir süzgeç ayarına bırakılmamıştır, binanın projesine işlenmiştir. Bu yüzden bir kiracının verisi başka bir siteye geçmez.
 
       ## Her sitedeki ortak parçalar
 
-      Ayrı olmak, kuralsız olmak demek değildir. platform_core uygulaması her kiracı sitesinde çalışır ve kimliği, yetkileri, menü verisini beraberinde getirir. Böylece her site aynı kurallara uyar, tıpkı bir apartmandaki dairelerin aynı yönetim planına uyması gibi.
+      Ayrı olmak, kuralsız olmak demek değildir. Platform çekirdeği uygulaması her kiracı sitesinde çalışır ve kimliği, yetkileri, menü verisini beraberinde getirir. Böylece her site aynı kurallara uyar, tıpkı bir apartmandaki dairelerin aynı yönetim planına uyması gibi.
 
       ## Planlar
 

@@ -34,18 +34,18 @@ translations:
     status: published
     slug: headless-panel
     title: Headless Panel
-    summary: Eine eigenständige Oberfläche aus React und Ant Design. Sie spricht ausschließlich über die API mit dem Backend und baut Listen und Formulare aus Metadaten.
+    summary: Eine eigenständige Oberfläche aus React und einem bewährten Designsystem. Sie spricht ausschließlich über die API mit dem Backend und baut Listen und Formulare aus Metadaten.
     blocks:
       problem:
         md: |
           Viele Verwaltungsoberflächen sind mit ihrem Backend verwachsen wie Efeu mit einer alten Mauer. Dann kann jede Änderung hinter den Kulissen die Oberfläche aus dem Tritt bringen, oft genau dort, wo niemand hinsieht.
 
-          Headless bedeutet: Die Oberfläche lebt getrennt vom Backend. Das Panel kennt den API-Vertrag und sonst nichts. Listen und Formulare entstehen aus den DocType-Definitionen. Ein DocType beschreibt in Frappe eine Art von Datensatz, etwa einen Urlaubsantrag.
+          Headless bedeutet: Die Oberfläche lebt getrennt vom Backend. Das Panel kennt den API-Vertrag und sonst nichts. Listen und Formulare entstehen aus den Datenmodell-Definitionen. Ein Datenmodell beschreibt eine Art von Datensatz, etwa einen Urlaubsantrag.
       integrations:
         md: |
-          - **React und die Ant-Design-Familie** formen die Oberfläche.
+          - **React und ein bewährtes Designsystem** formen die Oberfläche.
           - **OpenAPI-Verträge** sind die einzige Brücke zum Backend.
-          - **Frappe-Metadaten** liefern den Stoff für Listen, Formulare, Menüs und Suche.
+          - **Metadaten des Backends** liefern den Stoff für Listen, Formulare, Menüs und Suche.
           - **Anmeldung über OIDC**, standardmäßig mit {{idp}}.
       pricing:
         md: |
@@ -58,7 +58,7 @@ translations:
         text: Das Panel ist eine eigene React-Anwendung. Mit dem Backend verständigt es sich ausschließlich über die API.
       metadata-ui:
         title: Listen und Formulare aus Metadaten
-        text: Statt jede Maske von Hand zu zeichnen, liest das Panel die DocType-Definitionen und baut daraus Listen und Formulare.
+        text: Statt jede Maske von Hand zu zeichnen, liest das Panel die Datenmodell-Definitionen und baut daraus Listen und Formulare.
       api-only:
         title: Nur über die API verbunden
         text: Das Panel liest und schreibt Daten nur über die API. An den Oberflächen des Backends hängt es nicht.
@@ -102,26 +102,26 @@ translations:
         title: Geführte Tour
         text: Schritt für Schritt zeigt die Tour neuen Nutzerinnen und Nutzern, was in einer Ansicht wo zu finden ist.
     faq:
-      - q: Kann ich das Panel ohne Frappe nutzen?
-        a: Das Panel kennt nur den API-Vertrag. Heute ist das Backend von {{product}} auf Frappe allerdings die einzige Umsetzung dieses Vertrags.
+      - q: Kann ich das Panel mit einem anderen Backend nutzen?
+        a: Das Panel kennt nur den API-Vertrag. Heute ist das Backend von {{product}} allerdings die einzige Umsetzung dieses Vertrags.
       - q: Wo liegt der Code des Panels?
         a: Im Repository {{panel_repo_name}}. Dieses Repository ist noch nicht angelegt.
   en-GB:
     status: published
     slug: headless-panel
     title: Headless panel
-    summary: A self-contained interface built with React and Ant Design. It speaks to the back end only through the API and builds lists and forms from metadata.
+    summary: A self-contained interface built with React and a proven design system. It speaks to the back end only through the API and builds lists and forms from metadata.
     blocks:
       problem:
         md: |
           Many admin interfaces have grown into their back end like ivy into an old wall. So every change behind the scenes can knock the interface off its stride, often exactly where nobody is looking.
 
-          Headless means that the interface lives apart from the back end. The panel knows the API contract and nothing else. Lists and forms come from the DocType definitions. In Frappe, a DocType describes one kind of record, such as a leave request.
+          Headless means that the interface lives apart from the back end. The panel knows the API contract and nothing else. Lists and forms come from the data model definitions. A data model describes one kind of record, such as a leave request.
       integrations:
         md: |
-          - **React and the Ant Design family** shape the interface.
+          - **React and a proven design system** shape the interface.
           - **OpenAPI contracts** are the only bridge to the back end.
-          - **Frappe metadata** supplies the material for lists, forms, menus and search.
+          - **Back-end metadata** supplies the material for lists, forms, menus and search.
           - **Sign-in over OIDC**, with {{idp}} by default.
       pricing:
         md: |
@@ -134,7 +134,7 @@ translations:
         text: The panel is a React application in its own right. It talks to the back end through the API and nothing else.
       metadata-ui:
         title: Lists and forms from metadata
-        text: Rather than drawing every screen by hand, the panel reads the DocType definitions and builds lists and forms from them.
+        text: Rather than drawing every screen by hand, the panel reads the data model definitions and builds lists and forms from them.
       api-only:
         title: Connected only through the API
         text: The panel reads and writes data only through the API. It is not tied to the back end's screens.
@@ -178,26 +178,26 @@ translations:
         title: Guided tour
         text: Step by step, the tour shows newcomers what lives where on a screen.
     faq:
-      - q: Can I use the panel without Frappe?
-        a: The panel knows only the API contract. Today, however, the {{product}} back end on Frappe is the only implementation of that contract.
+      - q: Can I use the panel with another back end?
+        a: The panel knows only the API contract. Today, however, the {{product}} back end is the only implementation of that contract.
       - q: Where is the panel's code?
         a: In the {{panel_repo_name}} repository. That repository has not been created yet.
   tr-TR:
     status: published
     slug: headless-panel
     title: Headless panel
-    summary: React ve Ant Design ile kurulmuş, kendi ayakları üzerinde duran bir arayüz. Arka uçla yalnızca API üzerinden konuşur, listeleri ve formları meta veriden örer.
+    summary: React ve olgun bir tasarım sistemiyle kurulmuş, kendi ayakları üzerinde duran bir arayüz. Arka uçla yalnızca API üzerinden konuşur, listeleri ve formları meta veriden örer.
     blocks:
       problem:
         md: |
           Pek çok yönetim ekranı, arka ucuyla tek gövdeden çıkmış iki dal gibidir: biri sarsılınca öteki de titrer. Perde arkasındaki küçük bir değişiklik ekranı tökezletebilir, hem de çoğu zaman kimsenin bakmadığı bir köşede.
 
-          Headless, arayüzün arka uçtan ayrı yaşaması demektir. Panel API sözleşmesini bilir, başka hiçbir şeyi bilmez. Listeler ve formlar DocType tanımlarından doğar. DocType, Frappe içinde bir kayıt türünü tarif eder, örneğin bir izin talebini.
+          Headless, arayüzün arka uçtan ayrı yaşaması demektir. Panel API sözleşmesini bilir, başka hiçbir şeyi bilmez. Listeler ve formlar veri modeli tanımlarından doğar. Veri modeli bir kayıt türünü tarif eder, örneğin bir izin talebini.
       integrations:
         md: |
-          - **React ve Ant Design ailesi** arayüze biçim verir.
+          - **React ve olgun bir tasarım sistemi** arayüze biçim verir.
           - **OpenAPI sözleşmeleri** arka uca uzanan tek köprüdür.
-          - **Frappe meta verisi** listelerin, formların, menülerin ve aramanın malzemesini sağlar.
+          - **Arka ucun meta verisi** listelerin, formların, menülerin ve aramanın malzemesini sağlar.
           - **OIDC ile giriş.** Varsayılan sağlayıcı {{idp}} ürünüdür.
       pricing:
         md: |
@@ -210,7 +210,7 @@ translations:
         text: Panel kendi başına bir React uygulamasıdır. Arka uçla API dışında hiçbir yoldan konuşmaz.
       metadata-ui:
         title: Meta veriden liste ve form
-        text: Panel her ekranı elle çizmek yerine DocType tanımlarını okur, listeleri ve formları bu tanımlardan kurar.
+        text: Panel her ekranı elle çizmek yerine veri modeli tanımlarını okur, listeleri ve formları bu tanımlardan kurar.
       api-only:
         title: Yalnızca API ile bağlı
         text: Panel veriyi yalnızca API üzerinden okur ve yazar. Arka ucun kendi ekranlarına bağımlı değildir.
@@ -254,7 +254,7 @@ translations:
         title: Rehberli tur
         text: Tur, yeni gelen kişiye bir ekranda neyin nerede durduğunu adım adım gösterir.
     faq:
-      - q: Paneli Frappe olmadan kullanabilir miyim?
-        a: "Panel yalnızca API sözleşmesini tanır. Ne var ki bugün bu sözleşmenin tek uygulaması, Frappe üzerindeki {{product}} arka ucudur."
+      - q: Paneli başka bir arka uçla kullanabilir miyim?
+        a: "Panel yalnızca API sözleşmesini tanır. Ne var ki bugün bu sözleşmenin tek uygulaması {{product}} arka ucudur."
       - q: Panelin kodu nerede?
         a: "Kod {{panel_repo_name}} deposunda yer alacak. Bu depo henüz açılmadı."

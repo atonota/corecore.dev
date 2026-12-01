@@ -280,14 +280,14 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Kullanıldığı yerler: `src/content/solutions/vertical-saas.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
-## 28. solution-multi-tenant-press
+## 28. solution-multi-tenant-hosting
 
-- Dosya: `src/assets/images/solutions/solution-multi-tenant-press.jpg`
+- Dosya: `src/assets/images/solutions/solution-multi-tenant-hosting.jpg`
 - Kaynak sayfası: https://unsplash.com/photos/yellow-high-rise-building-t-4xEHYhr2g
 - Fotoğrafçı: mike nguyen (https://unsplash.com/@fckyeahmike)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/solutions/multi-tenant-press.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/solutions/multi-tenant-hosting.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 29. solution-oidc-sign-in

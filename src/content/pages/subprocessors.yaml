@@ -17,7 +17,7 @@ translations:
         caption: Unterauftragsverarbeiter mit Zweck und Standort der Daten
         columns: [Dienstleister, Zweck, Standort der Daten]
         rows:
-          - [Hetzner Online GmbH, Hosting der Plattform und der Mandantendatenbanken, Deutschland und Finnland]
+          - ["Hosting-Anbieter in Deutschland (Name auf Anfrage)", Hosting der Plattform und der Mandantendatenbanken, Deutschland und Finnland]
           - [Brightmail Relay Ltd. (Demo), Versand von System-E-Mails, Irland]
           - [Nordwatch Monitoring GmbH (Demo), Überwachung der Verfügbarkeit, Deutschland]
           - [Kalkan Destek A.Ş. (Demo), Support in türkischer Sprache, Türkei]
@@ -34,7 +34,7 @@ translations:
         caption: Sub-processors with their purpose and data location
         columns: [Provider, Purpose, Data location]
         rows:
-          - [Hetzner Online GmbH, Hosting of the platform and the tenant databases, Germany and Finland]
+          - ["Hosting provider in Germany (name on request)", Hosting of the platform and the tenant databases, Germany and Finland]
           - [Brightmail Relay Ltd. (Demo), Sending system emails, Ireland]
           - [Nordwatch Monitoring GmbH (Demo), Availability monitoring, Germany]
           - [Kalkan Destek A.Ş. (Demo), Support in Turkish, Turkey]
@@ -51,7 +51,7 @@ translations:
         caption: Alt veri işleyenler, işleme amaçları ve verilerin bulunduğu yer
         columns: [Hizmet sağlayıcı, Amaç, Verinin bulunduğu yer]
         rows:
-          - [Hetzner Online GmbH, Platformun ve kiracı veri tabanlarının barındırılması, Almanya ve Finlandiya]
+          - ["Almanya'da bir barındırma sağlayıcısı (adı istek üzerine)", Platformun ve kiracı veri tabanlarının barındırılması, Almanya ve Finlandiya]
           - [Brightmail Relay Ltd. (Demo), Sistem e-postalarının gönderilmesi, İrlanda]
           - [Nordwatch Monitoring GmbH (Demo), Hizmet sürekliliğinin izlenmesi, Almanya]
           - [Kalkan Destek A.Ş. (Demo), Türkçe destek, Türkiye]

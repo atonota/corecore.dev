@@ -30,7 +30,7 @@
     "company": "Company",
     "trust": "Trust & responsibility",
     "cookieSettings": "Cookie settings",
-    "summary": "{product} is an open-source SaaS SDK built on Frappe. The product is in development and not live yet.",
+    "summary": "{product} is an open-source SaaS SDK built on a proven application framework. The product is in development and not live yet.",
     "licence": "The {product} code is released under the MIT licence.",
     "noTracking": "This site uses no cookies and no analytics tools.",
     "checked": "The information was checked against the project documents on {date}.",
@@ -46,7 +46,7 @@
     "progressText": "Part of the work has code. Development is ongoing.",
     "plannedText": "The work is described in the project documents. There is no proven code yet.",
     "legendTitle": "What do the statuses mean?",
-    "source": "The statuses come from the requirements list on the guideline site."
+    "source": "The statuses come from our internal requirements list."
   },
   "notice": {
     "notLiveTitle": "In development, not live yet",
@@ -116,11 +116,7 @@
       "guide": "Guides",
       "report": "Reports",
       "event": "Events"
-    },
-    "docsTitle": "Technical documentation",
-    "docsText": "Requirements, decisions and the work streams are on the guideline site. It is the project's technical documentation centre.",
-    "docsLanguage": "The guideline site is currently available in Turkish only.",
-    "docsOpen": "Open the guideline site"
+    }
   },
   "contact": {
     "intentsTitle": "What is your enquiry about?",
@@ -154,9 +150,9 @@
     "repoMissing": "{repo}: the repository has not been created yet."
   },
   "repo": {
-    "backend": "Back end. Frappe apps and platform_core.",
-    "panel": "Headless panel. Interface built with React and Ant Design.",
-    "identity": "{idp}, the identity product based on Keycloak.",
+    "backend": "Back end. Applications and the platform core app.",
+    "panel": "Headless panel. Interface built with React and a design system.",
+    "identity": "{idp}, our identity and access management product.",
     "dev-site": "This website.",
     "app-site": "The website for customers.",
     "notOpened": "The repository has not been created yet.",
@@ -220,31 +216,31 @@
   },
   "arch": {
     "title": "{product} architecture, from top to bottom",
-    "desc": "The user arrives through a browser. Sign-in uses {idp} over OIDC. The headless panel and the AI assistant talk to the tenant sites only through the API. Each tenant has its own Frappe site and database. Press manages sites, plans and invoices. Everything runs on Hetzner servers.",
+    "desc": "The user arrives through a browser. Sign-in uses {idp} over OIDC. The headless panel and the AI assistant talk to the tenant sites only through the API. Each tenant has its own instance and database. Tenant and site management takes care of instances, plans and invoices. Everything runs in data centres in Germany (EU).",
     "user": "User in a browser",
     "signIn": "Sign-in: {idp}",
     "oidc": "with the OIDC standard",
     "panel": "Headless panel",
-    "panelTech": "React and Ant Design",
+    "panelTech": "React and a design system",
     "ai": "AI assistant",
     "aiNote": "A person approves each action",
     "api": "API only",
     "tenants": "Tenant sites",
     "tenantsDb": "One database per tenant",
-    "tenantsStack": "Frappe 16 and ERPNext 16",
-    "tenantsCore": "platform_core on every site",
-    "press": "Press",
-    "pressNote": "Sites, plans, invoices",
-    "hosting": "Hetzner servers",
+    "tenantsStack": "Application layer with ERP",
+    "tenantsCore": "Platform core on every instance",
+    "sites": "Tenant and site management",
+    "sitesNote": "Instances, plans, invoices",
+    "hosting": "Data centres in Germany (EU)",
     "envs": "alpha, beta, rc, production",
     "caption": "The drawing shows the layers from top to bottom. The text beside it gives the same information."
   },
   "dep": {
     "title": "Mutual dependency between {product} and {idp}",
-    "desc": "{idp} provides sign-in for {product}. {product} is used to build the Frappe part of {idp}.",
+    "desc": "{idp} provides sign-in for {product}. {product} is used to build the application layer of {idp}.",
     "productNote": "SaaS SDK",
-    "idpNote": "Identity product built on Keycloak",
-    "builds": "{product} builds the Frappe part of {idp}.",
+    "idpNote": "Identity and access management",
+    "builds": "{product} builds the application layer of {idp}.",
     "gives": "{idp} provides sign-in for {product}.",
     "caption": "The arrows show what each product gives the other."
   },

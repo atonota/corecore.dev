@@ -28,7 +28,7 @@ translations:
 
       ## Zwei Produkte, ein Kreislauf
 
-      {{product}} bezieht die Anmeldung von {{idp}}, und der Frappe-Teil von {{idp}} ist mit {{product}} gebaut. Wer an einem Produkt arbeitet, verbessert das andere gleich mit. Der Anmeldedienst bleibt trotzdem austauschbar, und der eigene Code von {{product}} bleibt unter der MIT-Lizenz.
+      {{product}} bezieht die Anmeldung von {{idp}}, und die Anwendungsschicht von {{idp}} ist mit {{product}} gebaut. Wer an einem Produkt arbeitet, verbessert das andere gleich mit. Der Anmeldedienst bleibt trotzdem austauschbar, und der eigene Code von {{product}} bleibt unter der MIT-Lizenz.
 
       Die Kennzahlen und die Regeln der Zusammenarbeit finden Sie auf unserer Seite für [Investor Relations](/~page/investors).
   en-GB:
@@ -52,7 +52,7 @@ translations:
 
       ## Two products, one cycle
 
-      {{product}} takes its sign-in from {{idp}}, and the Frappe part of {{idp}} is built with {{product}}. Work on one product improves the other along the way. The sign-in service nonetheless stays replaceable, and the code of {{product}} itself remains under the MIT licence.
+      {{product}} takes its sign-in from {{idp}}, and the application layer of {{idp}} is built with {{product}}. Work on one product improves the other along the way. The sign-in service nonetheless stays replaceable, and the code of {{product}} itself remains under the MIT licence.
 
       Key figures and the rules of the partnership are on our [investor relations page](/~page/investors).
   tr-TR:
@@ -76,6 +76,6 @@ translations:
 
       ## İki ürün, tek döngü
 
-      {{product}} girişi {{idp}} üzerinden alıyor. {{idp}} ürününün Frappe tarafı da {{product}} ile kuruluyor. Ürünlerden birinde çalışan, ötekini de iyileştirmiş oluyor. Giriş hizmeti yine de değiştirilebilir kalıyor. {{product}} ürününün kendi kodu da MIT lisansıyla yayımlanmayı sürdürüyor.
+      {{product}} girişi {{idp}} üzerinden alıyor. {{idp}} ürününün uygulama katmanı da {{product}} ile kuruluyor. Ürünlerden birinde çalışan, ötekini de iyileştirmiş oluyor. Giriş hizmeti yine de değiştirilebilir kalıyor. {{product}} ürününün kendi kodu da MIT lisansıyla yayımlanmayı sürdürüyor.
 
       Temel rakamları ve ortaklığın kurallarını [yatırımcı ilişkileri sayfamızda](/~page/investors) bulabilirsiniz.

@@ -15,13 +15,13 @@ translations:
     body: |
       ## Ihre Aufgaben
 
-      - Sie entwickeln Funktionen durchgehend, vom DocType im Python-Backend über die API bis zur Ansicht im Headless Panel.
+      - Sie entwickeln Funktionen durchgehend, vom Datenmodell im Python-Backend über die API bis zur Ansicht im Headless Panel.
       - Sie halten die API-Verträge in OpenAPI aktuell, damit Backend und Panel einander nie über die Schulter schauen müssen.
       - Sie schreiben zuerst den Test, auf beiden Seiten, und lassen Ihren Code von Kolleginnen und Kollegen gründlich prüfen.
 
       ## Ihr Profil
 
-      - Zwei bis vier Jahre Erfahrung mit Python im Backend und mit React und TypeScript im Frontend. Erfahrung mit Frappe ist ein großes Plus.
+      - Zwei bis vier Jahre Erfahrung mit Python im Backend und mit React und TypeScript im Frontend. Erfahrung mit ERP-Systemen ist ein großes Plus.
       - Sicherheit im Umgang mit Datenmodellen, Berechtigungen und REST-Schnittstellen.
       - Freude daran, eine Aufgabe ganz zu Ende zu bringen, statt sie an der Grenze zwischen zwei Teams abzugeben.
 
@@ -39,13 +39,13 @@ translations:
     body: |
       ## Your tasks
 
-      - You build features end to end, from the DocType in the Python back end through the API to the view in the headless panel.
+      - You build features end to end, from the data model in the Python back end through the API to the view in the headless panel.
       - You keep the API contracts in OpenAPI up to date, so that back end and panel never need to peer over each other's shoulder.
       - You write the test first, on both sides, and have your code reviewed thoroughly by your colleagues.
 
       ## Your profile
 
-      - Two to four years of experience with Python on the back end and with React and TypeScript on the front end. Experience with Frappe is a strong plus.
+      - Two to four years of experience with Python on the back end and with React and TypeScript on the front end. Experience with ERP systems is a strong plus.
       - Confidence with data models, permissions and REST interfaces.
       - Satisfaction in seeing a task all the way through rather than handing it over at the border between two teams.
 
@@ -63,13 +63,13 @@ translations:
     body: |
       ## Görevleriniz
 
-      - Özellikleri baştan sona geliştirirsiniz. İş, Python arka ucundaki DocType ile başlar, API üzerinden geçer ve headless paneldeki görünümle biter.
+      - Özellikleri baştan sona geliştirirsiniz. İş, Python arka ucundaki veri modeliyle başlar, API üzerinden geçer ve headless paneldeki görünümle biter.
       - OpenAPI ile yazılan API sözleşmelerini güncel tutarsınız. Böylece arka uç ve panel birbirinin işine karışmak zorunda kalmaz.
       - İki tarafta da önce testi yazarsınız. Kodunuzu çalışma arkadaşlarınızın titiz incelemesine sunarsınız.
 
       ## Aradığımız kişi
 
-      - Arka uçta Python, ön yüzde React ve TypeScript ile iki ile dört yıl arası deneyim. Frappe deneyimi büyük bir artı.
+      - Arka uçta Python, ön yüzde React ve TypeScript ile iki ile dört yıl arası deneyim. ERP sistemleri deneyimi büyük bir artı.
       - Veri modelleri, yetkiler ve REST arayüzleri konusunda kendinize güvenirsiniz.
       - Bir işi iki ekibin sınırında bırakmak yerine sonuna kadar götürmekten keyif alırsınız.
 

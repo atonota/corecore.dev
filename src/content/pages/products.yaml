@@ -86,10 +86,10 @@ translations:
         text: Der Weg einer Anwendung auf {{product}} hat vier Stationen. Keine davon verlangt, dass Sie das Fundament neu erfinden.
       path-model:
         title: Modellieren
-        text: Sie beschreiben Ihre Fachwelt als DocTypes, mit Feldern, Regeln und Berechtigungen. Daraus entstehen Datenbank und API.
+        text: Sie beschreiben Ihre Fachwelt als Datenmodelle, mit Feldern, Regeln und Berechtigungen. Daraus entstehen Datenbank und API.
       path-tenant:
         title: Mandanten anlegen
-        text: Press legt für jeden Kunden eine eigene Frappe-Site mit eigener Datenbank an und verwaltet Tarife und Rechnungen.
+        text: Die Mandanten- und Instanzverwaltung legt für jeden Kunden eine eigene Instanz mit eigener Datenbank an und verwaltet Tarife und Rechnungen.
       path-signin:
         title: Anmeldung anschließen
         text: "{{idp}} meldet die Menschen über OIDC an. Ein anderer OIDC-Anbieter kann seinen Platz einnehmen."
@@ -98,7 +98,7 @@ translations:
         text: Jede Änderung wandert durch die Umgebungen alpha, beta und rc, bevor sie die Produktion erreicht.
       legend:
         title: Was bedeuten die Statusangaben?
-        text: Die Angaben stammen aus der Anforderungsliste der Richtlinien-Website. Dort werden sie gepflegt, hier werden sie nur gezeigt.
+        text: Die Angaben stammen aus unserer internen Anforderungsliste. Dort werden sie gepflegt, hier werden sie nur gezeigt.
       faq:
         title: Fragen zu den Produkten
       faq-start:
@@ -167,10 +167,10 @@ translations:
         text: An application on {{product}} travels through four stations. None of them asks you to reinvent the foundation.
       path-model:
         title: Model
-        text: You describe your domain as DocTypes, with fields, rules and permissions. The database and the API grow from them.
+        text: You describe your domain as data models, with fields, rules and permissions. The database and the API grow from them.
       path-tenant:
         title: Create tenants
-        text: Press gives every customer its own Frappe site with its own database and manages plans and invoices.
+        text: Tenant and site management gives every customer its own instance with its own database and manages plans and invoices.
       path-signin:
         title: Connect sign-in
         text: "{{idp}} signs people in over OIDC. Another OIDC provider can take its place."
@@ -179,7 +179,7 @@ translations:
         text: Every change travels through the alpha, beta and rc environments before it reaches production.
       legend:
         title: What do the statuses mean?
-        text: The statuses come from the requirements list on the guideline site. They are maintained there and simply shown here.
+        text: The statuses come from our internal requirements list. They are maintained there and simply shown here.
       faq:
         title: Questions about the products
       faq-start:
@@ -248,10 +248,10 @@ translations:
         text: "{{product}} üzerindeki bir uygulama dört duraktan geçer. Bu durakların hiçbiri sizden temeli yeniden icat etmenizi istemez."
       path-model:
         title: Modelleyin
-        text: İş dünyanızı alanları, kuralları ve yetkileriyle DocType olarak tarif edersiniz. Veri tabanı ve API bu tariften doğar.
+        text: İş dünyanızı alanları, kuralları ve yetkileriyle veri modeli olarak tarif edersiniz. Veri tabanı ve API bu tariften doğar.
       path-tenant:
         title: Kiracı sitelerini açın
-        text: Press her müşteriye kendi veri tabanıyla ayrı bir Frappe sitesi açar. Planları ve faturaları da Press yönetir.
+        text: Kiracı ve site yönetimi her müşteriye kendi veri tabanıyla ayrı bir site açar. Planları ve faturaları da bu katman yönetir.
       path-signin:
         title: Girişi bağlayın
         text: "{{idp}} kişileri OIDC üzerinden içeri alır. Dilerseniz başka bir OIDC sağlayıcısı onun yerini alır."
@@ -260,7 +260,7 @@ translations:
         text: Her değişiklik canlı ortama varmadan önce alpha, beta ve rc ortamlarından geçer.
       legend:
         title: Durum etiketleri ne anlama gelir?
-        text: Etiketlerin kaynağı, yönerge sitesindeki gereksinim listesidir. Durumlar orada güncellenir, bu sayfa yalnızca onlara ayna tutar.
+        text: Etiketlerin kaynağı, şirket içi gereksinim listemizdir. Durumlar orada güncellenir, bu sayfa yalnızca onlara ayna tutar.
       faq:
         title: Ürünlerle ilgili sorular
       faq-start:

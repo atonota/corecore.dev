@@ -22,7 +22,7 @@ translations:
           Niemand möchte sich ein weiteres Passwort merken, und keine IT-Abteilung möchte für jede Person ein weiteres Konto pflegen. OIDC ist der Standard, mit dem Anwendungen eine Anmeldung prüfen. Bindet sich eine Anwendung fest an einen einzigen Anbieter, wird ein späterer Wechsel teuer und mühsam.
       approach:
         md: |
-          - **Standard mit {{idp}}.** {{idp}} ist das Identitätsprodukt des Projekts auf Basis von Keycloak.
+          - **Standard mit {{idp}}.** {{idp}} ist das Produkt des Projekts für Identitäts- und Zugriffsverwaltung.
           - **Austauschbarer Anbieter.** {{product}} spricht OIDC. Ein anderer Anbieter kann {{idp}} ersetzen, die Wahl bleibt bei Ihnen.
           - **Einmal anmelden, einmal abmelden.** Diese Funktion ist verfügbar: Code und Tests sind fertig, live ist sie noch nicht.
           - **Dauerhafte Kennung.** Jede Person wird über Aussteller und Kennung des Anbieters zugeordnet. Eine neue E-Mail-Adresse, etwa nach einer Namensänderung oder einem Domainwechsel, ändert daran nichts.
@@ -42,7 +42,7 @@ translations:
           Nobody wants to remember yet another password, and no IT department wants to look after yet another account for every person. OIDC is the standard that applications use to verify a sign-in. If an application is tied to a single provider, switching later becomes costly and laborious.
       approach:
         md: |
-          - **{{idp}} by default.** {{idp}} is the project's identity product, based on Keycloak.
+          - **{{idp}} by default.** {{idp}} is the project's identity and access management product.
           - **Your choice of provider.** {{product}} speaks OIDC. Another provider can replace {{idp}}, and the decision stays with you.
           - **Sign in once, sign out once.** This capability is available: code and tests are done, but it is not live yet.
           - **A permanent identifier.** Each person is matched by the provider's issuer and subject identifier. A new email address, after a change of name or domain for instance, changes nothing.
@@ -62,7 +62,7 @@ translations:
           Kimse aklında bir parola daha tutmak istemez. Hiçbir bilgi işlem ekibi de her kişi için bir hesap daha yönetmeye heves etmez. OIDC, uygulamaların bir girişi doğrulamak için kullandığı standarttır. Tek bir sağlayıcıya sıkı sıkıya bağlanan bir uygulamada sağlayıcıyı sonradan değiştirmek hem pahalı hem de zahmetli bir işe dönüşür.
       approach:
         md: |
-          - **Varsayılan olarak {{idp}}.** {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür.
+          - **Varsayılan olarak {{idp}}.** {{idp}}, projenin kimlik ve erişim yönetimi ürünüdür.
           - **Değiştirilebilir sağlayıcı.** {{product}} OIDC dilini konuşur. {{idp}} yerine başka bir sağlayıcı geçebilir ve seçim her zaman sizde kalır.
           - **Bir kez giriş, bir kez çıkış.** Bu yetenek hazır: kodu ve testleri tamamlandı, ancak henüz canlıda çalışmıyor.
           - **Kalıcı kimlik.** Her kişi, sağlayıcının yayıncı değeriyle (issuer) ve o kişiye verdiği kalıcı kimlikle eşleşir. Ad ya da alan adı değiştiği için e-posta adresi yenilense bile bu eşleşme bozulmaz.

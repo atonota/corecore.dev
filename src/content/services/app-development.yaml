@@ -10,11 +10,11 @@ translations:
     status: published
     slug: anwendungsentwicklung
     title: "Entwicklung von Fachanwendungen"
-    summary: "Wir bauen Ihre Fachanwendung als Frappe-App auf {{product}}. Mit Tests vom ersten Tag an."
+    summary: "Wir bauen Ihre Fachanwendung als App auf {{product}}. Mit Tests vom ersten Tag an."
     body: |
       ## Was wir übernehmen
 
-      - Das fachliche Modell, gegossen in DocType-Definitionen.
+      - Das fachliche Modell, gegossen in Datenmodell-Definitionen.
       - Abläufe mit Freigaben und Berechtigungen.
       - Oberflächen im Headless Panel.
       - Automatische Tests für jede Funktion.
@@ -26,11 +26,11 @@ translations:
     status: published
     slug: application-development
     title: "Business application development"
-    summary: "We build your business application as a Frappe app on {{product}}, with tests from day one."
+    summary: "We build your business application as an app on {{product}}, with tests from day one."
     body: |
       ## What we take on
 
-      - Your domain model, cast in DocType definitions.
+      - Your domain model, cast in data model definitions.
       - Processes with approvals and permissions.
       - Screens in the headless panel.
       - Automated tests for every feature.
@@ -42,11 +42,11 @@ translations:
     status: published
     slug: uygulama-gelistirme
     title: "İş uygulaması geliştirme"
-    summary: "İş uygulamanızı {{product}} üzerinde bir Frappe uygulaması olarak geliştiririz. Testler ilk günden işin içindedir."
+    summary: "İş uygulamanızı {{product}} üzerinde geliştiririz. Testler ilk günden işin içindedir."
     body: |
       ## Neleri üstleniriz?
 
-      - İş modelinizi DocType tanımlarına dökeriz.
+      - İş modelinizi veri modeli tanımlarına dökeriz.
       - Onaylarla ve yetkilerle işleyen iş akışları kurarız.
       - Headless panelde ekranları hazırlarız.
       - Her işlev için otomatik testler yazarız.

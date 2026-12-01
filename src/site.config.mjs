@@ -1,4 +1,4 @@
-// Single source for the product name, domains, repository links, the guideline URL
+// Single source for the product name, domains, repository links
 // and the optional company settings. Pages, components, astro.config.mjs and the tests
 // read these values from here. A custom domain later only changes SITE_URL and SITE_BASE.
 
@@ -47,9 +47,7 @@ export const site = {
   devSiteUrl: `${SITE_URL}${SITE_BASE}`,
   appSiteUrl: 'https://corecore.app',
 
-  // Requirements, decisions and roadmap live on the guideline site (Turkish only today).
-  guidelineUrl: 'https://karacaismail.github.io/frappesetup/',
-  guidelineLocale: 'tr',
+  // The technical documentation (requirements, decisions) is sent on request; no public link.
 
   githubOrg,
   githubOrgUrl,

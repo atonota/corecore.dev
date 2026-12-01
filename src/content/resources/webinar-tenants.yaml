@@ -7,19 +7,19 @@ order: 9
 demo: true
 date: "2027-01-21"
 product_ids: [sdk, cloud]
-solution_ids: [multi-tenant-press]
+solution_ids: [multi-tenant-hosting]
 translations:
   de-DE:
     status: published
-    slug: webinar-mandanten-mit-press
-    title: "Webinar: Wie Press Mandanten sicher trennt"
+    slug: webinar-mandanten-verwalten
+    title: "Webinar: Wie die Instanzverwaltung Mandanten sicher trennt"
     summary: "Eine Stunde Live-Vorführung, danach gehört die Bühne Ihren Fragen. Online und kostenlos."
     body: |
       ## Inhalt
 
       Ein neuer Kunde kommt hinzu. Was geschieht jetzt hinter den Kulissen? Wir zeigen es live:
 
-      - Wie Press für jeden Mandanten eine eigene Site anlegt.
+      - Wie die Mandanten- und Instanzverwaltung für jeden Mandanten eine eigene Instanz anlegt.
       - Wie Sicherungen und Updates für jeden Mandanten einzeln laufen.
       - Fragen und Antworten mit dem Plattformteam.
 
@@ -28,15 +28,15 @@ translations:
       Das Webinar findet online statt und dauert 60 Minuten. Melden Sie sich über die [Kontaktseite](/~page/contact) an. Bringen Sie Ihre kniffligste Frage mit, das Plattformteam freut sich darauf.
   en-GB:
     status: published
-    slug: webinar-tenants-with-press
-    title: "Webinar: how Press keeps tenants safely apart"
+    slug: webinar-managing-tenants
+    title: "Webinar: how tenant management keeps tenants safely apart"
     summary: "A one-hour live demonstration, after which the floor is yours. Online and free."
     body: |
       ## Agenda
 
       A new customer comes on board. What happens behind the scenes? We show it live:
 
-      - How Press creates a separate site for each tenant.
+      - How tenant and site management creates a separate instance for each tenant.
       - How backups and updates run for each tenant on its own.
       - Questions and answers with the platform team.
 
@@ -45,15 +45,15 @@ translations:
       The webinar is online and lasts 60 minutes. Register through the [contact page](/~page/contact). Bring your trickiest question: the platform team is looking forward to it.
   tr-TR:
     status: published
-    slug: webinar-press-ile-kiracilar
-    title: "Webinar: Press kiracıları nasıl güvenle ayırır?"
+    slug: webinar-kiraci-yonetimi
+    title: "Webinar: Kiracı yönetimi kiracıları nasıl güvenle ayırır?"
     summary: "Bir saatlik canlı gösterim, ardından söz sizde. Çevrim içi ve ücretsiz."
     body: |
       ## Konular
 
       Yeni bir müşteri aramıza katılıyor. Peki o anda perde arkasında neler oluyor? Bunu canlı olarak gösteriyoruz:
 
-      - Press her kiracı için nasıl ayrı bir site açar?
+      - Kiracı ve site yönetimi her kiracı için nasıl ayrı bir site açar?
       - Yedekler ve güncellemeler her kiracıda nasıl ayrı ayrı çalışır?
       - Platform ekibiyle soru ve cevap.
 

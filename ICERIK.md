@@ -203,7 +203,7 @@ AtonotA, ürüne ve kimlik ürününe yatırım yapan holdingdir. Yatırım hik�
 
 ## İş ilanları
 
-İş ilanları `src/content/jobs` klasöründedir. Her ilanın adı üç parçadan oluşur: seviye, teknoloji alanı ve görev. Örneğin "Kıdemli Python Backend Geliştirici" böyle bir addır. Frappe gibi ürün adlarını başlığa yazmayın. Bu adları ilanın beklentiler bölümüne yazın.
+İş ilanları `src/content/jobs` klasöründedir. Her ilanın adı üç parçadan oluşur: seviye, teknoloji alanı ve görev. Örneğin "Kıdemli Python Backend Geliştirici" böyle bir addır. Altyapı ürünlerinin adlarını hiçbir yere yazmayın. Beklentiler bölümünde yalnız kategori ve dil adları kullanın. Örneğin "ERP sistemleri" ya da "Python" yazın.
 
 Her ilanda `level` satırı vardır. Bu satır `junior`, `mid`, `senior` ya da `lead` olur. Kariyer sayfasındaki tablo seviyeyi ayrı bir sütunda gösterir. Ziyaretçi tabloyu seviyeye göre süzebilir. Süzme JavaScript olmadan da çalışır.
 
@@ -297,3 +297,19 @@ Bugün şu yerlerde yapışkan bir parça vardır:
 - Fiyat bölümünde planlar yan yana durur. Uzun bir özellik listesi yoktur. Bu yüzden plan özetinin yapışması gerekmez.
 - İletişim formunun yanında ayrı bir sütun yoktur. Form tek sütundur.
 - Kart listeleri ve fotoğraflı bantlar tam genişliktedir. Bunlarda yan sütun yoktur.
+
+## Beyaz etiket: altyapı adları sitede geçmez
+
+Sitede kullandığımız yazılımların ve sağlayıcıların adları geçmez. Bu kural sahibin kararıdır. Saldırganlar bir sitenin hangi yazılımla çalıştığını arama motorlarında arar. Biz bu bilgiyi vermeyiz.
+
+Ad yerine işin türünü yazın. Örneğin şu sözleri kullanın:
+
+- "uygulama çatısı" ya da "Anwendungs-Framework" ya da "application framework".
+- "ERP" ve "İK yönetimi".
+- "kiracı ve site yönetimi".
+- "Almanya'daki veri merkezleri (AB)".
+- "kimlik ve erişim yönetimi".
+
+Açık standartların adları kalır. Örneğin OIDC, OAuth 2.0, SAML ve TOTP yazılabilir. Programlama dilleri de yazılabilir. Örneğin Python ve TypeScript yazılabilir.
+
+Bir denetim bu kuralı korur. Komut `npm run check:white-label` olur. Denetim `src` klasörünü ve derlenmiş siteyi tarar. Yasak bir ad bulursa derleme durur. Yasak adlar depoda açık yazılmaz. Depoda yalnız adların özeti (SHA-256) durur. Listeye yeni bir ad eklemek için `node scripts/white-label.mjs hash <ad>` komutunu çalıştırın. Çıkan özeti `scripts/white-label-hashes.json` dosyasına ekleyin.

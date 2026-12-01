@@ -2,11 +2,6 @@
   "about": "Agreed terms for the three locales. German is the source. Brand and product names come from src/site.config.mjs and are never translated.",
   "keepAsIs": [
     "HRMS TR",
-    "Frappe",
-    "ERPNext",
-    "Press",
-    "Keycloak",
-    "platform_core",
     "OIDC",
     "OpenAPI",
     "API",
@@ -81,10 +76,10 @@
       "tr-TR": "meta veri"
     },
     {
-      "id": "doctype",
-      "de-DE": "DocType",
-      "en-GB": "DocType",
-      "tr-TR": "DocType"
+      "id": "data-model",
+      "de-DE": "Datenmodell",
+      "en-GB": "data model",
+      "tr-TR": "veri modeli"
     },
     {
       "id": "contract",

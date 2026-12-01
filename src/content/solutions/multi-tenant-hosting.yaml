@@ -1,8 +1,8 @@
-id: multi-tenant-press
+id: multi-tenant-hosting
 type: solution
 kind: use_case
 owner: site-team
-image: solution-multi-tenant-press
+image: solution-multi-tenant-hosting
 order: 2
 readiness: progress
 service_ids: [managed-operations]
@@ -10,9 +10,9 @@ product_ids: [sdk]
 translations:
   de-DE:
     status: published
-    slug: mandantenfaehiges-hosting-mit-press
-    title: Mandantenfähiges Hosting mit Press
-    summary: "Jeder Mandant wohnt in seinem eigenen Haus: eigene Frappe-Site, eigene Datenbank. Press verwaltet Sites, Tarife und Rechnungen."
+    slug: mandantenfaehiges-hosting
+    title: Mandantenfähiges Hosting
+    summary: "Jeder Mandant wohnt in seinem eigenen Haus: eigene Instanz, eigene Datenbank. Die Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen."
     outcome: "Ein neuer Mandant steht in Minuten, mit eigener Datenbank"
     blocks:
       audience:
@@ -23,14 +23,14 @@ translations:
       approach:
         md: |
           - **Eine Site und eine Datenbank je Mandant.** Daten eines Mandanten gelangen nicht auf eine andere Site.
-          - **Press als Steuerung.** Press legt Sites an und verwaltet Tarife und Rechnungen.
-          - **Vier Umgebungen bei Hetzner:** alpha, beta, rc und production. Das Kürzel rc steht für Release Candidate, den Kandidaten für die nächste Version.
+          - **Eine zentrale Steuerung.** Die Mandanten- und Instanzverwaltung legt Instanzen an und verwaltet Tarife und Rechnungen.
+          - **Vier Umgebungen in Rechenzentren in Deutschland (EU):** alpha, beta, rc und production. Das Kürzel rc steht für Release Candidate, den Kandidaten für die nächste Version.
           - **Austritt mit Löschung.** Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht. Diese Arbeit ist in Entwicklung.
   en-GB:
     status: published
-    slug: multi-tenant-hosting-with-press
-    title: Multi-tenant hosting with Press
-    summary: "Every tenant lives in a house of its own: its own Frappe site, its own database. Press manages sites, plans and invoices."
+    slug: multi-tenant-hosting
+    title: Multi-tenant hosting
+    summary: "Every tenant lives in a house of its own: its own instance, its own database. Tenant and site management takes care of instances, plans and invoices."
     outcome: "A new tenant ready in minutes, with its own database"
     blocks:
       audience:
@@ -41,14 +41,14 @@ translations:
       approach:
         md: |
           - **One site and one database per tenant.** One tenant's data never reaches another site.
-          - **Press as the control plane.** Press creates sites and manages plans and invoices.
-          - **Four environments at Hetzner:** alpha, beta, rc and production. The abbreviation rc stands for release candidate, the candidate for the next version.
+          - **One control plane.** Tenant and site management creates instances and manages plans and invoices.
+          - **Four environments in data centres in Germany (EU):** alpha, beta, rc and production. The abbreviation rc stands for release candidate, the candidate for the next version.
           - **Leaving with deletion.** When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
   tr-TR:
     status: published
-    slug: press-ile-cok-kiracili-barindirma
-    title: Press ile çok kiracılı barındırma
-    summary: "Her kiracı kendi evinde oturur: kendi Frappe sitesi, kendi veri tabanı. Siteleri, planları ve faturaları Press yönetir."
+    slug: cok-kiracili-barindirma
+    title: Çok kiracılı barındırma
+    summary: "Her kiracı kendi evinde oturur: kendi sitesi, kendi veri tabanı. Siteleri, planları ve faturaları kiracı ve site yönetimi katmanı yönetir."
     outcome: "Yeni kiracı dakikalar içinde, kendi veri tabanıyla hazır"
     blocks:
       audience:
@@ -59,6 +59,6 @@ translations:
       approach:
         md: |
           - **Her kiracıya bir site ve bir veri tabanı.** Bir kiracının verisi başka bir siteye geçmez.
-          - **Kontrol düzlemi olarak Press.** Siteleri Press açar, planları ve faturaları da o yönetir.
-          - **Hetzner üzerinde dört ortam:** alpha, beta, rc ve production. Kısaltması rc olan ortam, bir sonraki sürüm olmayı bekleyen yapıyı, yani sürüm adayını barındırır.
+          - **Tek kontrol düzlemi.** Kiracı ve site yönetimi siteleri açar, planları ve faturaları da yönetir.
+          - **Almanya'daki veri merkezlerinde (AB) dört ortam:** alpha, beta, rc ve production. Kısaltması rc olan ortam, bir sonraki sürüm olmayı bekleyen yapıyı, yani sürüm adayını barındırır.
           - **Ayrılırken silme.** Bir kiracı hizmetten ayrıldığında verisi silinir ve bu silme, kuralları önceden belirlenmiş bir süreci izler. Bu iş geliştiriliyor.

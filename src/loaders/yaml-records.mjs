@@ -10,7 +10,6 @@ export const TOKENS = {
   product: site.productName,
   idp: site.identityProductName,
   app: site.firstAppName,
-  guideline: site.guidelineUrl,
   github: site.githubOrgUrl,
   appsite: site.appSiteUrl,
   backend_repo: site.backendRepoUrl,

@@ -30,7 +30,7 @@
     "company": "Şirket",
     "trust": "Güven ve sorumluluk",
     "cookieSettings": "Çerez ayarları",
-    "summary": "{product}, Frappe üzerinde çalışan açık kaynak bir SaaS SDK'sıdır. Ürün geliştiriliyor ve henüz canlı değil.",
+    "summary": "{product}, olgun bir uygulama çatısı üzerinde çalışan açık kaynak bir SaaS SDK'sıdır. Ürün geliştiriliyor ve henüz canlı değil.",
     "licence": "{product} kodu MIT lisanslıdır.",
     "noTracking": "Bu site çerez ve analiz aracı kullanmaz.",
     "checked": "Bilgiler {date} günü proje belgeleriyle karşılaştırıldı.",
@@ -46,7 +46,7 @@
     "progressText": "İşin bir kısmının kodu var. Geliştirme sürüyor.",
     "plannedText": "İş belgelerde tanımlı. Bu iş için henüz kanıtlı kod yok.",
     "legendTitle": "Durum etiketleri ne anlama gelir?",
-    "source": "Durumlar yönerge sitesindeki gereksinim listesinden alındı."
+    "source": "Durumlar şirket içi gereksinim listemizden alındı."
   },
   "notice": {
     "notLiveTitle": "Ürün geliştiriliyor ve henüz canlı değil",
@@ -116,11 +116,7 @@
       "guide": "Rehberler",
       "report": "Raporlar",
       "event": "Etkinlikler"
-    },
-    "docsTitle": "Teknik belgeler",
-    "docsText": "Gereksinimler, kararlar ve iş alanları yönerge sitesindedir. Yönerge sitesi projenin teknik belge merkezidir.",
-    "docsLanguage": "Yönerge sitesi şimdilik yalnız Türkçedir.",
-    "docsOpen": "Yönerge sitesini aç"
+    }
   },
   "contact": {
     "intentsTitle": "Konu nedir?",
@@ -154,9 +150,9 @@
     "repoMissing": "{repo}: Bu depo henüz açılmadı."
   },
   "repo": {
-    "backend": "Arka uç. Frappe uygulamaları ve platform_core burada.",
-    "panel": "Headless panel. React ve Ant Design ile yazılan arayüz.",
-    "identity": "{idp}, Keycloak tabanlı kimlik ürünü.",
+    "backend": "Arka uç. Uygulamalar ve platform çekirdeği burada.",
+    "panel": "Headless panel. React ve bir tasarım sistemiyle yazılan arayüz.",
+    "identity": "{idp}, kimlik ve erişim yönetimi ürünümüz.",
     "dev-site": "Bu site.",
     "app-site": "Müşteriler için yazılan site.",
     "notOpened": "Bu depo henüz açılmadı.",
@@ -220,31 +216,31 @@
   },
   "arch": {
     "title": "{product} mimarisi, yukarıdan aşağıya",
-    "desc": "Kullanıcı tarayıcıdan gelir. Giriş {idp} ile OIDC üzerinden yapılır. Headless panel ve AI asistanı kiracı sitelerine yalnız API ile bağlanır. Her kiracının kendi Frappe sitesi ve veri tabanı vardır. Press siteleri, planları ve faturaları yönetir. Hepsi Hetzner sunucularında çalışır.",
+    "desc": "Kullanıcı tarayıcıdan gelir. Giriş {idp} ile OIDC üzerinden yapılır. Headless panel ve AI asistanı kiracı sitelerine yalnız API ile bağlanır. Her kiracının kendi sitesi ve veri tabanı vardır. Kiracı ve site yönetimi siteleri, planları ve faturaları yönetir. Hepsi Almanya'daki veri merkezlerinde (AB) çalışır.",
     "user": "Tarayıcıdaki kullanıcı",
     "signIn": "Giriş: {idp}",
     "oidc": "OIDC standardıyla",
     "panel": "Headless panel",
-    "panelTech": "React ve Ant Design",
+    "panelTech": "React ve tasarım sistemi",
     "ai": "AI asistanı",
     "aiNote": "Her işlemi bir kişi onaylar",
     "api": "Yalnız API",
     "tenants": "Kiracı siteleri",
     "tenantsDb": "Her kiracıya ayrı veri tabanı",
-    "tenantsStack": "Frappe 16 ve ERPNext 16",
-    "tenantsCore": "platform_core her sitede",
-    "press": "Press",
-    "pressNote": "Siteler, planlar, faturalar",
-    "hosting": "Hetzner sunucuları",
+    "tenantsStack": "ERP içeren uygulama katmanı",
+    "tenantsCore": "Her sitede platform çekirdeği",
+    "sites": "Kiracı ve site yönetimi",
+    "sitesNote": "Siteler, planlar, faturalar",
+    "hosting": "Almanya'daki veri merkezleri (AB)",
     "envs": "alpha, beta, rc, production",
     "caption": "Çizim katmanları yukarıdan aşağıya gösterir. Yanındaki metin aynı bilgiyi verir."
   },
   "dep": {
     "title": "{product} ve {idp} arasındaki karşılıklı bağ",
-    "desc": "{idp}, {product} için girişi sağlar. {product} de {idp} ürününün Frappe parçasını kurmak için kullanılır.",
+    "desc": "{idp}, {product} için girişi sağlar. {product} de {idp} ürününün uygulama katmanını kurmak için kullanılır.",
     "productNote": "SaaS SDK",
-    "idpNote": "Kimlik ürünü, Keycloak",
-    "builds": "{product}, {idp} ürününün Frappe parçasını kurar.",
+    "idpNote": "Kimlik ve erişim yönetimi",
+    "builds": "{product}, {idp} ürününün uygulama katmanını kurar.",
     "gives": "{idp}, {product} için girişi sağlar.",
     "caption": "Oklar hangi ürünün diğerine ne verdiğini gösterir."
   },

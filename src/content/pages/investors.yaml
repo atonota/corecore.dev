@@ -79,7 +79,7 @@ translations:
         md: |
           AtonotA ist eine Holding mit einer einfachen Haltung: Gute Software entsteht dort, wo ein Team lange genug an einer Sache bleiben darf. Statt viele kleine Wetten zu platzieren, beteiligt sich AtonotA an wenigen Unternehmen und begleitet sie über Jahre. Zwei davon sind {{product}} und {{idp}}.
 
-          Die beiden Produkte gehören zusammen wie Fundament und Haustür. {{product}} ist das offene Fundament für SaaS-Anwendungen auf Frappe. {{idp}} ist der Identitätsdienst, über den sich Menschen an diesen Anwendungen anmelden. AtonotA hält beide in einer Hand und sorgt dafür, dass sie miteinander sprechen, ohne einander zu verschlucken.
+          Die beiden Produkte gehören zusammen wie Fundament und Haustür. {{product}} ist das offene Fundament für SaaS-Anwendungen. {{idp}} ist der Identitätsdienst, über den sich Menschen an diesen Anwendungen anmelden. AtonotA hält beide in einer Hand und sorgt dafür, dass sie miteinander sprechen, ohne einander zu verschlucken.
 
           Mehr über die Holding erfahren Sie auf [atonota.com](https://atonota.com).
       thesis:
@@ -112,17 +112,17 @@ translations:
         text: "Mandanten, Berechtigungen, Panel und KI mit Freigabe: das Fundament, auf dem SaaS-Anwendungen entstehen."
       fam-idp:
         title: "{{idp}} öffnet die Tür"
-        text: "Der Identitätsdienst auf Basis von Keycloak meldet Menschen über OIDC an, sicher und austauschbar."
+        text: "Der Dienst für Identitäts- und Zugriffsverwaltung meldet Menschen über OIDC an, sicher und austauschbar."
       fam-loop:
         title: "Ein Kreislauf statt einer Abhängigkeit"
-        text: "{{product}} bezieht die Anmeldung von {{idp}}. Der Frappe-Teil von {{idp}} wiederum ist mit {{product}} gebaut. Jede Verbesserung auf der einen Seite kommt der anderen zugute, und trotzdem lässt sich der Anmeldedienst jederzeit austauschen."
+        text: "{{product}} bezieht die Anmeldung von {{idp}}. Die Anwendungsschicht von {{idp}} wiederum ist mit {{product}} gebaut. Jede Verbesserung auf der einen Seite kommt der anderen zugute, und trotzdem lässt sich der Anmeldedienst jederzeit austauschen."
       rounds:
         title: "Die Beteiligung in Zahlen"
         text: "Beide Finanzierungsrunden kamen vollständig von AtonotA. Weitere Investoren sind derzeit nicht beteiligt."
         caption: "Finanzierungsrunden von AtonotA"
         columns: ["Runde", "Datum", "Volumen", "Verwendung"]
         rows:
-          - ["Gründungsinvestition", "16. Februar 2026", "2,4 Mio. €", "Fundament, erste sechs Stellen, Infrastruktur bei Hetzner"]
+          - ["Gründungsinvestition", "16. Februar 2026", "2,4 Mio. €", "Fundament, erste sechs Stellen, Infrastruktur in Deutschland"]
           - ["Zweite Tranche", "15. Juni 2026", "3,6 Mio. €", "{{idp}} als eigenes Produkt, Markteintritt in Großbritannien, Sicherheitsprüfungen"]
       timeline:
         title: "Der Weg der Beteiligung"
@@ -193,7 +193,7 @@ translations:
         md: |
           AtonotA is a holding company with a simple conviction: good software is made where a team is allowed to stay with one thing for long enough. Rather than scattering small bets, AtonotA takes stakes in a handful of companies and walks beside them for years. Two of them are {{product}} and {{idp}}.
 
-          The two products belong together like a foundation and a front door. {{product}} is the open foundation for SaaS applications on Frappe. {{idp}} is the identity service through which people sign in to those applications. AtonotA owns both and makes sure they talk to each other without one swallowing the other.
+          The two products belong together like a foundation and a front door. {{product}} is the open foundation for SaaS applications. {{idp}} is the identity service through which people sign in to those applications. AtonotA owns both and makes sure they talk to each other without one swallowing the other.
 
           You can learn more about the holding at [atonota.com](https://atonota.com).
       thesis:
@@ -226,17 +226,17 @@ translations:
         text: "Tenants, permissions, panel and AI with approval: the groundwork on which SaaS applications are built."
       fam-idp:
         title: "{{idp}} opens the door"
-        text: "The Keycloak-based identity service signs people in securely over OIDC and can be swapped out."
+        text: "The identity and access management service signs people in securely over OIDC and can be swapped out."
       fam-loop:
         title: "A cycle, not a dependency"
-        text: "{{product}} takes its sign-in from {{idp}}. The Frappe part of {{idp}}, in turn, is built with {{product}}. Every improvement on one side benefits the other, and yet the sign-in service can be swapped out at any time."
+        text: "{{product}} takes its sign-in from {{idp}}. The application layer of {{idp}}, in turn, is built with {{product}}. Every improvement on one side benefits the other, and yet the sign-in service can be swapped out at any time."
       rounds:
         title: "The investment in figures"
         text: "Both funding rounds came entirely from AtonotA. No other investors are involved at present."
         caption: "AtonotA funding rounds"
         columns: ["Round", "Date", "Amount", "Use of funds"]
         rows:
-          - ["Founding investment", "16 February 2026", "€2.4m", "Foundation, first six roles, infrastructure at Hetzner"]
+          - ["Founding investment", "16 February 2026", "€2.4m", "Foundation, first six roles, infrastructure in Germany"]
           - ["Second tranche", "15 June 2026", "€3.6m", "{{idp}} as a product in its own right, UK market entry, security audits"]
       timeline:
         title: "How the investment unfolded"
@@ -307,7 +307,7 @@ translations:
         md: |
           AtonotA, yalın bir inançla çalışan bir holding. İyi yazılım, bir ekibin tek bir işin başında yeterince uzun kalabildiği yerde doğar. AtonotA bu yüzden pek çok küçük bahse girmek yerine az sayıda şirkete ortak olur ve onlara yıllarca eşlik eder. Bu şirketlerden ikisi {{product}} ve {{idp}}.
 
-          İki ürün, bir evin temeliyle kapısı gibi birbirini tamamlar. {{product}}, Frappe üzerinde kurulan SaaS uygulamaları için açık bir temeldir. {{idp}} ise insanların bu uygulamalara giriş yaptığı kimlik hizmetidir. AtonotA ikisini tek elde tutar ve birbirleriyle konuşmalarını, ama birbirlerini yutmamalarını sağlar.
+          İki ürün, bir evin temeliyle kapısı gibi birbirini tamamlar. {{product}}, SaaS uygulamaları için açık bir temeldir. {{idp}} ise insanların bu uygulamalara giriş yaptığı kimlik hizmetidir. AtonotA ikisini tek elde tutar ve birbirleriyle konuşmalarını, ama birbirlerini yutmamalarını sağlar.
 
           Holding hakkında daha fazlasını [atonota.com](https://atonota.com) adresinde bulabilirsiniz.
       thesis:
@@ -340,17 +340,17 @@ translations:
         text: "Kiracılar, yetkiler, panel ve insan onayıyla çalışan AI: SaaS uygulamalarının üzerinde yükseldiği temel."
       fam-idp:
         title: "{{idp}} kapıyı açar"
-        text: "Keycloak tabanlı kimlik hizmeti, insanların OIDC üzerinden güvenle giriş yapmasını sağlar. Hizmet gerektiğinde başkasıyla değiştirilebilir."
+        text: "Kimlik ve erişim yönetimi hizmeti, insanların OIDC üzerinden güvenle giriş yapmasını sağlar. Hizmet gerektiğinde başkasıyla değiştirilebilir."
       fam-loop:
         title: "Bağımlılık değil, bir döngü"
-        text: "{{product}} girişi {{idp}} üzerinden alır. {{idp}} ürününün Frappe tarafı da {{product}} ile kurulur. Bir taraftaki her iyileştirme ötekine de yarar. Yine de giriş hizmeti dilediğiniz an değiştirilebilir."
+        text: "{{product}} girişi {{idp}} üzerinden alır. {{idp}} ürününün uygulama katmanı da {{product}} ile kurulur. Bir taraftaki her iyileştirme ötekine de yarar. Yine de giriş hizmeti dilediğiniz an değiştirilebilir."
       rounds:
         title: "Rakamlarla ortaklık"
         text: "İki yatırım turunun tamamı AtonotA'dan geldi. Bugün başka bir yatırımcı ortak değil."
         caption: "AtonotA yatırım turları"
         columns: ["Tur", "Tarih", "Tutar", "Kullanım alanı"]
         rows:
-          - ["Kuruluş yatırımı", "16 Şubat 2026", "2,4 milyon €", "Temel, ilk altı kadro, Hetzner üzerindeki altyapı"]
+          - ["Kuruluş yatırımı", "16 Şubat 2026", "2,4 milyon €", "Temel, ilk altı kadro, Almanya'daki altyapı"]
           - ["İkinci dilim", "15 Haziran 2026", "3,6 milyon €", "{{idp}} ürününün bağımsızlaşması, Birleşik Krallık pazarına giriş, güvenlik denetimleri"]
       timeline:
         title: "Ortaklığın yolculuğu"

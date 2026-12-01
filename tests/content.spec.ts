@@ -12,16 +12,16 @@ const STATUS_LABELS: Record<string, string[]> = {
 
 test('home pages keep the real product facts', async ({ page }) => {
   for (const [path, words] of [
-    ['de', ['SaaS-SDK', 'Frappe', 'MIT', 'noch nicht live']],
-    ['en-gb', ['SaaS SDK', 'Frappe', 'MIT', 'not live yet']],
-    ['tr', ['SaaS SDK', 'Frappe', 'MIT', 'canlı değil']],
+    ['de', ['SaaS-SDK', 'Open-Source', 'MIT', 'noch nicht live']],
+    ['en-gb', ['SaaS SDK', 'open-source', 'MIT', 'not live yet']],
+    ['tr', ['SaaS SDK', 'açık kaynak', 'MIT', 'canlı değil']],
   ] as const) {
     await open(page, path);
     const text = await page.locator('main').innerText();
     for (const w of words) expect(text, `${path}: ${w}`).toContain(w);
     await expect(page.locator('figure.diagram').first()).toBeVisible();
     await expect(page.locator('figure.diagram').first()).toHaveAttribute('aria-label', new RegExp(site.productName));
-    for (const href of [site.githubOrgUrl, site.appSiteUrl, site.guidelineUrl]) {
+    for (const href of [site.githubOrgUrl, site.appSiteUrl]) {
       expect(await page.locator(`main a[href="${href}"]`).count(), `${path} links to ${href}`).toBeGreaterThan(0);
     }
   }

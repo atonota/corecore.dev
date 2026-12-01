@@ -2,7 +2,7 @@
 
 Bu liste `npm run demo:report` komutuyla üretilir. Listeyi elle düzenlemeyin.
 
-Listede 190 örnek içerik var. Her içerik `demo: true` işaretini taşır.
+Listede 192 örnek içerik var. Her içerik `demo: true` işaretini taşır.
 
 Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.
 
@@ -28,7 +28,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Im O-Ton: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - Junior Frontend-Entwickler (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
 - Mid-Level Full-Stack-Entwickler (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/fullstack-developer.yaml`
-- Senior Python-Backend-Entwickler (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Senior Python-Backend-Entwickler (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/senior-python-developer.yaml`
 - Mid-Level Site Reliability Engineer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
 - Mid-Level Technical Writer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
 - Arbeit, die man vorzeigen kann: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
@@ -74,7 +74,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Gesellschafterin und Investorin: bölüm `shareholders`. Dosya: `src/content/pages/governance.yaml`
 - Diese Teams planen schon mit {{product}}: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
 - {{product}} in Zahlen: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
-- Was es kostet: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
+- Vorläufige Preise: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
 - Stimme aus dem Pilotbetrieb: bölüm `highlight`. Dosya: `src/content/pages/home.yaml`
 - Was Pilotteams erzählen: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
 - Häufige Fragen: bölüm `faq`. Dosya: `src/content/pages/home.yaml`
@@ -127,20 +127,22 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Zertifikate und Prüfungen: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
 - Häufige Fragen zur Sicherheit: bölüm `security-faq`. Dosya: `src/content/pages/trust.yaml`
 - {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
-- Tarife: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- Vorläufige Preise: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
 - AtonotA investiert in {{product}} und {{idp}}: kaydın tamamı. Dosya: `src/content/resources/news-atonota-investment.yaml`
 - Musterkonferenz 2026: Mauern zwischen Mandanten: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
 - Entwurf: Erste Version veröffentlicht (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
 - {{app}} startet in die Pilotphase: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
 - Partnerprogramm startet mit drei Stufen: kaydın tamamı. Dosya: `src/content/resources/news-partner-programme.yaml`
 - Das Trust Center ist online: kaydın tamamı. Dosya: `src/content/resources/news-trust-centre.yaml`
-- Webinar: Wie Press Mandanten sicher trennt: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
+- Webinar: Wie die Instanzverwaltung Mandanten sicher trennt: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
 - Entwicklung von Fachanwendungen: kaydın tamamı. Dosya: `src/content/services/app-development.yaml`
 - Einführung und Migration: kaydın tamamı. Dosya: `src/content/services/implementation.yaml`
 - Betrieb und Wartung: kaydın tamamı. Dosya: `src/content/services/managed-operations.yaml`
 - Schulungen und Workshops: kaydın tamamı. Dosya: `src/content/services/training.yaml`
 - Personalwesen: kaydın tamamı. Dosya: `src/content/solutions/hr-software.yaml`
 - Handel und E-Commerce: kaydın tamamı. Dosya: `src/content/solutions/retail-ecommerce.yaml`
+- Wie andere Teams damit arbeiten: kaydın tamamı. Dosya: `src/data/photo-bands.yaml`
+- Gestalten Sie {{product}} mit uns: kaydın tamamı. Dosya: `src/data/photo-bands.yaml`
 
 ## İngilizce (en-GB)
 
@@ -162,7 +164,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - In her own words: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - Junior Frontend Developer: kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
 - Mid-level Full-stack Developer: kaydın tamamı. Dosya: `src/content/jobs/fullstack-developer.yaml`
-- Senior Python Backend Developer: kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Senior Python Backend Developer: kaydın tamamı. Dosya: `src/content/jobs/senior-python-developer.yaml`
 - Mid-level Site Reliability Engineer: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
 - Mid-level Technical Writer: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
 - Work you can show the world: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
@@ -208,7 +210,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Shareholder and investor: bölüm `shareholders`. Dosya: `src/content/pages/governance.yaml`
 - Teams already planning with {{product}}: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
 - {{product}} in numbers: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
-- What it costs: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
+- Provisional prices: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
 - A voice from the pilot: bölüm `highlight`. Dosya: `src/content/pages/home.yaml`
 - What pilot teams tell us: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
 - Frequently asked questions: bölüm `faq`. Dosya: `src/content/pages/home.yaml`
@@ -261,25 +263,27 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Certificates and audits: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
 - Frequently asked security questions: bölüm `security-faq`. Dosya: `src/content/pages/trust.yaml`
 - {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
-- Plans: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- Provisional prices: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
 - AtonotA invests in {{product}} and {{idp}}: kaydın tamamı. Dosya: `src/content/resources/news-atonota-investment.yaml`
 - Sample Conference 2026: walls between tenants: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
 - Draft: first release published (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
 - {{app}} enters its pilot phase: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
 - Partner programme launches with three tiers: kaydın tamamı. Dosya: `src/content/resources/news-partner-programme.yaml`
 - The trust centre is online: kaydın tamamı. Dosya: `src/content/resources/news-trust-centre.yaml`
-- Webinar: how Press keeps tenants safely apart: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
+- Webinar: how tenant management keeps tenants safely apart: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
 - Business application development: kaydın tamamı. Dosya: `src/content/services/app-development.yaml`
 - Implementation and migration: kaydın tamamı. Dosya: `src/content/services/implementation.yaml`
 - Managed operations: kaydın tamamı. Dosya: `src/content/services/managed-operations.yaml`
 - Training and workshops: kaydın tamamı. Dosya: `src/content/services/training.yaml`
 - Human resources: kaydın tamamı. Dosya: `src/content/solutions/hr-software.yaml`
 - Retail and e-commerce: kaydın tamamı. Dosya: `src/content/solutions/retail-ecommerce.yaml`
+- How other teams work with it: kaydın tamamı. Dosya: `src/data/photo-bands.yaml`
+- Build {{product}} with us: kaydın tamamı. Dosya: `src/data/photo-bands.yaml`
 
 ## Türkçe (tr-TR)
 
 - Şirket bilgileri (legal_company_name, registered_address, registration_number): site ayarı. Dosya: `src/site.config.mjs`
-- 40 müşteri, 40 ayrı veritabanı: kaydın tamamı. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- 40 müşteri, 40 ayrı veri tabanı: kaydın tamamı. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
 - Her şey nasıl başladı?: bölüm `challenge`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
 - Dönüm noktası: bölüm `approach`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
 - Neler değişti?: bölüm `results`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
@@ -296,7 +300,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Kendi sözleriyle: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - Junior Frontend Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
 - Mid-Level Full-stack Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/fullstack-developer.yaml`
-- Kıdemli Python Backend Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Kıdemli Python Backend Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/senior-python-developer.yaml`
 - Mid-Level Site Reliability Mühendisi: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
 - Mid-Level Teknik Yazar: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
 - Dünyaya gösterebileceğiniz bir iş: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
@@ -340,9 +344,9 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Kurullar ve görevleri: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
 - Politikalarımız: bölüm `policies`. Dosya: `src/content/pages/governance.yaml`
 - Ortak ve yatırımcı: bölüm `shareholders`. Dosya: `src/content/pages/governance.yaml`
-- Şimdiden {{product}} ile plan kuran ekipler: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
+- Şimdiden {{product}} ile plan yapan ekipler: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
 - Rakamlarla {{product}}: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
-- Ne kadar tutar?: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
+- Geçici fiyatlar: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
 - Pilot çalışmadan bir ses: bölüm `highlight`. Dosya: `src/content/pages/home.yaml`
 - Pilot ekipler anlatıyor: bölüm `quotes`. Dosya: `src/content/pages/home.yaml`
 - Sık sorulan sorular: bölüm `faq`. Dosya: `src/content/pages/home.yaml`
@@ -371,7 +375,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Sözümüz: bölüm `pledge`. Dosya: `src/content/pages/responsibility.yaml`
 - Yıllık rapor: bölüm `report`. Dosya: `src/content/pages/responsibility.yaml`
 - Hizmetler: kaydın tamamı. Dosya: `src/content/pages/services.yaml`
-- Her işte yanınızda gelenler: bölüm `included`. Dosya: `src/content/pages/services.yaml`
+- Her işte yanımızda getirdiklerimiz: bölüm `included`. Dosya: `src/content/pages/services.yaml`
 - Birlikte nasıl çalışırız?: bölüm `how`. Dosya: `src/content/pages/services.yaml`
 - Paketler ve fiyatlar: bölüm `packages`. Dosya: `src/content/pages/services.yaml`
 - Hizmetlerimizle ilgili sık sorulan sorular: bölüm `faq`. Dosya: `src/content/pages/services.yaml`
@@ -395,20 +399,22 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Sertifikalar ve denetimler: bölüm `certificates`. Dosya: `src/content/pages/trust.yaml`
 - Güvenlikle ilgili sık sorulan sorular: bölüm `security-faq`. Dosya: `src/content/pages/trust.yaml`
 - {{product}} Cloud: kaydın tamamı. Dosya: `src/content/products/cloud.yaml`
-- Planlar: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
+- Geçici fiyatlar: bölüm `plans`. Dosya: `src/content/products/cloud.yaml`
 - AtonotA, {{product}} ve {{idp}} ürünlerine yatırım yaptı: kaydın tamamı. Dosya: `src/content/resources/news-atonota-investment.yaml`
 - Örnek Konferans 2026: kiracılar arasındaki duvarlar: kaydın tamamı. Dosya: `src/content/resources/news-conference.yaml`
 - Taslak: ilk sürüm yayımlandı (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/resources/news-draft-release.yaml`
 - {{app}} pilot dönemine adım attı: kaydın tamamı. Dosya: `src/content/resources/news-hrms-pilot.yaml`
 - Ortaklık programı üç düzeyle yola çıktı: kaydın tamamı. Dosya: `src/content/resources/news-partner-programme.yaml`
 - Güven merkezi yayında: kaydın tamamı. Dosya: `src/content/resources/news-trust-centre.yaml`
-- Webinar: Press kiracıları nasıl güvenle ayırır?: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
+- Webinar: Kiracı yönetimi kiracıları nasıl güvenle ayırır?: kaydın tamamı. Dosya: `src/content/resources/webinar-tenants.yaml`
 - İş uygulaması geliştirme: kaydın tamamı. Dosya: `src/content/services/app-development.yaml`
 - Kurulum ve taşıma: kaydın tamamı. Dosya: `src/content/services/implementation.yaml`
 - İşletim ve bakım: kaydın tamamı. Dosya: `src/content/services/managed-operations.yaml`
 - Eğitimler ve çalıştaylar: kaydın tamamı. Dosya: `src/content/services/training.yaml`
 - İnsan kaynakları: kaydın tamamı. Dosya: `src/content/solutions/hr-software.yaml`
 - Perakende ve e-ticaret: kaydın tamamı. Dosya: `src/content/solutions/retail-ecommerce.yaml`
+- Başka ekipler bununla nasıl çalışıyor?: kaydın tamamı. Dosya: `src/data/photo-bands.yaml`
+- {{product}} ürününü bizimle geliştirin: kaydın tamamı. Dosya: `src/data/photo-bands.yaml`
 
 ## Fotoğraflar (bütün diller)
 
@@ -447,7 +453,7 @@ Fotoğraf sizinse `licence` satırına `Own photo` yazın. Sonra `demo: true` sa
 - `src/assets/images/solutions/solution-hr-software.jpg` (kimlik: `solution-hr-software`). Dosya: `src/data/images.yaml`
 - `src/assets/images/solutions/solution-retail-ecommerce.jpg` (kimlik: `solution-retail-ecommerce`). Dosya: `src/data/images.yaml`
 - `src/assets/images/solutions/solution-vertical-saas.jpg` (kimlik: `solution-vertical-saas`). Dosya: `src/data/images.yaml`
-- `src/assets/images/solutions/solution-multi-tenant-press.jpg` (kimlik: `solution-multi-tenant-press`). Dosya: `src/data/images.yaml`
+- `src/assets/images/solutions/solution-multi-tenant-hosting.jpg` (kimlik: `solution-multi-tenant-hosting`). Dosya: `src/data/images.yaml`
 - `src/assets/images/solutions/solution-oidc-sign-in.jpg` (kimlik: `solution-oidc-sign-in`). Dosya: `src/data/images.yaml`
 - `src/assets/images/stories/story-nordlicht.jpg` (kimlik: `story-nordlicht`). Dosya: `src/data/images.yaml`
 - `src/assets/images/stories/story-atlas-olcum.jpg` (kimlik: `story-atlas-olcum`). Dosya: `src/data/images.yaml`

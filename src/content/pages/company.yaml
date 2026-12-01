@@ -94,7 +94,7 @@ translations:
         text: "Verantwortet Strategie und Partnerschaften. Hat zuvor zehn Jahre lang B2B-Software aufgebaut und weiß, wo Fundamente nachgeben."
       team-cto:
         title: "Technischer Leiter"
-        text: "Verantwortet Architektur und Plattform. Kennt Frappe seit vielen Jahren bis in die unterste Schicht."
+        text: "Verantwortet Architektur und Plattform. Kennt ERP-Plattformen seit vielen Jahren bis in die unterste Schicht."
       team-product:
         title: "Leiter Produkt"
         text: "Hört Kundinnen und Kunden genau zu und übersetzt ihre Wünsche in Anforderungen und eine klare Reihenfolge."
@@ -126,7 +126,7 @@ translations:
         text: "Das Team beginnt, das gemeinsame Fundament zu legen."
       ms-identity:
         title: "Identitätsabgleich fertig"
-        text: "Ereignisse aus Keycloak werden mit Press und Frappe abgeglichen. Code und Tests sind fertig."
+        text: "Ereignisse aus der Identitätsverwaltung werden mit der Mandantenverwaltung und den Anwendungen abgeglichen. Code und Tests sind fertig."
       ms-ai:
         title: "Anbindung der KI-Anbieter fertig"
         text: "Ein KI-Anbieter lässt sich über ein Formular anbinden. Sein Schlüssel wird verschlüsselt gespeichert."
@@ -189,7 +189,7 @@ translations:
         text: "Leads strategy and partnerships. Spent ten years building B2B software and knows where foundations give way."
       team-cto:
         title: "Chief Technology Officer"
-        text: "Leads architecture and the platform. Has known Frappe for many years, down to the lowest layer."
+        text: "Leads architecture and the platform. Has known ERP platforms for many years, down to the lowest layer."
       team-product:
         title: "Head of Product"
         text: "Listens closely to customers and turns their wishes into requirements and clear priorities."
@@ -221,7 +221,7 @@ translations:
         text: "The team begins to lay the shared foundation."
       ms-identity:
         title: "Identity sync complete"
-        text: "Keycloak events are synchronised with Press and Frappe. Code and tests are done."
+        text: "Identity management events are synchronised with tenant management and the applications. Code and tests are done."
       ms-ai:
         title: "AI provider connection complete"
         text: "An AI provider can be connected through a form. Its key is stored encrypted."
@@ -284,7 +284,7 @@ translations:
         text: "Stratejiyi ve iş ortaklıklarını yönetir. Daha önce on yıl boyunca B2B yazılımlar geliştirdi ve temellerin nereden çatladığını iyi bilir."
       team-cto:
         title: "Teknoloji Direktörü"
-        text: "Mimariyi ve platformu yönetir. Frappe'yi uzun yıllardır, en alt katmanına kadar tanır."
+        text: "Mimariyi ve platformu yönetir. ERP platformlarını uzun yıllardır, en alt katmanına kadar tanır."
       team-product:
         title: "Ürün Direktörü"
         text: "Müşterileri dikkatle dinler, isteklerini gereksinimlere ve net bir iş sırasına dönüştürür."
@@ -316,7 +316,7 @@ translations:
         text: "Ekip, ortak temeli atmaya başladı."
       ms-identity:
         title: "Kimlik eşitleme tamamlandı"
-        text: "Keycloak olayları artık Press ve Frappe ile eşitleniyor. Kod ve testler hazır."
+        text: "Kimlik yönetimi olayları artık kiracı yönetimi ve uygulamalarla eşitleniyor. Kod ve testler hazır."
       ms-ai:
         title: "AI sağlayıcı bağlantısı tamamlandı"
         text: "Bir AI sağlayıcısı artık bir form üzerinden bağlanabiliyor. Sağlayıcının anahtarı şifrelenerek saklanıyor."

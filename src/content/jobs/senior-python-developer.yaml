@@ -1,10 +1,9 @@
-id: senior-frappe-developer
+id: senior-python-developer
 type: job
 owner: site-team
 order: 1
 demo: true
 level: senior
-old_slugs: { de-DE: senior-frappe-entwickler, en-GB: senior-frappe-developer, tr-TR: kidemli-frappe-gelistirici }
 translations:
   de-DE:
     status: published
@@ -16,13 +15,13 @@ translations:
     body: |
       ## Ihre Aufgaben
 
-      - Sie entwickeln platform_core, das Identität, Berechtigungen und Menüdaten auf jede Site bringt, und Fachanwendungen wie {{app}}.
+      - Sie entwickeln den Plattform-Kern, der Identität, Berechtigungen und Menüdaten auf jede Site bringt, und Fachanwendungen wie {{app}}.
       - Sie schreiben zuerst den Test, sehen ihn scheitern und schreiben dann den Code, der ihn bestehen lässt.
       - Sie prüfen Pull Requests aus dem Team und der Community, gründlich und freundlich zugleich.
 
       ## Ihr Profil
 
-      - Mehrere Jahre Erfahrung in der Backend-Entwicklung mit Python. Erfahrung mit Frappe ist ein großes Plus.
+      - Mehrere Jahre Erfahrung in der Backend-Entwicklung mit Python. Erfahrung mit ERP-Systemen und mandantenfähigen SaaS-Anwendungen ist ein großes Plus.
       - Erfahrung mit Berechtigungen, Datenmodellen und APIs, auch dort, wo es unbequem wird.
       - Sie arbeiten gern öffentlich und dokumentieren so, dass Ihre Entscheidungen auch ohne Sie verständlich bleiben.
 
@@ -40,13 +39,13 @@ translations:
     body: |
       ## Your tasks
 
-      - You develop platform_core, which carries identity, permissions and menu data to every site, as well as business applications such as {{app}}.
+      - You develop the platform core, which carries identity, permissions and menu data to every site, as well as business applications such as {{app}}.
       - You write the test first, watch it fail and then write the code that makes it pass.
       - You review pull requests from the team and the community, both thoroughly and kindly.
 
       ## Your profile
 
-      - Several years of back-end development in Python. Experience with Frappe is a strong plus.
+      - Several years of back-end development in Python. Experience with ERP systems and multi-tenant SaaS is a strong plus.
       - Experience with permissions, data models and APIs, including the places where they get awkward.
       - You enjoy working in the open and document your decisions so that they make sense without you in the room.
 
@@ -64,13 +63,13 @@ translations:
     body: |
       ## Görevleriniz
 
-      - Kimliği, yetkileri ve menü verilerini her siteye taşıyan platform_core üzerinde ve {{app}} gibi iş uygulamalarında geliştirme yaparsınız.
+      - Kimliği, yetkileri ve menü verilerini her siteye taşıyan platform çekirdeği üzerinde ve {{app}} gibi iş uygulamalarında geliştirme yaparsınız.
       - Önce testi yazar, onun başarısız olduğunu görür, sonra testi geçirecek kodu yazarsınız.
       - Ekipten ve topluluktan gelen değişiklik önerilerini (PR) hem titizlikle hem de güler yüzle incelersiniz.
 
       ## Aradığımız kişi
 
-      - Python ile birkaç yıllık backend geliştirme deneyimi. Frappe deneyimi büyük bir artı.
+      - Python ile birkaç yıllık backend geliştirme deneyimi. ERP sistemleri ve çok kiracılı SaaS deneyimi büyük bir artı.
       - Yetkiler, veri modelleri ve API'ler konusunda deneyim. İşin zorlaştığı köşeler de buna dâhil.
       - Herkesin gözü önünde çalışmayı seversiniz. Kararlarınızı, siz odada olmasanız da anlaşılacak biçimde belgelersiniz.
 

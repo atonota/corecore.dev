@@ -10,13 +10,13 @@ translations:
     status: published
     slug: junior-frontend-entwickler-react-typescript
     title: "Junior Frontend-Entwickler (m/w/d)"
-    summary: "Sie geben dem Headless Panel sein Gesicht, mit React, TypeScript und der Ant-Design-Familie, und eine erfahrene Kollegin begleitet Sie dabei vom ersten Tag an. Ein typischer Morgen beginnt mit einer DocType-Definition und endet mit einem Formular, das auf Deutsch, Englisch und Türkisch gleich gut sitzt."
+    summary: "Sie geben dem Headless Panel sein Gesicht, mit React, TypeScript und unserem Designsystem, und eine erfahrene Kollegin begleitet Sie dabei vom ersten Tag an. Ein typischer Morgen beginnt mit einer Datenmodell-Definition und endet mit einem Formular, das auf Deutsch, Englisch und Türkisch gleich gut sitzt."
     location: "Istanbul oder remote"
     employment: "Vollzeit, unbefristet"
     body: |
       ## Ihre Aufgaben
 
-      - Sie bauen Listen, Formulare und Berichte, die das Panel aus Metadaten erzeugt, also aus den DocType-Definitionen des Backends.
+      - Sie bauen Listen, Formulare und Berichte, die das Panel aus Metadaten erzeugt, also aus den Datenmodell-Definitionen des Backends.
       - Sie sorgen dafür, dass jede Ansicht WCAG 2.2 AA erfüllt, ob mit Tastatur, mit Screenreader oder auf einem schmalen Telefon.
       - Sie testen Oberflächen automatisiert in mehreren Browsern und bei verschiedenen Bildschirmgrößen, bevor Kundinnen und Kunden sie zu Gesicht bekommen.
 
@@ -35,13 +35,13 @@ translations:
     status: published
     slug: junior-frontend-developer-react-typescript
     title: "Junior Frontend Developer"
-    summary: "You give the headless panel its face, using React, TypeScript and the Ant Design family, with an experienced colleague at your side from day one. A typical morning starts with a DocType definition and ends with a form that works equally well in German, English and Turkish."
+    summary: "You give the headless panel its face, using React, TypeScript and our design system, with an experienced colleague at your side from day one. A typical morning starts with a data model definition and ends with a form that works equally well in German, English and Turkish."
     location: "Istanbul or remote"
     employment: "Full-time, permanent"
     body: |
       ## Your tasks
 
-      - You build the lists, forms and reports that the panel generates from metadata, in other words from the back end's DocType definitions.
+      - You build the lists, forms and reports that the panel generates from metadata, in other words from the back end's data model definitions.
       - You make sure every view meets WCAG 2.2 AA, whether it is used with a keyboard, a screen reader or on a narrow phone.
       - You test interfaces automatically across several browsers and screen sizes before any customer sets eyes on them.
 
@@ -60,13 +60,13 @@ translations:
     status: published
     slug: junior-frontend-gelistirici-react-typescript
     title: "Junior Frontend Geliştirici"
-    summary: "Headless panelin yüzünü React, TypeScript ve Ant Design ailesiyle siz çizersiniz. İlk günden itibaren deneyimli bir çalışma arkadaşınız yanınızdadır. Tipik bir sabah bir DocType tanımıyla başlar ve Almancada, İngilizcede ve Türkçede aynı rahatlıkla yerine oturan bir formla biter."
+    summary: "Headless panelin yüzünü React, TypeScript ve tasarım sistemimizle siz çizersiniz. İlk günden itibaren deneyimli bir çalışma arkadaşınız yanınızdadır. Tipik bir sabah bir veri modeli tanımıyla başlar ve Almancada, İngilizcede ve Türkçede aynı rahatlıkla yerine oturan bir formla biter."
     location: "İstanbul veya uzaktan"
     employment: "Tam zamanlı, belirsiz süreli"
     body: |
       ## Görevleriniz
 
-      - Panelin meta veriden, yani arka ucun DocType tanımlarından ürettiği listeleri, formları ve raporları siz kurarsınız.
+      - Panelin meta veriden, yani arka ucun veri modeli tanımlarından ürettiği listeleri, formları ve raporları siz kurarsınız.
       - Her görünümün WCAG 2.2 AA düzeyini karşılamasını sağlarsınız. Kullanıcı arayüze klavyeyle, ekran okuyucuyla ya da dar bir telefon ekranından ulaşsa da sonuç değişmez.
       - Arayüzleri, hiçbir müşteri görmeden önce farklı tarayıcılarda ve ekran boyutlarında otomatik olarak sınarsınız.
 

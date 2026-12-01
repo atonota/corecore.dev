@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${en.summary}`,
     '',
-    `This site is published in German (the source language), British English and Turkish. Product facts carry a status (available, in development, planned). Customer stories, people, prices and news on this site are sample content. The technical documentation centre is ${site.guidelineUrl} (Turkish). The source code is MIT-licensed. The texts and photographs of this website may be read and quoted by search and answer engines, but they are not licensed for AI model training (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
+    `This site is published in German (the source language), British English and Turkish. Product facts carry a status (available, in development, planned). Customer stories, people, prices and news on this site are sample content. The technical documentation is available on request. The source code is MIT-licensed. The texts and photographs of this website may be read and quoted by search and answer engines, but they are not licensed for AI model training (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
     '',
   ];
   for (const { code, name } of LOCALES) {

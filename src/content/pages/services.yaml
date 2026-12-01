@@ -87,7 +87,7 @@ translations:
         rows:
           - ["Architektur-Workshop", "Zwei Tage mit Ihrem Team, vor Ort oder online", "Zielbild, Datenmodell und Fahrplan als Dokument", "4.800 €"]
           - ["Einführungspaket", "Einrichtung, Mandanten, Anmeldung und Datenübernahme", "Eine laufende Umgebung mit Ihren Stammdaten", "ab 18.500 €"]
-          - ["Fachanwendung", "Entwicklung einer Frappe-App auf {{product}}", "Getestete Anwendung mit Dokumentation", "nach Angebot"]
+          - ["Fachanwendung", "Entwicklung einer App auf {{product}}", "Getestete Anwendung mit Dokumentation", "nach Angebot"]
           - ["Betrieb", "Updates, Überwachung, Sicherungen und Störungsdienst", "Zusagen zu Reaktionszeiten im Vertrag", "ab 1.450 € pro Monat"]
           - ["Schulung", "Ein Tag für bis zu zwölf Personen", "Übungen am eigenen System und Unterlagen", "2.200 €"]
       faq:
@@ -161,7 +161,7 @@ translations:
         rows:
           - ["Architecture workshop", "Two days with your team, on site or online", "Target architecture, data model and roadmap as a document", "€4,800"]
           - ["Roll-out package", "Set-up, tenants, sign-in and data migration", "A running environment with your master data", "from €18,500"]
-          - ["Business application", "Development of a Frappe app on {{product}}", "A tested application with documentation", "on quotation"]
+          - ["Business application", "Development of an app on {{product}}", "A tested application with documentation", "on quotation"]
           - ["Operations", "Updates, monitoring, backups and incident response", "Contractually agreed response times", "from €1,450 a month"]
           - ["Training", "One day for up to twelve people", "Exercises on your own system, plus course notes", "€2,200"]
       faq:
@@ -235,7 +235,7 @@ translations:
         rows:
           - ["Mimari çalıştayı", "Ekibinizle iki gün, yerinde ya da çevrim içi", "Hedef durum tasarımı, veri modeli ve yol haritası belgesi", "4.800 €"]
           - ["Kurulum paketi", "Kurulum, kiracılar, giriş ve veri aktarımı", "Ana verilerinizle çalışan bir ortam", "18.500 € ve üzeri"]
-          - ["İş uygulaması", "{{product}} üzerinde bir Frappe uygulaması geliştirme", "Belgeleriyle birlikte sınanmış bir uygulama", "teklifle"]
+          - ["İş uygulaması", "{{product}} üzerinde bir iş uygulaması geliştirme", "Belgeleriyle birlikte sınanmış bir uygulama", "teklifle"]
           - ["İşletim", "Güncelleme, izleme, yedekleme ve arıza müdahalesi", "Sözleşmede yazılı yanıt süreleri", "aylık 1.450 € ve üzeri"]
           - ["Eğitim", "En fazla on iki kişi için bir gün", "Kendi sisteminizde alıştırmalar ve ders notları", "2.200 €"]
       faq:

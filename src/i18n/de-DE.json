@@ -30,7 +30,7 @@
     "company": "Unternehmen",
     "trust": "Vertrauen & Verantwortung",
     "cookieSettings": "Cookie-Einstellungen",
-    "summary": "{product} ist ein Open-Source-SaaS-SDK auf Basis von Frappe. Das Produkt ist in Entwicklung und noch nicht live.",
+    "summary": "{product} ist ein Open-Source-SaaS-SDK auf Basis eines bewährten Anwendungs-Frameworks. Das Produkt ist in Entwicklung und noch nicht live.",
     "licence": "Der Code von {product} steht unter der MIT-Lizenz.",
     "noTracking": "Diese Website setzt keine Cookies und keine Analysewerkzeuge ein.",
     "checked": "Die Angaben wurden am {date} mit den Projektunterlagen abgeglichen.",
@@ -46,7 +46,7 @@
     "progressText": "Für einen Teil der Arbeit gibt es Code. Die Entwicklung läuft.",
     "plannedText": "Die Arbeit ist in den Projektunterlagen beschrieben. Nachgewiesenen Code gibt es noch nicht.",
     "legendTitle": "Was bedeuten die Statusangaben?",
-    "source": "Die Statusangaben stammen aus der Anforderungsliste der Richtlinien-Website."
+    "source": "Die Statusangaben stammen aus unserer internen Anforderungsliste."
   },
   "notice": {
     "notLiveTitle": "In Entwicklung, noch nicht live",
@@ -116,11 +116,7 @@
       "guide": "Leitfäden",
       "report": "Berichte",
       "event": "Veranstaltungen"
-    },
-    "docsTitle": "Technische Dokumentation",
-    "docsText": "Anforderungen, Entscheidungen und Themenbereiche stehen auf der Richtlinien-Website. Sie ist das technische Dokumentationszentrum des Projekts.",
-    "docsLanguage": "Die Richtlinien-Website ist derzeit nur auf Türkisch verfügbar.",
-    "docsOpen": "Richtlinien-Website öffnen"
+    }
   },
   "contact": {
     "intentsTitle": "Worum geht es?",
@@ -154,9 +150,9 @@
     "repoMissing": "{repo}: Das Repository ist noch nicht angelegt."
   },
   "repo": {
-    "backend": "Backend. Frappe-Apps und platform_core.",
-    "panel": "Headless Panel. Oberfläche mit React und Ant Design.",
-    "identity": "{idp}, das Identitätsprodukt auf Basis von Keycloak.",
+    "backend": "Backend. Anwendungen und die Plattform-Kern-App.",
+    "panel": "Headless Panel. Oberfläche mit React und einem Designsystem.",
+    "identity": "{idp}, unser Produkt für Identitäts- und Zugriffsverwaltung.",
     "dev-site": "Diese Website.",
     "app-site": "Die Website für Kundinnen und Kunden.",
     "notOpened": "Das Repository ist noch nicht angelegt.",
@@ -220,31 +216,31 @@
   },
   "arch": {
     "title": "Architektur von {product}, von oben nach unten",
-    "desc": "Die Nutzerin oder der Nutzer kommt über den Browser. Die Anmeldung läuft über {idp} mit OIDC. Das Headless Panel und der KI-Assistent sprechen nur über die API mit den Mandanten-Sites. Jeder Mandant hat eine eigene Frappe-Site und eine eigene Datenbank. Press verwaltet Sites, Tarife und Rechnungen. Alles läuft auf Servern bei Hetzner.",
+    "desc": "Die Nutzerin oder der Nutzer kommt über den Browser. Die Anmeldung läuft über {idp} mit OIDC. Das Headless Panel und der KI-Assistent sprechen nur über die API mit den Mandanten-Sites. Jeder Mandant hat eine eigene Instanz und eine eigene Datenbank. Die Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen. Alles läuft in Rechenzentren in Deutschland (EU).",
     "user": "Nutzende im Browser",
     "signIn": "Anmeldung: {idp}",
     "oidc": "über den Standard OIDC",
     "panel": "Headless Panel",
-    "panelTech": "React und Ant Design",
+    "panelTech": "React und Designsystem",
     "ai": "KI-Assistent",
     "aiNote": "Jede Aktion braucht eine Freigabe",
     "api": "Nur API",
     "tenants": "Mandanten-Sites",
     "tenantsDb": "Eigene Datenbank je Mandant",
-    "tenantsStack": "Frappe 16 und ERPNext 16",
-    "tenantsCore": "platform_core auf jeder Site",
-    "press": "Press",
-    "pressNote": "Sites, Tarife, Rechnungen",
-    "hosting": "Server bei Hetzner",
+    "tenantsStack": "Anwendungsschicht mit ERP",
+    "tenantsCore": "Plattform-Kern auf jeder Instanz",
+    "sites": "Mandanten- und Instanzverwaltung",
+    "sitesNote": "Instanzen, Tarife, Rechnungen",
+    "hosting": "Rechenzentren in Deutschland (EU)",
     "envs": "alpha, beta, rc, production",
     "caption": "Die Zeichnung zeigt die Schichten von oben nach unten. Der Text daneben enthält dieselben Angaben."
   },
   "dep": {
     "title": "Gegenseitige Abhängigkeit von {product} und {idp}",
-    "desc": "{idp} stellt die Anmeldung für {product} bereit. {product} wird genutzt, um den Frappe-Teil von {idp} zu bauen.",
+    "desc": "{idp} stellt die Anmeldung für {product} bereit. {product} wird genutzt, um die Anwendungsschicht von {idp} zu bauen.",
     "productNote": "SaaS-SDK",
-    "idpNote": "Identitätsprodukt, Keycloak",
-    "builds": "{product} baut den Frappe-Teil von {idp}.",
+    "idpNote": "Identitäts- und Zugriffsverwaltung",
+    "builds": "{product} baut die Anwendungsschicht von {idp}.",
     "gives": "{idp} liefert die Anmeldung für {product}.",
     "caption": "Die Pfeile zeigen, was ein Produkt dem anderen liefert."
   },
