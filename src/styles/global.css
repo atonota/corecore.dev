@@ -1167,12 +1167,16 @@ a.card:active {
 
 .person {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-3);
 }
 
+/* Name and role sit beside the portrait; when a large text size leaves less than about ten
+   characters of room (German job titles are long), they move below the portrait. */
 .person > span:last-child {
   display: grid;
+  flex: 1 1 10rem;
 }
 
 .avatar {
