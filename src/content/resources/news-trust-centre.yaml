@@ -21,7 +21,7 @@ translations:
     status: published
     slug: trust-centre-online
     title: "The trust centre is online"
-    summary: "Anyone looking for answers on security and data protection now finds them in one place: principles, reporting paths and documents."
+    summary: "Anyone looking for answers on security and data protection now finds them in one place: principles, reporting channels and documents."
     body: |
       Until now, the answers on security and data protection lay behind several doors. From today, one is enough: the trust centre brings all the information together in one place, from the data processing agreement to the list of sub-processors.
 
@@ -30,7 +30,7 @@ translations:
     status: published
     slug: guven-merkezi-yayinda
     title: "Güven merkezi yayında"
-    summary: "Güvenlik ve kişisel verilerin korunması üzerine yanıt arayanlar artık hepsini tek bir yerde buluyor: ilkeler, bildirim yolları ve belgeler."
+    summary: "Güvenlik ve kişisel verilerin korunması üzerine yanıt arayanlar artık aradıkları her şeyi tek bir yerde buluyor: ilkeler, bildirim yolları ve belgeler."
     body: |
       Güvenlik ve kişisel verilerle ilgili soruların yanıtları şimdiye kadar birkaç ayrı kapının ardındaydı. Bugünden itibaren tek bir kapı yetiyor: güven merkezi, veri işleme sözleşmesinden alt veri işleyenler listesine kadar bütün bilgiyi tek bir yerde topluyor.
 

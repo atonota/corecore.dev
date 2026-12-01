@@ -44,7 +44,7 @@ images:
     alt:
       de-DE: "Ein Mann erklärt einem kleinen Team am Flipchart einen Plan, hinter ihm eine Kreidetafel voller Skizzen."
       en-GB: "A man walks a small team through a plan at a flip chart, a chalkboard full of sketches behind him."
-      tr-TR: "Bir adam küçük bir ekibe kâğıt tahtada bir plan anlatıyor."
+      tr-TR: "Bir adam küçük bir ekibe sunum tahtasındaki kâğıtta bir plan anlatıyor."
   - id: head-solutions
     file: scenes/head-solutions.jpg
     demo: true
@@ -159,7 +159,7 @@ images:
     licence: Unsplash License
     downloaded: 2026-12-01
     alt:
-      de-DE: "Zwei Paar Hände setzen gemeinsam einen jungen Setzling in dunkle Erde."
+      de-DE: "Zwei Paar Hände setzen gemeinsam einen Setzling in dunkle Erde."
       en-GB: "Two pairs of hands plant a young seedling in dark soil together."
       tr-TR: "İki kişi birlikte kara toprağa genç bir fidan dikiyor."
   - id: head-governance
@@ -200,7 +200,7 @@ images:
     alt:
       de-DE: "Eine Frau mit dunklen Locken lächelt freundlich und stützt den Kopf in die Hand."
       en-GB: "A woman with dark curls smiles warmly, her head resting on her hand."
-      tr-TR: "Koyu saçlı bir kadın sıcak bir şekilde gülümsüyor."
+      tr-TR: "Koyu saçlı bir kadın içtenlikle gülümsüyor."
   - id: head-contact
     file: scenes/head-contact.jpg
     demo: true
@@ -303,7 +303,7 @@ images:
     downloaded: 2026-12-01
     alt:
       de-DE: "Ein Mann sitzt spätabends im Schein einer Schreibtischlampe vor zwei Bildschirmen."
-      en-GB: "A man sits late in the evening before two screens, lit by a desk lamp."
+      en-GB: "A man sits in front of two screens late in the evening, lit by a desk lamp."
       tr-TR: "Bir adam gece geç saatte iki ekranın başında oturuyor. Masada bir lamba yanıyor."
   - id: service-training
     file: services/service-training.jpg
@@ -329,7 +329,7 @@ images:
     downloaded: 2026-12-01
     alt:
       de-DE: "Eine Personalerin mit Brille führt ein Gespräch und macht sich dabei Notizen."
-      en-GB: "An HR manager in glasses holds an interview and takes notes."
+      en-GB: "An HR manager in glasses conducts an interview and takes notes."
       tr-TR: "Gözlüklü bir insan kaynakları uzmanı bir görüşme yapıyor ve not alıyor."
   - id: solution-retail-ecommerce
     file: solutions/solution-retail-ecommerce.jpg
@@ -368,7 +368,7 @@ images:
     downloaded: 2026-12-01
     alt:
       de-DE: "Eine ockerfarbene Hausfassade mit vielen gleichen Fenstern und Balkonen voller Pflanzen."
-      en-GB: "An ochre apartment facade with rows of identical windows and balconies full of plants."
+      en-GB: "An ochre block of flats with rows of identical windows and balconies full of plants."
       tr-TR: "Hardal renkli bir apartman görünüyor. Apartmanda birbirine benzeyen pencereler ve çiçekli balkonlar var."
   - id: solution-oidc-sign-in
     file: solutions/solution-oidc-sign-in.jpg
@@ -472,7 +472,7 @@ images:
     downloaded: 2026-12-01
     alt:
       de-DE: "Ein Mikrofon steht vor einem unscharfen, gut gefüllten Veranstaltungssaal."
-      en-GB: "A microphone stands in front of a blurred, well-filled event hall."
+      en-GB: "A microphone stands in front of a blurred, full event hall."
       tr-TR: "Bir mikrofon kalabalık bir salonun önünde duruyor. Salon bulanık görünüyor."
   - id: news-hrms-pilot
     file: news/news-hrms-pilot.jpg
@@ -486,7 +486,7 @@ images:
     alt:
       de-DE: "Eine Frau und ein Mann klatschen sich an einem Schreibtisch voller Unterlagen ab."
       en-GB: "A woman and a man high-five across a desk covered in papers."
-      tr-TR: "Bir kadın ve bir erkek masada çak yapıyor. Masada kâğıtlar ve bir dizüstü bilgisayar var."
+      tr-TR: "Bir kadın ve bir erkek masada beşlik çakıyor. Masada kâğıtlar ve bir dizüstü bilgisayar var."
   - id: news-partner-programme
     file: news/news-partner-programme.jpg
     demo: true
@@ -538,7 +538,7 @@ images:
     alt:
       de-DE: "Geschwungene Betongeschosse liegen in klaren Schichten übereinander."
       en-GB: "Curved concrete floors stacked in clean layers, one above the other."
-      tr-TR: "Kavisli beton katlar düzenli katmanlar halinde üst üste duruyor."
+      tr-TR: "Kavisli beton katlar düzenli katmanlar hâlinde üst üste duruyor."
   - id: guide-tenant-model
     file: guides/guide-tenant-model.jpg
     demo: true
@@ -694,7 +694,7 @@ images:
     alt:
       de-DE: "Porträt einer Frau in Weste und Blazer, die nachdenklich aus dem Fenster blickt."
       en-GB: "Portrait of a woman in a waistcoat and blazer looking thoughtfully out of a window."
-      tr-TR: "Yelek ve ceket giymiş bir kadın düşünceli bir şekilde pencereden bakıyor."
+      tr-TR: "Yelek ve ceket giymiş bir kadın düşünceli düşünceli pencereden bakıyor."
   - id: portrait-selin-aydin
     file: people/portrait-selin-aydin.jpg
     demo: true

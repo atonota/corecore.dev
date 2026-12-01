@@ -35,7 +35,7 @@ translations:
         columns: [Provider, Purpose, Data location]
         rows:
           - [Hetzner Online GmbH, Hosting of the platform and the tenant databases, Germany and Finland]
-          - [Brightmail Relay Ltd. (Demo), Sending system e-mails, Ireland]
+          - [Brightmail Relay Ltd. (Demo), Sending system emails, Ireland]
           - [Nordwatch Monitoring GmbH (Demo), Availability monitoring, Germany]
           - [Kalkan Destek A.Ş. (Demo), Support in Turkish, Turkey]
       changes:

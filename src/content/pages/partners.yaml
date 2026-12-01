@@ -137,7 +137,7 @@ translations:
   en-GB:
     status: published
     title: "Become a partner and build with us"
-    summary: "Whether you sell {{product}}, roll it out for customers or connect your own product: software grows through the people who carry it further. Three partner tiers set out exactly what you can expect."
+    summary: "Whether you sell {{product}}, roll it out for customers or connect your own product, software grows through the people who carry it further. Three partner tiers set out exactly what you can expect."
     texts:
       tiers:
         button: "Ask about a partnership"
@@ -232,11 +232,11 @@ translations:
         title: "Registered"
       tier-silver:
         text: "İlk müşteri projeleri yola çıkmış ortaklar için."
-        features: [ "Registered düzeyindeki her şey", "Yüzde 15 ortak indirimi", "Müşterilere birlikte tanıtım", "Size ayrılmış bir ilgili kişi" ]
+        features: [ "Registered düzeyindeki her şey", "%15 ortak indirimi", "Müşterilere birlikte tanıtım", "Size ayrılmış bir irtibat kişisi" ]
         title: "Silver"
       tier-gold:
         text: "{{product}} için kendi ekibini kurmuş ortaklar için."
-        features: [ "Silver düzeyindeki her şey", "Yüzde 25 ortak indirimi", "Ortak pazarlama kampanyaları", "Yeni özelliklere erken erişim" ]
+        features: [ "Silver düzeyindeki her şey", "%25 ortak indirimi", "Ortak pazarlama kampanyaları", "Yeni özelliklere erken erişim" ]
         title: "Gold"
       types:
         title: "Birlikte çalışmanın üç yolu"
@@ -279,13 +279,13 @@ translations:
       m-guided:
         title: "Eğitmenli kurslar"
       m-onsite:
-        title: "Yerinde atölyeler"
+        title: "Yerinde çalıştaylar"
       m-discount:
         title: "Ortak indirimi"
       m-15:
-        title: "Yüzde 15"
+        title: "%15"
       m-25:
-        title: "Yüzde 25"
+        title: "%25"
       m-demos:
         title: "Müşterilere birlikte tanıtım"
       m-contact:

@@ -100,10 +100,12 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
             <ul class="icon-list" role="list">
               {s.items.map((item: any) => (
                 <li class="icon-item">
-                  <span class="icon-badge"><Icon name={item.icon ?? 'check'} /></span>
-                  <div>
-                    <h3>{text(item.id).title}</h3>
-                    {text(item.id).text && <p>{text(item.id).text}</p>}
+                  <div class="icon-item-row">
+                    <span class="icon-badge"><Icon name={item.icon ?? 'check'} /></span>
+                    <div class="icon-item-body">
+                      <h3>{text(item.id).title}</h3>
+                      {text(item.id).text && <p>{text(item.id).text}</p>}
+                    </div>
                   </div>
                 </li>
               ))}

@@ -24,7 +24,7 @@ translations:
 
       ## Was schon verfügbar ist
 
-      - Einmal anmelden und abmelden über Keycloak.
+      - Einmal anmelden, einmal abmelden über Keycloak.
       - Eine dauerhafte Kennung je Person, die auch eine neue E-Mail-Adresse übersteht.
       - Berechtigungen je Datensatz und Feld, entschieden auf dem Server.
 
@@ -51,22 +51,22 @@ translations:
 
       ## What is already available
 
-      - Single sign-in and sign-out through Keycloak.
-      - A permanent identifier for each person, one that survives a new e-mail address.
+      - Single sign-on and sign-out through Keycloak.
+      - A permanent identifier for each person, one that survives a new email address.
       - Record and field permissions, decided on the server.
 
       Available here means that the code and tests are done. Nothing is live yet.
 
       ## Mutual dependency
 
-      The dependency runs both ways, and it is intended. In operation, {{product}} takes its sign-in from {{idp}}. In development, the Frappe part of {{idp}} is built with {{product}}.
+      The dependency runs both ways, and it is deliberate. In operation, {{product}} takes its sign-in from {{idp}}. In development, the Frappe part of {{idp}} is built with {{product}}.
 
       {{idp}} sits in phase P7 of the roadmap. That phase starts when P1 and P2 are finished.
   tr-TR:
     status: published
     slug: oidc-ile-giris
     title: "OIDC ve {{idp}} ile giriş"
-    summary: "Giriş yapan içeri girmek ister, {{product}} ise kapıyı çalanın kim olduğunu bilmek. Bu yanıtın nereden geldiğini ve {{product}} ile {{idp}} ürünlerinin neden birbirine ihtiyaç duyduğunu burada bulacaksınız."
+    summary: "Giriş yapan içeri girmek ister, {{product}} ise kapıyı çalanın kim olduğunu bilmek. Bu sorunun yanıtının nereden geldiğini ve {{product}} ile {{idp}} ürünlerinin neden birbirine ihtiyaç duyduğunu burada bulacaksınız."
     body: |
       ## Tek cümlede OIDC
 

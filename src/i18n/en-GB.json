@@ -80,7 +80,7 @@
     "updated": "Updated:"
   },
   "product": {
-    "problem": "Which problem does it solve?",
+    "problem": "What problem does it solve?",
     "capabilities": "Capabilities",
     "integrations": "Integrations and compatibility",
     "pricing": "Pricing and quotes",
@@ -122,7 +122,7 @@
     "docsOpen": "Open the guideline site"
   },
   "contact": {
-    "intentsTitle": "What is it about?",
+    "intentsTitle": "What is your enquiry about?",
     "intent": {
       "sales": "Sales",
       "demo": "Demonstration",
@@ -139,7 +139,7 @@
     "channelsTitle": "Channels you can use today",
     "formTitle": "Send a message",
     "formName": "Your name",
-    "formEmail": "Your e-mail address",
+    "formEmail": "Your email address",
     "formOrganisation": "Organisation (optional)",
     "formMessage": "Your message",
     "formSubmit": "Send message"
@@ -191,7 +191,7 @@
     "exploreText": "Products, services, solutions and the stories of our customers.",
     "resourcesText": "Guides, news and the quickest route to help.",
     "companyText": "Who we are, how we work and how to work with us.",
-    "trustText": "Security, data protection and the data processing contracts.",
+    "trustText": "Security, data protection and the data processing agreements.",
     "legalText": "Legal notices, accessibility and this overview.",
     "total": {
       "one": "{count} page on this website",
@@ -213,7 +213,9 @@
   "redirect": {
     "title": "Redirect",
     "text": "This address leads to the German home page.",
-    "link": "Go to the German home page"
+    "link": "Go to the German home page",
+    "movedText": "This job advert has a new address. You are being forwarded.",
+    "movedLink": "Go to the job advert"
   },
   "arch": {
     "title": "{product} architecture, from top to bottom",
@@ -240,7 +242,7 @@
     "title": "Mutual dependency between {product} and {idp}",
     "desc": "{idp} provides sign-in for {product}. {product} is used to build the Frappe part of {idp}.",
     "productNote": "SaaS SDK",
-    "idpNote": "Identity product, Keycloak",
+    "idpNote": "Identity product built on Keycloak",
     "builds": "{product} builds the Frappe part of {idp}.",
     "gives": "{idp} provides sign-in for {product}.",
     "caption": "The arrows show what each product gives the other."
@@ -255,7 +257,7 @@
     "perMonth": "per month",
     "onRequest": "Price on request",
     "choose": "Ask about this plan",
-    "popular": "Most chosen"
+    "popular": "Recommended"
   },
   "job": {
     "apply": "Apply now",
@@ -288,10 +290,10 @@
       "message": "Your message",
       "privacy": "I have read the privacy notice. My details may be used to handle my enquiry.",
       "topic": "Topic",
-      "workspace": "Address of your workspace",
+      "workspace": "Your workspace address",
       "category": "Type of concern",
       "report": "Your report",
-      "reply_email": "E-mail address for questions",
+      "reply_email": "Email address for follow-up questions",
       "profile": "Link to your profile or CV"
     },
     "hint": {
@@ -306,7 +308,7 @@
         "s": "1 to 10 employees",
         "m": "11 to 50 employees",
         "l": "51 to 250 employees",
-        "xl": "more than 250 employees"
+        "xl": "More than 250 employees"
       },
       "partner_type": {
         "reseller": "Reseller",
@@ -314,7 +316,7 @@
         "technology": "Technology partner"
       },
       "topic": {
-        "question": "Question about use",
+        "question": "Question about using the product",
         "bug": "Report a bug",
         "account": "Account and access",
         "other": "Other"
@@ -342,7 +344,7 @@
   },
   "statusboard": {
     "operational": "Operational",
-    "monitoring": "Under observation",
+    "monitoring": "Monitoring",
     "planned": "Planned"
   },
   "certs": {
@@ -353,13 +355,21 @@
   "roles": {
     "title": "Role",
     "location": "Location",
-    "employment": "Employment",
-    "table": "Table of open roles"
+    "employment": "Employment type",
+    "table": "Table of open roles",
+    "level": "Level",
+    "filter": "Filter by level",
+    "levels": {
+      "junior": "Junior",
+      "mid": "Mid-level",
+      "senior": "Senior",
+      "lead": "Lead"
+    }
   },
   "consent": {
     "eyebrow": "Privacy",
     "title": "Your data, your decision",
-    "text": "Today this website sets no cookies and loads no analytics or advertising services. We ask anyway, so that if we ever add such services, your choice is already the rule. You can change it at any time under Cookie settings in the footer.",
+    "text": "Today this website sets no cookies and loads no analytics or advertising services. We ask anyway, so that if we ever add such services, your choice is already in place. You can change it at any time under Cookie settings in the footer.",
     "policyLink": "Read the cookie policy",
     "categoriesTitle": "Categories",
     "necessary": "Necessary (always on)",

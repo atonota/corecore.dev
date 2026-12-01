@@ -121,21 +121,23 @@ test('product name, domains and repository links live only in the config file', 
 });
 
 // Turkish addresses the reader with "siz". The three corecore sites use these exact strings.
-test('the Turkish theme button uses the "siz" form', async ({ page }) => {
+// Orchestrator's decision (voice cycle 1, DUG-2): a button that names the reader's own action uses the
+// bare form in the reader's voice; body text keeps "siz".
+test('the Turkish theme button speaks in the reader\'s voice', async ({ page }) => {
   const messages = JSON.parse(readFileSync('src/i18n/tr-TR.json', 'utf8'));
   expect([messages.meta.themeToLight, messages.meta.themeToDark, messages.meta.themeToAuto]).toEqual([
-    'Açık temayı kullanın',
-    'Koyu temayı kullanın',
-    'Sistem temasını kullanın',
+    'Açık temayı kullan',
+    'Koyu temayı kullan',
+    'Sistem temasını kullan',
   ]);
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page, 'tr');
   const button = page.locator('.theme-toggle');
-  await expect(button).toHaveAccessibleName('Açık temayı kullanın');
+  await expect(button).toHaveAccessibleName('Açık temayı kullan');
   await button.click();
-  await expect(button).toHaveAccessibleName('Koyu temayı kullanın');
+  await expect(button).toHaveAccessibleName('Koyu temayı kullan');
   await button.click();
-  await expect(button).toHaveAccessibleName('Sistem temasını kullanın');
+  await expect(button).toHaveAccessibleName('Sistem temasını kullan');
 });
 
 // Plain Turkish never joins ideas with "·", "/" or "→". Code, links and standard names such as

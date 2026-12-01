@@ -179,13 +179,13 @@ translations:
         text: "Was Einkaufsabteilungen und Sicherheitsverantwortliche uns am häufigsten fragen, kurz und ohne Umschweife beantwortet."
       tfaq-encryption:
         title: "Werden Daten verschlüsselt?"
-        text: "Ja. Verbindungen laufen ausschließlich über TLS 1.2 oder neuer. Datenbanken und Sicherungen werden im Ruhezustand mit AES-256 verschlüsselt, die Schlüssel liegen getrennt von den Daten."
+        text: "Ja. Verbindungen sollen ausschließlich über TLS 1.2 oder neuer laufen. Datenbanken und Sicherungen werden im Ruhezustand mit AES-256 verschlüsselt, die Schlüssel liegen getrennt von den Daten."
       tfaq-location:
         title: "Wo liegen unsere Daten?"
         text: "In Rechenzentren von Hetzner in Deutschland und Finnland, also innerhalb der Europäischen Union. Jeder Mandant erhält eine eigene Frappe-Site mit eigener Datenbank."
       tfaq-pentest:
         title: "Gibt es Penetrationstests?"
-        text: "Ein unabhängiger Penetrationstest ist vor dem Start der ersten produktiven Mandanten fest eingeplant und wird danach jährlich wiederholt. Eine Zusammenfassung stellen wir Kunden unter Vertraulichkeit zur Verfügung."
+        text: "Ein unabhängiger Penetrationstest ist vor dem Start der ersten produktiven Mandanten fest eingeplant und wird danach jährlich wiederholt. Eine Zusammenfassung geben wir Kunden vertraulich weiter."
       tfaq-ai:
         title: "Was darf der KI-Assistent?"
         text: "Er schlägt Aktionen nur vor. Ausgeführt wird erst, wenn eine berechtigte Person zustimmt, und zwar mit genau deren Rechten. Jede Aktion landet im Protokoll."
@@ -224,10 +224,10 @@ translations:
           Anyone who finds a vulnerability helps us close it before someone can exploit it. So please report vulnerabilities in confidence through GitHub's private vulnerability reporting. Only you and the repository maintainers can see the report.
 
           1. Open the reporting form in the {{product}} repository. You will need a GitHub account.
-          2. Describe the vulnerability step by step: where it lies, what it does and how to reproduce it.
+          2. Describe the vulnerability step by step: where it occurs, what it does and how to reproduce it.
           3. Do not make the vulnerability public, whether in issues, in pull requests or on social media.
 
-          In scope are the code in the {{product}} and idpass repositories, this website and the customer website. Please report vulnerabilities in Frappe, ERPNext, Press or Keycloak directly to the project concerned.
+          The scope covers the code in the {{product}} and idpass repositories, this website and the customer website. Please report vulnerabilities in Frappe, ERPNext, Press or Keycloak directly to the project concerned.
       report-links:
         title: Reporting routes
       link-advisory:
@@ -245,7 +245,7 @@ translations:
           - **This website.** It sets no cookies, uses no analytics and collects no personal data.
       continuity:
         title: Availability and continuity
-        text: "Target values for operation. The platform has four environments: alpha, beta, rc and production."
+        text: "Our operating targets. The platform has four environments: alpha, beta, rc and production."
       cont-uptime:
         title: "target availability per month"
       cont-rpo:
@@ -304,18 +304,18 @@ translations:
         text: "A dedicated status page with an incident history follows as soon as there are services for it to report on."
       security-faq:
         title: "Frequently asked security questions"
-        text: "What procurement teams and security officers ask us most often, answered briefly and without detours."
+        text: "What procurement teams and security officers ask us most often, answered briefly and to the point."
       tfaq-encryption:
         title: "Is data encrypted?"
-        text: "Yes. Connections run over TLS 1.2 or newer only. Databases and backups are encrypted at rest with AES-256, and the keys are kept apart from the data."
+        text: "Yes. Connections will run over TLS 1.2 or newer only. Databases and backups are encrypted at rest with AES-256, and the keys are kept apart from the data."
       tfaq-location:
         title: "Where is our data stored?"
-        text: "In Hetzner data centres in Germany and Finland, so within the European Union. Every tenant receives its own Frappe site with its own database."
+        text: "In Hetzner data centres in Germany and Finland, that is, within the European Union. Every tenant receives its own Frappe site with its own database."
       tfaq-pentest:
         title: "Do you run penetration tests?"
         text: "An independent penetration test is firmly scheduled before the first production tenants go live, and it is repeated every year after that. We share a summary with customers under confidentiality."
       tfaq-ai:
-        title: "What may the AI assistant do?"
+        title: "What is the AI assistant allowed to do?"
         text: "It only proposes actions. Nothing runs until an authorised person approves, and then only with that person's own permissions. Every action is written to the log."
       tfaq-incident:
         title: "What happens in a security incident?"
@@ -326,14 +326,14 @@ translations:
     summary: "Güvenlik iddia edilmez, kanıtlanır. Bu sayfada güvenliğe, kişisel verilerin korunmasına ve hizmetin sürekliliğine nasıl yaklaştığımızı görürsünüz. Bir güvenlik açığını bize gizlilik içinde nasıl bildirebileceğinizi de burada bulursunuz."
     texts:
       principles:
-        title: Bilgi güvenliğinin ilkeleri
+        title: Bilgi güvenliği ilkelerimiz
         text: "Bu ilkeler projenin kalite kurallarından doğdu. Sunucudan tarayıcıya kadar {{product}} ürününün her katmanında geçerlidir."
       pr-identity:
         title: "Önce kimlik, önce kiracı sınırı"
         text: "Her kişi kalıcı bir kimlik taşır. Her oturum yalnız kendisi için açıldığı sitede geçerlidir, başka hiçbir sitede işe yaramaz."
       pr-permissions:
         title: "Yetkiye sunucu karar verir"
-        text: "API, raporlar, dışa aktarımlar, dosyalar ve AI asistanı aynı tek karara uyar. Bu karar her zaman sunucuda verilir."
+        text: "API, raporlar, dışa aktarımlar, dosyalar ve AI asistanı aynı karara uyar. Bu karar her zaman sunucuda verilir."
       pr-ai:
         title: "Onay olmadan AI işlemi yok"
         text: "Veri yazan her işlem önce bir önizleme gösterir. İşlemi bir insan onaylar. Sunucu bu onayı denetlemeden hiçbir şey gerçekleşmez."
@@ -342,17 +342,17 @@ translations:
         text: "Belirteç (token), bir oturumu kanıtlayan kısa ömürlü bir veridir. Tarayıcı onu hiçbir zaman kalıcı olarak saklamaz."
       pr-deps:
         title: "Sabit sürümler, taranmış bağımlılıklar"
-        text: "Her değişiklik isteği (PR), parola ve anahtar gibi gizli değerlere ve bilinen açıklara karşı taranır. Denetim akışlarındaki eylemler (actions) sabit sürümlere bağlanır."
+        text: "Her değişiklik isteği (PR), parola ve anahtar gibi gizli değerlere ve bilinen açıklara karşı taranır. Denetim akışlarında kullanılan GitHub Actions adımları sabit sürümlere bağlanır."
       pr-patch:
         title: "Kritik açık beklemez"
         text: "Kritik açıklar hemen kapatılır. Önem derecesi yüksek her açık için belgelenmiş bir karar vardır."
       report:
         title: Güvenlik açığı bildirin
         md: |
-          Bir açığı ilk fark eden kişi, o açığı başkası kötüye kullanmadan kapatmamıza yardım eder. Bu yüzden güvenlik açıklarını lütfen GitHub'ın gizli bildirim özelliğiyle, gizlilik içinde bildirin. Bildiriminizi yalnız siz ve deponun sorumluları görebilir.
+          Bir açığı ilk fark eden kişi, o açığı başkası kötüye kullanmadan kapatmamıza yardım eder. Bu yüzden güvenlik açıklarını lütfen GitHub'ın gizli bildirim özelliğiyle bildirin. Bildiriminizi yalnız siz ve deponun sorumluları görebilir.
 
           1. {{product}} deposundaki bildirim formunu açın. Bunun için bir GitHub hesabınız olmalı.
-          2. Açığı adım adım anlatın: nerede olduğunu, neye yol açtığını ve nasıl yeniden üretilebileceğini yazın.
+          2. Açığı adım adım anlatın: nerede olduğunu, neye yol açtığını ve nasıl tekrarlanabileceğini yazın.
           3. Açığı herkese açık bir yerde paylaşmayın. Issues, PR ve sosyal medya da buna dahildir.
 
           Kapsama {{product}} ve idpass depolarındaki kod, bu site ve müşteri sitesi girer. Frappe, ERPNext, Press veya Keycloak içindeki açıkları lütfen doğrudan ilgili projeye bildirin.
@@ -417,7 +417,7 @@ translations:
         text: "Bu site GitHub Pages üzerinden sunuluyor ve erişilebilir durumda."
       st-api:
         title: "API"
-        text: "Arka ucun programlama arayüzü şu anda inşa ediliyor. İlk kiracı sitesiyle birlikte hizmete girecek."
+        text: "Arka ucun programlama arayüzü şu anda geliştiriliyor. İlk kiracı sitesiyle birlikte hizmete girecek."
       st-identity:
         title: "{{idp}} ile giriş"
         text: "Kimlik hizmeti geliştiriliyor. Gerçek girişler ancak bu hizmet başladıktan sonra yapılacak."
@@ -435,16 +435,16 @@ translations:
         text: "Satın alma ekiplerinin ve güvenlik sorumlularının bize en sık sorduğu sorular, kısa ve dolambaçsız yanıtlarıyla."
       tfaq-encryption:
         title: "Veriler şifreleniyor mu?"
-        text: "Evet. Bağlantılar yalnız TLS 1.2 ya da daha yeni bir sürümle kurulur. Veritabanları ve yedekler, dururken AES-256 ile şifrelenir. Anahtarlar verilerden ayrı saklanır."
+        text: "Evet. Bağlantılar yalnız TLS 1.2 ya da daha yeni bir sürümle kurulur. Veritabanları ve yedekler, depolanırken AES-256 ile şifrelenir. Anahtarlar verilerden ayrı saklanır."
       tfaq-location:
         title: "Verilerimiz nerede duruyor?"
-        text: "Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde, yani Avrupa Birliği sınırları içinde. Her kiracı, kendi veritabanına sahip ayrı bir Frappe sitesi alır."
+        text: "Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde, yani Avrupa Birliği sınırları içinde. Her kiracı, kendi veritabanı olan ayrı bir Frappe sitesi alır."
       tfaq-pentest:
         title: "Sızma testi yapılıyor mu?"
-        text: "İlk canlı kiracılar başlamadan önce bağımsız bir sızma testi kesin olarak planlandı. Test sonrasında her yıl tekrarlanacak. Özetini gizlilik şartıyla müşterilerimizle paylaşırız."
+        text: "İlk canlı kiracılar başlamadan önce bağımsız bir sızma testi kesin olarak planlandı. Bu test daha sonra her yıl tekrarlanacak. Test raporunun özetini gizlilik sözleşmesiyle müşterilerimizle paylaşacağız."
       tfaq-ai:
-        title: "Yapay zekâ asistanı neler yapabilir?"
+        title: "AI asistanı neler yapabilir?"
         text: "Asistan yalnız eylem önerir. Yetkili bir kişi onay vermeden hiçbir eylem çalışmaz. Onaydan sonra da eylem yalnız o kişinin yetkileriyle çalışır. Her eylem kayda geçer."
       tfaq-incident:
         title: "Bir güvenlik olayında ne olur?"
-        text: "Olayı sınırlar, izleri güvenceye alır ve etkilenen müşterileri gereksiz gecikme olmadan, en geç 48 saat içinde bilgilendiririz. Resmî makamlara bildirim yükümlülüklerimizi de süresi içinde yerine getiririz."
+        text: "Olayı sınırlar, izleri güvenceye alır ve etkilenen müşterileri gecikmeksizin, en geç 48 saat içinde bilgilendiririz. Resmî makamlara bildirim yükümlülüklerimizi de süresi içinde yerine getiririz."

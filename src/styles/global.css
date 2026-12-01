@@ -39,6 +39,14 @@
   --fs-stat: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
   /* SVG diagrams use user units; 16 units stay at least 14 CSS px at a 288 px wide drawing. */
   --dg-font: 16px;
+  /* Shape and clear space shared by every control and every card (one scale, audited in tests/forms-ui.spec.ts). */
+  --r-control: var(--r-sm);
+  --r-panel: var(--r-md);
+  --r-card: var(--r-lg);
+  --pad-card: var(--sp-5) var(--sp-4);
+  --gap-control: var(--sp-3);
+  --control-box: 1.375rem;
+  --control-border: 2px;
 }
 
 /* The elevation shadow belongs to one element; children never inherit it. */
@@ -128,7 +136,7 @@ html.no-hyphenation :is(.footer-link, .map-link, .crumb, .dg-link, .form-errors 
 }
 
 /* Text followed by an icon: the text column may shrink, the icon keeps its size. */
-html.no-hyphenation :is(.link-row-title, .btn, .nav-group-btn, .faq summary) {
+html.no-hyphenation :is(.link-row-title, .btn, .nav-group-btn) {
   display: inline-grid;
   grid-auto-flow: column;
   grid-template-columns: minmax(0, max-content);
@@ -1021,8 +1029,8 @@ html.js .site-nav:not([data-open]) {
   gap: var(--sp-3);
   align-content: start;
   height: 100%;
-  padding: var(--sp-5) var(--sp-4);
-  border-radius: var(--r-lg);
+  padding: var(--pad-card);
+  border-radius: var(--r-card);
   background: var(--c-surface);
   --elev: var(--sh-1);
   box-shadow: var(--elev);
@@ -1196,8 +1204,8 @@ a.card:active {
   gap: var(--sp-4);
   height: 100%;
   margin: 0;
-  padding: var(--sp-5) var(--sp-4);
-  border-radius: var(--r-lg);
+  padding: var(--pad-card);
+  border-radius: var(--r-card);
   background: var(--c-surface);
 }
 
@@ -1255,7 +1263,7 @@ picture {
   height: auto;
   object-fit: cover;
   object-position: center;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--photo-bg);
 }
 
@@ -1326,7 +1334,7 @@ picture {
   gap: var(--sp-3);
   align-content: start;
   padding: var(--sp-5);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--c-surface);
   --elev: var(--sh-1);
   box-shadow: var(--elev);
@@ -1479,8 +1487,8 @@ picture {
   display: grid;
   gap: var(--sp-5);
   align-items: center;
-  padding: var(--sp-5) var(--sp-4);
-  border-radius: var(--r-lg);
+  padding: var(--pad-card);
+  border-radius: var(--r-card);
   background: var(--c-accent-soft);
 }
 
@@ -1543,7 +1551,7 @@ picture {
   gap: var(--sp-3);
   align-content: start;
   padding: var(--sp-5);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--c-bg);
 }
 
@@ -1956,7 +1964,7 @@ tbody tr:last-child > * {
   min-height: var(--hit);
   padding: var(--sp-2) var(--sp-3);
   border: var(--line-w) solid var(--c-ink-2);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-control);
   background: var(--c-surface);
   color: var(--c-ink);
   font-size: var(--fs-body);
@@ -1983,7 +1991,7 @@ tbody tr:last-child > * {
   gap: var(--sp-3);
   min-height: var(--hit);
   padding: var(--sp-1) var(--sp-3);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-control);
   cursor: pointer;
   font-weight: var(--fw-regular);
 }

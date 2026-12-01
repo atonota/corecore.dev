@@ -20,7 +20,7 @@ translations:
         md: |
           Eine Kundin bestellt online und reklamiert in der Filiale. Zwei Systeme kennen je eine Hälfte ihrer Geschichte, keines das Ganze. Kundendaten, Bestellungen und Rechnungen leben getrennt, und jede Schnittstelle dazwischen will gepflegt werden.
 
-          Diese Lösung richtet sich an Händler mit mehreren Marken oder Filialen.
+          Diese Lösung richtet sich an Handelsunternehmen mit mehreren Marken oder Filialen.
       approach:
         md: |
           - **CRM und Webshop** als Anwendungen auf {{product}}. Beide durchlaufen dieselbe Prüfliste wie {{app}}.

@@ -102,7 +102,7 @@ test('support, speak-up and application forms follow the same demo rule', async 
   for (const [path, id, thanks] of [
     ['de/support', 'form-support', THANKS.de],
     ['en-gb/company/speak-up', 'form-speakup', THANKS['en-gb']],
-    ['tr/sirket/kariyer/teknik-yazar', 'form-application', THANKS.tr],
+    ['tr/sirket/kariyer/mid-level-teknik-yazar', 'form-application', THANKS.tr],
   ] as const) {
     await open(page, path);
     const form = page.locator(`form#${id}`);

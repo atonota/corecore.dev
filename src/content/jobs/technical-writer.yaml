@@ -3,14 +3,16 @@ type: job
 owner: site-team
 order: 4
 demo: true
+level: mid
+old_slugs: { de-DE: technische-redaktion, en-GB: technical-writer, tr-TR: teknik-yazar }
 translations:
   de-DE:
     status: published
-    slug: technische-redaktion
-    title: "Technische Redakteurin oder Technischer Redakteur (m/w/d)"
+    slug: mid-level-technical-writer
+    title: "Mid-Level Technical Writer (m/w/d)"
     summary: "Sie finden die Worte, mit denen Menschen unsere Software verstehen, auf Deutsch und auf Englisch. Mal ist es ein Leitfaden über mehrere Seiten, mal die Beschriftung eines einzigen Knopfes."
     location: "London oder remote"
-    employment: "Teilzeit, 30 Stunden"
+    employment: "Teilzeit, 30 Stunden pro Woche"
     body: |
       ## Ihre Aufgaben
 
@@ -21,19 +23,19 @@ translations:
       ## Ihr Profil
 
       - Sehr gutes Deutsch und Englisch. Türkisch ist ein Plus.
-      - Erfahrung mit technischer Dokumentation und ein Ohr für den Klang eines Satzes.
+      - Zwei bis vier Jahre Erfahrung mit technischer Dokumentation und ein Ohr für den Klang eines Satzes.
 
       ## Unser Angebot
 
-      - Gehalt zwischen 40.000 € und 48.000 € im Jahr für 30 Stunden.
+      - Gehalt zwischen 40.000 € und 48.000 € im Jahr bei 30 Wochenstunden.
       - Freie Einteilung der Arbeitszeit, so wie es zu Ihrer Woche passt.
   en-GB:
     status: published
-    slug: technical-writer
-    title: "Technical Writer"
+    slug: mid-level-technical-writer
+    title: "Mid-level Technical Writer"
     summary: "You find the words that help people understand our software, in German and in English. Sometimes that means a guide several pages long, sometimes the label on a single button."
     location: "London or remote"
-    employment: "Part time, 30 hours"
+    employment: "Part-time, 30 hours"
     body: |
       ## Your tasks
 
@@ -44,7 +46,7 @@ translations:
       ## Your profile
 
       - Excellent German and English. Turkish is a plus.
-      - Experience with technical documentation and an ear for how a sentence sounds.
+      - Two to four years of experience with technical documentation and an ear for how a sentence sounds.
 
       ## What we offer
 
@@ -52,8 +54,8 @@ translations:
       - Flexible working hours, arranged to suit your week.
   tr-TR:
     status: published
-    slug: teknik-yazar
-    title: "Teknik Yazar"
+    slug: mid-level-teknik-yazar
+    title: "Mid-Level Teknik Yazar"
     summary: "Yazılımımızı insanlara anlatan kelimeleri Almanca ve İngilizce olarak siz bulursunuz. Bu bazen sayfalarca süren bir rehber olur, bazen de tek bir düğmenin üzerindeki birkaç harf."
     location: "Londra veya uzaktan"
     employment: "Yarı zamanlı, haftada 30 saat"
@@ -66,8 +68,8 @@ translations:
 
       ## Aradığımız kişi
 
-      - Çok iyi Almanca ve İngilizce. Türkçe bilmek artı değerdir.
-      - Teknik belge yazma deneyimi ve bir cümlenin kulağa nasıl geldiğini duyan bir kulak.
+      - Çok iyi Almanca ve İngilizce. Türkçe bilmeniz bir artıdır.
+      - Teknik belge yazmada iki ile dört yıl arası deneyim ve bir cümlenin kulağa nasıl geldiğini duyan bir kulak.
 
       ## Sunduklarımız
 

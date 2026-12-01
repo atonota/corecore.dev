@@ -2,7 +2,7 @@
 
 Bu liste `npm run demo:report` komutuyla üretilir. Listeyi elle düzenlemeyin.
 
-Listede 189 örnek içerik var. Her içerik `demo: true` işaretini taşır.
+Listede 190 örnek içerik var. Her içerik `demo: true` işaretini taşır.
 
 Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.
 
@@ -26,11 +26,12 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Der Wendepunkt: bölüm `approach`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - Was sich verändert hat: bölüm `results`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - Im O-Ton: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
-- Frontend Engineer React (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
-- Senior Frappe Developer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
-- Site Reliability Engineer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
-- Technische Redakteurin oder Technischer Redakteur (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
-- Arbeit, die man herzeigen kann: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
+- Junior Frontend-Entwickler (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
+- Mid-Level Full-Stack-Entwickler (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/fullstack-developer.yaml`
+- Senior Python-Backend-Entwickler (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Mid-Level Site Reliability Engineer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
+- Mid-Level Technical Writer (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
+- Arbeit, die man vorzeigen kann: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
 - Woran wir uns halten: bölüm `values`. Dosya: `src/content/pages/careers.yaml`
 - Was Sie bei uns erwartet: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
 - Das Team in Zahlen: bölüm `numbers`. Dosya: `src/content/pages/careers.yaml`
@@ -70,7 +71,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Unternehmensführung mit klaren Rollen: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
 - Gremien und ihre Aufgaben: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
 - Unsere Richtlinien: bölüm `policies`. Dosya: `src/content/pages/governance.yaml`
-- Gesellschafter und Investorin: bölüm `shareholders`. Dosya: `src/content/pages/governance.yaml`
+- Gesellschafterin und Investorin: bölüm `shareholders`. Dosya: `src/content/pages/governance.yaml`
 - Diese Teams planen schon mit {{product}}: bölüm `logos`. Dosya: `src/content/pages/home.yaml`
 - {{product}} in Zahlen: bölüm `stats`. Dosya: `src/content/pages/home.yaml`
 - Was es kostet: bölüm `pricing`. Dosya: `src/content/pages/home.yaml`
@@ -85,7 +86,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Was die Investition bewegt: bölüm `funds`. Dosya: `src/content/pages/investors.yaml`
 - Die Beteiligung in Zahlen: bölüm `rounds`. Dosya: `src/content/pages/investors.yaml`
 - Der Weg der Beteiligung: bölüm `timeline`. Dosya: `src/content/pages/investors.yaml`
-- Stimme des Investors: bölüm `partner`. Dosya: `src/content/pages/investors.yaml`
+- Stimme der Investorin: bölüm `partner`. Dosya: `src/content/pages/investors.yaml`
 - Wie AtonotA mitredet und wo nicht: bölüm `governance`. Dosya: `src/content/pages/investors.yaml`
 - Sprechen Sie mit uns: bölüm `contact`. Dosya: `src/content/pages/investors.yaml`
 - Neuigkeiten: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
@@ -159,13 +160,14 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - The turning point: bölüm `approach`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - What changed: bölüm `results`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - In her own words: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
-- Frontend Engineer, React: kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
-- Senior Frappe Developer: kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
-- Site Reliability Engineer: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
-- Technical Writer: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
+- Junior Frontend Developer: kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
+- Mid-level Full-stack Developer: kaydın tamamı. Dosya: `src/content/jobs/fullstack-developer.yaml`
+- Senior Python Backend Developer: kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Mid-level Site Reliability Engineer: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
+- Mid-level Technical Writer: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
 - Work you can show the world: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
-- What we hold to: bölüm `values`. Dosya: `src/content/pages/careers.yaml`
-- What awaits you: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
+- What we stand by: bölüm `values`. Dosya: `src/content/pages/careers.yaml`
+- What you can expect: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
 - The team in numbers: bölüm `numbers`. Dosya: `src/content/pages/careers.yaml`
 - A voice from the team: bölüm `voice`. Dosya: `src/content/pages/careers.yaml`
 - How applying works: bölüm `process`. Dosya: `src/content/pages/careers.yaml`
@@ -241,7 +243,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Frequently asked questions about our services: bölüm `faq`. Dosya: `src/content/pages/services.yaml`
 - What changes, measurably: bölüm `outcomes`. Dosya: `src/content/pages/solutions.yaml`
 - Speak up: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
-- The path of your report: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
+- What happens to your report: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
 - What you can report: bölüm `reportable`. Dosya: `src/content/pages/speak_up.yaml`
 - How we protect you: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
 - Questions about speaking up: bölüm `speakup-faq`. Dosya: `src/content/pages/speak_up.yaml`
@@ -278,24 +280,25 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 
 - Şirket bilgileri (legal_company_name, registered_address, registration_number): site ayarı. Dosya: `src/site.config.mjs`
 - 40 müşteri, 40 ayrı veritabanı: kaydın tamamı. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
-- Her şey nasıl başladı: bölüm `challenge`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Her şey nasıl başladı?: bölüm `challenge`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
 - Dönüm noktası: bölüm `approach`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
-- Neler değişti: bölüm `results`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
+- Neler değişti?: bölüm `results`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
 - Kendi sözleriyle: bölüm `quote`. Dosya: `src/content/customer_stories/atlas-olcum.yaml`
 - Bir öğleden sonra, giriş hazırdı: kaydın tamamı. Dosya: `src/content/customer_stories/brightwell.yaml`
-- Her şey nasıl başladı: bölüm `challenge`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Her şey nasıl başladı?: bölüm `challenge`. Dosya: `src/content/customer_stories/brightwell.yaml`
 - Dönüm noktası: bölüm `approach`. Dosya: `src/content/customer_stories/brightwell.yaml`
-- Neler değişti: bölüm `results`. Dosya: `src/content/customer_stories/brightwell.yaml`
+- Neler değişti?: bölüm `results`. Dosya: `src/content/customer_stories/brightwell.yaml`
 - Kendi sözleriyle: bölüm `quote`. Dosya: `src/content/customer_stories/brightwell.yaml`
 - Kâğıt izin formuna üç haftada veda: kaydın tamamı. Dosya: `src/content/customer_stories/nordlicht.yaml`
-- Her şey nasıl başladı: bölüm `challenge`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Her şey nasıl başladı?: bölüm `challenge`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - Dönüm noktası: bölüm `approach`. Dosya: `src/content/customer_stories/nordlicht.yaml`
-- Neler değişti: bölüm `results`. Dosya: `src/content/customer_stories/nordlicht.yaml`
+- Neler değişti?: bölüm `results`. Dosya: `src/content/customer_stories/nordlicht.yaml`
 - Kendi sözleriyle: bölüm `quote`. Dosya: `src/content/customer_stories/nordlicht.yaml`
-- Ön Yüz Mühendisi, React: kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
-- Kıdemli Frappe Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
-- Site Güvenilirlik Mühendisi: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
-- Teknik Yazar: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
+- Junior Frontend Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
+- Mid-Level Full-stack Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/fullstack-developer.yaml`
+- Kıdemli Python Backend Geliştirici: kaydın tamamı. Dosya: `src/content/jobs/senior-frappe-developer.yaml`
+- Mid-Level Site Reliability Mühendisi: kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
+- Mid-Level Teknik Yazar: kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
 - Dünyaya gösterebileceğiniz bir iş: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
 - Bağlı kaldığımız ilkeler: bölüm `values`. Dosya: `src/content/pages/careers.yaml`
 - Sizi neler bekliyor?: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
@@ -375,8 +378,8 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Ölçülebilir biçimde neler değişiyor?: bölüm `outcomes`. Dosya: `src/content/pages/solutions.yaml`
 - Etik bildirim: gördüğünüzü güvenle anlatın: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
 - Bildiriminizin izlediği yol: bölüm `process`. Dosya: `src/content/pages/speak_up.yaml`
-- Neleri bildirebilirsiniz?: bölüm `reportable`. Dosya: `src/content/pages/speak_up.yaml`
-- Sizi nasıl koruyoruz: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
+- Neleri bildirebilirim?: bölüm `reportable`. Dosya: `src/content/pages/speak_up.yaml`
+- Sizi nasıl koruyoruz?: bölüm `protection`. Dosya: `src/content/pages/speak_up.yaml`
 - Etik bildirim hakkında sorular: bölüm `speakup-faq`. Dosya: `src/content/pages/speak_up.yaml`
 - Alt veri işleyenler: kaydın tamamı. Dosya: `src/content/pages/subprocessors.yaml`
 - Güncel liste: bölüm `list`. Dosya: `src/content/pages/subprocessors.yaml`

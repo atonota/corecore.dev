@@ -26,7 +26,7 @@ translations:
     texts:
       how:
         title: "So lesen Sie den Fahrplan"
-        md: "Eine Phase beginnt, sobald alle Phasen fertig sind, von denen sie abhängt. Phasen auf derselben Stufe warten nicht aufeinander, sie können Seite an Seite laufen. Die Nummer einer Phase ist ein Name, kein Platz in einer Warteschlange: P6 kann beginnen, bevor P5 beginnt."
+        md: "Eine Phase beginnt, sobald alle Phasen fertig sind, von denen sie abhängt. Phasen auf derselben Stufe warten nicht aufeinander, sie können parallel laufen. Die Nummer einer Phase ist ein Name, kein Platz in einer Warteschlange: P6 kann beginnen, bevor P5 beginnt."
       phases:
         title: "Phasen nach Abhängigkeit"
       P0:
@@ -61,7 +61,7 @@ translations:
         points:
           - "Mit {{app}} kommt der Anwendungsrahmen zum ersten Mal zum Einsatz."
           - "{{app}} ist eine Personalanwendung auf Basis von Frappe HRMS."
-          - "Der erste Ausschnitt sind Urlaubsanträge mit Freigabe."
+          - "Den Anfang machen Urlaubsanträge mit Freigabe."
       P6:
         title: "Betriebsebene"
         points:
@@ -100,7 +100,7 @@ translations:
         title: "Platform core"
         points:
           - "The platform_core app is set up."
-          - "Single sign-in works on the tenant sites."
+          - "Single sign-on works on the tenant sites."
           - "The permission engine and the metadata-driven panel arrive."
           - "Help and the design system are part of this phase too."
       P2:
@@ -108,7 +108,7 @@ translations:
         points:
           - "Prices and payment in Turkish lira arrive."
           - "Subscriptions, invoices and e-documents are set up."
-          - "Contract and KVKK consents are recorded."
+          - "Contract acceptance and KVKK consent are recorded."
         gate: "Starts only when the Keycloak step of P1 is finished."
       P3:
         title: "AI"
@@ -145,7 +145,7 @@ translations:
     summary: "Projede sekiz faz var ve tek bir tarih yok. Sırayı yalnızca bağımlılıklar belirler, tıpkı bir evde çatının ancak duvarlar yükseldikten sonra gelmesi gibi."
     texts:
       how:
-        title: "Yol haritasını nasıl okursunuz?"
+        title: "Yol haritasını nasıl okurum?"
         md: "Bir faz, bağlı olduğu bütün fazlar biter bitmez başlar. Aynı basamaktaki fazlar birbirini beklemez, yan yana yürüyebilir. Faz numarası bir addır, kuyruktaki bir sıra değil: P6, P5 başlamadan önce başlayabilir."
       phases:
         title: "Bağımlılığa göre fazlar"

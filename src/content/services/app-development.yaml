@@ -30,7 +30,7 @@ translations:
     body: |
       ## What we take on
 
-      - The business model, cast in DocType definitions.
+      - Your domain model, cast in DocType definitions.
       - Processes with approvals and permissions.
       - Screens in the headless panel.
       - Automated tests for every feature.
@@ -42,7 +42,7 @@ translations:
     status: published
     slug: uygulama-gelistirme
     title: "İş uygulaması geliştirme"
-    summary: "İş uygulamanızı {{product}} üzerinde bir Frappe uygulaması olarak inşa ederiz. Testler ilk günden işin içindedir."
+    summary: "İş uygulamanızı {{product}} üzerinde bir Frappe uygulaması olarak geliştiririz. Testler ilk günden işin içindedir."
     body: |
       ## Neleri üstleniriz?
 

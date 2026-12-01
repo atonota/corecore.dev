@@ -31,15 +31,15 @@ translations:
   de-DE:
     status: published
     title: Kundengeschichten
-    summary: "Ein Lager in Hamburg, ein Kalibrierlabor in Izmir, ein Analyseteam in Manchester. Drei Teams erzählen, wie sie mit {{product}} arbeiten und was sich dadurch verändert hat."
+    summary: "Ein Lager in Hamburg, ein Kalibrierlabor in Izmir, ein Analyseteam in Manchester. Drei Pilotteams erzählen, wie sie mit {{product}} arbeiten und was sich dadurch verändert hat."
     texts:
       list:
         title: "Alle Geschichten"
       impact:
         title: "Was die Pilotteams gemeinsam erreicht haben"
-        text: "Zusammengerechnet über alle drei Geschichten, Stand Ende November."
+        text: "Zusammengerechnet über alle drei Geschichten, Stand Ende November 2026."
       imp-people:
-        title: "Menschen arbeiten täglich auf {{product}}"
+        title: "Menschen arbeiten täglich mit {{product}}"
       imp-tenants:
         title: "Mandanten mit eigener Datenbank"
       imp-queries:
@@ -63,7 +63,7 @@ translations:
   en-GB:
     status: published
     title: Customer stories
-    summary: "A warehouse in Hamburg, a calibration lab in Izmir, an analytics team in Manchester. Three teams tell how they work with {{product}} and what changed along the way."
+    summary: "A warehouse in Hamburg, a calibration lab in Izmir, an analytics team in Manchester. Three teams describe how they work with {{product}} and what changed along the way."
     texts:
       list:
         title: "All stories"
@@ -71,7 +71,7 @@ translations:
         title: "What the pilot teams achieved together"
         text: "Added up across all three stories, as at the end of November."
       imp-people:
-        title: "people work on {{product}} every day"
+        title: "people work with {{product}} every day"
       imp-tenants:
         title: "tenants, each with its own database"
       imp-queries:
@@ -118,9 +118,9 @@ translations:
         title: "Şimdiden {{product}} ile plan yapan ekipler"
       lesson:
         title: "Üç hikâyeyi birbirine bağlayan şey"
-        quote: "Üç ekibin hiçbiri yeni duvarlar örmedi. Hepsi zaten ayakta duran bir temelin üzerine kurdu ve zamanını yalnızca kendisinin yapabileceği işe ayırdı."
+        quote: "Üç ekibin hiçbiri yeni duvarlar örmedi. Hepsi işini zaten ayakta duran bir temelin üzerine kurdu ve zamanını yalnızca kendisinin yapabileceği işe ayırdı."
         cite: "Pilot projelerin değerlendirmesinden"
       cta:
         title: "Sıradaki hikâye sizin mi olacak?"
         md: "Bir tanıtım gösteriminde {{product}} ürününün planlarınıza nasıl oturduğunu birlikte görelim. Sorularınızı da getirin. Acele etmeden hepsini konuşalım."
-        button: "Gösterim isteyin"
+        button: "Tanıtım isteyin"

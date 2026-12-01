@@ -26,7 +26,7 @@ translations:
   de-DE:
     status: published
     title: Cookie-Richtlinie
-    summary: Welche Cookies und ähnlichen Techniken für diese Website vorgesehen sind, wozu sie dienen, wie lange sie bleiben und wie Sie Ihre Einwilligung erteilen, ändern oder widerrufen. Heute setzt die Website keine Cookies und lädt keinen der genannten Dienste.
+    summary: Hier lesen Sie, welche Cookies und ähnlichen Techniken für diese Website vorgesehen sind, wozu sie dienen, wie lange sie bleiben und wie Sie Ihre Einwilligung erteilen, ändern oder widerrufen. Heute setzt die Website keine Cookies und lädt keinen der genannten Dienste.
     texts:
       status:
         title: Der Stand heute
@@ -47,7 +47,7 @@ translations:
       categories:
         title: Die drei Kategorien
         md: |
-          - **Unbedingt erforderlich.** Diese Speicherungen braucht die Website, um zu funktionieren und Ihre Wahl zu behalten, etwa den Eintrag `corecore-consent`. Sie sind immer aktiv und benötigen keine Einwilligung.
+          - **Unbedingt erforderlich.** Diese Speicherungen braucht die Website, um zu funktionieren und sich Ihre Wahl zu merken, etwa den Eintrag `corecore-consent`. Sie sind immer aktiv und benötigen keine Einwilligung.
           - **Analyse.** Diese Dienste zählen Besuche und zeigen, welche Seiten gelesen werden. Vorgesehen sind Yandex Metrica und Google Analytics. Sie werden nur mit Ihrer Einwilligung geladen.
           - **Marketing.** Diese Dienste messen den Erfolg von Werbung und zeigen Ihnen auf anderen Websites passende Anzeigen. Vorgesehen sind das Meta-Pixel, Criteo, AdRoll und Taboola. Auch sie werden nur mit Ihrer Einwilligung geladen.
       basis:
@@ -63,9 +63,9 @@ translations:
         md: |
           **Anbieter:** Yandex Oy, Moreenikatu 6, 04600 Mäntsälä, Finnland. Bei Verarbeitungen außerhalb der EU ist die YANDEX LLC, Moskau, Russland, beteiligt.
 
-          **Zweck:** Yandex Metrica erstellt Besuchsstatistiken. Es zählt Seitenaufrufe, misst die Verweildauer und zeigt, über welche Wege Besucher auf die Website gelangen.
+          **Zweck:** Yandex Metrica erstellt Besuchsstatistiken. Es zählt Seitenaufrufe, misst die Verweildauer und zeigt, auf welchen Wegen Besucherinnen und Besucher auf die Website gelangen.
 
-          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu einem Jahr, die Auswertungsdaten speichert Yandex nach eigenen Angaben bis zu fünf Jahre.
+          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu einem Jahr gespeichert, die Auswertungsdaten speichert Yandex nach eigenen Angaben bis zu fünf Jahre.
 
           **Mehr erfahren:** [Datenschutzhinweise von Yandex](https://yandex.com/legal/confidential/) und [Cookies in Yandex Metrica](https://yandex.com/support/metrica/general/cookie-usage.html)
       google:
@@ -75,7 +75,7 @@ translations:
 
           **Zweck:** Google Analytics wertet aus, wie die Website genutzt wird, etwa welche Seiten gelesen und welche Formulare aufgerufen werden. Die IP-Adresse wird in der EU gekürzt und nicht gespeichert.
 
-          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu zwei Jahre, die Ereignisdaten würden wir auf 14 Monate begrenzen.
+          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu zwei Jahre gespeichert, die Ereignisdaten würden wir auf 14 Monate begrenzen.
 
           **Mehr erfahren:** [Datenschutzerklärung von Google](https://policies.google.com/privacy) und [Cookies in Google Analytics](https://support.google.com/analytics/answer/11397207)
       meta:
@@ -83,9 +83,9 @@ translations:
         md: |
           **Anbieter:** Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, D04 X2K5, Irland.
 
-          **Zweck:** Das Meta-Pixel misst, ob Anzeigen auf Facebook und Instagram zu einem Besuch oder einer Anfrage führen, und bildet Zielgruppen für spätere Anzeigen. Für die Erhebung und Übermittlung sind wir mit Meta gemeinsam verantwortlich nach Art. 26 DSGVO.
+          **Zweck:** Das Meta-Pixel misst, ob Anzeigen auf Facebook und Instagram zu einem Besuch oder einer Anfrage führen, und bildet Zielgruppen für spätere Anzeigen. Für die Erhebung und Übermittlung sind wir nach Art. 26 DSGVO gemeinsam mit Meta verantwortlich.
 
-          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu 90 Tage.
+          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu 90 Tage gespeichert.
 
           **Mehr erfahren:** [Datenschutzrichtlinie von Meta](https://www.facebook.com/privacy/policy/) und [Cookie-Richtlinie von Meta](https://www.facebook.com/privacy/policies/cookies/)
       criteo:
@@ -95,7 +95,7 @@ translations:
 
           **Zweck:** Criteo zeigt Ihnen auf anderen Websites Anzeigen zu Seiten, die Sie hier angesehen haben, und misst deren Wirkung.
 
-          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu 13 Monate.
+          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu 13 Monate gespeichert.
 
           **Mehr erfahren:** [Datenschutzerklärung von Criteo](https://www.criteo.com/privacy/)
       adroll:
@@ -103,15 +103,15 @@ translations:
         md: |
           **Anbieter:** NextRoll, Inc., 2300 Harrison Street, San Francisco, CA 94110, USA.
 
-          **Zweck:** AdRoll erkennt wiederkehrende Besucher und zeigt ihnen auf anderen Websites und in sozialen Netzwerken passende Anzeigen. Außerdem misst es, welche Anzeige zu einem Besuch geführt hat.
+          **Zweck:** AdRoll erkennt wiederkehrende Besucherinnen und Besucher und zeigt ihnen auf anderen Websites und in sozialen Netzwerken passende Anzeigen. Außerdem misst es, welche Anzeige zu einem Besuch geführt hat.
 
-          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu einem Jahr.
+          **Rechtsgrundlage:** Ihre Einwilligung. **Speicherdauer:** Die Cookies bleiben bis zu einem Jahr gespeichert.
 
           **Mehr erfahren:** [Datenschutzerklärung von AdRoll](https://www.adroll.com/about/privacy)
       taboola:
         title: Taboola (Marketing)
         md: |
-          **Anbieter:** Taboola, Inc., 16 Madison Square West, New York, NY 10010, USA. In Europa handelt die Taboola Europe Ltd., London, Vereinigtes Königreich.
+          **Anbieter:** Taboola, Inc., 16 Madison Square West, New York, NY 10010, USA. In Europa tritt die Taboola Europe Ltd., London, Vereinigtes Königreich, als Anbieter auf.
 
           **Zweck:** Taboola empfiehlt Inhalte dieser Website auf Nachrichtenseiten anderer Verlage und misst, welche Empfehlung zu einem Besuch geführt hat.
 
@@ -158,7 +158,7 @@ translations:
 
           Ihre Entscheidung können Sie jederzeit über den Link „Cookie-Einstellungen“ im Fußbereich jeder Seite ändern oder widerrufen. Der Widerruf wirkt für die Zukunft. Die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt unberührt.
 
-          Zusätzlich können Sie Cookies in den Einstellungen Ihres Browsers löschen oder blockieren. Wenn Sie die Browserdaten dieser Website löschen, fragt der Hinweis beim nächsten Besuch erneut.
+          Zusätzlich können Sie Cookies in den Einstellungen Ihres Browsers löschen oder blockieren. Wenn Sie die Browserdaten dieser Website löschen, erscheint der Hinweis beim nächsten Besuch erneut.
       retention:
         title: Speicherung Ihrer Entscheidung
         md: |
@@ -170,7 +170,7 @@ translations:
         md: |
           Nach Art. 15 bis 21 DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Nach Art. 11 KVKK stehen Ihnen gleichwertige Rechte zu, darunter das Recht zu erfahren, ob und wie Ihre Daten verarbeitet werden.
 
-          Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat Ihres Aufenthalts. In der Türkei ist dies die Kişisel Verileri Koruma Kurumu.
+          Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts. In der Türkei ist dies die Datenschutzbehörde Kişisel Verileri Koruma Kurumu.
       controller:
         title: Verantwortliche Stelle
         md: |
@@ -183,7 +183,7 @@ translations:
   en-GB:
     status: published
     title: Cookie policy
-    summary: Which cookies and similar technologies are planned for this website, what they are for, how long they last and how you give, change or withdraw your consent. Today the website sets no cookies and loads none of the services named here.
+    summary: This policy explains which cookies and similar technologies are planned for this website, what they are for, how long they last and how you give, change or withdraw your consent. Today the website sets no cookies and loads none of the services named here.
     texts:
       status:
         title: Where things stand today
@@ -230,7 +230,7 @@ translations:
         md: |
           **Provider:** Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.
 
-          **Purpose:** Google Analytics evaluates how the website is used, for example which pages are read and which forms are opened. The IP address is shortened within the EU and not stored.
+          **Purpose:** Google Analytics analyses how the website is used, for example which pages are read and which forms are opened. The IP address is shortened within the EU and not stored.
 
           **Legal basis:** your consent. **Retention:** the cookies last up to two years, and we would limit event data to 14 months.
 
@@ -309,11 +309,11 @@ translations:
       consent:
         title: Giving, changing and withdrawing consent
         md: |
-          On your first visit, a notice appears at the bottom of the screen with three buttons of equal weight: "Accept all", "Reject all" and "Settings". In the settings you switch the analytics and marketing categories on or off one by one. Strictly necessary entries are always active.
+          On your first visit, a notice appears at the bottom of the screen with three buttons of equal weight: “Accept all”, “Reject all” and “Settings”. In the settings you can switch the analytics and marketing categories on or off individually. Strictly necessary entries are always active.
 
           Rejecting is just as easy as accepting. If you reject, you use the website without any restriction.
 
-          You can change or withdraw your decision at any time through the "Cookie settings" link in the footer of every page. Withdrawal takes effect for the future. It does not affect the lawfulness of processing before you withdrew.
+          You can change or withdraw your decision at any time through the “Cookie settings” link in the footer of every page. Withdrawal applies only from that point on. It does not affect the lawfulness of processing before you withdrew.
 
           You can also delete or block cookies in your browser settings. If you clear this website's data in your browser, the notice asks again on your next visit.
       retention:
@@ -333,14 +333,14 @@ translations:
         md: |
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
 
-          E-mail: info@example.com
+          Email: info@example.com
       hosting:
         title: Hosting
         md: The website is served through GitHub Pages. [GitHub's privacy statement]({{github_privacy}}) describes how GitHub handles data.
   tr-TR:
     status: published
     title: Çerez politikası
-    summary: Bu site için hangi çerezlerin ve benzer tekniklerin öngörüldüğünü, ne işe yaradıklarını, ne kadar kaldıklarını ve onayınızı nasıl verip değiştirebileceğinizi ya da geri alabileceğinizi anlatır. Site bugün hiç çerez yazmaz ve burada adı geçen hizmetlerin hiçbirini yüklemez.
+    summary: Bu site için hangi çerezlerin ve benzer tekniklerin öngörüldüğünü, ne işe yaradıklarını, ne kadar kaldıklarını ve onayınızı nasıl verip değiştirebileceğinizi ya da geri alabileceğinizi anlatır. Site bugün hiç çerez bırakmaz ve burada adı geçen hizmetlerin hiçbirini yüklemez.
     texts:
       status:
         title: Bugünkü durum
@@ -355,15 +355,15 @@ translations:
         md: |
           Çerez, bir web sitesinin tarayıcınıza bıraktığı ve sonraki ziyaretlerde yeniden okuduğu küçük bir metin dosyasıdır. Yerel depolama alanı benzer bir işe yarar, ancak her istekle birlikte kendiliğinden gönderilmez.
 
-          Piksel ve etiketler, üçüncü bir tarafa ait küçük görsel ya da betik parçalarıdır. Bir sayfa bunları yüklediğinde sağlayıcı sayfanın açıldığını öğrenir ve kendi çerezlerini yazabilir.
+          Piksel ve etiketler, üçüncü bir tarafa ait küçük görsel ya da betik parçalarıdır. Bir sayfa bunları yüklediğinde sağlayıcı sayfanın açıldığını öğrenir ve kendi çerezlerini bırakabilir.
 
           Bu politika üç tekniği de aynı biçimde ele alır. Her biri için aynı onay geçerlidir.
       categories:
         title: Üç kategori
         md: |
           - **Zorunlu.** Site çalışmak ve seçiminizi hatırlamak için bu kayıtlara ihtiyaç duyar. `corecore-consent` kaydı buna bir örnektir. Bu kayıtlar her zaman etkindir ve onay gerektirmez.
-          - **Analiz.** Bu hizmetler ziyaretleri sayar ve hangi sayfaların okunduğunu gösterir. Yandex Metrica ve Google Analytics öngörülmüştür. Bu hizmetler yalnızca onayınızla yüklenir.
-          - **Pazarlama.** Bu hizmetler reklamların etkisini ölçer ve size başka sitelerde ilginizi çekebilecek reklamlar gösterir. Meta pikseli, Criteo, AdRoll ve Taboola öngörülmüştür. Bu hizmetler de yalnızca onayınızla yüklenir.
+          - **Analiz.** Bu hizmetler ziyaretleri sayar ve hangi sayfaların okunduğunu gösterir. Bu kategoride Yandex Metrica ve Google Analytics'i kullanmayı planlıyoruz. Bu hizmetler yalnızca onayınızla yüklenir.
+          - **Pazarlama.** Bu hizmetler reklamların etkisini ölçer ve size başka sitelerde ilginizi çekebilecek reklamlar gösterir. Bu kategoride Meta pikselini, Criteo, AdRoll ve Taboola'yı kullanmayı planlıyoruz. Bu hizmetler de yalnızca onayınızla yüklenir.
       basis:
         title: Hukuki dayanak
         md: |
@@ -389,7 +389,7 @@ translations:
 
           **Amaç:** Google Analytics sitenin nasıl kullanıldığını değerlendirir. Örneğin hangi sayfaların okunduğunu ve hangi formların açıldığını gösterir. IP adresi AB içinde kısaltılır ve saklanmaz.
 
-          **Hukuki dayanak:** Onayınız. **Saklama süresi:** Çerezler en fazla iki yıl kalır. Olay verilerini 14 ayla sınırlarız.
+          **Hukuki dayanak:** Onayınız. **Saklama süresi:** Çerezler en fazla iki yıl kalır. Olay verilerinin saklama süresini 14 ayla sınırlarız.
 
           **Daha fazla bilgi:** [Google gizlilik politikası](https://policies.google.com/privacy) ve [Google Analytics çerezleri](https://support.google.com/analytics/answer/11397207)
       meta:
@@ -397,7 +397,7 @@ translations:
         md: |
           **Sağlayıcı:** Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, D04 X2K5, İrlanda.
 
-          **Amaç:** Meta pikseli, Facebook ve Instagram'daki reklamların bir ziyarete ya da talebe dönüşüp dönüşmediğini ölçer. Sonraki reklamlar için hedef kitleler de oluşturur. Verilerin toplanması ve aktarılması için Meta ile GDPR'ın 26. maddesi uyarınca ortak sorumluyuz.
+          **Amaç:** Meta pikseli, Facebook ve Instagram'daki reklamların bir ziyarete ya da talebe dönüşüp dönüşmediğini ölçer. Sonraki reklamlar için hedef kitleler de oluşturur. Verilerin toplanması ve aktarılması için Meta ile GDPR'ın 26. maddesi uyarınca ortak veri sorumlusuyuz.
 
           **Hukuki dayanak:** Onayınız. **Saklama süresi:** Çerezler en fazla 90 gün kalır.
 
@@ -484,7 +484,7 @@ translations:
         md: |
           GDPR'ın 15 ile 21. maddeleri size erişim, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği ve itiraz hakkı tanır. KVKK'nın 11. maddesi de size eşdeğer haklar verir. Bunlar arasında verilerinizin işlenip işlenmediğini ve nasıl işlendiğini öğrenme hakkı da vardır.
 
-          Bir veri koruma denetim makamına şikâyette bulunabilirsiniz. Bu makam özellikle yaşadığınız üye devlettekidir. Türkiye'de bu makam Kişisel Verileri Koruma Kurumudur.
+          Bir veri koruma denetim makamına şikâyette bulunabilirsiniz. Özellikle yaşadığınız üye devletteki denetim makamına başvurabilirsiniz. Türkiye'de bu makam Kişisel Verileri Koruma Kurumudur.
       controller:
         title: Veri sorumlusu
         md: |

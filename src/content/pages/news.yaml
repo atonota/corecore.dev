@@ -24,7 +24,7 @@ translations:
         title: "Alle Neuigkeiten"
       topics:
         title: "Worüber wir berichten"
-        text: "Vier Themen ziehen sich durch unsere Meldungen. Jede davon erzählt, was gebaut, geprüft oder entschieden wurde."
+        text: "Vier Themen ziehen sich durch unsere Meldungen. Jede Meldung erzählt, was gebaut, geprüft oder entschieden wurde."
       top-product:
         title: "Produkt und Fahrplan"
         text: "Neue Fähigkeiten, geänderte Statusangaben und die nächsten Schritte auf dem Weg zum Start."
@@ -44,7 +44,7 @@ translations:
   en-GB:
     status: published
     title: News
-    summary: "What is moving: news from the product, the project and the team."
+    summary: "What is happening: news from the product, the project and the team."
     texts:
       list:
         title: "All news"
@@ -53,7 +53,7 @@ translations:
         text: "Four themes run through our news. Each item tells you what was built, tested or decided."
       top-product:
         title: "Product and roadmap"
-        text: "New capabilities, changed statuses and the next steps on the road to launch."
+        text: "New capabilities, status changes and the next steps on the road to launch."
       top-trust:
         title: "Security and data protection"
         text: "Audits, new documents in the trust centre and everything that touches your data."
@@ -85,10 +85,10 @@ translations:
         text: "Denetimler, güven merkezine eklenen yeni belgeler ve verilerinize dokunan her konu."
       top-partners:
         title: "İş ortakları ve pilot müşteriler"
-        text: "Bizimle kimlerin inşa ettiği, aramıza kimlerin katıldığı ve pilot ekiplerin neler öğrendiği."
+        text: "Bizimle birlikte kimlerin geliştirdiği, aramıza kimlerin katıldığı ve pilot ekiplerin neler öğrendiği."
       top-events:
         title: "Etkinlikler"
-        text: "Bizimle tanışabileceğiniz ve aklınıza takılan her şeyi sorabileceğiniz konferanslar, webinarlar ve çalıştaylar."
+        text: "Bizimle tanışabileceğiniz ve aklınıza takılan her şeyi sorabileceğiniz konferanslar, web seminerleri ve çalıştaylar."
       press:
         title: "Basın için"
         md: "{{product}} üzerine bir yazı mı hazırlıyorsunuz? Görüşmeye vakit ayırır, arka planı anlatır, mimariyi de taşlar yerine oturana kadar sabırla yeniden açıklarız."

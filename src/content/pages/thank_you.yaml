@@ -11,12 +11,12 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Danke, dass Sie uns geschrieben haben
-    summary: Wir haben Ihre Angaben erhalten. Jemand aus unserem Team meldet sich so bald wie möglich persönlich bei Ihnen.
+    title: Danke für Ihr Interesse
+    summary: Dieses Formular ist eine Vorschau. Es hat nichts gesendet, und Ihre Angaben haben dieses Gerät nicht verlassen. Bis das Formular freigeschaltet ist, erreichen Sie uns über die Kanäle auf der Kontaktseite.
     texts:
       next:
-        title: Bis wir uns melden
-        text: Falls Sie die Zeit bis dahin nutzen möchten, finden Sie hier guten Lesestoff.
+        title: Wie es weitergeht
+        text: Stöbern Sie in der Zwischenzeit gern weiter. Hier finden Sie guten Lesestoff.
       next-home:
         title: "Startseite"
         text: "Zurück zum Anfang und zum großen Überblick."
@@ -28,12 +28,12 @@ translations:
         text: "Alle Produkte auf einen Blick, jedes mit seinem ehrlichen Status."
   en-GB:
     status: published
-    title: Thank you for writing to us
-    summary: We have received your details. Someone from our team will get back to you personally as soon as possible.
+    title: Thank you for your interest
+    summary: This form is a preview. It sent nothing, and your details never left this device. Until the form goes live, you can reach us through the channels on the contact page.
     texts:
       next:
-        title: Until we reply
-        text: If you would like to make use of the time in between, here is some good reading.
+        title: Where to go next
+        text: Feel free to keep exploring. Here is some good reading.
       next-home:
         title: "Home"
         text: "Back to the beginning and the bigger picture."
@@ -45,15 +45,15 @@ translations:
         text: "Every product at a glance, each with its honest status."
   tr-TR:
     status: published
-    title: Bize yazdığınız için teşekkür ederiz
-    summary: Bilgilerinizi aldık. Ekibimizden biri en kısa sürede size bizzat dönecek.
+    title: İlginiz için teşekkür ederiz
+    summary: Bu form bir önizlemedir. Form hiçbir şey göndermedi ve bilgileriniz bu cihazdan çıkmadı. Form açılana kadar bize iletişim sayfasındaki kanallardan ulaşabilirsiniz.
     texts:
       next:
-        title: Biz size dönene kadar
-        text: Aradaki zamanı değerlendirmek isterseniz, işte birkaç güzel okuma önerisi.
+        title: Buradan nereye?
+        text: Siteyi gezmeye devam edebilirsiniz. İşte birkaç güzel okuma önerisi.
       next-home:
         title: "Ana sayfa"
-        text: "Başa ve büyük resme dönün."
+        text: "Ana sayfaya dönün ve projeye genel olarak göz atın."
       next-resources:
         title: "Kaynaklar"
         text: "Daha derine inmek isteyenler için rehberler ve makaleler."

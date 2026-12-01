@@ -23,7 +23,7 @@ translations:
           - Verarbeitung ausschließlich auf dokumentierte Weisung des Kunden.
           - Verpflichtung aller Personen mit Zugriff auf die Daten zur Vertraulichkeit.
           - Unterstützung bei Anfragen betroffener Personen.
-          - Meldung von Datenschutzverletzungen ohne unangemessene Verzögerung.
+          - Unverzügliche Meldung von Datenschutzverletzungen.
           - Löschung oder Rückgabe aller Daten nach Vertragsende.
       measures:
         title: Technische und organisatorische Maßnahmen
@@ -50,7 +50,7 @@ translations:
           - Deletion or return of all data when the contract ends.
       measures:
         title: Technical and organisational measures
-        md: Separate databases per tenant, encrypted transfer, role-based access rights, logged administrative actions and regular backups.
+        md: Separate databases per tenant, encryption in transit, role-based access rights, logged administrative actions and regular backups.
       request:
         title: Request the agreement
         md: Our sales team will send you the agreement ready for signature.

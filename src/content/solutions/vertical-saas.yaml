@@ -27,7 +27,7 @@ translations:
           3. Das Headless Panel baut Listen und Formulare aus Ihren DocType-Definitionen, und Sie müssen nicht jede Maske von Hand entwerfen.
           4. Press legt für jeden Mandanten eine eigene Site an.
 
-          {{app}} ist die erste Anwendung, die diesen Weg geht. Ihr erster Ausschnitt sind Urlaubsanträge mit Freigabe. {{app}} ist in Entwicklung.
+          {{app}} ist die erste Anwendung, die diesen Weg geht. Den Anfang machen Urlaubsanträge mit Freigabe. {{app}} ist in Entwicklung.
   en-GB:
     status: published
     slug: build-a-vertical-saas-app

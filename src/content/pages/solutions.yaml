@@ -66,7 +66,7 @@ translations:
   en-GB:
     status: published
     title: Solutions
-    summary: "Every solution starts with a task that eats into the working day. It brings the right products and services together on a path you can walk one step at a time."
+    summary: "Every solution starts with a task that eats into the working day. Each solution brings the right products and services together on a path you can walk one step at a time."
     texts:
       outcomes:
         title: What changes, measurably
@@ -84,7 +84,7 @@ translations:
         text: "For industries where regulation, approvals and confidential data set the pace."
       usecases:
         title: By use case
-        text: "For tasks that every SaaS product meets sooner or later."
+        text: "For tasks that every SaaS product faces sooner or later."
       bundle:
         title: What every solution contains
         text: A solution is not a brochure but a path. Every solution page gives you four things.
@@ -99,7 +99,7 @@ translations:
         text: A customer story that shows what the solution looks like on an ordinary working day.
       bun-status:
         title: An honest status
-        text: Every capability carries its status. You know what stands today and what is still being built.
+        text: Every capability carries its status. You know what is in place today and what is still being built.
       cta:
         title: "None of these quite fits?"
         md: "Tell us what you want to build. We read carefully, ask where we need to, and come back with a concrete proposal."

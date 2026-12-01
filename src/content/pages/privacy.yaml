@@ -58,7 +58,7 @@ translations:
   en-GB:
     status: published
     title: Privacy notice
-    summary: This notice explains what data arises when you visit this website and what happens to it.
+    summary: This notice explains what data is generated when you visit this website and what happens to it.
     texts:
       summary:
         title: In short
@@ -83,7 +83,7 @@ translations:
         md: |
           Our [cookie policy](/~page/cookies) sets out in detail how we handle cookies and similar technologies.
 
-          On your first visit, a notice at the bottom of the screen asks for your consent. Your browser stores that choice only in your device's local storage, under the key `corecore-consent`. It is never sent to a server. You can change or withdraw it at any time through the "Cookie settings" link in the footer of every page.
+          On your first visit, a notice at the bottom of the screen asks for your consent. Your browser stores that choice only in your device's local storage, under the key `corecore-consent`. It is never sent to a server. You can change or withdraw it at any time through the “Cookie settings” link in the footer of every page.
       forms:
         title: Forms
         md: The forms on this website do not currently send any data. After you submit one, you simply see a thank-you page.
@@ -92,7 +92,7 @@ translations:
         md: |
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
 
-          E-mail: datenschutz@example.com, telephone: +49 30 1234567
+          Email: datenschutz@example.com, telephone: +49 30 1234567
       rights:
         title: Your rights
         md: |

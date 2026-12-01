@@ -32,7 +32,7 @@ translations:
 
       - Updates for Frappe, ERPNext and {{product}} on a fixed calendar.
       - Monitoring, backups and restore tests.
-      - Handling of security advisories.
+      - Handling security advisories.
       - A monthly report on availability and incidents.
 
       ## Commitments
@@ -42,7 +42,7 @@ translations:
     status: published
     slug: isletim-ve-bakim
     title: "İşletim ve bakım"
-    summary: "Platformunuzu biz işletir, güncellemeleri biz yapar, arızalara biz yanıt veririz. Sözlerimiz kâğıt üzerinde, açık seçik durur."
+    summary: "Platformunuzu biz işletir, güncellemeleri biz yapar, arızalara biz yanıt veririz. Sözlerimizi yazılı ve açık seçik veririz."
     body: |
       ## Neleri üstleniriz?
 

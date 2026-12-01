@@ -3,38 +3,41 @@ type: job
 owner: site-team
 order: 2
 demo: true
+level: junior
+old_slugs: { de-DE: frontend-engineer-react, en-GB: frontend-engineer-react, tr-TR: react-on-yuz-muhendisi }
 translations:
   de-DE:
     status: published
-    slug: frontend-engineer-react
-    title: "Frontend Engineer React (m/w/d)"
-    summary: "Sie geben dem Headless Panel sein Gesicht, mit React und der Ant-Design-Familie. Ein typischer Morgen beginnt mit einer DocType-Definition und endet mit einem Formular, das auf Deutsch, Englisch und Türkisch gleich gut sitzt."
+    slug: junior-frontend-entwickler-react-typescript
+    title: "Junior Frontend-Entwickler (m/w/d)"
+    summary: "Sie geben dem Headless Panel sein Gesicht, mit React, TypeScript und der Ant-Design-Familie, und eine erfahrene Kollegin begleitet Sie dabei vom ersten Tag an. Ein typischer Morgen beginnt mit einer DocType-Definition und endet mit einem Formular, das auf Deutsch, Englisch und Türkisch gleich gut sitzt."
     location: "Istanbul oder remote"
     employment: "Vollzeit, unbefristet"
     body: |
       ## Ihre Aufgaben
 
       - Sie bauen Listen, Formulare und Berichte, die das Panel aus Metadaten erzeugt, also aus den DocType-Definitionen des Backends.
-      - Sie sorgen dafür, dass jede Ansicht WCAG 2.2 AA erfüllt, ob mit Tastatur, mit Bildschirmleser oder auf einem schmalen Telefon.
-      - Sie testen Oberflächen automatisiert in mehreren Browsern und Bildschirmgrößen, bevor ein Kunde sie zu Gesicht bekommt.
+      - Sie sorgen dafür, dass jede Ansicht WCAG 2.2 AA erfüllt, ob mit Tastatur, mit Screenreader oder auf einem schmalen Telefon.
+      - Sie testen Oberflächen automatisiert in mehreren Browsern und bei verschiedenen Bildschirmgrößen, bevor ein Kunde sie zu Gesicht bekommt.
 
       ## Ihr Profil
 
-      - Erfahrung mit React und TypeScript, gern auch mit großen Formularen und vielen Zuständen.
+      - Erste Berufserfahrung mit React und TypeScript, aus einem Praktikum, einem Werkstudentenjob oder eigenen Projekten, die Sie uns gern zeigen.
       - Gespür für klare Oberflächen in mehreren Sprachen, auch wenn ein deutsches Wort doppelt so lang ist wie sein englisches Gegenstück.
-      - Erfahrung mit automatischen Tests im Browser und die Geduld, einen wackeligen Test bis zu seiner Ursache zu verfolgen.
+      - Neugier auf automatische Tests im Browser. Wie man einen wackeligen Test bis zu seiner Ursache verfolgt, lernen Sie bei uns.
 
       ## Unser Angebot
 
-      - Gehalt zwischen 55.000 € und 70.000 € im Jahr.
+      - Gehalt zwischen 42.000 € und 50.000 € im Jahr.
+      - Eine feste Mentorin aus dem Panel-Team und ein Lernplan für Ihr erstes Jahr.
       - Ein eigener Arbeitsplatz im Büro in Istanbul, wann immer Sie Gesellschaft suchen.
   en-GB:
     status: published
-    slug: frontend-engineer-react
-    title: "Frontend Engineer, React"
-    summary: "You give the headless panel its face, using React and the Ant Design family. A typical morning starts with a DocType definition and ends with a form that sits equally well in German, English and Turkish."
+    slug: junior-frontend-developer-react-typescript
+    title: "Junior Frontend Developer"
+    summary: "You give the headless panel its face, using React, TypeScript and the Ant Design family, with an experienced colleague at your side from day one. A typical morning starts with a DocType definition and ends with a form that works equally well in German, English and Turkish."
     location: "Istanbul or remote"
-    employment: "Full time, permanent"
+    employment: "Full-time, permanent"
     body: |
       ## Your tasks
 
@@ -44,35 +47,37 @@ translations:
 
       ## Your profile
 
-      - Experience with React and TypeScript, ideally with large forms and plenty of state.
+      - Some professional experience with React and TypeScript, from an internship, a student job or projects of your own that you are happy to show us.
       - A feel for clear interfaces in several languages, even when a German word is twice as long as its English counterpart.
-      - Experience with automated browser tests and the patience to chase a flaky test down to its cause.
+      - Curiosity about automated browser tests. How to chase a flaky test down to its cause is something you will learn with us.
 
       ## What we offer
 
-      - A salary between €55,000 and €70,000 a year.
+      - A salary between €42,000 and €50,000 a year.
+      - A dedicated mentor from the panel team and a learning plan for your first year.
       - Your own desk in the Istanbul office, whenever you fancy some company.
   tr-TR:
     status: published
-    slug: react-on-yuz-muhendisi
-    title: "Ön Yüz Mühendisi, React"
-    summary: "Headless panelin yüzünü React ve Ant Design ailesiyle siz çizersiniz. Tipik bir sabah bir DocType tanımıyla başlar ve Almancada, İngilizcede ve Türkçede aynı rahatlıkla yerine oturan bir formla biter."
+    slug: junior-frontend-gelistirici-react-typescript
+    title: "Junior Frontend Geliştirici"
+    summary: "Headless panelin yüzünü React, TypeScript ve Ant Design ailesiyle siz çizersiniz. İlk günden itibaren deneyimli bir çalışma arkadaşınız yanınızdadır. Tipik bir sabah bir DocType tanımıyla başlar ve Almancada, İngilizcede ve Türkçede aynı rahatlıkla yerine oturan bir formla biter."
     location: "İstanbul veya uzaktan"
     employment: "Tam zamanlı, belirsiz süreli"
     body: |
       ## Görevleriniz
 
       - Panelin meta veriden, yani arka ucun DocType tanımlarından ürettiği listeleri, formları ve raporları siz kurarsınız.
-      - Her görünümün WCAG 2.2 AA düzeyini karşılamasını sağlarsınız. Kullanıcı klavyeyle, ekran okuyucuyla ya da dar bir telefon ekranından gelse de fark etmez.
+      - Her görünümün WCAG 2.2 AA düzeyini karşılamasını sağlarsınız. Görünüm klavyeyle, ekran okuyucuyla ya da dar bir telefon ekranında kullanılsa da fark etmez.
       - Arayüzleri, hiçbir müşteri görmeden önce farklı tarayıcılarda ve ekran boyutlarında otomatik olarak sınarsınız.
 
       ## Aradığımız kişi
 
-      - React ve TypeScript deneyimi, tercihen büyük formlar ve çok sayıda durumla.
-      - Birden çok dilde açık arayüz kurma sezgisi. Bir Almanca kelime İngilizce karşılığının iki katı uzun olduğunda bile.
-      - Tarayıcıda otomatik test deneyimi ve kararsız bir testi kökündeki nedene kadar izleyecek sabır.
+      - React ve TypeScript ile ilk iş deneyimi. Bu deneyim bir stajdan, yarı zamanlı bir işten ya da bize seve seve göstereceğiniz kendi projelerinizden gelebilir.
+      - Birden çok dilde anlaşılır arayüz kurma sezgisi, bir Almanca kelime İngilizce karşılığının iki katı uzun olduğunda bile.
+      - Tarayıcıda otomatik teste merak. Kararsız bir testi kökündeki nedene kadar izlemeyi bizimle öğrenirsiniz.
 
       ## Sunduklarımız
 
-      - Yıllık 55.000 € ile 70.000 € arasında maaş.
-      - Ne zaman bir çalışma arkadaşı ortamı isterseniz, İstanbul ofisinde size ait bir masa.
+      - Yıllık 42.000 € ile 50.000 € arasında maaş.
+      - Panel ekibinden size ayrılmış bir mentor ve ilk yılınız için bir öğrenme planı.
+      - Çalışma arkadaşlarınızın arasında olmak istediğiniz her gün, İstanbul ofisinde size ait bir masa.

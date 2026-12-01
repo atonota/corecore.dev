@@ -47,7 +47,7 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Arbeit, die man herzeigen kann
+    title: Arbeit, die man vorzeigen kann
     summary: Bei uns entsteht ein offenes Fundament für SaaS-Produkte, und jede Zeile, die Sie dazu beitragen, ist öffentlich. Arbeiten Sie remote oder in Berlin, Istanbul oder London.
     texts:
       list:
@@ -55,7 +55,7 @@ translations:
         text: "Jede Stelle mit Ort, Umfang und einem ehrlichen Blick auf den Arbeitsalltag. Ein Klick führt zur Ausschreibung und zum Bewerbungsformular."
       benefits:
         title: "Was Sie bei uns erwartet"
-        text: "Gute Arbeit braucht Ruhe, Werkzeug und Vertrauen. Hier ist, was wir dafür bereitstellen."
+        text: "Gute Arbeit braucht Ruhe, Werkzeug und Vertrauen. Das stellen wir dafür bereit."
       ben-remote:
         title: "Ortsunabhängig"
         text: "Arbeiten Sie im eigenen Arbeitszimmer, am Küchentisch oder in einem unserer drei Büros, ganz wie es Ihr Tag verlangt."
@@ -85,16 +85,16 @@ translations:
         text: "Innerhalb einer Woche hören Sie von uns, mit einer klaren Entscheidung und auf Wunsch mit ihrer Begründung."
       values:
         title: "Woran wir uns halten"
-        text: "Vier Sätze, die wir nicht an die Wand hängen, sondern jeden Tag im Code und im Gespräch einlösen."
+        text: "Vier Grundsätze, die wir nicht an die Wand hängen, sondern jeden Tag im Code und im Gespräch beherzigen."
       val-open:
         title: "Offen statt verschlossen"
         text: "Was wir bauen, liegt öffentlich auf dem Tisch. Wer offen arbeitet, schreibt sorgfältiger, und wer sorgfältig schreibt, muss weniger erklären."
       val-care:
         title: "Rücksicht als Handwerk"
-        text: "Eine Oberfläche, die jemand nicht bedienen kann, ist nicht fertig. Barrierefreiheit gehört bei uns zur Definition von gut, nicht zur Kür."
+        text: "Eine Oberfläche, die jemand nicht bedienen kann, ist nicht fertig. Barrierefreiheit ist bei uns Pflicht, nicht Kür."
       val-clarity:
         title: "Klarheit vor Tempo"
-        text: "Wir entscheiden lieber einmal gründlich als dreimal hastig. Jede größere Entscheidung wird aufgeschrieben, samt der Gründe, die dagegen sprachen."
+        text: "Wir entscheiden lieber einmal gründlich als dreimal hastig. Jede größere Entscheidung wird aufgeschrieben, samt den Gründen, die dagegen sprachen."
       val-craft:
         title: "Stolz auf das Unsichtbare"
         text: "Ein Fundament fällt nur auf, wenn es nachgibt. Wir freuen uns über die Arbeit, die niemand bemerkt, weil einfach alles hält."
@@ -118,22 +118,22 @@ translations:
     texts:
       list:
         title: "Open positions"
-        text: "Each role with its location, scope and an honest look at the working day. One click leads to the full posting and the application form."
+        text: "Each role with its location, scope and an honest look at the working day. One click takes you to the full job advert and the application form."
       benefits:
-        title: "What awaits you"
-        text: "Good work needs calm, proper tools and trust. Here is what we provide for it."
+        title: "What you can expect"
+        text: "Good work needs calm, proper tools and trust. Here is what we provide to make that possible."
       ben-remote:
         title: "Work from anywhere"
         text: "Work from your study, the kitchen table or one of our three offices, whatever your day calls for."
       ben-open:
         title: "Open source every day"
-        text: "Your code is public and bears your name. Show it in your CV instead of merely describing it."
+        text: "Your code is public and bears your name. Show it on your CV instead of merely describing it."
       ben-learning:
         title: "Learning budget"
         text: "€1,500 per year for courses, books and conferences. Your curiosity decides where the money goes."
       ben-time:
         title: "Predictable hours"
-        text: "Core hours from 10:00 to 15:00, so that conversations have a fixed place. The rest of the day is yours to arrange."
+        text: "Core hours from 10:00 to 15:00, so that there is a fixed time for conversations. The rest of the day is yours to arrange."
       process:
         title: "How applying works"
         text: "Four steps, usually finished within three weeks. At every stage you know where you stand."
@@ -148,13 +148,13 @@ translations:
         text: "A small, paid task from our real working day rather than an invented puzzle."
       proc-offer:
         title: "Offer"
-        text: "Within one week you will hear from us, with a clear decision and, if you wish, the reasons behind it."
+        text: "You will hear from us within a week, with a clear decision and, if you wish, the reasons behind it."
       values:
-        title: "What we hold to"
-        text: "Four principles we do not frame on a wall but keep every day, in the code and in conversation."
+        title: "What we stand by"
+        text: "Four principles we do not hang on the wall but live by every day, in the code and in conversation."
       val-open:
         title: "Open rather than closed"
-        text: "What we build lies openly on the table. People who work in the open write more carefully, and careful writing needs less explaining."
+        text: "Everything we build is out in the open. People who work in the open write more carefully, and careful writing needs less explaining."
       val-care:
         title: "Consideration as a craft"
         text: "An interface someone cannot use is not finished. For us, accessibility is part of the definition of good, not an optional extra."
@@ -189,7 +189,7 @@ translations:
         title: "Sizi neler bekliyor?"
         text: "İyi bir iş sükûnet, doğru araçlar ve güven ister. Bunlar için sunduklarımız burada."
       ben-remote:
-        title: "Yerden bağımsız"
+        title: "İstediğiniz yerden"
         text: "Çalışma odanızda, mutfak masanızda ya da üç ofisimizden birinde çalışın. Gününüz nereyi gerektiriyorsa orası sizin masanızdır."
       ben-open:
         title: "Her gün açık kaynak"
@@ -217,16 +217,16 @@ translations:
         text: "Bir hafta içinde size net bir kararla döneriz. İsterseniz kararın gerekçesini de paylaşırız."
       values:
         title: "Bağlı kaldığımız ilkeler"
-        text: "Duvara asmadığımız, her gün kodda ve sohbette yerine getirdiğimiz dört ilke."
+        text: "Duvara asmadığımız, her gün kodda ve sohbette yaşattığımız dört ilke."
       val-open:
         title: "Kapalı değil, açık"
-        text: "İnşa ettiğimiz her şey herkesin gözü önünde duruyor. Açık çalışan özenle yazar. Özenle yazan da daha az açıklama yapmak zorunda kalır."
+        text: "Kurduğumuz her şey herkesin gözü önünde duruyor. Açık çalışan özenle yazar. Özenle yazan da daha az açıklama yapmak zorunda kalır."
       val-care:
-        title: "Bir zanaat olarak özen"
-        text: "Birinin kullanamadığı bir arayüz bitmiş sayılmaz. Erişilebilirlik bizim için iyinin tanımının parçasıdır, süs değildir."
+        title: "Zanaatkâr özeni"
+        text: "Birinin kullanamadığı bir arayüz bitmiş sayılmaz. Erişilebilirlik bizim için iyi işin tanımına dâhildir, süs değildir."
       val-clarity:
         title: "Hızdan önce açıklık"
-        text: "Üç kez aceleyle karar vermektense bir kez derinlemesine karar vermeyi yeğleriz. Her büyük karar, karşısındaki gerekçelerle birlikte yazıya geçer."
+        text: "Üç kez aceleyle karar vermektense bir kez derinlemesine karar vermeyi yeğleriz. Her büyük karar, karşı gerekçeleriyle birlikte yazıya geçer."
       val-craft:
         title: "Görünmeyen işle gurur"
         text: "Bir temel ancak çöktüğünde fark edilir. Kimsenin görmediği işten keyif alırız, çünkü o sayede her şey ayakta kalır."

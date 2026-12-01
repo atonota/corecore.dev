@@ -53,7 +53,7 @@ translations:
   de-DE:
     status: published
     title: Wir bauen das Fundament, das uns selbst gefehlt hat
-    summary: Ein Team in drei Ländern, ein offenes Fundament für SaaS-Produkte und Code, den jeder lesen kann. Hier erzählen wir, wie es dazu kam.
+    summary: Ein Team in drei Ländern, ein offenes Fundament für SaaS-Produkte und Code, den alle lesen können. Hier erzählen wir, wie es dazu kam.
     texts:
       story:
         title: Wie alles begann
@@ -143,11 +143,11 @@ translations:
           [AtonotA besuchen](https://atonota.com)
       cta:
         title: Bauen Sie mit
-        md: Am Fundament wird noch gebaut, und es gibt Platz für weitere Hände. Wenn Sie offene Software lieben, sehen Sie sich unsere offenen Stellen an.
+        md: Am Fundament wird noch gebaut, und es gibt Platz für weitere Hände. Wenn Sie Open Source lieben, sehen Sie sich unsere offenen Stellen an.
         button: Offene Stellen ansehen
   en-GB:
     status: published
-    title: We are building the foundation we always missed
+    title: We are building the foundation we always wished we had
     summary: A team in three countries, an open foundation for SaaS products and code that anyone can read. This is how it came about.
     texts:
       story:
@@ -155,7 +155,7 @@ translations:
         md: |
           Behind {{product}} is a team of engineers, designers and operators. Each of us had built SaaS products before, and every time the work began in the basement: tenants, sign-in, permissions, billing. The same walls, raised again and again.
 
-          One Monday in March we decided to pour that foundation once and for all, openly and tested, for ourselves and for everyone who comes after us. The first house on it we are building ourselves: {{app}}, an HR application for companies in Turkey and Europe. It starts with leave requests and their approval.
+          One Monday in March we decided to pour that foundation once and for all, in the open and with tests, for ourselves and for everyone who comes after us. We are building the first house on it ourselves: {{app}}, an HR application for companies in Turkey and Europe. It starts with leave requests and their approval.
       approach:
         title: How we work
         text: Four principles that do not hang on a wall but hold every day.
@@ -167,7 +167,7 @@ translations:
         text: "Every new feature starts with a test that fails. Only once we know how success will be measured do we write the code."
       approach-languages:
         title: "Three languages"
-        text: "German, English and Turkish have stood on equal footing from the start. No language has to wait its turn."
+        text: "German, English and Turkish have stood on an equal footing from the start. No language has to wait its turn."
       approach-approval:
         title: "People decide"
         text: "The AI may suggest as much as it likes. Only a person may approve."
@@ -192,7 +192,7 @@ translations:
         text: "Leads architecture and the platform. Has known Frappe for many years, down to the lowest layer."
       team-product:
         title: "Head of Product"
-        text: "Listens closely to customers and turns their wishes into requirements and a clear order of work."
+        text: "Listens closely to customers and turns their wishes into requirements and clear priorities."
       team-design:
         title: "Head of Design"
         text: "Leads the interface, accessibility and the design system. Judges every draft by whether everyone can use it."
@@ -231,14 +231,14 @@ translations:
       investor:
         title: "AtonotA, our investor"
         md: |
-          {{product}} is backed by AtonotA, a holding company that takes stakes in a handful of software businesses and stays with them for years. AtonotA has also invested in {{idp}}, the identity service through which people sign in to {{product}}. Two products thus grow under one roof, each with its own team and its own roadmap.
+          {{product}} is backed by AtonotA, a holding company that takes stakes in a handful of software businesses and stays with them for years. AtonotA has also invested in {{idp}}, the identity service through which people sign in to {{product}}. So two products grow under one roof, each with its own team and its own roadmap.
 
           [Read the story of the investment](/~page/investors)
 
           [Visit AtonotA](https://atonota.com)
       cta:
         title: Build with us
-        md: Work on the foundation is still under way, and there is room for more hands. If you love open software, take a look at our open positions.
+        md: Work on the foundation is still under way, and there is room for more hands. If you love open-source software, take a look at our open positions.
         button: View open positions
   tr-TR:
     status: published
@@ -262,7 +262,7 @@ translations:
         text: "Her yeni yetenek, ilk çalıştırıldığında başarısız olan bir testle başlar. Başarıyı neyle ölçeceğimiz netleşmeden tek satır kod yazmayız."
       approach-languages:
         title: "Üç dil"
-        text: "Almanca, İngilizce ve Türkçe ilk günden eşit haklara sahip. Hiçbir dil kapıda sırasını beklemez."
+        text: "Almanca, İngilizce ve Türkçe ilk günden beri eşit haklara sahip. Hiçbir dil kapıda sırasını beklemez."
       approach-approval:
         title: "Kararı insan verir"
         text: "AI dilediği kadar öneride bulunabilir. Onay vermek ise yalnızca bir insanın işidir."
@@ -281,7 +281,7 @@ translations:
         text: "{{product}} için sorumluluğu omuzlayan altı kişi."
       team-ceo:
         title: "Genel Müdür"
-        text: "Stratejiyi ve iş ortaklıklarını yönetir. Daha önce on yıl boyunca B2B yazılımlar kurdu ve temellerin nereden çatladığını iyi bilir."
+        text: "Stratejiyi ve iş ortaklıklarını yönetir. Daha önce on yıl boyunca B2B yazılımlar geliştirdi ve temellerin nereden çatladığını iyi bilir."
       team-cto:
         title: "Teknoloji Direktörü"
         text: "Mimariyi ve platformu yönetir. Frappe'yi uzun yıllardır, en alt katmanına kadar tanır."
@@ -332,6 +332,6 @@ translations:
 
           [AtonotA sitesini ziyaret edin](https://atonota.com)
       cta:
-        title: Bizimle birlikte inşa edin
-        md: Temelde çalışma sürüyor ve yeni ellere yer var. Açık yazılımı seviyorsanız açık pozisyonlarımıza bir göz atın.
+        title: Temeli bizimle birlikte kurun
+        md: Temel üzerinde çalışma sürüyor ve yeni ellere yer var. Açık yazılımı seviyorsanız açık pozisyonlarımıza bir göz atın.
         button: Açık pozisyonları görün

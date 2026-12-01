@@ -3,11 +3,13 @@ type: job
 owner: site-team
 order: 3
 demo: true
+level: mid
+old_slugs: { de-DE: site-reliability-engineer, en-GB: site-reliability-engineer, tr-TR: site-guvenilirlik-muhendisi }
 translations:
   de-DE:
     status: published
-    slug: site-reliability-engineer
-    title: "Site Reliability Engineer (m/w/d)"
+    slug: mid-level-site-reliability-engineer
+    title: "Mid-Level Site Reliability Engineer (m/w/d)"
     summary: "Sie halten die Plattform bei Hetzner am Laufen und machen sie Woche für Woche ein Stück robuster. Ihr bester Tag ist einer, an dem niemand bemerkt, wie viel Sie gearbeitet haben."
     location: "Berlin, Istanbul oder remote"
     employment: "Vollzeit, unbefristet"
@@ -20,7 +22,7 @@ translations:
 
       ## Ihr Profil
 
-      - Erfahrung mit Linux, Containern und Infrastruktur als Code.
+      - Zwei bis vier Jahre Erfahrung mit Linux, Containern und Infrastruktur als Code.
       - Ruhe, wenn mitten in der Nacht der Alarm schrillt, und Freude an Abläufen, die so sauber sind, dass er selten schrillt.
 
       ## Unser Angebot
@@ -29,11 +31,11 @@ translations:
       - Bezahlte Rufbereitschaft nach festem Plan, lange im Voraus bekannt.
   en-GB:
     status: published
-    slug: site-reliability-engineer
-    title: "Site Reliability Engineer"
+    slug: mid-level-site-reliability-engineer
+    title: "Mid-level Site Reliability Engineer"
     summary: "You keep the platform at Hetzner running and make it a little more robust week by week. Your best day is one on which nobody notices how much you did."
     location: "Berlin, Istanbul or remote"
-    employment: "Full time, permanent"
+    employment: "Full-time, permanent"
     body: |
       ## Your tasks
 
@@ -43,7 +45,7 @@ translations:
 
       ## Your profile
 
-      - Experience with Linux, containers and infrastructure as code.
+      - Two to four years of experience with Linux, containers and infrastructure as code.
       - Calm when the alarm goes off in the middle of the night, and a love of processes so clean that it seldom does.
 
       ## What we offer
@@ -52,21 +54,21 @@ translations:
       - Paid on-call duty on a fixed rota, published well in advance.
   tr-TR:
     status: published
-    slug: site-guvenilirlik-muhendisi
-    title: "Site Güvenilirlik Mühendisi"
+    slug: mid-level-site-reliability-muhendisi
+    title: "Mid-Level Site Reliability Mühendisi"
     summary: "Hetzner üzerindeki platformu ayakta tutar ve onu hafta hafta biraz daha dayanıklı hâle getirirsiniz. En iyi gününüz, ne kadar çok çalıştığınızı kimsenin fark etmediği gündür."
     location: "Berlin, İstanbul veya uzaktan"
     employment: "Tam zamanlı, belirsiz süreli"
     body: |
       ## Görevleriniz
 
-      - alpha, beta, rc ve production ortamlarını işletirsiniz ve her birini avucunuzun içi gibi bilirsiniz.
+      - Alpha, beta, rc ve canlı ortamlarını işletirsiniz ve her birini avucunuzun içi gibi bilirsiniz.
       - Yedeklemeyi, güncellemeleri ve izlemeyi, hiçbir adım tek bir kişinin hafızasına bağlı kalmayana dek otomatikleştirirsiniz.
       - Arızaların suçlu aramadan incelenmesine öncülük eder, aynı hatanın ikinci kez yaşanmamasını sağlarsınız.
 
       ## Aradığımız kişi
 
-      - Linux, konteynerler ve kod olarak altyapı deneyimi.
+      - Linux, konteynerler ve kod olarak altyapı konusunda iki ile dört yıl arası deneyim.
       - Gecenin bir yarısı alarm çaldığında sakin kalabilmek ve alarmı nadiren çaldıracak kadar temiz süreçlerden keyif almak.
 
       ## Sunduklarımız

@@ -15,14 +15,14 @@ translations:
     body: |
       Wer {{product}} zu Kunden trägt, soll sich nicht allein auf den Weg machen. Das neue Partnerprogramm hat deshalb drei Stufen: Registered, Silver und Gold. Partner erhalten Schulungen, gemeinsame Vorführungen und eine feste Ansprechperson.
 
-      Den Anfang machen Lindenberg Bau Software und Marmara Lojistik Teknoloji, das eine Haus aus dem Bau, das andere aus der Logistik. Der Kreis ist eröffnet.
+      Den Anfang machen Lindenberg Bau Software und Marmara Lojistik Teknoloji, das eine Haus aus dem Bau, das andere aus der Logistik. Die Runde ist eröffnet.
   en-GB:
     status: published
     slug: partner-programme-launches
     title: "Partner programme launches with three tiers"
     summary: "Resellers, implementation partners and technology partners can apply from today."
     body: |
-      Nobody who carries {{product}} to customers should have to set out alone. The new partner programme therefore has three tiers: Registered, Silver and Gold. Partners receive training, joint demonstrations and a named contact.
+      Nobody who brings {{product}} to customers should have to go it alone. The new partner programme therefore has three tiers: Registered, Silver and Gold. Partners receive training, joint demonstrations and a named contact.
 
       The first to join are Lindenberg Bau Software and Marmara Lojistik Teknoloji, one from construction, the other from logistics. The circle is open.
   tr-TR:

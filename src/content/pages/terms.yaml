@@ -34,7 +34,7 @@ translations:
           Für die Inhalte verlinkter Websites sind deren Betreiber verantwortlich.
       service:
         title: Vertragspartner für den Dienst
-        md: Für den Dienst gelten eigene Vertragsbedingungen. Vertragspartner ist die Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt. Alle Preise gelten in Euro.
+        md: Für den Dienst gelten eigene Vertragsbedingungen. Vertragspartner ist die Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt. Alle Preise verstehen sich in Euro.
   en-GB:
     status: published
     title: Terms of use
@@ -46,7 +46,7 @@ translations:
       currency:
         title: How current the information is
         md: |
-          The information reflects the situation on the stated check date. It may change as the product evolves.
+          The information reflects the situation on the date it was last checked. It may change as the product evolves.
 
           Statuses are not a promise. A planned capability may change or be dropped.
       licence:
@@ -60,7 +60,7 @@ translations:
           The operators of linked websites are responsible for their content.
       service:
         title: Contracting party for the service
-        md: The service is governed by its own contract terms. The contracting party is Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt. All prices are in euro.
+        md: The service is governed by its own contract terms. The contracting party is Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt. All prices are in euros.
   tr-TR:
     status: published
     title: Kullanım koşulları

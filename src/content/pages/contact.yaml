@@ -94,20 +94,20 @@ translations:
         text: "Innerhalb von zwei Werktagen, meist deutlich früher. Anfragen zu Sicherheitslücken gehören nicht in dieses Formular, sondern in den vertraulichen Meldeweg im Trust Center."
       cfaq-demo:
         title: "Wie läuft eine Vorführung ab?"
-        text: "Eine Stunde per Video, mit einer Person aus dem Produktteam statt aus dem Vertrieb. Wir zeigen das, was es heute gibt, und sagen ehrlich, was noch in Arbeit ist."
+        text: "45 Minuten per Video, mit einer Person aus dem Produktteam statt aus dem Vertrieb. Wir zeigen das, was es heute gibt, und sagen ehrlich, was noch in Arbeit ist."
       cfaq-partner:
         title: "Wir möchten Partner werden. Wo beginnen wir?"
         text: "Wählen Sie im Formular das Anliegen „Partnerschaft“ und nennen Sie die Partnerart. Innerhalb einer Woche melden wir uns mit einem Termin für ein erstes Gespräch."
       cfaq-data:
         title: "Was geschieht mit meinen Angaben?"
-        text: "Solange kein Empfänger eingerichtet ist, verlässt das Formular Ihren Browser nicht. Später nutzen wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, wenn der Zweck erfüllt ist."
+        text: "Solange kein Empfänger eingerichtet ist, verlassen Ihre Angaben Ihren Browser nicht. Später nutzen wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, wenn der Zweck erfüllt ist."
       cfaq-language:
         title: "In welcher Sprache darf ich schreiben?"
         text: "Auf Deutsch, Englisch oder Türkisch. Wir antworten in der Sprache, in der Sie uns schreiben."
   en-GB:
     status: published
     title: Contact us
-    summary: "Every collaboration begins with a first message. Whether it is sales, a demonstration, partnership, a supplier enquiry, press or a general question: choose your topic and we will get back to you."
+    summary: "Every collaboration begins with a first message. Sales, a demonstration, a partnership, a supplier enquiry, press or a general question: choose your topic and we will get back to you."
     texts:
       form:
         title: Write to us
@@ -123,10 +123,10 @@ translations:
         text: "A 45-minute demonstration tailored to your use case. Slots are available from Monday to Friday."
       intent-partnership:
         title: "Partnership"
-        text: "Whether reselling, implementation or technology: we will introduce you to the partner programme."
+        text: "Whether you resell, implement or integrate technology, we will introduce you to the partner programme."
       intent-supplier:
         title: "Suppliers"
-        text: "Offers for services and products. We review them carefully through our supplier process."
+        text: "Proposals for services and products. We review them carefully through our supplier process."
       intent-media:
         title: "Press and media"
         text: "Interviews, background briefings and images for editorial teams."
@@ -155,16 +155,16 @@ translations:
         text: "The questions we hear most often before a first message."
       cfaq-response:
         title: "How quickly do you reply?"
-        text: "Within two working days, usually much sooner. Reports of security vulnerabilities do not belong in this form but in the confidential reporting channel in the trust centre."
+        text: "Within two working days, usually much sooner. Please report security vulnerabilities through the confidential reporting channel in the trust centre, not through this form."
       cfaq-demo:
         title: "What does a demonstration look like?"
-        text: "One hour by video, with someone from the product team rather than from sales. We show what exists today and say honestly what is still in progress."
+        text: "45 minutes by video, with someone from the product team rather than from sales. We show what exists today and say honestly what is still in progress."
       cfaq-partner:
         title: "We would like to become a partner. Where do we start?"
-        text: "Choose the enquiry type “Partnership” in the form and name the kind of partner you are. Within a week we will come back to you with a date for a first conversation."
+        text: "Choose the enquiry type “Partnership” in the form and name the kind of partner you are. We will get back to you within a week with a date for a first conversation."
       cfaq-data:
         title: "What happens to my details?"
-        text: "As long as no recipient is set up, the form does not leave your browser. Later we will use your details only to answer your enquiry and delete them once that purpose is fulfilled."
+        text: "As long as no recipient is set up, nothing you enter leaves your browser. Later we will use your details only to answer your enquiry and delete them once that purpose is fulfilled."
       cfaq-language:
         title: "Which language may I write in?"
         text: "German, English or Turkish. We reply in the language you write to us in."
@@ -219,16 +219,16 @@ translations:
         text: "İlk mesajdan önce bize en sık sorulan sorular."
       cfaq-response:
         title: "Ne kadar sürede yanıt veriyorsunuz?"
-        text: "İki iş günü içinde, çoğu zaman çok daha erken. Güvenlik açığı bildirimleri bu forma değil, güven merkezindeki gizli bildirim kanalına aittir."
+        text: "İki iş günü içinde, çoğu zaman çok daha erken. Güvenlik açıklarını bu formla değil, güven merkezindeki gizli bildirim kanalıyla bildirin."
       cfaq-demo:
         title: "Bir tanıtım nasıl geçer?"
-        text: "Satış ekibinden değil, ürün ekibinden biriyle bir saatlik bir görüntülü görüşme yaparız. Bugün var olanı gösterir, hâlâ üzerinde çalıştıklarımızı dürüstçe söyleriz."
+        text: "Satış ekibinden değil, ürün ekibinden biriyle 45 dakikalık bir görüntülü görüşme yaparız. Bugün var olanı gösterir, hâlâ üzerinde çalıştıklarımızı dürüstçe söyleriz."
       cfaq-partner:
-        title: "İş ortağı olmak istiyoruz. Nereden başlamalıyız?"
+        title: "İş ortağı olmak istiyorum. Nereden başlamalıyım?"
         text: "Formda “İş ortaklığı” konusunu seçin ve ortaklık türünüzü belirtin. Bir hafta içinde ilk görüşme için bir tarih önererek size döneriz."
       cfaq-data:
         title: "Bilgilerime ne olur?"
-        text: "Bir alıcı adres tanımlanmadığı sürece form tarayıcınızdan dışarı çıkmaz. İleride bilgilerinizi yalnız talebinizi yanıtlamak için kullanır, amaç yerine gelince sileriz."
+        text: "Bir alıcı adresi tanımlanmadığı sürece form tarayıcınızdan dışarı çıkmaz. İleride bilgilerinizi yalnızca talebinizi yanıtlamak için kullanırız ve amaç yerine gelince sileriz."
       cfaq-language:
         title: "Hangi dilde yazabilirim?"
         text: "Almanca, İngilizce ya da Türkçe. Size, bize yazdığınız dilde yanıt veririz."

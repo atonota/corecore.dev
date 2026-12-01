@@ -60,13 +60,13 @@ translations:
       cell-planned:
         title: Geplant
       cell-inherits:
-        title: Erbt die Rechte der Person
+        title: Erbt die Berechtigungen der Person
       row-tenancy:
         title: Eigene Site und Datenbank je Mandant
       row-signin:
         title: Anmeldung über OIDC mit {{idp}}
       row-permissions:
-        title: Rechte bis auf Datensatz und Feld
+        title: Berechtigungen bis auf Datensatz- und Feldebene
       row-metadata:
         title: Oberfläche aus Metadaten
       row-ai:
@@ -103,7 +103,7 @@ translations:
         title: Fragen zu den Produkten
       faq-start:
         title: Womit fange ich an?
-        text: Mit dem SDK. Es trägt Mandanten, Anmeldung, Berechtigungen und KI mit Freigabe. Panel, Assistent und Cloud setzen darauf auf.
+        text: Mit dem SDK. Es bringt Mandanten, Anmeldung, Berechtigungen und die KI mit Freigabe mit. Panel, Assistent und Cloud setzen darauf auf.
       faq-together:
         title: Muss ich alle vier Produkte nutzen?
         text: Nein. Das Panel spricht nur über die API mit dem Backend und lässt sich durch eine eigene Oberfläche ersetzen. Die Cloud ist ein Angebot, kein Muss.
@@ -117,7 +117,7 @@ translations:
         title: Kann ich einen anderen Identitätsanbieter nutzen?
         text: Ja. {{idp}} ist voreingestellt, doch jeder Anbieter, der OIDC beherrscht, kann an seine Stelle treten.
       cta:
-        title: Welches Produkt passt zu Ihnen?
+        title: Welches Produkt passt zu mir?
         md: Erzählen Sie uns von Ihrem Vorhaben, und wir helfen Ihnen bei der Auswahl. Schreiben Sie uns über die Kontaktseite.
   en-GB:
     status: published
@@ -128,7 +128,7 @@ translations:
         title: All products
       compare:
         title: The four building blocks side by side
-        text: Who brings what, at a glance. The entries follow the state of the requirements list, not our wishes.
+        text: What each one offers, at a glance. The entries follow the state of the requirements list, not our wishes.
         caption: Comparison of the capabilities of the SDK, the headless panel, the AI assistant and the cloud
       sdk:
         title: SDK
@@ -141,13 +141,13 @@ translations:
       cell-planned:
         title: Planned
       cell-inherits:
-        title: Inherits the person's rights
+        title: Inherits the user's permissions
       row-tenancy:
         title: Own site and database per tenant
       row-signin:
         title: Sign-in over OIDC with {{idp}}
       row-permissions:
-        title: Rights down to record and field
+        title: Permissions down to record and field level
       row-metadata:
         title: Interface built from metadata
       row-ai:
@@ -187,10 +187,10 @@ translations:
         text: With the SDK. It carries tenants, sign-in, permissions and AI with approval. The panel, the assistant and the cloud build on top of it.
       faq-together:
         title: Do I have to use all four products?
-        text: No. The panel talks to the back end through the API alone and can be replaced by an interface of your own. The cloud is an offer, not an obligation.
+        text: No. The panel talks to the back end through the API alone and can be replaced by an interface of your own. The cloud is an option, not an obligation.
       faq-status:
-        title: What exactly does "In development" mean?
-        text: Part of the work exists as merged and tested code, part of it does not yet. Every capability on the product pages carries its own status.
+        title: What exactly does “In development” mean?
+        text: Some of the work already exists as merged and tested code, and some does not yet. Every capability on the product pages carries its own status.
       faq-cloud:
         title: When will the cloud be available?
         text: "{{product}} Cloud is planned and follows once the platform core and billing are in place. The order comes from these dependencies, not from a calendar."
@@ -230,7 +230,7 @@ translations:
       row-permissions:
         title: Kayıt ve alan düzeyinde yetki
       row-metadata:
-        title: Üst veriden kurulan arayüz
+        title: Meta veriden kurulan arayüz
       row-ai:
         title: AI eylemleri yalnızca onaydan sonra
       row-ailog:
@@ -250,7 +250,7 @@ translations:
         title: Modelleyin
         text: İş dünyanızı alanları, kuralları ve yetkileriyle DocType olarak tarif edersiniz. Veritabanı ve API bu tariften doğar.
       path-tenant:
-        title: Kiracıları açın
+        title: Kiracı sitelerini açın
         text: Press her müşteriye kendi veritabanıyla ayrı bir Frappe sitesi açar. Planları ve faturaları da Press yönetir.
       path-signin:
         title: Girişi bağlayın
@@ -260,12 +260,12 @@ translations:
         text: Her değişiklik canlı ortama varmadan önce alpha, beta ve rc ortamlarından geçer.
       legend:
         title: Durum etiketleri ne anlama gelir?
-        text: Etiketlerin kaynağı, yönerge sitesindeki gereksinim listesidir. Durumlar orada güncellenir, bu sayfa yalnızca onların aynasını tutar.
+        text: Etiketlerin kaynağı, yönerge sitesindeki gereksinim listesidir. Durumlar orada güncellenir, bu sayfa yalnızca onlara ayna tutar.
       faq:
         title: Ürünlerle ilgili sorular
       faq-start:
         title: İşe nereden başlamalıyım?
-        text: SDK ile başlayın. Kiracıları, girişi, yetkileri ve onaylı AI'ı SDK taşır. Panel, asistan ve bulut bu temelin üzerine oturur.
+        text: SDK ile başlayın. Kiracıları, girişi, yetkileri ve insan onayıyla çalışan AI'ı SDK taşır. Panel, asistan ve bulut bu temelin üzerine oturur.
       faq-together:
         title: Dört ürünü birden kullanmak zorunda mıyım?
         text: Hayır. Panel arka uçla yalnızca API üzerinden konuşur, isterseniz yerine kendi arayüzünüzü koyabilirsiniz. Bulut ise bir seçenektir, zorunluluk değildir.
@@ -279,5 +279,5 @@ translations:
         title: Başka bir kimlik sağlayıcısı kullanabilir miyim?
         text: Evet. Varsayılan sağlayıcı {{idp}}, ama OIDC konuşan her sağlayıcı onun yerini alabilir.
       cta:
-        title: Size hangi ürün uyar?
+        title: Bana hangi ürün uyar?
         md: Bize planınızdan söz edin, seçimi birlikte yapalım. İletişim sayfasından yazmanız yeterli.

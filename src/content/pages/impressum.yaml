@@ -20,14 +20,14 @@ translations:
   en-GB:
     status: published
     title: Legal notice
-    summary: Information about the provider of this website, as required by § 5 of the German Digitale-Dienste-Gesetz (DDG).
+    summary: Information about the provider of this website, as required by section 5 of the German Digital Services Act (Digitale-Dienste-Gesetz, DDG).
     texts:
       provider:
         title: Provider
         md: |
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
 
-          Telephone: +49 30 1234567. E-mail: info@example.com
+          Telephone: +49 30 1234567. Email: info@example.com
   tr-TR:
     status: published
     title: Künye

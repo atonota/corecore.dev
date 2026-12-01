@@ -37,10 +37,10 @@ translations:
         md: |
           This solution is for teams that run many customers on one platform. Here a tenant means a customer organisation that uses the product.
 
-          If all customers share one database, a single forgotten filter is enough for customer A to see customer B’s invoices. Trust lost that way is hard to win back. That is why the project separates tenants from the start.
+          If all customers share one database, a single forgotten filter is enough for customer A to see customer B's invoices. Trust lost that way is hard to win back. That is why the project separates tenants from the start.
       approach:
         md: |
-          - **One site and one database per tenant.** One tenant’s data never reaches another site.
+          - **One site and one database per tenant.** One tenant's data never reaches another site.
           - **Press as the control plane.** Press creates sites and manages plans and invoices.
           - **Four environments at Hetzner:** alpha, beta, rc and production. The abbreviation rc stands for release candidate, the candidate for the next version.
           - **Leaving with deletion.** When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
@@ -55,7 +55,7 @@ translations:
         md: |
           Bu çözüm, birçok müşteriyi tek bir platformda ağırlayan ekipler içindir. Kiracı derken ürünü kullanan müşteri kuruluşunu kastediyoruz.
 
-          Bütün müşteriler tek bir veritabanını paylaşıyorsa unutulmuş tek bir filtre koşulu yeter: A müşterisi, B müşterisinin faturalarını görür. Böyle yitirilen güveni geri kazanmak çok zordur. Proje bu yüzden kiracıları ilk günden birbirinden ayırır.
+          Bütün müşteriler tek bir veritabanını paylaşıyorsa unutulmuş tek bir filtre koşulu yeter: A müşterisi, B müşterisinin faturalarını görür. Böyle yitirilen güveni geri kazanmak çok zordur. Bu yüzden kiracıları ilk günden birbirinden ayırıyoruz.
       approach:
         md: |
           - **Her kiracıya bir site ve bir veritabanı.** Bir kiracının verisi başka bir siteye geçmez.

@@ -29,7 +29,7 @@ translations:
     status: published
     slug: atlas-olcum
     title: "40 Auftraggeber, 40 getrennte Datenbanken"
-    summary: "Atlas Ölçüm betreibt seine Anwendung für Kalibrierprüfungen für 40 Auftraggeber, jeden mit eigener Datenbank. Im ersten Jahr gab es keinen einzigen Datenvorfall."
+    summary: "Atlas Ölçüm betreibt seine Kalibrieranwendung für 40 Auftraggeber, jeden mit eigener Datenbank. Im ersten Jahr gab es keinen einzigen Datenschutzvorfall."
     industry: "Messtechnik, Izmir"
     texts:
       challenge:
@@ -47,7 +47,7 @@ translations:
       res-uptime:
         title: "Verfügbarkeit im ersten Jahr"
       res-incidents:
-        title: "Datenvorfälle im ersten Jahr"
+        title: "Datenschutzvorfälle im ersten Jahr"
       quote:
         title: "Im O-Ton"
       story-quote:
@@ -85,25 +85,25 @@ translations:
     status: published
     slug: atlas-olcum
     title: "40 müşteri, 40 ayrı veritabanı"
-    summary: "Atlas Ölçüm, kalibrasyon denetimi uygulamasını her biri kendi veritabanına sahip 40 müşteri için çalıştırıyor. İlk yılda tek bir veri olayı bile yaşanmadı."
+    summary: "Atlas Ölçüm, kalibrasyon denetimi uygulamasını her birinin kendi veritabanı olan 40 müşteri için çalıştırıyor. İlk yılda tek bir veri güvenliği olayı bile yaşanmadı."
     industry: "Metroloji, İzmir"
     texts:
       challenge:
-        title: "Her şey nasıl başladı"
+        title: "Her şey nasıl başladı?"
         md: |
-          İzmir'deki laboratuvarda her kalibrasyon sertifikası bir seri numarası ve bir imza taşır. Müşteriler ölçüm verilerinin de aynı titizlikle birbirinden ayrı tutulmasını istiyordu. Oysa eski çözüm her şeyi ortak bir veritabanına koyuyordu ve her denetim aynı huzursuz soruyla açılıyordu.
+          İzmir'deki laboratuvarda her kalibrasyon sertifikası bir seri numarası ve bir imza taşır. Müşteriler ölçüm verilerinin de aynı titizlikle birbirinden ayrı tutulmasını istiyordu. Oysa eski çözüm her şeyi ortak bir veritabanına koyuyordu ve her denetim aynı tedirgin edici soruyla açılıyordu.
       approach:
         title: "Dönüm noktası"
         md: |
-          Ekip denetim uygulamasını bir Frappe uygulaması olarak baştan yazdı. O günden beri Press her müşteri için kendi veritabanına sahip ayrı bir site açıyor, işletimi ise {{product}} Cloud üstleniyor. Teknik müdür bugün o huzursuz soruyu site listesine tek bir bakışla yanıtlıyor.
+          Ekip denetim uygulamasını bir Frappe uygulaması olarak baştan yazdı. O günden beri Press her müşteriye kendi veritabanı olan ayrı bir site açıyor, işletimi ise {{product}} Cloud üstleniyor. Teknik müdür bugün o tedirgin edici soruyu site listesine tek bir bakışla yanıtlıyor.
       results:
-        title: "Neler değişti"
+        title: "Neler değişti?"
       res-tenants:
         title: "kiracı, her biri kendi veritabanıyla"
       res-uptime:
-        title: "ilk yıldaki erişilebilirlik"
+        title: "ilk yıldaki kullanılabilirlik"
       res-incidents:
-        title: "ilk yılda yaşanan veri olayı"
+        title: "ilk yılda yaşanan veri güvenliği olayı"
       quote:
         title: "Kendi sözleriyle"
       story-quote:

@@ -55,23 +55,23 @@ translations:
         title: "Offene Entscheidungen"
         text: "Was noch offen ist: Fragen, Risiken und Abhängigkeiten von außen."
       doc-rails:
-        title: "Arbeitsbereiche im Überblick"
-        text: "Sechs Arbeitsbereiche, jeder mit klarer Verantwortung und klaren Grenzen."
+        title: "Themenbereiche im Überblick"
+        text: "Sechs Themenbereiche, jeder mit klarer Verantwortung und klaren Grenzen."
       doc-press:
         title: "Bereich 1: Press"
         text: "Hier laufen Abonnements, Tarife und Bezahlung zusammen."
       doc-config:
-        title: "Bereich 2: Mandanten-Konfiguration"
+        title: "Bereich 2 (Teil 1): Mandanten-Konfiguration"
         text: "Die Einstellungen, die alle Mandanten-Sites miteinander teilen."
       doc-core:
-        title: "Bereich 2: platform_core"
+        title: "Bereich 2 (Teil 2): platform_core"
         text: "Berechtigungslogik, Meta-API und Ereigniswarteschlange unter einem Dach."
       doc-panel:
         title: "Bereich 3: Headless Panel"
-        text: "Wie das Panel aus Metadaten entsteht und welcher Rahmen es hält."
+        text: "Wie das Panel aus Metadaten entsteht und in welchem Rahmen es arbeitet."
       doc-identity:
         title: "Bereich 4: Identität"
-        text: "Keycloak, Einmalanmeldung und der Abgleich von Identitäten."
+        text: "Keycloak, Single Sign-on und der Abgleich von Identitäten."
       doc-ai:
         title: "Bereich 5: KI"
         text: "Agentendienst, Vorschau und die Freigabe durch einen Menschen."
@@ -97,7 +97,7 @@ translations:
         title: "{{idp}}"
         text: "Der Steckbrief des eigenständigen Anmeldeprodukts."
       start:
-        title: "Wo Sie anfangen"
+        title: "Wo fange ich an?"
         text: "Vier Wege in das Thema, je nachdem, mit welcher Frage Sie heute kommen."
       start-new:
         title: "Zum ersten Mal hier?"
@@ -114,7 +114,7 @@ translations:
   en-GB:
     status: published
     title: Resources
-    summary: "Guides, articles, reports and events about {{product}}, laid out like tools on a workbench. Below them begins the technical documentation: every requirement, every decision, every phase."
+    summary: "Guides, articles, reports and events about {{product}}, laid out like tools on a workbench. Below them is the technical documentation: every requirement, every decision, every phase."
     texts:
       list:
         title: All resources
@@ -124,14 +124,14 @@ translations:
         title: "Requirements"
         text: "Every single requirement, filterable by phase and status."
       doc-decisions:
-        title: "Fixed decisions"
+        title: "Settled decisions"
         text: "What has been decided, and where the project's scope ends."
       doc-catalogue:
         title: "Decision catalogue"
         text: "Decisions on identity, AI, interface and quality, neatly ordered."
       doc-open:
         title: "Open decisions"
-        text: "What is still open: questions, risks and outside dependencies."
+        text: "What is still open: questions, risks and external dependencies."
       doc-rails:
         title: "Work streams overview"
         text: "Six work streams, each with clear ownership and clear limits."
@@ -139,17 +139,17 @@ translations:
         title: "Stream 1: Press"
         text: "Where subscriptions, plans and payment come together."
       doc-config:
-        title: "Stream 2: Tenant configuration"
+        title: "Stream 2 (part 1): Tenant configuration"
         text: "The settings that every tenant site shares."
       doc-core:
-        title: "Stream 2: platform_core"
+        title: "Stream 2 (part 2): platform_core"
         text: "Permission engine, meta API and event queue under one roof."
       doc-panel:
         title: "Stream 3: Headless panel"
         text: "How the panel grows out of metadata, and the shell that holds it."
       doc-identity:
         title: "Stream 4: Identity"
-        text: "Keycloak, single sign-in and keeping identities in sync."
+        text: "Keycloak, single sign-on and keeping identities in sync."
       doc-ai:
         title: "Stream 5: AI"
         text: "Agent service, preview and approval by a person."
@@ -167,7 +167,7 @@ translations:
         text: "The shared template every application is built from."
       doc-shell:
         title: "Admin shell"
-        text: "What no admin panel may be without."
+        text: "What no admin panel should be without."
       doc-help:
         title: "Help and tours"
         text: "Rules for on-screen help and for guided tours."
@@ -181,7 +181,7 @@ translations:
         title: "New here?"
         text: "The getting-started guide for developers explains in half an hour what {{product}} is, what it is not and where to begin in the code."
       start-architecture:
-        title: "Want to understand the whole?"
+        title: "Want to see the big picture?"
         text: "The architecture guide leads layer by layer from the Frappe backend through Press to the headless panel."
       start-signin:
         title: "Planning sign-in?"
@@ -217,10 +217,10 @@ translations:
         title: "Ray 1: Press"
         text: "Aboneliklerin, planların ve ödemenin buluştuğu yer."
       doc-config:
-        title: "Ray 2: Kiracı yapılandırması"
+        title: "Ray 2 (1. bölüm): Kiracı yapılandırması"
         text: "Bütün kiracı sitelerinin paylaştığı ortak ayarlar."
       doc-core:
-        title: "Ray 2: platform_core"
+        title: "Ray 2 (2. bölüm): platform_core"
         text: "Yetki motoru, meta API ve olay kuyruğu aynı çatı altında."
       doc-panel:
         title: "Ray 3: Headless panel"
@@ -230,9 +230,9 @@ translations:
         text: "Keycloak, tek oturum açma ve kimliklerin eşitlenmesi."
       doc-ai:
         title: "Ray 5: AI"
-        text: "Ajan servisi, önizleme ve son sözü söyleyen insan onayı."
+        text: "Ajan hizmeti, önizleme ve son sözü söyleyen insan onayı."
       doc-ops:
-        title: "Ray 6: Operasyon"
+        title: "Ray 6: İşletim"
         text: "Günlük işleyişin içinden operatör işleri, destek ve muhasebe."
       doc-roadmap:
         title: "Yol haritası"
@@ -253,17 +253,17 @@ translations:
         title: "{{idp}}"
         text: "Bağımsız giriş ürününün kimlik kartı."
       start:
-        title: "Nereden başlamalı?"
+        title: "Nereden başlamalıyım?"
         text: "Bugün aklınızdaki soruya göre konuya girmenin dört yolu."
       start-new:
         title: "İlk kez mi buradasınız?"
         text: "Geliştiriciler için başlangıç rehberi, {{product}} ürününün ne olduğunu, ne olmadığını ve koda nereden başlayacağınızı yarım saatte anlatır."
       start-architecture:
         title: "Bütünü mü anlamak istiyorsunuz?"
-        text: "Mimari rehberi, Frappe arka ucundan Press'e ve oradan başsız panele kadar sizi katman katman gezdirir."
+        text: "Mimari rehberi, Frappe arka ucundan Press'e ve oradan headless panele kadar sizi katman katman gezdirir."
       start-signin:
         title: "Girişi mi planlıyorsunuz?"
         text: "OIDC ve {{idp}} rehberi, giriş ile yetkilerin nasıl birlikte çalıştığını ve sağlayıcıyı nasıl değiştirebileceğinizi gösterir."
       start-roadmap:
         title: "Sırada ne var diye mi merak ediyorsunuz?"
-        text: "Yol haritası P0 ile P7 arasındaki aşamaları bağımlılıklarına göre sıralar. Kimsenin tutamayacağı tarihler vermez."
+        text: "Yol haritası P0 ile P7 arasındaki fazları bağımlılıklarına göre sıralar. Kimsenin tutamayacağı tarihler vermez."

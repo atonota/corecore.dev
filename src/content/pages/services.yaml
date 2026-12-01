@@ -75,7 +75,7 @@ translations:
         text: "Wir schlagen Architektur, Umfang und Ablauf vor. Jeder Abschnitt endet mit einem festen, greifbaren Ergebnis."
       step-build:
         title: "Umsetzen"
-        text: "Wir bauen Seite an Seite mit Ihrem Team. Jede Änderung kommt mit Tests."
+        text: "Wir bauen Seite an Seite mit Ihrem Team. Zu jeder Änderung gehören Tests."
       step-run:
         title: "Betreiben"
         text: "Wir übernehmen den Betrieb selbst oder übergeben ihn geordnet an Ihr Team, wie ein Haus, bei dem jeder Schlüssel am richtigen Haken hängt."
@@ -103,7 +103,7 @@ translations:
         text: "Auf Deutsch, Englisch und Türkisch, im Gespräch ebenso wie in Dokumentation und Schulungen."
       faq-handover:
         title: "Können wir den Betrieb später selbst übernehmen?"
-        text: "Jederzeit. Jede Übergabe kommt mit Checkliste, Zugangsdaten im Tresor und einer gemeinsamen Probewoche."
+        text: "Jederzeit. Zu jeder Übergabe gehören eine Checkliste, Zugangsdaten im Tresor und eine gemeinsame Probewoche."
       faq-remote:
         title: "Kommen Sie auch zu uns?"
         text: "Gern. Workshops und Schulungen finden bei Ihnen, in unseren Büros in Berlin, Istanbul und London oder online statt."
@@ -136,8 +136,8 @@ translations:
         title: "Data protection from day one"
         text: "The data processing agreement, the access log and the deletion plan are in place before we see the first record."
       inc-price:
-        title: "Fixed prices in euro"
-        text: "Every package has a fixed price. Extra wishes are agreed beforehand, never discovered on the invoice."
+        title: "Fixed prices in euros"
+        text: "Every package has a fixed price. Extra requests are agreed beforehand, never discovered on the invoice."
       how:
         title: "How we work together"
         text: "Four steps lead from the first conversation to live operation."
@@ -152,23 +152,23 @@ translations:
         text: "We build side by side with your team. Every change comes with tests."
       step-run:
         title: "Run"
-        text: "We take over operation ourselves or hand it to your team in good order, like a house with every key on its proper hook."
+        text: "We run the system ourselves or hand it to your team in good order, like a house with every key on its proper hook."
       packages:
         title: "Packages and prices"
-        text: "Fixed packages to get started, everything else by quotation. All prices in euro, excluding VAT."
+        text: "Fixed packages to get started, everything else by quotation. All prices in euros, excluding VAT."
         caption: "Service packages with scope, outcome and price"
         columns: ["Package", "Scope", "Outcome", "Price"]
         rows:
-          - ["Architecture workshop", "Two days with your team, on site or online", "Target picture, data model and roadmap as a document", "€4,800"]
+          - ["Architecture workshop", "Two days with your team, on site or online", "Target architecture, data model and roadmap as a document", "€4,800"]
           - ["Roll-out package", "Set-up, tenants, sign-in and data migration", "A running environment with your master data", "from €18,500"]
           - ["Business application", "Development of a Frappe app on {{product}}", "A tested application with documentation", "on quotation"]
-          - ["Operations", "Updates, monitoring, backups and incident response", "Response times committed in the contract", "from €1,450 a month"]
+          - ["Operations", "Updates, monitoring, backups and incident response", "Contractually agreed response times", "from €1,450 a month"]
           - ["Training", "One day for up to twelve people", "Exercises on your own system, plus course notes", "€2,200"]
       faq:
         title: "Frequently asked questions about our services"
       faq-offer:
         title: "How quickly do we receive a quote?"
-        text: "After the first conversation we send you a written quote in euro within five working days."
+        text: "After the first conversation we send you a written quote in euros within five working days."
       faq-team:
         title: "Do you work alongside our own team?"
         text: "We prefer it. We build together, share every commit and let your team take on more, step by step."
@@ -183,7 +183,7 @@ translations:
         text: "Gladly. Workshops and training take place at your premises, at our offices in Berlin, Istanbul and London, or online."
       cta:
         title: "A quote for your project"
-        md: "Describe your project to us in a few sentences. You will receive a quote in euro."
+        md: "Describe your project to us in a few sentences. You will receive a quote in euros."
   tr-TR:
     status: published
     title: Hizmetler
@@ -233,7 +233,7 @@ translations:
         caption: "Kapsamı, sonucu ve fiyatıyla hizmet paketleri"
         columns: ["Paket", "Kapsam", "Sonuç", "Fiyat"]
         rows:
-          - ["Mimari çalıştayı", "Ekibinizle iki gün, yerinde ya da çevrim içi", "Hedef tablo, veri modeli ve yol haritası belgesi", "4.800 €"]
+          - ["Mimari çalıştayı", "Ekibinizle iki gün, yerinde ya da çevrim içi", "Hedef durum tasarımı, veri modeli ve yol haritası belgesi", "4.800 €"]
           - ["Kurulum paketi", "Kurulum, kiracılar, giriş ve veri aktarımı", "Ana verilerinizle çalışan bir ortam", "18.500 € ve üzeri"]
           - ["İş uygulaması", "{{product}} üzerinde bir Frappe uygulaması geliştirme", "Belgeleriyle birlikte sınanmış bir uygulama", "teklifle"]
           - ["İşletim", "Güncelleme, izleme, yedekleme ve arıza müdahalesi", "Sözleşmede yazılı yanıt süreleri", "aylık 1.450 € ve üzeri"]
@@ -241,7 +241,7 @@ translations:
       faq:
         title: "Hizmetlerimizle ilgili sık sorulan sorular"
       faq-offer:
-        title: "Teklifi ne kadar sürede alırız?"
+        title: "Teklifi ne kadar sürede alırım?"
         text: "Tanışma görüşmesinden sonraki beş iş günü içinde size avro cinsinden yazılı bir teklif göndeririz."
       faq-team:
         title: "Kendi ekibimizle birlikte mi çalışırsınız?"
@@ -250,8 +250,8 @@ translations:
         title: "Hangi dillerde çalışıyorsunuz?"
         text: "Almanca, İngilizce ve Türkçe çalışırız. Bu, görüşmeler için de, belgeler ve eğitimler için de geçerlidir."
       faq-handover:
-        title: "İşletimi sonra kendimiz devralabilir miyiz?"
-        text: "Dilediğiniz zaman devralabilirsiniz. Her devir bir kontrol listesi, kasada saklanan erişim bilgileri ve birlikte geçirilen bir deneme haftasıyla gelir."
+        title: "İşletimi sonra kendim devralabilir miyim?"
+        text: "Dilediğiniz zaman devralabilirsiniz. Her devir bir kontrol listesi, parola kasasında saklanan erişim bilgileri ve birlikte geçirilen bir deneme haftasıyla gelir."
       faq-remote:
         title: "Yanımıza da gelir misiniz?"
         text: "Memnuniyetle geliriz. Çalıştaylar ve eğitimler sizin yerinizde, Berlin, İstanbul ve Londra'daki ofislerimizde ya da çevrim içi yapılır."

@@ -27,7 +27,7 @@ translations:
     status: draft
     slug: sozluk
     title: "Sözlük"
-    summary: "Bir kiracı hangi dilde anılırsa anılsın aynı kiracı kalsın diye: üzerinde uzlaştığımız terimler Almanca, İngilizce ve Türkçe olarak yan yana."
+    summary: "Bir kiracı hangi dilde anılırsa anılsın aynı kiracı kalsın diye, üzerinde uzlaştığımız terimleri Almanca, İngilizce ve Türkçe olarak yan yana veriyoruz."
     texts:
       terms:
         title: "Terimler"

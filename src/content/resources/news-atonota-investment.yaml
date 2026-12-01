@@ -52,14 +52,14 @@ translations:
 
       ## Two products, one cycle
 
-      {{product}} takes its sign-in from {{idp}}, and the Frappe part of {{idp}} is built with {{product}}. Whoever works on one product improves the other along the way. The sign-in service nonetheless stays replaceable, and {{product}}'s own code stays under the MIT licence.
+      {{product}} takes its sign-in from {{idp}}, and the Frappe part of {{idp}} is built with {{product}}. Work on one product improves the other along the way. The sign-in service nonetheless stays replaceable, and the code of {{product}} itself stays under the MIT licence.
 
       Key figures and the rules of the partnership are on our [investor relations page](/~page/investors).
   tr-TR:
     status: published
     slug: atonota-yatirimi
     title: "AtonotA, {{product}} ve {{idp}} ürünlerine yatırım yaptı"
-    summary: "Holding AtonotA iki ürünün de arkasında duruyor. Sermaye temele, ekibe ve üç pazara akıyor."
+    summary: "AtonotA holdingi iki ürünün de arkasında duruyor. Sermaye temele, ekibe ve üç pazara akıyor."
     body: |
       Bazı ortaklıklar görkemli bir sahneyle başlar. Bu ortaklık ise bir mutfak masasında, iki kutu ve aralarında bir oktan oluşan bir çizimle başladı. Kutulardan birinin adı temeldi, ötekinin adı kapı. AtonotA ikisine de yatırım yaptı.
 
@@ -69,10 +69,10 @@ translations:
 
       ## Para nereye gidiyor?
 
-      - **Ürün:** {{product}} temeli tamamlanıyor. Kiracılar, yetkiler, headless panel ve onaylı çalışan AI asistanı bu işin parçası.
+      - **Ürün:** {{product}} temeli tamamlanıyor. Kiracılar, yetkiler, headless panel ve insan onayıyla çalışan AI asistanı bu işin parçası.
       - **Ekip:** Geliştirme, işletim ve teknik yazım alanlarında yeni kadrolar açılıyor.
       - **Pazarlar:** Almanya, Türkiye ve Birleşik Krallık. Üç dil ve tek para birimi.
-      - **Güven:** Bağımsız güvenlik denetimleri ve belgeleri açık bir güven merkezi.
+      - **Güven:** Bağımsız güvenlik denetimleri ve belgelerini herkese açan bir güven merkezi.
 
       ## İki ürün, tek döngü
 

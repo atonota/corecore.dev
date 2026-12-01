@@ -1,30 +1,47 @@
 ---
-// Open roles as a table: title (link to the job page), location and employment type.
+// Open roles as a table: title (link to the job page), level, location and employment type.
+// Level filter chips are radio buttons; :has() hides the other rows, so no JavaScript is needed.
 import { collectionRecords } from '../lib/site-data.mjs';
 import Icon from './Icon.astro';
 interface Props {
   ctx: any;
   caption: string;
 }
-const { ctx, caption } = Astro.props;
+const { ctx } = Astro.props;
+const LEVELS = ['junior', 'mid', 'senior', 'lead'];
 const jobs = collectionRecords(ctx.records, 'jobs', ctx.locale, {});
+const present = LEVELS.filter((l) => jobs.some((r: any) => r.level === l));
 ---
-<p class="count muted">{ctx.tp('listing.count', jobs.length)}</p>
-<div class="table-wrap roles-wrap" role="region" aria-label={ctx.t('roles.table')} tabindex="0">
-  <table class="roles">
-    <caption class="sr-only">{ctx.t('roles.table')}</caption>
-    <thead><tr><th scope="col">{ctx.t('roles.title')}</th><th scope="col">{ctx.t('roles.location')}</th><th scope="col">{ctx.t('roles.employment')}</th></tr></thead>
-    <tbody>
-      {jobs.map((r: any) => {
-        const tr = ctx.tr(r);
-        return (
-          <tr>
-            <th scope="row"><a class="role-link" href={ctx.record('jobs', r.id)}>{tr.title} <Icon name="arrow" /></a></th>
-            <td>{tr.location}</td>
-            <td>{tr.employment}</td>
-          </tr>
-        );
-      })}
-    </tbody>
-  </table>
+<div class="roles-block">
+  <p class="count muted">{ctx.tp('listing.count', jobs.length)}</p>
+  {present.length > 1 && (
+    <fieldset class="filter-chips">
+      <legend class="filter-legend">{ctx.t('roles.filter')}</legend>
+      <div class="chips">
+        <label class="choice chip-choice"><input type="radio" name="filter-level" value="all" checked /><span>{ctx.t('listing.all')}</span></label>
+        {present.map((l) => (
+          <label class="choice chip-choice"><input type="radio" name="filter-level" value={l} /><span>{ctx.t(`roles.levels.${l}`)}</span></label>
+        ))}
+      </div>
+    </fieldset>
+  )}
+  <div class="table-wrap roles-wrap" role="region" aria-label={ctx.t('roles.table')} tabindex="0">
+    <table class="roles">
+      <caption class="sr-only">{ctx.t('roles.table')}</caption>
+      <thead><tr><th scope="col">{ctx.t('roles.title')}</th><th scope="col">{ctx.t('roles.level')}</th><th scope="col">{ctx.t('roles.location')}</th><th scope="col">{ctx.t('roles.employment')}</th></tr></thead>
+      <tbody>
+        {jobs.map((r: any) => {
+          const tr = ctx.tr(r);
+          return (
+            <tr data-level={r.level}>
+              <th scope="row"><a class="role-link" href={ctx.record('jobs', r.id)}>{tr.title} <Icon name="arrow" /></a></th>
+              <td>{r.level && <span class={`chip chip-level chip-level-${r.level}`}>{ctx.t(`roles.levels.${r.level}`)}</span>}</td>
+              <td>{tr.location}</td>
+              <td>{tr.employment}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
 </div>

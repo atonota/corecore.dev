@@ -31,8 +31,8 @@ translations:
       ## What we take on
 
       - A thorough inventory of your data, roles and processes.
-      - Migration of the data into the tenant sites.
-      - Connection of your identity provider over OIDC.
+      - Migrating your data to the tenant sites.
+      - Connecting your identity provider over OIDC.
       - Training for your administrators.
 
       ## Outcome
@@ -53,4 +53,4 @@ translations:
 
       ## Sonuç
 
-      Altı ile on hafta sonra ekibiniz yeni sistemde çalışır. Geçiş gününe kadar eski çözüm de yan yana çalışmayı sürdürür. Bu, en iyi ihtimalle kimsenin ihtiyaç duymayacağı bir güvenlik ağıdır.
+      Altı ile on hafta sonra ekibiniz yeni sistemde çalışır. Geçiş gününe kadar eski sistem de yenisiyle yan yana çalışmayı sürdürür. Bu, en iyi ihtimalle kimsenin ihtiyaç duymayacağı bir güvenlik ağıdır.

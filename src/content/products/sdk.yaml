@@ -58,7 +58,7 @@ translations:
         md: |
           Der Code steht unter der MIT-Lizenz. Sie können ihn kostenlos nutzen.
 
-          Für den Betrieb als Dienst sind Tarife vorgesehen: Başlangıç, Büyüme, Kurumsal und ein Testtarif. Über die Preise ist noch nicht entschieden, veröffentlicht sind sie nicht.
+          Für den Betrieb als Dienst sind Tarife vorgesehen: Başlangıç (Start), Büyüme (Wachstum), Kurumsal (Unternehmen) und ein Testtarif. Über die Preise ist noch nicht entschieden, veröffentlicht sind sie nicht.
     texts:
       tenants:
         title: "Mandanten und Tarife"
@@ -68,7 +68,7 @@ translations:
         text: "Press legt für jeden Mandanten eine eigene Frappe-Site mit eigener Datenbank an. So bleiben die Daten der Mandanten sauber getrennt."
       plans-trial:
         title: "Tarife und Testphase"
-        text: "Die Projektunterlagen nennen drei Tarife, Başlangıç, Büyüme und Kurumsal, dazu einen Testtarif. Preise sind noch nicht veröffentlicht."
+        text: "Die Projektunterlagen nennen drei Tarife, Başlangıç (Start), Büyüme (Wachstum) und Kurumsal (Unternehmen), dazu einen Testtarif. Preise sind noch nicht veröffentlicht."
       billing:
         title: "Bezahlung und Rechnungen"
         text: "Bezahlung, Abonnement und E-Belege folgen mit der kaufmännischen Schicht in Phase P2."
@@ -79,7 +79,7 @@ translations:
         title: "Anmeldung mit {{idp}}"
         text: "{{idp}} ist das hauseigene Identitätsprodukt des Projekts, gebaut auf Keycloak. {{product}} bezieht seine Anmeldung von dort."
       sso:
-        title: "Einmal anmelden und abmelden"
+        title: "Einmal anmelden, einmal abmelden"
         text: "Wer sich einmal anmeldet, ist auf allen verbundenen Sites angemeldet. Und wer sich abmeldet, ist überall abgemeldet."
       persistent-id:
         title: "Dauerhafte Nutzerkennung"
@@ -115,7 +115,7 @@ translations:
         title: "Anwendungen auf dem SDK"
         text: "Jede Anwendung auf {{product}} durchläuft dieselbe Prüfliste, ohne Abkürzung."
       hrms-tr:
-        title: "Erste Anwendung {{app}}"
+        title: "Erste Anwendung: {{app}}"
         text: "{{app}} ist eine Personalanwendung auf Basis von Frappe HRMS. Den Anfang machen Urlaubsanträge mit Freigabe. {{app}} steht unter der Lizenz GPL-3.0."
       crm-webshop:
         title: "CRM und Webshop"
@@ -134,7 +134,7 @@ translations:
     status: published
     slug: sdk
     title: "{{product}} SDK"
-    summary: The groundwork for multi-tenant SaaS applications on Frappe. Sign-in, permissions, tenants and AI with approval belong to it from the start.
+    summary: The groundwork for multi-tenant SaaS applications on Frappe. Sign-in, permissions, tenants and AI with approval are built in from the start.
     blocks:
       problem:
         md: |
@@ -151,7 +151,7 @@ translations:
         md: |
           The code is released under the MIT licence. You can use it free of charge.
 
-          For running it as a service, plans are in preparation: Başlangıç, Büyüme, Kurumsal and a trial plan. Prices are still an open decision and have not been announced.
+          For running it as a service, plans are in preparation: Başlangıç (Starter), Büyüme (Growth), Kurumsal (Enterprise) and a trial plan. Prices have not yet been decided or announced.
     texts:
       tenants:
         title: "Tenants and plans"
@@ -161,7 +161,7 @@ translations:
         text: "Press creates a separate Frappe site with its own database for each tenant. That keeps the tenants' data cleanly apart."
       plans-trial:
         title: "Plans and trial"
-        text: "The project documents name three plans, Başlangıç, Büyüme and Kurumsal, plus a trial plan. Prices have not been announced."
+        text: "The project documents name three plans, Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise), plus a trial plan. Prices have not been announced."
       billing:
         title: "Payment and invoices"
         text: "Payment, subscriptions and e-documents arrive with the commercial layer in phase P2."
@@ -172,17 +172,17 @@ translations:
         title: "Sign-in with {{idp}}"
         text: "{{idp}} is the project's own identity product, built on Keycloak. {{product}} takes its sign-in from there."
       sso:
-        title: "Single sign-in and sign-out"
+        title: "Single sign-on and sign-out"
         text: "Sign in once, and you are signed in to every connected site. Sign out, and you are signed out of all of them."
       persistent-id:
         title: "Permanent user identity"
-        text: "Each person receives an identifier that never changes. Even a new e-mail address leaves it untouched."
+        text: "Each person receives an identifier that never changes. Even a new email address leaves it untouched."
       record-field-permissions:
         title: "Record and field permissions"
         text: "The permission engine rules on every single record and every field. The verdict is reached on the server, not in the browser."
       ai:
         title: "AI with human approval"
-        text: "The AI assistant works with exactly the rights of the person asking. Before any write action, it lays out a preview."
+        text: "The AI assistant works with exactly the permissions of the person asking. Before any write action, it lays out a preview."
       preview-approve:
         title: "Preview and approve"
         text: "The AI first shows what would change. The action runs only after approval, and the server verifies that the approval is really there."
@@ -203,12 +203,12 @@ translations:
         text: "When a tenant leaves the service, an orderly farewell follows: its data is deleted through a defined process."
       consent-centre:
         title: "Consent preference centre"
-        text: "A person sees and changes their consents in a single place."
+        text: "People see and change their consent choices in one place."
       apps:
         title: "Applications on the SDK"
         text: "Every application on {{product}} goes through the same checklist, with no shortcuts."
       hrms-tr:
-        title: "First application {{app}}"
+        title: "{{app}}, the first application"
         text: "{{app}} is an HR application built on Frappe HRMS. It begins with leave requests and an approval flow. {{app}} is licensed under GPL-3.0."
       crm-webshop:
         title: "CRM and Webshop"
@@ -244,14 +244,14 @@ translations:
         md: |
           Kod MIT lisansı altındadır. Onu ücretsiz kullanabilirsiniz.
 
-          Hizmet olarak işletim için planlar hazırlanıyor: Başlangıç, Büyüme, Kurumsal ve bir deneme planı. Fiyatlar hâlâ açık bir karardır ve henüz açıklanmadı.
+          Yönetilen hizmet için planlar hazırlanıyor: Başlangıç, Büyüme, Kurumsal ve bir deneme planı. Fiyatlar konusunda henüz karar verilmedi.
     texts:
       tenants:
         title: "Kiracılar ve planlar"
         text: "Her kiracı kendi evinde oturur: kendi veritabanı olan ayrı bir sitede. Siteleri, planları ve faturaları Press yönetir."
       site-per-tenant:
         title: "Kiracı başına ayrı site"
-        text: "Press her kiracı için kendi veritabanına sahip ayrı bir Frappe sitesi açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
+        text: "Press her kiracı için kendi veritabanı olan ayrı bir Frappe sitesi açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
       plans-trial:
         title: "Planlar ve deneme"
         text: "Proje belgeleri üç plan sayar: Başlangıç, Büyüme ve Kurumsal. Bunlara bir deneme planı eşlik eder. Fiyatlar henüz açıklanmadı."
@@ -287,7 +287,7 @@ translations:
         text: "Her AI işlemi kayda geçer. Kayıt, işlemi kimin başlattığını, ne zaman başlattığını ve içeriğini saklar."
       kvkk:
         title: "KVKK araçları"
-        text: "KVKK, Türkiye'deki Kişisel Verilerin Korunması Kanunu'dur. Bu araçlar kanunun isteklerini sistemin içinde karşılar."
+        text: "KVKK, Türkiye'deki Kişisel Verilerin Korunması Kanunu'dur. Bu araçlar kanunun gereklerini sistemin içinde karşılar."
       retention-requests:
         title: "Saklama ve veri talepleri"
         text: "Verilerin ne kadar saklanacağına yönetici karar verir. İlgili kişilerden gelen talepler, izi sürülebilir biçimde ele alınır."
@@ -311,7 +311,7 @@ translations:
         text: "Ürünün ilk kullanılabilir sürümü olan MVP'de operatörler Frappe'nin yönetim ekranında çalışır. Kendine ait bir operatör paneli MVP'den sonra gelir."
     faq:
       - q: "SDK'yı bugün kurabilir miyim?"
-        a: "Henüz değil. SDK'nın nasıl paketlenip dağıtılacağı hâlâ açık bir karardır. Kod, GitHub kuruluşunun depolarında yayımlanır."
+        a: "Henüz değil. SDK'nın nasıl paketlenip dağıtılacağı henüz karara bağlanmadı. Kod, GitHub kuruluşunun depolarında yayımlanır."
       - q: "Giriş için {{idp}} kullanmak zorunda mıyım?"
         a: "Hayır. {{idp}} varsayılan seçenektir, bir zorunluluk değildir. OIDC destekleyen başka herhangi bir sağlayıcı onun yerine geçebilir."
       - q: "Bir kiracının verisi nerede durur?"

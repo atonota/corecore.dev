@@ -39,7 +39,7 @@ translations:
       approach:
         title: "Der Wendepunkt"
         md: |
-          Das Team von {{product}} führte {{app}} ein und übernahm die Rollen aus dem bestehenden Verzeichnis. Angemeldet wird über den Identitätsdienst des Unternehmens, ein neues Passwort brauchte niemand. Heute stellt ein Staplerfahrer seinen Antrag in der Pause, und oft ist er freigegeben, bevor die nächste Schicht beginnt.
+          Unser Team führte {{app}} ein und übernahm die Rollen aus dem bestehenden Verzeichnis. Angemeldet wird über den Identitätsdienst des Unternehmens, ein neues Passwort brauchte niemand. Heute stellt ein Staplerfahrer seinen Antrag in der Pause, und oft ist er freigegeben, bevor die nächste Schicht beginnt.
       results:
         title: "Was sich verändert hat"
       res-weeks:
@@ -63,11 +63,11 @@ translations:
       challenge:
         title: "Where it started"
         md: |
-          Shift change at the Hamburg warehouse. Anyone who wanted time off slipped a note to their team lead or sent an e-mail that sank somewhere between the route plans. Team leads lost track. Every week HR answered dozens of follow-up questions, and nearly all of them were the same: has my request arrived?
+          Shift change at the Hamburg warehouse. Anyone who wanted time off slipped a note to their team lead or sent an email that sank somewhere among the route plans. Team leads lost track. Every week HR answered dozens of follow-up questions, and nearly all of them were the same: has my request arrived?
       approach:
         title: "The turning point"
         md: |
-          The {{product}} team rolled out {{app}} and took over the roles from the existing directory. People sign in through the company’s identity service, so nobody needed a new password. Today a forklift driver files a request during a break, and it is often approved before the next shift begins.
+          The {{product}} team rolled out {{app}} and imported the roles from the existing directory. People sign in through the company’s identity service, so nobody needed a new password. Today a forklift driver files a request during a break, and it is often approved before the next shift begins.
       results:
         title: "What changed"
       res-weeks:
@@ -89,7 +89,7 @@ translations:
     industry: "Lojistik, Hamburg"
     texts:
       challenge:
-        title: "Her şey nasıl başladı"
+        title: "Her şey nasıl başladı?"
         md: |
           Hamburg'daki depoda vardiya değişimi. İzin isteyen, ekip liderine bir kâğıt uzatıyor ya da sefer planlarının arasında kaybolup giden bir e-posta yazıyordu. Ekip liderleri işin izini çoktan kaybetmişti. İnsan kaynakları her hafta onlarca soruyu yanıtlıyordu ve bu soruların neredeyse hepsi aynıydı: Talebim ulaştı mı?
       approach:
@@ -97,13 +97,13 @@ translations:
         md: |
           {{product}} ekibi {{app}} uygulamasını devreye aldı ve rolleri şirketin var olan dizininden olduğu gibi aktardı. Çalışanlar şirketin kendi kimlik hizmetiyle giriş yapıyor, kimsenin yeni bir parola ezberlemesi gerekmedi. Bugün bir forklift operatörü talebini mola sırasında gönderiyor ve talep çoğu zaman bir sonraki vardiya başlamadan onaylanmış oluyor.
       results:
-        title: "Neler değişti"
+        title: "Neler değişti?"
       res-weeks:
         title: "haftada kullanıma geçiş"
       res-queries:
         title: "insan kaynaklarına gelen soruda azalma"
       res-people:
-        title: "çalışan izin talebini dijital olarak veriyor"
+        title: "çalışan izin talebini dijital olarak iletiyor"
       quote:
         title: "Kendi sözleriyle"
       story-quote:

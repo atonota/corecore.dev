@@ -3,24 +3,26 @@ type: job
 owner: site-team
 order: 1
 demo: true
+level: senior
+old_slugs: { de-DE: senior-frappe-entwickler, en-GB: senior-frappe-developer, tr-TR: kidemli-frappe-gelistirici }
 translations:
   de-DE:
     status: published
-    slug: senior-frappe-entwickler
-    title: "Senior Frappe Developer (m/w/d)"
-    summary: "Sie arbeiten am Herzstück: am Plattformkern und an den Fachanwendungen auf Frappe. Was Sie hier schreiben, läuft später auf jeder Mandanten-Site, und genau so sorgfältig gehen Sie damit um."
+    slug: senior-python-backend-entwickler
+    title: "Senior Python-Backend-Entwickler (m/w/d)"
+    summary: "Sie arbeiten am Herzstück: am Python-Backend des Plattformkerns und der Fachanwendungen. Was Sie hier schreiben, läuft später auf jeder Mandanten-Site, und genauso sorgfältig gehen Sie damit um."
     location: "Berlin oder remote"
     employment: "Vollzeit, unbefristet"
     body: |
       ## Ihre Aufgaben
 
-      - Sie entwickeln platform_core, das Identität, Berechtigungen und Menüdaten zu jeder Site trägt, und Fachanwendungen wie {{app}}.
+      - Sie entwickeln platform_core, das Identität, Berechtigungen und Menüdaten auf jede Site bringt, und Fachanwendungen wie {{app}}.
       - Sie schreiben zuerst den Test, sehen ihn scheitern und schreiben dann den Code, der ihn bestehen lässt.
       - Sie prüfen Pull Requests aus dem Team und der Community, gründlich und freundlich zugleich.
 
       ## Ihr Profil
 
-      - Mehrere Jahre Erfahrung mit Python und Frappe oder einem ähnlichen Framework.
+      - Mehrere Jahre Erfahrung in der Backend-Entwicklung mit Python. Erfahrung mit Frappe ist ein großes Plus.
       - Erfahrung mit Berechtigungen, Datenmodellen und APIs, auch dort, wo es unbequem wird.
       - Sie arbeiten gern öffentlich und dokumentieren so, dass Ihre Entscheidungen auch ohne Sie verständlich bleiben.
 
@@ -30,21 +32,21 @@ translations:
       - Lernbudget von 1.500 € im Jahr.
   en-GB:
     status: published
-    slug: senior-frappe-developer
-    title: "Senior Frappe Developer"
-    summary: "You work at the heart of it all: the platform core and the business applications on Frappe. What you write here will run on every tenant site, and you treat it with matching care."
+    slug: senior-python-backend-developer
+    title: "Senior Python Backend Developer"
+    summary: "You work at the heart of it all: the Python back end of the platform core and the business applications. What you write here will run on every tenant site, and you treat it with matching care."
     location: "Berlin or remote"
-    employment: "Full time, permanent"
+    employment: "Full-time, permanent"
     body: |
       ## Your tasks
 
       - You develop platform_core, which carries identity, permissions and menu data to every site, as well as business applications such as {{app}}.
       - You write the test first, watch it fail and then write the code that makes it pass.
-      - You review pull requests from the team and the community, thoroughly and kindly at once.
+      - You review pull requests from the team and the community, both thoroughly and kindly.
 
       ## Your profile
 
-      - Several years of experience with Python and Frappe or a similar framework.
+      - Several years of back-end development in Python. Experience with Frappe is a strong plus.
       - Experience with permissions, data models and APIs, including the places where they get awkward.
       - You enjoy working in the open and document your decisions so that they make sense without you in the room.
 
@@ -54,9 +56,9 @@ translations:
       - A learning budget of €1,500 a year.
   tr-TR:
     status: published
-    slug: kidemli-frappe-gelistirici
-    title: "Kıdemli Frappe Geliştirici"
-    summary: "İşin tam kalbinde çalışırsınız: platform çekirdeğinde ve Frappe üzerindeki iş uygulamalarında. Burada yazdığınız kod yarın her kiracı sitesinde çalışacak, siz de ona bu özenle yaklaşırsınız."
+    slug: kidemli-python-backend-gelistirici
+    title: "Kıdemli Python Backend Geliştirici"
+    summary: "İşin tam kalbinde çalışırsınız: platform çekirdeğinin ve iş uygulamalarının Python ile yazılan arka ucunda. Burada yazdığınız kod yarın her kiracı sitesinde çalışacak, siz de ona bu özenle yaklaşırsınız."
     location: "Berlin veya uzaktan"
     employment: "Tam zamanlı, belirsiz süreli"
     body: |
@@ -64,13 +66,13 @@ translations:
 
       - Kimliği, yetkileri ve menü verilerini her siteye taşıyan platform_core üzerinde ve {{app}} gibi iş uygulamalarında geliştirme yaparsınız.
       - Önce testi yazar, onun başarısız olduğunu görür, sonra testi geçirecek kodu yazarsınız.
-      - Ekipten ve topluluktan gelen değişiklik önerilerini (pull request) hem titizlikle hem de güler yüzle incelersiniz.
+      - Ekipten ve topluluktan gelen değişiklik önerilerini (PR) hem titizlikle hem de güler yüzle incelersiniz.
 
       ## Aradığımız kişi
 
-      - Python ve Frappe ya da benzer bir çatıyla birkaç yıllık deneyim.
+      - Python ile birkaç yıllık backend geliştirme deneyimi. Frappe deneyimi büyük bir artı.
       - Yetkiler, veri modelleri ve API'ler konusunda deneyim. İşin zorlaştığı köşeler de buna dâhil.
-      - Açıkta çalışmayı seversiniz. Kararlarınızı, siz odada olmasanız da anlaşılacak biçimde belgelersiniz.
+      - Herkesin gözü önünde çalışmayı seversiniz. Kararlarınızı, siz odada olmasanız da anlaşılacak biçimde belgelersiniz.
 
       ## Sunduklarımız
 

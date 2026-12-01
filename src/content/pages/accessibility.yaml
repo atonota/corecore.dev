@@ -58,8 +58,8 @@ translations:
       limits:
         title: Known limits
         md: |
-          - No test on real iOS and Android devices has taken place yet.
-          - No in-depth test with screen readers has taken place yet.
+          - We have not yet tested on real iOS and Android devices.
+          - We have not yet carried out an in-depth test with screen readers.
           - The technical documentation on the guideline site is available in Turkish only.
 
           Automated checks cover only part of the requirements. They do not prove full conformance.

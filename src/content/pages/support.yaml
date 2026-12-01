@@ -41,7 +41,7 @@ translations:
         text: "Für alle Fragen rund um Ihren Arbeitsbereich. Bitte senden Sie niemals Passwörter oder Zugangsdaten mit."
       levels:
         title: Support-Stufen
-        text: "Welche Hilfe Sie mit welchem Tarif erhalten, Seite an Seite. Die Community-Stufe steht allen offen, auch ohne Vertrag."
+        text: "Welche Hilfe Sie mit welchem Tarif erhalten, im direkten Vergleich. Die Community-Stufe steht allen offen, auch ohne Vertrag."
         caption: "Leistungen der Support-Stufen Community, Standard und Premium"
       level-community:
         title: "Community"
@@ -59,7 +59,7 @@ translations:
 
           Standard für die Anmeldung ist {{idp}}, das Identitätsprodukt des Projekts auf Basis von Keycloak. Diese Website hat kein Anmeldeformular und fragt nie nach einem Passwort.
 
-          Fragt eine Seite trotzdem nach Ihrem Passwort? Dann halten Sie kurz inne und prüfen Sie die Adresse in der Adresszeile.
+          Fragt eine Seite trotzdem nach Ihrem Passwort? Dann halten Sie kurz inne und prüfen Sie die Adresszeile Ihres Browsers.
       faq:
         title: Häufige Fragen
       faq-live:
@@ -119,7 +119,7 @@ translations:
         text: "For any question about your workspace. Please never include passwords or access details."
       levels:
         title: Support levels
-        text: "Which help you receive with which plan, side by side. The community level is open to everyone, with or without a contract."
+        text: "The help each plan includes, side by side. The community level is open to everyone, with or without a contract."
         caption: "Benefits of the Community, Standard and Premium support levels"
       level-community:
         title: "Community"
@@ -137,7 +137,7 @@ translations:
 
           The default sign-in is {{idp}}, the project's identity product based on Keycloak. This website has no sign-in form and never asks for a password.
 
-          Does a page ask for your password all the same? Then pause for a moment and check the address in the address bar.
+          If a page asks for your password anyway, pause and check the address in the address bar.
       faq:
         title: Frequently asked questions
       faq-live:
@@ -148,7 +148,7 @@ translations:
         text: "Always at the address of your workspace. This website is not a sign-in portal."
       faq-security:
         title: "How do I report a vulnerability?"
-        text: "Please not in a public issue. Use the confidential reporting route in the trust centre."
+        text: "Please do not use a public issue for this. Use the confidential reporting route in the trust centre."
       faq-language:
         title: "In which languages is support available?"
         text: "In German, English and Turkish."
@@ -211,7 +211,7 @@ translations:
       signin:
         title: Kullanıcılar nasıl giriş yapar?
         md: |
-          Her kiracının kendi adresinde kendi çalışma alanı vardır. Giriş her zaman orada yapılır, başka hiçbir yerde değil.
+          Her kiracının kendi adresinde kendi çalışma alanı vardır. Giriş yalnız orada yapılır.
 
           Varsayılan giriş yöntemi {{idp}} hizmetidir. {{idp}}, projenin Keycloak tabanlı kimlik ürünüdür. Bu sitede giriş formu yoktur ve bu site sizden hiçbir zaman parola istemez.
 
@@ -259,6 +259,6 @@ translations:
       l-languages:
         title: "Almanca, İngilizce ve Türkçe"
       l-named:
-        title: "Size ayrılmış bir ilgili kişi"
+        title: "Size ayrılmış bir irtibat kişisi"
       l-review:
-        title: "Taleplerinizin düzenli değerlendirmesi"
+        title: "Taleplerinizin düzenli olarak değerlendirilmesi"

@@ -34,7 +34,7 @@ translations:
     texts:
       approval:
         title: "Vorschlagen und freigeben"
-        text: "Der Assistent schlägt vor, ein Mensch entscheidet. An dieser Reihenfolge rüttelt nichts."
+        text: "Der Assistent schlägt vor, ein Mensch entscheidet. An dieser Reihenfolge wird nicht gerüttelt."
       preview-approve:
         title: "Vorschau und Freigabe"
         text: "Die KI zeigt zuerst eine Vorschau der Änderung. Erst nach der Freigabe läuft die Aktion."
@@ -56,7 +56,7 @@ translations:
     status: published
     slug: ai-assistant
     title: AI assistant with approval
-    summary: An assistant that proposes actions and carries them out only after your approval. It acts with the person's own rights and leaves a complete log.
+    summary: An assistant that proposes actions and carries them out only after your approval. It acts with the person's own permissions and leaves a complete log.
     blocks:
       problem:
         md: |
@@ -65,7 +65,7 @@ translations:
           That is why the {{product}} assistant follows fixed rules. It sees only what the person may see. Every write action appears first as a preview. It runs only after approval, and the server checks that approval.
       integrations:
         md: |
-          - **Replaceable AI providers.** An administrator registers the provider through a form.
+          - **Interchangeable AI providers.** An administrator registers the provider through a form.
           - **The same permissions as in the panel.** The decision is made on the server.
           - **A log of every action.** Who did what, and when, is recorded.
       pricing:
@@ -90,7 +90,7 @@ translations:
       - q: Can the AI change data without me?
         a: No. Every write action needs your approval, and the server checks it.
       - q: Which AI providers are supported?
-        a: The provider is replaceable. An administrator registers it through a form, and the key is stored encrypted.
+        a: You can switch providers. An administrator registers it through a form, and the key is stored encrypted.
   tr-TR:
     status: published
     slug: ai-asistani
@@ -108,11 +108,11 @@ translations:
           - **Paneldekiyle aynı yetkiler.** Karar sunucuda verilir.
           - **Her işlemin kaydı.** Kimin, ne zaman, ne yaptığı not edilir.
       pricing:
-        md: Asistan {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur. Hizmet olarak işletimin fiyatları henüz açıklanmadı.
+        md: Asistan {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur. Yönetilen hizmetin fiyatları henüz açıklanmadı.
     texts:
       approval:
         title: "Öner ve onayla"
-        text: "Asistan önerir, kararı bir insan verir. Bu sıralamayı hiçbir şey sarsamaz."
+        text: "Asistan önerir, kararı bir insan verir. Bu sırayı hiçbir şey bozamaz."
       preview-approve:
         title: "Önizle ve onayla"
         text: "AI önce değişikliğin bir önizlemesini gösterir. İşlem ancak onaydan sonra çalışır."

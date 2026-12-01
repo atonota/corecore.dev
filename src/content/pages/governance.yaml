@@ -44,9 +44,9 @@ translations:
           - Richtlinie zum Umgang mit Interessenkonflikten
           - Richtlinie zum Hinweisgebersystem
       shareholders:
-        title: "Gesellschafter und Investorin"
+        title: "Gesellschafterin und Investorin"
         md: |
-          Gesellschafterin ist die Holding [AtonotA](https://atonota.com), die auch hinter {{idp}} steht. AtonotA hält einen Sitz im Gesellschafterausschuss, erhält jeden Monat die wichtigsten Kennzahlen und jedes Quartal einen ausführlichen Bericht. Über Fahrplan, Architektur und Einstellungen entscheidet die Geschäftsführung selbst. Der Beirat bleibt unabhängig, und die MIT-Lizenz des eigenen Codes ist im Gesellschaftervertrag festgeschrieben.
+          Gesellschafterin ist die Holding [AtonotA](https://atonota.com), die auch hinter {{idp}} steht. AtonotA hält einen Sitz im Gesellschafterausschuss, erhält jeden Monat die wichtigsten Kennzahlen und jedes Quartal einen ausführlichen Bericht. Über Fahrplan, Architektur und Neueinstellungen entscheidet die Geschäftsführung selbst. Der Beirat bleibt unabhängig, und die MIT-Lizenz des eigenen Codes ist im Gesellschaftsvertrag festgeschrieben.
 
           [Mehr auf der Seite für Investor Relations](/~page/investors)
   en-GB:
@@ -114,6 +114,6 @@ translations:
       shareholders:
         title: "Ortak ve yatırımcı"
         md: |
-          Şirketin ortağı, {{idp}} ürününün de arkasında duran holding [AtonotA](https://atonota.com). AtonotA ortaklar komitesinde bir koltuğa sahip. Temel rakamları her ay, ayrıntılı raporu her çeyrekte alıyor. Yol haritasına, mimariye ve işe alımlara yönetim kendisi karar veriyor. Danışma kurulu bağımsız kalıyor. Kendi kodumuzun MIT lisansı da ortaklık sözleşmesine yazılmış durumda.
+          Ortağımız, {{idp}} ürününün de arkasında duran holding [AtonotA](https://atonota.com). AtonotA'nın ortaklar komitesinde bir koltuğu var. Temel rakamları her ay, ayrıntılı raporu her çeyrekte alıyor. Yol haritasına, mimariye ve işe alımlara yönetim kendisi karar veriyor. Danışma kurulu bağımsız kalıyor. Kendi kodumuzun MIT lisansı da ortaklık sözleşmesine yazılmış durumda.
 
           [Yatırımcı ilişkileri sayfasında daha fazlası](/~page/investors)

@@ -28,7 +28,7 @@ translations:
     status: published
     slug: cloud
     title: "{{product}} Cloud"
-    summary: "{{product}} als verwalteter Dienst. Wir betreiben Ihre Mandanten-Sites bei Hetzner, Sie widmen sich ganz Ihrer Anwendung."
+    summary: "{{product}} als verwalteter Dienst, derzeit in Entwicklung. Wir werden Ihre Mandanten-Sites bei Hetzner betreiben, Sie widmen sich ganz Ihrer Anwendung."
     blocks:
       problem:
         md: Ein mandantenfähiges System selbst zu betreiben frisst Zeit. Server, Sicherungen, Updates und Überwachung verlangen ein eigenes Team, und dieses Team schläft selten ruhig. Mit {{product}} Cloud nehmen wir Ihnen diese Arbeit ab.
@@ -42,7 +42,7 @@ translations:
     texts:
       hosting:
         title: "Verwalteter Betrieb"
-        text: "Wir betreiben, sichern und überwachen Ihre Mandanten-Sites, damit Sie es nicht müssen."
+        text: "Wir betreiben, sichern und überwachen Ihre Mandanten-Sites, damit Sie sich nicht darum kümmern müssen."
       managed-sites:
         title: "Sites auf Knopfdruck"
         text: "Neue Mandanten-Sites entstehen automatisch über Press."
@@ -54,7 +54,7 @@ translations:
         text: "Jede Änderung reist von alpha über beta und rc bis nach production."
       monitoring:
         title: "Überwachung rund um die Uhr"
-        text: "Störungen werden erkannt, bevor Ihre Nutzer sie bemerken."
+        text: "Wir wollen Störungen erkennen, bevor Ihre Nutzerinnen und Nutzer sie bemerken."
       plans:
         title: "Tarife"
         text: "Monatlich kündbar. Preise pro Mandant."
@@ -69,9 +69,9 @@ translations:
         features: [Bis zu 5 Mandanten, 250 Personen, KI-Assistent, Standard-Support]
       plan-enterprise:
         text: "Für große Organisationen mit eigenen Regeln und Anforderungen."
-        features: [Unbegrenzte Mandanten, Eigener Identitätsanbieter, Premium-Support, Auftragsverarbeitungsvertrag]
+        features: [Unbegrenzt viele Mandanten, Eigener Identitätsanbieter, Premium-Support, Auftragsverarbeitungsvertrag]
     faq:
-      - q: Wo liegen meine Daten?
+      - q: Wo liegen unsere Daten?
         a: In Rechenzentren von Hetzner in Deutschland und Finnland. Jeder Mandant hat eine eigene Datenbank.
       - q: Kann ich später selbst hosten?
         a: Ja. Der Code steht unter der MIT-Lizenz, Sie sind also nicht an uns gebunden. Wir unterstützen den Umzug in Ihren eigenen Betrieb.
@@ -79,7 +79,7 @@ translations:
     status: published
     slug: cloud
     title: "{{product}} Cloud"
-    summary: "{{product}} as a managed service. We run your tenant sites at Hetzner while you give your full attention to your application."
+    summary: "{{product}} as a managed service. We will run your tenant sites at Hetzner while you give your full attention to your application."
     blocks:
       problem:
         md: Running a multi-tenant system yourself eats time. Servers, backups, updates and monitoring demand a team of their own, and that team rarely sleeps soundly. With {{product}} Cloud, we take that work off your hands.
@@ -89,7 +89,7 @@ translations:
           - **Four environments:** alpha, beta, rc and production.
           - **Sign-in over OIDC** with {{idp}} or your own provider.
       pricing:
-        md: All prices are per tenant and month in euro, excluding VAT.
+        md: All prices are per tenant per month, in euros, excluding VAT.
     texts:
       hosting:
         title: "Managed operation"
@@ -105,19 +105,19 @@ translations:
         text: "Every change travels from alpha through beta and rc to production."
       monitoring:
         title: "Round-the-clock monitoring"
-        text: "Incidents are detected before your users notice them."
+        text: "We aim to detect incidents before your users notice them."
       plans:
         title: "Plans"
         text: "Cancellable monthly. Prices per tenant."
       plan-trial:
         text: "Try every feature for 14 days."
-        features: [1 tenant, 5 people, Community support]
+        features: [1 tenant, 5 users, Community support]
       plan-start:
         text: "For small teams starting out with one application."
-        features: [1 tenant, 25 people, Daily backups, Standard support]
+        features: [1 tenant, 25 users, Daily backups, Standard support]
       plan-growth:
         text: "For growing teams running several applications."
-        features: [Up to 5 tenants, 250 people, AI assistant, Standard support]
+        features: [Up to 5 tenants, 250 users, AI assistant, Standard support]
       plan-enterprise:
         text: "For large organisations with rules and requirements of their own."
         features: [Unlimited tenants, Your own identity provider, Premium support, Data processing agreement]
@@ -125,12 +125,12 @@ translations:
       - q: Where is my data stored?
         a: In Hetzner data centres in Germany and Finland. Each tenant has its own database.
       - q: Can I host it myself later?
-        a: Yes. The code is released under the MIT licence, so you are never tied to us. We support the move to your own operation.
+        a: Yes. The code is released under the MIT licence, so you are never tied to us. We will help you move to running it yourself.
   tr-TR:
     status: published
     slug: bulut
     title: "{{product}} Cloud"
-    summary: "{{product}}, yönetilen bir hizmet olarak. Kiracı sitelerinizi Hetzner üzerinde biz çalıştırırız, siz bütün dikkatinizi uygulamanıza verirsiniz."
+    summary: "{{product}} ürününü yönetilen bir hizmet olarak sunuyoruz. Kiracı sitelerinizi Hetzner üzerinde biz çalıştırırız, siz bütün dikkatinizi uygulamanıza verirsiniz."
     blocks:
       problem:
         md: Çok kiracılı bir sistemi kendiniz işletmek, zamanınızı sessizce kemirir. Sunucular, yedekler, güncellemeler ve izleme başlı başına bir ekip ister ve o ekibin uykusu nadiren rahat geçer. {{product}} Cloud ile bu yükü sizin yerinize biz taşırız.
@@ -143,7 +143,7 @@ translations:
         md: Bütün fiyatlar kiracı başına, aylık ve avro cinsindendir. KDV fiyatlara dahil değildir.
     texts:
       hosting:
-        title: "Yönetilen işletim"
+        title: "Yönetilen barındırma"
         text: "Kiracı sitelerinizi biz çalıştırır, yedekler ve izleriz. Bu yük sizin omzunuzda kalmaz."
       managed-sites:
         title: "Tek tıkla site"
@@ -159,21 +159,21 @@ translations:
         text: "Arızalar, kullanıcılarınız fark etmeden yakalanır."
       plans:
         title: "Planlar"
-        text: "Her ay iptal edebilirsiniz. Fiyatlar kiracı başınadır."
+        text: "Aboneliği her ay iptal edebileceksiniz. Fiyatlar kiracı başınadır."
       plan-trial:
-        text: "Bütün işlevleri 14 gün boyunca deneyin."
-        features: [1 kiracı, 5 kişi, Topluluk desteği]
+        text: "Hizmet açılınca bütün işlevleri 14 gün boyunca deneyebileceksiniz."
+        features: [1 kiracı, 5 kullanıcı, Topluluk desteği]
       plan-start:
         text: "Tek bir uygulamayla yola çıkan küçük ekipler için."
-        features: [1 kiracı, 25 kişi, Günlük yedek, Standart destek]
+        features: [1 kiracı, 25 kullanıcı, Günlük yedek, Standart destek]
       plan-growth:
         text: "Birden çok uygulamayı yürüten, büyüyen ekipler için."
-        features: [En fazla 5 kiracı, 250 kişi, AI asistanı, Standart destek]
+        features: [En fazla 5 kiracı, 250 kullanıcı, AI asistanı, Standart destek]
       plan-enterprise:
         text: "Kendi kuralları ve gereksinimleri olan büyük kurumlar için."
         features: [Sınırsız kiracı, Kendi kimlik sağlayıcınız, Premium destek, Veri işleme sözleşmesi]
     faq:
-      - q: Verilerim nerede durur?
+      - q: Verilerimiz nerede durur?
         a: Verileriniz Hetzner'in Almanya ve Finlandiya'daki veri merkezlerinde durur. Her kiracının kendi veritabanı vardır.
       - q: Sonra kendi sunucumda çalıştırabilir miyim?
-        a: Evet. Kod MIT lisansı altındadır, yani bize bağlı kalmazsınız. Kendi işletiminize geçerken bu yolculukta size eşlik ederiz.
+        a: Evet. Kod MIT lisansı altındadır, yani bize bağlı kalmazsınız. Kendi sunucularınıza geçerken bu yolda size eşlik ederiz.

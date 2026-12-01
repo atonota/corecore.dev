@@ -57,7 +57,7 @@ translations:
     status: published
     slug: brightwell-analytics
     title: "Sign-in connected in a single afternoon"
-    summary: "Brightwell Analytics uses its own identity service and the AI assistant with approval. Twelve teams now work with it, and admin work has shrunk by 35 per cent."
+    summary: "Brightwell Analytics uses its own identity service and the AI assistant with human approval. Twelve teams now work with it, and admin work has shrunk by 35 per cent."
     industry: "Data analytics, Manchester"
     texts:
       challenge:
@@ -89,7 +89,7 @@ translations:
     industry: "Veri analizi, Manchester"
     texts:
       challenge:
-        title: "Her şey nasıl başladı"
+        title: "Her şey nasıl başladı?"
         md: |
           Pazartesi sabahı, analiz ekibinin ayak üstü toplantısı. Ekip listedeki her araca aynı kimlik hizmetiyle giriş yapıyordu ve bu düzenin bozulmasını kimse istemiyordu. Kendi parolalarıyla gelen ikinci bir giriş sistemi söz konusu bile değildi.
       approach:
@@ -97,7 +97,7 @@ translations:
         md: |
           Var olan kimlik hizmeti tek bir öğleden sonrada OIDC ile {{product}} ürününe bağlandı. Ardından bir eğitim günü geldi. Bugün on iki ekip raporları için AI asistanını kullanıyor: Asistan değişiklik öneriyor, ekip her birini tek tek kendisi onaylıyor. Eskiden pazartesiyi baştan sona yutan raporlar artık çoğu zaman öğle arasından önce hazır.
       results:
-        title: "Neler değişti"
+        title: "Neler değişti?"
       res-afternoon:
         title: "öğleden sonrada kurulan bağlantı"
       res-admin:

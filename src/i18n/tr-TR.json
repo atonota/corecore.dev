@@ -10,11 +10,11 @@
     "menu": "Menü",
     "language": "Dil",
     "languageCurrent": "Dil: {language}",
-    "notAvailable": "Henüz mevcut değil",
+    "notAvailable": "Henüz yok",
     "currentLanguage": "şu anki dil",
-    "themeToLight": "Açık temayı kullanın",
-    "themeToDark": "Koyu temayı kullanın",
-    "themeToAuto": "Sistem temasını kullanın",
+    "themeToLight": "Açık temayı kullan",
+    "themeToDark": "Koyu temayı kullan",
+    "themeToAuto": "Sistem temasını kullan",
     "asOf": "Tarih: {date}",
     "ogDefaultAlt": "{product} logosu: iç içe iki yuvarlak köşeli kare ve yazı"
   },
@@ -59,22 +59,22 @@
       "one": "{count} kayıt",
       "other": "{count} kayıt"
     },
-    "readMore": "Ayrıntıyı okuyun",
-    "filter": "Türe göre süzün",
+    "readMore": "Ayrıntıları oku",
+    "filter": "Türe göre süz",
     "all": "Tümü",
     "featured": "Öne çıkan",
     "latest": "En yeni haber",
-    "readStory": "Hikâyeyi okuyun"
+    "readStory": "Hikâyeyi oku"
   },
   "detail": {
     "back": {
-      "products": "Bütün ürünleri görün",
-      "services": "Bütün hizmetleri görün",
-      "solutions": "Bütün çözümleri görün",
-      "customer_stories": "Bütün müşteri hikâyelerini görün",
-      "resources": "Bütün kaynakları görün",
-      "news": "Bütün haberleri görün",
-      "jobs": "Bütün iş ilanlarını görün"
+      "products": "Bütün ürünleri gör",
+      "services": "Bütün hizmetleri gör",
+      "solutions": "Bütün çözümleri gör",
+      "customer_stories": "Bütün müşteri hikâyelerini gör",
+      "resources": "Bütün kaynakları gör",
+      "news": "Bütün haberleri gör",
+      "jobs": "Bütün iş ilanlarını gör"
     },
     "publishedBy": "{org} ekibi yayımladı",
     "updated": "Güncelleme:"
@@ -91,7 +91,7 @@
     "faq": "Sık sorulan sorular"
   },
   "solution": {
-    "audience": "Kimler için ve hangi sorun?",
+    "audience": "Kimler için, hangi sorunu çözer?",
     "approach": "Önerilen yol",
     "products": "Kullanılan ürünler",
     "services": "İlgili hizmetler",
@@ -117,9 +117,9 @@
       "event": "Etkinlikler"
     },
     "docsTitle": "Teknik belgeler",
-    "docsText": "Gereksinimler, kararlar ve çalışma hatları yönerge sitesindedir. Yönerge sitesi projenin teknik belge merkezidir.",
-    "docsLanguage": "Yönerge sitesi bugün yalnız Türkçedir.",
-    "docsOpen": "Yönerge sitesini açın"
+    "docsText": "Gereksinimler, kararlar ve iş alanları yönerge sitesindedir. Yönerge sitesi projenin teknik belge merkezidir.",
+    "docsLanguage": "Yönerge sitesi şimdilik yalnız Türkçedir.",
+    "docsOpen": "Yönerge sitesini aç"
   },
   "contact": {
     "intentsTitle": "Konu nedir?",
@@ -145,7 +145,7 @@
     "formSubmit": "Mesajı gönder"
   },
   "trust": {
-    "reportButton": "Güvenlik açığını gizli bildirin",
+    "reportButton": "Güvenlik açığını gizli bildir",
     "securityTxt": "security.txt dosyasını açın"
   },
   "support": {
@@ -160,7 +160,7 @@
     "app-site": "Müşteriler için yazılan site.",
     "notOpened": "Bu depo henüz açılmadı.",
     "empty": "Depo açıldı. Depoda henüz kod yok.",
-    "open": "{repo} deposunu açın",
+    "open": "{repo} deposunu aç",
     "licence": "Lisans: {licence}"
   },
   "roadmap": {
@@ -207,13 +207,15 @@
     "eyebrow": "Hata 404",
     "title": "Sayfa bulunamadı",
     "text": "Bu adres sitede yok. Adres yanlış yazılmış olabilir.",
-    "home": "Ana sayfaya dönün",
-    "map": "Site haritasını açın"
+    "home": "Ana sayfaya dön",
+    "map": "Site haritasını aç"
   },
   "redirect": {
     "title": "Yönlendirme",
     "text": "Bu adres Almanca ana sayfaya gider.",
-    "link": "Almanca ana sayfaya gidin"
+    "link": "Almanca ana sayfaya git",
+    "movedText": "Bu iş ilanının adresi değişti. Yeni adrese yönlendiriliyorsunuz.",
+    "movedLink": "İş ilanına git"
   },
   "arch": {
     "title": "{product} mimarisi, yukarıdan aşağıya",
@@ -254,16 +256,16 @@
   "pricing": {
     "perMonth": "aylık",
     "onRequest": "Fiyat için bize yazın",
-    "choose": "Bu planı sorun",
-    "popular": "En çok seçilen"
+    "choose": "Bu plan hakkında bilgi al",
+    "popular": "Önerilen"
   },
   "job": {
-    "apply": "Başvurun",
+    "apply": "Başvur",
     "applyText": "Bize kendinizi birkaç cümleyle anlatın. Özgeçmiş göndermeniz zorunlu değildir."
   },
   "form": {
     "required": "(zorunlu)",
-    "privacyLink": "Gizlilik bildirimini okuyun",
+    "privacyLink": "Gizlilik bildirimini oku",
     "errorSummary": {
       "one": "Lütfen {count} alanı kontrol edin.",
       "other": "Lütfen {count} alanı kontrol edin."
@@ -291,7 +293,7 @@
       "workspace": "Çalışma alanınızın adresi",
       "category": "Bildirimin türü",
       "report": "Bildiriminiz",
-      "reply_email": "Size dönüş için e-posta adresi",
+      "reply_email": "Yanıt için e-posta adresiniz",
       "profile": "Profilinizin veya özgeçmişinizin bağlantısı"
     },
     "hint": {
@@ -354,13 +356,21 @@
     "title": "Pozisyon",
     "location": "Konum",
     "employment": "Çalışma biçimi",
-    "table": "Açık pozisyonlar tablosu"
+    "table": "Açık pozisyonlar tablosu",
+    "level": "Seviye",
+    "filter": "Seviyeye göre süz",
+    "levels": {
+      "junior": "Junior",
+      "mid": "Mid-Level",
+      "senior": "Kıdemli",
+      "lead": "Ekip Lideri"
+    }
   },
   "consent": {
     "eyebrow": "Gizlilik",
     "title": "Verileriniz, kararınız",
-    "text": "Bu site bugün çerez kullanmıyor. Analiz ya da reklam hizmeti de yüklemiyor. Yine de şimdiden soruyoruz. Böyle bir hizmet ileride eklenirse yalnız sizin seçiminiz geçerli olur. Seçiminizi alt bilgideki Çerez ayarları bağlantısıyla dilediğiniz an değiştirebilirsiniz.",
-    "policyLink": "Çerez politikasını okuyun",
+    "text": "Bu site bugün çerez kullanmıyor. Analiz ya da reklam hizmeti de yüklemiyor. Yine de şimdiden soruyoruz. Böyle bir hizmet ileride eklenirse yalnız sizin seçiminiz geçerli olur. Seçiminizi alt bilgideki “Çerez ayarları” bağlantısıyla dilediğiniz an değiştirebilirsiniz.",
+    "policyLink": "Çerez politikasını oku",
     "categoriesTitle": "Kategoriler",
     "necessary": "Zorunlu (her zaman açık)",
     "necessaryText": "Yalnız tema ve onay seçiminizi bu cihazda saklar.",

@@ -117,7 +117,7 @@ Marka görselini ve uygulama simgelerini `public` klasörü tutar. Ürün adı y
 
 Form gönderim adresi boşken formlar örnek modda çalışır. Bu modda form hiçbir veri göndermez. Ziyaretçi formu gönderince yalnız teşekkür sayfası açılır.
 
-Gönderim adresini yazınca formlar bu adrese veri gönderir.
+Gönderim adresini yazınca formlar bu adrese veri gönderir. O zaman teşekkür sayfasının metnini de değiştirin. Bugün bu metin formun hiçbir şey göndermediğini söylüyor. Metin `src/content/pages/thank_you.yaml` dosyasındadır.
 
 ## Derleme ne üretir?
 
@@ -200,3 +200,19 @@ Bütün renkler `src/styles/tokens.css` dosyasındadır. Bileşenler renkleri ya
 ## AtonotA
 
 AtonotA, ürüne ve kimlik ürününe yatırım yapan holdingdir. Yatırım hikâyesi yatırımcı ilişkileri sayfasındadır. Şirket sayfası ve kurumsal yönetim sayfası da AtonotA'yı anlatır. Haberler arasında bir yatırım duyurusu vardır. Bu sayfalardaki rakamlar, tarihler ve alıntılar örnektir. Hepsi `demo: true` taşır. Yayından önce gerçek bilgilerle değiştirin.
+
+## İş ilanları
+
+İş ilanları `src/content/jobs` klasöründedir. Her ilanın adı üç parçadan oluşur: seviye, teknoloji alanı ve görev. Örneğin "Kıdemli Python Backend Geliştirici" böyle bir addır. Frappe gibi ürün adlarını başlığa yazmayın. Bu adları ilanın beklentiler bölümüne yazın.
+
+Her ilanda `level` satırı vardır. Bu satır `junior`, `mid`, `senior` ya da `lead` olur. Kariyer sayfasındaki tablo seviyeyi ayrı bir sütunda gösterir. Ziyaretçi tabloyu seviyeye göre süzebilir. Süzme JavaScript olmadan da çalışır.
+
+Bir ilanın adresini değiştirirseniz eski adresi `old_slugs` satırına yazın. Site eski adreste küçük bir yönlendirme sayfası üretir. Bu sayfa ziyaretçiyi yeni adrese gönderir.
+
+## Onay kutusu ve form ölçüleri
+
+Formlardaki onay kutusu sitenin kendi tasarımıdır. Kutunun boyu, köşesi ve kutuyla yazı arasındaki boşluk ortak ölçülerden gelir. Bu ölçüler `src/styles/global.css` dosyasının başındadır. Adları `--control-box`, `--r-control`, `--gap-control`, `--r-card` ve `--pad-card` olur. Bütün form alanları aynı köşe ölçüsünü kullanır. Bütün kartlar da aynı köşe ve iç boşluk ölçüsünü kullanır.
+
+## Soru başlıkları
+
+Okurun kendi yaptığı işi soran başlık birinci tekil kişiyle yazılır. Örneğin "Nasıl katkı sağlarım?" doğrudur. "Nasıl katkı verirsiniz?" yanlıştır. Okurun şirkete sorduğu soru "siz" diye yazılır. Örneğin "Hangi dillerde çalışıyorsunuz?" doğrudur. Metnin gövdesi okura "siz" diye seslenir.

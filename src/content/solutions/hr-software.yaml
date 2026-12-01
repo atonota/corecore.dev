@@ -36,20 +36,20 @@ translations:
     blocks:
       audience:
         md: |
-          Monday morning in HR: leave requests are buried in e-mail threads, certificates wait in spreadsheets, and master data exists in three versions. An approval stalls because the team lead is on holiday too. And who changed that address? Nobody can say.
+          Monday morning in HR: leave requests are buried in e-mail threads, certificates wait in spreadsheets, and master data exists in three versions. An approval stalls because the team lead happens to be on holiday. And who changed that address? Nobody can say.
 
           This solution is for HR departments and HR software vendors who are ready to leave all that behind.
       approach:
         md: |
           1. {{app}} lays the foundation with leave requests and their approval.
-          2. Roles and permissions, down to individual records and fields, protect personnel data. If someone may not see a salary, they never see it.
+          2. Roles and permissions, down to individual records and fields, protect personnel data. If someone is not allowed to see a salary, they never see it.
           3. The AI assistant prepares requests. Only a person may approve, and every action is logged.
           4. KVKK tools govern retention and deletion, so data stays no longer than it is allowed to.
   tr-TR:
     status: published
     slug: insan-kaynaklari
     title: "İnsan kaynakları"
-    summary: "Onay akışları, roller ve KVKK ile GDPR çerçevesinde veri koruması taşıyan insan kaynakları uygulamaları. Hepsi {{app}} üzerine kurulur, böylece hiçbir talep bir e-posta kutusunun dibinde tozlanıp kalmaz."
+    summary: "Onay akışları, roller ve KVKK ve GDPR'a uygun veri koruması sunan insan kaynakları uygulamaları. Hepsi {{app}} üzerine kurulur, böylece hiçbir talep bir e-posta kutusunun dibinde tozlanıp kalmaz."
     outcome: "İzin onayları günler yerine saatler içinde"
     blocks:
       audience:

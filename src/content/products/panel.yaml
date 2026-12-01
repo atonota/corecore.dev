@@ -66,17 +66,17 @@ translations:
         title: Menü, Suche und Befehle
         text: Das Seitenmenü wächst aus den Metadaten. Globale Suche und Befehlspalette gehören fest zum Rahmen.
       users-roles:
-        title: Nutzer und Rollen
+        title: Personen und Rollen
         text: Die Administration verwaltet Personen, Rollen und Rechte direkt im Panel.
       ai-area:
         title: KI-Bereich im Panel
-        text: Neben dem Panel öffnet sich ein KI-Bereich. Dort bittet die Person um Vorschläge.
+        text: Neben dem Panel öffnet sich ein KI-Bereich. Dort holen Sie sich Vorschläge.
       reports:
         title: Berichte und Druck
         text: Auch Berichte, Dashboards und Druckansichten entstehen aus Metadaten.
       reports-list:
         title: Berichte
-        text: Personen filtern, gruppieren und summieren Datensätze. Berichte folgen denselben Berechtigungen wie alles andere.
+        text: Sie filtern, gruppieren und summieren Datensätze. Berichte folgen denselben Berechtigungen wie alles andere.
       dashboards:
         title: Dashboards
         text: Ein Dashboard versammelt die wichtigsten Zahlen auf einem Bildschirm.
@@ -91,16 +91,16 @@ translations:
         text: Die Administration ändert Einstellungen und Felder im Panel. Jede Änderung nimmt einen geregelten Weg.
       data-import:
         title: Datenimport
-        text: Personen übernehmen Datensätze gesammelt aus einer Datei, statt sie einzeln abzutippen.
+        text: Datensätze lassen sich gesammelt aus einer Datei übernehmen, statt sie einzeln abzutippen.
       help:
         title: Hilfe und Touren
         text: Die Hilfe erscheint dort, wo gerade gearbeitet wird. Beim ersten Besuch führt eine kurze Tour durch den Bildschirm.
       screen-help:
         title: Hilfe am Bildschirm
-        text: Neben jedem Bildschirm öffnet sich der passende Hilfetext.
+        text: Neben jeder Ansicht öffnet sich der passende Hilfetext.
       guided-tour:
         title: Geführte Tour
-        text: Schritt für Schritt zeigt die Tour neuen Personen, was auf einem Bildschirm wo zu finden ist.
+        text: Schritt für Schritt zeigt die Tour neuen Nutzerinnen und Nutzern, was in einer Ansicht wo zu finden ist.
     faq:
       - q: Kann ich das Panel ohne Frappe nutzen?
         a: Das Panel kennt nur den API-Vertrag. Heute ist das Backend von {{product}} auf Frappe allerdings die einzige Umsetzung dieses Vertrags.
@@ -114,7 +114,7 @@ translations:
     blocks:
       problem:
         md: |
-          Many admin interfaces have grown into their back end like ivy into an old wall. Then every change behind the scenes can knock the interface off its stride, often exactly where nobody is looking.
+          Many admin interfaces have grown into their back end like ivy into an old wall. So every change behind the scenes can knock the interface off its stride, often exactly where nobody is looking.
 
           Headless means that the interface lives apart from the back end. The panel knows the API contract and nothing else. Lists and forms come from the DocType definitions. In Frappe, a DocType describes one kind of record, such as a leave request.
       integrations:
@@ -143,10 +143,10 @@ translations:
         text: The side menu grows out of the metadata. Global search and a command palette are built into the shell.
       users-roles:
         title: Users and roles
-        text: Administrators manage people, roles and rights directly in the panel.
+        text: Administrators manage users, roles and permissions directly in the panel.
       ai-area:
         title: AI area in the panel
-        text: An AI area opens beside the panel. There the person asks for suggestions.
+        text: An AI area opens beside the panel. People can ask it for suggestions there.
       reports:
         title: Reports and printing
         text: Reports, dashboards and print views are built from metadata as well.
@@ -158,7 +158,7 @@ translations:
         text: A dashboard gathers the key figures on a single screen.
       print-views:
         title: Print views
-        text: Documents open ready to print and as PDF files.
+        text: Documents open ready to print or to save as PDF.
       settings:
         title: Settings and data import
         text: Administrators set up the system in the panel and bring in legacy data from files.
@@ -203,7 +203,7 @@ translations:
         md: |
           Panel {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur.
 
-          Hizmet olarak işletimin fiyatları henüz açıklanmadı.
+          Yönetilen hizmetin fiyatları henüz açıklanmadı.
     texts:
       shell:
         title: Kabuk ve temel işlevler
@@ -222,7 +222,7 @@ translations:
         text: Yönetici kişileri, rolleri ve yetkileri doğrudan panelden yönetir.
       ai-area:
         title: Paneldeki AI alanı
-        text: Panelin yanında bir AI alanı açılır. Kişi önerilerini orada ister.
+        text: Panelin yanında bir AI alanı açılır. Kullanıcı önerileri orada ister.
       reports:
         title: Raporlar ve yazdırma
         text: Raporlar, gösterge panoları ve yazdırma görünümleri de meta veriden doğar.
@@ -236,11 +236,11 @@ translations:
         title: Yazdırma görünümleri
         text: Belgeler hem yazdırmaya hazır hem de PDF dosyası olarak açılır.
       settings:
-        title: Ayarlar ve veri aktarımı
+        title: Ayarlar ve veri içe aktarma
         text: Yönetici sistemi panelden kurar ve eski verileri dosyalardan içeri alır.
       customise:
         title: Ayarlar ve özelleştirme
-        text: Yönetici ayarları ve alanları panelden değiştirir. Her değişiklik, kuralları belli bir yoldan geçer.
+        text: Yönetici ayarları ve alanları panelden değiştirir. Her değişiklik kuralları belirlenmiş bir yoldan geçer.
       data-import:
         title: Veri içe aktarma
         text: Kişiler kayıtları tek tek yazmak yerine bir dosyadan topluca içeri alır.

@@ -57,7 +57,7 @@ translations:
     body: |
       ## API sözleşmesi nedir?
 
-      API sözleşmesi, hangi uçların bulunduğunu ve her ucun hangi veriyi alıp hangi veriyi döndürdüğünü tarif eder. Onu fişle prizin ölçülerini belirleyen bir standart gibi düşünebilirsiniz: bu ölçülere uyan her parça ötekine oturur. OpenAPI, bu tür tanımlar için yaygın kullanılan bir dosya biçimidir.
+      API sözleşmesi, hangi uç noktaların bulunduğunu ve her uç noktanın hangi veriyi alıp hangi veriyi döndürdüğünü tarif eder. Onu fişle prizin ölçülerini belirleyen bir standart gibi düşünebilirsiniz: bu ölçülere uyan her parça ötekine oturur. OpenAPI, bu tür tanımlar için yaygın kullanılan bir dosya biçimidir.
 
       ## Neden sözleşme?
 

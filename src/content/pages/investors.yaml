@@ -65,7 +65,7 @@ translations:
     texts:
       highlights:
         title: "Kennzahlen auf einen Blick"
-        text: "Stand zum Ende des letzten Geschäftsjahres."
+        text: "Demo-Werte, Stand: Ende des letzten Geschäftsjahres."
       inv-arr:
         title: "jährlich wiederkehrender Umsatz"
       inv-growth:
@@ -106,7 +106,7 @@ translations:
         text: "Eine Holding, zwei Produkte und ein Kreislauf, in dem jedes Produkt das andere stärkt."
       fam-holding:
         title: "AtonotA hält und begleitet"
-        text: "Die Holding stellt Kapital, eine gemeinsame Rechts- und Finanzabteilung und einen langen Atem. Über Fahrpläne und Code entscheiden die Produktteams selbst."
+        text: "Die Holding stellt Kapital und eine gemeinsame Rechts- und Finanzabteilung und bringt einen langen Atem mit. Über Fahrpläne und Code entscheiden die Produktteams selbst."
       fam-product:
         title: "{{product}} baut das Fundament"
         text: "Mandanten, Berechtigungen, Panel und KI mit Freigabe: das Fundament, auf dem SaaS-Anwendungen entstehen."
@@ -128,7 +128,7 @@ translations:
         title: "Der Weg der Beteiligung"
       tl-seed:
         title: "AtonotA steigt ein"
-        text: "Die Gründungsinvestition wird unterzeichnet. Das Team hat ab jetzt Kapital für zwei ruhige Jahre."
+        text: "Der Vertrag über die Gründungsinvestition wird unterzeichnet. Das Team hat ab jetzt Kapital für zwei ruhige Jahre."
       tl-start:
         title: "Der erste Spatenstich"
         text: "Die Arbeit am gemeinsamen Fundament beginnt, offen und mit Tests von der ersten Zeile an."
@@ -139,12 +139,12 @@ translations:
         title: "{{idp}} wird eigenständig"
         text: "Der Identitätsdienst bekommt Namen, Website und eigenes Team, bleibt aber Teil der Familie."
       partner:
-        title: "Stimme des Investors"
+        title: "Stimme der Investorin"
         quote: "Wir haben nicht in eine Folie investiert, sondern in Menschen, die lieber ein Fundament prüfen, als eine Fassade zu streichen. Unsere Aufgabe ist es, ihnen dafür Zeit zu kaufen."
         role: "Managing Partner"
       governance:
         title: "Wie AtonotA mitredet und wo nicht"
-        text: "Eine gute Beteiligung hat klare Grenzen. Diese vier Regeln stehen im Gesellschaftervertrag."
+        text: "Eine gute Beteiligung hat klare Grenzen. Diese vier Regeln stehen im Gesellschaftsvertrag."
       gov-seats:
         title: "Ein Sitz, kein Übergewicht"
         text: "AtonotA hält in jeder Produktgesellschaft einen Sitz im Gesellschafterausschuss. Der Beirat bleibt mit drei externen Mitgliedern unabhängig."
@@ -153,7 +153,7 @@ translations:
         text: "Monatlich gehen die wichtigsten Kennzahlen an die Holding, jedes Quartal folgt ein ausführlicher Bericht mit Risiken und Fortschritt."
       gov-independence:
         title: "Unabhängige Produktteams"
-        text: "Fahrplan, Architektur und Einstellungen entscheiden die Teams selbst. AtonotA stimmt nur mit, wenn das Budget den Plan deutlich übersteigt."
+        text: "Fahrplan, Architektur und Einstellungen entscheiden die Teams selbst. AtonotA stimmt nur mit, wenn die Ausgaben das Budget deutlich übersteigen."
       gov-licence:
         title: "Open Source bleibt Open Source"
         text: "Der eigene Code von {{product}} steht unter der MIT-Lizenz, und dabei bleibt es. Diese Zusage ist vertraglich festgehalten."
@@ -167,10 +167,10 @@ translations:
         text: "Wie AtonotA in {{product}} und {{idp}} investiert hat und was daraus folgt."
       link-governance:
         title: "Unternehmensführung"
-        text: "Gremien, Richtlinien und die Rolle der Gesellschafter im Überblick."
+        text: "Gremien, Richtlinien und die Rolle der Gesellschafterin im Überblick."
       contact:
         title: "Sprechen Sie mit uns"
-        md: "Ihre Fragen zur Beteiligung beantworten wir gern persönlich. Schreiben Sie uns über das Kontaktformular. Innerhalb von zwei Werktagen erhalten Sie eine Antwort."
+        md: "Ihre Fragen zur Beteiligung beantworten wir gern persönlich. Schreiben Sie uns über das Kontaktformular. Sobald das Formular freigeschaltet ist, antworten wir innerhalb von zwei Werktagen."
         button: "Kontakt aufnehmen"
   en-GB:
     status: published
@@ -179,7 +179,7 @@ translations:
     texts:
       highlights:
         title: "Key figures at a glance"
-        text: "As at the end of the last financial year."
+        text: "Demo figures, as at the end of the last financial year."
       inv-arr:
         title: "annual recurring revenue"
       inv-growth:
@@ -193,7 +193,7 @@ translations:
         md: |
           AtonotA is a holding company with a simple conviction: good software is made where a team is allowed to stay with one thing for long enough. Rather than scattering small bets, AtonotA takes stakes in a handful of companies and walks beside them for years. Two of them are {{product}} and {{idp}}.
 
-          The two products belong together like a foundation and a front door. {{product}} is the open foundation for SaaS applications on Frappe. {{idp}} is the identity service through which people sign in to those applications. AtonotA holds both in one hand and makes sure they talk to each other without swallowing each other.
+          The two products belong together like a foundation and a front door. {{product}} is the open foundation for SaaS applications on Frappe. {{idp}} is the identity service through which people sign in to those applications. AtonotA owns both and makes sure they talk to each other without swallowing each other.
 
           You can learn more about the holding at [atonota.com](https://atonota.com).
       thesis:
@@ -205,10 +205,10 @@ translations:
         text: "Every euro has a job. Four areas share the capital between them."
       fund-product:
         title: "Product"
-        text: "Finishing the foundation: tenants, permissions, the headless panel and the AI assistant with approval. New business applications come only after that."
+        text: "Finishing the foundation: tenants, permissions, the headless panel and the AI assistant with human approval. New business applications come only after that."
       fund-team:
         title: "Team"
-        text: "New roles in engineering, operations and technical writing. Whoever joins us gets time for careful work rather than constant firefighting."
+        text: "New roles in engineering, operations and technical writing. Everyone who joins us gets time for careful work rather than constant firefighting."
       fund-markets:
         title: "Markets"
         text: "Germany, Turkey and the United Kingdom first. Three languages, one currency and one contracting party, wherever you buy from."
@@ -220,13 +220,13 @@ translations:
         text: "One holding, two products and a cycle in which each product strengthens the other."
       fam-holding:
         title: "AtonotA holds and supports"
-        text: "The holding provides capital, a shared legal and finance team and a long breath. Roadmaps and code remain the product teams' own decision."
+        text: "The holding provides capital, a shared legal and finance team and staying power. Roadmaps and code remain the product teams' own decision."
       fam-product:
         title: "{{product}} lays the foundation"
         text: "Tenants, permissions, panel and AI with approval: the groundwork on which SaaS applications are built."
       fam-idp:
         title: "{{idp}} opens the door"
-        text: "The Keycloak-based identity service signs people in over OIDC, securely and replaceably."
+        text: "The Keycloak-based identity service signs people in over OIDC, securely, and it can be swapped out."
       fam-loop:
         title: "A cycle, not a dependency"
         text: "{{product}} takes its sign-in from {{idp}}. The Frappe part of {{idp}}, in turn, is built with {{product}}. Every improvement on one side benefits the other, and yet the sign-in service can be swapped out at any time."
@@ -260,17 +260,17 @@ translations:
         title: "Where AtonotA has a say, and where it does not"
         text: "A good investment has clear limits. These four rules are written into the shareholders' agreement."
       gov-seats:
-        title: "One seat, no excess weight"
+        title: "One seat, no outsized influence"
         text: "AtonotA holds one seat on the shareholders' committee of each product company. The advisory board stays independent, with three external members."
       gov-rhythm:
         title: "A fixed reporting rhythm"
         text: "The key figures go to the holding every month, and every quarter brings a full report on risks and progress."
       gov-independence:
         title: "Independent product teams"
-        text: "The teams decide roadmap, architecture and hiring themselves. AtonotA votes only when spending would clearly exceed the plan."
+        text: "The teams decide roadmap, architecture and hiring themselves. AtonotA votes only when spending would clearly exceed the budget."
       gov-licence:
         title: "Open source stays open source"
-        text: "{{product}}'s own code is licensed under MIT, and so it remains. That promise is written into the contract."
+        text: "The code of {{product}} is licensed under MIT, and so it remains. That promise is written into the contract."
       links:
         title: "Read on"
       link-atonota:
@@ -284,12 +284,12 @@ translations:
         text: "Bodies, policies and the role of the shareholders at a glance."
       contact:
         title: "Talk to us"
-        md: "We are glad to answer your questions about the investment in person. Write to us through the contact form and you will hear back within two working days."
+        md: "We are happy to answer your questions about the investment directly. Write to us through the contact form and you will hear back within two working days."
         button: "Get in touch"
   tr-TR:
     status: published
     title: "Yatırımcı ilişkileri"
-    summary: "{{product}} ürününün arkasında, {{idp}} ürününü de taşıyan holding AtonotA duruyor. AtonotA'nın neden yatırım yaptığını, sermayenin neyi harekete geçirdiğini ve iki ürünün nasıl bağımsız ama birlikte büyüdüğünü burada okuyabilirsiniz."
+    summary: "{{product}} ürününün arkasında, {{idp}} ürününe de yatırım yapan holding AtonotA duruyor. AtonotA'nın neden yatırım yaptığını, sermayenin neyi harekete geçirdiğini ve iki ürünün nasıl bağımsız ama birlikte büyüdüğünü burada okuyabilirsiniz."
     texts:
       highlights:
         title: "Bir bakışta temel rakamlar"
@@ -305,7 +305,7 @@ translations:
       atonota:
         title: "AtonotA: arkamızda kim duruyor?"
         md: |
-          AtonotA, yalın bir inanca sahip bir holding. İyi yazılım, bir ekibin tek bir işin başında yeterince uzun kalabildiği yerde doğar. AtonotA bu yüzden pek çok küçük bahse girmek yerine az sayıda şirkete ortak olur ve onlara yıllarca eşlik eder. Bu şirketlerden ikisi {{product}} ve {{idp}}.
+          AtonotA, yalın bir inançla çalışan bir holding. İyi yazılım, bir ekibin tek bir işin başında yeterince uzun kalabildiği yerde doğar. AtonotA bu yüzden pek çok küçük bahse girmek yerine az sayıda şirkete ortak olur ve onlara yıllarca eşlik eder. Bu şirketlerden ikisi {{product}} ve {{idp}}.
 
           İki ürün, bir evin temeliyle kapısı gibi birbirini tamamlar. {{product}}, Frappe üzerinde kurulan SaaS uygulamaları için açık bir temeldir. {{idp}} ise insanların bu uygulamalara giriş yaptığı kimlik hizmetidir. AtonotA ikisini tek elde tutar ve birbirleriyle konuşmalarını, ama birbirlerini yutmamalarını sağlar.
 
@@ -319,7 +319,7 @@ translations:
         text: "Her avronun bir görevi var. Sermaye dört alan arasında paylaşılıyor."
       fund-product:
         title: "Ürün"
-        text: "Temelin tamamlanması: kiracılar, yetkiler, headless panel ve onaylı çalışan AI asistanı. Yeni iş uygulamaları ancak bundan sonra gelir."
+        text: "Temelin tamamlanması: kiracılar, yetkiler, headless panel ve insan onayıyla çalışan AI asistanı. Yeni iş uygulamaları ancak bundan sonra gelir."
       fund-team:
         title: "Ekip"
         text: "Geliştirme, işletim ve teknik yazım alanlarında yeni kadrolar. Aramıza katılan herkes yangın söndürmek yerine özenli çalışmaya zaman bulur."
@@ -337,10 +337,10 @@ translations:
         text: "Holding sermayeyi, ortak bir hukuk ve finans ekibini ve uzun soluklu bir sabrı sağlar. Yol haritasına ve koda ürün ekipleri kendileri karar verir."
       fam-product:
         title: "{{product}} temeli atar"
-        text: "Kiracılar, yetkiler, panel ve onaylı AI: SaaS uygulamalarının üzerinde yükseldiği temel."
+        text: "Kiracılar, yetkiler, panel ve insan onayıyla çalışan AI: SaaS uygulamalarının üzerinde yükseldiği temel."
       fam-idp:
         title: "{{idp}} kapıyı açar"
-        text: "Keycloak tabanlı kimlik hizmeti, insanları OIDC üzerinden güvenle giriş yaptırır. Hizmet gerektiğinde başkasıyla değiştirilebilir."
+        text: "Keycloak tabanlı kimlik hizmeti, insanların OIDC üzerinden güvenle giriş yapmasını sağlar. Hizmet gerektiğinde başkasıyla değiştirilebilir."
       fam-loop:
         title: "Bağımlılık değil, bir döngü"
         text: "{{product}} girişi {{idp}} üzerinden alır. {{idp}} ürününün Frappe tarafı da {{product}} ile kurulur. Bir taraftaki her iyileştirme ötekine de yarar. Yine de giriş hizmeti dilediğiniz an değiştirilebilir."
@@ -356,7 +356,7 @@ translations:
         title: "Ortaklığın yolculuğu"
       tl-seed:
         title: "AtonotA yola katılıyor"
-        text: "Kuruluş yatırımı imzalanıyor. Ekibin artık iki sakin yıl yetecek sermayesi var."
+        text: "Kuruluş yatırımı imzalanıyor. Ekibin artık iki sakin yıla yetecek sermayesi var."
       tl-start:
         title: "İlk kazma"
         text: "Ortak temel üzerindeki çalışma başlıyor. Çalışma açık yürüyor ve ilk satırdan itibaren testlerle korunuyor."
@@ -375,13 +375,13 @@ translations:
         text: "İyi bir ortaklığın sınırları açıktır. Bu dört kural ortaklık sözleşmesinde yazılıdır."
       gov-seats:
         title: "Bir koltuk, fazlası değil"
-        text: "AtonotA her ürün şirketinin ortaklar komitesinde bir koltuğa sahiptir. Danışma kurulu ise üç dış üyesiyle bağımsız kalır."
+        text: "AtonotA'nın her ürün şirketinin ortaklar komitesinde bir koltuğu vardır. Danışma kurulu ise üç dış üyesiyle bağımsız kalır."
       gov-rhythm:
         title: "Düzenli raporlama"
         text: "Temel rakamlar her ay holdinge gider. Her çeyrekte riskleri ve ilerlemeyi anlatan ayrıntılı bir rapor bunu izler."
       gov-independence:
         title: "Bağımsız ürün ekipleri"
-        text: "Yol haritasına, mimariye ve işe alımlara ekipler kendileri karar verir. AtonotA yalnız harcama planı belirgin biçimde aştığında oy kullanır."
+        text: "Yol haritasına, mimariye ve işe alımlara ekipler kendileri karar verir. AtonotA yalnızca harcamalar planı belirgin biçimde aştığında oy kullanır."
       gov-licence:
         title: "Açık kaynak, açık kaynak kalır"
         text: "{{product}} ürününün kendi kodu MIT lisansıyla yayımlanır ve öyle kalır. Bu söz sözleşmeye yazılmıştır."

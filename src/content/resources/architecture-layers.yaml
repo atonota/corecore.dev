@@ -59,7 +59,7 @@ translations:
 
       ## AI layer
 
-      Right beside the panel works the AI assistant. It acts with the rights of the person who asks it, and it proposes actions. It never has the last word: no write action runs without a person's approval, and every AI action leaves an entry in the log.
+      The AI assistant works right beside the panel. It acts with the rights of the person who asks it, and it proposes actions. It never has the last word: no write action runs without a person's approval, and every AI action leaves an entry in the log.
 
       ## platform_core
 

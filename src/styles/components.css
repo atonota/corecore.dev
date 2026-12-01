@@ -19,7 +19,7 @@
 
 /* Single-column grids of the new components: the column may shrink below its longest word, so a
    word that cannot hyphenate breaks inside the box instead of pushing the page sideways. */
-:where(.icon-item > div, .status-row > div, .bento-copy, .story-copy, .featured-copy, .news-copy, .tile-copy, .consent-copy, .consent-settings, .consent-categories, .sitemap-group, .sitemap-pages, .cert-card, .tab-panel, .tabs, .featured, .news-card, .news-entry, .story-metric, .quote-hero, .pull-quote) {
+:where(.icon-item-body, .status-row > div, .bento-copy, .story-copy, .featured-copy, .news-copy, .tile-copy, .consent-copy, .consent-settings, .consent-categories, .sitemap-group, .sitemap-pages, .cert-card, .tab-panel, .tabs, .featured, .news-card, .news-entry, .story-metric, .quote-hero, .pull-quote) {
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -49,7 +49,7 @@ html.no-hyphenation :is(.chip-link, .role-link, .map-link-main) {
   align-items: center;
 }
 
-:where(.grid-3, .icon-list, .icon-item, .bento, .bento-tile, .bento-copy, .tile, .tile-copy, .story-card, .story-copy, .featured, .featured-copy, .news-timeline, .news-entry, .news-card, .news-copy, .chips, .chip-row, .status-board, .status-row, .cert-grid, .cert-card, .tabs, .tab-list, .tab-panel, .quote-hero, .combo, .combo-button, .consent-inner, .consent-copy, .consent-actions, .consent-categories, .sitemap-intro, .sitemap-jump ul, .sitemap-group, .sitemap-group-head, .sitemap-pages, .compare-key, .collection, .cta-band .cta-box) > * {
+:where(.grid-3, .icon-list, .icon-item, .icon-item-row, .bento, .bento-tile, .bento-copy, .tile, .tile-copy, .story-card, .story-copy, .featured, .featured-copy, .news-timeline, .news-entry, .news-card, .news-copy, .chips, .chip-row, .status-board, .status-row, .cert-grid, .cert-card, .tabs, .tab-list, .tab-panel, .quote-hero, .combo, .combo-button, .consent-inner, .consent-copy, .consent-actions, .consent-categories, .sitemap-intro, .sitemap-jump ul, .sitemap-group, .sitemap-group-head, .sitemap-pages, .compare-key, .collection, .cta-band .cta-box) > * {
   min-width: 0;
 }
 
@@ -195,7 +195,7 @@ a.card:hover .card-more .icon {
   gap: var(--sp-5);
   margin-block-end: var(--sp-7);
   padding: var(--sp-4);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--c-surface);
   --elev: var(--sh-2);
   box-shadow: var(--elev);
@@ -272,7 +272,7 @@ a.card:hover .card-more .icon {
   display: grid;
   gap: var(--sp-4);
   padding: var(--sp-4);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--c-surface);
   color: var(--c-ink);
   text-decoration: none;
@@ -319,7 +319,7 @@ a.card:hover .card-more .icon {
   position: relative;
   min-height: var(--tile-min-h);
   height: 100%;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   overflow: hidden;
   background: var(--c-ink);
   color: var(--c-scrim-ink);
@@ -395,7 +395,7 @@ a.card:hover .card-more .icon {
   display: grid;
   align-content: start;
   height: 100%;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--c-surface);
   --elev: var(--sh-1);
   box-shadow: var(--elev);
@@ -421,7 +421,7 @@ a.card:hover .card-more .icon {
 .story-copy {
   display: grid;
   gap: var(--sp-3);
-  padding: var(--sp-5) var(--sp-4);
+  padding: var(--pad-card);
 }
 
 .story-metric {
@@ -462,14 +462,26 @@ a.card:hover .card-more .icon {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col-min-wide)), 1fr));
 }
 
+/* The badge sits above the text in a narrow column (a phone at a large text size), beside it otherwise. */
 .icon-item {
+  container-type: inline-size;
+}
+
+.icon-item-row {
   display: grid;
-  grid-template-columns: var(--icon-badge) minmax(0, 1fr);
-  gap: var(--sp-4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
   align-items: start;
 }
 
-.icon-item > div {
+@container (min-width: 16rem) {
+  .icon-item-row {
+    grid-template-columns: var(--icon-badge) minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+}
+
+.icon-item-body {
   display: grid;
   gap: var(--sp-1);
 }
@@ -528,7 +540,7 @@ a.card:hover .card-more .icon {
   display: grid;
   align-content: start;
   min-height: var(--bento-min-h);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--c-surface);
   --elev: var(--sh-1);
   box-shadow: var(--elev);
@@ -548,7 +560,7 @@ a.card:hover .card-more .icon {
   display: grid;
   gap: var(--sp-3);
   align-content: start;
-  padding: var(--sp-5) var(--sp-4);
+  padding: var(--pad-card);
 }
 
 .bento-copy h3 {
@@ -591,7 +603,7 @@ a.card:hover .card-more .icon {
   flex-wrap: wrap;
   gap: var(--sp-2);
   padding: var(--sp-1);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--c-surface-2);
 }
 
@@ -765,7 +777,7 @@ a.card:hover .card-more .icon {
   display: grid;
   gap: var(--sp-2);
   padding: 0;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
 }
 
 .status-row {
@@ -850,8 +862,8 @@ a.card:hover .card-more .icon {
   gap: var(--sp-3);
   align-content: start;
   justify-items: start;
-  padding: var(--sp-5) var(--sp-4);
-  border-radius: var(--r-lg);
+  padding: var(--pad-card);
+  border-radius: var(--r-card);
   background: var(--c-surface);
   --elev: var(--sh-1);
   box-shadow: var(--elev);
@@ -907,8 +919,8 @@ a.card:hover .card-more .icon {
 }
 
 .section-stats .stat {
-  padding: var(--sp-5) var(--sp-4);
-  border-radius: var(--r-lg);
+  padding: var(--pad-card);
+  border-radius: var(--r-card);
   background: var(--c-surface);
 }
 
@@ -968,11 +980,9 @@ a.card:hover .card-more .icon {
 }
 
 .faq summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-4);
+  display: block;
+  position: relative;
+  padding-inline-end: calc(var(--sp-5) + var(--sp-3) + var(--sp-3));
   list-style: none;
 }
 
@@ -980,9 +990,12 @@ a.card:hover .card-more .icon {
   display: none;
 }
 
+/* The chevron sits at the end of the first line; the question text wraps freely beside it. */
 .faq summary::after {
   content: "";
-  flex: none;
+  position: absolute;
+  inset-inline-end: var(--sp-5);
+  inset-block-start: calc(var(--sp-3) + (var(--fs-body) * var(--lh-body) - var(--sp-3)) / 2 - var(--sp-1));
   width: var(--sp-3);
   height: var(--sp-3);
   border-inline-end: var(--focus-bar) solid var(--c-accent);
@@ -1050,7 +1063,7 @@ a.card:hover .card-more .icon {
   min-height: var(--hit);
   padding: var(--sp-2) var(--sp-3);
   border: var(--line-w) solid var(--c-ink-2);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-control);
   background: var(--c-surface);
   color: var(--c-ink);
   cursor: pointer;
@@ -1083,7 +1096,7 @@ a.card:hover .card-more .icon {
   max-height: var(--listbox-max);
   overflow-y: auto;
   padding: var(--sp-1);
-  border-radius: var(--r-md);
+  border-radius: var(--r-panel);
   background: var(--c-surface);
   --elev: var(--sh-2);
   box-shadow: var(--elev), 0 0 0 var(--line-w) var(--c-line);
@@ -1100,7 +1113,7 @@ a.card:hover .card-more .icon {
   align-items: center;
   min-height: var(--hit);
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-control);
   cursor: pointer;
 }
 
@@ -1355,8 +1368,8 @@ html[data-consent-open] body {
   gap: var(--sp-3);
   break-inside: avoid;
   margin-block-end: var(--sp-5);
-  padding: var(--sp-5) var(--sp-4);
-  border-radius: var(--r-lg);
+  padding: var(--pad-card);
+  border-radius: var(--r-card);
   background: var(--c-surface);
   --elev: var(--sh-1);
   box-shadow: var(--elev);
@@ -1428,3 +1441,137 @@ html[data-consent-open] body {
 }
 
 /* ---------- Motion: reduced motion is handled by the duration tokens ---------- */
+
+/* ---------- Open roles: level chips and the level filter (no JavaScript) ---------- */
+
+.roles-block .filter-chips {
+  margin-block-end: var(--sp-4);
+}
+
+.chip-level-junior {
+  background: var(--c-accent-soft);
+}
+
+.chip-level-senior,
+.chip-level-lead {
+  background: var(--c-sun-soft);
+}
+
+.roles-block:has(input[value="junior"]:checked) tbody tr:not([data-level="junior"]),
+.roles-block:has(input[value="mid"]:checked) tbody tr:not([data-level="mid"]),
+.roles-block:has(input[value="senior"]:checked) tbody tr:not([data-level="senior"]),
+.roles-block:has(input[value="lead"]:checked) tbody tr:not([data-level="lead"]) {
+  display: none;
+}
+
+/* ---------- Check boxes and radio buttons: one branded control (styled native input) ---------- */
+/* Works without JavaScript; the label is the hit area; the box sits on the first line of the label;
+   focus shows the bar under the whole label (global .choice rule), never a ring around the box. */
+
+.choice:not(.chip-choice) {
+  align-items: start;
+  gap: var(--gap-control);
+  padding-block: var(--sp-2);
+}
+
+.choice:not(.chip-choice) input:is([type="checkbox"], [type="radio"]) {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--control-box);
+  height: var(--control-box);
+  margin: calc((var(--fs-body) * var(--lh-body) - var(--control-box)) / 2) 0 0;
+  border: var(--control-border) solid var(--c-ink-2);
+  border-radius: var(--r-control);
+  background: var(--c-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.choice:not(.chip-choice) input[type="radio"] {
+  border-radius: var(--r-pill);
+}
+
+/* The drawn check mark: two strokes of an L, turned 45 degrees. */
+.choice:not(.chip-choice) input[type="checkbox"]::after {
+  content: "";
+  width: calc(var(--control-box) * 0.28);
+  height: calc(var(--control-box) * 0.52);
+  margin-block-start: calc(var(--control-box) * -0.12);
+  border-inline-end: var(--control-border) solid var(--c-on-accent);
+  border-block-end: var(--control-border) solid var(--c-on-accent);
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.choice:not(.chip-choice) input[type="radio"]::after {
+  content: "";
+  width: calc(var(--control-box) * 0.4);
+  height: calc(var(--control-box) * 0.4);
+  border-radius: var(--r-pill);
+  background: var(--c-on-accent);
+  transform: scale(0);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.choice:not(.chip-choice):hover input:not(:disabled, :checked) {
+  border-color: var(--c-ink);
+  background: var(--c-surface-2);
+}
+
+.choice:not(.chip-choice) input:checked {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+}
+
+.choice:not(.chip-choice) input[type="checkbox"]:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.choice:not(.chip-choice) input[type="radio"]:checked::after {
+  transform: scale(1);
+}
+
+.choice:not(.chip-choice) input:disabled {
+  border-color: var(--c-line);
+  background: var(--c-surface-3);
+  cursor: not-allowed;
+}
+
+.choice:not(.chip-choice) input:checked:disabled {
+  border-color: var(--c-ink-2);
+  background: var(--c-ink-2);
+}
+
+.choice:not(.chip-choice):has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.choice:not(.chip-choice) input[aria-invalid="true"] {
+  border-color: var(--c-danger);
+}
+
+@media (forced-colors: active) {
+  .choice:not(.chip-choice) input:is([type="checkbox"], [type="radio"]) {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+}
+
+/* Consent field: clear space between the label and the privacy link, which lines up with the label text. */
+.field-consent {
+  gap: var(--sp-3);
+}
+
+.field-consent > .hint {
+  padding-inline-start: calc(var(--sp-3) + var(--control-box) + var(--gap-control));
+}
+
+.consent {
+  --c-on-accent: var(--c-inv-bg);
+}

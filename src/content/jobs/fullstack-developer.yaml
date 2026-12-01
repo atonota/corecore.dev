@@ -1,0 +1,79 @@
+id: fullstack-developer
+type: job
+owner: site-team
+order: 5
+demo: true
+level: mid
+translations:
+  de-DE:
+    status: published
+    slug: mid-level-full-stack-entwickler
+    title: "Mid-Level Full-Stack-Entwickler (m/w/d)"
+    summary: "Sie bauen eine Funktion vom Datenmodell bis zum letzten Knopf: im Python-Backend und im React-Panel. Wer beide Seiten kennt, sieht die Fuge, bevor sie knirscht."
+    location: "Berlin, Istanbul oder remote"
+    employment: "Vollzeit, unbefristet"
+    body: |
+      ## Ihre Aufgaben
+
+      - Sie entwickeln Funktionen durchgehend, vom DocType im Python-Backend über die API bis zur Ansicht im Headless Panel.
+      - Sie halten die API-Verträge in OpenAPI aktuell, damit Backend und Panel einander nie über die Schulter schauen müssen.
+      - Sie schreiben zuerst den Test, auf beiden Seiten, und lassen Ihren Code von Kolleginnen und Kollegen gründlich prüfen.
+
+      ## Ihr Profil
+
+      - Zwei bis vier Jahre Erfahrung mit Python im Backend und mit React und TypeScript im Frontend. Erfahrung mit Frappe ist ein großes Plus.
+      - Sicherheit im Umgang mit Datenmodellen, Berechtigungen und REST-Schnittstellen.
+      - Freude daran, eine Aufgabe ganz zu Ende zu bringen, statt sie an der Grenze zwischen zwei Teams abzugeben.
+
+      ## Unser Angebot
+
+      - Gehalt zwischen 58.000 € und 72.000 € im Jahr.
+      - Lernbudget von 1.500 € im Jahr.
+  en-GB:
+    status: published
+    slug: mid-level-full-stack-developer
+    title: "Mid-level Full-stack Developer"
+    summary: "You build a feature from the data model to the very last button: in the Python back end and in the React panel. If you know both sides, you spot the seam before it creaks."
+    location: "Berlin, Istanbul or remote"
+    employment: "Full-time, permanent"
+    body: |
+      ## Your tasks
+
+      - You build features end to end, from the DocType in the Python back end through the API to the view in the headless panel.
+      - You keep the API contracts in OpenAPI up to date, so that back end and panel never need to peer over each other's shoulder.
+      - You write the test first, on both sides, and have your code reviewed thoroughly by your colleagues.
+
+      ## Your profile
+
+      - Two to four years of experience with Python on the back end and with React and TypeScript on the front end. Experience with Frappe is a strong plus.
+      - Confidence with data models, permissions and REST interfaces.
+      - Satisfaction in seeing a task all the way through rather than handing it over at the border between two teams.
+
+      ## What we offer
+
+      - A salary between €58,000 and €72,000 a year.
+      - A learning budget of €1,200 a year.
+  tr-TR:
+    status: published
+    slug: mid-level-full-stack-gelistirici
+    title: "Mid-Level Full-stack Geliştirici"
+    summary: "Bir özelliği veri modelinden son düğmeye kadar siz kurarsınız: Python ile yazılan arka uçta da React panelinde de. İki tarafı da bilen kişi, ek yeri gıcırdamadan önce onu fark eder."
+    location: "Berlin, İstanbul veya uzaktan"
+    employment: "Tam zamanlı, belirsiz süreli"
+    body: |
+      ## Görevleriniz
+
+      - Özellikleri baştan sona geliştirirsiniz. İş, Python arka ucundaki DocType ile başlar, API üzerinden geçer ve headless paneldeki görünümle biter.
+      - OpenAPI ile yazılan API sözleşmelerini güncel tutarsınız. Böylece arka uç ve panel birbirinin işine karışmak zorunda kalmaz.
+      - İki tarafta da önce testi yazarsınız. Kodunuzu çalışma arkadaşlarınızın titiz incelemesine sunarsınız.
+
+      ## Aradığımız kişi
+
+      - Arka uçta Python, ön yüzde React ve TypeScript ile iki ile dört yıl arası deneyim. Frappe deneyimi büyük bir artı.
+      - Veri modelleri, yetkiler ve REST arayüzleri konusunda kendinize güvenirsiniz.
+      - Bir işi iki ekibin sınırında bırakmak yerine sonuna kadar götürmekten keyif alırsınız.
+
+      ## Sunduklarımız
+
+      - Yıllık 58.000 € ile 72.000 € arasında maaş.
+      - Yılda 1.200 € eğitim bütçesi.

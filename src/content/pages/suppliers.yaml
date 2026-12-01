@@ -61,13 +61,13 @@ translations:
         title: "Was wir erwarten"
       req-security:
         title: "Informationssicherheit"
-        text: "Ein schriftliches Sicherheitskonzept und Menschen mit Namen, die dafür einstehen."
+        text: "Ein schriftliches Sicherheitskonzept und Menschen, die mit ihrem Namen dafür einstehen."
       req-privacy:
         title: "Datenschutz"
         text: "Personenbezogene Daten verarbeiten Sie nur nach der DSGVO und dem türkischen Datenschutzgesetz KVKK."
       req-ethics:
         title: "Faire Arbeit"
-        text: "Sie halten unseren Verhaltenskodex für Lieferanten ein. Er steht für faire Bedingungen und ehrliches Geschäft."
+        text: "Sie halten unseren Verhaltenskodex für Lieferanten ein. Er steht für faire Bedingungen und ehrliche Geschäfte."
       req-invoice:
         title: "Elektronische Rechnung"
         text: "Sie rechnen in Euro und elektronisch ab, damit keine Rechnung auf einem Schreibtisch liegen bleibt."
@@ -77,7 +77,7 @@ translations:
         button: "Angebot einreichen"
       req-climate:
         title: "Klimabewusstsein"
-        text: "Wir fragen nach Ihrem Strom, Ihren Wegen und Ihren Zielen. Ein Zertifikat verlangen wir nicht, wohl aber einen ehrlichen Plan."
+        text: "Wir fragen, woher Ihr Strom kommt, wie Sie unterwegs sind und welche Klimaziele Sie verfolgen. Ein Zertifikat verlangen wir nicht, wohl aber einen ehrlichen Plan."
       req-continuity:
         title: "Belastbarer Betrieb"
         text: "Wer Teile unserer Plattform trägt, braucht einen erprobten Notfallplan und eine Vertretung, die auch im Urlaub erreichbar ist."
@@ -85,7 +85,7 @@ translations:
         title: "Fragen von Lieferanten"
         text: "Was Unternehmen wissen möchten, bevor sie mit uns zusammenarbeiten."
       sfaq-who:
-        title: "Welche Lieferanten suchen wir?"
+        title: "Welche Lieferanten suchen Sie?"
         text: "Rechenzentren und Hosting, Sicherheitsprüfungen, Übersetzung und Lokalisierung, Barrierefreiheitstests sowie Büro- und Reisedienstleistungen. Andere Angebote prüfen wir gern, wenn sie zu unserer Arbeit passen."
       sfaq-duration:
         title: "Wie lange dauert die Aufnahme?"
@@ -108,45 +108,45 @@ translations:
         title: "Four steps to working together"
       s-step-contact:
         title: "Contact"
-        text: "You send us your offer through the contact form. One clear paragraph often says more than a pile of attachments."
+        text: "You send us your proposal through the contact form. One clear paragraph often says more than a pile of attachments."
       s-step-check:
         title: "Review"
         text: "We review your offer, your security measures and data protection. This takes about two weeks."
       s-step-contract:
         title: "Contract"
-        text: "A framework contract governs our work together. If you process data on our behalf, a data processing agreement is added."
+        text: "A framework agreement governs our work together. If you process data on our behalf, a data processing agreement is added."
       s-step-review:
         title: "Yearly review"
-        text: "Once a year we sit down together: what went well, and what should get better?"
+        text: "Once a year we sit down together: what went well, and what could be better?"
       requirements:
         title: "What we expect"
       req-security:
         title: "Information security"
-        text: "A written security concept, and named people who stand behind it."
+        text: "A written security policy, and named people who answer for it."
       req-privacy:
         title: "Data protection"
         text: "You process personal data only under the GDPR and KVKK, Turkey's data protection law."
       req-ethics:
         title: "Fair work"
-        text: "You follow our supplier code of conduct. It stands for fair conditions and honest business."
+        text: "You follow our supplier code of conduct. It stands for fair conditions and honest dealing."
       req-invoice:
         title: "Electronic invoices"
-        text: "You invoice in euro and electronically, so no invoice is left gathering dust on a desk."
+        text: "You invoice electronically and in euros, so no invoice is left gathering dust on a desk."
       cta:
         title: "Show us what you do"
         md: "Describe your service in a few sentences. You will hear from us within five working days."
-        button: "Submit an offer"
+        button: "Send us a proposal"
       req-climate:
         title: "Climate awareness"
-        text: "We ask about your electricity, your journeys and your targets. We do not demand a certificate, but we do want an honest plan."
+        text: "We ask about your electricity, your business travel and your targets. We do not demand a certificate, but we do want an honest plan."
       req-continuity:
         title: "Resilient operations"
-        text: "Anyone who carries part of our platform needs a tested contingency plan and a deputy who can be reached during the holidays as well."
+        text: "Anyone who runs part of our platform needs a tested contingency plan and a stand-in who can be reached during the holidays too."
       supplier-faq:
         title: "Questions from suppliers"
         text: "What companies want to know before they work with us."
       sfaq-who:
-        title: "Which suppliers are we looking for?"
+        title: "Which suppliers are you looking for?"
         text: "Data centres and hosting, security audits, translation and localisation, accessibility testing, and office and travel services. We are happy to consider other offers if they fit our work."
       sfaq-duration:
         title: "How long does onboarding take?"
@@ -156,7 +156,7 @@ translations:
         text: "Within 30 days of receiving a complete invoice, in euros and by bank transfer. We prefer electronic invoices in the XRechnung or ZUGFeRD format."
       sfaq-small:
         title: "Do you work with small companies too?"
-        text: "Gladly. Many of our best partners are teams of just a few people. We scale the review to what you actually do for us."
+        text: "Yes, very much so. Many of our best partners are teams of just a few people. We scale the review to what you actually do for us."
       sfaq-review:
         title: "How often is the relationship reviewed?"
         text: "Once a year in a short conversation, and for critical services also after every major change. We say openly what went well and what we would like done differently."
@@ -189,7 +189,7 @@ translations:
         text: "Kişisel verileri yalnız Avrupa Birliği'nin Genel Veri Koruma Tüzüğü'ne (GDPR) ve Türkiye'deki Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlersiniz."
       req-ethics:
         title: "Adil çalışma"
-        text: "Tedarikçi davranış kurallarımıza uyarsınız. Bu kurallar, adil koşulların ve dürüst ticaretin yanında durur."
+        text: "Tedarikçi davranış kurallarımıza uyarsınız. Bu kurallar adil çalışma koşullarını ve dürüst ticareti esas alır."
       req-invoice:
         title: "Elektronik fatura"
         text: "Faturalarınızı avro cinsinden ve elektronik olarak kesersiniz. Böylece hiçbir fatura bir masanın köşesinde unutulup tozlanmaz."
@@ -199,15 +199,15 @@ translations:
         button: "Teklif gönderin"
       req-climate:
         title: "İklim bilinci"
-        text: "Elektriğinizi, yolculuklarınızı ve hedeflerinizi sorarız. Sertifika şart koşmayız, ama dürüst bir plan görmek isteriz."
+        text: "Elektriğinizi nereden aldığınızı, iş seyahatlerinizi ve iklim hedeflerinizi sorarız. Sertifika şart koşmayız, ama dürüst bir plan görmek isteriz."
       req-continuity:
-        title: "Dayanıklı işletim"
+        title: "İş sürekliliği"
         text: "Platformumuzun bir parçasını taşıyan her tedarikçinin denenmiş bir acil durum planı olmalı. Tatil günlerinde bile ulaşılabilen bir yedek kişi de gerekir."
       supplier-faq:
         title: "Tedarikçilerden gelen sorular"
         text: "Şirketlerin bizimle çalışmadan önce bilmek istedikleri."
       sfaq-who:
-        title: "Hangi tedarikçileri arıyoruz?"
+        title: "Hangi tedarikçileri arıyorsunuz?"
         text: "Veri merkezi ve barındırma, güvenlik denetimi, çeviri ve yerelleştirme, erişilebilirlik testleri, ofis ve seyahat hizmetleri. İşimize uyan başka teklifleri de memnuniyetle değerlendiririz."
       sfaq-duration:
         title: "Kayıt süreci ne kadar sürer?"

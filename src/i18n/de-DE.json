@@ -6,7 +6,7 @@
     "breadcrumb": "Pfadnavigation",
     "footerNav": "Fußzeilennavigation",
     "legalNav": "Rechtliche Links",
-    "socialNav": "Profile",
+    "socialNav": "Soziale Medien",
     "menu": "Menü",
     "language": "Sprache",
     "languageCurrent": "Sprache: {language}",
@@ -14,7 +14,7 @@
     "currentLanguage": "aktuelle Sprache",
     "themeToLight": "Helles Design verwenden",
     "themeToDark": "Dunkles Design verwenden",
-    "themeToAuto": "Design des Systems verwenden",
+    "themeToAuto": "Systemeinstellung verwenden",
     "asOf": "Stand: {date}",
     "ogDefaultAlt": "Logo von {product}: zwei ineinanderliegende abgerundete Quadrate und der Schriftzug"
   },
@@ -117,7 +117,7 @@
       "event": "Veranstaltungen"
     },
     "docsTitle": "Technische Dokumentation",
-    "docsText": "Anforderungen, Entscheidungen und die Arbeitsbereiche stehen auf der Richtlinien-Website. Sie ist das technische Dokumentationszentrum des Projekts.",
+    "docsText": "Anforderungen, Entscheidungen und Themenbereiche stehen auf der Richtlinien-Website. Sie ist das technische Dokumentationszentrum des Projekts.",
     "docsLanguage": "Die Richtlinien-Website ist derzeit nur auf Türkisch verfügbar.",
     "docsOpen": "Richtlinien-Website öffnen"
   },
@@ -136,7 +136,7 @@
     "contextProduct": "Produkt: {value}",
     "contextService": "Dienstleistung: {value}",
     "contextSolution": "Lösung: {value}",
-    "channelsTitle": "Erreichbare Kanäle",
+    "channelsTitle": "So erreichen Sie uns",
     "formTitle": "Nachricht senden",
     "formName": "Ihr Name",
     "formEmail": "Ihre E-Mail-Adresse",
@@ -213,12 +213,14 @@
   "redirect": {
     "title": "Weiterleitung",
     "text": "Diese Adresse führt zur deutschen Startseite.",
-    "link": "Zur deutschen Startseite"
+    "link": "Zur deutschen Startseite",
+    "movedText": "Diese Stellenanzeige hat eine neue Adresse. Sie werden weitergeleitet.",
+    "movedLink": "Zur Stellenanzeige"
   },
   "arch": {
     "title": "Architektur von {product}, von oben nach unten",
     "desc": "Die Nutzerin oder der Nutzer kommt über den Browser. Die Anmeldung läuft über {idp} mit OIDC. Das Headless Panel und der KI-Assistent sprechen nur über die API mit den Mandanten-Sites. Jeder Mandant hat eine eigene Frappe-Site und eine eigene Datenbank. Press verwaltet Sites, Tarife und Rechnungen. Alles läuft auf Servern bei Hetzner.",
-    "user": "Nutzer im Browser",
+    "user": "Nutzende im Browser",
     "signIn": "Anmeldung: {idp}",
     "oidc": "über den Standard OIDC",
     "panel": "Headless Panel",
@@ -255,7 +257,7 @@
     "perMonth": "pro Monat",
     "onRequest": "Preis auf Anfrage",
     "choose": "Tarif anfragen",
-    "popular": "Am häufigsten gewählt"
+    "popular": "Empfohlen"
   },
   "job": {
     "apply": "Jetzt bewerben",
@@ -306,7 +308,7 @@
         "s": "1 bis 10 Beschäftigte",
         "m": "11 bis 50 Beschäftigte",
         "l": "51 bis 250 Beschäftigte",
-        "xl": "mehr als 250 Beschäftigte"
+        "xl": "Mehr als 250 Beschäftigte"
       },
       "partner_type": {
         "reseller": "Vertriebspartner",
@@ -320,7 +322,7 @@
         "other": "Sonstiges"
       },
       "category": {
-        "conduct": "Verhalten am Arbeitsplatz",
+        "conduct": "Diskriminierung und Belästigung",
         "fraud": "Betrug oder Korruption",
         "privacy": "Datenschutz",
         "other": "Sonstiges"
@@ -354,12 +356,20 @@
     "title": "Stelle",
     "location": "Standort",
     "employment": "Anstellung",
-    "table": "Tabelle der offenen Stellen"
+    "table": "Tabelle der offenen Stellen",
+    "level": "Stufe",
+    "filter": "Nach Stufe filtern",
+    "levels": {
+      "junior": "Junior",
+      "mid": "Mid-Level",
+      "senior": "Senior",
+      "lead": "Lead"
+    }
   },
   "consent": {
     "eyebrow": "Datenschutz",
     "title": "Ihre Daten, Ihre Entscheidung",
-    "text": "Diese Website setzt heute keine Cookies und lädt keine Analyse- oder Werbedienste. Wir fragen trotzdem schon jetzt: Falls wir solche Dienste später einführen, gilt allein Ihre Wahl. Sie können sie jederzeit in den Cookie-Einstellungen im Fußbereich ändern.",
+    "text": "Diese Website setzt heute keine Cookies und lädt keine Analyse- oder Werbedienste. Wir fragen trotzdem schon jetzt: Falls wir solche Dienste später einführen, gilt allein Ihre Wahl. Sie können sie jederzeit in den Cookie-Einstellungen in der Fußzeile ändern.",
     "policyLink": "Cookie-Richtlinie lesen",
     "categoriesTitle": "Kategorien",
     "necessary": "Notwendig (immer aktiv)",

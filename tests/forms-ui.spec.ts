@@ -1,0 +1,176 @@
+// Branded check box and radio, one shape and spacing scale for controls and cards, job titles with
+// levels, the level filter and the redirect pages for renamed job addresses.
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { focusIndicatorProblem, open, tabKeys } from './helpers';
+import { RECORDS } from './site';
+
+let KEYS = tabKeys('chromium');
+test.beforeEach(({ browserName }) => {
+  KEYS = tabKeys(browserName);
+});
+
+const box = (el: Element, sel: string) => {
+  const input = el.querySelector(sel) as HTMLElement;
+  const s = getComputedStyle(input);
+  const label = el.querySelector('span') as HTMLElement;
+  const ir = input.getBoundingClientRect();
+  const lr = label.getBoundingClientRect();
+  const lh = parseFloat(getComputedStyle(label).lineHeight);
+  return {
+    appearance: s.appearance,
+    width: ir.width,
+    radius: s.borderTopLeftRadius,
+    background: s.backgroundColor,
+    gap: lr.left - ir.right,
+    // Distance between the box centre and the centre of the label's first line.
+    offset: Math.abs(ir.top + ir.height / 2 - (lr.top + lh / 2)),
+    after: getComputedStyle(input, '::after').transform,
+    labelHeight: el.getBoundingClientRect().height,
+  };
+};
+
+test('the consent check box is a branded box: size, radius, drawn mark, clear gap, first-line alignment', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await open(page, 'de/kontakt');
+    const label = page.locator('[data-field-box="privacy"] label.choice');
+    const before = await label.evaluate(box, 'input[type="checkbox"]');
+    expect(before.appearance).toBe('none');
+    expect(Math.round(before.width)).toBe(22);
+    expect(before.radius).toBe('6px');
+    expect(before.gap).toBeGreaterThanOrEqual(11.5);
+    expect(before.offset).toBeLessThanOrEqual(1.5);
+    expect(before.labelHeight).toBeGreaterThanOrEqual(44);
+    // Unchecked: the mark is scaled to zero.
+    expect(before.after).toMatch(/matrix\(0, 0, (-)?0, 0/);
+    await label.click();
+    await expect(page.locator('#form-contact-privacy')).toBeChecked();
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+    const after = await label.evaluate(box, 'input[type="checkbox"]');
+    expect(after.background).not.toBe(before.background);
+    expect(after.after).not.toMatch(/matrix\(0, 0/);
+    // The privacy link keeps clear space below the label and lines up with the label text.
+    const link = page.locator('[data-field-box="privacy"] .hint a');
+    const lb = (await label.boundingBox())!;
+    const kb = (await link.boundingBox())!;
+    expect(kb.y - (lb.y + lb.height)).toBeGreaterThanOrEqual(8);
+    const text = (await label.locator('span').first().boundingBox())!;
+    expect(Math.abs(kb.x - text.x)).toBeLessThanOrEqual(2);
+    const result = await new AxeBuilder({ page }).include('[data-field-box="privacy"]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(result.violations.map((v) => v.id), scheme).toEqual([]);
+  }
+});
+
+test('check box states: hover, invalid, keyboard focus as a bar under the label, disabled in the consent settings', async ({ page }) => {
+  await open(page, 'en-gb/contact');
+  const label = page.locator('[data-field-box="privacy"] label.choice');
+  const input = page.locator('#form-contact-privacy');
+  const rest = await input.evaluate((el) => getComputedStyle(el).borderColor);
+  await label.hover();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  expect(await input.evaluate((el) => getComputedStyle(el).borderColor)).not.toBe(rest);
+  await page.mouse.move(0, 0);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  expect(await input.evaluate((el) => getComputedStyle(el).borderTopColor)).toBe(await page.evaluate(() => {
+    const p = document.createElement('p');
+    p.style.color = 'var(--c-danger)';
+    document.body.appendChild(p);
+    const c = getComputedStyle(p).color;
+    p.remove();
+    return c;
+  }));
+  await input.focus();
+  await page.keyboard.press(KEYS.prev);
+  await page.keyboard.press(KEYS.next);
+  await expect(input).toBeFocused();
+  expect(await focusIndicatorProblem(page)).toBe('');
+  expect(await input.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('none');
+
+  await page.evaluate(() => (window as any).consent.open());
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const necessary = page.locator('#consent-banner input[data-category="necessary"]');
+  await expect(necessary).toBeDisabled();
+  expect(await necessary.evaluate((el) => getComputedStyle(el).cursor)).toBe('not-allowed');
+});
+
+test('without JavaScript the branded check box and radio buttons still work', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await open(page, 'de/kontakt');
+  await page.locator('[data-field-box="privacy"] label.choice').click();
+  await expect(page.locator('#form-contact-privacy')).toBeChecked();
+  const radio = page.locator('label.choice:has(input[value="media"])');
+  const r = await radio.evaluate(box, 'input[type="radio"]');
+  expect(r.appearance).toBe('none');
+  expect(r.radius).not.toBe('6px');
+  await radio.click();
+  await expect(page.locator('input[data-field="intent"][value="media"]')).toBeChecked();
+  await context.close();
+});
+
+test('one shape and clear-space scale: controls share a radius, cards share radius and padding', async ({ page }) => {
+  const radius = async (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  const padding = async (sel: string) => page.locator(sel).first().evaluate((el) => `${getComputedStyle(el).paddingTop} ${getComputedStyle(el).paddingLeft}`);
+  await open(page, 'en-gb/contact');
+  const control = await radius('#form-contact-name');
+  expect(await radius('#form-contact-message')).toBe(control);
+  expect(await radius('#form-contact-intent-combo')).toBe(control);
+  expect(await radius('[data-field-box="privacy"] input')).toBe(control);
+  await open(page, 'en-gb');
+  const card = await radius('.card');
+  for (const sel of ['.story-card', '.bento-tile', '.tile', '.quote figure, .quote-hero, .card']) expect(await radius(sel), sel).toBe(card);
+  const pad = await padding('.bento-copy');
+  expect(await padding('.story-copy')).toBe(pad);
+  await open(page, 'en-gb/trust-centre');
+  expect(await radius('.cert-card')).toBe(card);
+  expect(await padding('.cert-card')).toBe(pad);
+  await open(page, 'en-gb/sitemap');
+  expect(await radius('.sitemap-group')).toBe(card);
+  expect(await padding('.sitemap-group')).toBe(pad);
+});
+
+test('job titles name level and stack; the roles table shows the level and filters by it without JavaScript', async ({ browser }) => {
+  const jobs = RECORDS.jobs;
+  for (const r of jobs) {
+    expect(['junior', 'mid', 'senior', 'lead'], r.id).toContain(r.level);
+    for (const l of ['de-DE', 'en-GB', 'tr-TR']) expect(r.translations[l].title, `${r.id} ${l}`).not.toMatch(/Frappe|Keycloak|ERPNext/);
+  }
+  const levels = new Set(jobs.map((r: any) => r.level));
+  for (const l of ['junior', 'mid', 'senior']) expect(levels.has(l)).toBe(true);
+  expect(jobs.some((r: any) => /Full-stack/i.test(r.translations['en-GB'].title))).toBe(true);
+  const titles = jobs.map((r: any) => r.translations['tr-TR'].title);
+  expect(titles).toContain('Kıdemli Python Backend Geliştirici');
+
+  for (const js of [true, false]) {
+    const context = await browser.newContext({ javaScriptEnabled: js });
+    const page = await context.newPage();
+    await open(page, 'en-gb/company/careers');
+    const rows = page.locator('table.roles tbody tr');
+    await expect(rows).toHaveCount(jobs.length);
+    await expect(page.locator('table.roles thead th').nth(1)).toHaveText('Level');
+    await page.locator('.roles-block .chip-choice', { hasText: 'Junior' }).click();
+    await expect(page.locator('table.roles tbody tr:visible')).toHaveCount(jobs.filter((r: any) => r.level === 'junior').length);
+    await page.locator('.roles-block .chip-choice', { hasText: 'All' }).click();
+    await expect(page.locator('table.roles tbody tr:visible')).toHaveCount(jobs.length);
+    await context.close();
+  }
+});
+
+test('old job addresses lead to the new ones with a canonical link and noindex', async ({ request }) => {
+  for (const r of RECORDS.jobs.filter((x: any) => x.old_slugs)) {
+    for (const [locale, prefix, folder] of [['de-DE', 'de', 'unternehmen/karriere'], ['en-GB', 'en-gb', 'company/careers'], ['tr-TR', 'tr', 'sirket/kariyer']] as const) {
+      const old = r.old_slugs[locale];
+      const next = r.translations[locale].slug;
+      if (!old || old === next) continue;
+      const res = await request.get(`${prefix}/${folder}/${old}`);
+      expect(res.status(), `${prefix}/${folder}/${old}`).toBe(200);
+      const html = await res.text();
+      expect(html).toContain(`http-equiv="refresh" content="0; url=/${prefix}/${folder}/${next}"`);
+      expect(html).toMatch(new RegExp(`<link rel="canonical" href="[^"]*/${prefix}/${folder}/${next}"`));
+      expect(html).toMatch(/<meta name="robots" content="noindex/);
+    }
+  }
+});

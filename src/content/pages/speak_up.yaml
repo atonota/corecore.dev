@@ -50,7 +50,7 @@ translations:
         title: "Der Weg Ihrer Meldung"
       su-report:
         title: "Hinweis abgeben"
-        text: "Sie schildern den Vorfall im Formular in Ihren eigenen Worten. Eine E-Mail-Adresse ist freiwillig."
+        text: "Sie schildern den Vorfall im Formular in Ihren eigenen Worten. Die Angabe einer E-Mail-Adresse ist freiwillig."
       su-confirm:
         title: "Eingangsbestätigung"
         text: "Innerhalb von sieben Tagen bestätigen wir, dass Ihr Hinweis bei uns angekommen ist."
@@ -70,10 +70,10 @@ translations:
         text: "Wer in gutem Glauben meldet, hat keine Nachteile zu befürchten. Darauf können Sie sich verlassen."
       prot-independent:
         title: "Unabhängige Prüfung"
-        text: "Hinweise prüft eine Stelle außerhalb der betroffenen Abteilung. Niemand urteilt in eigener Sache."
+        text: "Hinweise prüft eine externe Ombudsperson, nicht die betroffene Abteilung. Niemand urteilt in eigener Sache."
       form:
         title: "Hinweis abgeben"
-        text: "Nehmen Sie sich Zeit. Bitte nennen Sie nur Angaben, die für den Vorfall wichtig sind."
+        text: "Nehmen Sie sich Zeit. Bitte machen Sie nur Angaben, die für den Vorfall wichtig sind."
       reportable:
         title: "Was Sie melden können"
         text: "Im Zweifel melden Sie lieber einmal zu viel. Wir prüfen jeden Hinweis und sagen Ihnen, wenn er nicht hierher gehört."
@@ -91,7 +91,7 @@ translations:
         text: "Gefahren am Arbeitsplatz, im Büro wie im Homeoffice, die jemand kennt und trotzdem nicht behebt."
       rep-conduct:
         title: "Diskriminierung und Belästigung"
-        text: "Benachteiligung, Mobbing oder Belästigung, gleich ob sie von Kolleginnen, Vorgesetzten oder Geschäftspartnern ausgeht."
+        text: "Benachteiligung, Mobbing oder Belästigung, gleich ob sie von Kolleginnen und Kollegen, Vorgesetzten oder Geschäftspartnern ausgeht."
       rep-environment:
         title: "Umwelt"
         text: "Verstöße gegen Umweltauflagen bei uns oder in unserer Lieferkette."
@@ -103,7 +103,7 @@ translations:
         text: "Ja. Lassen Sie das Feld für die Antwortadresse leer, dann kennen wir Sie nicht. Mit einer anonymen Adresse, etwa einem eigens angelegten Postfach, können wir trotzdem Rückfragen stellen."
       sufaq-who:
         title: "Wer liest meinen Hinweis?"
-        text: "Eine externe Ombudsperson, die zur Verschwiegenheit verpflichtet ist und keinem Bereich des Unternehmens unterstellt ist. Sie gibt nur weiter, was für die Klärung nötig ist."
+        text: "Eine externe Ombudsperson, die zur Verschwiegenheit verpflichtet und keinem unserer Bereiche unterstellt ist. Sie gibt nur weiter, was für die Klärung nötig ist."
       sufaq-time:
         title: "Wann höre ich etwas?"
         text: "Den Eingang bestätigen wir innerhalb von sieben Tagen. Innerhalb von drei Monaten erfahren Sie, welche Maßnahmen ergriffen wurden, so wie es das Gesetz vorsieht."
@@ -119,10 +119,10 @@ translations:
     summary: "Anyone who notices wrongdoing should be able to raise it without fear. Here you can report breaches of the law or of our rules, confidentially and, if you wish, anonymously."
     texts:
       process:
-        title: "The path of your report"
+        title: "What happens to your report"
       su-report:
         title: "Submit a report"
-        text: "You describe the incident in the form, in your own words. An e-mail address is optional."
+        text: "You describe the incident in the form, in your own words. An email address is optional."
       su-confirm:
         title: "Acknowledgement"
         text: "Within seven days we confirm that your report has reached us."
@@ -131,7 +131,7 @@ translations:
         text: "An independent function reviews your report thoroughly and establishes the facts."
       su-feedback:
         title: "Feedback"
-        text: "Within three months at the latest you learn which measures we have taken or are planning."
+        text: "Within three months at the latest, we will tell you what action we have taken or are planning."
       protection:
         title: "How we protect you"
       prot-anonymous:
@@ -142,13 +142,13 @@ translations:
         text: "Anyone who reports in good faith has nothing to fear. You can rely on that."
       prot-independent:
         title: "Independent review"
-        text: "Reports are reviewed outside the department concerned. Nobody judges their own case."
+        text: "An external ombudsperson reviews reports, never the department concerned. Nobody judges their own case."
       form:
         title: "Submit a report"
         text: "Take your time. Please include only the details that matter for the incident."
       reportable:
         title: "What you can report"
-        text: "When in doubt, report once too often rather than once too rarely. We review every report and tell you if it belongs somewhere else."
+        text: "If in doubt, report it. We would rather hear from you once too often than not at all. We review every report and tell you if it belongs somewhere else."
       rep-law:
         title: "Breaches of the law"
         text: "Breaches of criminal law, competition law, export controls or other rules named in whistleblower protection legislation."
@@ -175,16 +175,16 @@ translations:
         text: "Yes. Leave the reply address empty and we will not know who you are. With an anonymous address, such as a mailbox created just for this, we can still ask follow-up questions."
       sufaq-who:
         title: "Who reads my report?"
-        text: "An external ombudsperson bound to confidentiality and not reporting to any part of the company. They pass on only what is needed to resolve the matter."
+        text: "An external ombudsperson bound by confidentiality and not reporting to any part of the company. They pass on only what is needed to resolve the matter."
       sufaq-time:
         title: "When will I hear back?"
-        text: "We confirm receipt within seven days. Within three months you learn which measures were taken, as the law requires."
+        text: "We confirm receipt within seven days. Within three months we tell you what action has been taken, as the law requires."
       sufaq-external:
-        title: "May I go to an authority instead?"
+        title: "Can I go to the authorities instead?"
         text: "Of course. In Germany, for example, that is the external reporting office of the Federal Office of Justice. You do not have to come to us first."
       sufaq-wrong:
         title: "What if my suspicion turns out to be wrong?"
-        text: "Anyone who reports in good faith is protected, even if the suspicion is not confirmed. Only knowingly false reports are excluded."
+        text: "Anyone who reports in good faith is protected, even if the suspicion is not confirmed. The only exception is a report you know to be false."
   tr-TR:
     status: published
     title: "Etik bildirim: gördüğünüzü güvenle anlatın"
@@ -205,7 +205,7 @@ translations:
         title: "Geri bildirim"
         text: "En geç üç ay içinde hangi önlemleri aldığımızı ya da almayı planladığımızı öğrenirsiniz."
       protection:
-        title: "Sizi nasıl koruyoruz"
+        title: "Sizi nasıl koruyoruz?"
       prot-anonymous:
         title: "Anonim bildirim"
         text: "Adınızı vermek zorunda değilsiniz. Altında bir ad olmasa da bildiriminiz aynı ciddiyetle ele alınır."
@@ -214,16 +214,16 @@ translations:
         text: "İyi niyetle bildirimde bulunan kimse bu yüzden hiçbir olumsuzlukla karşılaşmaz. Buna güvenebilirsiniz."
       prot-independent:
         title: "Bağımsız inceleme"
-        text: "Bildirimleri, konunun ilgili olduğu bölümün dışındaki bir birim inceler. Kimse kendi davasında yargıç olmaz."
+        text: "Bildirimleri şirket dışından bir etik sorumlusu inceler, ilgili bölüm incelemez. Kimse kendi davasında yargıç olmaz."
       form:
         title: "Bildirim yapın"
         text: "Acele etmeyin. Lütfen yalnız olayla ilgili önemli bilgileri yazın."
       reportable:
-        title: "Neleri bildirebilirsiniz?"
+        title: "Neleri bildirebilirim?"
         text: "Emin değilseniz bildirmekten çekinmeyin. Her bildirimi inceleriz. Bildirim başka bir yere aitse bunu size söyleriz."
       rep-law:
         title: "Yasalara aykırılık"
-        text: "Ceza hukuku, rekabet hukuku, ihracat denetimi ya da muhbir koruma mevzuatının saydığı diğer kurallara aykırı davranışlar."
+        text: "Ceza hukuku, rekabet hukuku, ihracat denetimi ya da bildirimde bulunanları koruyan mevzuatın saydığı diğer kurallara aykırı davranışlar."
       rep-fraud:
         title: "Dolandırıcılık ve yolsuzluk"
         text: "Rüşvet, makyajlanmış faturalar, gizlenen çıkar çatışmaları ya da olması gereken yere gitmeyen para."
@@ -235,7 +235,7 @@ translations:
         text: "Ofiste ya da evden çalışırken ortaya çıkan, bilinen ama yine de giderilmeyen tehlikeler."
       rep-conduct:
         title: "Ayrımcılık ve taciz"
-        text: "Haksız muamele, mobbing ya da taciz. Bu davranış iş arkadaşlarından, yöneticilerden ya da iş ortaklarından gelebilir."
+        text: "Haksız muamele, yıldırma (mobbing) ya da taciz. Bu davranış iş arkadaşlarından, yöneticilerden ya da iş ortaklarından gelebilir."
       rep-environment:
         title: "Çevre"
         text: "Şirketimizde ya da tedarik zincirimizde çevre kurallarına aykırı davranışlar."
@@ -247,7 +247,7 @@ translations:
         text: "Evet. Yanıt adresi alanını boş bırakırsanız kim olduğunuzu bilmeyiz. Yalnız bu iş için açtığınız bir e-posta kutusu gibi anonim bir adres verirseniz, size yine de soru sorabiliriz."
       sufaq-who:
         title: "Bildirimimi kim okuyor?"
-        text: "Sır saklama yükümlülüğü olan ve şirketin hiçbir birimine bağlı olmayan dış bir etik sorumlusu okur. Bu kişi yalnız konunun çözümü için gereken bilgiyi aktarır."
+        text: "Sır saklama yükümlülüğü olan ve şirketin hiçbir birimine bağlı olmayan şirket dışından bir etik sorumlusu okur. Bu kişi yalnız konunun çözümü için gereken bilgiyi aktarır."
       sufaq-time:
         title: "Ne zaman haber alırım?"
         text: "Bildiriminizin ulaştığını yedi gün içinde onaylarız. Hangi önlemlerin alındığını, yasanın öngördüğü gibi üç ay içinde öğrenirsiniz."
@@ -256,4 +256,4 @@ translations:
         text: "Elbette. Örneğin Almanya'da Federal Adalet Dairesinin dış bildirim birimine başvurabilirsiniz. Önce bize yazmak zorunda değilsiniz."
       sufaq-wrong:
         title: "Şüphem yanlış çıkarsa ne olur?"
-        text: "İyi niyetle bildirimde bulunan herkes korunur, şüphe doğrulanmasa bile. Yalnız bile bile yapılan yanlış bildirimler bu korumanın dışında kalır."
+        text: "Şüphe doğrulanmasa bile iyi niyetle bildirimde bulunan herkes korunur. Yalnız bile bile yapılan yanlış bildirimler bu korumanın dışında kalır."

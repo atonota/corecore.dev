@@ -87,8 +87,8 @@ test.describe('select-only combobox (WAI-ARIA APG)', () => {
       await page.keyboard.press('ArrowDown');
       const active = page.locator('.combo-option.is-active');
       await expect(active).toHaveCount(1);
-      const style = await active.evaluate((el) => getComputedStyle(el));
-      expect(style.outlineStyle === 'none' || parseFloat(style.outlineWidth) === 0).toBe(true);
+      const outline = await active.evaluate((el) => [getComputedStyle(el).outlineStyle, getComputedStyle(el).outlineWidth]);
+      expect(outline[0] === 'none' || parseFloat(outline[1]) === 0, outline.join(' ')).toBe(true);
     }
   });
 
@@ -175,7 +175,7 @@ test('page characters: story metric, solution outcome, news timeline, open roles
   await expect(page.locator('.featured-news')).toHaveCount(1);
   expect(await page.locator('.news-timeline > li').count()).toBeGreaterThan(1);
   await open(page, 'en-gb/company/careers');
-  await expect(page.locator('table.roles tbody tr')).toHaveCount(4);
+  await expect(page.locator('table.roles tbody tr')).toHaveCount(5);
   await open(page, 'tr/guven-merkezi');
   expect(await page.locator('.status-row').count()).toBeGreaterThan(3);
   expect(await page.locator('.cert-card').count()).toBeGreaterThan(1);
