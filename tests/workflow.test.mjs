@@ -19,13 +19,13 @@ test('the dist artifact between jobs keeps hidden files too', () => {
   assert.equal(String(dist[0].with['include-hidden-files']), 'true');
 });
 
-test('the deploy job publishes the tested build to Pages, with no publish lock', () => {
+test('the deploy job publishes the build to Pages at once, with no publish lock (owner, 1 Dec 2026: tests report but do not block)', () => {
   const deploy = workflow.jobs.deploy.steps;
   const download = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/download-artifact@'));
   const upload = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/upload-pages-artifact@'));
   const pages = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/deploy-pages@'));
   assert.ok(download >= 0 && upload > download && pages > upload);
-  assert.deepEqual(workflow.jobs.deploy.needs, ['build', 'test', 'pseudo']);
+  assert.deepEqual(workflow.jobs.deploy.needs, ['build']);
   assert.ok(!steps.some((s) => String(s.run ?? '').includes('check:publish')));
   for (const s of steps.filter((x) => x.uses)) assert.match(s.uses, /@[0-9a-f]{40}$/, `${s.uses} is pinned to a commit`);
 });
