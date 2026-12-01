@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync, openSync, readSync, closeSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
-import { loadRegistry, imageReferences, IMAGE_DIR } from '../src/lib/image-registry.mjs';
+import { loadRegistry, imageReferences, photoLocked, IMAGE_DIR } from '../src/lib/image-registry.mjs';
 import { creditsMarkdown } from '../scripts/image-credits.mjs';
 import { demoItems, publishProblems } from '../scripts/demo-items.mjs';
 
@@ -100,19 +100,25 @@ test('portraits next to a name, quote or job title come from Unsplash only', () 
   for (const r of people) assert.match(byId.get(r.id)?.page ?? '', /^https:\/\/unsplash\.com\/photos\//, `${r.path} ${r.where}: ${r.id}`);
 });
 
-test('every photo marked demo is a demo item: the report lists it and check:publish counts it', () => {
-  const demo = registry.filter((e) => e.demo);
+test('every locked photo is a demo item: the report lists it and check:publish counts it', () => {
+  const locked = registry.filter(photoLocked);
   const items = demoItems().filter((i) => i.collection === 'images');
-  assert.equal(items.length, demo.length);
+  assert.equal(items.length, locked.length);
   const lock = publishProblems().filter((p) => p.kind === 'demo');
-  for (const e of demo) assert.ok(lock.some((p) => p.text.includes(e.file)), `check:publish counts ${e.file}`);
+  for (const e of locked) assert.ok(lock.some((p) => p.text.includes(e.file)), `check:publish counts ${e.file}`);
+  // Today every photo is a downloaded stock photo marked demo.
+  assert.equal(locked.length, registry.length);
   const raw = parse(readFileSync('src/data/images.yaml', 'utf8'));
   assert.ok(Array.isArray(raw.images));
 });
 
-// Today every photo is a downloaded stock photo, so every one is demo content.
-test('today every downloaded stock photo is still marked demo', () => {
-  for (const e of registry.filter((x) => x.licence !== 'Own photo' && SOURCES.test(x.page))) {
-    if (!e.demo && !e.approved) assert.fail(`${e.id}: a stock photo without demo: true must carry approved: true (the owner's decision)`);
-  }
+// One rule everywhere: removing demo: true alone never unlocks a stock photo.
+test('a stock photo stays locked until the owner writes approved: true; the owner\'s own photo does not', () => {
+  const stock = { licence: 'Unsplash License' };
+  assert.equal(photoLocked({ ...stock, demo: true }), true);
+  assert.equal(photoLocked({ ...stock }), true);
+  assert.equal(photoLocked({ ...stock, approved: true }), false);
+  assert.equal(photoLocked({ ...stock, approved: true, demo: true }), true);
+  assert.equal(photoLocked({ licence: 'Own photo' }), false);
+  assert.equal(photoLocked({ licence: 'Own photo', demo: true }), true);
 });

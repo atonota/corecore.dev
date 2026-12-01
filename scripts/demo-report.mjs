@@ -33,7 +33,11 @@ lines.push(
   '',
   `Sitede ${photos.length} örnek fotoğraf var. Kaynakları \`GORSEL-KAYNAKLARI.md\` dosyasında yazılı.`,
   '',
-  'Kişi fotoğraflarını gerçek kişilerin izin verdiği fotoğraflarla değiştirin. Sonra \`src/data/images.yaml\` dosyasında o fotoğrafın \`demo: true\` satırını silin.',
+  'Kişi fotoğraflarını gerçek kişilerin izin verdiği fotoğraflarla değiştirin.',
+  '',
+  'Hazır bir fotoğrafı bırakmak isterseniz \`src/data/images.yaml\` dosyasında \`demo: true\` satırını silin. Sonra aynı kayda \`approved: true\` yazın.',
+  '',
+  'Fotoğraf sizinse \`licence\` satırına \`Own photo\` yazın. Sonra \`demo: true\` satırını silin.',
   '',
 );
 for (const item of photos) lines.push(`- \`${item.file}\` (kimlik: \`${item.id}\`). Dosya: \`${item.path}\``);

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { company } from '../src/site.config.mjs';
-import { IMAGE_DIR, REGISTRY_FILE, loadRegistry } from '../src/lib/image-registry.mjs';
+import { IMAGE_DIR, REGISTRY_FILE, loadRegistry, photoLocked } from '../src/lib/image-registry.mjs';
 
 export const LOCALES = ['de-DE', 'en-GB', 'tr-TR'];
 
@@ -33,7 +33,7 @@ export function demoItems(root = 'src/content') {
   }
   // Every downloaded photo is demo content until the owner approves or replaces it.
   for (const image of loadRegistry()) {
-    if (!image.demo) continue;
+    if (!photoLocked(image)) continue;
     const titles = Object.fromEntries(LOCALES.map((l) => [l, `Fotoğraf: ${IMAGE_DIR}/${image.file}`]));
     items.push({ path: REGISTRY_FILE, collection: 'images', id: image.id, section: null, file: `${IMAGE_DIR}/${image.file}`, titles, published: LOCALES, drafts: [] });
   }

@@ -54,7 +54,7 @@ Bir fotoğrafı değiştirmek için şu adımları izleyin:
 4. Kaynak bilgilerini yazın. Bu bilgiler `page`, `author`, `author_page`, `licence` ve `downloaded` satırlarıdır.
 5. Fotoğraf sizinse `licence` satırına `Own photo` yazın. `page` satırına fotoğrafın nereden geldiğini kısaca yazın.
 6. `alt` bölümüne fotoğrafın kısa açıklamasını üç dilde yazın. Görme engelli okurlar bu metni dinler.
-7. Fotoğraf yayına hazırsa `demo: true` satırını silin. Hazır bir fotoğrafı bırakmak isterseniz onun yerine `approved: true` yazın.
+7. Fotoğraf yayına hazırsa `demo: true` satırını silin. Hazır bir fotoğrafı bırakırsanız aynı kayda `approved: true` yazın. Yayın kilidi onaysız hazır fotoğrafı saymaya devam eder.
 8. Kaynak listesini yenileyin: `npm run images:credits`. Liste `GORSEL-KAYNAKLARI.md` dosyasına yazılır.
 9. Siteyi derleyin ve kontrol edin: `npm run build && npm run preview`.
 

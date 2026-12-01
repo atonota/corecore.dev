@@ -21,8 +21,9 @@ interface Props {
 const PRESETS = {
   hero: { width: 1080, height: 810, widths: [360, 540, 720, 1080], sizes: '(min-width: 60rem) 33rem, calc(100vw - 2rem)' },
   head: { width: 1080, height: 720, widths: [360, 540, 720, 1080], sizes: '(min-width: 56rem) 28rem, calc(100vw - 2rem)' },
-  card: { width: 800, height: 500, widths: [320, 480, 640, 800], sizes: '(min-width: 48rem) 24rem, calc(100vw - 2rem)' },
-  square: { width: 640, height: 640, widths: [320, 480, 640], sizes: '(min-width: 48rem) 24rem, calc(100vw - 2rem)' },
+  // The card grid shows two columns from about 37rem and three on wide screens (max 24rem each).
+  card: { width: 800, height: 500, widths: [320, 480, 640, 800], sizes: '(min-width: 48rem) 24rem, (min-width: 37rem) calc(50vw - 1.5rem), calc(100vw - 2rem)' },
+  square: { width: 640, height: 640, widths: [320, 480, 640], sizes: '(min-width: 48rem) 24rem, (min-width: 37rem) calc(50vw - 1.5rem), calc(100vw - 2rem)' },
   avatar: { width: 168, height: 168, widths: [64, 112, 168], sizes: '3.5rem' },
 } as const;
 

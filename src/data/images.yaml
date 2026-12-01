@@ -1,7 +1,8 @@
 # Every photograph on the site, one entry per file under src/assets/images.
 # Content refers to a photo by its id: `image:` on a record, `photo:` on team, quote and office items.
-# demo: true marks downloaded stock photos (demo content). npm run check:publish counts them until the
-# owner replaces a photo or approves it (remove demo: true, or write approved: true).
+# demo: true marks downloaded stock photos (demo content). npm run check:publish counts a photo while it
+# carries demo: true, and a stock photo also until it carries approved: true. To keep a stock photo, remove
+# demo: true and write approved: true. For the owner's own photo, write licence: Own photo.
 # crop: where the cover crop keeps the subject (sharp position: centre, north, south, east, west, attention).
 # After a change: npm run images:credits (writes GORSEL-KAYNAKLARI.md).
 images:
@@ -281,16 +282,16 @@ images:
   - id: service-app-development
     file: services/service-app-development.jpg
     demo: true
-    crop: east
-    page: https://unsplash.com/photos/man-sitting-on-chair-wearing-gray-crew-neck-long-sleeved-shirt-using-apple-magic-keyboard-CPs2X8JYmS8
-    author: "Tim van der Kuip"
-    author_page: https://unsplash.com/@timmykp
+    crop: centre
+    page: https://unsplash.com/photos/two-colleagues-collaborating-on-a-project-at-a-desk-UUcgVSq2m3g
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
     licence: Unsplash License
     downloaded: 2026-12-01
     alt:
-      de-DE: "Zwei Entwickler arbeiten in einem hellen Büro konzentriert an ihren Bildschirmen."
-      en-GB: "Two developers work intently at their screens in a bright office."
-      tr-TR: "İki yazılımcı aydınlık bir ofiste ekranlarının başında çalışıyor."
+      de-DE: "Ein Entwickler arbeitet am Laptop, eine Kollegin beugt sich zu ihm und bespricht mit ihm den nächsten Schritt."
+      en-GB: "A developer works at his laptop while a colleague leans in to talk through the next step."
+      tr-TR: "Bir yazılımcı dizüstü bilgisayarda çalışıyor. Bir iş arkadaşı ona doğru eğilmiş, sonraki adımı konuşuyorlar."
   - id: service-managed-operations
     file: services/service-managed-operations.jpg
     demo: true
@@ -645,16 +646,16 @@ images:
   - id: product-cloud
     file: products/product-cloud.jpg
     demo: true
-    crop: east
-    page: https://unsplash.com/photos/woman-in-black-top-using-surface-laptop-glRqyWJgUeY
-    author: "Christina @ wocintechchat.com M"
-    author_page: https://unsplash.com/@wocintechchat
+    crop: south
+    page: https://unsplash.com/photos/brown-mountain-under-white-clouds-during-daytime-nLqha2mP4ig
+    author: "Luke Richardson"
+    author_page: https://unsplash.com/@lukerichardson413
     licence: Unsplash License
     downloaded: 2026-12-01
     alt:
-      de-DE: "Eine Technikerin mit Tablet geht in einem Rechenzentrum an Reihen von Serverschränken entlang."
-      en-GB: "A technician with a tablet walks past rows of server cabinets in a data centre."
-      tr-TR: "Elinde tablet olan bir teknisyen veri merkezinde sunucu dolaplarının yanından geçiyor."
+      de-DE: "Ein Berggipfel ragt im Morgenlicht aus einem weiten Wolkenmeer."
+      en-GB: "A mountain peak rises out of a wide sea of clouds in the morning light."
+      tr-TR: "Bir dağ zirvesi sabah ışığında geniş bir bulut denizinin üstünde yükseliyor."
   - id: portrait-johanna-brandt
     file: people/portrait-johanna-brandt.jpg
     demo: true

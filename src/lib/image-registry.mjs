@@ -27,6 +27,15 @@ export function loadRegistry(root = '.') {
   return parseRegistry(readFileSync(join(root, REGISTRY_FILE), 'utf8'));
 }
 
+/**
+ * A photo blocks publishing while it is marked demo, and a stock photo (anything but the owner's
+ * own photo) also blocks until the owner writes `approved: true`. Used by the publish lock,
+ * the demo report and the credits list, so all three say the same.
+ */
+export function photoLocked(entry) {
+  return entry.demo === true || (entry.licence !== 'Own photo' && entry.approved !== true);
+}
+
 /** Section types whose items may carry a `photo`, and what the photo shows. */
 const ITEM_ROLES = { team: 'person', testimonials: 'person', offices: 'place' };
 

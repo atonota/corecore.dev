@@ -294,7 +294,11 @@ Taslak olarak işaretli maddeler sitede görünmez. Yayın kilidi bu maddeleri d
 
 Sitede 59 örnek fotoğraf var. Kaynakları `GORSEL-KAYNAKLARI.md` dosyasında yazılı.
 
-Kişi fotoğraflarını gerçek kişilerin izin verdiği fotoğraflarla değiştirin. Sonra `src/data/images.yaml` dosyasında o fotoğrafın `demo: true` satırını silin.
+Kişi fotoğraflarını gerçek kişilerin izin verdiği fotoğraflarla değiştirin.
+
+Hazır bir fotoğrafı bırakmak isterseniz `src/data/images.yaml` dosyasında `demo: true` satırını silin. Sonra aynı kayda `approved: true` yazın.
+
+Fotoğraf sizinse `licence` satırına `Own photo` yazın. Sonra `demo: true` satırını silin.
 
 - `src/assets/images/scenes/hero-team-laptop.jpg` (kimlik: `hero-team-laptop`). Dosya: `src/data/images.yaml`
 - `src/assets/images/scenes/head-products.jpg` (kimlik: `head-products`). Dosya: `src/data/images.yaml`

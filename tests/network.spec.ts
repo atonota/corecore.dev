@@ -63,12 +63,13 @@ for (const width of [320, 1366]) {
 // Photographs (owner's rule, DEMO-ICERIK.md section 6): transferred image bytes in the first view.
 // "First view" means everything the browser fetched by the time the network is idle after load,
 // which includes lazy images inside the browser's look-ahead margin. Device pixel ratio 1.
+// The same budget also holds on high-density screens: a phone at 3x and a laptop at 2x.
 const IMAGE_BUDGET: Record<number, number> = { 390: 200 * 1024, 1366: 400 * 1024 };
 const IMAGE_FILE_MAX = 250 * 1024;
-for (const width of [390, 1366]) {
+for (const [width, dpr] of [[390, 1], [1366, 1], [390, 3], [1366, 2]] as const) {
   for (const path of ['de', 'de/produkte/sdk', 'de/unternehmen', 'en-gb/customer-stories/brightwell-analytics', 'en-gb/solutions', 'tr/haberler']) {
-    test(`images /${path} at ${width}: first view within the image budget`, async ({ browser }, testInfo) => {
-      const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: 1, serviceWorkers: 'block' });
+    test(`images /${path} at ${width} (${dpr}x): first view within the image budget`, async ({ browser }, testInfo) => {
+      const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: dpr, serviceWorkers: 'block' });
       const page = await context.newPage();
       const images: Promise<{ url: string; size: number; host: string }>[] = [];
       page.on('response', (res) => {
@@ -82,7 +83,7 @@ for (const width of [390, 1366]) {
       const total = rows.reduce((s, r) => s + r.size, 0);
       const note = `images ${(total / 1024).toFixed(1)} KB in ${rows.length} files, largest ${(Math.max(0, ...rows.map((r) => r.size)) / 1024).toFixed(1)} KB`;
       testInfo.annotations.push({ type: 'image-budget', description: note });
-      console.log(`[${testInfo.project.name}] /${path} @${width}: ${note}`);
+      console.log(`[${testInfo.project.name}] /${path} @${width} ${dpr}x: ${note}`);
       expect(rows.length, 'the first view shows photos').toBeGreaterThan(0);
       expect(rows.filter((r) => r.host !== origin).map((r) => r.url), 'images only from this site').toEqual([]);
       expect(rows.filter((r) => r.size > IMAGE_FILE_MAX).map((r) => `${r.url} ${r.size}`), 'no image file above 250 KB').toEqual([]);

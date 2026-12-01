@@ -2,7 +2,7 @@
 // every photo, generated from src/data/images.yaml. Usage: npm run images:credits
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { IMAGE_DIR, imageReferences, loadRegistry } from '../src/lib/image-registry.mjs';
+import { IMAGE_DIR, imageReferences, loadRegistry, photoLocked } from '../src/lib/image-registry.mjs';
 
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
@@ -14,6 +14,14 @@ const LICENCES = {
   'Public Domain Mark 1.0': 'Kamu Malı İşareti 1.0 (https://creativecommons.org/publicdomain/mark/1.0/)',
 };
 const ROLES = { head: 'sayfa görseli ve kart görseli', person: 'kişi fotoğrafı', place: 'ofis fotoğrafı', other: 'bölüm görseli' };
+
+/** Status line of one photo, in the same terms as the publish lock. */
+function status(e) {
+  if (e.demo) return 'örnek içerik (`demo: true`), yayın kilidi sayar';
+  if (e.licence === 'Own photo') return 'sahibin kendi fotoğrafı';
+  if (e.approved) return 'sahibi onayladı (`approved: true`)';
+  return 'onay bekliyor, yayın kilidi sayar (`approved: true` yazılmadı)';
+}
 
 /** "2026-12-01" becomes "1 Aralık 2026 Salı". */
 export function turkishDate(iso) {
@@ -31,9 +39,11 @@ export function creditsMarkdown(root = '.') {
     '',
     'Kaynak bilgisi `src/data/images.yaml` dosyasındadır. Bir fotoğrafı değiştirince önce o dosyayı güncelleyin. Sonra komutu yeniden çalıştırın.',
     '',
-    `Sitede ${registry.length} fotoğraf var. Hepsi ücretsiz bir fotoğraf sitesinden indirildi.`,
+    `Sitede ${registry.length} fotoğraf var. Bunların ${registry.filter((e) => e.licence !== 'Own photo').length} tanesi ücretsiz bir fotoğraf sitesinden indirildi.`,
     '',
-    'Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. Fotoğraftaki kişiler sitedeki adların sahibi değildir.',
+    `Yayın kilidi ${registry.filter(photoLocked).length} fotoğrafı sayıyor. Kilit, onaylanmamış her hazır fotoğrafı sayar.`,
+    '',
+    'Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.',
     '',
   ];
   registry.forEach((e, i) => {
@@ -47,7 +57,7 @@ export function creditsMarkdown(root = '.') {
       `- Lisans: ${LICENCES[e.licence] ?? e.licence}`,
       `- İndirme tarihi: ${turkishDate(e.downloaded)}`,
       `- Kullanıldığı yerler: ${uses.length ? uses.join(', ') : 'kullanılmıyor'}`,
-      `- Durum: ${e.demo ? 'örnek içerik (`demo: true`)' : 'sahibi onayladı'}`,
+      `- Durum: ${status(e)}`,
       '',
     );
   });

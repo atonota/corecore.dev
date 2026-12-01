@@ -4,9 +4,11 @@ Bu liste `npm run images:credits` komutuyla üretilir. Listeyi elle düzenlemeyi
 
 Kaynak bilgisi `src/data/images.yaml` dosyasındadır. Bir fotoğrafı değiştirince önce o dosyayı güncelleyin. Sonra komutu yeniden çalıştırın.
 
-Sitede 59 fotoğraf var. Hepsi ücretsiz bir fotoğraf sitesinden indirildi.
+Sitede 59 fotoğraf var. Bunların 59 tanesi ücretsiz bir fotoğraf sitesinden indirildi.
 
-Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. Fotoğraftaki kişiler sitedeki adların sahibi değildir.
+Yayın kilidi 59 fotoğrafı sayıyor. Kilit, onaylanmamış her hazır fotoğrafı sayar.
+
+Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 
 ## 1. hero-team-laptop
 
@@ -16,7 +18,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/home.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 2. head-products
 
@@ -26,7 +28,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/products.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 3. head-services
 
@@ -36,7 +38,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/services.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 4. head-solutions
 
@@ -46,7 +48,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/solutions.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 5. head-customers
 
@@ -56,7 +58,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/customers.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 6. head-resources
 
@@ -66,7 +68,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/resources.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 7. head-news
 
@@ -76,7 +78,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/news.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 8. head-company
 
@@ -86,7 +88,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 9. head-careers
 
@@ -96,7 +98,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/careers.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 10. head-partners
 
@@ -106,7 +108,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/partners.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 11. head-suppliers
 
@@ -116,7 +118,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/suppliers.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 12. head-responsibility
 
@@ -126,7 +128,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/responsibility.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 13. head-governance
 
@@ -136,7 +138,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/governance.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 14. head-investors
 
@@ -146,7 +148,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/investors.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 15. head-support
 
@@ -156,7 +158,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/support.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 16. head-contact
 
@@ -166,7 +168,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/contact.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 17. head-speak-up
 
@@ -176,7 +178,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/speak_up.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 18. product-sdk
 
@@ -186,7 +188,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/sdk.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 19. product-panel
 
@@ -196,7 +198,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/panel.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 20. product-ai-assistant
 
@@ -206,7 +208,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/ai-assistant.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 21. service-implementation
 
@@ -216,17 +218,17 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/services/implementation.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 22. service-app-development
 
 - Dosya: `src/assets/images/services/service-app-development.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/man-sitting-on-chair-wearing-gray-crew-neck-long-sleeved-shirt-using-apple-magic-keyboard-CPs2X8JYmS8
-- Fotoğrafçı: Tim van der Kuip (https://unsplash.com/@timmykp)
+- Kaynak sayfası: https://unsplash.com/photos/two-colleagues-collaborating-on-a-project-at-a-desk-UUcgVSq2m3g
+- Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/services/app-development.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 23. service-managed-operations
 
@@ -236,7 +238,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/services/managed-operations.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 24. service-training
 
@@ -246,7 +248,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/services/training.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 25. solution-hr-software
 
@@ -256,7 +258,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/hr-software.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 26. solution-retail-ecommerce
 
@@ -266,7 +268,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/retail-ecommerce.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 27. solution-vertical-saas
 
@@ -276,7 +278,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/vertical-saas.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 28. solution-multi-tenant-press
 
@@ -286,7 +288,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/multi-tenant-press.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 29. solution-oidc-sign-in
 
@@ -296,7 +298,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/solutions/oidc-sign-in.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 30. story-nordlicht
 
@@ -306,7 +308,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/nordlicht.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 31. story-atlas-olcum
 
@@ -316,7 +318,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/atlas-olcum.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 32. story-brightwell
 
@@ -326,7 +328,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/brightwell.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 33. office-berlin
 
@@ -336,7 +338,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-berlin)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 34. office-istanbul
 
@@ -346,7 +348,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-istanbul)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 35. office-london
 
@@ -356,7 +358,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-london)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 36. news-conference
 
@@ -366,7 +368,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/news-conference.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 37. news-hrms-pilot
 
@@ -376,7 +378,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/news-hrms-pilot.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 38. news-partner-programme
 
@@ -386,7 +388,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/news-partner-programme.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 39. news-trust-centre
 
@@ -396,7 +398,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/news-trust-centre.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 40. event-webinar-tenants
 
@@ -406,7 +408,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/webinar-tenants.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 41. guide-architecture-layers
 
@@ -416,7 +418,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/architecture-layers.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 42. guide-tenant-model
 
@@ -426,7 +428,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/tenant-model.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 43. guide-oidc
 
@@ -436,7 +438,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/oidc-guide.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 44. guide-api-contracts
 
@@ -446,7 +448,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/api-contracts.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 45. guide-getting-started
 
@@ -456,7 +458,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/getting-started.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 46. guide-licences
 
@@ -466,7 +468,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/licences.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 47. guide-roadmap
 
@@ -476,7 +478,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/roadmap.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 48. guide-glossary
 
@@ -486,7 +488,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/resources/glossary.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 49. head-trust
 
@@ -496,17 +498,17 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/trust.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 50. product-cloud
 
 - Dosya: `src/assets/images/products/product-cloud.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/woman-in-black-top-using-surface-laptop-glRqyWJgUeY
-- Fotoğrafçı: Christina @ wocintechchat.com M (https://unsplash.com/@wocintechchat)
+- Kaynak sayfası: https://unsplash.com/photos/brown-mountain-under-white-clouds-during-daytime-nLqha2mP4ig
+- Fotoğrafçı: Luke Richardson (https://unsplash.com/@lukerichardson413)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/cloud.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 51. portrait-johanna-brandt
 
@@ -516,7 +518,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/nordlicht.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-1)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 52. portrait-imogen-ashford
 
@@ -526,7 +528,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/brightwell.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-3)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 53. portrait-lena-hartmann
 
@@ -536,7 +538,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-ceo)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 54. portrait-selin-aydin
 
@@ -546,7 +548,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-design)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 55. portrait-charlotte-byrne
 
@@ -556,7 +558,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-security)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 56. portrait-kerem-aksoy
 
@@ -566,7 +568,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/customer_stories/atlas-olcum.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-2)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 57. portrait-emre-yildiz
 
@@ -576,7 +578,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-cto)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 58. portrait-oliver-pemberton
 
@@ -586,7 +588,7 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-product)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar
 
 ## 59. portrait-jonas-weidner
 
@@ -596,4 +598,4 @@ Bütün fotoğraflar örnek içeriktir. Yayın kilidi bu fotoğrafları sayar. F
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-success)
-- Durum: örnek içerik (`demo: true`)
+- Durum: örnek içerik (`demo: true`), yayın kilidi sayar

@@ -24,8 +24,17 @@ test('every img has width, height and alt; pictures offer AVIF and WebP; nothing
       if (img.width && !(Number(img.width) > 0)) problems.push(`${where}: img width ${img.width}`);
     }
     for (const picture of [...html.matchAll(/<picture\b[\s\S]*?<\/picture>/g)].map((m) => m[0])) {
-      const types = tags(picture, 'source').map((s) => s.type);
+      const sources = tags(picture, 'source');
+      const types = sources.map((s) => s.type);
       if (!types.includes('image/avif') || !types.includes('image/webp')) problems.push(`${where}: picture without AVIF and WebP sources`);
+      const img = tags(picture, 'img')[0] ?? {};
+      // JPEG fallback, several widths with w descriptors, and sizes on every candidate list.
+      if (!/\.jpe?g$/.test(img.src ?? '')) problems.push(`${where}: fallback is not a JPEG (${img.src})`);
+      for (const t of [...sources, img]) {
+        const widths = (t.srcset ?? '').split(',').filter((c) => /\s\d+w$/.test(c.trim()));
+        if (widths.length < 2) problems.push(`${where}: fewer than two widths in ${t.type ?? 'img'} srcset`);
+        if (!t.sizes) problems.push(`${where}: no sizes on ${t.type ?? 'img'}`);
+      }
     }
     const urls = [...tags(html, 'img'), ...tags(html, 'source')].flatMap((t) => [t.src, ...(t.srcset ?? '').split(',').map((s) => s.trim().split(/\s+/)[0])]).filter(Boolean);
     for (const u of urls) if (!u.startsWith(`${SITE_BASE}/`) && !u.startsWith('data:')) problems.push(`${where}: image from elsewhere ${u}`);
