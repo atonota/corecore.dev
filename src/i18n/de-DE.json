@@ -15,7 +15,8 @@
     "themeToLight": "Helles Design verwenden",
     "themeToDark": "Dunkles Design verwenden",
     "themeToAuto": "Design des Systems verwenden",
-    "asOf": "Stand: {date}"
+    "asOf": "Stand: {date}",
+    "ogDefaultAlt": "Logo von {product}: zwei ineinanderliegende abgerundete Quadrate und der Schriftzug"
   },
   "nav": {
     "offerings": "Produkte & Dienstleistungen",
@@ -33,7 +34,8 @@
     "licence": "Der Code von {product} steht unter der MIT-Lizenz.",
     "noTracking": "Diese Website setzt keine Cookies und keine Analysewerkzeuge ein.",
     "checked": "Die Angaben wurden am {date} mit den Projektunterlagen abgeglichen.",
-    "copyright": "© {year} {company}"
+    "copyright": "© {year} {company}",
+    "noTraining": "Die Texte und Fotos dieser Website dürfen nicht zum Training von KI-Modellen verwendet werden."
   },
   "status": {
     "prefix": "Status:",
@@ -68,7 +70,9 @@
       "resources": "Alle Ressourcen ansehen",
       "news": "Alle Neuigkeiten ansehen",
       "jobs": "Alle offenen Stellen ansehen"
-    }
+    },
+    "publishedBy": "Herausgegeben vom Team von {org}",
+    "updated": "Aktualisiert:"
   },
   "product": {
     "problem": "Welches Problem löst das Produkt?",

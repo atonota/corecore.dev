@@ -15,7 +15,8 @@
     "themeToLight": "Use the light theme",
     "themeToDark": "Use the dark theme",
     "themeToAuto": "Use the system theme",
-    "asOf": "As of {date}"
+    "asOf": "As of {date}",
+    "ogDefaultAlt": "{product} logo: two nested rounded squares and the wordmark"
   },
   "nav": {
     "offerings": "Products & services",
@@ -33,7 +34,8 @@
     "licence": "The {product} code is released under the MIT licence.",
     "noTracking": "This site uses no cookies and no analytics tools.",
     "checked": "The information was checked against the project documents on {date}.",
-    "copyright": "© {year} {company}"
+    "copyright": "© {year} {company}",
+    "noTraining": "The texts and photographs on this website may not be used to train AI models."
   },
   "status": {
     "prefix": "Status:",
@@ -68,7 +70,9 @@
       "resources": "View all resources",
       "news": "View all news",
       "jobs": "View all open positions"
-    }
+    },
+    "publishedBy": "Published by the {org} team",
+    "updated": "Updated:"
   },
   "product": {
     "problem": "Which problem does it solve?",

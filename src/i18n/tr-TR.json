@@ -15,7 +15,8 @@
     "themeToLight": "Açık temayı kullanın",
     "themeToDark": "Koyu temayı kullanın",
     "themeToAuto": "Sistem temasını kullanın",
-    "asOf": "Tarih: {date}"
+    "asOf": "Tarih: {date}",
+    "ogDefaultAlt": "{product} logosu: iç içe iki yuvarlak köşeli kare ve yazı"
   },
   "nav": {
     "offerings": "Ürün ve hizmetler",
@@ -33,7 +34,8 @@
     "licence": "{product} kodu MIT lisanslıdır.",
     "noTracking": "Bu site çerez ve analiz aracı kullanmaz.",
     "checked": "Bilgiler {date} günü proje belgeleriyle karşılaştırıldı.",
-    "copyright": "© {year} {company}"
+    "copyright": "© {year} {company}",
+    "noTraining": "Bu sitedeki metinler ve fotoğraflar yapay zekâ modellerinin eğitiminde kullanılamaz."
   },
   "status": {
     "prefix": "Durum:",
@@ -68,7 +70,9 @@
       "resources": "Bütün kaynakları görün",
       "news": "Bütün haberleri görün",
       "jobs": "Bütün iş ilanlarını görün"
-    }
+    },
+    "publishedBy": "{org} ekibi yayımladı",
+    "updated": "Güncelleme:"
   },
   "product": {
     "problem": "Ürün hangi sorunu çözer?",

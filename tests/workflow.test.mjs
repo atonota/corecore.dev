@@ -28,6 +28,11 @@ test('the deploy job publishes the build to Pages at once, with no publish lock 
   assert.deepEqual(workflow.jobs.deploy.needs, ['build']);
   assert.ok(!steps.some((s) => String(s.run ?? '').includes('check:publish')));
   for (const s of steps.filter((x) => x.uses)) assert.match(s.uses, /@[0-9a-f]{40}$/, `${s.uses} is pinned to a commit`);
+  // IndexNow runs after the deploy; the script itself does nothing while indexing is off.
+  const ping = deploy.findIndex((s) => String(s.run ?? '').includes('scripts/indexnow.mjs'));
+  assert.ok(ping > pages);
+  // The sitemap's lastmod needs the full history in the build job.
+  assert.equal(workflow.jobs.build.steps[0].with?.['fetch-depth'], 0);
 });
 
 test('the build targets the custom domain at its root', () => {

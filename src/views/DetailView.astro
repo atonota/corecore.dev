@@ -11,6 +11,8 @@ import ArchDiagram from '../components/ArchDiagram.astro';
 import DependencyDiagram from '../components/DependencyDiagram.astro';
 import { forward, reverse } from '../lib/site-data.mjs';
 import { DETAIL_TEMPLATES } from '../lib/registry.mjs';
+import { site } from '../site.config.mjs';
+import { recordDate } from '../lib/record-date.mjs';
 
 interface Props {
   ctx: any;
@@ -70,10 +72,13 @@ const contextField = { products: 'product_id', services: 'service_id', solutions
 const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]: record.id }) : null;
 ---
 <PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={record.image} where={where}>
-  {(record.date || tr.location || tr.industry || record.readiness) && (
+  {(record.date || tr.location || tr.industry || record.readiness || collection === 'resources') && (
     <p class="detail-meta">
       {tr.industry && <span>{tr.industry}</span>}
       {record.date && <time datetime={record.date}>{ctx.date(record.date)}</time>}
+      {/* Guides and news name their publisher and the date their statements were last checked. */}
+      {collection === 'resources' && <span>{ctx.t('detail.publishedBy', { org: site.productName })}</span>}
+      {collection === 'resources' && <span>{ctx.t('detail.updated')} <time datetime={recordDate(collection, record.id)}>{ctx.date(recordDate(collection, record.id))}</time></span>}
       {tr.location && <span>{tr.location}</span>}
       {tr.employment && <span>{tr.employment}</span>}
       {record.readiness && <Badge ctx={ctx} status={record.readiness} />}

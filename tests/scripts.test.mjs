@@ -52,10 +52,18 @@ test('there is no publish lock any more; the demo list stays as the owner\'s che
 });
 
 // One switch decides indexing: both states are checked here, the built pages in indexing.spec.ts.
-test('robots meta: noindex, nofollow everywhere while indexing is off; only system pages once it is on', () => {
+test('robots meta: noindex, nofollow everywhere while indexing is off; once on, system pages noindex and large image previews elsewhere', () => {
   assert.equal(SEARCH_INDEXING, false, 'the owner has not switched indexing on yet');
   assert.equal(robotsContent({ indexing: false, noindex: false }), 'noindex, nofollow');
   assert.equal(robotsContent({ indexing: false, noindex: true }), 'noindex, nofollow');
-  assert.equal(robotsContent({ indexing: true, noindex: false }), null);
+  assert.equal(robotsContent({ indexing: true, noindex: false }), 'max-image-preview:large');
   assert.equal(robotsContent({ indexing: true, noindex: true }), 'noindex');
+});
+
+test('the IndexNow key file matches the key, and the ping does nothing while indexing is off', () => {
+  const { INDEXNOW_KEY } = { INDEXNOW_KEY: readFileSync('src/site.config.mjs', 'utf8').match(/INDEXNOW_KEY = '([0-9a-f]{32})'/)[1] };
+  assert.equal(readFileSync(`public/${INDEXNOW_KEY}.txt`, 'utf8'), INDEXNOW_KEY);
+  const run = spawnSync(process.execPath, ['scripts/indexnow.mjs'], { encoding: 'utf8' });
+  assert.equal(run.status, 0);
+  assert.match(run.stdout, /skipped/);
 });

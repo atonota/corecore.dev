@@ -79,7 +79,7 @@ Site `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküd�
 Site bugün arama motorlarına kapalıdır. Bunu `src/site.config.mjs` dosyasındaki tek bir ayar belirler. Ayarın adı `SEARCH_INDEXING` olur.
 
 - Ayar `false` ise her sayfada `noindex, nofollow` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller. Arama motoru sayfadaki bağlantıları da izlemez.
-- Ayar `true` ise bu etiket kalkar. Teşekkür sayfası ve bulunamayan sayfa yine arama sonuçlarına girmez.
+- Ayar `true` ise bu etiket kalkar. Teşekkür sayfası ve bulunamayan sayfa yine arama sonuçlarına girmez. Yayın akışı her yayından sonra adresleri IndexNow ile Bing ve Yandex'e bildirir.
 
 `robots.txt` dosyası taramaya her iki durumda da izin verir. Arama motoru etiketi ancak sayfayı okursa görür.
 
@@ -97,6 +97,21 @@ Yayından önce şu bilgileri de tamamlayın:
 3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
 4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
 5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
+
+## Arama motoru ve paylaşım bilgileri
+
+Her sayfa arama motorları, sosyal ağlar ve yapay zekâ araçları için ek bilgi taşır. Bu bilgiler sayfadaki içerikten kendiliğinden üretilir. Ayrıca bir şey yazmanız gerekmez.
+
+- Sayfa başlığı ve kısa açıklama her dilde ayrıdır.
+- Paylaşım görseli, sayfanın kendi fotoğrafından üretilir. Fotoğrafı olmayan sayfa marka görselini kullanır.
+- schema.org bilgisi sayfanın türünü anlatır. Örneğin ürün sayfası bir yazılım ürününü anlatır. Müşteri sözlerinden puan ya da yorum bilgisi üretilmez.
+- Dublin Core bilgisi sayfanın başlığını, dilini, tarihini ve lisansını anlatır.
+- `llms.txt` dosyası yapay zekâ araçları için bütün sayfaları listeler. `llms-full.txt` dosyası bütün sayfaların metnini taşır.
+- Site haritası derlemeden sonra üretilir. Harita yalnız gerçekten var olan sayfaları listeler. Kayıtlı bir sayfa eksikse derleme durur.
+- Arama motorları ve yapay zekâ arama botları siteyi okuyabilir. Model eğitimi yapan botlar siteyi kullanamaz. Bunu `robots.txt`, `ai.txt` ve `.well-known/tdmrep.json` dosyaları söyler. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
+- Bot listesi `src/lib/crawlers.mjs` dosyasındadır.
+
+Marka görselini ve uygulama simgelerini `public` klasörü tutar. Ürün adı ya da logo değişirse bu görselleri yeniden üretin: `npm run brand:images`.
 
 ## Formlar nasıl çalışır?
 

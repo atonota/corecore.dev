@@ -24,6 +24,7 @@ Kök adres ziyaretçiyi Almanca ana sayfaya gönderir. GitHub Pages gerçek bir 
 6. Betik testlerini çalıştırın: `npm run test:scripts`
 7. Örnek içerik listesini üretin: `npm run demo:report`
 8. Fotoğraf kaynak listesini üretin: `npm run images:credits`
+9. Marka görselini ve simgeleri üretin: `npm run brand:images`
 
 ## İçerik
 

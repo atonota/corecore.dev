@@ -34,8 +34,9 @@ for (const width of [320, 1366]) {
       const rows = await Promise.all(bodies);
       const sum = (type: string) => rows.filter((r) => r.type === type).reduce((s, r) => s + r.size, 0);
       // Inline scripts and styles travel inside the HTML; count them toward JS and CSS as well.
+      // Structured data (application/ld+json) is data, not code: it counts toward the HTML only.
       const inline = await page.evaluate(() => ({
-        js: Array.from(document.querySelectorAll('script:not([src])')).map((s) => s.textContent || '').join('\n'),
+        js: Array.from(document.querySelectorAll('script:not([src]):not([type="application/ld+json"])')).map((s) => s.textContent || '').join('\n'),
         css: Array.from(document.querySelectorAll('style')).map((s) => s.textContent || '').join('\n'),
       }));
       const used = {
