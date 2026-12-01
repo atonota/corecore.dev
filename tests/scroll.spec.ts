@@ -73,11 +73,13 @@ test('reading page at 1366 px: the photo and the table of contents stay in view,
   await expect(aside.locator('.photo')).toBeVisible();
   await expect(aside.locator('[data-toc] a').first()).toBeVisible();
   expect(await aside.evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
-  const main = page.locator('.reading-main');
-  const mainBox = (await main.boundingBox())!;
-  await page.evaluate((y) => scrollTo(0, y), mainBox.y + mainBox.height / 2);
+  // Scroll a little into the article: the side column sticks just below the header.
+  const mainTop = await page.locator('.reading-main').evaluate((el) => el.getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => scrollTo(0, y), mainTop + 120);
+  const headerBottom = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().bottom);
   const box = (await aside.boundingBox())!;
-  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y).toBeGreaterThanOrEqual(headerBottom - 1);
+  expect(box.y).toBeLessThanOrEqual(headerBottom + 48);
   expect(box.y + box.height).toBeLessThanOrEqual(900);
   // The current section is marked in the table of contents.
   await expect(page.locator('[data-toc] a[aria-current="true"]')).toHaveCount(1);
