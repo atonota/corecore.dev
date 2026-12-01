@@ -14,7 +14,9 @@ for (const path of DETAILS) {
         // Text inside a boxed component (card, notice, call to action ...) is measured by its box.
         const BOX = '.card, .cap-item, .quote, .plan, .repo, .notice, .phase-card, .link-row, .faq details, .cta-box, .stat, .table-wrap, .form, .dg, .timeline > li';
         const edge = (el: Element) => (el.closest(BOX) ?? el).getBoundingClientRect().left;
-        const visible = (el: Element) => !el.closest('.sr-only') && el.getBoundingClientRect().width > 0;
+        // Photo bands vary their text position on purpose (start, end, centre; HAREKET.md 6), and the
+        // reading layout's side column (photo, table of contents) is a second column by design.
+        const visible = (el: Element) => !el.closest('.sr-only, .photo-band, .reading-aside') && el.getBoundingClientRect().width > 0;
         const main = document.querySelector('main')!;
         const out: { what: string; x: number }[] = [];
         const crumb = main.querySelector('.breadcrumbs');

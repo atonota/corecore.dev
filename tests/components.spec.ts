@@ -187,9 +187,10 @@ test('rich sections render with their own structure: icon list, bento, quote, pu
   expect(await page.locator('.bento > .bento-tile').count()).toBeGreaterThan(2);
   await expect(page.locator('.quote-hero blockquote')).not.toBeEmpty();
   await expect(page.locator('.quote-hero figcaption strong')).not.toBeEmpty();
-  // The CTA band uses the inverse theme: darker than the page in the light theme.
-  const [band, body] = await page.evaluate(() => [getComputedStyle(document.querySelector('.cta-band')!).backgroundColor, getComputedStyle(document.body).backgroundColor]);
-  expect(band).not.toBe(body);
+  // The call to action is a photo band: a photo under a dark layer with light text.
+  const band = page.locator('main [data-photo-band]').last();
+  await expect(band.locator('.photo-band-media img')).toHaveCount(1);
+  expect(await band.locator('h2').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(255, 255, 255)');
   await open(page, 'en-gb/company/investors');
   await expect(page.locator('.pull-quote blockquote')).not.toBeEmpty();
   // Quote sections keep a heading for the outline, hidden visually.
