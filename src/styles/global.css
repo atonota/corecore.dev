@@ -107,6 +107,17 @@ html.no-hyphenation :is(h1, h2, h3, h4, p, li, dt, dd, th, td, figcaption, legen
   -webkit-hyphens: manual;
 }
 
+/* break-word does not lower an element's min-content size either, so in this mode every element may
+   shrink to its container and no element may grow past it. The zero-specificity :where() lets any
+   explicit minimum (a touch target, for example) win. Tables, code and pictures keep their sizing. */
+:where(html.no-hyphenation body *) {
+  min-inline-size: 0;
+}
+
+:where(html.no-hyphenation body *:not(table, thead, tbody, tr, th, td, pre, code, svg, svg *, img, picture)) {
+  max-inline-size: 100%;
+}
+
 /* overflow-wrap: break-word does not lower a flex item's minimum width, so a link or button (a flex
    box with bare text) could not shrink below its longest word. As a grid whose text column may
    shrink to zero, the control narrows to the space it has and the word breaks inside. */

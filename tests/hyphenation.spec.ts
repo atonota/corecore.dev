@@ -77,3 +77,64 @@ test('where hyphenation works, the fallback stays off', async ({ page }) => {
   await open(page, 'de/unternehmen');
   expect(await page.evaluate(() => document.documentElement.classList.contains('no-hyphenation'))).toBe(false);
 });
+
+// The same simulation with the menu and every submenu open (the CI failures on Linux WebKit),
+// and the forced-split check: without a dictionary only words longer than their line may break.
+for (const path of ['de', 'de/produkte/cloud', 'de/unternehmen/karriere', 'de/rechtliches/unterauftragsverarbeiter']) {
+  test(`without a hyphenation dictionary /${path}: open submenus fit, only over-long words break`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, path);
+    await page.evaluate(() => {
+      document.documentElement.lang = 'zz-ZZ';
+      (window as any).checkHyphenation?.();
+    });
+    const splits = await page.evaluate(() => {
+      const out: string[] = [];
+      const walker = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const el = node.parentElement;
+        if (!el || el.closest('script, style, svg, .sr-only, pre, .table-wrap')) continue;
+        let block: Element | null = el;
+        while (block && getComputedStyle(block).display.startsWith('inline')) block = block.parentElement;
+        if (!block) continue;
+        const bs = getComputedStyle(block);
+        let width = (block as HTMLElement).clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight);
+        if (block === el && /flex|grid/.test(bs.display)) {
+          const kids = Array.from(block.children);
+          width -= kids.reduce((sum, k) => sum + k.getBoundingClientRect().width, 0) + kids.length * (parseFloat(bs.columnGap) || 0);
+        }
+        const text = node.textContent || '';
+        const re = /[^\s\-–]+/g;
+        for (let m = re.exec(text); m; m = re.exec(text)) {
+          const range = document.createRange();
+          range.setStart(node, m.index);
+          range.setEnd(node, m.index + m[0].length);
+          const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0);
+          if (rects.length < 2 || new Set(rects.map((r) => Math.round(r.top))).size < 2) continue;
+          const full = rects.reduce((sum, r) => sum + r.width, 0);
+          if (full <= width - 1) out.push(`${el.tagName.toLowerCase()} "${m[0]}" (${Math.round(full)} <= ${Math.round(width)})`);
+        }
+      }
+      return out;
+    });
+    expect(splits, 'a word that fits its line is never split').toEqual([]);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+    await page.waitForTimeout(50);
+    const problems: string[] = [];
+    const overflow = () => page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth);
+    if ((await overflow()) > 0) problems.push(`menu closed: ${await overflow()}px`);
+    const toggle = page.locator('.nav-toggle');
+    if (await toggle.isVisible()) {
+      await toggle.click();
+      for (const [i, button] of (await page.locator('#site-nav .nav-group-btn').all()).entries()) {
+        if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+        await page.waitForTimeout(30);
+        const o = await overflow();
+        if (o > 0) problems.push(`submenu ${i + 1} open: ${o}px`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+}

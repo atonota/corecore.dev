@@ -150,7 +150,14 @@ for (const path of SAMPLE_PAGES) {
         if (style.display === 'none' || style.visibility === 'hidden') continue;
         let block: Element | null = el;
         while (block && getComputedStyle(block).display.startsWith('inline')) block = block.parentElement;
-        const width = block ? (block as HTMLElement).clientWidth : document.documentElement.clientWidth;
+        // The line box is the block's content box (list items and cards have padding). When the text is
+        // an anonymous item of a flex or grid row (a check mark and its text), its siblings take room too.
+        const bs = block ? getComputedStyle(block) : null;
+        let width = block ? (block as HTMLElement).clientWidth - parseFloat(bs!.paddingLeft) - parseFloat(bs!.paddingRight) : document.documentElement.clientWidth;
+        if (block && block === el && /flex|grid/.test(bs!.display)) {
+          const kids = Array.from(block.children);
+          width -= kids.reduce((sum, k) => sum + k.getBoundingClientRect().width, 0) + kids.length * (parseFloat(bs!.columnGap) || 0);
+        }
         const text = node.textContent || '';
         const re = /[^\s\-–]+/g;
         for (let m = re.exec(text); m; m = re.exec(text)) {
