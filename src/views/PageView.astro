@@ -26,7 +26,7 @@ const hero = record.sections?.[0]?.type === 'hero';
 {
   tr.body_html && (
     <div class="section">
-      <div class="wrap prose" set:html={ctx.html(tr.body_html, where)} />
+      <div class="wrap"><div class="prose" set:html={ctx.html(tr.body_html, where)} /></div>
     </div>
   )
 }

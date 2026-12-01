@@ -89,7 +89,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
   collection === 'products' && (
     <>
       <section class="section" aria-labelledby="problem">
-        <div class="wrap prose"><h2 id="problem">{ctx.t('product.problem')}</h2><Fragment set:html={html(tr.blocks?.problem?.html)} /></div>
+        <div class="wrap"><div class="prose"><h2 id="problem">{ctx.t('product.problem')}</h2><Fragment set:html={html(tr.blocks?.problem?.html)} /></div></div>
       </section>
       <section class="section band" aria-labelledby="capabilities">
         <div class="wrap">
@@ -114,10 +114,10 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
         </div>
       </section>
       <section class="section" aria-labelledby="integrations">
-        <div class="wrap prose"><h2 id="integrations">{ctx.t('product.integrations')}</h2><Fragment set:html={html(tr.blocks?.integrations?.html)} /></div>
+        <div class="wrap"><div class="prose"><h2 id="integrations">{ctx.t('product.integrations')}</h2><Fragment set:html={html(tr.blocks?.integrations?.html)} /></div></div>
       </section>
       <section class="section" aria-labelledby="pricing">
-        <div class="wrap prose"><h2 id="pricing">{ctx.t('product.pricing')}</h2><Fragment set:html={html(tr.blocks?.pricing?.html)} /></div>
+        <div class="wrap"><div class="prose"><h2 id="pricing">{ctx.t('product.pricing')}</h2><Fragment set:html={html(tr.blocks?.pricing?.html)} /></div></div>
       </section>
     </>
   )
@@ -127,10 +127,10 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
   collection === 'solutions' && (
     <>
       <section class="section" aria-labelledby="audience">
-        <div class="wrap prose"><h2 id="audience">{ctx.t('solution.audience')}</h2><Fragment set:html={html(tr.blocks?.audience?.html)} /></div>
+        <div class="wrap"><div class="prose"><h2 id="audience">{ctx.t('solution.audience')}</h2><Fragment set:html={html(tr.blocks?.audience?.html)} /></div></div>
       </section>
       <section class="section" aria-labelledby="approach">
-        <div class="wrap prose"><h2 id="approach">{ctx.t('solution.approach')}</h2><Fragment set:html={html(tr.blocks?.approach?.html)} /></div>
+        <div class="wrap"><div class="prose"><h2 id="approach">{ctx.t('solution.approach')}</h2><Fragment set:html={html(tr.blocks?.approach?.html)} /></div></div>
       </section>
     </>
   )
@@ -139,7 +139,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
 {
   tr.body_html && (
     <div class="section">
-      <div class="wrap prose" set:html={html(tr.body_html)} />
+      <div class="wrap"><div class="prose" set:html={html(tr.body_html)} /></div>
     </div>
   )
 }
@@ -197,7 +197,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
 {
   (collection === 'solutions' || collection === 'services' || collection === 'customer_stories') && (
     <section class="section" aria-labelledby="cta">
-      <div class="wrap cta-box">
+      <div class="wrap"><div class="cta-box">
         <div class="stack text">
           <h2 id="cta">{ctx.t('solution.ctaTitle')}</h2>
           <p>{ctx.t('solution.ctaText')}</p>
@@ -206,7 +206,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
           <a class="btn btn-primary" href={cta ?? ctx.page('contact', { intent: 'sales' })}>{ctx.t('nav.primaryAction')}</a>
           <a class="btn btn-secondary" href={listing}>{ctx.t(`detail.back.${template}`)} <Icon name="arrow" /></a>
         </div>
-      </div>
+      </div></div>
     </section>
   )
 }
