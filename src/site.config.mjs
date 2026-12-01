@@ -17,6 +17,13 @@ export function normalizeBase(value) {
  */
 export const SEARCH_INDEXING = false;
 
+/**
+ * IndexNow key (Bing, Yandex and others): public/<key>.txt holds the same value. It is not a secret;
+ * it only proves that pings come from this site. The deploy workflow pings only while
+ * SEARCH_INDEXING is true (scripts/indexnow.mjs).
+ */
+export const INDEXNOW_KEY = '527b4d4efdd9086154a398823994cf4f';
+
 /** Origin of the deployed site, without a trailing slash. Production: the custom domain. */
 export const SITE_URL = String(env.SITE_URL || 'https://corecore.dev').replace(/\/+$/, '');
 
@@ -51,6 +58,9 @@ export const site = {
   backendRepoUrl: `${githubOrgUrl}/corecore`,
   securityAdvisoryUrl: `${githubOrgUrl}/corecore/security/advisories/new`,
   githubPrivacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
+
+  // Browser UI colour per scheme: the same values as --c-bg in tokens.css (a test compares them).
+  themeColor: { light: '#f6f5f1', dark: '#0f1115' },
 
   // Date this site's statements were checked against the project documents (ISO date).
   asOf: '2026-11-30',

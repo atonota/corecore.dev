@@ -15,7 +15,8 @@
     "themeToLight": "Helles Design verwenden",
     "themeToDark": "Dunkles Design verwenden",
     "themeToAuto": "Design des Systems verwenden",
-    "asOf": "Stand: {date}"
+    "asOf": "Stand: {date}",
+    "ogDefaultAlt": "Logo von {product}: zwei ineinanderliegende abgerundete Quadrate und der Schriftzug"
   },
   "nav": {
     "offerings": "Produkte & Dienstleistungen",
@@ -68,7 +69,9 @@
       "resources": "Alle Ressourcen ansehen",
       "news": "Alle Neuigkeiten ansehen",
       "jobs": "Alle offenen Stellen ansehen"
-    }
+    },
+    "publishedBy": "Herausgegeben vom Team von {org}",
+    "updated": "Aktualisiert:"
   },
   "product": {
     "problem": "Welches Problem löst das Produkt?",

@@ -1,8 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
-import { SITE_URL, SITE_BASE } from './src/site.config.mjs';
+import { SITE_URL, SITE_BASE, site } from './src/site.config.mjs';
 import folderIndex from './src/integrations/folder-index.mjs';
+import llmsFull from './src/integrations/llms-full.mjs';
 import { assetFileNames } from './src/lib/asset-names.mjs';
 
 // Production: the custom domain https://corecore.dev at the root (SITE_BASE ""), served by GitHub Pages.
@@ -19,7 +20,7 @@ export default defineConfig({
     format: 'file',
     inlineStylesheets: 'auto',
   },
-  integrations: [folderIndex()],
+  integrations: [folderIndex(), llmsFull({ siteUrl: SITE_URL, base: SITE_BASE, name: site.productName })],
   // Photographs: AVIF and WebP with a JPEG fallback (src/components/Photo.astro picks the widths).
   // Qualities are set per format, because the same number means different things in each encoder.
   image: {

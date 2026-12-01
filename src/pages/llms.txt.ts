@@ -1,0 +1,30 @@
+import type { APIRoute } from 'astro';
+import { loadSite } from '../lib/content';
+import { site, SITE_URL, SITE_BASE } from '../site.config.mjs';
+import { LOCALES, absolute } from '../lib/registry.mjs';
+
+// llms.txt (https://llmstxt.org): a short guide for language models with every published,
+// indexable page per language. The full text of those pages is in llms-full.txt.
+export const GET: APIRoute = async () => {
+  const { records, routes } = await loadSite();
+  const home = records.pages.find((p) => p.id === 'home');
+  const en = home.translations['en-GB'];
+  const lines = [
+    `# ${site.productName}`,
+    '',
+    `> ${en.summary}`,
+    '',
+    `This site is published in German (the source language), British English and Turkish. Product facts carry a status (available, in development, planned). Customer stories, people, prices and news on this site are sample content. The technical documentation centre is ${site.guidelineUrl} (Turkish).`,
+    '',
+  ];
+  for (const { code, name } of LOCALES) {
+    lines.push(`## ${name} (${code})`, '');
+    for (const r of routes.filter((x) => x.locale === code && x.indexable)) {
+      const tr = r.record.translations[code];
+      lines.push(`- [${tr.title}](${absolute(r.path)}): ${tr.summary.replace(/\s+/g, ' ')}`);
+    }
+    lines.push('');
+  }
+  lines.push('## Optional', '', `- [Full text of every page](${SITE_URL}${SITE_BASE}/llms-full.txt)`, `- [Sitemap](${SITE_URL}${SITE_BASE}/sitemap.xml)`, '');
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

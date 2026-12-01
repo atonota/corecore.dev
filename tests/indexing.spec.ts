@@ -19,7 +19,8 @@ test('production addresses: the custom domain at its root', () => {
   const home = readFileSync(join(DIST, 'de.html'), 'utf8');
   expect(home).toContain('<link rel="canonical" href="https://corecore.dev/de">');
   expect(home).toContain('hreflang="x-default" href="https://corecore.dev/de"');
-  expect(home).not.toContain('/corecore.dev/');
+  // No address keeps the old project path (the repository link on github.com may contain the name).
+  expect(home).not.toMatch(/(href|src|srcset|content)="\/corecore\.dev\//);
   expect(readFileSync(join(DIST, 'index.html'), 'utf8')).toContain('<meta http-equiv="refresh" content="0; url=/de">');
 });
 
@@ -34,7 +35,7 @@ test('every built page carries the robots and googlebot tags the indexing switch
     if (!SEARCH_INDEXING) {
       if (robots !== 'noindex, nofollow') problems.push(`${where}: robots ${robots}`);
       if (googlebot !== 'noindex, nofollow') problems.push(`${where}: googlebot ${googlebot}`);
-    } else if (robots && robots !== robotsContent({ indexing: true, noindex: true })) problems.push(`${where}: robots ${robots}`);
+    } else if (robots && ![robotsContent({ indexing: true, noindex: true }), robotsContent({ indexing: true, noindex: false })].includes(robots)) problems.push(`${where}: robots ${robots}`);
   }
   expect(pages.length).toBeGreaterThan(150);
   expect(problems).toEqual([]);
@@ -46,6 +47,8 @@ test('robots.txt allows crawling, so crawlers can read the noindex tags, and lis
   expect(robots).toMatch(/^Allow: \/$/m);
   expect(robots).not.toMatch(/^Disallow:/m);
   expect(robots).toContain(`Sitemap: ${SITE_URL}${SITE_BASE}/sitemap.xml`);
+  // Yandex: the contact page's query parameters are not separate pages.
+  expect(robots).toMatch(/^Clean-param: intent&product_id&service_id&solution_id \/$/m);
 });
 
 test('no notice bar: the pages show the finished look', () => {

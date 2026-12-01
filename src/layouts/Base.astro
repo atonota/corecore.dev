@@ -2,9 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, SITE_BASE, SEARCH_INDEXING } from '../site.config.mjs';
-import { DEFAULT_LOCALE, localeInfo } from '../lib/registry.mjs';
-import { robotsContent } from '../lib/seo.mjs';
+import SeoHead from '../components/SeoHead.astro';
+import { site } from '../site.config.mjs';
 // Only the face used above the fold is preloaded (Outfit, latin subset).
 import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 
@@ -22,13 +21,13 @@ interface Props {
   home?: boolean;
   /** Pages such as 404 bring their own minimal header and footer through the slots of the same name. */
   minimal?: boolean;
+  /** Breadcrumb trail of the page (home first) for the structured data. */
+  trail?: { label: string; href: string | null }[];
 }
 
-const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false } = Astro.props;
+const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail } = Astro.props;
 const { locale } = ctx;
 const fullTitle = home ? `${site.productName}: ${title}` : `${title} · ${site.productName}`;
-const xDefault = alternates.find((a) => a.locale === DEFAULT_LOCALE);
-const robots = robotsContent({ indexing: SEARCH_INDEXING, noindex });
 const theme = {
   auto: ctx.t('meta.themeToLight'),
   light: ctx.t('meta.themeToDark'),
@@ -42,20 +41,7 @@ const theme = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    {/* The indexing switch (site.config.mjs) keeps every page out of search results for now. */}
-    {robots && <meta name="robots" content={robots} />}
-    {robots && <meta name="googlebot" content={robots} />}
-    {canonical && <link rel="canonical" href={canonical} />}
-    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.url} />)}
-    {!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.url} />}
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content={localeInfo(locale).og} />
-    <meta property="og:site_name" content={site.productName} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    {canonical && <meta property="og:url" content={canonical} />}
-    <link rel="icon" href={`${SITE_BASE}/favicon.svg`} type="image/svg+xml" />
+    <SeoHead ctx={ctx} fullTitle={fullTitle} title={title} description={description} alternates={alternates} versions={versions} canonical={canonical} noindex={noindex} trail={trail} />
     <link rel="preload" href={outfitLatin} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <script is:inline>
