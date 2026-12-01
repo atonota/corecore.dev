@@ -232,7 +232,7 @@ const theme = {
               reveal.unobserve(e.target);
               e.target.setAttribute('data-reveal', 'in');
             });
-          }, { rootMargin: '0px 0px -8% 0px' });
+          });
           waiting.forEach(function (el) {
             var i = Array.prototype.indexOf.call(el.parentElement.children, el);
             if (el.parentElement.matches(groups)) el.style.setProperty('--reveal-i', String(Math.min(i, 5)));

@@ -44,8 +44,10 @@ test('reveal: items below the first view wait, then rise into place once they ar
   await page.setViewportSize({ width: 1366, height: 900 });
   await open(page, 'de');
   // Nothing in the first view is hidden.
-  const firstView = await page.locator('[data-reveal="wait"]').evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().top < innerHeight).length);
-  expect(firstView).toBe(0);
+  // Nothing in the view stays hidden (late font loading may move items up into it first).
+  await expect
+    .poll(() => page.locator('[data-reveal="wait"]').evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().top < innerHeight).length))
+    .toBe(0);
   const waiting = page.locator('[data-reveal="wait"]').first();
   await expect(waiting).toHaveCSS('opacity', '0');
   const handle = await waiting.elementHandle();
