@@ -34,7 +34,8 @@
     "licence": "{product} kodu MIT lisanslıdır.",
     "noTracking": "Bu site çerez ve analiz aracı kullanmaz.",
     "checked": "Bilgiler {date} günü proje belgeleriyle karşılaştırıldı.",
-    "copyright": "© {year} {company}"
+    "copyright": "© {year} {company}",
+    "noTraining": "Bu sitedeki metinler ve fotoğraflar yapay zekâ modellerinin eğitiminde kullanılamaz."
   },
   "status": {
     "prefix": "Durum:",

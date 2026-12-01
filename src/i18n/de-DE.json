@@ -34,7 +34,8 @@
     "licence": "Der Code von {product} steht unter der MIT-Lizenz.",
     "noTracking": "Diese Website setzt keine Cookies und keine Analysewerkzeuge ein.",
     "checked": "Die Angaben wurden am {date} mit den Projektunterlagen abgeglichen.",
-    "copyright": "© {year} {company}"
+    "copyright": "© {year} {company}",
+    "noTraining": "Die Texte und Fotos dieser Website dürfen nicht zum Training von KI-Modellen verwendet werden."
   },
   "status": {
     "prefix": "Status:",

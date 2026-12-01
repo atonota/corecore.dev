@@ -6,6 +6,7 @@ import { getImage } from 'astro:assets';
 import { photo } from '../lib/images';
 import { site, company, SITE_URL, SITE_BASE, SEARCH_INDEXING } from '../site.config.mjs';
 import { DEFAULT_LOCALE, absolute, localeInfo } from '../lib/registry.mjs';
+import { recordDate } from '../lib/record-date.mjs';
 import { dublinCore, jsonLdGraph, jsonLdScript, metaDescription, pageType, plainText, robotsContent } from '../lib/seo.mjs';
 
 interface Props {
@@ -39,12 +40,13 @@ if (record?.image) {
 }
 
 const isArticle = route?.collection === 'resources' || route?.collection === 'customer_stories';
-// Published: the record's own date. Modified: the date the site's statements were last checked.
+// Published: the record's own date. Modified: the last commit of the record's file (else the date
+// the site's statements were checked). The sitemap reads lastmod from DCTERMS.modified below.
 const published = record?.date && record.date <= site.asOf ? record.date : undefined;
-const modified = site.asOf;
+const modified = record && route ? recordDate(route.collection, record.id) : site.asOf;
 const otherLocales = versions.filter((v) => v.locale !== locale).map((v) => localeInfo(v.locale).og);
 const orgName = site.productName;
-const rights = [ctx.t('footer.licence'), company.legal_company_name ? ctx.t('footer.copyright', { year: new Date().getUTCFullYear(), company: company.legal_company_name }) : '']
+const rights = [ctx.t('footer.licence'), ctx.t('footer.noTraining'), company.legal_company_name ? ctx.t('footer.copyright', { year: new Date().getUTCFullYear(), company: company.legal_company_name }) : '']
   .filter(Boolean)
   .join(' ');
 const sections = trail.slice(1, -1).map((c) => c.label);
@@ -109,6 +111,9 @@ const graph = jsonLdGraph({
 <link rel="icon" href={`${SITE_BASE}/icons/icon-192.png`} type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href={`${SITE_BASE}/icons/apple-touch-icon.png`} />
 <link rel="manifest" href={`${SITE_BASE}/site.webmanifest`} />
+<link rel="author" href={`${SITE_BASE}/humans.txt`} />
+{/* Text and data mining rights are reserved (W3C TDMRep); see /.well-known/tdmrep.json and /ai.txt. */}
+<meta name="tdm-reservation" content="1" />
 <meta property="og:type" content={isArticle ? 'article' : 'website'} />
 <meta property="og:site_name" content={site.productName} />
 <meta property="og:title" content={fullTitle} />

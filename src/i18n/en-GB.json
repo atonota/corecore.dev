@@ -34,7 +34,8 @@
     "licence": "The {product} code is released under the MIT licence.",
     "noTracking": "This site uses no cookies and no analytics tools.",
     "checked": "The information was checked against the project documents on {date}.",
-    "copyright": "© {year} {company}"
+    "copyright": "© {year} {company}",
+    "noTraining": "The texts and photographs on this website may not be used to train AI models."
   },
   "status": {
     "prefix": "Status:",

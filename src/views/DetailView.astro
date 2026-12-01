@@ -12,6 +12,7 @@ import DependencyDiagram from '../components/DependencyDiagram.astro';
 import { forward, reverse } from '../lib/site-data.mjs';
 import { DETAIL_TEMPLATES } from '../lib/registry.mjs';
 import { site } from '../site.config.mjs';
+import { recordDate } from '../lib/record-date.mjs';
 
 interface Props {
   ctx: any;
@@ -77,7 +78,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
       {record.date && <time datetime={record.date}>{ctx.date(record.date)}</time>}
       {/* Guides and news name their publisher and the date their statements were last checked. */}
       {collection === 'resources' && <span>{ctx.t('detail.publishedBy', { org: site.productName })}</span>}
-      {collection === 'resources' && <span>{ctx.t('detail.updated')} <time datetime={site.asOf}>{ctx.date(site.asOf)}</time></span>}
+      {collection === 'resources' && <span>{ctx.t('detail.updated')} <time datetime={recordDate(collection, record.id)}>{ctx.date(recordDate(collection, record.id))}</time></span>}
       {tr.location && <span>{tr.location}</span>}
       {tr.employment && <span>{tr.employment}</span>}
       {record.readiness && <Badge ctx={ctx} status={record.readiness} />}

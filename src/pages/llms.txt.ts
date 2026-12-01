@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${en.summary}`,
     '',
-    `This site is published in German (the source language), British English and Turkish. Product facts carry a status (available, in development, planned). Customer stories, people, prices and news on this site are sample content. The technical documentation centre is ${site.guidelineUrl} (Turkish).`,
+    `This site is published in German (the source language), British English and Turkish. Product facts carry a status (available, in development, planned). Customer stories, people, prices and news on this site are sample content. The technical documentation centre is ${site.guidelineUrl} (Turkish). The source code is MIT-licensed. The texts and photographs of this website may be read and quoted by search and answer engines, but they are not licensed for AI model training (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
     '',
   ];
   for (const { code, name } of LOCALES) {
@@ -25,6 +25,6 @@ export const GET: APIRoute = async () => {
     }
     lines.push('');
   }
-  lines.push('## Optional', '', `- [Full text of every page](${SITE_URL}${SITE_BASE}/llms-full.txt)`, `- [Sitemap](${SITE_URL}${SITE_BASE}/sitemap.xml)`, '');
+  lines.push('## Optional', '', `- [Full text of every page](${SITE_URL}${SITE_BASE}/llms-full.txt): the main text of each page above, in Markdown`, `- [Sitemap](${SITE_URL}${SITE_BASE}/sitemap.xml): every address with its language versions`, `- [Plain address list](${SITE_URL}${SITE_BASE}/sitemap.txt)`, `- [Team and technology](${SITE_URL}${SITE_BASE}/humans.txt)`, '');
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

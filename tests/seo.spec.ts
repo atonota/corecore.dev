@@ -35,6 +35,8 @@ test('every built page has title, description, Open Graph, X card, Dublin Core, 
     if ((html.match(/<meta name="theme-color" media="\(prefers-color-scheme: (light|dark)\)" content="#[0-9a-f]{6}">/g) ?? []).length !== 2) problems.push(`${where}: theme-color light and dark`);
     if (!html.includes(`<link rel="manifest" href="${SITE_BASE}/site.webmanifest">`)) problems.push(`${where}: manifest link`);
     if (!html.includes('rel="apple-touch-icon"')) problems.push(`${where}: apple-touch-icon`);
+    if (!html.includes(`<link rel="author" href="${SITE_BASE}/humans.txt">`)) problems.push(`${where}: humans.txt link`);
+    if (!html.includes('<meta name="tdm-reservation" content="1">')) problems.push(`${where}: tdm-reservation`);
     if (meta(html, 'name', 'DC.language')[0] !== html.match(/<html lang="([^"]+)"/)?.[1]) problems.push(`${where}: DC.language differs from lang`);
     const image = meta(html, 'property', 'og:image')[0];
     if (image && (!image.startsWith(`${ORIGIN}/`) || !existsSync(distFile(image)))) problems.push(`${where}: og:image ${image} is not a built file of this site`);
@@ -175,4 +177,19 @@ test('the sitemap lists the photo of every page that has one', () => {
   const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   const withPhoto = ROUTES.filter((r) => r.indexable && r.record.image).length;
   expect((sitemap.match(/<image:image><image:loc>https:\/\/[^<]+\.jpg<\/image:loc><\/image:image>/g) ?? []).length).toBe(withPhoto);
+});
+
+test('machine files: ai.txt, tdmrep.json, humans.txt and sitemap.txt', () => {
+  const ai = readFileSync(join(DIST, 'ai.txt'), 'utf8');
+  expect(ai).toMatch(/^User-Agent: \*$/m);
+  expect(ai).toMatch(/^Disallow: \/$/m);
+  const tdm = JSON.parse(readFileSync(join(DIST, '.well-known', 'tdmrep.json'), 'utf8'));
+  expect(tdm[0]['tdm-reservation']).toBe(1);
+  expect(tdm[0].location).toBe(`${SITE_BASE}/*`);
+  const humans = readFileSync(join(DIST, 'humans.txt'), 'utf8');
+  for (const part of ['/* TEAM */', '/* THANKS */', '/* SITE */', 'GORSEL-KAYNAKLARI.md', 'WCAG 2.2 AA']) expect(humans).toContain(part);
+  const xml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(readFileSync(join(DIST, 'sitemap.txt'), 'utf8').trim().split('\n')).toEqual(locs);
+  expect(existsSync(join(DIST, 'ads.txt'))).toBe(false);
 });
