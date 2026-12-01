@@ -1,6 +1,6 @@
 # Build, test and publish to GitHub Pages at the custom domain https://corecore.dev (site root).
-# Tests run on every push and pull request. The Pages deploy runs only on main and only after the
-# tests pass. The custom domain is set in the repository's Pages settings; a workflow build needs no
+# Tests run on every push and pull request. The Pages deploy runs on main right after the build; the
+# tests report afterwards and do not block it (owner's decision, 1 December 2026). The custom domain is set in the repository's Pages settings; a workflow build needs no
 # CNAME file. Search indexing is controlled by SEARCH_INDEXING in src/site.config.mjs.
 name: Deploy
 
