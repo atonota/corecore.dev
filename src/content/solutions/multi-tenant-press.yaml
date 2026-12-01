@@ -60,5 +60,5 @@ translations:
         md: |
           - **Her kiracıya bir site ve bir veri tabanı.** Bir kiracının verisi başka bir siteye geçmez.
           - **Kontrol düzlemi olarak Press.** Siteleri Press açar, planları ve faturaları da o yönetir.
-          - **Hetzner üzerinde dört ortam:** alpha, beta, rc ve production. Kısaltması rc olan ortam, sürüm adayını, yani bir sonraki sürüme aday olan yapıyı barındırır.
+          - **Hetzner üzerinde dört ortam:** alpha, beta, rc ve production. Kısaltması rc olan ortam, bir sonraki sürüm olmayı bekleyen yapıyı, yani sürüm adayını barındırır.
           - **Ayrılırken silme.** Bir kiracı hizmetten ayrıldığında verisi silinir ve bu silme, kuralları önceden belirlenmiş bir süreci izler. Bu iş geliştiriliyor.

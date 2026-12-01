@@ -52,7 +52,7 @@ translations:
       ## What we offer
 
       - A salary between €58,000 and €72,000 a year.
-      - A learning budget of €1,200 a year.
+      - A learning budget of €1,500 a year.
   tr-TR:
     status: published
     slug: mid-level-full-stack-gelistirici
@@ -75,5 +75,5 @@ translations:
 
       ## Sunduklarımız
 
-      - Yıllık 58.000 € ile 72.000 € arasında maaş.
-      - Yılda 1.200 € eğitim bütçesi.
+      - Yıllık 58.000 ile 72.000 avro arasında maaş.
+      - Yılda 1.500 avro eğitim bütçesi.

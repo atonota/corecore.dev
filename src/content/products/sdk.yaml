@@ -231,7 +231,7 @@ translations:
     blocks:
       problem:
         md: |
-          Bu sahneyi tanıyorsunuz. Yeni bir SaaS projesi yola çıkar ve daha ilk iş kuralı yazılmadan ekibiniz yine aynı temeli döker: kiracılar, giriş, yetkiler, planlar ve bir panel. Beşinci seferde her hamle ezberdedir. Yine de hatalar her defasında başka bir köşeden içeri sızar ve haftalar avuçtan kayıp gider.
+          Bu sahneyi tanıyorsunuz. Yeni bir SaaS projesi yola çıkar ve daha ilk iş kuralı yazılmadan ekibiniz yine aynı temeli döker: kiracılar, giriş, yetkiler, planlar ve bir panel. Beşinci seferde her hamle ezberdedir. Yine de hatalar her defasında başka bir köşeden içeri sızar ve haftalar parmaklarınızın arasından kayıp gider.
 
           {{product}} bu kısır döngüyü kırar. SDK yapı taşlarını bir kez ve her uygulama için aynı biçimde sunar. Ekibinize yalnızca uygulamanızı ötekilerden ayıran kısım kalır: iş mantığı.
       integrations:

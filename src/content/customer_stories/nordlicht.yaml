@@ -91,7 +91,7 @@ translations:
       challenge:
         title: "Her şey nasıl başladı?"
         md: |
-          Hamburg'daki depoda vardiya değişimi. İzin isteyen, ekip liderine bir kâğıt uzatıyor ya da sefer planlarının arasında kaybolup giden bir e-posta yazıyordu. Ekip liderleri işin izini çoktan kaybetmişti. İnsan kaynakları her hafta onlarca soruyu yanıtlıyordu ve bu soruların neredeyse hepsi aynıydı: Talebim ulaştı mı?
+          Hamburg'daki depoda vardiya değişimi. İzin isteyen, ekip liderine bir kâğıt uzatıyor ya da sefer planlarının arasında gözden kaçıp giden bir e-posta yazıyordu. Ekip liderleri işin izini çoktan kaybetmişti. İnsan kaynakları her hafta onlarca soruyu yanıtlıyordu ve bu soruların neredeyse hepsi aynıydı: Talebim ulaştı mı?
       approach:
         title: "Dönüm noktası"
         md: |

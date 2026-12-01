@@ -113,7 +113,7 @@ translations:
         md: |
           - **Getrennte Datenbanken.** Jeder Mandant hat seine eigene Datenbank. Die Daten eines Mandanten gelangen nie auf die Site eines anderen.
           - **Hosting bei Hetzner.** Die Plattformdaten liegen auf Servern von Hetzner.
-          - **Werkzeuge nach KVKK.** KVKK ist das türkische Datenschutzgesetz. Aufbewahrungsfristen, Anfragen betroffener Personen und die Löschung beim Austritt eines Mandanten sind als Teil der Plattform vorgesehen.
+          - **Werkzeuge nach KVKK.** KVKK ist das türkische Datenschutzgesetz. Die Plattform soll Aufbewahrungsfristen, Anfragen betroffener Personen und die Löschung beim Austritt eines Mandanten selbst abdecken.
           - **Diese Website.** Sie setzt keine Cookies, verzichtet auf Analysewerkzeuge und erhebt keine personenbezogenen Daten.
       continuity:
         title: Verfügbarkeit und Kontinuität
@@ -353,7 +353,7 @@ translations:
 
           1. {{product}} deposundaki bildirim formunu açın. Bunun için bir GitHub hesabınız olmalı.
           2. Açığı adım adım anlatın: nerede olduğunu, neye yol açtığını ve nasıl tekrarlanabileceğini yazın.
-          3. Açığı herkesin görebileceği bir yerde paylaşmayın. Issues, PR ve sosyal medya da buna dâhildir.
+          3. Açığı herkesin görebileceği bir yerde paylaşmayın. GitHub kayıtları, PR'lar ve sosyal medya da buna dâhildir.
 
           Kapsama {{product}} ve idpass depolarındaki kod, bu site ve müşteri sitesi girer. Frappe, ERPNext, Press veya Keycloak içindeki açıkları lütfen doğrudan ilgili projeye bildirin.
       report-links:
