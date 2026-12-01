@@ -22,7 +22,7 @@ for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1366, 900]]
     const banner = page.getByRole('region', { name: 'Ihre Daten, Ihre Entscheidung' });
     await expect(banner).toBeVisible();
     await expect(banner).toHaveAttribute('data-shown', '');
-    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
     const box = (await banner.boundingBox())!;
     expect(box.height / height).toBeGreaterThanOrEqual(0.3 - 0.005);
     expect(box.height / height).toBeLessThanOrEqual(0.45 + 0.005);

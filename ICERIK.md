@@ -286,7 +286,7 @@ Bugün şu yerlerde yapışkan bir parça vardır:
 
 1. Rehber ve haber sayfalarında fotoğraf ve "Bu sayfada" listesi yan sütunda kalır. Örneğin "Geliştiriciler için ilk adımlar" sayfasında dizüstü bilgisayar fotoğrafı metin boyunca görünür.
 2. İş ilanlarında "Bu sayfada" listesi ve "Başvur" düğmesi yan sütunda kalır.
-3. Yasal sayfalarda "Bu sayfada" listesi yan sütunda kalır. Örneğin gizlilik bildirimi ve çerez politikası böyledir. Yasal metni en az üç bölümlü olan her sayfa bu listeyi alır.
+3. Yasal sayfalarda "Bu sayfada" listesi yan sütunda kalır. Örneğin gizlilik bildirimi ve çerez politikası böyledir. Yasal metni en az iki bölümlü olan her sayfa bu listeyi alır.
 4. Ürün sayfalarında her yetenek grubunun başlığı ve özeti, uzun yetenek listesinin yanında kalır.
 5. Ana sayfada mimari çizimi, açıklama metni kayarken yanında kalır.
 

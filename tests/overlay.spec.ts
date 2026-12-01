@@ -7,7 +7,7 @@ import { open } from './helpers';
 const scrim = (page: Page) => page.locator('[data-scrim]');
 
 async function scrimState(page: Page) {
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
   return scrim(page).evaluate((el) => {
     const s = getComputedStyle(el);
     return {

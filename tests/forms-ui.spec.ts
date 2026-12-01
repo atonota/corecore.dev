@@ -46,7 +46,7 @@ test('the consent check box is a branded box: size, radius, drawn mark, clear ga
     expect(before.after).toMatch(/matrix\(0, 0, (-)?0, 0/);
     await label.click();
     await expect(page.locator('#form-contact-privacy')).toBeChecked();
-    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
     const after = await label.evaluate(box, 'input[type="checkbox"]');
     expect(after.background).not.toBe(before.background);
     expect(after.after).not.toMatch(/matrix\(0, 0/);
@@ -68,12 +68,12 @@ test('check box states: hover, invalid, keyboard focus as a bar under the label,
   const input = page.locator('#form-contact-privacy');
   const rest = await input.evaluate((el) => getComputedStyle(el).borderColor);
   await label.hover();
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
   expect(await input.evaluate((el) => getComputedStyle(el).borderColor)).not.toBe(rest);
   await page.mouse.move(0, 0);
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(input).toHaveAttribute('aria-invalid', 'true');
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
   expect(await input.evaluate((el) => getComputedStyle(el).borderTopColor)).toBe(await page.evaluate(() => {
     const p = document.createElement('p');
     p.style.color = 'var(--c-danger)';

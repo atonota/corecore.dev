@@ -59,7 +59,7 @@ test('cards lift and zoom their photo on hover, and return when the pointer leav
   await open(page, 'en-gb/products');
   const card = page.locator('main a.card').first();
   await card.scrollIntoViewIfNeeded();
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
   await card.hover();
   await expect.poll(() => card.evaluate((el) => getComputedStyle(el).translate)).toBe('0px -4px');
   await page.mouse.move(5, 5);

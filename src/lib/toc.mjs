@@ -18,5 +18,5 @@ export function headingsOf(html) {
   return out;
 }
 
-/** A table of contents is shown only when a page has at least this many sections. */
-export const TOC_MIN = 3;
+/** A table of contents is shown only when a page has at least this many sections (two: a short guide still gets its list). */
+export const TOC_MIN = 2;
