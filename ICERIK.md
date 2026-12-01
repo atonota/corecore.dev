@@ -107,6 +107,9 @@ Her sayfa arama motorları, sosyal ağlar ve yapay zekâ araçları için ek bil
 - schema.org bilgisi sayfanın türünü anlatır. Örneğin ürün sayfası bir yazılım ürününü anlatır. Müşteri sözlerinden puan ya da yorum bilgisi üretilmez.
 - Dublin Core bilgisi sayfanın başlığını, dilini, tarihini ve lisansını anlatır.
 - `llms.txt` dosyası yapay zekâ araçları için bütün sayfaları listeler. `llms-full.txt` dosyası bütün sayfaların metnini taşır.
+- Site haritası derlemeden sonra üretilir. Harita yalnız gerçekten var olan sayfaları listeler. Kayıtlı bir sayfa eksikse derleme durur.
+- Arama motorları ve yapay zekâ arama botları siteyi okuyabilir. Model eğitimi yapan botlar siteyi kullanamaz. Bunu `robots.txt`, `ai.txt` ve `.well-known/tdmrep.json` dosyaları söyler. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
+- Bot listesi `src/lib/crawlers.mjs` dosyasındadır.
 
 Marka görselini ve uygulama simgelerini `public` klasörü tutar. Ürün adı ya da logo değişirse bu görselleri yeniden üretin: `npm run brand:images`.
 
