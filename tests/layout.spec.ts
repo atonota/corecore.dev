@@ -43,6 +43,42 @@ for (const path of PAGES.filter((p) => localeOfPath(p) === 'de-DE')) {
   });
 }
 
+// Every published page in every language at 320 px with a 200% root font size: first as it
+// loads, then with the menu and every submenu open. Nothing may push the page sideways.
+for (const path of PAGES) {
+  test(`200% root text at 320 px on ${label(path)}, menu closed and open`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, path);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+    await page.waitForTimeout(50);
+    const problems: string[] = [];
+    const closed = await pageOverflow(page);
+    if (closed > 0) problems.push(`menu closed: ${closed}px`);
+    const toggle = page.locator('.nav-toggle');
+    if (await toggle.isVisible()) {
+      await toggle.click();
+      // Opening one submenu closes the others, so each one is measured on its own.
+      const buttons = await page.locator('#site-nav .nav-group-btn').all();
+      for (const [i, button] of buttons.entries()) {
+        if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+        await page.waitForTimeout(30);
+        const wide = await page.evaluate(() => {
+          const vw = document.documentElement.clientWidth;
+          return Array.from(document.querySelectorAll<HTMLElement>('#site-nav *'))
+            .filter((el) => el.getBoundingClientRect().right > vw + 1)
+            .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${(el.textContent || '').trim().slice(0, 24)}"`);
+        });
+        for (const w of wide) problems.push(`submenu ${i + 1}: ${w}`);
+        const open = await pageOverflow(page);
+        if (open > 0) problems.push(`submenu ${i + 1} open: ${open}px`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+}
+
 // The reader may enlarge the root font; the layout reflows instead of scrolling sideways.
 for (const path of SAMPLE_PAGES) {
   test(`layout ${label(path)}: 200% root font size and short viewports`, async ({ page }) => {

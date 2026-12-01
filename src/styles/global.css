@@ -253,7 +253,7 @@ textarea {
 
 /* Grid and flex children may shrink below their longest word, so a long German word or a
    large text size wraps (or hyphenates) inside its box instead of pushing the page sideways. */
-:where(.section-head, .stack, .grid, .cap-group, .cap-group-head, .cap-items, .pricing, .stats, .split, .hero-grid, .hero-copy, .cta-box, .phase-cards, .phase-level, .legend, .sitemap-grid, .footer-nav, .footer-grid, .footer-brand, .form, .field, .page-head-inner, .not-found, .timeline, .faq, .repo-list, .actions, .notice, .card, .plan, .person, .checks > li, .steps > li, .choice, .link-row, .link-row-title, .detail-meta, .collection-group, .phase-card, .timeline > li, .cap-item, .repo, .stat, .layers > li, .card-head, .cap-group-title, .breadcrumbs li, .lang-option, .nav-group-btn, .btn, .more) > * {
+:where(.section-head, .stack, .grid, .cap-group, .cap-group-head, .cap-items, .pricing, .stats, .split, .hero-grid, .hero-copy, .cta-box, .phase-cards, .phase-level, .legend, .sitemap-grid, .footer-nav, .footer-grid, .footer-brand, .form, .field, .page-head-inner, .not-found, .timeline, .faq, .repo-list, .actions, .notice, .card, .plan, .person, .checks > li, .steps > li, .choice, .link-row, .link-row-title, .steps > li > div /* Chromium sizes a grid item to its unhyphenated longest word, for example "Acknowledgement" */, .detail-meta, .collection-group, .phase-card, .timeline > li, .cap-item, .repo, .stat, .layers > li, .card-head, .cap-group-title, .breadcrumbs li, .lang-option, .nav-group-btn, .btn, .more) > * {
   min-width: 0;
 }
 
@@ -574,11 +574,11 @@ html.js .site-nav:not([data-open]) {
   padding-inline-start: var(--sp-4);
 }
 
+/* Block, not flex: a flex label cannot wrap a long word such as "Sorumluluklarımız" at large text sizes. */
 .nav-link {
-  display: flex;
-  align-items: center;
+  display: block;
   min-height: var(--hit);
-  padding: var(--sp-1) var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
   border-radius: var(--r-sm);
   color: var(--c-ink);
   font-weight: var(--fw-medium);
@@ -677,6 +677,11 @@ html.js .site-nav:not([data-open]) {
     width: auto;
   }
 
+  html.js .site-header:not([data-compact]) .nav-list > li > .nav-link {
+    display: flex;
+    align-items: center;
+  }
+
   html.js .site-header:not([data-compact]) .nav-sub {
     position: absolute;
     inset-block-start: calc(100% + var(--sp-1));
@@ -757,13 +762,19 @@ html.js .site-nav:not([data-open]) {
   color: var(--c-ink);
 }
 
+/* Block, not inline-flex: a long word such as a repository name can then wrap inside the link. */
 .more {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
+  display: block;
   min-height: var(--hit);
+  padding-block: var(--sp-2);
   font-weight: var(--fw-strong);
   border-radius: var(--r-sm);
+}
+
+.more .icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: var(--sp-2);
 }
 
 /* ---------- Badges ---------- */
