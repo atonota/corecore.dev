@@ -1,0 +1,282 @@
+# Full-width photo bands (HAREKET.md sections 6 and 6a). A band is a wide photo with a dark layer,
+# a heading, one short text and one button that leads to the next step.
+#
+# bands:  the bands and their texts in the three languages. {{product}} is filled with the product name.
+#         photo: an id from src/data/images.yaml. alt_photos: used when the photo is already on the page.
+#         layout: start (text left), end (text right), center or split (text and a short figure).
+#         action: the page the button opens (a page id from src/lib/registry.mjs), optional intent.
+#         stat: only for layout split; value and unit like a stats section, label per language.
+# cta:    a page's own call-to-action section (type cta) becomes a photo band with this photo.
+# pages:  extra bands on a page, placed after the named section.
+# details: one band on every detail page of a collection (news items use the key "news").
+# A photo is never shown twice on one page; the build stops when it would be.
+bands:
+  demo:
+    photo: office-berlin
+    alt_photos: [office-london, head-services]
+    layout: start
+    action: { page: contact, intent: demo }
+    texts:
+      de-DE:
+        title: "Sehen Sie {{product}} in Aktion"
+        text: "Wir zeigen Ihnen, wie Mandanten, Anmeldung und Panel zusammenarbeiten. Bringen Sie Ihre eigenen Fragen mit."
+        button: "Vorführung anfragen"
+      en-GB:
+        title: "See {{product}} at work"
+        text: "We show you how tenants, sign-in and the panel work together. Bring your own questions."
+        button: "Ask for a demonstration"
+      tr-TR:
+        title: "{{product}} ürününü çalışırken görün"
+        text: "Kiracıların, girişin ve panelin birlikte nasıl çalıştığını size gösteririz. Kendi sorularınızı da getirin."
+        button: "Tanıtım iste"
+  talk:
+    photo: head-contact
+    alt_photos: [office-london, office-istanbul]
+    layout: end
+    action: { page: contact, intent: sales }
+    texts:
+      de-DE:
+        title: "Lassen Sie uns über Ihr Vorhaben sprechen"
+        text: "Erzählen Sie uns, was Sie bauen wollen. Ein Mensch aus unserem Team antwortet Ihnen innerhalb von zwei Werktagen."
+        button: "Gespräch anfragen"
+      en-GB:
+        title: "Let's talk about your project"
+        text: "Tell us what you want to build. A person from our team replies within two working days."
+        button: "Ask for a conversation"
+      tr-TR:
+        title: "Projenizi birlikte konuşalım"
+        text: "Ne kurmak istediğinizi bize anlatın. Ekibimizden biri size iki iş günü içinde yanıt verir."
+        button: "Görüşme iste"
+  products:
+    photo: head-products
+    alt_photos: [head-solutions, office-berlin]
+    layout: center
+    action: { page: products }
+    texts:
+      de-DE:
+        title: "Ein Kern, vier Bausteine"
+        text: "Vom SDK bis zum Panel: Sehen Sie, was heute fertig ist und woran wir noch arbeiten."
+        button: "Produkte ansehen"
+      en-GB:
+        title: "One core, four building blocks"
+        text: "From the SDK to the panel: see what is ready today and what we are still building."
+        button: "See the products"
+      tr-TR:
+        title: "Tek çekirdek, dört yapı taşı"
+        text: "SDK'dan panele kadar bütün ürünleri inceleyin. Bugün neyin hazır olduğunu ve neyi geliştirdiğimizi görün."
+        button: "Ürünleri incele"
+  stories:
+    photo: head-customers
+    alt_photos: [office-london, head-partners]
+    layout: split
+    demo: true
+    action: { page: customers }
+    stat: { value: 46 }
+    texts:
+      de-DE:
+        title: "Wie andere Teams damit arbeiten"
+        text: "Drei Organisationen erzählen, welches Problem sie hatten und was sich seitdem geändert hat."
+        button: "Kundengeschichten lesen"
+        stat: "Mandanten mit eigener Datenbank"
+      en-GB:
+        title: "How other teams work with it"
+        text: "Three organisations tell us what their problem was and what has changed since."
+        button: "Read the customer stories"
+        stat: "tenants with their own database"
+      tr-TR:
+        title: "Başka ekipler bununla nasıl çalışıyor?"
+        text: "Üç kuruluş yaşadıkları sorunu anlatıyor. Neyin değiştiğini de paylaşıyor."
+        button: "Hikâyeleri oku"
+        stat: "kiracı kendi veritabanıyla çalışıyor"
+  resources:
+    photo: head-resources
+    alt_photos: [hero-team-laptop, office-istanbul]
+    layout: start
+    action: { page: resources }
+    texts:
+      de-DE:
+        title: "Wo fange ich an?"
+        text: "Unsere Anleitungen führen Sie Schritt für Schritt vom ersten Mandanten bis zur Anmeldung."
+        button: "Zu den Anleitungen"
+      en-GB:
+        title: "Where do I start?"
+        text: "Our guides take you step by step from your first tenant to sign-in."
+        button: "Open the guides"
+      tr-TR:
+        title: "Nereden başlarım?"
+        text: "Rehberlerimiz sizi ilk kiracıdan girişe kadar adım adım götürür."
+        button: "Rehberleri aç"
+  trust:
+    photo: head-trust
+    alt_photos: [head-governance, office-london]
+    layout: end
+    action: { page: trust }
+    texts:
+      de-DE:
+        title: "Sicherheit, die Sie selbst prüfen können"
+        text: "Unsere Grundsätze, Berichte und Unterlagen sind öffentlich. Prüfen Sie selbst, wie wir mit Daten umgehen."
+        button: "Zum Trust Center"
+      en-GB:
+        title: "Security you can check for yourself"
+        text: "Our principles, reports and documents are public. Check for yourself how we handle data."
+        button: "Visit the trust centre"
+      tr-TR:
+        title: "Kendiniz denetleyebileceğiniz güvenlik"
+        text: "İlkelerimiz, raporlarımız ve belgelerimiz herkese açıktır. Verileri nasıl koruduğumuza kendiniz bakın."
+        button: "Güven merkezine git"
+  careers:
+    photo: office-istanbul
+    alt_photos: [head-careers, office-berlin]
+    layout: split
+    demo: true
+    action: { page: careers }
+    stat: { value: 3 }
+    texts:
+      de-DE:
+        title: "Gestalten Sie {{product}} mit uns"
+        text: "Wir suchen Menschen, die offene Software ernst nehmen. Unsere Teams arbeiten in Berlin, Istanbul und London."
+        button: "Offene Stellen ansehen"
+        stat: "Standorte in drei Ländern"
+      en-GB:
+        title: "Build it with us"
+        text: "We are looking for people who take open software seriously. Our teams work in Berlin, Istanbul and London."
+        button: "See the open roles"
+        stat: "offices in three countries"
+      tr-TR:
+        title: "Bizimle birlikte geliştirin"
+        text: "Açık yazılımı ciddiye alan insanlar arıyoruz. Ekiplerimiz Berlin, İstanbul ve Londra'da çalışıyor."
+        button: "Açık ilanları gör"
+        stat: "ülkede ofislerimiz var"
+  investors:
+    photo: head-investors
+    alt_photos: [head-governance, office-london]
+    layout: center
+    action: { page: investors }
+    texts:
+      de-DE:
+        title: "Wer steht hinter {{product}}?"
+        text: "Hier lesen Sie, wer in uns investiert und wie wir finanziert sind. Sie finden auch Ihre Ansprechperson."
+        button: "Zu Investor Relations"
+      en-GB:
+        title: "Who is behind {{product}}?"
+        text: "Read who invests in us and how we are funded. You will also find the person to contact."
+        button: "Go to investor relations"
+      tr-TR:
+        title: "{{product}} ürününün arkasında kim var?"
+        text: "Bize kimin yatırım yaptığını ve nasıl finanse edildiğimizi okuyun. Kime soracağınızı da bulursunuz."
+        button: "Yatırımcı ilişkilerine git"
+  partners:
+    photo: head-partners
+    alt_photos: [office-berlin, head-solutions]
+    layout: end
+    action: { page: partners }
+    texts:
+      de-DE:
+        title: "Werden Sie Partner"
+        text: "Sie setzen {{product}} bei Ihren Kunden ein? Wir unterstützen Sie mit Schulung, Technik und gemeinsamen Projekten."
+        button: "Partner werden"
+      en-GB:
+        title: "Become a partner"
+        text: "Do you set up {{product}} for your clients? We support you with training, technical help and joint projects."
+        button: "Become a partner"
+      tr-TR:
+        title: "İş ortağımız olun"
+        text: "{{product}} ürününü müşterileriniz için mi kuruyorsunuz? Eğitimle, teknik yardımla ve ortak projelerle yanınızdayız."
+        button: "İş ortağı ol"
+  support:
+    photo: head-support
+    alt_photos: [office-istanbul, head-contact]
+    layout: start
+    action: { page: support }
+    texts:
+      de-DE:
+        title: "Wo bekomme ich Hilfe?"
+        text: "Unser Support-Team hilft bei Fehlern, bei Fragen zur Anmeldung und bei allem dazwischen."
+        button: "Zum Support"
+      en-GB:
+        title: "Where do I get help?"
+        text: "Our support team helps with errors, with sign-in questions and with everything in between."
+        button: "Go to support"
+      tr-TR:
+        title: "Nereden yardım alırım?"
+        text: "Destek ekibimiz hatalarda ve giriş sorularında size yardım eder."
+        button: "Desteğe git"
+  about:
+    photo: office-london
+    alt_photos: [head-company, office-istanbul]
+    layout: center
+    action: { page: company }
+    texts:
+      de-DE:
+        title: "Die Menschen hinter {{product}}"
+        text: "Lernen Sie unser Team, unsere Standorte und unsere Arbeitsweise kennen."
+        button: "Mehr über uns"
+      en-GB:
+        title: "The people behind {{product}}"
+        text: "Meet our team, our offices and the way we work."
+        button: "Read about us"
+      tr-TR:
+        title: "{{product}} ürününün arkasındaki ekip"
+        text: "Ekibimizi, ofislerimizi ve çalışma biçimimizi tanıyın."
+        button: "Ekibi tanı"
+
+# The page's own call-to-action section becomes a photo band (texts stay in the page file).
+cta:
+  home: { photo: head-contact, layout: center }
+  products: { photo: office-berlin, layout: end }
+  services: { photo: head-contact, layout: start }
+  solutions: { photo: office-london, layout: end }
+  customers: { photo: head-contact, layout: center }
+  news: { photo: office-istanbul, layout: start }
+  company: { photo: head-contact, layout: end }
+  partners: { photo: office-berlin, layout: start }
+  suppliers: { photo: head-contact, layout: end }
+  investors: { photo: head-contact, layout: start }
+
+# Extra bands between sections: after the named section.
+pages:
+  home:
+    - { band: demo, after: why }
+    - { band: trust, after: quotes }
+  products:
+    - { band: stories, after: compare }
+  services:
+    - { band: resources, after: included }
+  solutions:
+    - { band: stories, after: outcomes }
+  customers:
+    - { band: products, after: impact }
+  resources:
+    - { band: demo, after: list }
+  news:
+    - { band: about, after: list }
+  company:
+    - { band: careers, after: numbers }
+  careers:
+    - { band: about, after: benefits, layout: end }
+  partners:
+    - { band: stories, after: types }
+  suppliers:
+    - { band: trust, after: requirements }
+  trust:
+    - { band: support, after: report }
+    - { band: talk, after: continuity }
+  support:
+    - { band: resources, after: levels }
+  responsibility:
+    - { band: careers, after: figures }
+  governance:
+    - { band: investors, after: policies }
+  investors:
+    - { band: about, after: funds }
+    - { band: trust, after: timeline }
+
+# One band on every detail page, before the related records.
+details:
+  products: { band: demo }
+  services: { band: trust, layout: start }
+  solutions: { band: stories, layout: start }
+  customer_stories: { band: products, layout: end }
+  resources: { band: demo, layout: end }
+  news: { band: about, layout: start }
+  jobs: { band: about, layout: end }

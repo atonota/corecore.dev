@@ -1,0 +1,41 @@
+---
+// A full-width photo band (HAREKET.md 6 and 6a): a photo, a dark layer, a heading, one short text and
+// one button. While the band is near the view, the photo stays fixed in the viewport and the band
+// scrolls over it like a window (motion.css, section 6a). The photo is decorative: the heading and the
+// text carry the message. Layouts: start, end, center, and split with a short figure.
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import type { BandUse } from '../lib/photo-bands';
+
+interface Props {
+  ctx: any;
+  id: string;
+  band: BandUse;
+  where: string;
+}
+const { ctx, id, band, where } = Astro.props;
+const titleId = `${id}-title`;
+const statValue = (item: any) => {
+  if (item.unit === 'percent') return ctx.number(item.value / 100, { style: 'percent', maximumFractionDigits: 2 });
+  return ctx.number(item.value, { maximumFractionDigits: 1 });
+};
+---
+<section class={`photo-band photo-band--${band.layout}`} id={id} aria-labelledby={titleId} data-photo-band data-band={band.key}>
+  <div class="photo-band-media">
+    <Photo ctx={ctx} id={band.photo} preset="band" decorative where={`${where} band ${band.key}`} />
+  </div>
+  <div class="wrap photo-band-inner">
+    <div class="photo-band-copy">
+      <h2 id={titleId}>{band.title}</h2>
+      {band.text && <p class="photo-band-text">{band.text}</p>}
+      {band.html && <div class="prose photo-band-text" set:html={band.html} />}
+      <p class="photo-band-action"><a class="btn btn-primary" href={band.href}>{band.button}<Icon name="arrow" /></a></p>
+    </div>
+    {band.stat && (
+      <p class="photo-band-stat">
+        <data class="photo-band-figure" value={String(band.stat.item!.value)}>{band.stat.item!.prefix ?? ''}{statValue(band.stat.item)}{band.stat.item!.suffix ?? ''}</data>
+        <span class="photo-band-label">{band.stat.label}</span>
+      </p>
+    )}
+  </div>
+</section>

@@ -216,3 +216,44 @@ Formlardaki onay kutusu sitenin kendi tasarımıdır. Kutunun boyu, köşesi ve 
 ## Soru başlıkları
 
 Okurun kendi yaptığı işi soran başlık birinci tekil kişiyle yazılır. Örneğin "Nasıl katkı sağlarım?" doğrudur. "Nasıl katkı verirsiniz?" yanlıştır. Okurun şirkete sorduğu soru "siz" diye yazılır. Örneğin "Hangi dillerde çalışıyorsunuz?" doğrudur. Metnin gövdesi okura "siz" diye seslenir.
+
+## Fotoğraflı geniş bantlar
+
+Fotoğraflı bant, sayfanın bir ucundan öbür ucuna uzanan bir bölümdür. Bantta bir fotoğraf, koyu bir katman, bir başlık, kısa bir metin ve bir düğme vardır. Düğme okuru bir sonraki adıma götürür. Örneğin iletişim, tanıtım, ürünler ya da kariyer sayfasına götürür.
+
+Sayfayı kaydırınca fotoğraf ekranda durur. Bant fotoğrafın üstünden kayar. Bant, sabit bir resme açılan bir pencere gibi görünür. Ziyaretçi hareketi azaltmayı seçtiyse fotoğraf durur ve yalnız bandın içinde görünür. JavaScript kapalıysa da fotoğraf bandın içinde durur.
+
+Bantların bütün ayarları `src/data/photo-bands.yaml` dosyasındadır. Dosyada dört bölüm vardır:
+
+1. `bands` bölümü bantları ve üç dildeki metinlerini tutar. Her bandın bir fotoğrafı ve bir yerleşimi vardır.
+2. `cta` bölümü, sayfanın kendi çağrı bölümüne bir fotoğraf verir. Bu bölümün metni sayfanın kendi dosyasında kalır.
+3. `pages` bölümü sayfalara ek bant koyar. `after` satırı bandın hangi bölümden sonra geleceğini söyler.
+4. `details` bölümü ayrıntı sayfalarına bir bant koyar. Örneğin her ürün sayfası bir bant alır.
+
+Yerleşim `start`, `end`, `center` ya da `split` olur. `start` yazarsanız metin solda durur. `end` yazarsanız metin sağda durur. `center` yazarsanız metin ortada durur. `split` yazarsanız metnin yanında büyük bir rakam durur.
+
+Bir fotoğraf aynı sayfada iki kez görünmez. Fotoğraf sayfada zaten varsa site `alt_photos` listesindeki sıradaki fotoğrafı seçer. Boş fotoğraf kalmazsa derleme durur ve nedenini yazar.
+
+Uydurma rakam taşıyan bant `demo: true` satırını taşır. Örnek içerik listesi bu bantları da gösterir.
+
+Bugün bantlar şu sayfalarda durur:
+
+- Ana sayfada üç bant var. Tanıtım bandı "Neden" bölümünden sonra gelir. Güven bandı müşteri sözlerinden sonra gelir. İletişim bandı sayfanın sonundadır.
+- Ürünler sayfasında müşteri hikâyeleri bandı karşılaştırmadan sonra gelir. İletişim bandı sayfanın sonundadır.
+- Hizmetler sayfasında rehberler bandı "Neler dahil" bölümünden sonra gelir. İletişim bandı sayfanın sonundadır.
+- Çözümler sayfasında müşteri hikâyeleri bandı rakamlardan sonra gelir. İletişim bandı sayfanın sonundadır.
+- Müşteri hikâyeleri sayfasında ürünler bandı rakamlardan sonra gelir. İletişim bandı sayfanın sonundadır.
+- Kaynaklar sayfasında tanıtım bandı listeden sonra gelir.
+- Haberler sayfasında ekip bandı listeden sonra gelir. Basın bandı sayfanın sonundadır.
+- Hakkımızda sayfasında kariyer bandı rakamlardan sonra gelir. İletişim bandı sayfanın sonundadır.
+- Kariyer sayfasında ekip bandı yan haklardan sonra gelir.
+- İş ortaklığı sayfasında müşteri hikâyeleri bandı ortaklık türlerinden sonra gelir. İletişim bandı sayfanın sonundadır.
+- Tedarikçiler sayfasında güven bandı koşullardan sonra gelir. İletişim bandı sayfanın sonundadır.
+- Güven merkezinde destek bandı rapordan sonra gelir. Görüşme bandı iş sürekliliğinden sonra gelir.
+- Destek sayfasında rehberler bandı destek düzeylerinden sonra gelir.
+- Sorumluluklarımız sayfasında kariyer bandı rakamlardan sonra gelir.
+- Kurumsal yönetim sayfasında yatırımcı bandı politikalardan sonra gelir.
+- Yatırımcı ilişkileri sayfasında üç bant var. Ekip bandı fonlardan sonra gelir. Güven bandı zaman çizelgesinden sonra gelir. İletişim bandı sayfanın sonundadır.
+- Her ayrıntı sayfası bir bant alır. Ürün, hizmet, çözüm, müşteri hikâyesi, rehber, haber ve iş ilanı sayfaları buna dahildir.
+
+Yasal sayfalarda, iletişim sayfasında, site haritasında ve teşekkür sayfasında bant yoktur. Bu sayfalarda okurun işi bellidir. Bant bu işi böler.

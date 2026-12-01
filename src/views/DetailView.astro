@@ -7,6 +7,8 @@ import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import CollectionCards from '../components/CollectionCards.astro';
 import Form from '../components/Form.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { detailBand } from '../lib/photo-bands';
 import ArchDiagram from '../components/ArchDiagram.astro';
 import DependencyDiagram from '../components/DependencyDiagram.astro';
 import { forward, reverse } from '../lib/site-data.mjs';
@@ -68,6 +70,7 @@ if (collection === 'resources') {
   add('products', ctx.t('resource.products'), 'products', forward(records, 'products', record.product_ids, locale));
   add('solutions', ctx.t('resource.solutions'), 'solutions', forward(records, 'solutions', record.solution_ids, locale));
 }
+const band = detailBand(ctx, collection, record, where);
 const contextField = { products: 'product_id', services: 'service_id', solutions: 'solution_id' }[collection as string];
 const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]: record.id }) : null;
 ---
@@ -176,6 +179,8 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
     </section>
   )
 }
+
+{band && <PhotoBand ctx={ctx} id="next-step" band={band} where={where} />}
 
 {
   rel.map((group) => (

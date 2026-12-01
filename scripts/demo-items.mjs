@@ -31,6 +31,14 @@ export function demoItems(root = 'src/content') {
       }
     }
   }
+  // Photo bands with invented figures (src/data/photo-bands.yaml).
+  const bandsPath = 'src/data/photo-bands.yaml';
+  const bands = parse(readFileSync(bandsPath, 'utf8')).bands ?? {};
+  for (const [id, band] of Object.entries(bands)) {
+    if (!band.demo) continue;
+    const titles = Object.fromEntries(LOCALES.map((l) => [l, band.texts?.[l]?.title ?? id]));
+    items.push({ path: bandsPath, collection: 'photo_bands', id, section: null, titles, published: LOCALES, drafts: [] });
+  }
   // Every downloaded photo is demo content until the owner approves or replaces it.
   for (const image of loadRegistry()) {
     if (!photoIsDemo(image)) continue;

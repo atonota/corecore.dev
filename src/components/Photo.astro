@@ -9,7 +9,7 @@ import { photo } from '../lib/images';
 interface Props {
   ctx: any;
   id: string;
-  preset: 'hero' | 'head' | 'card' | 'square' | 'avatar';
+  preset: 'hero' | 'head' | 'card' | 'square' | 'avatar' | 'band';
   /** Decorative photos (card thumbnails, portraits next to a name) get alt="". */
   decorative?: boolean;
   priority?: boolean;
@@ -25,6 +25,9 @@ const PRESETS = {
   card: { width: 800, height: 500, widths: [320, 480, 640, 800], sizes: '(min-width: 48rem) 24rem, (min-width: 37rem) calc(50vw - 1.5rem), calc(100vw - 2rem)' },
   square: { width: 640, height: 640, widths: [320, 480, 640], sizes: '(min-width: 48rem) 24rem, (min-width: 37rem) calc(50vw - 1.5rem), calc(100vw - 2rem)' },
   avatar: { width: 168, height: 168, widths: [64, 112, 168], sizes: '3.5rem' },
+  // Photo bands: the photo fills the viewport while the band passes (fixed window), so it is a full
+  // viewport image. On a portrait screen the cover crop is as wide as 16/9 of the viewport height.
+  band: { width: 1920, height: 1080, widths: [640, 960, 1280, 1600, 1920], sizes: '(max-aspect-ratio: 16/9) 178vh, 100vw' },
 } as const;
 
 const { ctx, id, preset, decorative = false, priority = false, where, class: className } = Astro.props;

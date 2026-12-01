@@ -12,6 +12,8 @@ import CollectionCards from './CollectionCards.astro';
 import Tabs from './Tabs.astro';
 import Compare from './Compare.astro';
 import RolesTable from './RolesTable.astro';
+import PhotoBand from './PhotoBand.astro';
+import type { BandUse } from '../lib/photo-bands';
 import { repositories, site } from '../site.config.mjs';
 import glossary from '../i18n/glossary.json';
 import { collectionRecords } from '../lib/site-data.mjs';
@@ -20,8 +22,10 @@ interface Props {
   ctx: any;
   record: any;
   where: string;
+  /** Photo bands of the page (src/data/photo-bands.yaml): the cta section's photo and extra bands after sections. */
+  bands?: { cta?: { photo: string; layout: BandUse['layout'] }; after: Record<string, BandUse[]> };
 }
-const { ctx, record, where } = Astro.props;
+const { ctx, record, where, bands } = Astro.props;
 const tr = ctx.tr(record);
 const text = (id: string) => tr.texts?.[id] ?? {};
 // A collection section without published records is left out (no empty listings).
@@ -61,6 +65,19 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
     const cls = `section section-${s.type}${s.band ? ' band' : ''}${s.type === 'cta' ? ' cta-band' : ''}`;
     // Section types whose heading is visually hidden: the content itself carries the message.
     const hiddenHead = s.type === 'notice' || s.type === 'quote' || s.type === 'pullquote';
+    const after = (bands?.after[s.id] ?? []).map((band, i) => <PhotoBand ctx={ctx} id={`${s.id}-band-${i + 1}`} band={band} where={where} />);
+    if (s.type === 'cta' && bands?.cta) {
+      const band: BandUse = {
+        key: 'cta',
+        photo: bands.cta.photo,
+        layout: bands.cta.layout,
+        title: head.title,
+        html: head.html ? ctx.html(head.html, where) : undefined,
+        href: ctx.page(s.target ?? 'contact', { intent: s.intent }),
+        button: head.button ?? ctx.t('nav.primaryAction'),
+      };
+      return <><PhotoBand ctx={ctx} id={s.id} band={band} where={where} />{after}</>;
+    }
     if (s.type === 'hero') {
       return (
         <section class="hero" aria-labelledby="page-title">
@@ -85,6 +102,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
       );
     }
     return (
+      <>
       <section class={cls} id={s.id} aria-labelledby={hid}>
         <div class="wrap">
           {s.type !== 'diagram' && (
@@ -480,6 +498,8 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           )}
         </div>
       </section>
+      {after}
+      </>
     );
   })
 }

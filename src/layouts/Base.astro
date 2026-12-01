@@ -205,6 +205,16 @@ const theme = {
           if (link) link.addEventListener('focus', function () { play(logo); });
         });
 
+        // Photo bands become a fixed window onto their photo while they are near the view (motion.css 6a).
+        // Far bands keep a normal photo, so their images still load lazily.
+        var bands = document.querySelectorAll('[data-photo-band]');
+        if (bands.length && 'IntersectionObserver' in window) {
+          var near = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { e.target.toggleAttribute('data-near', e.isIntersecting); });
+          }, { rootMargin: '100% 0px' });
+          Array.prototype.forEach.call(bands, function (b) { near.observe(b); });
+        }
+
         // Wide header only when the navigation really fits; otherwise the menu disclosure is used.
         var header = document.querySelector('.site-header');
         var row = header && header.querySelector('.header-main');
