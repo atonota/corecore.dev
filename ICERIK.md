@@ -80,7 +80,7 @@ Yayından önce şunu yapın:
 - İletişim formunun gönderim adresi boşsa.
 - Şirketin yasal bilgileri boşsa.
 
-GitHub üzerindeki yayın akışı bu komutu çalıştırır. Komut hata verirse site yayımlanmaz.
+Bu sıkı kilit, örnek içerik kalmayınca geçerli olur. Örnek içerik kaldıkça yayın akışı aşağıdaki örnek içerik modunu denetler.
 
 Kilidi açmak için şu adımları izleyin:
 
@@ -90,6 +90,25 @@ Kilidi açmak için şu adımları izleyin:
 4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
 5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
 6. `npm run check:publish` komutunu çalıştırın. Komut hata vermemelidir.
+
+## Örnek içerikle yayın
+
+Site sahibi 1 Aralık 2026 Salı günü sitelerin hemen yayımlanmasına karar verdi. Sitede hâlâ örnek içerik var. Bu yüzden site şimdilik örnek içerik modunda yayımlanır.
+
+Site `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküdür.
+
+Örnek içerik modunda site şunları yapar:
+
+- Her sayfanın en üstünde ince bir şerit görünür. Şerit, sitenin yapım aşamasında olduğunu söyler. Şerit sayfanın dilinde yazılır.
+- Her sayfada `noindex` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller.
+- `robots.txt` dosyası arama motorlarının siteyi taramasını yasaklar.
+- Formlar hiçbir veri göndermez.
+
+Bu mod kendiliğinden açılır ve kapanır. Tek bir `demo: true` işareti kalsa bile mod açık kalır. Bütün örnek içerikleri değiştirdiğinizde şerit ve `noindex` etiketi kendiliğinden kalkar. Sonra sıkı yayın kilidi geçerli olur.
+
+GitHub üzerindeki yayın akışı şu komutu çalıştırır: `npm run check:publish -- --demo-public`. Komut derlenen her sayfada şeridi ve `noindex` etiketini arar. Biri eksikse site yayımlanmaz. Örnek içerik kalmadıysa komut sıkı kilidi uygular.
+
+Şeridin metni `src/i18n` klasöründeki üç dosyada `demo` bölümündedir.
 
 ## Formlar nasıl çalışır?
 

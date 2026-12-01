@@ -10,11 +10,14 @@ export function normalizeBase(value) {
   return trimmed ? `/${trimmed}` : '';
 }
 
-/** Origin of the deployed site, without a trailing slash. */
-export const SITE_URL = String(env.SITE_URL || 'https://atonota.github.io').replace(/\/+$/, '');
+/** Origin of the deployed site, without a trailing slash. Production: the custom domain. */
+export const SITE_URL = String(env.SITE_URL || 'https://corecore.dev').replace(/\/+$/, '');
 
-/** Base path of the deployed site. GitHub Pages project sites live under the repository name. */
-export const SITE_BASE = normalizeBase(env.SITE_BASE ?? '/corecore.dev');
+/**
+ * Base path of the deployed site: "" because the site lives at the root of its custom domain.
+ * A GitHub Pages project address would need SITE_BASE=/corecore.dev; every address follows it.
+ */
+export const SITE_BASE = normalizeBase(env.SITE_BASE ?? '');
 
 const githubOrg = 'atonota';
 const githubOrgUrl = `https://github.com/${githubOrg}`;
@@ -28,7 +31,7 @@ export const site = {
 
   // This site (technical) and the customer site.
   devSiteUrl: `${SITE_URL}${SITE_BASE}`,
-  appSiteUrl: 'https://atonota.github.io/corecore.app',
+  appSiteUrl: 'https://corecore.app',
 
   // Requirements, decisions and roadmap live on the guideline site (Turkish only today).
   guidelineUrl: 'https://karacaismail.github.io/frappesetup/',

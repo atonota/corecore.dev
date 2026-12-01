@@ -36,7 +36,7 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
 
   {
     blocks.map((b, i) => (
-      <section class="section nf-block" lang={b.code} data-title={b.title} data-home={b.home} data-skip={b.ctx.t('meta.skip')} aria-labelledby={`nf-${b.code}`}>
+      <section class="section nf-block" lang={b.code} data-title={b.title} data-home={b.home} data-skip={b.ctx.t('meta.skip')} data-demo={b.ctx.t('demo.notice')} aria-labelledby={`nf-${b.code}`}>
         <div class="wrap">
           <div class="not-found">
             <p class="eyebrow">{b.ctx.t('notFound.eyebrow')}</p>
@@ -87,6 +87,8 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
       document.title = target.getAttribute('data-title');
       var skip = document.querySelector('.skip-link');
       if (skip) skip.textContent = target.getAttribute('data-skip');
+      var demo = document.querySelector('.demo-bar p');
+      if (demo) demo.textContent = target.getAttribute('data-demo');
       var brand = document.querySelector('.site-header .brand');
       if (brand) brand.setAttribute('href', target.getAttribute('data-home'));
     })();

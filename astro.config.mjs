@@ -5,8 +5,8 @@ import { SITE_URL, SITE_BASE } from './src/site.config.mjs';
 import folderIndex from './src/integrations/folder-index.mjs';
 import { assetFileNames } from './src/lib/asset-names.mjs';
 
-// GitHub Pages project site today: https://atonota.github.io/corecore.dev
-// A custom domain later: set SITE_URL and SITE_BASE="" (no code change).
+// Production: the custom domain https://corecore.dev at the root (SITE_BASE ""), served by GitHub Pages.
+// Another address only changes SITE_URL and SITE_BASE (no code change).
 // Addresses have no trailing slash: "/de/produkte" is built as "de/produkte.html".
 // OUT_DIR lets the pseudo-localisation build (PSEUDO=1) write to its own folder.
 // folderIndex() copies "de.html" to "de/index.html" (and so on) so both address forms work.

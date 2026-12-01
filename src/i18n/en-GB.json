@@ -309,5 +309,9 @@
       "speakup": "Submit report",
       "application": "Send application"
     }
+  },
+  "demo": {
+    "notice": "This website is under construction. Customer stories, people, prices and news are sample content.",
+    "label": "About this website"
   }
 }

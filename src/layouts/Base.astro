@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, SITE_BASE } from '../site.config.mjs';
 import { DEFAULT_LOCALE, localeInfo } from '../lib/registry.mjs';
+import { PUBLIC_DEMO } from '../lib/public-demo.mjs';
 // Only the face used above the fold is preloaded (Outfit, latin subset).
 import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 
@@ -41,7 +42,8 @@ const theme = {
     <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {/* Public demo mode keeps every page out of search results; hreflang and canonical stay. */}
+    {(noindex || PUBLIC_DEMO) && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.url} />)}
     {!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.url} />}
@@ -78,6 +80,13 @@ const theme = {
   </head>
   <body>
     <a class="skip-link" href="#main">{ctx.t('meta.skip')}</a>
+    {
+      PUBLIC_DEMO && (
+        <aside class="demo-bar" aria-label={ctx.t('demo.label')}>
+          <p class="wrap">{ctx.t('demo.notice')}</p>
+        </aside>
+      )
+    }
     {minimal ? <slot name="header" /> : <Header ctx={ctx} versions={versions} />}
     <main id="main" tabindex="-1">
       <slot />
