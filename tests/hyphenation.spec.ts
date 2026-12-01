@@ -73,8 +73,20 @@ for (const path of ['de/unternehmen', 'de/trust-center', 'de/kontakt', 'de/recht
   });
 }
 
-test('where hyphenation works, the fallback stays off', async ({ page }) => {
+test('where hyphenation works, the fallback stays off', async ({ page, browserName }) => {
   await open(page, 'de/unternehmen');
+  // Premise first: does this browser hyphenate German at all? (Linux WebKit in CI has no dictionary.)
+  const hyphenates = await page.evaluate(() => {
+    const t = document.createElement('div');
+    t.lang = 'de-DE';
+    t.style.cssText = 'position:absolute;visibility:hidden;width:6em;font-size:16px;overflow-wrap:normal;word-break:normal;hyphens:auto;-webkit-hyphens:auto;';
+    t.textContent = 'Auftragsverarbeitungsvertrag';
+    document.body.appendChild(t);
+    const fits = t.scrollWidth <= t.clientWidth + 1;
+    t.remove();
+    return fits;
+  });
+  test.skip(!hyphenates, `${browserName} on this system has no German hyphenation dictionary, so the fallback is rightly on`);
   expect(await page.evaluate(() => document.documentElement.classList.contains('no-hyphenation'))).toBe(false);
 });
 
