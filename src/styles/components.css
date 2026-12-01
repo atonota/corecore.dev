@@ -1568,10 +1568,76 @@ html[data-consent-open] body {
   gap: var(--sp-3);
 }
 
+.field-consent > .choice {
+  padding-inline: 0;
+}
+
 .field-consent > .hint {
-  padding-inline-start: calc(var(--sp-3) + var(--control-box) + var(--gap-control));
+  padding-inline-start: calc(var(--control-box) + var(--gap-control));
 }
 
 .consent {
   --c-on-accent: var(--c-inv-bg);
+}
+
+/* ---------- Form field surface (its own tokens; never the page colour) ---------- */
+/* A placeholder of one space lets :placeholder-shown tell an empty field from a filled one. */
+
+.field input:not([type="radio"], [type="checkbox"]),
+.field textarea,
+.combo-button {
+  border-color: var(--c-field-border);
+  background: var(--c-field);
+  color: var(--c-ink);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.field input:not([type="radio"], [type="checkbox"]):not(:placeholder-shown),
+.field textarea:not(:placeholder-shown),
+.combo:not([data-empty]) .combo-button {
+  background: var(--c-field-filled);
+}
+
+.field input:not([type="radio"], [type="checkbox"]):hover,
+.field textarea:hover,
+.combo-button:hover {
+  border-color: var(--c-ink);
+  background: var(--c-field-hover);
+}
+
+.field input:not([type="radio"], [type="checkbox"]):focus,
+.field textarea:focus,
+.combo-button:focus {
+  background: var(--c-field-focus);
+}
+
+.field input:not([type="radio"], [type="checkbox"]):disabled,
+.field textarea:disabled {
+  border-color: var(--c-line);
+  background: var(--c-field-disabled);
+  color: var(--c-ink-2);
+}
+
+.field input[aria-invalid="true"]:not([type="radio"], [type="checkbox"]),
+.field textarea[aria-invalid="true"],
+.combo-button[aria-invalid="true"] {
+  border-color: var(--c-danger);
+  background: var(--c-field-invalid);
+}
+
+.choice:not(.chip-choice) input:is([type="checkbox"], [type="radio"]):not(:checked, :disabled) {
+  border-color: var(--c-field-border);
+  background: var(--c-field);
+}
+
+.choice:not(.chip-choice):hover input:is([type="checkbox"], [type="radio"]):not(:checked, :disabled) {
+  border-color: var(--c-ink);
+  background: var(--c-field-hover);
+}
+
+.choice:not(.chip-choice) input:is([type="checkbox"], [type="radio"])[aria-invalid="true"]:not(:checked) {
+  border-color: var(--c-danger);
+  background: var(--c-field-invalid);
 }

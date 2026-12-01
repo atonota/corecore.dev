@@ -272,7 +272,7 @@ test('the root address sends visitors to the German home page without guessing',
 for (const [path, lang, title, homeText] of [
   ['de/gibt-es-nicht', 'de-DE', 'Seite nicht gefunden', 'Zur Startseite'],
   ['en-gb/does-not-exist', 'en-GB', 'Page not found', 'Go to the home page'],
-  ['tr/yok-boyle-bir-sayfa', 'tr-TR', 'Sayfa bulunamadı', 'Ana sayfaya dönün'],
+  ['tr/yok-boyle-bir-sayfa', 'tr-TR', 'Sayfa bulunamadı', 'Ana sayfaya dön'],
 ] as const) {
   test(`an unknown address under /${path.split('/')[0]} shows the 404 page in its language first`, async ({ page }) => {
     const response = await page.goto(path);

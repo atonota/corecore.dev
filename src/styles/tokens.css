@@ -29,6 +29,14 @@
   --c-sun: #e8b23a;
   --c-sun-soft: #fbefd2;
   --c-danger: #b42318;
+  /* Form fields have their own surface, one step darker than page and card (never a "hole"). */
+  --c-field: #e9eeeb;
+  --c-field-hover: #e0e6e3;
+  --c-field-focus: #f2f5f3;
+  --c-field-filled: #e4eae7;
+  --c-field-disabled: #dde3e0;
+  --c-field-invalid: #fbeceb;
+  --c-field-border: #5b6661;
   --c-focus: #0b7258;
   --c-status-ready: #0b6b53;
   --c-status-progress: #8a5a00;
@@ -124,6 +132,13 @@
     --c-teal-soft: #11352b;
     --c-sun-soft: #3a2e12;
     --c-danger: #ff9b8f;
+    --c-field: #1f2825;
+    --c-field-hover: #26302c;
+    --c-field-focus: #2b3531;
+    --c-field-filled: #222c28;
+    --c-field-disabled: #182019;
+    --c-field-invalid: #3a1f1d;
+    --c-field-border: #8d9a95;
     --c-focus: #4fd6b0;
     --c-status-ready: #4fd6b0;
     --c-status-progress: #e8b23a;
@@ -161,6 +176,13 @@
   --c-teal-soft: #11352b;
   --c-sun-soft: #3a2e12;
   --c-danger: #ff9b8f;
+  --c-field: #1f2825;
+  --c-field-hover: #26302c;
+  --c-field-focus: #2b3531;
+  --c-field-filled: #222c28;
+  --c-field-disabled: #182019;
+  --c-field-invalid: #3a1f1d;
+  --c-field-border: #8d9a95;
   --c-focus: #4fd6b0;
   --c-status-ready: #4fd6b0;
   --c-status-progress: #e8b23a;

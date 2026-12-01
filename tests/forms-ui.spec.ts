@@ -174,3 +174,35 @@ test('old job addresses lead to the new ones with a canonical link and noindex',
     }
   }
 });
+
+test('form fields have their own surface: never the page or card colour, in light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await open(page, 'de/kontakt');
+    const colours = await page.evaluate(() => {
+      const bg = (el: Element | null) => (el ? getComputedStyle(el).backgroundColor : '');
+      const probe = document.createElement('div');
+      probe.style.background = 'var(--c-surface)';
+      document.body.appendChild(probe);
+      const card = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return {
+        page: bg(document.body),
+        card,
+        input: bg(document.querySelector('#form-contact-name')),
+        textarea: bg(document.querySelector('#form-contact-message')),
+        combo: bg(document.querySelector('#form-contact-intent-combo')),
+        check: bg(document.querySelector('#form-contact-privacy')),
+      };
+    });
+    for (const key of ['input', 'textarea', 'check'] as const) {
+      expect(colours[key], `${scheme} ${key}`).not.toBe(colours.page);
+      expect(colours[key], `${scheme} ${key}`).not.toBe(colours.card);
+    }
+    // The topic has a value already (filled), so its surface is the filled token: still not page or card.
+    expect(colours.combo).not.toBe(colours.page);
+    expect(colours.combo).not.toBe(colours.card);
+    const result = await new AxeBuilder({ page }).include('#form-contact').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(result.violations.map((v) => v.id), scheme).toEqual([]);
+  }
+});

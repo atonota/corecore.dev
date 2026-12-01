@@ -187,7 +187,7 @@ test.describe('theme button', () => {
     await expect(button).toHaveAccessibleName('Dunkles Design verwenden');
     await button.click();
     await expect(html(page)).toHaveAttribute('data-theme', 'dark');
-    await expect(button).toHaveAccessibleName('Design des Systems verwenden');
+    await expect(button).toHaveAccessibleName('Systemeinstellung verwenden');
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(13, 18, 17)');
     await page.reload();
     await expect(html(page)).toHaveAttribute('data-theme', 'dark');
