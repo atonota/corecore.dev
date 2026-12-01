@@ -18,13 +18,25 @@ const lines = [
   'Taslak olarak işaretli maddeler sitede görünmez. Yayın kilidi bu maddeleri de sayar.',
   '',
 ];
+const photos = items.filter((i) => i.collection === 'images');
 for (const locale of LOCALES) {
   lines.push(`## ${names[locale]} (${locale})`, '');
-  for (const item of items) {
+  for (const item of items.filter((i) => i.collection !== 'images')) {
     const draft = item.drafts.includes(locale) ? ' (taslak, sitede görünmez)' : '';
     lines.push(`- ${item.titles[locale] || item.id}${draft}: ${where(item)}. Dosya: \`${item.path}\``);
   }
   lines.push('');
 }
+// Photos are the same in every language, so they are listed once.
+lines.push(
+  '## Fotoğraflar (bütün diller)',
+  '',
+  `Sitede ${photos.length} örnek fotoğraf var. Kaynakları \`GORSEL-KAYNAKLARI.md\` dosyasında yazılı.`,
+  '',
+  'Kişi fotoğraflarını gerçek kişilerin izin verdiği fotoğraflarla değiştirin. Sonra \`src/data/images.yaml\` dosyasında o fotoğrafın \`demo: true\` satırını silin.',
+  '',
+);
+for (const item of photos) lines.push(`- \`${item.file}\` (kimlik: \`${item.id}\`). Dosya: \`${item.path}\``);
+lines.push('');
 writeFileSync('DEMO-ICERIK-LISTESI.md', lines.join('\n'));
 console.log(`DEMO-ICERIK-LISTESI.md: ${items.length} items`);

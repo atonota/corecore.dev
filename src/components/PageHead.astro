@@ -1,22 +1,35 @@
 ---
+// Page head: breadcrumb, title and lead. With an `image` id the head becomes two columns on
+// wide screens (text, then photo); on narrow screens the photo follows the text.
+// The head photo is the page's one priority image.
 import Breadcrumbs from './Breadcrumbs.astro';
+import Photo from './Photo.astro';
 interface Props {
   ctx: any;
   title: string;
   lead?: string;
   eyebrow?: string;
   trail?: { label: string; href: string | null }[];
+  image?: string;
+  where?: string;
 }
-const { ctx, title, lead, eyebrow, trail } = Astro.props;
+const { ctx, title, lead, eyebrow, trail, image, where = 'page head' } = Astro.props;
 ---
-<section class="page-head" aria-labelledby="page-title">
+<section class={`page-head${image ? ' page-head-photo' : ''}`} aria-labelledby="page-title">
   <div class="wrap">
-    <div class="page-head-inner">
-      {trail && trail.length > 1 && <Breadcrumbs ctx={ctx} trail={trail} />}
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1 id="page-title">{title}</h1>
-      {lead && <p class="lead">{lead}</p>}
-      <slot />
+    <div class="page-head-grid">
+      <div class="page-head-inner">
+        {trail && trail.length > 1 && <Breadcrumbs ctx={ctx} trail={trail} />}
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 id="page-title">{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+        <slot />
+      </div>
+      {image && (
+        <div class="page-head-media">
+          <Photo ctx={ctx} id={image} preset="head" priority where={where} />
+        </div>
+      )}
     </div>
   </div>
 </section>

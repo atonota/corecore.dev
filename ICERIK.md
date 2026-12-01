@@ -38,11 +38,45 @@ Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve r
 4. `demo: true` satırını silin.
 5. Siteyi derleyin ve kontrol edin: `npm run build && npm run preview`.
 
+## Fotoğraflar nasıl değiştirilir?
+
+Sitedeki fotoğraflar ücretsiz fotoğraf sitelerinden indirildi. Hepsi örnek içeriktir. Yayın kilidi her fotoğrafı sayar.
+
+Fotoğraf dosyaları `src/assets/images` klasöründedir. Her fotoğrafın bilgisi `src/data/images.yaml` dosyasındadır. Bu dosyada her fotoğrafın bir kimliği vardır. Örneğin ana sayfanın fotoğrafının kimliği `hero-team-laptop` olur.
+
+Sayfalar fotoğrafı kimliğiyle çağırır. Bir kaydın kendi fotoğrafı `image:` satırındadır. Ekip, müşteri sözü ve ofis kartlarındaki fotoğraf `photo:` satırındadır.
+
+Bir fotoğrafı değiştirmek için şu adımları izleyin:
+
+1. Yeni fotoğrafı `src/assets/images` klasöründeki doğru alt klasöre koyun. Dosya adında küçük harf, rakam ve tire kullanın. Fotoğrafın uzun kenarı en çok 2400 piksel olsun.
+2. `src/data/images.yaml` dosyasında o fotoğrafın kaydını açın.
+3. `file` satırına yeni dosyanın adını yazın.
+4. Kaynak bilgilerini yazın. Bu bilgiler `page`, `author`, `author_page`, `licence` ve `downloaded` satırlarıdır.
+5. Fotoğraf sizinse `licence` satırına `Own photo` yazın. `page` satırına fotoğrafın nereden geldiğini kısaca yazın.
+6. `alt` bölümüne fotoğrafın kısa açıklamasını üç dilde yazın. Görme engelli okurlar bu metni dinler.
+7. Fotoğraf yayına hazırsa `demo: true` satırını silin. Hazır bir fotoğrafı bırakmak isterseniz onun yerine `approved: true` yazın.
+8. Kaynak listesini yenileyin: `npm run images:credits`. Liste `GORSEL-KAYNAKLARI.md` dosyasına yazılır.
+9. Siteyi derleyin ve kontrol edin: `npm run build && npm run preview`.
+
+Site her fotoğrafı kendisi küçültür. Telefon küçük dosyayı alır. Geniş ekran büyük dosyayı alır. Bunun için ek bir iş yapmanız gerekmez.
+
+### Kişi fotoğrafları neden yayımlanamaz?
+
+Ekip kartlarında ve müşteri sözlerinde bir ad, bir unvan ve bir fotoğraf yan yana durur. Bugün bu fotoğraflar hazır fotoğraflardır. Fotoğraftaki kişi o adın sahibi değildir. Bu kişi o sözü de söylemedi.
+
+Böyle bir fotoğrafı yayımlarsanız ziyaretçi yanılır. Fotoğraftaki kişinin de hakkı zarar görür. Pexels lisansı bunu açıkça yasaklar. Unsplash da bunu yapmamanızı önerir. Bu yüzden kişi fotoğraflarını yalnız Unsplash'ten seçtik. Yayın kilidi de bu fotoğrafları durdurur.
+
+Yayından önce şunu yapın:
+
+1. Her kişi fotoğrafını o kişinin gerçek fotoğrafıyla değiştirin.
+2. Kişiden fotoğrafın sitede kullanılması için izin alın.
+3. Gerçek kişi yoksa o kartı siteden kaldırın.
+
 ## Yayından önce yapılacaklar
 
 `npm run check:publish` komutu yayın kilididir. Komut şu durumlarda hata verir:
 
-- Sitede `demo: true` işaretli bir içerik kaldıysa.
+- Sitede `demo: true` işaretli bir içerik kaldıysa. Fotoğraflar da bu içeriğe dahildir.
 - İletişim formunun gönderim adresi boşsa.
 - Şirketin yasal bilgileri boşsa.
 

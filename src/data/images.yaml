@@ -1,0 +1,774 @@
+# Every photograph on the site, one entry per file under src/assets/images.
+# Content refers to a photo by its id: `image:` on a record, `photo:` on team, quote and office items.
+# demo: true marks downloaded stock photos (demo content). npm run check:publish counts them until the
+# owner replaces a photo or approves it (remove demo: true, or write approved: true).
+# crop: where the cover crop keeps the subject (sharp position: centre, north, south, east, west, attention).
+# After a change: npm run images:credits (writes GORSEL-KAYNAKLARI.md).
+images:
+  - id: hero-team-laptop
+    file: scenes/hero-team-laptop.jpg
+    demo: true
+    crop: west
+    page: https://unsplash.com/photos/two-colleagues-collaborating-on-a-project-at-a-laptop-gjJGhXJZSxk
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Frau und ein Mann besprechen am Holztisch etwas auf einem Laptop, hinter ihnen eine beschriebene Kreidetafel."
+      en-GB: "A woman and a man discuss something on a laptop at a wooden table, a chalk-covered blackboard behind them."
+      tr-TR: "Bir kadın ve bir erkek masada dizüstü bilgisayara bakıyor. Arkalarında yazılı bir kara tahta var."
+  - id: head-products
+    file: scenes/head-products.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/woman-drinking-coffee-in-home-office-Nwj_ESx66Zk
+    author: "Hanna Lazar"
+    author_page: https://unsplash.com/@potokvarte
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Frau sitzt mit einer Tasse am Fenster eines hellen Arbeitszimmers voller Pflanzen."
+      en-GB: "A woman sits with a mug by the window of a bright study full of plants."
+      tr-TR: "Bir kadın, bitkilerle dolu aydınlık bir odada pencerenin önünde oturuyor."
+  - id: head-services
+    file: scenes/head-services.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/team-collaborating-around-a-whiteboard-during-a-meeting-rgKX4o2xSqI
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Mann erklärt einem kleinen Team am Flipchart einen Plan, hinter ihm eine Kreidetafel voller Skizzen."
+      en-GB: "A man walks a small team through a plan at a flip chart, a chalkboard full of sketches behind him."
+      tr-TR: "Bir adam küçük bir ekibe kâğıt tahtada bir plan anlatıyor."
+  - id: head-solutions
+    file: scenes/head-solutions.jpg
+    demo: true
+    crop: east
+    page: https://unsplash.com/photos/woman-analyzes-sticky-notes-on-glass-jfYazFxTqTQ
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine junge Frau ordnet bunte Haftnotizen an einer Glaswand."
+      en-GB: "A young woman arranges colourful sticky notes on a glass wall."
+      tr-TR: "Genç bir kadın cam duvara renkli yapışkan notlar diziyor."
+  - id: head-customers
+    file: scenes/head-customers.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/man-with-magnifying-glasses-adjusts-headband-in-workshop-fPTWq6S1fjg
+    author: "Caden Norcott"
+    author_page: https://unsplash.com/@cadennorcott
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein älterer Handwerker mit Lupenbrille steht in seiner Werkstatt zwischen Regalen und Kartons."
+      en-GB: "An older craftsman wearing magnifying headgear stands in his workshop among shelves and boxes."
+      tr-TR: "Büyüteçli gözlük takan yaşlı bir usta atölyesinde duruyor. Arkasında raflar ve kutular var."
+  - id: head-resources
+    file: scenes/head-resources.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/an-open-notebook-with-a-pen-on-a-wooden-desk-6e7F96dBlAA
+    author: "Gabriel Cox"
+    author_page: https://unsplash.com/@pendulumphotographs
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein aufgeschlagenes Notizbuch mit handschriftlichen Notizen und ein Stift auf einem Holztisch."
+      en-GB: "An open notebook with handwritten notes and a pen on a wooden desk."
+      tr-TR: "Ahşap masada açık bir defter ve bir kalem duruyor. Defterde el yazısıyla notlar var."
+  - id: head-news
+    file: scenes/head-news.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/diverse-group-at-professional-seminar-zt6OxRORM2g
+    author: "wes lewis"
+    author_page: https://unsplash.com/@westhmus
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein vollbesetzter Saal: Das Publikum lacht während eines Vortrags."
+      en-GB: "A packed room: the audience laughs during a talk."
+      tr-TR: "Kalabalık bir salon görünüyor. Dinleyiciler bir konuşma sırasında gülümsüyor."
+  - id: head-company
+    file: scenes/head-company.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/diverse-team-celebrating-success-at-office-desk-jPLvaZ06uy0
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Team drängt sich um einen Schreibtisch und jubelt gemeinsam über einen Erfolg."
+      en-GB: "A team crowds round a desk and cheers a success together."
+      tr-TR: "Bir ekip bir masanın başında toplanmış. Ekip bir başarıyı birlikte kutluyor."
+  - id: head-careers
+    file: scenes/head-careers.jpg
+    demo: true
+    crop: east
+    page: https://unsplash.com/photos/two-women-are-working-together-on-a-project-Ap3-kHgmEG4
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei junge Kolleginnen arbeiten gemeinsam an einem Schreibtisch voller Notizen und Skizzen."
+      en-GB: "Two young colleagues work together at a desk covered in notes and sketches."
+      tr-TR: "İki genç iş arkadaşı notlarla dolu bir masada birlikte çalışıyor."
+  - id: head-partners
+    file: scenes/head-partners.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/two-professionals-shaking-hands-across-a-table-jEpZNyFSQwQ
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Frau und ein Mann reichen sich über einen hellen Besprechungstisch die Hand."
+      en-GB: "A woman and a man shake hands across a bright meeting table."
+      tr-TR: "Bir kadın ve bir erkek toplantı masasında tokalaşıyor."
+  - id: head-suppliers
+    file: scenes/head-suppliers.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/woman-signing-on-white-printer-paper-beside-woman-about-to-touch-the-documents-HJckKnwCXxQ
+    author: "Gabrielle Henderson"
+    author_page: https://unsplash.com/@gabriellefaithhenderson
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei Frauen gehen am Tisch Vertragsunterlagen durch, eine von ihnen unterschreibt."
+      en-GB: "Two women go through contract papers at a table while one of them signs."
+      tr-TR: "İki kadın masada sözleşme kâğıtlarını inceliyor. Biri kâğıdı imzalıyor."
+  - id: head-responsibility
+    file: scenes/head-responsibility.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-person-holding-a-plant-in-a-garden-Eg2LI9_3UMQ
+    author: "Blake Wisz"
+    author_page: https://unsplash.com/@blakewisz
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei Paar Hände setzen gemeinsam einen jungen Setzling in dunkle Erde."
+      en-GB: "Two pairs of hands plant a young seedling in dark soil together."
+      tr-TR: "İki kişi birlikte kara toprağa genç bir fidan dikiyor."
+  - id: head-governance
+    file: scenes/head-governance.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/brown-wooden-9-piece-office-table-and-chairs-1RT4txDDAbM
+    author: "S O C I A L . C U T"
+    author_page: https://unsplash.com/@socialcut
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein leerer Besprechungsraum mit ovalem Holztisch, cognacfarbenen Stühlen und einem blauen Gemälde."
+      en-GB: "An empty meeting room with an oval wooden table, cognac-coloured chairs and a blue painting."
+      tr-TR: "Boş bir toplantı odası görünüyor. Odada oval bir masa, kahverengi sandalyeler ve mavi bir tablo var."
+  - id: head-investors
+    file: scenes/head-investors.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/person-using-stylus-on-tablet-with-charts-ykgLX_CwtDw
+    author: "Jakub Żerdzicki"
+    author_page: https://unsplash.com/@jakubzerdzicki
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Hand zeigt mit einem Stift auf Diagramme auf einem Tablet und auf ausgedruckten Berichten."
+      en-GB: "A hand points with a stylus at charts on a tablet and on printed reports."
+      tr-TR: "Bir el, kalemle tabletteki grafikleri gösteriyor. Masada basılı raporlar da var."
+  - id: head-support
+    file: scenes/head-support.jpg
+    demo: true
+    crop: attention
+    page: https://unsplash.com/photos/a-woman-sitting-down-talking-on-a-cell-phone-EDwezQcjH8o
+    author: "Look Studio"
+    author_page: https://unsplash.com/@lookphoto
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Frau mit dunklen Locken lächelt freundlich und stützt den Kopf in die Hand."
+      en-GB: "A woman with dark curls smiles warmly, her head resting on her hand."
+      tr-TR: "Koyu saçlı bir kadın sıcak bir şekilde gülümsüyor."
+  - id: head-contact
+    file: scenes/head-contact.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-couple-of-women-sitting-at-a-wooden-table-tSyU-mWc010
+    author: "Brooke Cagle"
+    author_page: https://unsplash.com/@brookecagle
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei Frauen unterhalten sich lachend an einem Holztisch in einem Café mit Backsteinwand."
+      en-GB: "Two women talk and laugh at a wooden table in a café with a brick wall."
+      tr-TR: "İki kadın bir kafede ahşap masada sohbet ediyor ve gülüyor."
+  - id: head-speak-up
+    file: scenes/head-speak-up.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/two-people-holding-gray-mugs-at-table-K8XYGbw4Ahg
+    author: "Priscilla Du Preez 🇨🇦"
+    author_page: https://unsplash.com/@priscilladupreez
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei Menschen sitzen sich mit Kaffeetassen an einem hellen Tisch gegenüber. Zu sehen sind nur ihre Hände."
+      en-GB: "Two people sit facing each other with coffee mugs at a pale table. Only their hands are in view."
+      tr-TR: "İki kişi açık renkli bir masada karşılıklı oturuyor. Ellerinde kahve fincanı var. Yalnız elleri görünüyor."
+  - id: product-sdk
+    file: products/product-sdk.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/man-in-black-t-shirt-using-laptop-computer--ZZ7I31c0B8
+    author: "Anthony Riera"
+    author_page: https://unsplash.com/@frenchriera
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Entwickler schreibt am Laptop Code, hinter ihm fällt warmes Licht durch die Fensterläden."
+      en-GB: "A developer writes code on a laptop as warm light falls through the shutters behind him."
+      tr-TR: "Bir yazılımcı dizüstü bilgisayarda kod yazıyor. Arkasındaki pencereden sıcak bir ışık geliyor."
+  - id: product-panel
+    file: products/product-panel.jpg
+    demo: true
+    crop: attention
+    page: https://unsplash.com/photos/woman-working-on-a-laptop-in-a-modern-office-WrlIRaC9t-A
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Frau mit Brille arbeitet konzentriert am Laptop, neben ihr liegen ausgedruckte Diagramme."
+      en-GB: "A woman in glasses works intently at her laptop, printed charts beside her."
+      tr-TR: "Gözlüklü bir kadın dizüstü bilgisayarda çalışıyor. Yanında basılı grafikler var."
+  - id: product-ai-assistant
+    file: products/product-ai-assistant.jpg
+    demo: true
+    crop: west
+    page: https://unsplash.com/photos/a-woman-thinking-with-a-pen-at-her-desk-H2K8EFcIfWs
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Frau sitzt nachdenklich vor ihrem Laptop und hält einen Stift ans Kinn."
+      en-GB: "A woman sits thoughtfully at her laptop, a pen held to her chin."
+      tr-TR: "Bir kadın dizüstü bilgisayarın önünde düşünüyor. Elinde bir kalem var."
+  - id: service-implementation
+    file: services/service-implementation.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-man-and-a-woman-standing-in-front-of-a-laptop-MNQ2p7DtzEo
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Mann im Hemd beugt sich über den Schreibtisch und bespricht mit einer Kollegin Unterlagen."
+      en-GB: "A man in a shirt leans over a desk to go through documents with a colleague."
+      tr-TR: "Gömlekli bir adam masaya eğiliyor. Bir iş arkadaşıyla belgeleri konuşuyor."
+  - id: service-app-development
+    file: services/service-app-development.jpg
+    demo: true
+    crop: east
+    page: https://unsplash.com/photos/man-sitting-on-chair-wearing-gray-crew-neck-long-sleeved-shirt-using-apple-magic-keyboard-CPs2X8JYmS8
+    author: "Tim van der Kuip"
+    author_page: https://unsplash.com/@timmykp
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei Entwickler arbeiten in einem hellen Büro konzentriert an ihren Bildschirmen."
+      en-GB: "Two developers work intently at their screens in a bright office."
+      tr-TR: "İki yazılımcı aydınlık bir ofiste ekranlarının başında çalışıyor."
+  - id: service-managed-operations
+    file: services/service-managed-operations.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/man-using-computer-inside-room-qYMkkREOHa4
+    author: "Oğuzhan Akdoğan"
+    author_page: https://unsplash.com/@jeffgry
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Mann sitzt spätabends im Schein einer Schreibtischlampe vor zwei Bildschirmen."
+      en-GB: "A man sits late in the evening before two screens, lit by a desk lamp."
+      tr-TR: "Bir adam gece geç saatte iki ekranın başında oturuyor. Masada bir lamba yanıyor."
+  - id: service-training
+    file: services/service-training.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/teacher-lecturing-students-in-a-classroom-setting-vBg0dxwfIYM
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Trainer erklärt einer aufmerksamen Gruppe in einem hellen Schulungsraum ein Thema."
+      en-GB: "A trainer explains a topic to an attentive group in a bright training room."
+      tr-TR: "Bir eğitmen aydınlık bir sınıfta bir gruba konu anlatıyor. Grup dikkatle dinliyor."
+  - id: solution-hr-software
+    file: solutions/solution-hr-software.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/woman-in-glasses-interviews-man-at-office-desk-pg2eJwNVpvY
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Personalerin mit Brille führt ein Gespräch und macht sich dabei Notizen."
+      en-GB: "An HR manager in glasses holds an interview and takes notes."
+      tr-TR: "Gözlüklü bir insan kaynakları uzmanı bir görüşme yapıyor ve not alıyor."
+  - id: solution-retail-ecommerce
+    file: solutions/solution-retail-ecommerce.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-person-holding-a-brown-paper-bag-on-top-of-a-table-mErtCMDgUEM
+    author: "Compagnons"
+    author_page: https://unsplash.com/@sigmund
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Hände verschließen ein in Packpapier eingeschlagenes Paket mit Klebeband."
+      en-GB: "Hands seal a parcel wrapped in brown paper with tape."
+      tr-TR: "Eller, kahverengi kâğıda sarılmış bir paketi bantla kapatıyor."
+  - id: solution-vertical-saas
+    file: solutions/solution-vertical-saas.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/man-in-gray-sweater-standing-beside-wall-QPRd_UC3nE4
+    author: "Álvaro Bernal"
+    author_page: https://unsplash.com/@abn
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Team heftet Skizzen von App-Bildschirmen an eine lange weiße Wand."
+      en-GB: "A team pins sketches of app screens along a long white wall."
+      tr-TR: "Bir ekip uygulama ekranlarının çizimlerini uzun beyaz bir duvara asıyor."
+  - id: solution-multi-tenant-press
+    file: solutions/solution-multi-tenant-press.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/yellow-high-rise-building-t-4xEHYhr2g
+    author: "mike nguyen"
+    author_page: https://unsplash.com/@fckyeahmike
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine ockerfarbene Hausfassade mit vielen gleichen Fenstern und Balkonen voller Pflanzen."
+      en-GB: "An ochre apartment facade with rows of identical windows and balconies full of plants."
+      tr-TR: "Hardal renkli bir apartman görünüyor. Apartmanda birbirine benzeyen pencereler ve çiçekli balkonlar var."
+  - id: solution-oidc-sign-in
+    file: solutions/solution-oidc-sign-in.jpg
+    demo: true
+    crop: west
+    page: https://unsplash.com/photos/silver-round-ring-on-brown-wooden-surface-nAZUJFrDlaY
+    author: "Jorien Loman"
+    author_page: https://unsplash.com/@jorienloman
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein alter Schlüssel steckt im Schloss einer cremefarbenen Holztür."
+      en-GB: "An old key sits in the lock of a cream-coloured wooden door."
+      tr-TR: "Krem renkli ahşap bir kapının kilidinde eski bir anahtar duruyor."
+  - id: story-nordlicht
+    file: stories/story-nordlicht.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/yellow-and-black-fork-lift-6tAIO3pxde4
+    author: "Pickawood"
+    author_page: https://unsplash.com/@pickawood
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Lagerarbeiter geht an einem orangefarbenen Gabelstapler vor hohen Regalen mit Holzplatten vorbei."
+      en-GB: "A warehouse worker walks past an orange forklift in front of tall racks of wooden boards."
+      tr-TR: "Bir depo çalışanı turuncu bir forkliftin yanından geçiyor. Arkada tahtalarla dolu yüksek raflar var."
+  - id: story-atlas-olcum
+    file: stories/story-atlas-olcum.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/hands-using-a-digital-caliper-to-measure-metal-part-_luiFaaZU6k
+    author: "Hans Westbeek"
+    author_page: https://unsplash.com/@hanswestbeek
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Hände messen ein Werkstück mit einem digitalen Messschieber, daneben liegt ein Prüfprotokoll."
+      en-GB: "Hands measure a workpiece with a digital calliper, an inspection sheet beside it."
+      tr-TR: "Eller dijital bir kumpasla bir parçayı ölçüyor. Yanında bir ölçüm formu duruyor."
+  - id: story-brightwell
+    file: stories/story-brightwell.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/colleagues-reviewing-data-charts-in-workspace-FPXnt5DsW5s
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Analyst zeigt zwei Kollegen ein Dashboard mit Diagrammen und einer Weltkarte."
+      en-GB: "An analyst shows two colleagues a dashboard with charts and a world map."
+      tr-TR: "Bir analist iki iş arkadaşına grafikli bir ekran gösteriyor."
+  - id: office-berlin
+    file: offices/office-berlin.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/fernsehturmbberlin-pN684G33h_M
+    author: "Claudio Schwarz"
+    author_page: https://unsplash.com/@purzlbaum
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Der Berliner Fernsehturm ragt im Abendlicht über die Dächer der Stadt."
+      en-GB: "Berlin's television tower rises above the city's rooftops in the evening light."
+      tr-TR: "Berlin'deki televizyon kulesi akşam ışığında şehrin üstünde yükseliyor."
+  - id: office-istanbul
+    file: offices/office-istanbul.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/galata-tower-cityscape-in-istanbul-0n0AHB1fgTQ
+    author: "Anna Berdnik"
+    author_page: https://unsplash.com/@aberdni
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Der Galataturm über den Dächern von Istanbul im warmen Abendlicht, darüber kreisen Möwen."
+      en-GB: "Galata Tower above the rooftops of Istanbul in warm evening light, gulls circling overhead."
+      tr-TR: "İstanbul'da Galata Kulesi akşam ışığında görünüyor. Kulenin üstünde martılar uçuyor."
+  - id: office-london
+    file: offices/office-london.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-quiet-city-street-lined-with-buildings-trees-and-planters-kPFscth7fJU
+    author: "Marek Lumi"
+    author_page: https://unsplash.com/@mareklumi
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine ruhige Londoner Straße mit Bäumen, Pflanzkübeln und Backsteinhäusern."
+      en-GB: "A quiet London street lined with trees, planters and brick buildings."
+      tr-TR: "Londra'da sakin bir sokak görünüyor. Sokakta ağaçlar, çiçek saksıları ve tuğla binalar var."
+  - id: news-conference
+    file: news/news-conference.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/silver-corded-microphone-in-shallow-focus-photography-LETdkk7wHQk
+    author: "Kane Reinholdtsen"
+    author_page: https://unsplash.com/@kanereinholdtsen
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Mikrofon steht vor einem unscharfen, gut gefüllten Veranstaltungssaal."
+      en-GB: "A microphone stands in front of a blurred, well-filled event hall."
+      tr-TR: "Bir mikrofon kalabalık bir salonun önünde duruyor. Salon bulanık görünüyor."
+  - id: news-hrms-pilot
+    file: news/news-hrms-pilot.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/man-in-white-dress-shirt-sitting-beside-woman-in-black-long-sleeve-shirt-376KN_ISplE
+    author: "krakenimages"
+    author_page: https://unsplash.com/@krakenimages
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Frau und ein Mann klatschen sich an einem Schreibtisch voller Unterlagen ab."
+      en-GB: "A woman and a man high-five across a desk covered in papers."
+      tr-TR: "Bir kadın ve bir erkek masada çak yapıyor. Masada kâğıtlar ve bir dizüstü bilgisayar var."
+  - id: news-partner-programme
+    file: news/news-partner-programme.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/two-women-sitting-on-chair-eF7HN40WbAQ
+    author: "Christina @ wocintechchat.com M"
+    author_page: https://unsplash.com/@wocintechchat
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei Frauen sitzen sich an einem runden Tisch am Fenster gegenüber und sprechen miteinander."
+      en-GB: "Two women sit facing each other at a round table by the window, deep in conversation."
+      tr-TR: "İki kadın pencere yanında yuvarlak bir masada oturuyor ve konuşuyor."
+  - id: news-trust-centre
+    file: news/news-trust-centre.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/shallow-focus-photography-of-padlocks-in-steel-cable-8_NI1WTqCGY
+    author: "marcos mayer"
+    author_page: https://unsplash.com/@mmayyer
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Viele alte Vorhängeschlösser hängen dicht nebeneinander an einem Stahlseil."
+      en-GB: "Dozens of old padlocks hang side by side on a steel cable."
+      tr-TR: "Çok sayıda eski asma kilit bir çelik halata yan yana takılmış."
+  - id: event-webinar-tenants
+    file: news/event-webinar-tenants.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/woman-in-black-long-sleeve-shirt-holding-white-ceramic-mug-_SzvRwdFo6o
+    author: "Helena Lopes"
+    author_page: https://unsplash.com/@helenalopesph
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Frau mit Tasse lacht und winkt während einer Videokonferenz in ihren Laptop."
+      en-GB: "A woman with a cup laughs and waves at her laptop during a video call."
+      tr-TR: "Bir kadın elinde fincanla görüntülü bir görüşmede gülüyor ve el sallıyor."
+  - id: guide-architecture-layers
+    file: guides/guide-architecture-layers.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-black-and-white-photo-of-a-curved-building-wGuw8HoJ1bE
+    author: "Pascal Meier"
+    author_page: https://unsplash.com/@zhpix
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Geschwungene Betongeschosse liegen in klaren Schichten übereinander."
+      en-GB: "Curved concrete floors stacked in clean layers, one above the other."
+      tr-TR: "Kavisli beton katlar düzenli katmanlar halinde üst üste duruyor."
+  - id: guide-tenant-model
+    file: guides/guide-tenant-model.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/six-black-wooden-frames-swd3FBSEA4Q
+    author: "Chris Blonk"
+    author_page: https://unsplash.com/@chriskristiansen
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Sechs schwarze Briefkästen an einer terrakottafarbenen Wand, jeder mit eigenem Schloss."
+      en-GB: "Six black letterboxes on a terracotta wall, each with its own lock."
+      tr-TR: "Kiremit renkli bir duvarda altı siyah posta kutusu var. Her kutunun kendi kilidi var."
+  - id: guide-oidc
+    file: guides/guide-oidc.jpg
+    demo: true
+    crop: east
+    page: https://unsplash.com/photos/black-skeleton-keys-C1P4wHhQbjM
+    author: "Silas Köhler"
+    author_page: https://unsplash.com/@silas_crioco
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Bund alter eiserner Schlüssel hängt an einem Ring an einer warmen Holzwand."
+      en-GB: "A bunch of old iron keys hangs from a ring on a warm wooden wall."
+      tr-TR: "Ahşap bir duvarda bir halkaya asılı eski demir anahtarlar var."
+  - id: guide-api-contracts
+    file: guides/guide-api-contracts.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/person-holding-black-and-white-plastic-cup-WE-BiNwgwXc
+    author: "ThisisEngineering"
+    author_page: https://unsplash.com/@thisisengineering
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Ingenieurin prüft eine technische Zeichnung mit der Lupe und markiert sie mit einem roten Stift."
+      en-GB: "An engineer checks a technical drawing through a loupe and marks it with a red pencil."
+      tr-TR: "Bir mühendis teknik bir çizimi büyüteçle inceliyor. Kırmızı kalemle çizime işaret koyuyor."
+  - id: guide-getting-started
+    file: guides/guide-getting-started.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/turned-off-macbook-pro-beside-white-ceramic-mug-filled-with-coffee-aOC7TSLb1o8
+    author: "Lauren Mancke"
+    author_page: https://unsplash.com/@laurenmancke
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein aufgeklappter Laptop, eine Tasse Kaffee, Bleistifte und ein Notizzettel auf einem hellen Holztisch."
+      en-GB: "An open laptop, a cup of coffee, pencils and a sticky note on a pale wooden table."
+      tr-TR: "Açık renkli ahşap masada açık bir dizüstü bilgisayar, bir fincan kahve, kalemler ve bir not kâğıdı var."
+  - id: guide-licences
+    file: guides/guide-licences.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/open-book-with-pages-shaped-like-a-heart-Wt230q30TGk
+    author: "Sixteen Miles Out"
+    author_page: https://unsplash.com/@sixteenmilesout
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein aufgeschlagenes altes Buch vor einem hellen Fenster, die Seiten wie ein Fächer aufgerichtet."
+      en-GB: "An open old book in front of a bright window, its pages fanned upward."
+      tr-TR: "Aydınlık bir pencerenin önünde açık, eski bir kitap duruyor. Sayfaları yelpaze gibi açılmış."
+  - id: guide-roadmap
+    file: guides/guide-roadmap.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/silhouette-of-trees-during-sunset-4MDXq_aqHY4
+    author: "Jan Huber"
+    author_page: https://unsplash.com/@jan_huber
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Wegweiser mit mehreren Schildern zeichnet sich vor einem rosa und orange leuchtenden Abendhimmel ab."
+      en-GB: "A signpost with several arms stands silhouetted against a pink and orange evening sky."
+      tr-TR: "Birkaç kollu bir yol tabelası pembe ve turuncu akşam göğünün önünde duruyor."
+  - id: guide-glossary
+    file: guides/guide-glossary.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/brown-and-black-wooden-cross-4cwf-iW6I1Q
+    author: "Bruno Martins"
+    author_page: https://unsplash.com/@brunus
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Alte hölzerne Drucklettern in vielen Größen und Schriften liegen dicht nebeneinander."
+      en-GB: "Old wooden printing letters in many sizes and typefaces lie packed side by side."
+      tr-TR: "Farklı boyutlarda eski ahşap baskı harfleri yan yana duruyor."
+  - id: head-trust
+    file: scenes/head-trust.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/white-and-red-concrete-building-near-body-of-water-during-sunset-P1-lGEQg23A
+    author: "Angelo Casto"
+    author_page: https://unsplash.com/@jddartphotographer
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein weißer Leuchtturm mit rotem Dach steht im Abendrot am Wasser, Vögel kreisen über ihm."
+      en-GB: "A white lighthouse with a red roof stands by the water at sunset, birds wheeling above it."
+      tr-TR: "Kırmızı çatılı beyaz bir deniz feneri gün batımında suyun kıyısında duruyor. Üstünde kuşlar uçuyor."
+  - id: product-cloud
+    file: products/product-cloud.jpg
+    demo: true
+    crop: east
+    page: https://unsplash.com/photos/woman-in-black-top-using-surface-laptop-glRqyWJgUeY
+    author: "Christina @ wocintechchat.com M"
+    author_page: https://unsplash.com/@wocintechchat
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Technikerin mit Tablet geht in einem Rechenzentrum an Reihen von Serverschränken entlang."
+      en-GB: "A technician with a tablet walks past rows of server cabinets in a data centre."
+      tr-TR: "Elinde tablet olan bir teknisyen veri merkezinde sunucu dolaplarının yanından geçiyor."
+  - id: portrait-johanna-brandt
+    file: people/portrait-johanna-brandt.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/woman-in-black-blazer-wearing-eyeglasses-LfHSHTnrS8E
+    author: "refargotohp"
+    author_page: https://unsplash.com/@refargotohp
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer Frau mit Brille und dunklem Blazer an einem Fenster."
+      en-GB: "Portrait of a woman in glasses and a dark blazer by a window."
+      tr-TR: "Gözlüklü ve koyu ceketli bir kadının portresi."
+  - id: portrait-imogen-ashford
+    file: people/portrait-imogen-ashford.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-woman-wearing-glasses-and-a-suit-by-a-window-S7zGh1ySaaI
+    author: "Michael Guertin"
+    author_page: https://unsplash.com/@imik
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer Frau mit Brille im hellen Anzug, an ein Fenster gelehnt."
+      en-GB: "Portrait of a woman in glasses and a pale suit, leaning against a window."
+      tr-TR: "Açık renk takım giymiş gözlüklü bir kadının portresi."
+  - id: portrait-lena-hartmann
+    file: people/portrait-lena-hartmann.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/man-in-black-suit-jacket-j9fbF44mfsw
+    author: "Ana Itonishvili"
+    author_page: https://unsplash.com/@aniitonishvili
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer Frau in Weste und Blazer, die nachdenklich aus dem Fenster blickt."
+      en-GB: "Portrait of a woman in a waistcoat and blazer looking thoughtfully out of a window."
+      tr-TR: "Yelek ve ceket giymiş bir kadın düşünceli bir şekilde pencereden bakıyor."
+  - id: portrait-selin-aydin
+    file: people/portrait-selin-aydin.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-smiling-woman-poses-in-front-of-a-wall-xSEFkIAopxA
+    author: "Brooke Balentine"
+    author_page: https://unsplash.com/@brookebalentine
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer lächelnden Frau mit dunklen Locken in einer cremefarbenen Bluse."
+      en-GB: "Portrait of a smiling woman with dark curls in a cream blouse."
+      tr-TR: "Krem renkli bluz giymiş, gülümseyen bir kadının portresi."
+  - id: portrait-charlotte-byrne
+    file: people/portrait-charlotte-byrne.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/woman-on-focus-photography-SJvDxw0azqw
+    author: "Christina @ wocintechchat.com M"
+    author_page: https://unsplash.com/@wocintechchat
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer lächelnden Frau mit lockigem Haar in einer gestreiften Jacke."
+      en-GB: "Portrait of a smiling woman with curly hair in a striped jacket."
+      tr-TR: "Çizgili ceket giymiş, gülümseyen bir kadının portresi."
+  - id: portrait-kerem-aksoy
+    file: people/portrait-kerem-aksoy.jpg
+    demo: true
+    crop: attention
+    page: https://unsplash.com/photos/a-man-with-a-beard-and-glasses-posing-for-a-picture-h0_elok-uKI
+    author: "Christian Buehner"
+    author_page: https://unsplash.com/@christianbuehner
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines Mannes mit Bart und runder Brille vor einer blauen Wand."
+      en-GB: "Portrait of a bearded man in round glasses against a blue wall."
+      tr-TR: "Sakallı ve yuvarlak gözlüklü bir adamın portresi."
+  - id: portrait-emre-yildiz
+    file: people/portrait-emre-yildiz.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/smiling-man-in-light-blue-shirt-RtKn1I85Nhw
+    author: "Ernest Flowers"
+    author_page: https://unsplash.com/@ernestflowerss
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines lächelnden Mannes im hellblauen Hemd."
+      en-GB: "Portrait of a smiling man in a light blue shirt."
+      tr-TR: "Açık mavi gömlekli, gülümseyen bir adamın portresi."
+  - id: portrait-oliver-pemberton
+    file: people/portrait-oliver-pemberton.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-man-with-his-arms-crossed-standing-in-front-of-a-desk-bZo_L50z69E
+    author: "Francis Odeyemi"
+    author_page: https://unsplash.com/@cutinamoment
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines lächelnden Mannes im grauen T-Shirt, die Arme verschränkt."
+      en-GB: "Portrait of a smiling man in a grey T-shirt, his arms folded."
+      tr-TR: "Gri tişörtlü, kollarını kavuşturmuş, gülümseyen bir adamın portresi."
+  - id: portrait-jonas-weidner
+    file: people/portrait-jonas-weidner.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/man-in-black-dress-shirt-wearing-black-framed-eyeglasses-7tbQ9i0iBeQ
+    author: "Fábio Lucas"
+    author_page: https://unsplash.com/@fabiooulucas
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines lächelnden Mannes mit Brille im dunklen Hemd."
+      en-GB: "Portrait of a smiling man in glasses and a dark shirt."
+      tr-TR: "Gözlüklü ve koyu gömlekli, gülümseyen bir adamın portresi."

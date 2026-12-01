@@ -5,7 +5,7 @@ import Badge from './Badge.astro';
 import Icon from './Icon.astro';
 import Notice from './Notice.astro';
 import Form from './Form.astro';
-import HeroArt from './HeroArt.astro';
+import Photo from './Photo.astro';
 import ArchDiagram from './ArchDiagram.astro';
 import DependencyDiagram from './DependencyDiagram.astro';
 import CollectionCards from './CollectionCards.astro';
@@ -70,7 +70,11 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                 {s.secondary && <a class="btn btn-secondary" href={ctx.target(s.secondary, where)}>{head.secondary}</a>}
               </div>
             </div>
-            <HeroArt />
+            {record.image && (
+              <div class="hero-media">
+                <Photo ctx={ctx} id={record.image} preset="hero" priority where={where} />
+              </div>
+            )}
           </div>
         </section>
       );
@@ -130,7 +134,11 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                   <figure>
                     <blockquote><p>{text(item.id).quote}</p></blockquote>
                     <figcaption class="person">
-                      <span class="avatar" aria-hidden="true">{initials(item.person)}</span>
+                      {item.photo ? (
+                        <span class="person-photo avatar-photo"><Photo ctx={ctx} id={item.photo} preset="avatar" decorative where={`${where} ${item.id}`} /></span>
+                      ) : (
+                        <span class="avatar" aria-hidden="true">{initials(item.person)}</span>
+                      )}
                       <span><strong>{item.person}</strong><span class="muted">{text(item.id).role}, {item.company}</span></span>
                     </figcaption>
                   </figure>
@@ -142,8 +150,12 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           {s.type === 'team' && (
             <ul class="grid" role="list">
               {s.items.map((item: any) => (
-                <li class="card person-card">
-                  <span class="avatar avatar-lg" aria-hidden="true">{initials(item.name)}</span>
+                <li class={`card person-card${item.photo ? ' card-with-media' : ''}`}>
+                  {item.photo ? (
+                    <span class="person-photo card-media"><Photo ctx={ctx} id={item.photo} preset="square" decorative where={`${where} ${item.id}`} /></span>
+                  ) : (
+                    <span class="avatar avatar-lg" aria-hidden="true">{initials(item.name)}</span>
+                  )}
                   <h3>{item.name}</h3>
                   <p class="role">{text(item.id).title}</p>
                   <p>{text(item.id).text}</p>
@@ -155,7 +167,8 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           {s.type === 'offices' && (
             <ul class="grid" role="list">
               {s.items.map((item: any) => (
-                <li class="card">
+                <li class={`card${item.photo ? ' card-with-media' : ''}`}>
+                  {item.photo && <span class="card-media"><Photo ctx={ctx} id={item.photo} preset="card" where={`${where} ${item.id}`} /></span>}
                   <h3>{text(item.id).title}</h3>
                   <address>{[item.address].flat().map((line: string) => <span class="address-line">{line}</span>)}</address>
                   <p>{text(item.id).text}</p>

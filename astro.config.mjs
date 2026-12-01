@@ -20,6 +20,18 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   integrations: [folderIndex()],
+  // Photographs: AVIF and WebP with a JPEG fallback (src/components/Photo.astro picks the widths).
+  // Qualities are set per format, because the same number means different things in each encoder.
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/sharp',
+      config: {
+        avif: { quality: 50, effort: 4 },
+        webp: { quality: 70 },
+        jpeg: { quality: 70, mozjpeg: true },
+      },
+    },
+  },
   vite: {
     build: {
       // Built asset names never contain "..": see src/lib/asset-names.mjs.

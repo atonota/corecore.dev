@@ -22,10 +22,19 @@ Kök adres ziyaretçiyi Almanca ana sayfaya gönderir. GitHub Pages gerçek bir 
 6. Betik testlerini çalıştırın: `npm run test:scripts`
 7. Örnek içerik listesini üretin: `npm run demo:report`
 8. Yayın kilidini denetleyin: `npm run check:publish`
+9. Fotoğraf kaynak listesini üretin: `npm run images:credits`
 
 ## İçerik
 
 İçeriğin nasıl düzenleneceği `ICERIK.md` dosyasında yazılı.
+
+Sayfa metinleri üç dilde zengin ve edebi bir dille yazıldı. Bu, site sahibinin 1 Aralık 2026 Salı günkü kararıdır. Türkçe sayfa metinleri de bu üsluptadır. Yalın Türkçe kuralı bu sitenin sayfa metinlerine uygulanmaz. Bu kural `ICERIK.md` gibi site sahibine yazılan belgelerde sürer. `npm run audit:tr` komutu Türkçe metni dışarı çıkarır. Bu çıktı artık yalnız yazım ve dil karışması denetimi için kullanılır.
+
+## Fotoğraflar
+
+Sitede ücretsiz fotoğraf sitelerinden indirilen fotoğraflar var. Fotoğraflar `src/assets/images` klasöründedir. Her fotoğrafın kaynağı `src/data/images.yaml` dosyasındadır. Kaynak listesi `GORSEL-KAYNAKLARI.md` dosyasındadır.
+
+Astro her fotoğrafı derlemede AVIF, WebP ve JPEG biçimlerine çevirir. Her biçimden birkaç genişlik üretir. Tarayıcı ekrana uyan dosyayı seçer. Site başka bir sunucudan fotoğraf istemez.
 
 ## Lisans
 

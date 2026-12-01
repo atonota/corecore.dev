@@ -69,7 +69,7 @@ if (collection === 'resources') {
 const contextField = { products: 'product_id', services: 'service_id', solutions: 'solution_id' }[collection as string];
 const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]: record.id }) : null;
 ---
-<PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail}>
+<PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={record.image} where={where}>
   {(record.date || tr.location || tr.industry || record.readiness) && (
     <p class="detail-meta">
       {tr.industry && <span>{tr.industry}</span>}

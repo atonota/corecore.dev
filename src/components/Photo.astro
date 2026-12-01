@@ -1,0 +1,50 @@
+---
+// One photograph from the registry, delivered by astro:assets as AVIF and WebP with a JPEG
+// fallback, several widths, explicit width and height, and a cover crop for its preset.
+// Mobile first: `sizes` describes the 320 px layout first and the wider layouts after it.
+// Only the page's head photo is a priority image; every other photo is lazy and decodes async.
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/images';
+
+interface Props {
+  ctx: any;
+  id: string;
+  preset: 'hero' | 'head' | 'card' | 'square' | 'avatar';
+  /** Decorative photos (card thumbnails, portraits next to a name) get alt="". */
+  decorative?: boolean;
+  priority?: boolean;
+  where: string;
+  class?: string;
+}
+
+// Box ratios and widths follow the layouts in global.css (hero and page head columns, card grid).
+const PRESETS = {
+  hero: { width: 1080, height: 810, widths: [360, 540, 720, 1080], sizes: '(min-width: 60rem) 33rem, calc(100vw - 2rem)' },
+  head: { width: 1080, height: 720, widths: [360, 540, 720, 1080], sizes: '(min-width: 56rem) 28rem, calc(100vw - 2rem)' },
+  card: { width: 800, height: 500, widths: [320, 480, 640, 800], sizes: '(min-width: 48rem) 24rem, calc(100vw - 2rem)' },
+  square: { width: 640, height: 640, widths: [320, 480, 640], sizes: '(min-width: 48rem) 24rem, calc(100vw - 2rem)' },
+  avatar: { width: 168, height: 168, widths: [64, 112, 168], sizes: '3.5rem' },
+} as const;
+
+const { ctx, id, preset, decorative = false, priority = false, where, class: className } = Astro.props;
+const p = photo(id, where);
+const cfg = PRESETS[preset];
+const alt = decorative ? '' : p.alt[ctx.locale] ?? '';
+if (!decorative && !alt) throw new Error(`${where}: image ${id} has no ${ctx.locale} alt text`);
+---
+<Picture
+  src={p.src}
+  alt={alt}
+  width={cfg.width}
+  height={cfg.height}
+  widths={[...cfg.widths]}
+  sizes={cfg.sizes}
+  fit="cover"
+  position={p.crop}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  loading={priority ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={priority ? 'high' : undefined}
+  class={`photo photo-${preset}${className ? ` ${className}` : ''}`}
+/>

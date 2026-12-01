@@ -64,12 +64,15 @@ test('every file really is a JPEG, PNG or WebP image and at most 2400 px on its 
 
 test('every entry names its source page, author, licence, download date and alt text in three languages', () => {
   for (const e of registry) {
-    assert.match(e.page, SOURCES, `${e.id}: source page from Unsplash, Pexels, Pixabay or Openverse`);
-    assert.ok(e.author && e.author_page?.startsWith('https://'), `${e.id}: author and author page`);
-    assert.ok(['Unsplash License', 'Pexels License', 'Pixabay Content License', 'CC0 1.0', 'Public Domain Mark 1.0'].includes(e.licence), `${e.id}: licence ${e.licence}`);
-    assert.match(String(e.downloaded), /^\d{4}-\d{2}-\d{2}$/, `${e.id}: download date`);
     for (const l of ['de-DE', 'en-GB', 'tr-TR']) assert.ok(e.alt?.[l]?.trim(), `${e.id}: alt text ${l}`);
-    assert.equal(e.demo, true, `${e.id}: every downloaded photo is demo content until the owner approves it`);
+    assert.match(String(e.downloaded), /^\d{4}-\d{2}-\d{2}$/, `${e.id}: date`);
+    assert.ok(e.author && e.page && e.licence, `${e.id}: author, page and licence`);
+    // Stock photos (demo content) come only from the allowed free sources, with their licence.
+    if (e.licence !== 'Own photo') {
+      assert.match(e.page, SOURCES, `${e.id}: source page from Unsplash, Pexels, Pixabay or Openverse`);
+      assert.ok(e.author_page?.startsWith('https://'), `${e.id}: author page`);
+      assert.ok(['Unsplash License', 'Pexels License', 'Pixabay Content License', 'CC0 1.0', 'Public Domain Mark 1.0'].includes(e.licence), `${e.id}: licence ${e.licence}`);
+    }
   }
 });
 
@@ -97,11 +100,19 @@ test('portraits next to a name, quote or job title come from Unsplash only', () 
   for (const r of people) assert.match(byId.get(r.id)?.page ?? '', /^https:\/\/unsplash\.com\/photos\//, `${r.path} ${r.where}: ${r.id}`);
 });
 
-test('every photo is a demo item: the report lists it and check:publish counts it', () => {
+test('every photo marked demo is a demo item: the report lists it and check:publish counts it', () => {
+  const demo = registry.filter((e) => e.demo);
   const items = demoItems().filter((i) => i.collection === 'images');
-  assert.equal(items.length, registry.length);
+  assert.equal(items.length, demo.length);
   const lock = publishProblems().filter((p) => p.kind === 'demo');
-  for (const e of registry) assert.ok(lock.some((p) => p.text.includes(e.file)), `check:publish counts ${e.file}`);
+  for (const e of demo) assert.ok(lock.some((p) => p.text.includes(e.file)), `check:publish counts ${e.file}`);
   const raw = parse(readFileSync('src/data/images.yaml', 'utf8'));
   assert.ok(Array.isArray(raw.images));
+});
+
+// Today every photo is a downloaded stock photo, so every one is demo content.
+test('today every downloaded stock photo is still marked demo', () => {
+  for (const e of registry.filter((x) => x.licence !== 'Own photo' && SOURCES.test(x.page))) {
+    if (!e.demo && !e.approved) assert.fail(`${e.id}: a stock photo without demo: true must carry approved: true (the owner's decision)`);
+  }
 });

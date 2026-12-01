@@ -2,6 +2,7 @@
 // Cards for the published records of a collection in the page locale.
 // "news" means resources whose kind is news; "resources" leaves news out.
 import Badge from './Badge.astro';
+import Photo from './Photo.astro';
 import { collectionRecords } from '../lib/site-data.mjs';
 
 interface Props {
@@ -36,7 +37,8 @@ const G = headingLevel === 4 ? 'h3' : 'h3';
           const href = ctx.record(source, r.id);
           return (
             <li>
-              <a class="card" href={href}>
+              <a class={`card${r.image ? ' card-with-media' : ''}`} href={href}>
+                {r.image && <span class="card-media"><Photo ctx={ctx} id={r.image} preset="card" decorative where={`${source}/${r.id}`} /></span>}
                 {source === 'solutions' && <span class="eyebrow">{ctx.t(`collection.kind.${r.kind}`)}</span>}
                 {source === 'customer_stories' && <span class="eyebrow">{r.company}</span>}
                 {source === 'resources' && r.kind !== 'news' && <span class="eyebrow">{ctx.t(`resource.kind.${r.kind}`)}</span>}

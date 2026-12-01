@@ -21,7 +21,9 @@
   --underline-offset: 0.18em;
   --ls-tight: -0.02em;
   --ls-caps: 0.06em;
-  --art-max: 26rem;
+  /* Photographs: placeholder tone until a lazy photo arrives, and the portrait size in quotes. */
+  --photo-bg: var(--c-surface-2);
+  --avatar-photo: 3.5rem;
   --col-min: 17rem;
   --col-min-wide: 22rem;
   --col-min-item: 16rem;
@@ -258,7 +260,7 @@ textarea {
 
 /* Grid and flex children may shrink below their longest word, so a long German word or a
    large text size wraps (or hyphenates) inside its box instead of pushing the page sideways. */
-:where(.section-head, .stack, .grid, .cap-group, .cap-group-head, .cap-items, .pricing, .stats, .split, .hero-grid, .hero-copy, .cta-box, .phase-cards, .phase-level, .legend, .sitemap-grid, .footer-nav, .footer-grid, .footer-brand, .form, .field, .page-head-inner, .not-found, .timeline, .faq, .repo-list, .actions, .notice, .card, .plan, .person, .checks > li, .steps > li, .choice, .link-row, .link-row-title, .steps > li > div /* Chromium sizes a grid item to its unhyphenated longest word, for example "Acknowledgement" */, .detail-meta, .collection-group, .phase-card, .timeline > li, .cap-item, .repo, .stat, .layers > li, .card-head, .cap-group-title, .breadcrumbs li, .lang-option, .nav-group-btn, .btn, .more) > * {
+:where(.section-head, .page-head-grid, .card-media, .stack, .grid, .cap-group, .cap-group-head, .cap-items, .pricing, .stats, .split, .hero-grid, .hero-copy, .cta-box, .phase-cards, .phase-level, .legend, .sitemap-grid, .footer-nav, .footer-grid, .footer-brand, .form, .field, .page-head-inner, .not-found, .timeline, .faq, .repo-list, .actions, .notice, .card, .plan, .person, .checks > li, .steps > li, .choice, .link-row, .link-row-title, .steps > li > div /* Chromium sizes a grid item to its unhyphenated longest word, for example "Acknowledgement" */, .detail-meta, .collection-group, .phase-card, .timeline > li, .cap-item, .repo, .stat, .layers > li, .card-head, .cap-group-title, .breadcrumbs li, .lang-option, .nav-group-btn, .btn, .more) > * {
   min-width: 0;
 }
 
@@ -865,20 +867,32 @@ html.js .site-nav:not([data-open]) {
   max-width: var(--text-max);
 }
 
-.hero-art {
-  width: 100%;
-  max-width: var(--art-max);
-  justify-self: center;
+.hero-media {
+  min-width: 0;
 }
 
 @media (min-width: 60rem) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
 .page-head {
   padding-block: var(--sp-6) var(--sp-5);
+}
+
+.page-head-grid {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+}
+
+/* With a photo the head has two columns on wide screens; the text column keeps its start edge. */
+@media (min-width: 56rem) {
+  .page-head-photo .page-head-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--sp-7);
+  }
 }
 
 .page-head-inner {
@@ -1177,6 +1191,48 @@ a.card:active {
   width: var(--avatar-lg);
   height: var(--avatar-lg);
   font-size: var(--fs-lead);
+}
+
+/* ---------- Photographs ---------- */
+
+/* astro:assets writes width and height on every img; CSS keeps that ratio while the width flows. */
+picture {
+  display: block;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--r-lg);
+  background: var(--photo-bg);
+}
+
+/* A card photo fills the card's top edge; the card's own padding stays for the text below it. */
+.card-with-media {
+  padding-block-start: 0;
+}
+
+.card-media {
+  display: block;
+  margin-inline: calc(-1 * var(--sp-4));
+}
+
+.card-media .photo {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.avatar-photo {
+  display: block;
+  flex: none;
+  width: var(--avatar-photo);
+}
+
+.avatar-photo .photo {
+  border-radius: var(--r-pill);
 }
 
 .person-card .role {
