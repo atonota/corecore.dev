@@ -250,7 +250,7 @@ translations:
         text: Was Teams uns vor der ersten Zeile Code am häufigsten fragen.
       faq-licence:
         title: Unter welcher Lizenz steht {{product}}?
-        text: Der eigene Code von {{product}} steht unter der MIT-Lizenz. Sie dürfen ihn lesen, ändern, in eigene Produkte einbauen und weitergeben. {{app}} steht unter GPL-3.0. Die Open-Source-Komponenten darunter behalten ihre eigenen Lizenzen; die vollständige Liste senden wir auf Anfrage.
+        text: Der eigene Code von {{product}} steht unter der MIT-Lizenz. Sie dürfen ihn lesen, ändern, in eigene Produkte einbauen und weitergeben. {{app}} steht unter GPL-3.0. Die Open-Source-Komponenten darunter behalten ihre eigenen Lizenzen. Die vollständige Liste senden wir auf Anfrage.
       faq-hosting:
         title: Muss ich die Cloud nutzen?
         text: Nein. Sie können {{product}} auf eigenen Servern betreiben. {{product}} Cloud ist ein zusätzliches Angebot für alle, die den Betrieb abgeben möchten.
@@ -430,7 +430,7 @@ translations:
         text: What teams most often ask us before they write the first line of code.
       faq-licence:
         title: Which licence does {{product}} use?
-        text: The code of {{product}} itself is released under the MIT licence. You may read it, change it, build it into your own products and pass it on. {{app}} is GPL-3.0. The open-source components underneath keep their own licences; we send the full list on request.
+        text: The code of {{product}} itself is released under the MIT licence. You may read it, change it, build it into your own products and pass it on. {{app}} is GPL-3.0. The open-source components underneath keep their own licences. We send the full list on request.
       faq-hosting:
         title: Do we have to use the cloud?
         text: No. You can run {{product}} on servers of your own. {{product}} Cloud is an optional service for anyone who would rather hand over operations.
