@@ -184,6 +184,7 @@ for (const [width, height] of [[390, 664], [320, 568]] as const) {
     await page.setViewportSize({ width, height });
     await open(page, 'tr');
     const banner = page.locator('#consent-banner');
+    await expect(banner).toHaveAttribute('data-shown', '');
     await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
     const box = (await banner.boundingBox())!;
     expect(box.height / height).toBeGreaterThanOrEqual(0.3 - 0.005);
@@ -197,6 +198,8 @@ for (const [width, height] of [[390, 664], [320, 568]] as const) {
 
 test('@touch iPhone: every banner button is inside the view and can be pressed', async ({ page }) => {
   await open(page, 'tr');
+  // The slide-in starts two frames after load; wait for it to start before waiting for it to end.
+  await expect(page.locator('#consent-banner')).toHaveAttribute('data-shown', '');
   await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
   for (const b of await fullyClickable(page)) expect(b, b.name).toEqual({ name: b.name, inside: true, hit: true });
   await page.locator('[data-consent-more]').tap();
