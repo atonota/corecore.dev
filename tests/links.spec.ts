@@ -84,11 +84,6 @@ async function externalLinks(page: Page) {
   return [...urls].sort();
 }
 
-    if (res.status() !== 200) failed.push(`${res.status()} ${url}`);
-  }
-  expect(failed).toEqual([]);
-});
-
 // GitHub pages for empty repositories and the customer site before it is published may answer 404.
 // This check records the answers for the report and does not fail.
 test('other external links are recorded @external', async ({ page, request }, testInfo) => {
