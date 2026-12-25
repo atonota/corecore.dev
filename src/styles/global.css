@@ -1694,7 +1694,10 @@ pre {
 /* A list item that is only a link (for example "read more" link lists in guides) is a standalone
    control: it gets the full hit size. Links inside running text keep the line height. */
 .prose li > a:only-child {
-  display: inline-flex;
+  /* A grid whose text column may shrink to zero, so a long word can still break inside it
+     (a flex item could not shrink below its longest word, see the no-hyphenation rules above). */
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
   align-items: center;
   min-height: var(--hit);
 }

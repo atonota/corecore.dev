@@ -50,7 +50,9 @@ test('no German word of ten letters or fewer is hyphenated at 320 px', async ({ 
 // overflow-wrap while hyphens is auto, so long German words pushed pages sideways at 200 % text.
 // Simulated here by giving the page a language without a dictionary: the head script must notice
 // that hyphenation does not work and switch to the last-resort word break (never break-all).
-for (const path of ['de/unternehmen', 'de/trust-center', 'de/kontakt', 'de/rechtliches/datenschutz', 'de/rechtliches/auftragsverarbeitungsvertrag', 'de/sitemap', 'de/unternehmen/hinweisgebersystem']) {
+// Link-only list items (a standalone control with the full hit size) must still let a long word break:
+// de/produkte/sdk and the news item about the project owner have such link lists (CI Linux WebKit, 25 December 2026).
+for (const path of ['de/unternehmen', 'de/trust-center', 'de/kontakt', 'de/rechtliches/datenschutz', 'de/rechtliches/auftragsverarbeitungsvertrag', 'de/sitemap', 'de/unternehmen/hinweisgebersystem', 'de/produkte/sdk', 'de/neuigkeiten/ueber-atonota', 'de/plattform/mandantenfaehigkeit']) {
   test(`without a hyphenation dictionary /${path} still fits 320 px at 200 % text`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await open(page, path);
