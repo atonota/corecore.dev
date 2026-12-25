@@ -10,7 +10,7 @@ translations:
   de-DE:
     status: published
     slug: wiederverkaeufer-modul
-    title: "Modul für Wiederverkäufer: Kundenliste, Status und Kundenanträge"
+    title: "Neues Modul: Partner sehen ihre Kunden und deren Status"
     summary: "Ein Wiederverkäufer sieht seine Kundenfirmen und deren Site-Status, aber nie ihre Geschäftsdaten. Neue Kunden gibt ein Plattformbetreiber frei."
     body: |
       Am Mittwoch, 23. Dezember 2026, wurden die Pull Requests für die Kundenliste der Wiederverkäufer in den Hauptzweig von {{product}} zusammengeführt. Ein Wiederverkäufer ist eine Firma, die mehrere Kundenfirmen betreut.

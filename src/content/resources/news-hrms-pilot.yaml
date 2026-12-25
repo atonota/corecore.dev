@@ -10,7 +10,7 @@ translations:
   de-DE:
     status: published
     slug: erste-anwendung-urlaubsantraege
-    title: "Erste Geschäftsanwendung: Urlaubsanträge mit Freigabe durch Menschen"
+    title: "Erste App: Urlaub beantragen, ein Mensch gibt frei"
     summary: "Die erste Geschäftsanwendung auf {{product}} bearbeitet Urlaubsanträge für Firmen in der Türkei. Eine KI darf eine Freigabe nur vorschlagen."
     body: |
       Die erste Geschäftsanwendung auf {{product}} ist eine HR-Anwendung für Firmen in der Türkei. Sie beginnt mit einer Aufgabe: Urlaubsanträgen. Am Dienstag, 8. Dezember 2026, wurden ihre türkische Übersetzungsdatei und ihre Veröffentlichungsschritte in den Hauptzweig zusammengeführt.
