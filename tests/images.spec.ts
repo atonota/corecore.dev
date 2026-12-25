@@ -74,18 +74,16 @@ test('no built image file is larger than 250 KB', () => {
   expect(big).toEqual([]);
 });
 
-// People shown next to a name, quote or job title are photos (Unsplash portraits, see images.test.mjs).
-test('team cards and quotes show portraits; the decorative ones are hidden from screen readers', async ({ page }) => {
-  for (const path of ['de/unternehmen', 'en-gb/customer-stories/brightwell-analytics', 'tr']) {
+// No stock portrait stands next to a name (owner's order, 25 December 2026: no invented people).
+test('no invented people: team, use cases and home show no portrait next to a name', async ({ page }) => {
+  for (const path of ['de/unternehmen', 'en-gb/use-cases/own-identity-provider', 'tr']) {
     await open(page, path);
-    const portraits = page.locator('main .person-photo img');
-    expect(await portraits.count(), path).toBeGreaterThan(0);
-    for (const alt of await portraits.evaluateAll((els) => els.map((e) => e.getAttribute('alt')))) expect(alt, path).toBe('');
+    await expect(page.locator('main .person-photo img'), path).toHaveCount(0);
   }
 });
 
 // The head photo keeps its space before it loads (no layout shift) and fits the column at 320 px.
-const SAMPLE = ['de', 'de/produkte/sdk', 'en-gb/company', 'tr/haberler', 'de/kundengeschichten/nordlicht-logistik'];
+const SAMPLE = ['de', 'de/produkte/sdk', 'en-gb/company', 'tr/haberler', 'de/anwendungsbeispiele/urlaubsantraege-mit-freigabe'];
 for (const width of [320, 1366]) {
   test(`head photos at ${width}: sized boxes, inside the page, meaningful alt text`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

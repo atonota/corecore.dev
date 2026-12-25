@@ -1691,6 +1691,14 @@ pre {
   line-height: var(--lh-body);
 }
 
+/* A list item that is only a link (for example "read more" link lists in guides) is a standalone
+   control: it gets the full hit size. Links inside running text keep the line height. */
+.prose li > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+}
+
 /* ---------- Tables ---------- */
 
 .table-wrap {
@@ -1723,6 +1731,159 @@ thead th {
 
 tbody tr:last-child > * {
   border-block-end: 0;
+}
+
+/* ---------- Tables on phones: rows become a list, a press opens the bottom sheet ----------
+   TableSheet.astro sets data-table-list below 48rem. The table keeps its semantics; only the head
+   cell of each row stays visible and turns into a button. The other cells live in the sheet. */
+
+.table-hint {
+  margin-block-end: var(--sp-3);
+}
+
+.table-wrap[data-table-list] {
+  overflow: visible;
+  background: none;
+}
+
+.table-wrap[data-table-list] table {
+  /* Fixed layout: the list is exactly as wide as its column, even at 200 % text size. */
+  table-layout: fixed;
+  width: 100%;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0 var(--sp-2);
+}
+
+.table-wrap[data-table-list] thead,
+.table-wrap[data-table-list] tbody td {
+  display: none;
+}
+
+.table-wrap[data-table-list] tbody th {
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  box-shadow: var(--sh-1);
+}
+
+.table-wrap[data-table-list] tbody th:has(.row-open-compact) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.row-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: var(--hit);
+  padding: var(--sp-3) var(--sp-4);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: var(--fw-strong);
+  text-align: start;
+  cursor: pointer;
+}
+
+.row-open-label {
+  min-width: 0;
+  /* Only a word longer than the whole row may break (for example a cookie name at 200 % text). */
+  overflow-wrap: break-word;
+}
+
+.row-open .icon {
+  flex: none;
+  color: var(--c-accent);
+}
+
+.row-open-compact {
+  width: auto;
+  padding-inline: var(--sp-3);
+  background: var(--c-surface-2);
+}
+
+.row-open:hover {
+  background: var(--c-surface-2);
+}
+
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  height: var(--sheet-h);
+  height: var(--sheet-h-dynamic);
+  max-height: var(--sheet-h-dynamic);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-start-start-radius: var(--r-lg);
+  border-start-end-radius: var(--r-lg);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  box-shadow: var(--sh-2);
+  overflow: hidden;
+}
+
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet::backdrop {
+  background: var(--scrim-color);
+  -webkit-backdrop-filter: blur(var(--scrim-blur));
+  backdrop-filter: blur(var(--scrim-blur));
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--gutter) var(--sp-3);
+  border-block-end: var(--line-w) solid var(--c-line);
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+
+.sheet-close {
+  flex: none;
+}
+
+.sheet-body {
+  margin: 0;
+  padding: var(--sp-4) var(--gutter) calc(var(--sp-6) + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet-body dt {
+  color: var(--c-ink-2);
+  font-weight: var(--fw-strong);
+}
+
+.sheet-body dd {
+  margin: var(--sp-1) 0 var(--sp-4);
+}
+
+.sheet-body .sheet-value-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
 }
 
 /* ---------- Diagrams ---------- */

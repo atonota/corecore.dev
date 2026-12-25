@@ -7,258 +7,248 @@ sections:
   - { id: form, type: form, form: support, band: true }
   - id: levels
     type: compare
-    demo: true
-    highlight: level-standard
-    columns: [ level-community, level-standard, level-premium ]
+    columns: [ ch-issues, ch-advisory, ch-forms ]
     rows:
-      - { id: l-channel, values: [ { text: l-github }, { text: l-form }, { text: l-form-phone } ] }
-      - { id: l-hours, values: [ { text: l-best-effort }, { text: l-office }, { text: l-always } ] }
-      - { id: l-response, values: [ { text: l-none }, { text: l-one-day }, { text: l-one-hour } ] }
-      - { id: l-public, values: [ yes, no, no ] }
-      - { id: l-languages, values: [ partial, yes, yes ] }
-      - { id: l-named, values: [ no, no, yes ] }
-      - { id: l-review, values: [ no, partial, yes ] }
+      - { id: l-for, values: [ { text: l-for-issues }, { text: l-for-advisory }, { text: l-for-forms } ] }
+      - { id: l-visible, values: [ { text: l-visible-all }, { text: l-visible-maintainers }, { text: l-visible-team } ] }
+      - { id: l-account, values: [ { text: l-yes }, { text: l-yes }, { text: l-no } ] }
+      - { id: l-works, values: [ { text: l-yes }, { text: l-yes }, { text: l-not-yet } ] }
+      - { id: l-sla, values: [ { text: l-none }, { text: l-none }, { text: l-none } ] }
   - { id: signin, type: prose, band: true }
   - id: faq
     type: faq
-    demo: true
     items:
       - { id: faq-live }
       - { id: faq-signin }
       - { id: faq-security }
+      - { id: faq-sla }
       - { id: faq-language }
 translations:
   de-DE:
     status: published
-    title: Support
-    summary: "Eine Frage, ein Fehler, ein Stolperstein im Arbeitsbereich: Für jedes Anliegen gibt es den passenden Weg. Hier finden Sie ihn, ob über GitHub Issues oder über das Support-Formular."
+    title: "Support"
+    summary: "Fragen und Fehler gehören in öffentliche Issues, Sicherheitslücken in die vertrauliche Meldung. Hier sehen Sie alle Wege und was jeder leistet."
     texts:
       issues:
-        title: Issues auf GitHub
-        text: "Issues sind öffentliche Einträge, in denen Fragen und Fehler zu einem Repository gesammelt werden. Wählen Sie das Repository, das zu Ihrer Frage passt. So kommt sie ohne Umweg dort an, wo der Code entsteht."
+        title: "Issues auf GitHub"
+        text: "Issues sind öffentliche Einträge, in denen Fragen und Fehler zu einem Repository gesammelt werden. Wählen Sie das Repository, das zu Ihrer Frage passt. So kommt sie dort an, wo der Code entsteht."
       form:
-        title: Support-Anfrage
-        text: "Für alle Fragen rund um Ihren Arbeitsbereich. Bitte senden Sie niemals Passwörter oder Zugangsdaten mit."
+        title: "Support-Anfrage"
+        text: "Für Fragen, die nicht öffentlich sein sollen. Solange kein Empfänger eingerichtet ist, verschickt das Formular nichts. Senden Sie bitte niemals Passwörter oder Zugangsdaten mit."
       levels:
-        title: Support-Stufen
-        text: "Welche Hilfe Sie mit welchem Tarif erhalten, im direkten Vergleich. Die Community-Stufe steht allen offen, auch ohne Vertrag."
-        caption: "Leistungen der Support-Stufen Community, Standard und Premium"
-      level-community:
-        title: "Community"
-        text: "Öffentliche Issues auf GitHub. Antworten kommen vom Team und aus der Community und bleiben für alle sichtbar, die später dieselbe Frage haben."
-      level-standard:
-        title: "Standard"
-        text: "Support über das Formular, montags bis freitags von 9 bis 17 Uhr. Eine Antwort erhalten Sie innerhalb eines Werktags."
-      level-premium:
-        title: "Premium"
-        text: "Bei kritischen Störungen rund um die Uhr erreichbar. Dazu eine feste Ansprechperson für Ihr Team."
+        title: "Support-Wege im Vergleich"
+        text: "Es gibt keine Vereinbarung über garantierte Antwortzeiten (SLA). Heute antwortet niemand nach einer festen Frist."
+        caption: "Vergleich der Support-Wege: öffentliche Issues, vertrauliche Sicherheitsmeldung und Formulare dieser Website"
+      ch-issues:
+        title: "Öffentliche Issues"
+      ch-advisory:
+        title: "Vertrauliche Sicherheitsmeldung"
+      ch-forms:
+        title: "Formulare dieser Website"
+      l-for:
+        title: "Geeignet für"
+      l-for-issues:
+        title: "Fehler und öffentliche Fragen"
+      l-for-advisory:
+        title: "Sicherheitslücken"
+      l-for-forms:
+        title: "Alles andere, etwa Vertrieb oder Partnerschaft"
+      l-visible:
+        title: "Wer den Inhalt sieht"
+      l-visible-all:
+        title: "Alle"
+      l-visible-maintainers:
+        title: "Nur Sie und die Verantwortlichen des Repositorys"
+      l-visible-team:
+        title: "Nur unser Team"
+      l-account:
+        title: "GitHub-Konto nötig"
+      l-yes:
+        title: "Ja"
+      l-no:
+        title: "Nein"
+      l-works:
+        title: "Heute nutzbar"
+      l-not-yet:
+        title: "Noch nicht, kein Empfänger eingerichtet"
+      l-sla:
+        title: "Garantierte Antwortzeit"
+      l-none:
+        title: "Keine"
       signin:
-        title: So melden sich Nutzerinnen und Nutzer an
+        title: "So melden sich Nutzerinnen und Nutzer an"
         md: |
-          Jeder Mandant hat einen eigenen Arbeitsbereich unter einer eigenen Adresse. Angemeldet wird immer dort und nirgendwo sonst.
+          Jedes Unternehmen hat einen eigenen Arbeitsbereich unter einer eigenen Adresse. Angemeldet wird immer dort und nirgendwo sonst.
 
-          Standard für die Anmeldung ist {{idp}}, das Produkt des Projekts für Identitäts- und Zugriffsverwaltung. Diese Website hat kein Anmeldeformular und fragt nie nach einem Passwort.
+          Standard für die Anmeldung ist {{idp}}, das Identitätsprodukt des Projekts. Diese Website hat kein Anmeldeformular und fragt nie nach einem Passwort.
 
-          Fragt eine Seite trotzdem nach Ihrem Passwort? Dann halten Sie kurz inne und prüfen Sie die Adresszeile Ihres Browsers.
+          Fragt eine Seite trotzdem nach Ihrem Passwort, halten Sie inne und prüfen Sie die Adresszeile.
       faq:
-        title: Häufige Fragen
+        title: "Häufige Fragen"
       faq-live:
-        title: "Ist {{product}} schon live?"
-        text: "Noch nicht. {{product}} ist in Entwicklung, und Arbeitsbereiche für Kunden gibt es noch nicht."
+        title: "Ist {{product}} schon in Betrieb?"
+        text: "Nein. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher."
       faq-signin:
         title: "Wo melde ich mich an?"
         text: "Immer unter der Adresse Ihres Arbeitsbereichs. Diese Website ist kein Anmeldeportal."
       faq-security:
         title: "Wie melde ich eine Sicherheitslücke?"
-        text: "Bitte nicht in einem öffentlichen Issue. Nutzen Sie den vertraulichen Meldeweg im Trust Center."
+        text: "Bitte nicht über ein öffentliches Issue. Nutzen Sie den vertraulichen Meldeweg im Trust Center."
+      faq-sla:
+        title: "Gibt es garantierte Antwortzeiten?"
+        text: "Nein. Es gibt keine Support-Stufen und keine SLA. Wir antworten so bald wie möglich."
       faq-language:
-        title: "In welchen Sprachen gibt es Support?"
-        text: "Auf Deutsch, Englisch und Türkisch."
-      l-channel:
-        title: "Kanal"
-      l-github:
-        title: "GitHub Issues"
-      l-form:
-        title: "Support-Formular"
-      l-form-phone:
-        title: "Formular und Telefon"
-      l-hours:
-        title: "Erreichbarkeit"
-      l-best-effort:
-        title: "Nach Kräften"
-      l-office:
-        title: "Mo bis Fr, 9 bis 17 Uhr"
-      l-always:
-        title: "Rund um die Uhr bei kritischen Störungen"
-      l-response:
-        title: "Erste Antwort"
-      l-none:
-        title: "Ohne Zusage"
-      l-one-day:
-        title: "Innerhalb eines Werktags"
-      l-one-hour:
-        title: "Innerhalb einer Stunde"
-      l-public:
-        title: "Antworten öffentlich sichtbar"
-      l-languages:
-        title: "Deutsch, Englisch und Türkisch"
-      l-named:
-        title: "Feste Ansprechperson"
-      l-review:
-        title: "Regelmäßiger Rückblick auf Ihre Anfragen"
+        title: "In welchen Sprachen ist das Produkt verfügbar?"
+        text: "Die Oberfläche des Produkts spricht Englisch und Türkisch. Diese Website gibt es auf Deutsch, Englisch und Türkisch."
   en-GB:
     status: published
-    title: Support
-    summary: "A question, a bug, a snag in your workspace: every request has its proper route. Here you will find it, whether through GitHub issues or the support form."
+    title: "Support"
+    summary: "Questions and bugs go to public issues, vulnerabilities to the private report. Here you see every route and what each of them offers."
     texts:
       issues:
-        title: Issues on GitHub
-        text: "Issues are public entries that gather the questions and bugs of a repository. Choose the repository that fits your question, and it will arrive straight where the code is written."
+        title: "Issues on GitHub"
+        text: "Issues are public entries that gather the questions and bugs of a repository. Choose the repository that fits your question, and it will arrive where the code is written."
       form:
-        title: Support request
-        text: "For any question about your workspace. Please never include passwords or access details."
+        title: "Support request"
+        text: "For questions that should not be public. As long as no recipient is set up, the form sends nothing. Please never include passwords or access details."
       levels:
-        title: Support levels
-        text: "The help each plan includes, side by side. The community level is open to everyone, with or without a contract."
-        caption: "Benefits of the Community, Standard and Premium support levels"
-      level-community:
-        title: "Community"
-        text: "Public issues on GitHub. Answers come from the team and the community and stay visible to everyone who has the same question later."
-      level-standard:
-        title: "Standard"
-        text: "Support through the form, Monday to Friday, 9:00 to 17:00. You receive a reply within one working day."
-      level-premium:
-        title: "Premium"
-        text: "Available around the clock for critical incidents. Plus a named contact for your team."
+        title: "Support routes compared"
+        text: "There is no service level agreement (SLA) with guaranteed response times. Today nobody replies within a fixed time."
+        caption: "Comparison of support routes: public issues, private security report and the forms on this website"
+      ch-issues:
+        title: "Public issues"
+      ch-advisory:
+        title: "Private security report"
+      ch-forms:
+        title: "Forms on this website"
+      l-for:
+        title: "Suited for"
+      l-for-issues:
+        title: "Bugs and public questions"
+      l-for-advisory:
+        title: "Security vulnerabilities"
+      l-for-forms:
+        title: "Everything else, such as sales or partnership"
+      l-visible:
+        title: "Who sees the content"
+      l-visible-all:
+        title: "Everyone"
+      l-visible-maintainers:
+        title: "Only you and the repository maintainers"
+      l-visible-team:
+        title: "Only our team"
+      l-account:
+        title: "GitHub account needed"
+      l-yes:
+        title: "Yes"
+      l-no:
+        title: "No"
+      l-works:
+        title: "Usable today"
+      l-not-yet:
+        title: "Not yet, no recipient is set up"
+      l-sla:
+        title: "Guaranteed response time"
+      l-none:
+        title: "None"
       signin:
-        title: How users sign in
+        title: "How users sign in"
         md: |
-          Each tenant has its own workspace at its own address. People always sign in there and nowhere else.
+          Each company has its own workspace at its own address. People always sign in there and nowhere else.
 
-          The default sign-in is {{idp}}, the project's identity and access management product. This website has no sign-in form and never asks for a password.
+          The default sign-in is {{idp}}, the project's identity product. This website has no sign-in form and never asks for a password.
 
           If a page asks for your password anyway, pause and check the address bar.
       faq:
-        title: Frequently asked questions
+        title: "Frequently asked questions"
       faq-live:
-        title: "Is {{product}} live yet?"
-        text: "Not yet. {{product}} is in development, and customer workspaces do not exist yet."
+        title: "Is {{product}} in operation yet?"
+        text: "No. The code is merged and tested. The environments are not installed yet. Our DevOps lead does the installation."
       faq-signin:
         title: "Where do I sign in?"
         text: "Always at the address of your workspace. This website is not a sign-in portal."
       faq-security:
         title: "How do I report a vulnerability?"
-        text: "Please do not use a public issue for this. Use the confidential reporting channel in the trust centre."
+        text: "Please do not use a public issue for this. Use the confidential reporting route in the trust centre."
+      faq-sla:
+        title: "Are there guaranteed response times?"
+        text: "No. There are no support levels and no SLA. We reply as soon as we can."
       faq-language:
-        title: "In which languages is support available?"
-        text: "In German, English and Turkish."
-      l-channel:
-        title: "Channel"
-      l-github:
-        title: "GitHub issues"
-      l-form:
-        title: "Support form"
-      l-form-phone:
-        title: "Form and telephone"
-      l-hours:
-        title: "Availability"
-      l-best-effort:
-        title: "Best effort"
-      l-office:
-        title: "Mon to Fri, 9:00 to 17:00"
-      l-always:
-        title: "Around the clock for critical incidents"
-      l-response:
-        title: "First reply"
-      l-none:
-        title: "No commitment"
-      l-one-day:
-        title: "Within one working day"
-      l-one-hour:
-        title: "Within one hour"
-      l-public:
-        title: "Answers publicly visible"
-      l-languages:
-        title: "German, English and Turkish"
-      l-named:
-        title: "A named contact"
-      l-review:
-        title: "Regular review of your requests"
+        title: "In which languages is the product available?"
+        text: "The product interface speaks English and Turkish. This website is available in German, English and Turkish."
   tr-TR:
     status: published
-    title: Destek
-    summary: "Bir soru, bir hata ya da çalışma alanınızda takıldığınız bir nokta. Her birinin kendine uygun bir yolu var. O yolu burada bulursunuz: GitHub Issues üzerinden ya da destek formuyla."
+    title: "Destek"
+    summary: "Sorular ve hatalar herkese açık kayıtlara yazılır. Güvenlik açıkları gizli bildirimle gelir. Bu sayfa bütün yolları ve sundukları desteği gösterir."
     texts:
       issues:
-        title: GitHub kayıtları
-        text: "Issues, bir depoya ait soruların ve hataların herkese açık olarak toplandığı kayıtlardır. Sorunuza uyan depoyu seçin. Böylece sorunuz dolambaçsız, kodun yazıldığı yere ulaşır."
+        title: "GitHub kayıtları"
+        text: "Kayıt (issue), bir koda ait soruların ve hataların herkese açık notudur. Sorunuza uyan depoyu seçin. Depo, kodun saklandığı yerdir. Böylece sorunuz kodun yazıldığı yere ulaşır."
       form:
-        title: Destek talebi
-        text: "Çalışma alanınızla ilgili bütün sorular için. Lütfen hiçbir zaman parola veya erişim bilgisi göndermeyin."
+        title: "Destek isteği"
+        text: "Bu form herkese açık olmaması gereken sorular içindir. Formun alıcısı kurulmadıysa form hiçbir şey göndermez. Forma hiçbir zaman parola ya da erişim bilgisi yazmayın."
       levels:
-        title: Destek düzeyleri
-        text: "Hangi planla hangi desteği aldığınızı yan yana görürsünüz. Topluluk düzeyi, sözleşmesi olsun olmasın herkese açıktır."
-        caption: "Topluluk, Standart ve Premium destek düzeylerinin sundukları"
-      level-community:
-        title: "Topluluk"
-        text: "GitHub'da herkese açık kayıtlar. Yanıtlar ekipten ve topluluktan gelir. Aynı soruyu sonradan soracak herkes de bu yanıtları görür."
-      level-standard:
-        title: "Standart"
-        text: "Pazartesiden cumaya, 09.00 ile 17.00 arasında form üzerinden destek. Yanıtınızı bir iş günü içinde alırsınız."
-      level-premium:
-        title: "Premium"
-        text: "Kritik arızalarda günün her saatinde ulaşabileceğiniz destek. Buna ek olarak ekibinize atanmış, sabit bir irtibat kişisi."
+        title: "Destek yolları yan yana"
+        text: "SLA, cevap süresini garanti eden sözleşmedir. Bugün bir SLA yoktur. Bu yüzden kimse belli bir süre içinde cevap vermeyi garanti etmez."
+        caption: "Destek yollarının karşılaştırması: herkese açık kayıtlar, gizli güvenlik bildirimi ve bu sitedeki formlar"
+      ch-issues:
+        title: "Herkese açık kayıtlar"
+      ch-advisory:
+        title: "Gizli güvenlik bildirimi"
+      ch-forms:
+        title: "Bu sitedeki formlar"
+      l-for:
+        title: "Ne için uygun?"
+      l-for-issues:
+        title: "Hatalar ve herkese açık sorular"
+      l-for-advisory:
+        title: "Güvenlik açıkları"
+      l-for-forms:
+        title: "Satış ya da iş ortaklığı gibi diğer konular"
+      l-visible:
+        title: "İçeriği kim görür?"
+      l-visible-all:
+        title: "Herkes"
+      l-visible-maintainers:
+        title: "Yalnız siz ve deponun sorumluları"
+      l-visible-team:
+        title: "Yalnız ekibimiz"
+      l-account:
+        title: "GitHub hesabı gerekir mi?"
+      l-yes:
+        title: "Evet"
+      l-no:
+        title: "Hayır"
+      l-works:
+        title: "Bugün kullanılabilir mi?"
+      l-not-yet:
+        title: "Henüz hayır. Alıcı kurulmadı."
+      l-sla:
+        title: "Garantili cevap süresi"
+      l-none:
+        title: "Yok"
       signin:
-        title: Kullanıcılar nasıl giriş yapar?
+        title: "Kullanıcılar nasıl giriş yapar?"
         md: |
-          Her kiracının kendi adresinde kendi çalışma alanı vardır. Giriş yalnız orada yapılır.
+          Her şirketin kendi adresinde kendi çalışma alanı vardır. Giriş yalnız orada yapılır.
 
-          Varsayılan giriş yöntemi {{idp}} hizmetidir. {{idp}}, projenin kimlik ve erişim yönetimi ürünüdür. Bu sitede giriş formu yoktur ve bu site sizden hiçbir zaman parola istemez.
+          Varsayılan giriş yöntemi {{idp}} ürünüdür. {{idp}}, projenin kimlik ürünüdür. Bu sitede giriş formu yoktur. Bu site sizden hiçbir zaman parola istemez.
 
-          Buna rağmen bir sayfa parolanızı mı soruyor? O zaman bir an durun ve adres çubuğundaki adrese bakın.
+          Bir sayfa yine de parolanızı sorarsa durun. Önce tarayıcının adres satırını denetleyin.
       faq:
-        title: Sık sorulan sorular
+        title: "Sık sorulan sorular"
       faq-live:
-        title: "{{product}} canlı mı?"
-        text: "Henüz canlı değil. {{product}} geliştiriliyor ve müşteriler için çalışma alanları henüz yok."
+        title: "{{product}} çalışıyor mu?"
+        text: "Hayır. Kod ana dalda ve testlerden geçiyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak. DevOps sorumlusu sunucuları kuran ve işleten kişidir."
       faq-signin:
         title: "Nereden giriş yaparım?"
-        text: "Her zaman kendi çalışma alanınızın adresinden. Bu site bir giriş sayfası değildir."
+        text: "Her zaman kendi çalışma alanınızın adresinden giriş yaparsınız. Bu site bir giriş sayfası değildir."
       faq-security:
-        title: "Güvenlik açığını nasıl bildiririm?"
-        text: "Lütfen herkese açık bir kayıt açmayın. Bunun yerine güven merkezindeki gizli bildirim yolunu kullanın."
+        title: "Bir güvenlik açığını nasıl bildiririm?"
+        text: "Bunun için herkese açık bir kayıt açmayın. Güven merkezindeki gizli bildirim yolunu kullanın."
+      faq-sla:
+        title: "Garantili bir cevap süresi var mı?"
+        text: "Hayır. Destek düzeyi ve SLA yoktur. Size olabildiğince çabuk cevap veririz."
       faq-language:
-        title: "Destek hangi dillerde verilir?"
-        text: "Almanca, İngilizce ve Türkçe."
-      l-channel:
-        title: "Kanal"
-      l-github:
-        title: "GitHub kayıtları"
-      l-form:
-        title: "Destek formu"
-      l-form-phone:
-        title: "Form ve telefon"
-      l-hours:
-        title: "Ulaşılabilirlik"
-      l-best-effort:
-        title: "Elimizden geldiğince"
-      l-office:
-        title: "Pazartesiden cumaya, 09.00 ile 17.00 arası"
-      l-always:
-        title: "Kritik arızalarda günün her saati"
-      l-response:
-        title: "İlk yanıt"
-      l-none:
-        title: "Süre taahhüdü yok"
-      l-one-day:
-        title: "Bir iş günü içinde"
-      l-one-hour:
-        title: "Bir saat içinde"
-      l-public:
-        title: "Yanıtlar herkese açık"
-      l-languages:
-        title: "Almanca, İngilizce ve Türkçe"
-      l-named:
-        title: "Size ayrılmış bir irtibat kişisi"
-      l-review:
-        title: "Taleplerinizin düzenli olarak değerlendirilmesi"
+        title: "Ürün hangi dillerde kullanılır?"
+        text: "Ürünün arayüzü İngilizce ve Türkçedir. Bu site Almanca, İngilizce ve Türkçe yayımlanır."

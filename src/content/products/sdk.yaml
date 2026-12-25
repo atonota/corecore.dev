@@ -8,311 +8,405 @@ capabilities:
   - id: tenants
     readiness: progress
     items:
-      - { id: site-per-tenant, readiness: progress }
-      - { id: plans-trial, readiness: planned }
-      - { id: billing, readiness: planned }
+      - { id: site-per-tenant, readiness: ready }
+      - { id: custom-domain, readiness: ready }
+      - { id: reseller, readiness: ready }
+      - { id: plans-trial, readiness: progress }
+      - { id: billing, readiness: progress }
   - id: identity
-    readiness: progress
+    readiness: ready
     items:
-      - { id: idp-sign-in, readiness: progress }
+      - { id: idp-sign-in, readiness: ready }
       - { id: sso, readiness: ready }
       - { id: persistent-id, readiness: ready }
+      - { id: step-up, readiness: ready }
       - { id: record-field-permissions, readiness: ready }
   - id: ai
-    readiness: progress
+    readiness: ready
     items:
       - { id: preview-approve, readiness: ready }
       - { id: ai-provider, readiness: ready }
-      - { id: ai-log, readiness: progress }
+      - { id: ai-log, readiness: ready }
   - id: kvkk
     readiness: progress
     items:
-      - { id: retention-requests, readiness: progress }
-      - { id: tenant-exit, readiness: progress }
-      - { id: consent-centre, readiness: planned }
+      - { id: retention-requests, readiness: ready }
+      - { id: anonymisation, readiness: ready }
+      - { id: tenant-exit, readiness: ready }
+      - { id: terms-record, readiness: progress }
   - id: apps
     readiness: progress
     items:
+      - { id: app-modules, readiness: ready }
+      - { id: api-contracts, readiness: ready }
+      - { id: webhooks, readiness: ready }
+      - { id: mobile-sync, readiness: ready }
       - { id: hrms-tr, readiness: progress }
-      - { id: crm-webshop, readiness: planned }
-      - { id: operator-panel, readiness: planned }
+      - { id: operator-panel, readiness: progress }
 translations:
   de-DE:
     status: published
     slug: sdk
     title: "{{product}} SDK"
-    summary: Das Fundament für mandantenfähige SaaS-Anwendungen auf einem bewährten Anwendungs-Framework. Anmeldung, Berechtigungen, Mandanten und KI mit Freigabe gehören von Anfang an dazu.
+    summary: "Ein Python-SDK für mandantenfähige Geschäftssoftware. Mandanten, Anmeldung, Berechtigungen und KI mit Freigabe sind eingebaut und getestet."
     blocks:
       problem:
         md: |
-          Sie kennen das Muster. Ein neues SaaS-Projekt beginnt, und noch bevor die erste Zeile Fachlogik steht, gießt Ihr Team wieder dieselben Fundamente: Mandanten, Anmeldung, Berechtigungen, Tarife, ein Panel. Beim fünften Mal sitzt jeder Handgriff. Die Fehler schleichen sich trotzdem ein, jedes Mal an einer anderen Stelle, und die Wochen verrinnen.
+          Jede mandantenfähige Geschäftssoftware braucht dasselbe Fundament. Mandanten müssen getrennt bleiben. Menschen müssen sich sicher anmelden. Berechtigungen müssen stimmen. Viele Teams bauen dieses Fundament für jedes Produkt neu. Die Fehler entstehen dabei jedes Mal an einer anderen Stelle.
 
-          {{product}} durchbricht diese Schleife. Das SDK liefert die Bausteine einmal und für jede Anwendung gleich. Ihr Team schreibt nur noch das, was Ihre Anwendung von allen anderen unterscheidet: die Fachlogik.
+          {{product}} baut dieses Fundament einmal. Das SDK läuft auf dem Server und ist in Python geschrieben. Es setzt auf einem Anwendungs-Framework auf. Ihr Team schreibt nur die Fachlogik seiner Anwendung. Mandantentrennung, Anmeldung, Berechtigungen und KI mit Freigabe kommen aus dem SDK.
+
+          Details stehen auf diesen Seiten:
+
+          - [Mandantenfähigkeit](/~features/multi-tenancy)
+          - [Identität und Zugriff](/~features/identity-access)
+          - [SDK und API](/~features/api-sdk)
+          - [Lokalisierung für die Türkei](/~features/localisation)
       integrations:
         md: |
-          - **Anwendungs-Framework und ERP** bilden das Fundament jeder Mandanten-Instanz.
-          - **Die Mandanten- und Instanzverwaltung** verwaltet Instanzen, Tarife und Rechnungen.
-          - **OIDC** regelt die Anmeldung. Standard ist {{idp}}, unser Produkt für Identitäts- und Zugriffsverwaltung. Jeder andere OIDC-Anbieter kann an seine Stelle treten.
-          - **OpenAPI** hält die API-Verträge zwischen Backend und Panel fest.
+          - **Anwendungs-Framework und ERP-Anwendung.** Jede Mandanten-Site läuft auf dieser Grundlage.
+          - **OIDC.** Die Anmeldung läuft über {{idp}}. Eine Firma kann ihren eigenen Unternehmens-Identitätsanbieter anbinden.
+          - **OpenAPI 3.1.** 27 Vertragsdateien beschreiben 241 Operationen, gezählt am 25. Dezember 2026. Alle Endpunkte gelten noch als experimentell. Noch keiner ist als stabil eingefroren.
+          - **MCP (Model Context Protocol).** Über dieses Protokoll sprechen KI-Agenten mit {{product}}.
+          - **Signierte Webhooks.** Das System signiert ausgehende Nachrichten mit HMAC.
       pricing:
         md: |
-          Der Code steht unter der MIT-Lizenz. Sie können ihn kostenlos nutzen.
+          Der Quellcode ist offen. Der Kern steht unter der MIT-Lizenz. Eine Erweiterung des Hosting-Kontrollpanels steht unter AGPL-3.0. {{app}} ist eine eigene Anwendung unter GPL-3.0.
 
-          Für den Betrieb als Dienst sind Tarife vorgesehen: Başlangıç (Start), Büyüme (Wachstum), Kurumsal (Unternehmen) und ein Testtarif. Für diese Tarife gibt es vorläufige Preise. Die endgültige Preisliste ist noch nicht veröffentlicht.
+          Für den verwalteten Dienst gibt es vier Tarife: Deneme (Test, 14 Tage), Başlangıç (Starter), Büyüme (Wachstum) und Kurumsal (Unternehmen). Preise sind noch nicht veröffentlicht. Die Grenzen der Tarife stehen bei [{{product}} Cloud](/~products/cloud).
     texts:
       tenants:
         title: "Mandanten und Tarife"
-        text: "Jeder Mandant bekommt sein eigenes Haus: eine eigene Instanz mit eigener Datenbank. Die Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen."
+        text: "Ein Mandant ist eine Firma, die {{product}} nutzt. Jeder Mandant hat eine eigene Site mit eigener Datenbank."
       site-per-tenant:
         title: "Eine Site je Mandant"
-        text: "Die Mandanten- und Instanzverwaltung legt für jeden Mandanten eine eigene Instanz mit eigener Datenbank an. So bleiben die Daten der Mandanten sauber getrennt."
+        text: "Eine Firma beantragt ihre Site über die API. Eine wiederholte Anfrage legt keine zweite Site an."
+      custom-domain:
+        title: "Eigene Domain"
+        text: "Eine Firma kann ihre eigene Domain verbinden. Sie beweist den Besitz mit einem DNS-TXT-Eintrag."
+      reseller:
+        title: "Wiederverkäufer"
+        text: "Ein Wiederverkäufer sieht seine Kundenfirmen und deren Site-Status. Die Geschäftsdaten der Kunden sieht er nicht."
       plans-trial:
         title: "Tarife und Testphase"
-        text: "Die Projektunterlagen nennen drei Tarife, Başlangıç (Start), Büyüme (Wachstum) und Kurumsal (Unternehmen), dazu einen Testtarif. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht."
+        text: "Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar. Der automatische Abgleich der Tarife ist noch nicht angeschlossen."
       billing:
         title: "Bezahlung und Rechnungen"
-        text: "Bezahlung, Abonnement und E-Belege folgen mit der kaufmännischen Schicht in Phase P2."
+        text: "Das System prüft die Signatur jeder Zahlungsmeldung. Eine Zahlung wird genau einmal verbucht. Der Start des Bezahlvorgangs und die türkische E-Rechnung sind geplant."
       identity:
         title: "Identität und Berechtigungen"
-        text: "Die Anmeldung läuft standardmäßig über {{idp}} mit OIDC. Der Anbieter lässt sich austauschen."
+        text: "Die Anmeldung läuft über {{idp}}, den Identitätsdienst von {{product}}. Berechtigungen prüft immer der Server."
       idp-sign-in:
         title: "Anmeldung mit {{idp}}"
-        text: "{{idp}} ist das hauseigene Produkt des Projekts für Identitäts- und Zugriffsverwaltung. {{product}} bezieht seine Anmeldung von dort."
+        text: "Die Anmeldung folgt OIDC mit PKCE. Der Server prüft Aussteller, Zielgruppe und Signatur jedes Tokens."
       sso:
-        title: "Einmal anmelden, einmal abmelden"
-        text: "Wer sich einmal anmeldet, ist auf allen verbundenen Sites angemeldet. Und wer sich abmeldet, ist überall abgemeldet."
+        title: "Abmeldung auf allen Sites"
+        text: "Meldet sich eine Person bei {{idp}} ab, endet auch die Sitzung auf den verbundenen Sites. Geht diese Nachricht verloren, prüft der Server die Sitzung bei jeder Anfrage."
       persistent-id:
         title: "Dauerhafte Nutzerkennung"
-        text: "Jede Person erhält eine Kennung, die sich nie ändert. Selbst eine neue E-Mail-Adresse lässt sie unberührt."
+        text: "Das System erkennt eine Person an einer festen Kennung, nicht an der E-Mail-Adresse. Eine neue E-Mail-Adresse ändert diese Kennung nicht."
+      step-up:
+        title: "Erneute Anmeldung bei heiklen Aktionen"
+        text: "Vor heiklen Aktionen verlangt das System eine frische Anmeldung. Plattform-Administratoren nutzen bei jeder Anmeldung einen Passkey oder einen Hardware-Schlüssel."
       record-field-permissions:
         title: "Berechtigungen je Datensatz und Feld"
-        text: "Die Berechtigungslogik urteilt über jeden einzelnen Datensatz und jedes Feld. Das Urteil fällt auf dem Server, nicht im Browser."
+        text: "Die Rolle öffnet eine Aktion. Eine Zugriffsregel grenzt die Datensätze ein. Die Feldebene schließt einzelne Felder. Alles entscheidet der Server."
       ai:
         title: "KI mit menschlicher Freigabe"
-        text: "Der KI-Assistent arbeitet mit genau den Rechten der Person, die ihn fragt. Vor jeder schreibenden Aktion legt er eine Vorschau vor."
+        text: "Die KI arbeitet mit den Rechten der Person. Jede schreibende Aktion ist zuerst ein Vorschlag mit Vorschau."
       preview-approve:
         title: "Vorschau und Freigabe"
-        text: "Die KI zeigt zuerst, was sich ändern würde. Erst nach der Freigabe läuft die Aktion, und der Server prüft, ob diese Freigabe wirklich vorliegt."
+        text: "Eine Person gibt den Vorschlag frei. Der Server baut die Vorschau dabei neu auf. Hat sich etwas geändert, führt er den Vorschlag nicht aus."
       ai-provider:
-        title: "Anbindung des KI-Anbieters"
-        text: "Die Administration hinterlegt den KI-Anbieter in einem Formular. Den Zugangsschlüssel speichert das System verschlüsselt."
+        title: "Eigene Modellverbindung"
+        text: "Eine Firma kann ihre eigene Modellverbindung anlegen. Das System speichert den Schlüssel verschlüsselt und getrennt je Firma."
       ai-log:
         title: "Protokoll der KI-Aktionen"
-        text: "Jede KI-Aktion wird protokolliert: wer sie ausgelöst hat, wann und mit welchem Inhalt."
+        text: "Das System protokolliert jeden Aufruf, jede Ablehnung, jede Freigabe und jede Rücknahme. Von den Aufrufdaten speichert es nur einen Hashwert."
       kvkk:
-        title: "Werkzeuge für den Datenschutz nach KVKK"
-        text: "KVKK ist das türkische Gesetz zum Schutz personenbezogener Daten. Diese Werkzeuge bilden seine Anforderungen im System ab."
+        title: "Werkzeuge für KVKK"
+        text: "KVKK ist das türkische Gesetz zum Schutz personenbezogener Daten. Diese Werkzeuge setzen einige seiner Anforderungen im System um."
       retention-requests:
-        title: "Aufbewahrung und Anfragen"
-        text: "Die Administration legt fest, wie lange Daten aufbewahrt werden. Anfragen betroffener Personen werden nachvollziehbar bearbeitet."
+        title: "Datenkopie und Aufbewahrung"
+        text: "Eine angemeldete Person kann eine Kopie ihrer personenbezogenen Daten anfordern. Abgelaufene Datensätze ohne rechtliche Sperre löscht ein Systemadministrator von Hand."
+      anonymisation:
+        title: "Konto löschen"
+        text: "Das System sperrt das Konto und anonymisiert danach die Felder, die eine Person erkennbar machen. Geschäftsdatensätze bleiben erhalten."
       tenant-exit:
-        title: "Löschung beim Austritt"
-        text: "Verlässt ein Mandant den Dienst, folgt ein geordneter Abschied: Seine Daten werden in einem geregelten Ablauf gelöscht."
-      consent-centre:
-        title: "Einwilligungen verwalten"
-        text: "Eine Person sieht und ändert ihre Einwilligungen an einer einzigen Stelle."
+        title: "Austritt eines Mandanten"
+        text: "Die Administration lädt alle Datensätze und Anhänge als ein Archiv herunter. Schließt die Firma, endet jeder Zugriff. Die Daten bleiben erhalten."
+      terms-record:
+        title: "Nachweis der Zustimmung"
+        text: "Das System speichert, welcher Fassung der Bedingungen eine Person zugestimmt hat. Der Eintrag lässt sich nicht ändern. Eine API dafür gibt es noch nicht."
       apps:
         title: "Anwendungen auf dem SDK"
-        text: "Jede Anwendung auf {{product}} durchläuft dieselbe Prüfliste, ohne Abkürzung."
+        text: "Jede Anwendung meldet sich als Modul an. Das Modul nennt seine erlaubten Aktionen ausdrücklich."
+      app-modules:
+        title: "Modulverwaltung"
+        text: "Die Administration schaltet Module ein und aus. Vor der Installation prüft das System die Verträglichkeit. Vor dem Entfernen zeigt es, was wegfällt."
+      api-contracts:
+        title: "API-Verträge"
+        text: "27 OpenAPI-Dateien beschreiben 241 Operationen, gezählt am 25. Dezember 2026. Alle Endpunkte gelten noch als experimentell."
+      webhooks:
+        title: "Signierte Webhooks"
+        text: "Bei einem Ereignis sendet das System eine signierte Nachricht an ein anderes Programm. Es versucht die Zustellung höchstens dreimal."
+      mobile-sync:
+        title: "Offline-Abgleich für Mobilgeräte"
+        text: "Der Server unterstützt den Offline-Abgleich für mobile Installationen. Die Administration kann eine Installation sperren. Eine eigene Mobil-App gehört nicht dazu."
       hrms-tr:
         title: "Erste Anwendung: {{app}}"
-        text: "{{app}} ist unsere Anwendung für die Personalverwaltung. Den Anfang machen Urlaubsanträge mit Freigabe. {{app}} steht unter der Lizenz GPL-3.0."
-      crm-webshop:
-        title: "CRM und Webshop"
-        text: "CRM und Webshop sind für Phase P5 geplant."
+        text: "{{app}} ist eine eigene Personalanwendung für die Türkei. Sie beginnt mit Urlaubsanträgen und Freigabe. {{app}} steht unter GPL-3.0 und liegt in einem eigenen Repository."
       operator-panel:
-        title: "Betreiberpanel"
-        text: "Im MVP, der ersten nutzbaren Version, arbeiten Betreiber in der Verwaltungsoberfläche des Anwendungs-Frameworks. Ein eigenes Betreiberpanel folgt nach dem MVP."
+        title: "Werkzeuge für den Betrieb"
+        text: "Betreiber verwalten die Mandanten-Sites im Hosting-Kontrollpanel. Ein lokales Werkzeug bereitet Routineaufgaben vor, und ein Mensch gibt jede frei. Gegen ein laufendes Panel ist es noch nicht getestet."
     faq:
       - q: Kann ich das SDK heute installieren?
-        a: Noch nicht. Wie das SDK verpackt und verteilt wird, ist noch offen. Der Code erscheint in den Repositories der GitHub-Organisation.
+        a: Ein fertiges Paket gibt es noch nicht. Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
       - q: Muss ich {{idp}} für die Anmeldung nutzen?
-        a: Nein. {{idp}} ist der Standard, aber keine Pflicht. Jeder andere Anbieter mit OIDC kann ihn ersetzen.
+        a: "{{idp}} ist die Standard-Anmeldung von {{product}}. Die lokale Anmeldung des Anwendungs-Frameworks lässt sich je Site abschalten. Eine Firma kann zusätzlich ihren eigenen Unternehmens-Identitätsanbieter anbinden und für ihre Mitglieder vorschreiben."
       - q: Wo liegen die Daten eines Mandanten?
-        a: Jeder Mandant hat eine eigene Instanz und eine eigene Datenbank. Die Plattform läuft in Rechenzentren in Deutschland (EU).
+        a: Jeder Mandant hat eine eigene Site und eine eigene Datenbank. Für den verwalteten Dienst ist ein europäischer Cloud-Anbieter vorgesehen.
   en-GB:
     status: published
     slug: sdk
     title: "{{product}} SDK"
-    summary: The groundwork for multi-tenant SaaS applications on a proven application framework. Sign-in, permissions, tenants and AI with approval are built in from the start.
+    summary: "A Python SDK for multi-tenant business software. Tenants, sign-in, permissions and AI with human approval are built in and covered by tests."
     blocks:
       problem:
         md: |
-          You know the pattern. A new SaaS project begins, and before a single line of business logic exists, your team is pouring the same foundations again: tenants, sign-in, permissions, plans, a panel. By the fifth time every move is second nature. The mistakes creep in all the same, each time somewhere new, and the weeks slip away.
+          Every multi-tenant business application needs the same groundwork. Tenants must stay apart. People must sign in safely. Permissions must be right. Many teams build this groundwork again for each product. Each time, the mistakes appear in a different place.
 
-          {{product}} breaks that loop. The SDK provides the building blocks once, and in the same way for every application. Your team writes only what sets your application apart from all the others: its business logic.
+          {{product}} builds this groundwork once. The SDK runs on the server and is written in Python. It sits on an application framework. Your team writes only the business logic of its application. Tenant separation, sign-in, permissions and AI with approval come from the SDK.
+
+          The details are on these pages:
+
+          - [Multi-tenancy](/~features/multi-tenancy)
+          - [Identity and access](/~features/identity-access)
+          - [SDK and API](/~features/api-sdk)
+          - [Turkish localisation](/~features/localisation)
       integrations:
         md: |
-          - **An application framework and ERP** form the base of every tenant instance.
-          - **Tenant and site management** handles instances, plans and invoices.
-          - **OIDC** handles sign-in. The default is {{idp}}, our identity and access management product. Any other OIDC provider can take its place.
-          - **OpenAPI** sets down the API contracts between the back end and the panel.
+          - **Application framework and ERP app.** Every tenant site runs on this base.
+          - **OIDC.** Sign-in runs through {{idp}}. A company can connect its own corporate identity provider.
+          - **OpenAPI 3.1.** 27 contract files describe 241 operations, counted on 25 December 2026. All endpoints are still experimental. None is frozen as stable yet.
+          - **MCP (Model Context Protocol).** AI agents talk to {{product}} through this protocol.
+          - **Signed webhooks.** The system signs outgoing messages with HMAC.
       pricing:
         md: |
-          The code is released under the MIT licence. You can use it free of charge.
+          The source code is open. The core is under the MIT licence. One extension of the hosting control panel is under AGPL-3.0. {{app}} is a separate application under GPL-3.0.
 
-          For running it as a service, plans are in preparation: Başlangıç (Starter), Büyüme (Growth), Kurumsal (Enterprise) and a trial plan. These plans have provisional prices. The final price list is not published yet.
+          The managed service has four plans: Deneme (Trial, 14 days), Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise). Prices are not published yet. The plan limits are on the [{{product}} Cloud](/~products/cloud) page.
     texts:
       tenants:
         title: "Tenants and plans"
-        text: "Every tenant gets a house of its own: a separate instance with its own database. Tenant and site management takes care of instances, plans and invoices."
+        text: "A tenant is a company that uses {{product}}. Each tenant has its own site with its own database."
       site-per-tenant:
         title: "One site per tenant"
-        text: "Tenant and site management creates a separate instance with its own database for each tenant. That keeps the tenants' data cleanly apart."
+        text: "A company requests its site through the API. A repeated request does not create a second site."
+      custom-domain:
+        title: "Own domain"
+        text: "A company can connect its own domain. It proves ownership with a DNS TXT record."
+      reseller:
+        title: "Resellers"
+        text: "A reseller sees its customer companies and their site status. It never sees the customers' business data."
       plans-trial:
         title: "Plans and trial"
-        text: "The project documents name three plans, Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise), plus a trial plan. The prices are provisional. The final price list is not published yet."
+        text: "The trial lasts 14 days. After that, the application is read-only. The automatic plan sync is not connected yet."
       billing:
         title: "Payment and invoices"
-        text: "Payment, subscriptions and e-documents arrive with the commercial layer in phase P2."
+        text: "The system checks the signature of every payment notice. A payment is applied exactly once. Starting a checkout and the Turkish e-invoice are planned."
       identity:
         title: "Identity and permissions"
-        text: "Sign-in runs through {{idp}} over OIDC by default. The provider can be replaced."
+        text: "Sign-in runs through {{idp}}, the identity service of {{product}}. The server always checks permissions."
       idp-sign-in:
         title: "Sign-in with {{idp}}"
-        text: "{{idp}} is the project's own identity and access management product. {{product}} takes its sign-in from there."
+        text: "Sign-in follows OIDC with PKCE. The server checks the issuer, the audience and the signature of every token."
       sso:
-        title: "Single sign-on and sign-out"
-        text: "Sign in once, and you are signed in to every connected site. Sign out, and you are signed out of all of them."
+        title: "Sign-out on every site"
+        text: "When a person signs out of {{idp}}, the session on connected sites ends too. If that notice is lost, the server checks the session on every request."
       persistent-id:
         title: "Permanent user identity"
-        text: "Each person receives an identifier that never changes. Even a new email address leaves it untouched."
+        text: "The system knows a person by a fixed identifier, not by the email address. A new email address does not change that identifier."
+      step-up:
+        title: "Fresh sign-in for sensitive actions"
+        text: "Before a sensitive action, the system asks for a fresh sign-in. Platform administrators use a passkey or a hardware key at every sign-in."
       record-field-permissions:
         title: "Record and field permissions"
-        text: "The permission engine rules on every single record and every field. The verdict is reached on the server, not in the browser."
+        text: "The role opens an action. An access rule narrows the records. The field level closes single fields. The server decides all of it."
       ai:
         title: "AI with human approval"
-        text: "The AI assistant works with exactly the permissions of the person asking. Before any write action, it lays out a preview."
+        text: "The AI works with the person's own permissions. Every write action starts as a proposal with a preview."
       preview-approve:
         title: "Preview and approve"
-        text: "The AI first shows what would change. The action runs only after approval, and the server verifies that the approval is really there."
+        text: "A person approves the proposal. The server then rebuilds the preview. If anything has changed, it does not run the proposal."
       ai-provider:
-        title: "AI provider connection"
-        text: "An administrator registers the AI provider through a form. The access key is stored encrypted."
+        title: "Own model connection"
+        text: "A company can set up its own model connection. The system stores the key encrypted and separately for each company."
       ai-log:
         title: "AI action log"
-        text: "Every AI action is logged: who triggered it, when, and what it did."
+        text: "The system logs every call, denial, approval and revert. It stores the call arguments only as a hash."
       kvkk:
-        title: "KVKK data protection tools"
-        text: "KVKK is the Turkish law on the protection of personal data. These tools record what the law requires."
+        title: "KVKK tools"
+        text: "KVKK is the Turkish law on the protection of personal data. These tools cover some of its requirements inside the system."
       retention-requests:
-        title: "Retention and requests"
-        text: "An administrator decides how long data is kept. Requests from data subjects are tracked and recorded."
+        title: "Data copy and retention"
+        text: "A signed-in person can request a copy of their personal data. A system manager deletes expired records with no legal hold by hand."
+      anonymisation:
+        title: "Account deletion"
+        text: "The system disables the account and then anonymises the fields that identify the person. Business records are kept."
       tenant-exit:
-        title: "Deletion when a tenant leaves"
-        text: "When a tenant leaves the service, an orderly farewell follows: its data is deleted through a defined process."
-      consent-centre:
-        title: "Consent preference centre"
-        text: "People see and change their consent choices in one place."
+        title: "When a tenant leaves"
+        text: "An administrator downloads all records and attachments as one archive. When the company closes, all access stops. The data is kept."
+      terms-record:
+        title: "Record of accepted terms"
+        text: "The system stores which version of the terms a person accepted. The entry cannot be changed. There is no API for it yet."
       apps:
         title: "Applications on the SDK"
-        text: "Every application on {{product}} goes through the same checklist, with no shortcuts."
+        text: "Each application registers as a module. The module lists its allowed actions explicitly."
+      app-modules:
+        title: "Module management"
+        text: "Administrators switch modules on and off. Before an installation, the system checks compatibility. Before a removal, it shows what will go."
+      api-contracts:
+        title: "API contracts"
+        text: "27 OpenAPI files describe 241 operations, counted on 25 December 2026. All endpoints are still experimental."
+      webhooks:
+        title: "Signed webhooks"
+        text: "When an event happens, the system sends a signed message to another program. It tries the delivery at most three times."
+      mobile-sync:
+        title: "Offline sync for mobile devices"
+        text: "The server supports offline sync for mobile installations. An administrator can revoke an installation. A mobile app of its own is not part of it."
       hrms-tr:
         title: "{{app}}, the first application"
-        text: "{{app}} is our application for HR management. It begins with leave requests and an approval flow. {{app}} is licensed under GPL-3.0."
-      crm-webshop:
-        title: "CRM and Webshop"
-        text: "CRM and Webshop are planned for phase P5."
+        text: "{{app}} is a separate HR application for Türkiye. It starts with leave requests and approval. {{app}} is under GPL-3.0 and lives in its own repository."
       operator-panel:
-        title: "Operator panel"
-        text: "In the MVP, the first usable version, operators work in the admin screen of the application framework. A dedicated operator panel follows after the MVP."
+        title: "Tools for operators"
+        text: "Operators manage tenant sites in the hosting control panel. A local tool prepares routine tasks, and a person approves each one. It has not been tested against a running panel yet."
     faq:
       - q: Can I install the SDK today?
-        a: Not yet. How the SDK will be packaged and distributed is still open. The code is published in the repositories of the GitHub organisation.
+        a: There is no ready package yet. The code is merged into the main branch of the product repository and tested. The environments are not installed yet. Our DevOps lead does the installation.
       - q: Do I have to use {{idp}} for sign-in?
-        a: No. {{idp}} is the default, not an obligation. Any other provider that supports OIDC can replace it.
+        a: "{{idp}} is the standard sign-in of {{product}}. The local sign-in of the application framework can be switched off per site. A company can also connect its own corporate identity provider and make it mandatory for its members."
       - q: Where is a tenant's data stored?
-        a: Each tenant has its own instance and its own database. The platform runs in data centres in Germany (EU).
+        a: Each tenant has its own site and its own database. For the managed service, a European cloud provider is planned.
   tr-TR:
     status: published
     slug: sdk
     title: "{{product}} SDK"
-    summary: Olgun bir uygulama çatısı üzerinde çok kiracılı SaaS uygulamaları için sağlam bir zemin. Giriş, yetki, kiracılar ve onaylı AI ilk günden yapının parçasıdır.
+    summary: "Çok kiracılı iş yazılımı için Python ile yazılmış bir SDK. Kiracılar, giriş, yetkiler ve onaylı yapay zekâ hazır gelir ve testlerden geçer."
     blocks:
       problem:
         md: |
-          Bu sahneyi tanıyorsunuz. Yeni bir SaaS projesi yola çıkar ve daha ilk iş kuralı yazılmadan ekibiniz yine aynı temeli döker: kiracılar, giriş, yetkiler, planlar ve bir panel. Beşinci seferde her hamle ezberdedir. Yine de hatalar her defasında başka bir köşeden içeri sızar ve haftalar parmaklarınızın arasından kayıp gider.
+          SDK, yazılımcılar için hazır yapı taşlarıdır. Kiracı, {{product}} kullanan bir şirkettir. Çok kiracılı bir iş yazılımı her zaman aynı temeli ister. Kiracılar birbirinden ayrı durmalıdır. Kişiler güvenle giriş yapmalıdır. Yetkiler doğru çalışmalıdır. Pek çok ekip bu temeli her ürün için yeniden kurar. Hatalar da her seferinde başka bir yerde çıkar.
 
-          {{product}} bu kısır döngüyü kırar. SDK yapı taşlarını bir kez ve her uygulama için aynı biçimde sunar. Ekibinize yalnızca uygulamanızı ötekilerden ayıran kısım kalır: iş mantığı.
+          {{product}} bu temeli bir kez kurar. SDK sunucuda çalışır ve Python ile yazılmıştır. SDK bir uygulama çatısının üzerinde durur. Uygulama çatısı, uygulamalara ortak temel veren hazır bir yazılımdır. Ekibiniz yalnız kendi uygulamasının işini yazar. Kiracı ayrımı, giriş, yetki ve onaylı yapay zekâ SDK'dan gelir.
+
+          Ayrıntıları şu sayfalarda okuyabilirsiniz:
+
+          - [Çok kiracılı yapı](/~features/multi-tenancy)
+          - [Kimlik ve erişim](/~features/identity-access)
+          - [SDK ve API](/~features/api-sdk)
+          - [Türkiye yerelleştirmesi](/~features/localisation)
       integrations:
         md: |
-          - **Uygulama çatısı ve ERP** her kiracı sitesine dayanak olur.
-          - **Kiracı ve site yönetimi** siteleri, planları ve faturaları tek elden yönetir.
-          - **OIDC** girişi düzenler. Varsayılan sağlayıcı, kimlik ve erişim yönetimi ürünümüz {{idp}} olur. OIDC destekleyen başka bir sağlayıcı da onun yerini alabilir.
-          - **OpenAPI** arka uç ile panel arasındaki API sözleşmelerini yazıya döker.
+          - **Uygulama çatısı ve ERP uygulaması.** Her kiracı sitesi bu temelin üzerinde çalışır. ERP, şirketin muhasebe ve stok gibi işlerini yöneten yazılımdır.
+          - **OIDC ile giriş.** OIDC, güvenli giriş için ortak bir standarttır. Kişiler {{idp}} ile giriş yapar. Şirket kendi kurumsal kimlik sağlayıcısını da bağlayabilir.
+          - **OpenAPI sözleşmeleri.** API, programların birbiriyle konuştuğu kapıdır. OpenAPI, bir API'yi tarif eden ortak dosya biçimidir. 27 dosya 241 işlemi tarif eder. Bu sayıları 25 Aralık 2026 Cuma günü saydık. Bütün uçlar henüz deneme aşamasındadır. Uç, API'deki tek bir adrestir.
+          - **MCP (Model Context Protocol).** MCP, yapay zekâ ajanlarının araçlarla konuştuğu ortak bir dildir. Ajanlar {{product}} ile bu dilde konuşur.
+          - **İmzalı webhook iletileri.** Webhook, bir olay olunca başka bir programa giden otomatik iletidir. Sistem bu iletiyi HMAC ile imzalar. HMAC, iletinin yolda değişmediğini gösteren bir imzadır.
       pricing:
         md: |
-          Kod MIT lisansı altındadır. Onu ücretsiz kullanabilirsiniz.
+          Kaynak kod açıktır. Çekirdek MIT lisansıyla sunulur. Barındırma panelinin bir eklentisi AGPL-3.0 lisanslıdır. {{app}} ayrı bir uygulamadır. {{app}} GPL-3.0 lisanslıdır.
 
-          Yönetilen hizmet için planlar hazırlanıyor: Başlangıç, Büyüme, Kurumsal ve bir deneme planı. Bu planlar için geçici fiyatlar var. Kesin fiyat listesi henüz yayımlanmadı.
+          Yönetilen hizmetin dört planı vardır. Planların adları Deneme, Başlangıç, Büyüme ve Kurumsal'dır. Deneme planı 14 gün sürer. Fiyatlar henüz yayımlanmadı. Planların sınırlarını [{{product}} Cloud](/~products/cloud) sayfasında okuyabilirsiniz.
     texts:
       tenants:
         title: "Kiracılar ve planlar"
-        text: "Her kiracı kendi evinde oturur: kendi veri tabanı olan ayrı bir sitede. Siteleri, planları ve faturaları kiracı ve site yönetimi katmanı yönetir."
+        text: "Her kiracının kendi sitesi vardır. Her sitenin de kendi veritabanı vardır."
       site-per-tenant:
         title: "Kiracı başına ayrı site"
-        text: "Kiracı ve site yönetimi, her kiracı için kendi veri tabanı olan ayrı bir site açar. Böylece kiracıların verileri arasında net bir çizgi kalır."
+        text: "Şirket sitesini API ile ister. Aynı istek iki kez gelirse sistem ikinci bir site açmaz."
+      custom-domain:
+        title: "Kendi alan adı"
+        text: "Şirket kendi alan adını bağlayabilir. Şirket alan adının sahibi olduğunu bir DNS kaydıyla gösterir."
+      reseller:
+        title: "Bayiler"
+        text: "Bayi, müşteri şirketlerini ve sitelerinin durumunu görür. Bayi müşterilerin iş verisini görmez."
       plans-trial:
         title: "Planlar ve deneme"
-        text: "Proje belgeleri üç plan sayar: Başlangıç, Büyüme ve Kurumsal. Bunlara bir deneme planı eşlik eder. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı."
+        text: "Deneme süresi 14 gündür. Süre bitince uygulamada yalnız okuma yapılır. Planların otomatik eşitlenmesi henüz bağlanmadı."
       billing:
         title: "Ödeme ve fatura"
-        text: "Ödeme, abonelik ve e-belge, P2 fazında ticari katmanla birlikte gelir."
+        text: "Sistem her ödeme bildiriminin imzasını denetler. Sistem bir ödemeyi yalnız bir kez işler. Ödemeyi başlatma adımı ve e-Fatura daha sonra gelecek."
       identity:
         title: "Kimlik ve yetki"
-        text: "Giriş varsayılan olarak {{idp}} üzerinden, OIDC ile yapılır. Sağlayıcıyı değiştirmek ise sizin elinizdedir."
+        text: "Kişiler {{idp}} ile giriş yapar. {{idp}}, {{product}} ürününün kimlik hizmetidir. Yetkileri her zaman sunucu denetler."
       idp-sign-in:
         title: "{{idp}} ile giriş"
-        text: "{{idp}}, projenin kendi kimlik ve erişim yönetimi ürünüdür. {{product}} girişini bu kaynaktan alır."
+        text: "Giriş OIDC standardıyla çalışır. Sunucu her giriş belgesinin imzasını ve kaynağını denetler."
       sso:
-        title: "Tek oturum açma ve kapatma"
-        text: "Bir kez giriş yapan kişi, bağlı bütün sitelerde oturum açmış olur. Çıkış yaptığında da hepsinden birden çıkar."
+        title: "Bütün sitelerden çıkış"
+        text: "Kişi {{idp}} oturumunu kapatınca bağlı sitelerdeki oturum da kapanır. Bu bildirim kaybolursa sunucu oturumu her istekte yeniden denetler."
       persistent-id:
         title: "Kalıcı kullanıcı kimliği"
-        text: "Her kişiye hiç değişmeyen bir kimlik verilir. E-posta adresi değişse bile bu kimlik yerinden kıpırdamaz."
+        text: "Sistem kişiyi e-posta adresiyle değil, değişmeyen bir kimlikle tanır. E-posta adresi değişse bile bu kimlik aynı kalır."
+      step-up:
+        title: "Hassas işlemde yeniden giriş"
+        text: "Hassas bir işlemden önce sistem yeniden giriş ister. Platform yöneticileri her girişte bir donanım anahtarı ya da geçiş anahtarı kullanır. Geçiş anahtarı, parolasız giriş sağlayan bir anahtardır."
       record-field-permissions:
         title: "Kayıt ve alan yetkisi"
-        text: "Yetki mantığı her kaydı ve her alanı tek tek tartar. Hüküm tarayıcıda değil, sunucuda verilir."
+        text: "Rol, kişiye bir işlemi açar. Erişim kuralı, kişinin göreceği kayıtları daraltır. Alan ayarı tek tek alanları kapatır. Kararı her zaman sunucu verir."
       ai:
-        title: "İnsan onaylı AI"
-        text: "AI asistanı, kendisine soru soran kişinin yetkileriyle çalışır, ne eksik ne fazla. Veri yazan her işlemden önce size bir önizleme sunar."
+        title: "Onaylı yapay zekâ"
+        text: "Yapay zekâ, kişinin kendi yetkileriyle çalışır. Veri yazan her işlem önce önizlemeli bir öneri olur."
       preview-approve:
         title: "Önizle ve onayla"
-        text: "AI önce neyin değişeceğini gösterir. İşlem ancak onaydan sonra çalışır ve sunucu bu onayın gerçekten verildiğini denetler."
+        text: "Bir kişi öneriyi onaylar. Sunucu onay anında önizlemeyi yeniden kurar. Bir şey değiştiyse sunucu öneriyi çalıştırmaz."
       ai-provider:
-        title: "AI sağlayıcı bağlantısı"
-        text: "Yönetici AI sağlayıcısını bir form üzerinden tanımlar. Sistem erişim anahtarını şifreleyerek saklar."
+        title: "Şirketin kendi model bağlantısı"
+        text: "Şirket kendi model bağlantısını kurabilir. Sistem anahtarı şifreli saklar. Her şirketin anahtarı ayrı durur."
       ai-log:
-        title: "AI işlem kaydı"
-        text: "Her AI işlemi kayda geçer. Kayıt, işlemi kimin başlattığını, ne zaman başlattığını ve içeriğini saklar."
+        title: "Yapay zekâ işlem kaydı"
+        text: "Sistem her çağrıyı, reddi, onayı ve geri almayı kayda yazar. Sistem çağrı bilgilerinin yalnız özetini saklar."
       kvkk:
         title: "KVKK araçları"
-        text: "KVKK, Türkiye'deki Kişisel Verilerin Korunması Kanunu'dur. Bu araçlar kanunun gereklerini sistemin içinde karşılar."
+        text: "KVKK, Türkiye'deki Kişisel Verilerin Korunması Kanunu'dur. Bu araçlar kanunun bazı isteklerini sistemde karşılar."
       retention-requests:
-        title: "Saklama ve veri talepleri"
-        text: "Verilerin ne kadar saklanacağına yönetici karar verir. İlgili kişilerden gelen talepler, izi sürülebilir biçimde ele alınır."
+        title: "Veri kopyası ve saklama süresi"
+        text: "Giriş yapan kişi kendi kişisel verisinin kopyasını isteyebilir. Süresi dolan kayıtları yetkili yönetici elle siler. Yasal bekletme altındaki kayıtlar silinmez."
+      anonymisation:
+        title: "Hesap silme"
+        text: "Sistem önce hesabı kapatır. Sonra kişiyi tanıtan alanları anonim yapar. İş kayıtları yerinde kalır."
       tenant-exit:
-        title: "Kiracı ayrılınca veri silme"
-        text: "Bir kiracı hizmetten ayrıldığında vedası da düzenli olur: verileri, adımları önceden belirlenmiş bir süreçle silinir."
-      consent-centre:
-        title: "Rıza ve tercih merkezi"
-        text: "Kişi verdiği rızaları tek bir yerden görür ve değiştirir."
+        title: "Kiracı ayrılınca"
+        text: "Yönetici bütün kayıtları ve ekleri tek bir arşiv olarak indirir. Şirket kapanınca bütün erişim durur. Veriler silinmez."
+      terms-record:
+        title: "Koşul onayı kaydı"
+        text: "Sistem kişinin hangi koşul sürümünü onayladığını saklar. Bu kayıt değiştirilemez. Bu kaydı açan API henüz yok."
       apps:
         title: "SDK üzerindeki uygulamalar"
-        text: "{{product}} üzerindeki her uygulama aynı kontrol listesinden geçer. Kestirme yol yoktur."
+        text: "Her uygulama bir modül olarak kayıt olur. Modül, yapabileceği işlemleri açıkça listeler."
+      app-modules:
+        title: "Modül yönetimi"
+        text: "Yönetici modülleri açar ve kapatır. Sistem kurulumdan önce uyumu denetler. Sistem kaldırmadan önce nelerin gideceğini gösterir."
+      api-contracts:
+        title: "API sözleşmeleri"
+        text: "27 OpenAPI dosyası 241 işlemi tarif eder. Bu sayıları 25 Aralık 2026 Cuma günü saydık. Bütün uçlar henüz deneme aşamasındadır."
+      webhooks:
+        title: "İmzalı webhook iletileri"
+        text: "Bir olay olunca sistem başka bir programa imzalı bir ileti gönderir. İleti ulaşmazsa sistem en çok 3 kez dener."
+      mobile-sync:
+        title: "Telefonlar için çevrim dışı eşitleme"
+        text: "Sunucu, telefonlar için çevrim dışı eşitlemeyi destekler. Yönetici bir cihazın erişimini kaldırabilir. Hazır bir telefon uygulaması bu işe dahil değildir."
       hrms-tr:
         title: "İlk uygulama: {{app}}"
-        text: "{{app}}, İK yönetimi için geliştirdiğimiz uygulamadır. Yolculuk, onay akışıyla işleyen izin talepleriyle başlar. {{app}} GPL-3.0 lisansıyla sunulur."
-      crm-webshop:
-        title: "CRM ve Webshop"
-        text: "CRM ve Webshop, P5 fazı için planlandı."
+        text: "{{app}}, Türkiye için ayrı bir insan kaynakları uygulamasıdır. İlk iş, onaylı izin talepleridir. {{app}} GPL-3.0 lisanslıdır ve ayrı bir depoda durur."
       operator-panel:
-        title: "Operatör paneli"
-        text: "Ürünün ilk kullanılabilir sürümü olan MVP'de operatörler uygulama çatısının yönetim ekranında çalışır. Kendine ait bir operatör paneli MVP'den sonra gelir."
+        title: "İşletmeci araçları"
+        text: "İşletmeci, kiracı sitelerini barındırma panelinden yönetir. Yerel bir yardımcı araç rutin işleri hazırlar. Her işi bir kişi onaylar. Araç henüz çalışan bir panelle denenmedi."
     faq:
       - q: "SDK'yı bugün kurabilir miyim?"
-        a: "Henüz değil. SDK'yı nasıl paketleyip dağıtacağımıza karar vermedik. Kod, GitHub kuruluşumuzun depolarında yayımlanır."
+        a: "Hazır bir paket henüz yok. Kod ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak."
       - q: "Giriş için {{idp}} kullanmak zorunda mıyım?"
-        a: "Hayır. {{idp}} varsayılan seçenektir, bir zorunluluk değildir. OIDC destekleyen başka herhangi bir sağlayıcı onun yerine geçebilir."
+        a: "{{product}} girişi varsayılan olarak {{idp}} ile yapar. Uygulama çatısının kendi girişi her sitede kapatılabilir. Şirket kendi kurumsal kimlik sağlayıcısını da bağlayabilir. Şirket bu girişi üyeleri için zorunlu yapabilir."
       - q: "Bir kiracının verisi nerede durur?"
-        a: "Her kiracının kendi sitesi ve kendi veri tabanı vardır. Platform Almanya'daki veri merkezlerinde (AB) çalışır."
+        a: "Her kiracının kendi sitesi ve kendi veritabanı vardır. Yönetilen hizmet için Avrupalı bir bulut sağlayıcısı planlandı. Bulut sağlayıcısı, sunucu kiralayan bir şirkettir."

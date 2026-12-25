@@ -3,109 +3,180 @@ type: customer_story
 owner: site-team
 image: story-nordlicht
 order: 1
-demo: true
-company: "Nordlicht Logistik GmbH"
+# Use case, not a customer: the eyebrow shows the product name in every language.
+company: "{{product}}"
 product_ids: [sdk, panel]
 solution_ids: [hr-software, vertical-saas]
 service_ids: [implementation]
 sections:
-  - { id: challenge, type: prose, demo: true }
-  - { id: approach, type: prose, demo: true }
+  - { id: challenge, type: prose }
+  - id: approach
+    type: steps
+    items:
+      - { id: step-app }
+      - { id: step-roles }
+      - { id: step-check }
+      - { id: step-notify }
+      - { id: step-ai }
   - id: results
     type: stats
-    demo: true
     band: true
     items:
-      - { id: res-weeks, value: 3 }
-      - { id: res-queries, value: 70, unit: percent }
-      - { id: res-people, value: 1800 }
-  - id: quote
-    type: testimonials
-    demo: true
-    items:
-      - { id: story-quote, person: Johanna Brandt, company: "Nordlicht Logistik GmbH", photo: portrait-johanna-brandt }
+      - { id: res-layers, value: 3 }
+      - { id: res-channels, value: 2 }
+      - { id: res-database, value: 1 }
+  - { id: for-your-team, type: prose }
 translations:
   de-DE:
     status: published
-    slug: nordlicht-logistik
-    title: "Drei Wochen bis zum letzten Urlaubszettel"
-    summary: "Nordlicht Logistik hat die Urlaubsanträge von 1.800 Beschäftigten auf {{app}} umgestellt. Heute landet jeder Antrag dort, wo er hingehört: bei der richtigen Teamleitung."
-    industry: "Logistik, Hamburg"
+    slug: urlaubsantraege-mit-freigabe
+    title: "Urlaubsanträge mit Freigabe"
+    summary: "Beschäftigte stellen Urlaubsanträge auf der Plattform. Rollen und Rechte legen fest, wer sie sieht. Hinweise kommen in der App und per E-Mail."
+    industry: "Personalwesen"
     texts:
       challenge:
         title: "Die Ausgangslage"
         md: |
-          Schichtwechsel im Hamburger Lager. Wer Urlaub wollte, schob der Teamleitung einen Zettel zu oder schrieb eine E-Mail, die zwischen Tourenplänen unterging. Die Teamleitungen verloren den Überblick. Die Personalabteilung beantwortete jede Woche Dutzende Rückfragen, und fast immer war es dieselbe: Ist mein Antrag angekommen?
+          In vielen Firmen kommen Urlaubsanträge auf Papier oder per E-Mail. Beschäftigte fragen nach, ob ihr Antrag angekommen ist. Teamleitungen verlieren den Überblick.
+
+          Dieses Beispiel zeigt, wie eine Firma mit vielen Beschäftigten Urlaubsanträge auf {{product}} bearbeitet. Es beschreibt keinen echten Kunden. Es beschreibt Funktionen, die im Code vorhanden sind.
       approach:
-        title: "Der Wendepunkt"
-        md: |
-          Unser Team führte {{app}} ein und übernahm die Rollen aus dem bestehenden Verzeichnis. Angemeldet wird über den Identitätsdienst von Nordlicht, ein neues Passwort brauchte niemand. Heute stellt ein Staplerfahrer seinen Antrag in der Pause, und oft ist er freigegeben, bevor die nächste Schicht beginnt.
+        title: "Schritt für Schritt"
+        text: "Die Einführung läuft in fünf Schritten."
+      step-app:
+        title: "Die Personal-App einrichten"
+        text: "Eine eigene Personal-App für die Türkei verwaltet die Urlaubsanträge. Sie läuft auf der Site der Firma. Die App steht unter der Lizenz GPL-3.0. Sie liegt außerhalb des Produkt-Repositorys."
+      step-roles:
+        title: "Rollen und Rechte festlegen"
+        text: "Der Zugriff hat drei Ebenen. Ein Rollenrecht öffnet eine Aktion. Eine Zugriffsregel schränkt die Datensätze ein, zum Beispiel auf das eigene Team. Die Feldebene sperrt einzelne Felder, zum Beispiel das Urlaubskonto. Administratoren können nur Rechte vergeben, die sie selbst haben."
+      step-check:
+        title: "Prüfen, wer was sieht"
+        text: "Die Administration kann fragen, warum eine Person ein Recht hat. Eine Übersicht zeigt den Zugriff je Datensatztyp. Jede Rechteänderung landet in einem Protokoll. Das Protokoll lässt sich nicht nachträglich ändern."
+      step-notify:
+        title: "Die richtigen Personen benachrichtigen"
+        text: "Benachrichtigungen kommen in der App und per E-Mail. Jede Person wählt die Kanäle je Ereignistyp. Empfänger kommen nur aus den aktuellen Mitgliedern. Die Nachricht nutzt zuerst die Sprache der Person, dann die der Firma, sonst Englisch."
+      step-ai:
+        title: "Die KI bereitet vor, ein Mensch entscheidet"
+        text: "Der KI-Assistent kann eine Änderung vorschlagen, etwa einen neuen Status. Ein Mensch sieht die Vorschau. Er gibt den Vorschlag frei oder lehnt ihn ab. Jeder Schritt steht im Protokoll."
       results:
-        title: "Was sich verändert hat"
-      res-weeks:
-        title: "Wochen bis zum Start"
-      res-queries:
-        title: "weniger Rückfragen an die Personalabteilung"
-      res-people:
-        title: "Beschäftigte beantragen Urlaub digital"
-      quote:
-        title: "Im O-Ton"
-      story-quote:
-        quote: "Früher lag montags ein Stapel Zettel auf meinem Schreibtisch, und manche davon konnte ich kaum lesen. Drei Wochen später war der Stapel weg. Heute fragt kaum noch jemand, ob sein Antrag angekommen ist. Man sieht es einfach."
-        role: "Leiterin Personal"
+        title: "Die Regeln in Zahlen"
+        text: "Werte aus dem Produktcode, geprüft am Freitag, 25. Dezember 2026."
+      res-layers:
+        title: "Ebenen regeln den Zugriff: Rolle, Regel und Feld"
+      res-channels:
+        title: "Kanäle für Benachrichtigungen: App und E-Mail"
+      res-database:
+        title: "Datenbank je Firma"
+      for-your-team:
+        title: "Was das für Ihr Team bedeutet"
+        md: |
+          - Beschäftigte erhalten Benachrichtigungen in ihrer eigenen Sprache. Die Oberfläche des Produkts gibt es auf Englisch und Türkisch.
+          - Datum, Zahlen und Beträge erscheinen im türkischen Format. Jede Person sieht ihre eigene Zeitzone.
+          - Identitätsnummern sind in Ansichten maskiert. Nur die letzten Ziffern sind zu sehen.
+          - Die Urlaubsdaten einer Firma teilen nie eine Tabelle mit einer anderen Firma. Jede Firma hat ihre eigene Datenbank.
+
+          Mehr dazu auf den Seiten [Identität und Zugriff](/~features/identity-access), [Benachrichtigungen](/~features/notifications) und [Lokalisierung für die Türkei](/~features/localisation).
+
+          Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
     status: published
-    slug: nordlicht-logistik
-    title: "Three weeks to the last paper leave slip"
-    summary: "Nordlicht Logistik moved the leave requests of 1,800 employees to {{app}}. Today every request lands where it belongs: with the right team lead."
-    industry: "Logistics, Hamburg"
+    slug: leave-requests-with-approval
+    title: "Leave requests with approval"
+    summary: "Staff file leave requests on the platform. Roles and permissions decide who sees them. Notifications arrive in the app and by email."
+    industry: "Human resources"
     texts:
       challenge:
-        title: "Where it started"
+        title: "Where it starts"
         md: |
-          Shift change at the Hamburg warehouse. Anyone who wanted time off slipped a note to their team lead or sent an email that sank somewhere among the route plans. Team leads lost track. Every week HR answered dozens of follow-up questions, and nearly all of them were the same: has my request arrived?
+          In many companies leave requests arrive on paper or by email. Staff ask whether their request has arrived. Team leads lose track.
+
+          This example shows how a company with many staff handles leave requests on {{product}}. It describes no real customer. It describes features that exist in the code.
       approach:
-        title: "The turning point"
-        md: |
-          Our team rolled out {{app}} and imported the roles from the existing directory. People sign in through Nordlicht's identity service, so nobody needed a new password. Today a forklift driver files a request during a break, and it is often approved before the next shift begins.
+        title: "Step by step"
+        text: "The rollout runs in five steps."
+      step-app:
+        title: "Set up the HR app"
+        text: "A separate HR app for Türkiye handles the leave requests. It runs on the company's site. The app is licensed under GPL-3.0. It lives outside the product repository."
+      step-roles:
+        title: "Set roles and permissions"
+        text: "Access has three layers. A role permission opens an action. An access rule narrows the records, for example to one's own team. The field level closes single fields, for example the leave balance. Administrators can only grant rights they hold themselves."
+      step-check:
+        title: "Check who sees what"
+        text: "An administrator can ask why a person has a permission. A summary shows the access for each record type. Every permission change goes into a log. The log cannot be changed afterwards."
+      step-notify:
+        title: "Notify the right people"
+        text: "Notifications arrive in the app and by email. Each person picks the channels for each event type. Recipients come only from the current members. The message uses the person's language first, then the company's, otherwise English."
+      step-ai:
+        title: "The AI prepares, a person decides"
+        text: "The AI assistant can propose a change, such as a new status. A person sees the preview. The person approves or rejects the proposal. Every step goes into the log."
       results:
-        title: "What changed"
-      res-weeks:
-        title: "weeks to go live"
-      res-queries:
-        title: "fewer follow-up questions to HR"
-      res-people:
-        title: "employees request leave digitally"
-      quote:
-        title: "In her own words"
-      story-quote:
-        quote: "Every Monday there used to be a pile of slips on my desk, and some of them I could barely read. Three weeks later the pile was gone. Hardly anyone asks now whether their request has arrived. They can just see it."
-        role: "Head of HR"
+        title: "The rules in numbers"
+        text: "Values from the product code, checked on Friday 25 December 2026."
+      res-layers:
+        title: "layers control access: role, rule and field"
+      res-channels:
+        title: "notification channels: app and email"
+      res-database:
+        title: "database per company"
+      for-your-team:
+        title: "What this means for your team"
+        md: |
+          - Staff get notifications in their own language. The product interface is available in English and Turkish.
+          - Dates, numbers and amounts appear in the Turkish format. Each person sees their own time zone.
+          - Identity numbers are masked in views. Only the last digits show.
+          - The leave data of one company never shares a table with another company. Each company has its own database.
+
+          Read more on [Identity and access](/~features/identity-access), [Notifications](/~features/notifications) and [Turkish localisation](/~features/localisation).
+
+          The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
   tr-TR:
     status: published
-    slug: nordlicht-logistik
-    title: "Kâğıt izin formuna üç haftada veda"
-    summary: "Nordlicht Logistik, 1.800 çalışanının izin taleplerini {{app}} uygulamasına taşıdı. Bugün her talep olması gereken yere, doğru ekip liderinin önüne düşüyor."
-    industry: "Lojistik, Hamburg"
+    slug: onayli-izin-talepleri
+    title: "Onaylı izin talepleri"
+    summary: "Çalışanlar izin talebini platformdan gönderir. Roller ve izinler talebi kimin göreceğini belirler. Bildirim uygulamada ve e-postayla gelir."
+    industry: "İnsan kaynakları"
     texts:
       challenge:
-        title: "Her şey nasıl başladı?"
+        title: "Başlangıç noktası"
         md: |
-          Hamburg'daki depoda vardiya değişimi. İzin isteyen, ekip liderine bir kâğıt uzatıyor ya da sefer planlarının arasında gözden kaçıp giden bir e-posta yazıyordu. Ekip liderleri işin izini çoktan kaybetmişti. İnsan kaynakları her hafta onlarca soruyu yanıtlıyordu ve bu soruların neredeyse hepsi aynıydı: Talebim ulaştı mı?
+          Birçok şirkette izin talepleri kâğıtla ya da e-postayla gelir. Çalışan, talebinin ulaşıp ulaşmadığını sorar. Ekip lideri talepleri izlemekte zorlanır.
+
+          Bu örnek, çok çalışanı olan bir şirketi anlatır. Şirket izin taleplerini {{product}} üzerinde yönetir. Örnekte gerçek bir müşteri yoktur. Örnek yalnız koddaki özellikleri anlatır.
       approach:
-        title: "Dönüm noktası"
-        md: |
-          Ekibimiz {{app}} uygulamasını devreye aldı ve rolleri şirketin var olan dizininden olduğu gibi aktardı. Çalışanlar Nordlicht'in kendi kimlik hizmetiyle giriş yapıyor, kimsenin yeni bir parola ezberlemesi gerekmedi. Bugün bir forklift operatörü talebini mola sırasında gönderiyor ve talep çoğu zaman bir sonraki vardiya başlamadan onaylanmış oluyor.
+        title: "Adım adım"
+        text: "Geçiş beş adımda ilerler."
+      step-app:
+        title: "İnsan kaynakları uygulamasını kurun"
+        text: "İzin taleplerini ayrı bir insan kaynakları uygulaması yönetir. Bu uygulama Türkiye için yazıldı. Uygulama şirketin kendi sitesinde çalışır. GPL-3.0 bir açık kaynak lisansıdır. Uygulama bu lisansla dağıtılır. Uygulama ürün deposunun dışında durur."
+      step-roles:
+        title: "Rolleri ve izinleri belirleyin"
+        text: "Erişim üç katmandan oluşur. Rol izni bir işi açar. Erişim kuralı kayıtları daraltır. Örneğin ekip lideri yalnız kendi ekibinin taleplerini görür. Alan düzeyi tek tek alanları kapatır. Örneğin izin bakiyesi yalnız yetkili kişilere görünür. Site yöneticisi yalnız kendi sahip olduğu hakları verebilir."
+      step-check:
+        title: "Kimin neyi gördüğünü denetleyin"
+        text: "Site yöneticisi, bir kişinin bir izni neden taşıdığını sorabilir. Sistem her kayıt türü için bir erişim özeti gösterir. Sistem her izin değişikliğini bir kayda yazar. Bu kayıt sonradan değiştirilemez."
+      step-notify:
+        title: "Doğru kişiye haber verin"
+        text: "Bildirim uygulamada ve e-postayla gelir. Kanal, bildirimin geldiği yoldur. Her kişi her olay türü için kanal seçer. Sistem alıcıları yalnız şirketin bugünkü üyelerinden seçer. Bildirim önce alıcının dilinde yazılır. Alıcının dili yoksa şirketin dili kullanılır. Şirketin dili de yoksa bildirim İngilizce olur."
+      step-ai:
+        title: "Yapay zekâ hazırlar, kişi karar verir"
+        text: "Yapay zekâ asistanı bir değişiklik önerebilir. Örneğin bir talebin durumunu değiştirmeyi önerir. Önizleme, değişikliğin yapılmadan önceki hâlidir. Bir kişi önizlemeyi görür. Kişi öneriyi onaylar ya da reddeder. Sistem her adımı bir kayda yazar."
       results:
-        title: "Neler değişti?"
-      res-weeks:
-        title: "haftada kullanıma geçiş"
-      res-queries:
-        title: "insan kaynaklarına gelen soruda azalma"
-      res-people:
-        title: "çalışan izin talebini dijital olarak iletiyor"
-      quote:
-        title: "Kendi sözleriyle"
-      story-quote:
-        quote: "Eskiden pazartesileri masamda bir yığın kâğıt beni beklerdi, bazılarını okumakta bile zorlanırdım. Üç hafta sonra o yığın ortadan kalktı. Artık neredeyse kimse talebinin ulaşıp ulaşmadığını sormuyor. Herkes kendi gözüyle görüyor."
-        role: "İnsan Kaynakları Müdürü"
+        title: "Koddaki kurallar"
+        text: "Bu değerler ürünün kodundan alındı. Değerler 25 Aralık 2026 Cuma günü denetlendi."
+      res-layers:
+        title: "katmanlı erişim düzeni"
+      res-channels:
+        title: "bildirim kanalı, uygulama ve e-posta"
+      res-database:
+        title: "veritabanı, her şirket için ayrı"
+      for-your-team:
+        title: "Ekibiniz için anlamı"
+        md: |
+          - Çalışanlarınız bildirimi kendi dilinde alır. Ürünün ekranları İngilizce ve Türkçedir.
+          - Tarih, sayı ve para tutarı Türkiye biçiminde görünür. Her kişi kendi saat dilimini görür.
+          - Kimlik numaraları ekranda gizlenir. Ekranda yalnız son haneler görünür.
+          - Her şirketin kendi veritabanı vardır. Bu yüzden bir şirketin izin verisi başka şirketin tablosuna girmez.
+
+          Ayrıntıları üç sayfada bulabilirsiniz: [Kimlik ve erişim](/~features/identity-access), [Bildirimler](/~features/notifications) ve [Türkiye yerelleştirmesi](/~features/localisation).
+
+          Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

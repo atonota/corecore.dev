@@ -9,7 +9,7 @@ translations:
   de-DE:
     status: published
     title: Impressum
-    summary: Angaben gemäß § 5 DDG.
+    summary: Angaben zum Anbieter dieser Website gemäß § 5 Digitale-Dienste-Gesetz (DDG), mit Anschrift und Kontaktmöglichkeit.
     texts:
       provider:
         title: Anbieter

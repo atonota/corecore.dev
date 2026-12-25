@@ -30,10 +30,10 @@
     "company": "Şirket",
     "trust": "Güven ve sorumluluk",
     "cookieSettings": "Çerez ayarları",
-    "summary": "{product}, olgun bir uygulama çatısı üzerinde çalışan açık kaynak bir SaaS SDK'sıdır. Ürün geliştiriliyor ve henüz canlı değil.",
-    "licence": "{product} kodu MIT lisanslıdır.",
+    "summary": "{product}, çok kiracılı uygulamalar için açık kaynaklı bir SaaS platformudur. Kod hazır ve testlerden geçti. Sırada kurulum var.",
+    "licence": "{product} çekirdeği MIT lisanslıdır. Barındırma paneli için yazılan bir eklenti AGPL-3.0 lisanslıdır.",
     "noTracking": "Bu site çerez ve analiz aracı kullanmaz.",
-    "checked": "Bilgiler {date} günü proje belgeleriyle karşılaştırıldı.",
+    "checked": "Bu bilgileri {date} günü ürün deposunun ana dalıyla karşılaştırdık.",
     "copyright": "© {year} {company}",
     "noTraining": "Bu sitedeki metinler ve fotoğraflar yapay zekâ modellerinin eğitiminde kullanılamaz."
   },
@@ -42,15 +42,15 @@
     "ready": "Hazır",
     "progress": "Geliştiriliyor",
     "planned": "Planlandı",
-    "readyText": "Kod birleşti ve testleri geçti. Henüz hiçbir şey canlı değil.",
+    "readyText": "Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı.",
     "progressText": "İşin bir kısmının kodu var. Geliştirme sürüyor.",
     "plannedText": "İş belgelerde tanımlı. Bu iş için henüz kanıtlı kod yok.",
     "legendTitle": "Durum etiketleri ne anlama gelir?",
-    "source": "Durumlar şirket içi gereksinim listemizden alındı."
+    "source": "Durumları 25 Aralık 2026 Cuma günü ürün deposunun ana dalına göre verdik."
   },
   "notice": {
-    "notLiveTitle": "Ürün geliştiriliyor ve henüz canlı değil",
-    "notLiveText": "{product} henüz canlı değil. Kayıt, ödeme ve müşteri çalışma alanı açık değil. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.",
+    "notLiveTitle": "Kod hazır, sırada kurulum var",
+    "notLiveText": "{product} kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Ortamlar çalışınca kayıt ve ödemeyi açacağız. Fiyatları da o zaman yayımlayacağız.",
     "draftLegalTitle": "Taslak: hukukçu onayı bekliyor",
     "draftLegalText": "Bu metin bir taslaktır. Bir hukukçu metni henüz incelemedi. Metin {date} günkü durumu anlatır."
   },
@@ -64,17 +64,18 @@
     "all": "Tümü",
     "featured": "Öne çıkan",
     "latest": "En yeni haber",
-    "readStory": "Hikâyeyi oku"
+    "readStory": "Örneği oku"
   },
   "detail": {
     "back": {
       "products": "Bütün ürünleri gör",
       "services": "Bütün hizmetleri gör",
       "solutions": "Bütün çözümleri gör",
-      "customer_stories": "Bütün müşteri hikâyelerini gör",
+      "customer_stories": "Bütün kullanım örneklerini gör",
       "resources": "Bütün kaynakları gör",
       "news": "Bütün haberleri gör",
-      "jobs": "Bütün iş ilanlarını gör"
+      "jobs": "Bütün iş ilanlarını gör",
+      "features": "Bütün platform alanlarını gör"
     },
     "publishedBy": "{org} ekibi yayımladı",
     "toc": "Bu sayfada",
@@ -88,7 +89,7 @@
     "solutions": "İlgili çözümler",
     "services": "İlgili hizmetler",
     "resources": "İlgili kaynaklar",
-    "stories": "Müşteri hikâyeleri",
+    "stories": "Kullanım örnekleri",
     "faq": "Sık sorulan sorular"
   },
   "solution": {
@@ -96,7 +97,7 @@
     "approach": "Önerilen yol",
     "products": "Kullanılan ürünler",
     "services": "İlgili hizmetler",
-    "stories": "Müşteri hikâyeleri",
+    "stories": "Kullanım örnekleri",
     "resources": "İlgili kaynaklar",
     "ctaTitle": "Bizimle görüşün",
     "ctaText": "Bu çözüm işinize uyar mı? Sorunuzu iletişim sayfasından bize yazın."
@@ -151,7 +152,7 @@
   },
   "repo": {
     "backend": "Arka uç. Uygulamalar ve platform çekirdeği burada.",
-    "panel": "Headless panel. React ve bir tasarım sistemiyle yazılan arayüz.",
+    "panel": "Headless panel. Bu arayüz arka uçla yalnız API üzerinden konuşur.",
     "identity": "{idp}, kimlik ve erişim yönetimi ürünümüz.",
     "dev-site": "Bu site.",
     "app-site": "Müşteriler için yazılan site.",
@@ -162,7 +163,7 @@
   },
   "roadmap": {
     "level": "{level}. sıra",
-    "noDependency": "Başka bir faza bağlı değil.",
+    "noDependency": "Başka bir aşamaya bağlı değil.",
     "after": {
       "one": "{list} bitince başlar.",
       "other": "{list} bitince başlar."
@@ -185,7 +186,7 @@
     "company": "Şirket",
     "trust": "Güven",
     "legal": "Yasal ve hizmet sayfaları",
-    "exploreText": "Ürünler, hizmetler, çözümler ve müşterilerimizin hikâyeleri.",
+    "exploreText": "Ürünler, platform, hizmetler, çözümler ve kullanım örnekleri.",
     "resourcesText": "Rehberler, haberler ve hızlı yardımın yolu.",
     "companyText": "Kim olduğumuz, nasıl çalıştığımız ve bizimle nasıl çalışabileceğiniz.",
     "trustText": "Güvenlik, veri koruma ve veri işleme sözleşmeleri.",
@@ -216,12 +217,12 @@
   },
   "arch": {
     "title": "{product} mimarisi, yukarıdan aşağıya",
-    "desc": "Kullanıcı tarayıcıdan gelir. Giriş {idp} ile OIDC üzerinden yapılır. Headless panel ve AI asistanı kiracı sitelerine yalnız API ile bağlanır. Her kiracının kendi sitesi ve veri tabanı vardır. Kiracı ve site yönetimi siteleri, planları ve faturaları yönetir. Hepsi Almanya'daki veri merkezlerinde (AB) çalışır.",
+    "desc": "Kişi tarayıcıdan gelir. Giriş {idp} ile OIDC üzerinden yapılır. Panel ve yapay zekâ asistanı kiracı sitelerine yalnız API ile bağlanır. Her şirketin kendi sitesi ve kendi veritabanı vardır. Barındırma paneli siteleri, planları ve faturaları yönetir. Sistem Avrupalı bir bulut sağlayıcısında çalışacak.",
     "user": "Tarayıcıdaki kullanıcı",
     "signIn": "Giriş: {idp}",
     "oidc": "OIDC standardıyla",
     "panel": "Headless panel",
-    "panelTech": "React ve tasarım sistemi",
+    "panelTech": "API ile çalışan arayüz",
     "ai": "AI asistanı",
     "aiNote": "Her işlemi bir kişi onaylar",
     "api": "Yalnız API",
@@ -231,16 +232,16 @@
     "tenantsCore": "Her sitede platform çekirdeği",
     "sites": "Kiracı ve site yönetimi",
     "sitesNote": "Siteler, planlar, faturalar",
-    "hosting": "Almanya'daki veri merkezleri (AB)",
+    "hosting": "Avrupalı bir bulut sağlayıcısı",
     "envs": "alpha, beta, rc, production",
     "caption": "Çizim katmanları yukarıdan aşağıya gösterir. Yanındaki metin aynı bilgiyi verir."
   },
   "dep": {
     "title": "{product} ve {idp} arasındaki karşılıklı bağ",
-    "desc": "{idp}, {product} için girişi sağlar. {product} de {idp} ürününün uygulama katmanını kurmak için kullanılır.",
+    "desc": "{idp}, {product} için girişi sağlar. Planımıza göre {product} ileride {idp} ürününün uygulama katmanını da taşıyacak.",
     "productNote": "SaaS SDK",
     "idpNote": "Kimlik ve erişim yönetimi",
-    "builds": "{product}, {idp} ürününün uygulama katmanını kurar.",
+    "builds": "Planlandı: {product}, {idp} ürününün uygulama katmanını taşıyacak.",
     "gives": "{idp}, {product} için girişi sağlar.",
     "caption": "Oklar hangi ürünün diğerine ne verdiğini gösterir."
   },
@@ -379,5 +380,14 @@
     "rejectAll": "Tümünü reddet",
     "settings": "Ayarlar",
     "save": "Seçimimi kaydet"
+  },
+  "sheet": {
+    "open": "Ayrıntılar",
+    "close": "Kapat",
+    "hint": "Bütün bilgileri görmek için bir satıra dokunun."
+  },
+  "feature": {
+    "eyebrow": "Platform",
+    "related": "Platformun ilgili alanları"
   }
 }

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { allRoutes, validate } from './site-data.mjs';
 
-const COLLECTIONS = ['pages', 'products', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'] as const;
+const COLLECTIONS = ['pages', 'products', 'features', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'] as const;
 
 export type Records = Record<(typeof COLLECTIONS)[number], any[]>;
 

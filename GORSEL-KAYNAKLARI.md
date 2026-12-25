@@ -4,9 +4,9 @@ Bu liste `npm run images:credits` komutuyla üretilir. Listeyi elle düzenlemeyi
 
 Kaynak bilgisi `src/data/images.yaml` dosyasındadır. Bir fotoğrafı değiştirince önce o dosyayı güncelleyin. Sonra komutu yeniden çalıştırın.
 
-Sitede 59 fotoğraf var. Bunların 59 tanesi ücretsiz bir fotoğraf sitesinden indirildi.
+Sitede 50 fotoğraf var. Bunların 50 tanesi ücretsiz bir fotoğraf sitesinden indirildi.
 
-Örnek içerik listesinde 59 fotoğraf var. Liste, onaylanmamış her hazır fotoğrafı gösterir.
+Örnek içerik listesinde 50 fotoğraf var. Liste, onaylanmamış her hazır fotoğrafı gösterir.
 
 Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 
@@ -17,7 +17,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/home.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/home.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/resources)
 - Durum: örnek içerik (`demo: true`)
 
 ## 2. head-products
@@ -27,7 +27,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Hanna Lazar (https://unsplash.com/@potokvarte)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/products.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/products.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/products)
 - Durum: örnek içerik (`demo: true`)
 
 ## 3. head-services
@@ -37,7 +37,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/services.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/services.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/demo)
 - Durum: örnek içerik (`demo: true`)
 
 ## 4. head-solutions
@@ -47,7 +47,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/solutions.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/solutions.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/products), `src/data/photo-bands.yaml` (undefined, bands/partners)
 - Durum: örnek içerik (`demo: true`)
 
 ## 5. head-customers
@@ -57,7 +57,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Caden Norcott (https://unsplash.com/@cadennorcott)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/customers.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/customers.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/stories)
 - Durum: örnek içerik (`demo: true`)
 
 ## 6. head-resources
@@ -67,7 +67,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Gabriel Cox (https://unsplash.com/@pendulumphotographs)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/resources.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/resources.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/resources)
 - Durum: örnek içerik (`demo: true`)
 
 ## 7. head-news
@@ -87,7 +87,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/company.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/about)
 - Durum: örnek içerik (`demo: true`)
 
 ## 9. head-careers
@@ -97,7 +97,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/careers.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/careers.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/careers)
 - Durum: örnek içerik (`demo: true`)
 
 ## 10. head-partners
@@ -107,7 +107,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/partners.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/partners.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/stories), `src/data/photo-bands.yaml` (undefined, bands/partners)
 - Durum: örnek içerik (`demo: true`)
 
 ## 11. head-suppliers
@@ -137,7 +137,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: S O C I A L . C U T (https://unsplash.com/@socialcut)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/governance.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/governance.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/trust), `src/data/photo-bands.yaml` (undefined, bands/investors)
 - Durum: örnek içerik (`demo: true`)
 
 ## 14. head-investors
@@ -147,7 +147,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Jakub Żerdzicki (https://unsplash.com/@jakubzerdzicki)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/investors.yaml` (sayfa görseli ve kart görseli), `src/content/resources/news-atonota-investment.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/investors.yaml` (sayfa görseli ve kart görseli), `src/content/resources/news-atonota-investment.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/investors)
 - Durum: örnek içerik (`demo: true`)
 
 ## 15. head-support
@@ -157,7 +157,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Look Studio (https://unsplash.com/@lookphoto)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/support.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/support.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/support)
 - Durum: örnek içerik (`demo: true`)
 
 ## 16. head-contact
@@ -167,7 +167,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Brooke Cagle (https://unsplash.com/@brookecagle)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/contact.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/contact.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/talk), `src/data/photo-bands.yaml` (undefined, bands/support), `src/data/photo-bands.yaml` (undefined, cta/home), `src/data/photo-bands.yaml` (undefined, cta/services), `src/data/photo-bands.yaml` (undefined, cta/customers), `src/data/photo-bands.yaml` (undefined, cta/company), `src/data/photo-bands.yaml` (undefined, cta/suppliers), `src/data/photo-bands.yaml` (undefined, cta/investors)
 - Durum: örnek içerik (`demo: true`)
 
 ## 17. head-speak-up
@@ -337,7 +337,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Claudio Schwarz (https://unsplash.com/@purzlbaum)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-berlin)
+- Kullanıldığı yerler: `src/data/photo-bands.yaml` (undefined, bands/demo), `src/data/photo-bands.yaml` (undefined, bands/products), `src/data/photo-bands.yaml` (undefined, bands/careers), `src/data/photo-bands.yaml` (undefined, bands/partners), `src/data/photo-bands.yaml` (undefined, cta/products), `src/data/photo-bands.yaml` (undefined, cta/partners)
 - Durum: örnek içerik (`demo: true`)
 
 ## 34. office-istanbul
@@ -347,7 +347,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Anna Berdnik (https://unsplash.com/@aberdni)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/careers.yaml` (bölüm görseli, benefits/ben-remote), `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-istanbul)
+- Kullanıldığı yerler: `src/content/pages/careers.yaml` (bölüm görseli, benefits/work-repo), `src/data/photo-bands.yaml` (undefined, bands/talk), `src/data/photo-bands.yaml` (undefined, bands/resources), `src/data/photo-bands.yaml` (undefined, bands/careers), `src/data/photo-bands.yaml` (undefined, bands/support), `src/data/photo-bands.yaml` (undefined, bands/about), `src/data/photo-bands.yaml` (undefined, cta/news)
 - Durum: örnek içerik (`demo: true`)
 
 ## 35. office-london
@@ -357,7 +357,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Marek Lumi (https://unsplash.com/@mareklumi)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (ofis fotoğrafı, offices/office-london)
+- Kullanıldığı yerler: `src/data/photo-bands.yaml` (undefined, bands/demo), `src/data/photo-bands.yaml` (undefined, bands/talk), `src/data/photo-bands.yaml` (undefined, bands/stories), `src/data/photo-bands.yaml` (undefined, bands/trust), `src/data/photo-bands.yaml` (undefined, bands/investors), `src/data/photo-bands.yaml` (undefined, bands/about), `src/data/photo-bands.yaml` (undefined, cta/solutions)
 - Durum: örnek içerik (`demo: true`)
 
 ## 36. news-conference
@@ -417,7 +417,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Pascal Meier (https://unsplash.com/@zhpix)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/resources/architecture-layers.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/platform.yaml` (sayfa görseli ve kart görseli), `src/content/resources/architecture-layers.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 42. guide-tenant-model
@@ -497,7 +497,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Angelo Casto (https://unsplash.com/@jddartphotographer)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/trust.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/trust.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/trust)
 - Durum: örnek içerik (`demo: true`)
 
 ## 50. product-cloud
@@ -508,94 +508,4 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
 - Kullanıldığı yerler: `src/content/products/cloud.yaml` (sayfa görseli ve kart görseli)
-- Durum: örnek içerik (`demo: true`)
-
-## 51. portrait-johanna-brandt
-
-- Dosya: `src/assets/images/people/portrait-johanna-brandt.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/woman-in-black-blazer-wearing-eyeglasses-LfHSHTnrS8E
-- Fotoğrafçı: refargotohp (https://unsplash.com/@refargotohp)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/customer_stories/nordlicht.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-1)
-- Durum: örnek içerik (`demo: true`)
-
-## 52. portrait-imogen-ashford
-
-- Dosya: `src/assets/images/people/portrait-imogen-ashford.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/a-woman-wearing-glasses-and-a-suit-by-a-window-S7zGh1ySaaI
-- Fotoğrafçı: Michael Guertin (https://unsplash.com/@imik)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/customer_stories/brightwell.yaml` (kişi fotoğrafı, quote/story-quote), `src/content/pages/home.yaml` (kişi fotoğrafı, quotes/quote-3)
-- Durum: örnek içerik (`demo: true`)
-
-## 53. portrait-lena-hartmann
-
-- Dosya: `src/assets/images/people/portrait-lena-hartmann.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/man-in-black-suit-jacket-j9fbF44mfsw
-- Fotoğrafçı: Ana Itonishvili (https://unsplash.com/@aniitonishvili)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-ceo)
-- Durum: örnek içerik (`demo: true`)
-
-## 54. portrait-selin-aydin
-
-- Dosya: `src/assets/images/people/portrait-selin-aydin.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/a-smiling-woman-poses-in-front-of-a-wall-xSEFkIAopxA
-- Fotoğrafçı: Brooke Balentine (https://unsplash.com/@brookebalentine)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-design)
-- Durum: örnek içerik (`demo: true`)
-
-## 55. portrait-charlotte-byrne
-
-- Dosya: `src/assets/images/people/portrait-charlotte-byrne.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/woman-on-focus-photography-SJvDxw0azqw
-- Fotoğrafçı: Christina @ wocintechchat.com M (https://unsplash.com/@wocintechchat)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-security)
-- Durum: örnek içerik (`demo: true`)
-
-## 56. portrait-kerem-aksoy
-
-- Dosya: `src/assets/images/people/portrait-kerem-aksoy.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/a-man-with-a-beard-and-glasses-posing-for-a-picture-h0_elok-uKI
-- Fotoğrafçı: Christian Buehner (https://unsplash.com/@christianbuehner)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/customer_stories/atlas-olcum.yaml` (kişi fotoğrafı, quote/story-quote)
-- Durum: örnek içerik (`demo: true`)
-
-## 57. portrait-emre-yildiz
-
-- Dosya: `src/assets/images/people/portrait-emre-yildiz.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/smiling-man-in-light-blue-shirt-RtKn1I85Nhw
-- Fotoğrafçı: Ernest Flowers (https://unsplash.com/@ernestflowerss)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-cto)
-- Durum: örnek içerik (`demo: true`)
-
-## 58. portrait-oliver-pemberton
-
-- Dosya: `src/assets/images/people/portrait-oliver-pemberton.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/a-man-with-his-arms-crossed-standing-in-front-of-a-desk-bZo_L50z69E
-- Fotoğrafçı: Francis Odeyemi (https://unsplash.com/@cutinamoment)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-product)
-- Durum: örnek içerik (`demo: true`)
-
-## 59. portrait-jonas-weidner
-
-- Dosya: `src/assets/images/people/portrait-jonas-weidner.jpg`
-- Kaynak sayfası: https://unsplash.com/photos/man-in-black-dress-shirt-wearing-black-framed-eyeglasses-7tbQ9i0iBeQ
-- Fotoğrafçı: Fábio Lucas (https://unsplash.com/@fabiooulucas)
-- Lisans: Unsplash Lisansı (https://unsplash.com/license)
-- İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (kişi fotoğrafı, team/team-success)
 - Durum: örnek içerik (`demo: true`)

@@ -1,0 +1,249 @@
+id: identity-access
+type: feature
+owner: site-team
+order: 2
+readiness: ready
+related: [multi-tenancy, security, enterprise]
+product_ids: [sdk, panel, cloud]
+translations:
+  de-DE:
+    status: published
+    slug: identitaet-und-zugriff
+    title: Identität und Zugriff
+    summary: Personen melden sich über {{idp}} mit OIDC, Passkey oder zweitem Faktor an. Rollen, Zugriffsregeln und Feldebenen legen fest, was jede Person sieht.
+    body: |
+      {{idp}} ist das Identitätsprodukt von {{product}}. Es übernimmt Anmeldung, Sitzungen und Konten. In jeder Firmen-Site gilt ein Berechtigungsmodell mit drei Ebenen. Es legt fest, was eine Person sehen und ändern darf.
+
+      ## Anmeldung
+
+      Die Anmeldung läuft über OIDC mit PKCE (S256), `state` und `nonce`. Das System findet die Person über Aussteller und Subjekt.
+
+      - Eine eigene Prüfbibliothek kontrolliert jedes Token. Sie akzeptiert nur RS256, einen exakten Aussteller und genau eine Zielgruppe.
+      - Die Schlüssel lädt sie über HTTPS. Größe und Dauer des Downloads sind begrenzt.
+      - Eine Person kann sich über einen Link per E-Mail anmelden. Der Link gilt 300 Sekunden, nur einmal und nur im selben Browser.
+      - Die lokale Anmeldung mit Passwort lässt sich pro Site abschalten. Das gilt auch für die eingebauten sozialen Anmeldungen der Anwendung.
+      - Die Anmeldung mit sozialen Konten ist in der Konfiguration vorbereitet. Alle Anbieter sind zu Beginn abgeschaltet.
+
+      ## Zweiter Faktor und Passkeys
+
+      - TOTP mit 6 Ziffern ist verfügbar. Normale Nutzer werden nur danach gefragt, wenn sie TOTP eingerichtet haben.
+      - WebAuthn und Passkeys sind aktiviert.
+      - Plattform-Administratoren nutzen bei jeder Anmeldung einen Passkey oder einen Hardware-Schlüssel. TOTP reicht für sie nicht aus.
+      - Sensible Vorgänge verlangen eine erneute Anmeldung. Die letzte Anmeldung darf höchstens 300 Sekunden zurückliegen.
+      - Passwörter haben mindestens 12 Zeichen. Die letzten 5 Passwörter sind gesperrt. Eine Sperrliste gilt. Benutzername und E-Mail-Adresse sind als Passwort nicht erlaubt.
+      - Ein Schutz gegen wiederholtes Raten von Passwörtern ist aktiv.
+      - Zwei Konten lassen sich nur mit bestätigter E-Mail-Adresse und erneuter Passwortprüfung verknüpfen. Eine gleiche E-Mail-Adresse allein verknüpft nie.
+
+      ## Sitzungen
+
+      - Eine Sitzung in der Anwendung endet nach 1 Stunde ohne Aktivität und spätestens nach 24 Stunden.
+      - Ein Zugriffstoken des Identitätsservers gilt 300 Sekunden.
+      - Meldet sich eine Person beim Identitätsserver ab, informiert er die Anwendung direkt. Geht diese Nachricht verloren, erkennt eine Sitzungsprüfung bei jeder Anfrage die Abmeldung.
+      - Jede Person sieht ihre eigenen Sitzungen mit Gerätetyp und gekürzter IP-Adresse. Sie kann eine einzelne Sitzung beenden.
+
+      ## Anmeldung über die Firma
+
+      - Eine Organisation kann die Anmeldung über ihren eigenen Identitätsanbieter vorschreiben.
+      - Dafür braucht die Person eine bestätigte E-Mail-Adresse. Alternativ gilt ein freigegebener Ausnahmeeintrag mit Ablaufdatum.
+      - Ein Synchronisationsdienst empfängt signierte Identitätsereignisse. Er liest den aktuellen Stand neu und legt Personen im Control Panel und auf Firmen-Sites an oder sperrt sie.
+      - Fehlgeschlagene Ereignisse bleiben gespeichert und lassen sich erneut ausführen.
+      - Jede Schreibaktion braucht eine Vorschau, eine Prüfsumme und eine einmalige Freigabe.
+      - Ein vollständiger Test gegen einen laufenden Server steht noch aus.
+
+      ## Rollen und Berechtigungen
+
+      Der Zugriff hat drei Ebenen:
+
+      1. Die Rollenberechtigung öffnet eine Aktion.
+      2. Eine Zugriffsregel schränkt die Datensätze ein. Das System macht aus der Regel eine einzige Datenbankbedingung.
+      3. Die Feldebene schließt einzelne Felder.
+
+      - Ein Administrator sieht, warum eine Person eine Berechtigung hat. Er sieht auch eine Zusammenfassung pro Dokumenttyp.
+      - Administratoren können nur Rechte vergeben, die sie selbst besitzen.
+      - Änderungen an Berechtigungen und Rollen landen in einem Protokoll. Einträge lassen sich dort nur hinzufügen.
+      - Ein privater Link auf einen Datensatz gilt 7 Tage. Der Empfänger öffnet ihn mit seinen eigenen Rechten.
+      - Eine Person kann Zugriff auf einen Datensatz anfragen.
+      - Private Dateien öffnen sich über eine zeitlich begrenzte Download-Adresse.
+      - Auch Echtzeit-Kanäle prüfen die Berechtigung.
+
+      ## Support-Zugang und Kontolöschung
+
+      - Das Support-Team betritt eine Firmen-Site nur mit Zustimmung des Kunden.
+      - Der Kunde wählt ein Zeitfenster von 3, 6, 12 oder 24 Stunden.
+      - Der Zugang läuft über ein einmaliges Ticket, das 60 Sekunden gilt. Das System prüft die Zustimmung bei jeder Anfrage neu.
+      - Löscht eine Person ihr Konto, sperrt das System das Konto zuerst. Danach anonymisiert es die identifizierenden Felder. Geschäftsdaten bleiben erhalten.
+      - Verliert eine Person einen starken Schlüssel, braucht die Wiederherstellung die Freigabe einer zweiten, unabhängigen Person.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Wie melden sich Plattform-Administratoren an?
+        a: Sie nutzen bei jeder Anmeldung einen Passkey oder einen Hardware-Schlüssel. Ein TOTP-Code reicht für sie nicht aus.
+      - q: Darf das Support-Team unsere Site öffnen?
+        a: Nur mit Ihrer Zustimmung. Sie wählen ein Zeitfenster von 3, 6, 12 oder 24 Stunden. Das System prüft die Zustimmung bei jeder Anfrage.
+      - q: Was passiert, wenn eine Person ihr Konto löscht?
+        a: Das System sperrt das Konto und anonymisiert die identifizierenden Felder. Die Geschäftsdaten bleiben erhalten.
+  en-GB:
+    status: published
+    slug: identity-and-access
+    title: Identity and access
+    summary: People sign in through {{idp}} with OIDC, a passkey or a second factor. Roles, access rules and field levels decide what each person can see.
+    body: |
+      {{idp}} is the identity product of {{product}}. It handles sign-in, sessions and accounts. Inside each company site, a permission model with three layers applies. It decides what a person may see and change.
+
+      ## Sign-in
+
+      Sign-in uses OIDC with PKCE (S256), `state` and `nonce`. The system finds the person by issuer and subject.
+
+      - Its own verification library checks every token. It accepts only RS256, an exact issuer and a single audience.
+      - The library downloads signing keys over HTTPS. The size and duration of the download are limited.
+      - A person can sign in with a link sent by email. The link is valid for 300 seconds, works once and only in the same browser.
+      - Local password sign-in can be switched off per site. The same applies to the application's built-in social logins.
+      - Sign-in with social accounts is prepared in the configuration. All providers are switched off at the start.
+
+      ## Second factor and passkeys
+
+      - TOTP with 6 digits is available. Normal users are asked for it only if they have set it up.
+      - WebAuthn and passkeys are enabled.
+      - Platform administrators use a passkey or a hardware key at every sign-in. TOTP is not enough for them.
+      - Sensitive operations ask for a fresh sign-in. The last sign-in may be at most 300 seconds old.
+      - Passwords have at least 12 characters. The last 5 passwords cannot be reused. A list of banned passwords applies. The user name and the email address are not allowed as passwords.
+      - Protection against repeated password guessing is switched on.
+      - Two accounts can be linked only with a verified email address and a fresh password check. A matching email address alone never links accounts.
+
+      ## Sessions
+
+      - A session in the application ends after 1 hour without activity, and after 24 hours at the latest.
+      - An access token from the identity server is valid for 300 seconds.
+      - When a person signs out at the identity server, it tells the application directly. If this message gets lost, a session check on each request catches the sign-out.
+      - Every person sees their own sessions with device type and a shortened IP address. They can end a single session.
+
+      ## Corporate sign-in
+
+      - An organisation can require sign-in through its own identity provider.
+      - For this, the person needs a verified email address. As an alternative, an approved exception record with an expiry date applies.
+      - An identity sync service receives signed identity events. It reads the current state again, then creates or disables people on the control panel and on company sites.
+      - Failed events are kept and can be run again.
+      - Every write needs a preview, a digest and a single-use approval.
+      - A full test against a running server is still open.
+
+      ## Roles and permissions
+
+      Access has three layers:
+
+      1. The role permission opens an action.
+      2. An access rule narrows the records. The system turns the rule into a single database condition.
+      3. The field level closes single fields.
+
+      - An administrator can see why a person has a permission. They also see an access summary per document type.
+      - Administrators can grant only rights they hold themselves.
+      - Changes to permissions and roles go into a log. Entries can only be added to it.
+      - A private link to a record is valid for 7 days. The recipient opens it with their own permissions.
+      - A person can request access to a record.
+      - Private files open through a temporary download address.
+      - Real-time channels check permissions too.
+
+      ## Support access and account deletion
+
+      - The support team enters a company site only with the customer's consent.
+      - The customer chooses a window of 3, 6, 12 or 24 hours.
+      - Access uses a single-use ticket that is valid for 60 seconds. The system checks the consent again on every request.
+      - When a person deletes their account, the system first disables it. Then it anonymises the identifying fields. Business records are kept.
+      - When a person loses a strong key, recovery needs the approval of a separate reviewer.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: How do platform administrators sign in?
+        a: They use a passkey or a hardware key at every sign-in. A TOTP code is not enough for them.
+      - q: Can the support team open our site?
+        a: Only with your consent. You choose a window of 3, 6, 12 or 24 hours. The system checks the consent on every request.
+      - q: What happens when a person deletes their account?
+        a: The system disables the account and anonymises the identifying fields. Business records are kept.
+  tr-TR:
+    status: published
+    slug: kimlik-ve-erisim
+    title: Kimlik ve erişim
+    summary: Kişiler {{idp}} ile güvenli biçimde giriş yapar. Rol, erişim kuralı ve alan düzeyi her kişinin neyi göreceğini belirler.
+    body: |
+      {{idp}}, {{product}} için kimlik ürünüdür. Giriş, oturum ve hesap işlerini {{idp}} yönetir. Her şirket sitesinde üç katmanlı bir izin düzeni çalışır. Bu düzen kişinin neyi göreceğini ve neyi değiştireceğini belirler.
+
+      ## Giriş
+
+      Kişi OIDC ile giriş yapar. OIDC, giriş için kullanılan açık bir standarttır. Sistem girişi PKCE, `state` ve `nonce` denetimleriyle korur. Sistem kişiyi kimlik hizmetindeki kaydından bulur.
+
+      - Kimlik hizmeti girişten sonra bir jeton verir. Jeton, kişinin kim olduğunu gösteren dijital bir belgedir.
+      - Sistem her jetonu kendi yazdığı kodla denetler. Sistem yalnız tek bir imza türünü kabul eder. Jetonu veren ve alan taraf tam olarak tutmalıdır.
+      - Sistem imza anahtarlarını güvenli bağlantıyla indirir. İndirmenin boyutu ve süresi sınırlıdır.
+      - Kişi e-postayla gelen bir bağlantıyla da giriş yapabilir. Bağlantı 300 saniye geçerlidir. Bağlantı bir kez ve yalnız aynı tarayıcıda çalışır.
+      - Parolayla giriş site başına kapatılabilir. Uygulamanın hazır sosyal girişleri de site başına kapatılabilir.
+      - Sosyal hesapla giriş ayarlarda hazırdır. Bu girişlerin hepsi başlangıçta kapalıdır.
+
+      ## İkinci adım ve geçiş anahtarı
+
+      İkinci adım, paroladan sonra istenen ek bir denetimdir.
+
+      - TOTP, telefondaki bir uygulamanın ürettiği 6 haneli koddur. Kullanıcı bu kodu kurduysa sistem kodu ister.
+      - Geçiş anahtarı, parola yerine kullanılan dijital bir anahtardır. Sistem geçiş anahtarını ve WebAuthn standardını destekler.
+      - Platform yöneticileri her girişte geçiş anahtarı ya da donanım anahtarı kullanır. TOTP kodu yöneticiler için yetmez.
+      - Hassas işlemlerde sistem kişiden yeniden giriş ister. Son giriş en çok 300 saniye önce yapılmış olmalıdır.
+      - Parola en az 12 karakter olur. Kişi son 5 parolasını yeniden kullanamaz. Sistem yasak listedeki parolaları kabul etmez. Parola, kullanıcı adı ya da e-posta adresi olamaz.
+      - Sistem art arda yapılan yanlış parola denemelerini engeller.
+      - Kişi iki hesabını birbirine bağlayabilir. Bunun için e-posta adresi onaylı olmalıdır. Kişi parolasını da yeniden girer. Aynı e-posta adresi tek başına iki hesabı bağlamaz.
+
+      ## Oturum
+
+      Oturum, girişten çıkışa kadar geçen süredir.
+
+      - Kişi 1 saat işlem yapmazsa oturum kapanır. Oturum en geç 24 saat sonra kapanır.
+      - Kimlik hizmetinin verdiği erişim jetonu 300 saniye geçerlidir.
+      - Kişi kimlik hizmetinden çıkarsa kimlik hizmeti uygulamaya haber verir. Bu haber kaybolursa sistem çıkışı bir sonraki istekte yakalar.
+      - Kişi kendi oturumlarını listeler. Listede cihaz türü ve kısaltılmış IP adresi görünür. Kişi tek bir oturumu kapatabilir.
+
+      ## Şirket hesabıyla giriş
+
+      Kimlik sağlayıcı, bir şirketin çalışan hesaplarını tutan hizmettir.
+
+      - Şirket, kendi kimlik sağlayıcısıyla girişi zorunlu yapabilir.
+      - Bunun için kişinin e-posta adresi onaylı olmalıdır. Onaylı bir istisna kaydı da yeterlidir. İstisna kaydının bir bitiş tarihi vardır.
+      - Bir eşitleme hizmeti imzalı kimlik olaylarını alır. Hizmet güncel durumu yeniden okur. Sonra kişinin hesabını yönetim panelinde ve şirket sitelerinde açar ya da kapatır.
+      - Eşitleme hizmeti başarısız olayları saklar. Hizmet bu olayları yeniden çalıştırabilir.
+      - Her yazma işleminden önce bir ön izleme ve bir özet hazırlanır. Yazma işlemi tek kullanımlık bir onay ister.
+      - Çalışan bir sunucuyla tam deneme henüz yapılmadı.
+
+      ## Roller ve izinler
+
+      İzin düzeninde üç katman vardır:
+
+      1. Rol izni bir işlemi açar.
+      2. Erişim kuralı kayıtları daraltır. Sistem kuralı tek bir veritabanı koşuluna çevirir.
+      3. Alan düzeyi tek tek alanları kapatır.
+
+      - Yönetici, bir kişinin bir izne neden sahip olduğunu görebilir. Yönetici her belge türü için bir erişim özeti de görür.
+      - Yönetici yalnız kendi sahip olduğu hakları başkasına verebilir.
+      - Sistem izin ve rol değişikliklerini bir deftere yazar. Bu deftere yalnız yeni kayıt eklenir.
+      - Kişi bir kaydı özel bir bağlantıyla paylaşabilir. Bağlantı 7 gün geçerlidir. Alıcı kaydı kendi izniyle açar.
+      - Kişi erişimi olmayan bir kayıt için izin isteyebilir.
+      - Özel dosyalar geçici bir indirme adresiyle açılır.
+      - Sistem anlık güncelleme kanallarında da izni denetler.
+
+      ## Destek erişimi ve hesap silme
+
+      - Destek ekibi şirket sitesine yalnız müşteri onay verirse girer.
+      - Müşteri onay süresini seçer. Bu süre 3, 6, 12 ya da 24 saattir.
+      - Destek ekibi tek kullanımlık bir biletle girer. Bilet 60 saniye geçerlidir. Sistem onayı her istekte yeniden denetler.
+      - Kişi hesabını silerse sistem önce hesabı kapatır. Sonra kişiyi tanıtan alanları anonim yapar. Anonim bilgi hiçbir kişiye bağlanamaz. İş kayıtları silinmez.
+      - Kişi güçlü anahtarını kaybederse hesap kurtarılabilir. Kurtarma için ayrı bir denetçi onay verir.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: Platform yöneticileri nasıl giriş yapar?
+        a: Platform yöneticileri her girişte geçiş anahtarı ya da donanım anahtarı kullanır. TOTP kodu onlar için yetmez.
+      - q: Destek ekibi sitemize girebilir mi?
+        a: Destek ekibi yalnız siz onay verirseniz girer. Onay süresini siz seçersiniz. Sistem onayı her istekte yeniden denetler.
+      - q: Kişi hesabını silerse ne olur?
+        a: Sistem hesabı kapatır. Sonra kişiyi tanıtan alanları anonim yapar. İş kayıtları silinmez.

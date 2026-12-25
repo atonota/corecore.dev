@@ -3,109 +3,181 @@ type: customer_story
 owner: site-team
 image: story-brightwell
 order: 3
-demo: true
-company: "Brightwell Analytics Ltd."
+# Use case, not a customer: the eyebrow shows the product name in every language.
+company: "{{product}}"
 product_ids: [sdk, ai-assistant]
 solution_ids: [oidc-sign-in]
 service_ids: [training]
 sections:
-  - { id: challenge, type: prose, demo: true }
-  - { id: approach, type: prose, demo: true }
+  - { id: challenge, type: prose }
+  - id: approach
+    type: steps
+    items:
+      - { id: step-connect }
+      - { id: step-exception }
+      - { id: step-force }
+      - { id: step-sign-in }
+      - { id: step-ai }
   - id: results
     type: stats
-    demo: true
     band: true
     items:
-      - { id: res-afternoon, value: 1 }
-      - { id: res-admin, value: 35, unit: percent }
-      - { id: res-teams, value: 12 }
-  - id: quote
-    type: testimonials
-    demo: true
-    items:
-      - { id: story-quote, person: Imogen Ashford, company: "Brightwell Analytics Ltd.", photo: portrait-imogen-ashford }
+      - { id: res-session, value: 24 }
+      - { id: res-stepup, value: 300 }
+      - { id: res-risk, value: 4 }
+  - { id: for-your-team, type: prose }
 translations:
   de-DE:
     status: published
-    slug: brightwell-analytics
-    title: "Ein Nachmittag, und die Anmeldung stand"
-    summary: "Brightwell Analytics nutzt seinen eigenen Identitätsdienst und den KI-Assistenten mit Freigabe. Zwölf Teams arbeiten heute damit, und die Verwaltungsarbeit ist um 35 Prozent geschrumpft."
-    industry: "Datenanalyse, Manchester"
+    slug: eigener-identitaetsdienst
+    title: "Den eigenen Identitätsdienst behalten"
+    summary: "Eine Firma behält ihren eigenen Identitätsdienst. Beschäftigte melden sich über OIDC an, und jede KI-Änderung wartet auf eine Freigabe."
+    industry: "Identität und Zugriff"
     texts:
       challenge:
         title: "Die Ausgangslage"
         md: |
-          Montagmorgen, Stand-up im Analyseteam. Für jedes Werkzeug auf der Liste meldet sich das Team über denselben Identitätsdienst an, und so sollte es auch bleiben. Ein zweites Anmeldesystem mit eigenen Passwörtern kam nicht infrage.
+          Viele Firmen betreiben einen eigenen Identitätsdienst. Er verwaltet die Konten der Beschäftigten. Alle melden sich mit demselben Konto bei jedem Werkzeug an. Ein zweites Anmeldesystem mit eigenen Passwörtern brächte mehr Risiko und mehr Arbeit.
+
+          Dieses Beispiel zeigt, wie eine solche Firma {{product}} mit ihrem vorhandenen Dienst nutzt. Es beschreibt keinen echten Kunden. Es beschreibt Funktionen, die im Code vorhanden sind.
       approach:
-        title: "Der Wendepunkt"
-        md: |
-          An einem einzigen Nachmittag war der vorhandene Dienst über OIDC an {{product}} angebunden. Danach folgte ein Schulungstag. Heute nutzen zwölf Teams den KI-Assistenten für ihre Berichte: Er schlägt Änderungen vor, und das Team gibt jede einzelne selbst frei. Berichte, die früher den Montag verschluckten, sind jetzt oft vor der Mittagspause fertig.
+        title: "Schritt für Schritt"
+        text: "Die Einrichtung läuft in fünf Schritten."
+      step-connect:
+        title: "Identitätsdienst verbinden"
+        text: "Die Firma trägt ihren Identitätsdienst als Firmen-Anmeldung ihrer Organisation ein. Der Dienst muss eine bestätigte E-Mail-Adresse mitsenden."
+      step-exception:
+        title: "Bei Bedarf eine Ausnahme beantragen"
+        text: "Manche Dienste senden diese Bestätigung nie. Dann braucht die Firma einen Ausnahmeeintrag. Er nennt die E-Mail-Domains der Firma. Jede Domain wird mit einem DNS-TXT-Eintrag nachgewiesen. Domains öffentlicher Mail-Dienste sind gesperrt. Eine andere Person gibt den Eintrag frei, nie die KI. Die Ausnahme endet an einem festen Datum."
+      step-force:
+        title: "Firmen-Anmeldung vorschreiben"
+        text: "Die Organisation kann die Anmeldung über den Firmendienst vorschreiben. Die Anmeldung mit lokalem Passwort lässt sich pro Site abschalten. Das gilt auch für die eingebauten Social-Logins."
+      step-sign-in:
+        title: "Beschäftigte melden sich über OIDC an"
+        text: "Die Anmeldung läuft über OIDC mit PKCE. Eine Sitzung öffnet sich nur für Mitglieder der Firma. Endet eine Mitgliedschaft, endet auch der Zugang zu dieser Firma. Nach 1 Stunde ohne Aktivität endet die Sitzung, spätestens nach 24 Stunden."
+      step-ai:
+        title: "Die KI schlägt vor, ein Mensch entscheidet"
+        text: "Teams nutzen den KI-Assistenten. Jede Schreibaktion der KI ist ein Vorschlag mit Vorschau. Ein Mensch gibt ihn frei oder lehnt ihn ab. Bei der Freigabe baut der Server die Vorschau neu auf. Hat sich etwas geändert, führt er den Vorschlag nicht aus. Auf der höchsten Risikostufe muss eine zweite Person zustimmen."
       results:
-        title: "Was sich verändert hat"
-      res-afternoon:
-        title: "Nachmittag für die Anbindung"
-      res-admin:
-        title: "weniger Zeit für Verwaltungsarbeit"
-      res-teams:
-        title: "Teams arbeiten mit dem KI-Assistenten"
-      quote:
-        title: "Im O-Ton"
-      story-quote:
-        quote: "Ich hatte mir dafür mehrere Tage freigehalten. Fertig waren wir an einem Nachmittag. Das ist eben OIDC: Man muss nichts erfinden, man muss es nur sauber einstellen."
-        role: "Leiterin Plattformentwicklung"
+        title: "Die Regeln in Zahlen"
+        text: "Werte aus dem Produktcode, geprüft am Freitag, 25. Dezember 2026."
+      res-session:
+        title: "Stunden, dann endet jede Sitzung"
+      res-stepup:
+        title: "Sekunden darf eine Anmeldung vor einer sensiblen Aktion alt sein"
+      res-risk:
+        title: "Risikostufen ordnen KI-Vorschläge ein"
+      for-your-team:
+        title: "Was das für Ihr Team bedeutet"
+        md: |
+          - Ihre Beschäftigten behalten ein einziges Konto. Es liegt in Ihrem eigenen Identitätsdienst.
+          - Ihre Administration bestimmt, wer Mitglied der Firma ist.
+          - Die KI ändert nichts unbemerkt. Jeder Aufruf, jede Ablehnung, jede Freigabe und jede Rücknahme steht im Protokoll.
+          - Passwörter und geheime Felder erreichen das Modell nie. Personenbezogene Daten werden vor dem Versand maskiert.
+
+          Mehr dazu auf den Seiten [Identität und Zugriff](/~features/identity-access) und [KI mit Freigabe](/~features/ai-approval).
+
+          Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
     status: published
-    slug: brightwell-analytics
-    title: "Sign-in connected in a single afternoon"
-    summary: "Brightwell Analytics uses its own identity service and the AI assistant with human approval. Twelve teams now work this way, and admin work has shrunk by 35 per cent."
-    industry: "Data analytics, Manchester"
+    slug: own-identity-provider
+    title: "Keep your own identity provider"
+    summary: "A company keeps its own identity provider. Staff sign in over OIDC, and every change the AI proposes waits for a person to approve it."
+    industry: "Identity and access"
     texts:
       challenge:
-        title: "Where it started"
+        title: "Where it starts"
         md: |
-          Monday morning, stand-up in the analytics team. For every tool on the list, the team signed in through the same identity service, and that was how it was meant to stay. A second sign-in system with passwords of its own was out of the question.
+          Many companies run their own identity provider. It holds the accounts of their staff. Everyone signs in to every tool with the same account. A second sign-in system with its own passwords would add risk and work.
+
+          This example shows how such a company uses {{product}} with the provider it already has. It describes no real customer. It describes features that exist in the code.
       approach:
-        title: "The turning point"
-        md: |
-          The existing service was connected to {{product}} over OIDC in a single afternoon. A training day followed. Today twelve teams use the AI assistant for their reports: it proposes changes, and the team approves each one itself. Reports that used to swallow Monday are now often finished before lunch.
+        title: "Step by step"
+        text: "The setup runs in five steps."
+      step-connect:
+        title: "Connect the identity provider"
+        text: "The company adds its identity provider as the corporate sign-in of its organisation. The provider must send a confirmed email address."
+      step-exception:
+        title: "Request an exception if needed"
+        text: "Some providers never send that confirmation. The company then needs an exception record. The record lists the company's email domains. Each domain is proven with a DNS TXT record. Domains of public mail services are refused. Another person approves the record, never the AI. The exception ends on a set date."
+      step-force:
+        title: "Make corporate sign-in mandatory"
+        text: "The organisation can require sign-in through its corporate provider. Sign-in with a local password can be switched off per site. The same applies to the built-in social sign-ins."
+      step-sign-in:
+        title: "Staff sign in over OIDC"
+        text: "Sign-in runs over OIDC with PKCE. A session opens only for members of the company. When a membership ends, access to that company ends too. A session ends after 1 hour without activity and after 24 hours at the latest."
+      step-ai:
+        title: "The AI proposes, a person decides"
+        text: "Teams use the AI assistant. Every write by the AI is a proposal with a preview. A person approves or rejects it. At approval the server builds the preview again. If anything has changed, it does not run the proposal. At the highest risk level a second person must agree."
       results:
-        title: "What changed"
-      res-afternoon:
-        title: "afternoon to connect"
-      res-admin:
-        title: "less time on admin work"
-      res-teams:
-        title: "teams work with the AI assistant"
-      quote:
-        title: "In her own words"
-      story-quote:
-        quote: "I’d blocked out several days for it. We were done in an afternoon. That’s OIDC for you: you don’t have to invent anything, you just have to configure it properly."
-        role: "Head of Platform Engineering"
+        title: "The rules in numbers"
+        text: "Values from the product code, checked on Friday 25 December 2026."
+      res-session:
+        title: "hours, then every session ends"
+      res-stepup:
+        title: "seconds is the oldest sign-in a sensitive action accepts"
+      res-risk:
+        title: "risk levels sort AI proposals"
+      for-your-team:
+        title: "What this means for your team"
+        md: |
+          - Your staff keep a single account. It stays in your own identity provider.
+          - Your administrators decide who is a member of the company.
+          - The AI changes nothing unseen. Every call, denial, approval and revert is written to a log.
+          - Passwords and secret fields never reach the model. Personal data is masked before it leaves the server.
+
+          Read more on [Identity and access](/~features/identity-access) and [AI with approval](/~features/ai-approval).
+
+          The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
   tr-TR:
     status: published
-    slug: brightwell-analytics
-    title: "Bir öğleden sonra, giriş hazırdı"
-    summary: "Brightwell Analytics kendi kimlik hizmetini ve insan onayıyla çalışan AI asistanını kullanıyor. Bugün on iki ekip bu düzenle çalışıyor ve idari işlere harcanan zaman yüzde 35 azaldı."
-    industry: "Veri analizi, Manchester"
+    slug: kendi-kimlik-hizmeti
+    title: "Kendi kimlik hizmetinizle giriş"
+    summary: "Şirket kendi kimlik hizmetini korur. Çalışanlar OIDC ile giriş yapar. Yapay zekânın her değişikliği bir kişinin onayını bekler."
+    industry: "Kimlik ve erişim"
     texts:
       challenge:
-        title: "Her şey nasıl başladı?"
+        title: "Başlangıç noktası"
         md: |
-          Pazartesi sabahı, analiz ekibinin ayak üstü toplantısı. Ekip listedeki her araca aynı kimlik hizmetiyle giriş yapıyordu ve bu düzenin bozulmasını kimse istemiyordu. Kendi parolalarıyla gelen ikinci bir giriş sistemi söz konusu bile değildi.
+          Birçok şirketin kendi kimlik hizmeti vardır. Kimlik hizmeti, şirketin çalışan hesaplarını tutar. Çalışanlar her araca aynı hesapla girer. Kendi parolaları olan ikinci bir giriş düzeni risk getirir. Bu düzen ek iş de getirir.
+
+          Bu örnek böyle bir şirketi anlatır. Şirket {{product}} ürününü kendi kimlik hizmetiyle kullanır. Örnekte gerçek bir müşteri yoktur. Örnek yalnız koddaki özellikleri anlatır.
       approach:
-        title: "Dönüm noktası"
-        md: |
-          Var olan kimlik hizmeti tek bir öğleden sonrada OIDC ile {{product}} ürününe bağlandı. Ardından bir eğitim günü geldi. Bugün on iki ekip raporları için AI asistanını kullanıyor: Asistan değişiklik öneriyor, ekip her birini tek tek kendisi onaylıyor. Eskiden pazartesiyi baştan sona yutan raporlar artık çoğu zaman öğle arasından önce hazır.
+        title: "Adım adım"
+        text: "Kurulum beş adımda ilerler."
+      step-connect:
+        title: "Kimlik hizmetini bağlayın"
+        text: "Şirket kendi kimlik hizmetini kuruluşuna ekler. Bu hizmet şirket girişi olarak çalışır. Kimlik hizmeti onaylı bir e-posta adresi göndermelidir."
+      step-exception:
+        title: "Gerekirse istisna isteyin"
+        text: "Bazı kimlik hizmetleri e-posta onayını hiç göndermez. Bu durumda şirket bir istisna kaydı açar. Kayıt şirketin e-posta alan adlarını listeler. DNS, alan adlarının adres defteridir. Şirket her alan adını bir DNS kaydıyla kanıtlar. Herkese açık e-posta hizmetlerinin alan adları kabul edilmez. Kaydı başka bir kişi onaylar. Yapay zekâ bu kaydı onaylayamaz. İstisna belirli bir tarihte biter."
+      step-force:
+        title: "Şirket girişini zorunlu yapın"
+        text: "Kuruluş, şirket hesabıyla girişi zorunlu yapabilir. Parolayla giriş her site için ayrı kapatılabilir. Hazır sosyal girişler de aynı biçimde kapatılabilir."
+      step-sign-in:
+        title: "Çalışanlar OIDC ile girer"
+        text: "OIDC, giriş için kullanılan açık bir standarttır. Çalışanlar OIDC ile giriş yapar. Kişi şirketin üyesi değilse oturum açılmaz. Oturum, girişten çıkışa kadar geçen süredir. Üyelik biterse kişi o şirkete giremez. Kişi 1 saat işlem yapmazsa oturum kapanır. Oturum en geç 24 saat sonra kapanır."
+      step-ai:
+        title: "Yapay zekâ önerir, kişi karar verir"
+        text: "Ekipler yapay zekâ asistanını kullanır. Asistan bir değişiklik önerir. Önizleme, değişikliğin yapılmadan önceki hâlidir. Bir kişi önizlemeyi görür. Kişi öneriyi onaylar ya da reddeder. Sunucu onay anında önizlemeyi yeniden kurar. Bir şey değiştiyse sunucu öneriyi çalıştırmaz. En yüksek risk düzeyinde ikinci bir kişi de onay verir."
       results:
-        title: "Neler değişti?"
-      res-afternoon:
-        title: "öğleden sonrada kurulan bağlantı"
-      res-admin:
-        title: "idari işlere ayrılan zamanda azalma"
-      res-teams:
-        title: "ekip AI asistanıyla çalışıyor"
-      quote:
-        title: "Kendi sözleriyle"
-      story-quote:
-        quote: "Bu iş için takvimimde birkaç gün ayırmıştım. Bir öğleden sonrada bitirdik. OIDC'nin güzelliği de bu: Hiçbir şeyi yeniden icat etmeniz gerekmiyor, yalnızca düzgün ayarlamanız yetiyor."
-        role: "Platform Geliştirme Müdürü"
+        title: "Koddaki kurallar"
+        text: "Bu değerler ürünün kodundan alındı. Değerler 25 Aralık 2026 Cuma günü denetlendi."
+      res-session:
+        title: "saatlik en uzun oturum süresi"
+      res-stepup:
+        title: "saniyeden eski girişle hassas işlem yapılmaz"
+      res-risk:
+        title: "risk düzeyi yapay zekâ önerilerini ayırır"
+      for-your-team:
+        title: "Ekibiniz için anlamı"
+        md: |
+          - Çalışanlarınız tek bir hesap kullanır. Bu hesap sizin kimlik hizmetinizde durur.
+          - Yöneticileriniz şirketin üyelerini belirler.
+          - Yapay zekâ hiçbir şeyi gizlice değiştirmez. Sistem her isteği, reddi, onayı ve geri almayı kayda yazar.
+          - Model, metin üreten yapay zekâ programıdır. Parolalar ve gizli alanlar modele hiç gitmez.
+          - Sistem kişisel verileri sunucudan çıkmadan önce gizler.
+
+          Ayrıntıları iki sayfada bulabilirsiniz: [Kimlik ve erişim](/~features/identity-access) ve [Onaylı yapay zekâ](/~features/ai-approval).
+
+          Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

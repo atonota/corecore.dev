@@ -1,0 +1,164 @@
+id: model-gateway
+type: feature
+owner: site-team
+order: 5
+readiness: ready
+related: [ai-approval, billing, scale]
+product_ids: [ai-assistant, sdk]
+translations:
+  de-DE:
+    status: published
+    slug: modell-gateway
+    title: Modell-Gateway
+    summary: Alle KI-Aufrufe laufen durch ein Gateway. Es wählt das Modell, hält Schlüssel je Firma getrennt und begrenzt Kosten vor jedem Aufruf.
+    body: |
+      Das Modell-Gateway ist die einzige Verbindung zwischen {{product}} und einem KI-Modell. Jeder Aufruf läuft hindurch. Das Gateway wählt das Ziel, prüft Grenzen und schützt die Daten der Firma.
+
+      ## Freie Wahl des Anbieters
+
+      Der Anbieterkatalog hat fünf Einträge:
+
+      - drei große kommerzielle Modellanbieter,
+      - jeder kompatible Dienst,
+      - ein selbst betriebener lokaler Modelldienst.
+
+      Die Anbindung nutzt einfaches HTTP. Das Gateway braucht keine Bibliotheken der Anbieter. Eine Firma kann ihre eigene Modellverbindung speichern und vorher testen.
+
+      ## Routing und Ausweichziele
+
+      Das Gateway wählt das Modell nach der Aufgabe. Jede Route hat eine geordnete Liste von Ausweichzielen. Fällt ein Ziel aus, versucht das Gateway das nächste.
+
+      Ein Schutzschalter stoppt ein fehlerhaftes Modell. Nach 3 Fehlern pausiert das Modell für 60 Sekunden. Die Antwort enthält dann `retry_after`. So sieht der Aufrufer, wann ein neuer Versuch sinnvoll ist.
+
+      ## Schlüssel und Datenregion
+
+      Jede Firma hat ihre eigenen API-Schlüssel. Das Gateway liest einen Schlüssel erst beim Senden. Es liest ihn nur, wenn er zur Site der Anfrage gehört.
+
+      Eine Firma kann erlaubte Datenregionen festlegen. Dann nutzt das Gateway nur Endpunkte in diesen Regionen. Ein Endpunkt ohne Regionsangabe wird nie genutzt. Liegt kein Ziel in einer erlaubten Region, lehnt das Gateway die Anfrage ab.
+
+      ## Kosten und Kontingent
+
+      - Jede Firma hat ein monatliches Ausgabenlimit. Das Gateway reserviert die geschätzten Kosten vor dem Aufruf. Reicht das Limit nicht, findet kein Aufruf statt.
+      - Der Tarif legt ein monatliches KI-Kontingent fest. Es zählt Nachrichten und Tokens.
+      - Das Gateway misst die Nutzung. Eine Firma liest ihre monatliche Zusammenfassung ab.
+
+      ## Cache, Vorlagen und große Dateien
+
+      - Ein Antwort-Cache ist möglich. Er ist standardmäßig aus. Jeder Eintrag gilt nur für dieselbe Site, dieselbe Person und dieselbe Firma. Ändern sich die Rechte der Person, löscht das System ihre alten Einträge.
+      - Prompt-Vorlagen haben Versionen. Eine Anfrage nutzt nur veröffentlichte Versionen. Die Version bleibt während der Anfrage fest.
+      - Große PDF-Dateien gehen nie als Datei an einen Anbieter. Der Server liest den Text Seite für Seite und teilt ihn in Abschnitte. Jeder Abschnitt läuft durch das Gateway.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Kein KI-Dienst läuft bisher. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Kann eine Firma ihren eigenen Modellanbieter nutzen?
+        a: Ja. Sie speichert eine eigene Verbindung mit eigenem Schlüssel. Das Gateway testet die Verbindung vorher.
+      - q: Was passiert, wenn das Ausgabenlimit erreicht ist?
+        a: Das Gateway lehnt die Anfrage vor dem Aufruf ab. Es entstehen keine weiteren Kosten.
+      - q: Kann ich festlegen, wo meine Anfragen verarbeitet werden?
+        a: Ja. Die Firma legt erlaubte Datenregionen fest. Das Gateway nutzt nur Endpunkte in diesen Regionen.
+  en-GB:
+    status: published
+    slug: model-gateway
+    title: Model gateway
+    summary: All AI calls pass through one gateway. It picks the model, keeps keys separate per company and limits spending before every call.
+    body: |
+      The model gateway is the only link between {{product}} and an AI model. Every call passes through it. The gateway chooses the target, checks limits and protects the company's data.
+
+      ## Free choice of provider
+
+      The provider catalogue has five entries:
+
+      - three major commercial model vendors,
+      - any compatible service,
+      - a self-hosted local model runner.
+
+      The connection uses plain HTTP. The gateway needs no vendor libraries. A company can save its own model connection and test it first.
+
+      ## Routing and fallback targets
+
+      The gateway chooses the model by task. Every route has an ordered list of fallback targets. If one target fails, the gateway tries the next.
+
+      A circuit breaker stops a failing model. After 3 failures the model pauses for 60 seconds. The answer then carries `retry_after`. This tells the caller when a new attempt makes sense.
+
+      ## Keys and data region
+
+      Every company has its own API keys. The gateway reads a key only at send time. It reads it only when the key belongs to the site of the request.
+
+      A company can set the data regions it allows. The gateway then uses only endpoints in those regions. An endpoint without a region is never used. If no target is in an allowed region, the gateway refuses the request.
+
+      ## Spending and quota
+
+      - Every company has a monthly spending limit. The gateway reserves the estimated cost before the call. If the limit is not enough, no call is made.
+      - The plan sets a monthly AI quota. It counts messages and tokens.
+      - The gateway meters usage. A company reads its monthly summary.
+
+      ## Cache, templates and large files
+
+      - A response cache is available. It is off by default. Each entry applies only to the same site, person and company. When the person's access changes, the system deletes the old entries.
+      - Prompt templates have versions. A request uses only published versions. The version stays fixed during the request.
+      - Large PDF files never go to a vendor as a file. The server reads the text page by page and splits it into chunks. Each chunk passes through the gateway.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. No AI service is running yet. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Can a company use its own model provider?
+        a: Yes. It saves its own connection with its own key. The gateway tests the connection first.
+      - q: What happens when the spending limit is reached?
+        a: The gateway refuses the request before the call. No further cost arises.
+      - q: Can I choose where my requests are processed?
+        a: Yes. The company sets the data regions it allows. The gateway uses only endpoints in those regions.
+  tr-TR:
+    status: published
+    slug: model-gecidi
+    title: Model geçidi
+    summary: Bütün yapay zekâ çağrıları tek bir geçitten geçer. Geçit modeli seçer ve şirket anahtarlarını ayırır. Geçit harcamayı çağrıdan önce sınırlar.
+    body: |
+      Model, metin üreten yapay zekâ programıdır. Model geçidi, {{product}} ile model arasındaki tek kapıdır. Her çağrı bu kapıdan geçer. Geçit hedefi seçer. Geçit sınırları denetler ve şirketin verisini korur.
+
+      ## Sağlayıcıyı siz seçersiniz
+
+      Sağlayıcı, modeli çalıştıran hizmettir. Sağlayıcı listesinde beş seçenek vardır:
+
+      - üç büyük ticari model sağlayıcısı,
+      - bunlarla uyumlu her hizmet,
+      - şirketin kendi sunucusunda çalışan bir model.
+
+      Geçit sağlayıcılara sade HTTP ile bağlanır. Geçit, sağlayıcıların hazır kod paketlerini kullanmaz. Şirket kendi model bağlantısını kaydedebilir. Şirket bu bağlantıyı önce deneyebilir.
+
+      ## Yol seçimi ve yedek hedefler
+
+      Geçit modeli işin türüne göre seçer. Her yolun sıralı bir yedek hedef listesi vardır. Bir hedef çalışmazsa geçit sıradaki hedefi dener.
+
+      Bir koruma düzeni bozuk modeli durdurur. Model 3 kez hata verirse 60 saniye bekletilir. Bu durumda yanıt `retry_after` bilgisini taşır. Bu bilgi yeniden denemenin zamanını gösterir.
+
+      ## Anahtarlar ve veri bölgesi
+
+      API, programların birbiriyle konuştuğu kapıdır. API anahtarı bu kapının şifresidir. Her şirketin kendi API anahtarları vardır. Geçit anahtarı yalnız gönderme anında okur. Anahtar isteğin geldiği siteye ait değilse geçit anahtarı okumaz.
+
+      Şirket izin verdiği veri bölgelerini seçebilir. Bu durumda geçit yalnız bu bölgelerdeki adresleri kullanır. Bölgesi yazılmamış bir adres hiç kullanılmaz. İzinli bölgede hedef yoksa geçit isteği reddeder.
+
+      ## Harcama ve kota
+
+      - Her şirketin aylık bir harcama sınırı vardır. Geçit tahmini ücreti çağrıdan önce ayırır. Sınır yetmezse çağrı yapılmaz.
+      - Plan aylık bir yapay zekâ kotası belirler. Kota mesajları ve jetonları sayar. Jeton, modelin metni ölçtüğü küçük birimdir.
+      - Geçit kullanımı ölçer. Şirket aylık kullanım özetini okuyabilir.
+
+      ## Önbellek, şablonlar ve büyük dosyalar
+
+      - Önbellek, aynı cevabı yeniden kullanmak için tutulan kopyadır. Önbellek başta kapalıdır. Sistem bir kopyayı yalnız aynı sitede, aynı kişiye ve aynı şirkete verir. Kişinin yetkileri değişirse sistem eski kopyaları siler.
+      - İstem şablonu, modele giden hazır metindir. İstem şablonlarının sürümleri vardır. İstek yalnız yayımlanmış sürümü kullanır. Sürüm istek boyunca değişmez.
+      - Geçit büyük PDF dosyasını sağlayıcıya dosya olarak göndermez. Sunucu metni sayfa sayfa okur ve parçalara böler. Her parça geçitten geçer.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Hiçbir yapay zekâ hizmeti henüz çalışmıyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: Şirket kendi model sağlayıcısını kullanabilir mi?
+        a: Evet. Şirket kendi anahtarıyla kendi bağlantısını kaydeder. Geçit bu bağlantıyı önce dener.
+      - q: Harcama sınırı dolarsa ne olur?
+        a: Geçit isteği çağrıdan önce reddeder. Bu yüzden yeni bir ücret doğmaz.
+      - q: İsteklerin hangi bölgede işleneceğini seçebilir miyim?
+        a: Evet. Şirket izin verdiği veri bölgelerini seçer. Geçit yalnız bu bölgelerdeki adresleri kullanır.

@@ -4,34 +4,87 @@ kind: news
 owner: site-team
 image: news-hrms-pilot
 order: 22
-demo: true
-date: "2026-10-20"
+date: "2026-12-08"
 product_ids: [sdk, panel]
 translations:
   de-DE:
     status: published
-    slug: hrms-tr-pilotphase
-    title: "{{app}} startet in die Pilotphase"
-    summary: "Drei Unternehmen erproben Urlaubsanträge mit Freigabe im ganz normalen Arbeitsalltag."
+    slug: erste-anwendung-urlaubsantraege
+    title: "Erste Geschäftsanwendung: Urlaubsanträge mit Freigabe durch Menschen"
+    summary: "Die erste Geschäftsanwendung auf {{product}} bearbeitet Urlaubsanträge für Firmen in der Türkei. Eine KI darf eine Freigabe nur vorschlagen."
     body: |
-      Montag, kurz nach acht: Eine Mitarbeiterin beantragt Urlaub, und ihre Teamleitung gibt ihn frei, bevor der Kaffee kalt ist. So erproben drei Unternehmen {{app}} in der Pilotphase. Im Mittelpunkt stehen Urlaubsanträge, Freigaben und die Rollen der Teamleitungen.
+      Die erste Geschäftsanwendung auf {{product}} ist eine HR-Anwendung für Firmen in der Türkei. Sie beginnt mit einer Aufgabe: Urlaubsanträgen. Am Dienstag, 8. Dezember 2026, wurden ihre türkische Übersetzungsdatei und ihre Veröffentlichungsschritte in den Hauptzweig zusammengeführt.
 
-      Jede Rückmeldung fließt direkt in die nächsten Versionen ein. Der Pilot ist eine Werkstatt, kein Schaufenster.
+      ## Drei Rollen
+
+      - **Mitarbeitende** sehen ihren eigenen Datensatz und stellen Urlaubsanträge.
+      - **Teamleitungen** sehen ihr Team, das an sie berichtet. Sie sehen das Urlaubskonto und geben Anträge ihres Teams frei.
+      - **HR-Administration** sieht alle Mitarbeitenden der Firmen-Site. Sie kann Anträge freigeben und stornieren.
+
+      Teamleitungen und HR können ihre eigenen Anträge nicht freigeben.
+
+      ## Die KI schlägt vor, ein Mensch entscheidet
+
+      Das KI-Werkzeug erhält nur den Namen des Antrags. Es erstellt daraus einen Vorschlag. Die Vorschau zeigt die Version des Datensatzes und die Statusänderung. Sie enthält keinen Namen, keine Urlaubsdaten und keine Tageszahl. Gibt ein Mensch den Vorschlag frei, prüft die KI-Schicht die Berechtigung erneut. Der Schritt landet im Protokoll der KI-Aktionen. Mehr dazu unter [KI mit Freigabe](/~features/ai-approval).
+
+      ## Schutz der Daten
+
+      Das Urlaubskonto liegt auf einer höheren Berechtigungsstufe. Das direkte Teilen von Urlaubsanträgen ist abgeschaltet. Alte Wege, die Berechtigungen umgehen könnten, sind auf der Firmen-Site geschlossen. Die Lohnabrechnung gehört nicht zum Umfang.
+
+      ## Lizenz und Stand
+
+      Die HR-Anwendung ist nicht Teil des Kern-Repositorys. Sie steht unter GPL-3.0, weil die HR-App, auf der sie aufbaut, diese Lizenz nutzt. Die Anwendung ist noch nirgends installiert. Es gibt noch keine Pilotkunden. Zur Anmeldung und zu den Rollen lesen Sie [Identität und Zugriff](/~features/identity-access).
   en-GB:
     status: published
-    slug: hrms-tr-pilot
-    title: "{{app}} enters its pilot phase"
-    summary: "Three companies are testing leave requests with approval in the ordinary working week."
+    slug: first-application-leave-requests
+    title: "First business application: leave requests with human approval"
+    summary: "The first business application on {{product}} handles leave requests for companies in Türkiye. An AI tool may only propose an approval."
     body: |
-      Monday, just after eight: an employee requests leave, and her team lead approves it before the coffee has gone cold. This is how three companies are trying out {{app}} during the pilot. The focus is on leave requests, approvals and the roles of team leads.
+      The first business application on {{product}} is an HR application for companies in Türkiye. It starts with one task: leave requests. On Tuesday, 8 December 2026, its Turkish translation file and its release steps were merged into the main branch.
 
-      Every piece of feedback goes straight into the next versions. The pilot is a workshop, not a shop window.
+      ## Three roles
+
+      - **Employees** see their own record and submit leave requests.
+      - **Managers** see the team that reports to them. They see the leave balance and approve their team's requests.
+      - **HR administrators** see all employees on the company site. They can approve and cancel requests.
+
+      Managers and HR cannot approve their own requests.
+
+      ## AI proposes, a person decides
+
+      The AI tool receives only the name of the request. It creates a proposal from it. The preview shows the record version and the status change. It contains no name, no leave dates and no day count. When a person approves the proposal, the AI layer checks the permission again. The step is written to the AI action log. Read more under [AI with approval](/~features/ai-approval).
+
+      ## Protecting the data
+
+      The leave balance sits at a higher permission level. Direct sharing of leave requests is switched off. Old routes that could bypass permissions are closed on the company site. Payroll is out of scope.
+
+      ## Licence and status
+
+      The HR application is not part of the core repository. It uses GPL-3.0 because the HR app it builds on uses that licence. The application is not installed anywhere yet. There are no pilot customers yet. For sign-in and roles, read [identity and access](/~features/identity-access).
   tr-TR:
     status: published
-    slug: hrms-tr-pilot-donemi
-    title: "{{app}} pilot dönemine adım attı"
-    summary: "Üç pilot şirket, izin taleplerinin onay akışını sıradan bir iş haftasının tam ortasında deniyor."
+    slug: ilk-uygulama-izin-talepleri
+    title: "İlk iş uygulaması: insan onaylı izin talepleri"
+    summary: "{{product}} üzerindeki ilk iş uygulaması Türkiye'deki şirketlerin izin taleplerini yönetir. Yapay zekâ onayı yalnız önerebilir."
     body: |
-      Pazartesi sabahı, saat sekizi az geçiyor. Bir çalışan izin talebini gönderiyor, ekip lideri de çayı soğumadan onaylıyor. Üç şirket {{app}} uygulamasını pilot dönemde tam olarak böyle, gündelik işin akışı içinde deniyor. Odakta izin talepleri, onaylar ve ekip liderlerinin rolleri var.
+      {{product}} üzerindeki ilk iş uygulaması Türkiye'deki şirketler için bir insan kaynakları uygulamasıdır. Uygulama tek bir işle başlıyor. Bu iş izin talepleridir. Ekibimiz 8 Aralık 2026 Salı günü uygulamanın Türkçe çeviri dosyasını ana dala ekledi. Yayın adımları da aynı gün eklendi. Ana dal, ürün kodunun ortak ve onaylı hâlidir.
 
-      Gelen her geri bildirim doğrudan sonraki sürümlere işleniyor. Bu pilot bir vitrin değil, bir atölye.
+      ## Üç rol
+
+      - **Çalışan** kendi kaydını görür ve izin talebi gönderir.
+      - **Yönetici** kendisine bağlı ekibi görür. Yönetici izin bakiyesini de görür. Ekibinin taleplerini onaylar.
+      - **İnsan kaynakları yöneticisi** şirket sitesindeki bütün çalışanları görür. Talepleri onaylayabilir ve iptal edebilir.
+
+      Yönetici kendi talebini onaylayamaz. İnsan kaynakları yöneticisi de kendi talebini onaylayamaz.
+
+      ## Yapay zekâ önerir, insan karar verir
+
+      Yapay zekâ aracı yalnız talebin kayıt adını alır. Araç bu adla bir öneri hazırlar. Önizleme kaydın sürümünü ve durum değişikliğini gösterir. Önizlemede çalışanın adı yoktur. İzin tarihleri ve gün sayısı da yoktur. Kişi öneriyi onaylarsa yapay zekâ katmanı izni yeniden denetler. Sistem bu adımı yapay zekâ işlem kaydına yazar. Ayrıntılar [onaylı yapay zekâ](/~features/ai-approval) sayfasındadır.
+
+      ## Verinin korunması
+
+      İzin bakiyesi daha yüksek bir yetki düzeyindedir. İzin taleplerini doğrudan paylaşma kapalıdır. Yetkiyi atlayabilecek eski yollar şirket sitesinde kapalıdır. Bordro hesabı bu uygulamanın işi değildir.
+
+      ## Lisans ve bugünkü durum
+
+      İnsan kaynakları uygulaması ana ürün deposunda durmaz. Uygulama GPL-3.0 lisansını kullanır. Bunun nedeni, dayandığı insan kaynakları uygulamasının bu lisansı kullanmasıdır. Uygulama henüz hiçbir yere kurulmadı. Henüz pilot müşteri yok. Giriş ve rolleri [kimlik ve erişim](/~features/identity-access) sayfası anlatır.

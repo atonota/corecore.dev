@@ -10,7 +10,8 @@ Her sayfa ve her kayıt tek bir dosyadır. Dosyalar `src/content` klasöründedi
 - `products` klasöründe ürünler durur.
 - `services` klasöründe hizmetler durur.
 - `solutions` klasöründe çözümler durur.
-- `customer_stories` klasöründe müşteri hikâyeleri durur.
+- `features` klasöründe platform sayfaları durur. Her sayfa platformun bir yeteneğini anlatır.
+- `customer_stories` klasöründe kullanım örnekleri durur. Bir örnek, bir şirket türünün özellikleri nasıl kullandığını anlatır. Örneklerde gerçek olmayan şirket adı yoktur.
 - `resources` klasöründe rehberler, makaleler, etkinlikler ve haberler durur.
 - `jobs` klasöründe iş ilanları durur.
 
@@ -76,19 +77,14 @@ Yayından önce şunu yapın:
 
 Site `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküdür. `main` dalına yapılan her gönderim siteyi günceller. GitHub üzerindeki yayın akışı önce testleri çalıştırır. Testler geçerse site yayımlanır.
 
-Site bugün arama motorlarına kapalıdır. Bunu `src/site.config.mjs` dosyasındaki tek bir ayar belirler. Ayarın adı `SEARCH_INDEXING` olur.
+Site 25 Aralık 2026 Cuma günü arama motorlarına açıldı. Bunu `src/site.config.mjs` dosyasındaki tek bir ayar belirler. Ayarın adı `SEARCH_INDEXING` olur.
 
-- Ayar `false` ise her sayfada `noindex, nofollow` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller. Arama motoru sayfadaki bağlantıları da izlemez.
-- Ayar `true` ise bu etiket kalkar. Teşekkür sayfası ve bulunamayan sayfa yine arama sonuçlarına girmez. Yayın akışı her yayından sonra adresleri IndexNow ile Bing ve Yandex'e bildirir.
+- Ayar `true` ise sayfalar arama sonuçlarına girer. Teşekkür sayfası, yönlendirme sayfaları ve bulunamayan sayfa yine arama sonuçlarına girmez. Yayın akışı her yayından sonra adresleri IndexNow ile Bing ve Yandex'e bildirir.
+- Ayar `false` ise her sayfada `noindex, nofollow` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller.
 
 `robots.txt` dosyası taramaya her iki durumda da izin verir. Arama motoru etiketi ancak sayfayı okursa görür.
 
-Siteyi arama motorlarına açmak için şu adımları izleyin:
-
-1. `src/site.config.mjs` dosyasını açın.
-2. `SEARCH_INDEXING = false` satırını `SEARCH_INDEXING = true` yapın.
-3. `tests/scripts.test.mjs` dosyasında `the owner has not switched indexing on yet` satırını silin.
-4. Değişikliği `main` dalına gönderin.
+Arama ve yapay zekâ aramalarına uyumun bütün kuralları `SEO-CERCEVESI.md` dosyasındadır.
 
 Yayından önce şu bilgileri de tamamlayın:
 
@@ -185,7 +181,7 @@ Her sayfa `sections` listesinden oluşur. Bir bölümün türünü `type` satır
 
 Bir bölümün arka planı `band: true` ile renklenir. Uydurma bilgi taşıyan bölüme `demo: true` yazın.
 
-Liste sayfaları kayıtları kendiliğinden gösterir. Çözümler fotoğraflı kutularla görünür. Kutudaki sonuç satırı kaydın `outcome` alanından gelir. Müşteri hikâyesi kartı, hikâyenin ilk rakamını büyük gösterir. Kaynaklar sayfasında türe göre süzme düğmeleri vardır. Haberler sayfası en yeni haberi büyük gösterir. Diğer haberler tarih sırasıyla altta durur.
+Liste sayfaları kayıtları kendiliğinden gösterir. Çözümler fotoğraflı kutularla görünür. Kutudaki sonuç satırı kaydın `outcome` alanından gelir. Kullanım örneği kartı, örneğin ilk rakamını büyük gösterir. Kaynaklar sayfasında türe göre süzme düğmeleri vardır. Haberler sayfası en yeni haberi büyük gösterir. Diğer haberler tarih sırasıyla altta durur.
 
 ## Formlardaki seçim kutuları
 

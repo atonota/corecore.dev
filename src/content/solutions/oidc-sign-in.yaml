@@ -11,60 +11,72 @@ translations:
   de-DE:
     status: published
     slug: anmeldung-mit-jedem-oidc-anbieter
-    title: Anmeldung mit jedem OIDC-Anbieter
-    summary: "Standard ist {{idp}}. Sie können aber jeden Anbieter einsetzen, der OIDC unterstützt, und Ihre Leute melden sich so an, wie sie es gewohnt sind."
-    outcome: "Bestehender Identitätsdienst an einem Nachmittag angebunden"
+    title: Anmeldung mit OIDC und Firmen-Identitätsdienst
+    summary: "Ihre Leute melden sich über {{idp}} mit OIDC an. Eine Organisation kann ihren eigenen Identitätsdienst anbinden und dessen Nutzung vorschreiben."
+    outcome: "Eine Anmeldung mit Passkey, TOTP und Firmen-Identitätsdienst"
     blocks:
       audience:
         md: |
-          Diese Lösung richtet sich an Teams, die bereits einen Identitätsdienst haben oder einen bestimmten Dienst nutzen müssen.
+          Diese Lösung richtet sich an Teams, die eine sichere Anmeldung für viele Firmen brauchen. Sie passt auch zu Organisationen, die schon einen eigenen Identitätsdienst nutzen.
 
-          Niemand möchte sich ein weiteres Passwort merken, und keine IT-Abteilung möchte für jede Person ein weiteres Konto pflegen. OIDC ist der Standard, mit dem Anwendungen eine Anmeldung prüfen. Bindet sich eine Anwendung fest an einen einzigen Anbieter, wird ein späterer Wechsel teuer und mühsam.
+          Niemand möchte sich ein weiteres Passwort merken. Keine IT-Abteilung möchte für jede Person ein weiteres Konto pflegen. OIDC ist der offene Standard, mit dem Anwendungen eine Anmeldung prüfen.
       approach:
         md: |
-          - **Standard mit {{idp}}.** {{idp}} ist das Produkt des Projekts für Identitäts- und Zugriffsverwaltung.
-          - **Austauschbarer Anbieter.** {{product}} spricht OIDC. Ein anderer Anbieter kann {{idp}} ersetzen, die Wahl bleibt bei Ihnen.
-          - **Einmal anmelden, einmal abmelden.** Diese Funktion ist verfügbar: Code und Tests sind fertig, live ist sie noch nicht.
-          - **Dauerhafte Kennung.** Jede Person wird über Aussteller und Kennung des Anbieters zugeordnet. Eine neue E-Mail-Adresse, etwa nach einer Namensänderung oder einem Domainwechsel, ändert daran nichts.
+          - **Anmeldung über {{idp}}.** {{product}} meldet Personen über OIDC mit PKCE an. {{idp}} ist unser Produkt für Identität und Zugriff.
+          - **Firmen-Identitätsdienst.** Eine Organisation verbindet ihren eigenen Identitätsdienst mit {{idp}}. Sie kann vorschreiben, dass ihre Mitglieder sich nur darüber anmelden. Der Dienst muss bestätigte E-Mail-Adressen liefern. Sonst braucht es eine freigegebene, befristete Ausnahme.
+          - **Starke Faktoren.** TOTP und Passkeys stehen bereit. Plattform-Administratoren nutzen bei jeder Anmeldung einen Passkey oder Hardwareschlüssel.
+          - **Dauerhafte Zuordnung.** {{product}} ordnet jede Person über Aussteller und Kennung zu. Eine neue E-Mail-Adresse ändert daran nichts.
+          - **Sicheres Verknüpfen.** Zwei Konten werden nur mit bestätigter E-Mail-Adresse und erneuter Passwortprüfung verknüpft.
+          - **Abmeldung überall.** Meldet sich eine Person ab, erfährt {{product}} das im Hintergrund. Geht die Nachricht verloren, prüft {{product}} die Sitzung bei der nächsten Anfrage.
 
-          [Den Leitfaden zu OIDC und {{idp}} lesen](/~resources/oidc-guide)
+          SAML bieten wir nicht an. Der Code ist zusammengeführt und getestet. Ein vollständiger Test gegen einen laufenden Identitätsdienst steht noch aus. Die Umgebungen sind noch nicht installiert.
+
+          [Den Leitfaden zu OIDC und {{idp}} lesen](/~resources/oidc-guide) oder [Identität und Zugriff ansehen](/~features/identity-access)
   en-GB:
     status: published
     slug: sign-in-with-any-oidc-provider
-    title: Sign-in with any OIDC provider
-    summary: "{{idp}} is the default. But you can use any provider that supports OIDC, and your people sign in just as they always have."
-    outcome: "Your existing identity service connected in an afternoon"
+    title: Sign-in with OIDC and your corporate identity provider
+    summary: "Your people sign in through {{idp}} with OIDC. An organisation can connect its own identity provider and require its members to use it."
+    outcome: "One sign-in with passkeys, TOTP and your corporate identity provider"
     blocks:
       audience:
         md: |
-          This solution is for teams that already have an identity service or must use a specific one.
+          This solution is for teams that need secure sign-in for many companies. It also fits organisations that already use their own identity provider.
 
-          Nobody wants to remember yet another password, and no IT department wants to look after yet another account for every person. OIDC is the standard that applications use to verify a sign-in. If an application is tied to a single provider, switching later becomes costly and laborious.
+          Nobody wants to remember yet another password. No IT department wants to look after yet another account for every person. OIDC is the open standard applications use to verify a sign-in.
       approach:
         md: |
-          - **{{idp}} by default.** {{idp}} is the project's identity and access management product.
-          - **Your choice of provider.** {{product}} speaks OIDC. Another provider can replace {{idp}}, and the decision stays with you.
-          - **Sign in once, sign out once.** This capability is available: code and tests are done, but it is not live yet.
-          - **A permanent identifier.** Each person is matched by the provider's issuer and subject identifier. A new email address, after a change of name or domain for instance, changes nothing.
+          - **Sign-in through {{idp}}.** {{product}} signs people in over OIDC with PKCE. {{idp}} is our identity and access product.
+          - **Corporate identity provider.** An organisation connects its own identity provider to {{idp}}. It can require its members to sign in only that way. The provider must send verified email addresses. Otherwise an approved, time-limited exception is needed.
+          - **Strong factors.** TOTP and passkeys are ready. Platform administrators use a passkey or hardware key at every sign-in.
+          - **A lasting match.** {{product}} matches each person by issuer and subject. A new email address changes nothing.
+          - **Safe linking.** Two accounts are linked only with a verified email address and a fresh password check.
+          - **Sign-out everywhere.** When a person signs out, {{product}} learns about it in the background. If that notice is lost, {{product}} checks the session on the next request.
 
-          [Read the guide on OIDC and {{idp}}](/~resources/oidc-guide)
+          We do not offer SAML. The code is merged and tested. A full test against a running identity service is still open. The environments are not installed yet.
+
+          [Read the guide on OIDC and {{idp}}](/~resources/oidc-guide) or [see identity and access](/~features/identity-access)
   tr-TR:
     status: published
     slug: her-oidc-saglayicisiyla-giris
-    title: Her OIDC sağlayıcısıyla giriş
-    summary: "Varsayılan sağlayıcı {{idp}} ürünüdür. Yine de OIDC destekleyen her sağlayıcıyı kullanabilirsiniz ve ekibiniz alıştığı yoldan giriş yapmaya devam eder."
-    outcome: "Mevcut kimlik hizmetiniz bir öğleden sonrada bağlanır"
+    title: OIDC ve kurumun kimlik hizmetiyle giriş
+    summary: "Ekibiniz {{idp}} üzerinden OIDC ile giriş yapar. Bir kurum kendi kimlik hizmetini bağlayabilir ve üyelerine bu yolu zorunlu tutabilir."
+    outcome: "Geçiş anahtarı, TOTP ve kurumun kimlik hizmetiyle tek giriş"
     blocks:
       audience:
         md: |
-          Bu çözüm, hâlihazırda bir kimlik hizmeti olan ya da belirli bir hizmeti kullanmak zorunda olan ekipler içindir.
+          Bu çözüm, birçok şirket için güvenli giriş isteyen ekipler içindir. Kendi kimlik hizmetini kullanan kurumlar da bu çözümü kullanabilir.
 
-          Kimse aklında bir parola daha tutmak istemez. Hiçbir bilgi işlem ekibi de her kişi için bir hesap daha yönetmeye heves etmez. OIDC, uygulamaların bir girişi doğrulamak için kullandığı standarttır. Tek bir sağlayıcıya sıkı sıkıya bağlanan bir uygulamada sağlayıcıyı sonradan değiştirmek hem pahalı hem de zahmetli bir işe dönüşür.
+          Kimse bir parola daha ezberlemek istemez. Bilgi işlem ekibi de her kişi için yeni bir hesap yönetmek istemez. OIDC, uygulamaların girişi doğrulamak için kullandığı açık bir standarttır.
       approach:
         md: |
-          - **Varsayılan olarak {{idp}}.** {{idp}}, projenin kimlik ve erişim yönetimi ürünüdür.
-          - **Değiştirilebilir sağlayıcı.** {{product}} OIDC dilini konuşur. {{idp}} yerine başka bir sağlayıcı geçebilir ve seçim her zaman sizde kalır.
-          - **Bir kez giriş, bir kez çıkış.** Bu yetenek hazır: kodu ve testleri tamamlandı, ancak henüz canlıda çalışmıyor.
-          - **Kalıcı kimlik.** Her kişi, sağlayıcının yayıncı değeriyle (issuer) ve o kişiye verdiği kalıcı kimlikle eşleşir. Ad ya da alan adı değiştiği için e-posta adresi yenilense bile bu eşleşme bozulmaz.
+          - **{{idp}} ile giriş.** {{product}} kullanıcıları OIDC ile içeri alır. Giriş PKCE adlı korumayı kullanır. {{idp}}, kimlik ve erişim için geliştirdiğimiz üründür.
+          - **Kurumun kimlik hizmeti.** Kurum kendi kimlik hizmetini {{idp}} ürününe bağlar. Kurum, üyelerinin yalnız bu yoldan girmesini zorunlu tutabilir. Kimlik hizmeti doğrulanmış e-posta adresi göndermelidir. Göndermezse onaylı ve süreli bir istisna gerekir.
+          - **Güçlü doğrulama.** TOTP ve geçiş anahtarı hazırdır. TOTP, telefon uygulamasının ürettiği 6 haneli koddur. Geçiş anahtarı, parolasız giriş sağlayan dijital anahtardır. Platform yöneticileri her girişte geçiş anahtarı ya da donanım anahtarı kullanır.
+          - **Kalıcı eşleşme.** {{product}} her kişiyi yayıncı ve kalıcı kimlik numarasıyla eşleştirir. E-posta adresi değişse de eşleşme bozulmaz.
+          - **Güvenli hesap bağlama.** Sistem iki hesabı yalnız iki koşulla bağlar. E-posta adresi doğrulanmış olmalıdır. Kullanıcı parolasını yeniden girmelidir.
+          - **Her yerde çıkış.** Kullanıcı çıkış yaparsa {{product}} bunu arka planda öğrenir. Bildirim kaybolursa {{product}} oturumu bir sonraki istekte denetler.
 
-          [OIDC ve {{idp}} rehberini okuyun](/~resources/oidc-guide)
+          SAML desteği sunmuyoruz. Kod birleşti ve testlerden geçti. Çalışan bir kimlik hizmetiyle tam deneme henüz yapılmadı. Ortamlar henüz kurulmadı.
+
+          [OIDC ve {{idp}} rehberini okuyun](/~resources/oidc-guide). Ayrıca [kimlik ve erişim sayfasını okuyun](/~features/identity-access).

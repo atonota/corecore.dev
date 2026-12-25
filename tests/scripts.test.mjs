@@ -9,8 +9,12 @@ import { SEARCH_INDEXING } from '../src/site.config.mjs';
 
 test('demo items are found in records and sections', () => {
   const items = demoItems();
-  assert.ok(items.some((i) => i.collection === 'customer_stories' && !i.section));
-  assert.ok(items.some((i) => i.collection === 'pages' && i.id === 'home' && i.section === 'quotes'));
+  // Company facts that only the owner can supply (team, offices) are still sample content.
+  assert.ok(items.some((i) => i.collection === 'pages' && i.id === 'contact' && i.section === 'details'));
+  // Real content carries no demo flag (owner's order, 25 December 2026): products, platform pages,
+  // use cases and the home page were rewritten from the product repository.
+  for (const collection of ['customer_stories', 'features']) assert.ok(!items.some((i) => i.collection === collection), `${collection} carry no demo flag`);
+  assert.ok(!items.some((i) => i.collection === 'pages' && i.id === 'home'), 'the home page carries no demo flag');
   assert.ok(!items.some((i) => i.collection === 'products' && i.id === 'sdk'), 'real product facts carry no demo flag');
 });
 
@@ -19,19 +23,18 @@ test('demo:report writes a Turkish list with file paths', () => {
   assert.equal(run.status, 0);
   const text = readFileSync('DEMO-ICERIK-LISTESI.md', 'utf8');
   assert.match(text, /# Örnek içerik listesi/);
-  assert.match(text, /src\/content\/customer_stories\/nordlicht\.yaml/);
+  assert.match(text, /src\/content\/pages\/contact\.yaml/);
   assert.match(text, /## Almanca \(de-DE\)/);
 });
 
-test('the report lists every demo item, drafts included, with the right count', () => {
+test('the report lists every demo item with the right count; the former draft news item is real now', () => {
   const run = spawnSync(process.execPath, ['scripts/demo-report.mjs'], { encoding: 'utf8' });
   assert.equal(run.status, 0);
   const text = readFileSync('DEMO-ICERIK-LISTESI.md', 'utf8');
   const items = demoItems();
-  const draft = items.find((i) => i.id === 'news-draft-release');
-  assert.ok(draft, 'the draft news item is a demo item');
-  assert.match(text, /news-draft-release\.yaml/);
-  assert.match(text, /taslak/i);
+  // The 25 December 2026 release note replaced the sample draft (owner's order: no demo content).
+  assert.ok(!items.some((i) => i.id === 'news-draft-release'), 'the release note is real content');
+  assert.doesNotMatch(text, /news-draft-release\.yaml/);
   const reported = Number(text.match(/Listede (\d+) örnek içerik var/)[1]);
   assert.equal(reported, items.length);
 });
@@ -52,20 +55,18 @@ test('there is no publish lock any more; the demo list stays as the owner\'s che
 });
 
 // One switch decides indexing: both states are checked here, the built pages in indexing.spec.ts.
-test('robots meta: noindex, nofollow everywhere while indexing is off; once on, system pages noindex and large image previews elsewhere', () => {
-  assert.equal(SEARCH_INDEXING, false, 'the owner has not switched indexing on yet');
+// The owner opened the site to search engines on 25 December 2026 (the sister site did the same).
+test('robots meta: indexing is on; system pages noindex, every other page index with full snippets and large images', () => {
+  assert.equal(SEARCH_INDEXING, true, 'the owner switched indexing on');
   assert.equal(robotsContent({ indexing: false, noindex: false }), 'noindex, nofollow');
   assert.equal(robotsContent({ indexing: false, noindex: true }), 'noindex, nofollow');
-  assert.equal(robotsContent({ indexing: true, noindex: false }), 'max-image-preview:large');
-  assert.equal(robotsContent({ indexing: true, noindex: true }), 'noindex');
+  assert.equal(robotsContent({ indexing: true, noindex: false }), 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+  assert.equal(robotsContent({ indexing: true, noindex: true }), 'noindex, follow');
 });
 
-test('the IndexNow key file matches the key, and the ping does nothing while indexing is off', () => {
+test('the IndexNow key file matches the key', () => {
   const { INDEXNOW_KEY } = { INDEXNOW_KEY: readFileSync('src/site.config.mjs', 'utf8').match(/INDEXNOW_KEY = '([0-9a-f]{32})'/)[1] };
   assert.equal(readFileSync(`public/${INDEXNOW_KEY}.txt`, 'utf8'), INDEXNOW_KEY);
-  const run = spawnSync(process.execPath, ['scripts/indexnow.mjs'], { encoding: 'utf8' });
-  assert.equal(run.status, 0);
-  assert.match(run.stdout, /skipped/);
 });
 
 // White label (owner's order, 1 December 2026): the hashed deny list catches a planted name in the

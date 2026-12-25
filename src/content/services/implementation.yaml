@@ -3,54 +3,80 @@ type: service
 owner: site-team
 image: service-implementation
 order: 1
-demo: true
 product_ids: [sdk, panel, cloud]
 translations:
   de-DE:
     status: published
     slug: einfuehrung-und-migration
     title: "Einführung und Migration"
-    summary: "Wir ziehen Ihre bestehende Anwendung samt Daten auf {{product}} um. Nach festem Plan und ohne dass Ihr Betrieb stillsteht."
+    summary: "Wir bereiten den Umzug Ihrer Anwendung und Daten auf {{product}} vor: Bestandsaufnahme, Rechte, Datenimport, Anmeldung und Schulung Ihrer Administration."
     body: |
       ## Was wir übernehmen
 
-      - Eine gründliche Bestandsaufnahme Ihrer Daten, Rollen und Abläufe.
-      - Die Übernahme der Daten in die Mandanten-Sites.
-      - Die Anbindung Ihres Identitätsanbieters über OIDC.
-      - Die Schulung Ihrer Administration.
+      - **Bestandsaufnahme.** Wir erfassen Ihre Daten, Rollen und Abläufe.
+      - **Rechte abbilden.** Wir übertragen Ihre Rollen auf die drei Ebenen von {{product}}: Rolle, Datensatz und Feld. [Mehr zu Identität und Zugriff](/~features/identity-access)
+      - **Daten übernehmen.** {{product}} prüft eine Tabellendatei vor dem Import, ohne etwas zu schreiben. So sehen wir Fehler, bevor Daten auf die Site gelangen.
+      - **Anmeldung anbinden.** Wir richten die Anmeldung über {{idp}} ein. Auf Wunsch binden wir Ihren Firmen-Identitätsdienst an.
+      - **Türkische Einstellungen.** Wir richten Formate, Mehrwertsteuervorlagen und Wechselkurse ein, wenn Sie in der Türkei arbeiten. [Mehr zur Lokalisierung](/~features/localisation)
+      - **Schulung.** Wir schulen Ihre Administration.
 
-      ## Ergebnis
+      ## Ablauf
 
-      Nach sechs bis zehn Wochen arbeitet Ihr Team im neuen System. Bis zum Stichtag läuft die alte Lösung parallel weiter, als Sicherheitsnetz, das im besten Fall niemand braucht.
+      1. Wir besprechen Ihre heutige Lösung und Ihre Ziele.
+      2. Wir erstellen einen Plan mit Umfang und Reihenfolge.
+      3. Wir testen den Umzug mit Testdaten auf einer Test-Site.
+      4. Wir übernehmen die echten Daten, wenn Ihre Umgebung bereitsteht.
+
+      ## Stand
+
+      Der Code von {{product}} ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung. Bis dahin arbeiten wir mit Testdaten. Dauer und Preis legen wir gemeinsam im Angebot fest.
   en-GB:
     status: published
     slug: implementation-and-migration
     title: "Implementation and migration"
-    summary: "We move your existing application, data and all, to {{product}}. To a fixed plan and without bringing your business to a standstill."
+    summary: "We prepare the move of your application and data to {{product}}: inventory, rights, data import, sign-in and training for your administrators."
     body: |
       ## What we take on
 
-      - A thorough inventory of your data, roles and processes.
-      - Migrating your data to the tenant sites.
-      - Connecting your identity provider over OIDC.
-      - Training for your administrators.
+      - **Inventory.** We record your data, roles and processes.
+      - **Mapping rights.** We carry your roles over to the three layers of {{product}}: role, record and field. [More on identity and access](/~features/identity-access)
+      - **Moving data.** {{product}} checks a table file before import without writing anything. We see errors before data reaches the site.
+      - **Connecting sign-in.** We set up sign-in through {{idp}}. On request, we connect your corporate identity provider.
+      - **Turkish settings.** We set up formats, VAT templates and exchange rates if you work in Türkiye. [More on localisation](/~features/localisation)
+      - **Training.** We train your administrators.
 
-      ## Outcome
+      ## How it works
 
-      After six to ten weeks your team is working in the new system. Until the cut-over date the old solution keeps running in parallel, a safety net that, with luck, nobody will need.
+      1. We discuss your current solution and your goals.
+      2. We draw up a plan with scope and order.
+      3. We test the move with test data on a test site.
+      4. We move the real data once your environment is ready.
+
+      ## Status
+
+      The {{product}} code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation. Until then, we work with test data. We agree duration and price together in the offer.
   tr-TR:
     status: published
     slug: kurulum-ve-tasima
     title: "Kurulum ve taşıma"
-    summary: "Mevcut uygulamanızı verileriyle birlikte {{product}} ürününe taşırız. Belli bir plana göre ve işinizi durdurmadan."
+    summary: "Uygulamanızı ve verinizi {{product}} ürününe taşımaya hazırlarız. Yetkileri kurar, veriyi aktarır, girişi bağlar ve yöneticilerinizi eğitiriz."
     body: |
       ## Neleri üstleniriz?
 
-      - Verilerinizin, rollerinizin ve iş akışlarınızın titiz bir dökümünü çıkarırız.
-      - Verileri kiracı sitelerine aktarırız.
-      - Kimlik sağlayıcınızı OIDC ile bağlarız.
-      - Yöneticilerinizi eğitiriz.
+      - **Döküm.** Verilerinizi, rollerinizi ve iş akışlarınızı listeleriz.
+      - **Yetkiler.** Rollerinizi {{product}} içindeki üç düzeye aktarırız. Bu düzeyler rol, kayıt ve alan düzeyleridir. [Kimlik ve erişim sayfasını okuyun](/~features/identity-access)
+      - **Veri aktarma.** {{product}} bir tablo dosyasını içe almadan önce denetler. Bu denetim hiçbir şey yazmaz. Böylece hataları veri siteye girmeden görürüz.
+      - **Giriş.** Girişi {{idp}} üzerinden kurarız. İsterseniz kurumunuzun kimlik hizmetini de bağlarız.
+      - **Türkiye ayarları.** Türkiye'de çalışıyorsanız biçimleri, KDV şablonlarını ve döviz kurlarını kurarız. [Türkiye yerelleştirmesi sayfasını okuyun](/~features/localisation)
+      - **Eğitim.** Yöneticilerinizi eğitiriz.
 
-      ## Sonuç
+      ## Adımlar
 
-      Altı ile on hafta sonra ekibiniz yeni sistemde çalışır. Geçiş gününe kadar eski sistem de yenisiyle yan yana açık kalır. Bu, her şey yolunda giderse kimsenin ihtiyaç duymayacağı bir güvenlik ağıdır.
+      1. Bugünkü sisteminizi ve hedeflerinizi konuşuruz.
+      2. Kapsamı ve sırayı gösteren bir plan hazırlarız.
+      3. Taşımayı bir deneme sitesinde deneme verisiyle deneriz.
+      4. Ortamınız hazır olunca gerçek veriyi aktarırız.
+
+      ## Bugünkü durum
+
+      {{product}} kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak. O zamana kadar deneme verisiyle çalışırız. Süreyi ve fiyatı teklifte birlikte belirleriz.

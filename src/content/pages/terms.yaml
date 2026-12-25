@@ -12,7 +12,7 @@ translations:
   de-DE:
     status: published
     title: Nutzungsbedingungen
-    summary: Diese Bedingungen gelten für die Nutzung dieser Website.
+    summary: Diese Bedingungen gelten für die Nutzung dieser Website. Sie nennen Angebot, Aktualität, Lizenz und Gewährleistung.
     texts:
       scope:
         title: Was diese Website bietet
@@ -38,7 +38,7 @@ translations:
   en-GB:
     status: published
     title: Terms of use
-    summary: These terms apply to your use of this website.
+    summary: These terms apply to your use of this website. They cover its offer, how current it is, its licence and warranty.
     texts:
       scope:
         title: What this website offers
@@ -64,7 +64,7 @@ translations:
   tr-TR:
     status: published
     title: Kullanım koşulları
-    summary: Bu koşullar, bu sitenin kullanımı için geçerlidir.
+    summary: Bu koşullar bu sitenin kullanımı için geçerlidir. Koşullar sitenin sunduklarını, güncelliğini, lisansını ve güvencesini anlatır.
     texts:
       scope:
         title: Bu site ne sunar?

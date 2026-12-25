@@ -11,11 +11,11 @@ export function normalizeBase(value) {
 }
 
 /**
- * Search engine indexing switch (owner's decision, 1 December 2026). While it is false, every page
- * carries <meta name="robots"> and <meta name="googlebot"> with "noindex, nofollow"; robots.txt still
- * allows crawling so that crawlers can read those tags. Set it to true when the owner says so.
+ * Search engine indexing switch. The owner opened the site to search engines on 25 December 2026.
+ * While it is false, every page carries "noindex, nofollow". While it is true, only system pages
+ * (thank-you, redirects, 404) say "noindex, follow"; every other page may be indexed in full.
  */
-export const SEARCH_INDEXING = false;
+export const SEARCH_INDEXING = true;
 
 /**
  * IndexNow key (Bing, Yandex and others): public/<key>.txt holds the same value. It is not a secret;
@@ -61,7 +61,7 @@ export const site = {
   themeColor: { light: '#f5f7f6', dark: '#0d1211' },
 
   // Date this site's statements were checked against the project documents (ISO date).
-  asOf: '2026-11-30',
+  asOf: '2026-12-25',
 };
 
 /**
@@ -91,9 +91,11 @@ export const company = {
  * been opened yet; pages show it without a link. The role text lives in the message files.
  */
 export const repositories = [
-  { id: 'backend', name: 'corecore', url: `${githubOrgUrl}/corecore`, exists: true, licence: 'MIT', empty: true },
-  { id: 'panel', name: 'corecore-web', url: `${githubOrgUrl}/corecore-web`, exists: false, licence: 'MIT', empty: true },
-  { id: 'identity', name: 'idpass', url: `${githubOrgUrl}/idpass`, exists: true, licence: 'MIT', empty: true },
+  // Checked on 25 December 2026: every repository is public and holds code. The back end's core is MIT;
+  // one hosting panel extension inside it is AGPL-3.0.
+  { id: 'backend', name: 'corecore', url: `${githubOrgUrl}/corecore`, exists: true, licence: 'MIT, AGPL-3.0', empty: false },
+  { id: 'panel', name: 'corecore-web', url: `${githubOrgUrl}/corecore-web`, exists: true, licence: 'MIT', empty: false },
+  { id: 'identity', name: 'idpass', url: `${githubOrgUrl}/idpass`, exists: true, licence: 'MIT', empty: false },
   { id: 'dev-site', name: 'corecore.dev', url: `${githubOrgUrl}/corecore.dev`, exists: true, licence: 'MIT', empty: false },
   { id: 'app-site', name: 'corecore.app', url: `${githubOrgUrl}/corecore.app`, exists: true, licence: 'MIT', empty: false },
 ];

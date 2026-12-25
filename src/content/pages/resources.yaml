@@ -34,7 +34,7 @@ translations:
         text: "Der Leitfaden zu OIDC und {{idp}} zeigt, wie Anmeldung und Berechtigungen zusammenspielen und wie Sie den Anbieter austauschen."
       start-roadmap:
         title: "Sie fragen, was als Nächstes kommt?"
-        text: "Der Fahrplan ordnet die Phasen P0 bis P7 nach ihren Abhängigkeiten, ohne Termine zu versprechen, die niemand halten kann."
+        text: "Der Fahrplan zeigt die fünf Ausbaustufen vom Machbarkeitsnachweis bis zum Unternehmenseinsatz und den zusammengeführten Code jeder Stufe."
   en-GB:
     status: published
     title: Resources
@@ -56,7 +56,7 @@ translations:
         text: "The guide to OIDC and {{idp}} shows how sign-in and permissions work together and how to swap the provider."
       start-roadmap:
         title: "Wondering what comes next?"
-        text: "The roadmap orders phases P0 to P7 by their dependencies, without promising dates that nobody could keep."
+        text: "The roadmap shows the five delivery stages from proof of concept to enterprise use, with the merged code of each stage."
   tr-TR:
     status: published
     title: Kaynaklar
@@ -78,4 +78,4 @@ translations:
         text: "OIDC ve {{idp}} rehberi, giriş ile yetkilerin nasıl birlikte çalıştığını ve sağlayıcıyı nasıl değiştirebileceğinizi gösterir."
       start-roadmap:
         title: "Sırada ne var diye mi merak ediyorsunuz?"
-        text: "Yol haritası P0 ile P7 arasındaki fazları bağımlılıklarına göre sıralar. Kimsenin tutamayacağı tarihler vermez."
+        text: "Yol haritası beş geliştirme aşamasını gösterir. Her aşamanın birleşmiş kodu da haritadadır."

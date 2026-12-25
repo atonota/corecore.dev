@@ -2,11 +2,12 @@ id: suppliers
 type: page
 owner: site-team
 image: head-suppliers
+# The supplier process is a company process. The project documents do not describe it, and the
+# legal company details are still owner work, so the page stays flagged until the owner confirms it.
 demo: true
 sections:
   - id: steps
     type: steps
-    demo: true
     items:
       - { id: s-step-contact }
       - { id: s-step-check }
@@ -14,7 +15,6 @@ sections:
       - { id: s-step-review }
   - id: requirements
     type: iconlist
-    demo: true
     band: true
     items:
       - { id: req-security, icon: shield }
@@ -25,7 +25,6 @@ sections:
       - { id: req-continuity, icon: server }
   - id: supplier-faq
     type: faq
-    demo: true
     items:
       - { id: sfaq-who }
       - { id: sfaq-duration }
@@ -41,68 +40,68 @@ translations:
   de-DE:
     status: published
     title: "Zusammenarbeit mit Lieferanten"
-    summary: "Eine Plattform ist nur so verlässlich wie die Hände, durch die sie geht. Deshalb wählen wir unsere Lieferanten sorgfältig aus und bleiben mit ihnen im Gespräch. So läuft die Aufnahme."
+    summary: "Eine Plattform ist nur so verlässlich wie die Hände, durch die sie geht. Hier lesen Sie, wie die Zusammenarbeit mit Lieferanten beginnt."
     texts:
       steps:
-        title: "In vier Schritten zur Zusammenarbeit"
+        title: "Vier Schritte zur Zusammenarbeit"
       s-step-contact:
         title: "Kontakt"
-        text: "Sie senden uns Ihr Angebot über das Kontaktformular. Ein klarer Absatz sagt oft mehr als ein Stapel Anhänge."
+        text: "Sie schicken uns Ihr Angebot über das Kontaktformular. Ein klarer Absatz sagt oft mehr als ein Stapel Anhänge."
       s-step-check:
         title: "Prüfung"
-        text: "Wir prüfen Ihr Angebot, Ihre Sicherheitsvorkehrungen und den Datenschutz. Das dauert etwa zwei Wochen."
+        text: "Wir prüfen Ihr Angebot, Ihre Sicherheitsmaßnahmen und den Datenschutz."
       s-step-contract:
         title: "Vertrag"
-        text: "Ein Rahmenvertrag regelt die Zusammenarbeit. Verarbeiten Sie Daten in unserem Auftrag, kommt ein Auftragsverarbeitungsvertrag hinzu."
+        text: "Ein Vertrag regelt die Zusammenarbeit. Verarbeiten Sie Daten in unserem Auftrag, kommt ein Auftragsverarbeitungsvertrag hinzu."
       s-step-review:
-        title: "Jährliche Bewertung"
-        text: "Einmal im Jahr setzen wir uns zusammen: Was lief gut, was soll besser werden?"
+        title: "Jährlicher Rückblick"
+        text: "Einmal im Jahr setzen wir uns zusammen: Was lief gut, und was ginge besser?"
       requirements:
         title: "Was wir erwarten"
       req-security:
         title: "Informationssicherheit"
-        text: "Ein schriftliches Sicherheitskonzept und Menschen, die mit ihrem Namen dafür einstehen."
+        text: "Eine schriftliche Sicherheitsrichtlinie und benannte Personen, die dafür einstehen."
       req-privacy:
         title: "Datenschutz"
-        text: "Personenbezogene Daten verarbeiten Sie nur nach der DSGVO und dem türkischen Datenschutzgesetz KVKK."
+        text: "Sie verarbeiten personenbezogene Daten nur nach DSGVO und KVKK, dem türkischen Datenschutzgesetz."
       req-ethics:
         title: "Faire Arbeit"
-        text: "Sie halten unseren Verhaltenskodex für Lieferanten ein. Er steht für faire Bedingungen und ehrliche Geschäfte."
+        text: "Sie sorgen für faire Arbeitsbedingungen und einen ehrlichen Umgang."
       req-invoice:
-        title: "Elektronische Rechnung"
-        text: "Sie rechnen in Euro und elektronisch ab, damit keine Rechnung auf einem Schreibtisch liegen bleibt."
-      cta:
-        title: "Zeigen Sie uns, was Sie können"
-        md: "Beschreiben Sie Ihre Leistung in wenigen Sätzen. Innerhalb von fünf Werktagen hören Sie von uns."
-        button: "Angebot einreichen"
+        title: "Elektronische Rechnungen"
+        text: "Sie stellen Rechnungen elektronisch aus."
       req-climate:
         title: "Klimabewusstsein"
-        text: "Wir fragen, woher Ihr Strom kommt, wie Sie unterwegs sind und welche Klimaziele Sie verfolgen. Ein Zertifikat verlangen wir nicht, wohl aber einen ehrlichen Plan."
+        text: "Wir fragen, woher Ihr Strom kommt, wie Sie mit Dienstreisen umgehen und welche Klimaziele Sie haben. Ein Zertifikat verlangen wir nicht."
       req-continuity:
         title: "Belastbarer Betrieb"
-        text: "Wer Teile unserer Plattform trägt, braucht einen erprobten Notfallplan und eine Vertretung, die auch im Urlaub erreichbar ist."
+        text: "Wer einen Teil unserer Plattform betreibt, braucht einen geprüften Notfallplan und eine erreichbare Vertretung."
       supplier-faq:
         title: "Fragen von Lieferanten"
-        text: "Was Unternehmen wissen möchten, bevor sie mit uns zusammenarbeiten."
+        text: "Was Unternehmen wissen möchten, bevor sie mit uns arbeiten."
       sfaq-who:
         title: "Welche Lieferanten suchen Sie?"
-        text: "Rechenzentren und Hosting, Sicherheitsprüfungen, Übersetzung und Lokalisierung, Barrierefreiheitstests sowie Büro- und Reisedienstleistungen. Andere Angebote prüfen wir gern, wenn sie zu unserer Arbeit passen."
+        text: "Leistungen, die zu unserer Arbeit passen, zum Beispiel Sicherheitsprüfungen, Übersetzung und Lokalisierung oder Tests zur Barrierefreiheit. Andere Angebote sehen wir uns gern an."
       sfaq-duration:
-        title: "Wie lange dauert die Aufnahme?"
-        text: "Meist zwischen zwei und vier Wochen. Den größten Teil der Zeit beansprucht die Sicherheits- und Datenschutzprüfung, die wir gemeinsam mit Ihnen durchgehen."
+        title: "Wie lange dauert der Einstieg?"
+        text: "Das hängt von der Leistung ab. Die meiste Zeit braucht die Prüfung von Sicherheit und Datenschutz. Wir gehen sie gemeinsam mit Ihnen durch."
       sfaq-payment:
         title: "Wann zahlen Sie Rechnungen?"
-        text: "Innerhalb von 30 Tagen nach Eingang einer vollständigen Rechnung, in Euro und per Überweisung. Elektronische Rechnungen im Format XRechnung oder ZUGFeRD sind uns am liebsten."
+        text: "Zahlungsziel und Zahlungsweg legt der Vertrag fest."
       sfaq-small:
         title: "Arbeiten Sie auch mit kleinen Unternehmen?"
-        text: "Sehr gern. Viele unserer besten Partner sind Teams mit wenigen Menschen. Wir passen den Umfang der Prüfung an das an, was Sie für uns tun."
+        text: "Ja. Wir richten die Prüfung danach aus, was Sie tatsächlich für uns tun."
       sfaq-review:
         title: "Wie oft wird die Zusammenarbeit überprüft?"
-        text: "Einmal im Jahr in einem kurzen Gespräch, bei kritischen Dienstleistungen zusätzlich nach jeder größeren Änderung. Wir sagen offen, was gut lief und was wir uns anders wünschen."
+        text: "Einmal im Jahr in einem kurzen Gespräch, bei kritischen Leistungen zusätzlich nach jeder größeren Änderung. Wir sagen offen, was gut lief und was wir uns anders wünschen."
+      cta:
+        title: "Zeigen Sie uns, was Sie können"
+        md: "Beschreiben Sie Ihre Leistung in wenigen Sätzen. Wählen Sie im Kontaktformular das Thema „Lieferanten“."
+        button: "Angebot senden"
   en-GB:
     status: published
     title: "Working with suppliers"
-    summary: "A platform is only as dependable as the hands it passes through. That is why we choose our suppliers with care and stay in conversation with them. This is how onboarding works."
+    summary: "A platform is only as dependable as the hands it passes through. This page explains how working with suppliers begins and what we expect."
     texts:
       steps:
         title: "Four steps to working together"
@@ -111,10 +110,10 @@ translations:
         text: "You send us your proposal through the contact form. One clear paragraph often says more than a pile of attachments."
       s-step-check:
         title: "Review"
-        text: "We review your offer, your security measures and data protection. This takes about two weeks."
+        text: "We review your offer, your security measures and data protection."
       s-step-contract:
         title: "Contract"
-        text: "A framework agreement governs our work together. If you process data on our behalf, a data processing agreement is added."
+        text: "A contract governs our work together. If you process data on our behalf, a data processing agreement is added."
       s-step-review:
         title: "Yearly review"
         text: "Once a year we sit down together: what went well, and what could be better?"
@@ -128,96 +127,96 @@ translations:
         text: "You process personal data only under the GDPR and KVKK, Turkey's data protection law."
       req-ethics:
         title: "Fair work"
-        text: "You follow our supplier code of conduct. It stands for fair conditions and honest dealing."
+        text: "You provide fair working conditions and deal honestly."
       req-invoice:
         title: "Electronic invoices"
-        text: "You invoice electronically and in euros, so no invoice is left gathering dust on a desk."
-      cta:
-        title: "Show us what you do"
-        md: "Describe your service in a few sentences. You will hear from us within five working days."
-        button: "Send us a proposal"
+        text: "You issue your invoices electronically."
       req-climate:
         title: "Climate awareness"
-        text: "We ask where your electricity comes from, how you handle business travel and what climate targets you have set. We do not demand a certificate, but we do want an honest plan."
+        text: "We ask where your electricity comes from, how you handle business travel and what climate targets you have set. We do not demand a certificate."
       req-continuity:
         title: "Resilient operations"
-        text: "Anyone who runs part of our platform needs a tested contingency plan and a stand-in who can be reached during the holidays too."
+        text: "Anyone who runs part of our platform needs a tested contingency plan and a stand-in who can be reached."
       supplier-faq:
         title: "Questions from suppliers"
         text: "What companies want to know before they work with us."
       sfaq-who:
         title: "Which suppliers are you looking for?"
-        text: "Data centres and hosting, security audits, translation and localisation, accessibility testing, and office and travel services. We are happy to consider other offers if they fit our work."
+        text: "Services that fit our work, for example security testing, translation and localisation, or accessibility testing. We are happy to look at other offers too."
       sfaq-duration:
         title: "How long does onboarding take?"
-        text: "Usually between two and four weeks. The security and data protection review takes most of that time, and we work through it together with you."
+        text: "That depends on the service. The security and data protection review takes most of the time. We work through it together with you."
       sfaq-payment:
         title: "When do you pay invoices?"
-        text: "Within 30 days of receiving a complete invoice, in euros and by bank transfer. We prefer electronic invoices in the XRechnung or ZUGFeRD format."
+        text: "The contract sets the payment terms and the payment method."
       sfaq-small:
         title: "Do you work with small companies too?"
-        text: "Yes, very much so. Many of our best partners are teams of just a few people. We scale the review to what you actually do for us."
+        text: "Yes. We scale the review to what you actually do for us."
       sfaq-review:
         title: "How often is the relationship reviewed?"
         text: "Once a year in a short conversation, and for critical services also after every major change. We say openly what went well and what we would like done differently."
+      cta:
+        title: "Show us what you do"
+        md: "Describe your service in a few sentences. Choose the topic “Suppliers” in the contact form."
+        button: "Send us a proposal"
   tr-TR:
     status: published
-    title: "Tedarikçilerimizle birlikte çalışmak"
-    summary: "Bir platform, ancak içinden geçtiği eller kadar güvenilirdir. Bu yüzden tedarikçilerimizi özenle seçer, onlarla konuşmayı hiç bırakmayız. Kabul süreci şöyle işler."
+    title: "Tedarikçilerle çalışma"
+    summary: "Bir platform, ona emek veren ellerin güvenilirliği kadar sağlamdır. Bu sayfa tedarikçilerle çalışmanın nasıl başladığını ve beklentilerimizi anlatır."
     texts:
       steps:
-        title: "İş birliğine dört adım"
+        title: "Birlikte çalışmaya giden dört adım"
       s-step-contact:
         title: "İletişim"
-        text: "Teklifinizi iletişim formundan gönderirsiniz. Açık yazılmış tek bir paragraf, çoğu zaman bir yığın ekten daha çok şey anlatır."
+        text: "Teklifinizi bize iletişim formuyla gönderin. Açık bir paragraf çoğu zaman bir yığın ekten fazlasını anlatır."
       s-step-check:
         title: "İnceleme"
-        text: "Teklifinizi, güvenlik önlemlerinizi ve kişisel verileri nasıl koruduğunuzu inceleriz. Bu inceleme yaklaşık iki hafta sürer."
+        text: "Teklifinizi inceleriz. Güvenlik önlemlerinize ve kişisel verileri nasıl koruduğunuza da bakarız."
       s-step-contract:
         title: "Sözleşme"
-        text: "İş birliğimizin kurallarını bir çerçeve sözleşme belirler. Verileri bizim adımıza işliyorsanız buna bir veri işleme sözleşmesi eklenir."
+        text: "Bir sözleşme birlikte çalışmamızı düzenler. Bizim adımıza veri işlerseniz bir veri işleme sözleşmesi de imzalarız."
       s-step-review:
         title: "Yıllık değerlendirme"
-        text: "Yılda bir kez bir araya gelir, neyin iyi gittiğini ve neyin daha iyi olması gerektiğini birlikte konuşuruz."
+        text: "Yılda bir kez bir araya geliriz. Neyin iyi gittiğini ve neyin daha iyi olabileceğini konuşuruz."
       requirements:
-        title: "Sizden beklediklerimiz"
+        title: "Sizden ne bekliyoruz?"
       req-security:
         title: "Bilgi güvenliği"
-        text: "Yazılı bir güvenlik planı ve bu planın arkasında duran, adı belli kişiler."
+        text: "Yazılı bir güvenlik politikanız olmalıdır. Bu politikadan sorumlu kişilerin adları da belli olmalıdır."
       req-privacy:
-        title: "Kişisel veriler"
-        text: "Kişisel verileri yalnız Avrupa Birliği'nin Genel Veri Koruma Tüzüğü'ne (GDPR) ve Türkiye'deki Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlersiniz."
+        title: "Kişisel verilerin korunması"
+        text: "Kişisel verileri yalnız GDPR ve KVKK kurallarına göre işlersiniz. GDPR, Avrupa Birliği'nin veri koruma kuralıdır. KVKK, Türkiye'nin kişisel verileri koruma kanunudur."
       req-ethics:
         title: "Adil çalışma"
-        text: "Tedarikçi davranış kurallarımıza uyarsınız. Bu kurallar adil çalışma koşullarını ve dürüst ticareti esas alır."
+        text: "Çalışanlarınıza adil koşullar sunarsınız. İş ilişkilerinizde dürüst davranırsınız."
       req-invoice:
         title: "Elektronik fatura"
-        text: "Faturalarınızı avro cinsinden ve elektronik olarak kesersiniz. Böylece hiçbir fatura bir masanın köşesinde unutulup tozlanmaz."
-      cta:
-        title: "Neler yapabildiğinizi bize gösterin"
-        md: "Hizmetinizi birkaç cümleyle anlatın. Beş iş günü içinde bizden haber alırsınız."
-        button: "Teklif gönder"
+        text: "Faturalarınızı elektronik olarak düzenlersiniz."
       req-climate:
-        title: "İklim bilinci"
-        text: "Elektriğinizi nereden aldığınızı, iş seyahatlerinizi ve iklim hedeflerinizi sorarız. Sertifika şart koşmayız, ama dürüst bir plan görmek isteriz."
+        title: "İklim duyarlılığı"
+        text: "Elektriğinizin nereden geldiğini soracağız. İş yolculuklarını ve iklim hedeflerinizi de soracağız. Sizden sertifika istemiyoruz."
       req-continuity:
-        title: "İş sürekliliği"
-        text: "Platformumuzun bir parçasını taşıyan her tedarikçinin denenmiş bir acil durum planı olmalı. Tatil günlerinde bile ulaşılabilen bir yedek kişi de gerekir."
+        title: "Kesintiye dayanıklı işletim"
+        text: "Platformumuzun bir parçasını işletiyorsanız denenmiş bir acil durum planınız olmalıdır. Ulaşılabilir bir yedek kişi de gereklidir."
       supplier-faq:
-        title: "Tedarikçilerden gelen sorular"
-        text: "Şirketlerin bizimle çalışmadan önce bilmek istedikleri."
+        title: "Tedarikçilerin soruları"
+        text: "Şirketler bizimle çalışmadan önce bunları sorar."
       sfaq-who:
         title: "Hangi tedarikçileri arıyorsunuz?"
-        text: "Veri merkezi ve barındırma, güvenlik denetimi, çeviri ve yerelleştirme, erişilebilirlik testleri, ofis ve seyahat hizmetleri. İşimize uyan başka teklifleri de memnuniyetle değerlendiririz."
+        text: "İşimize uyan hizmetleri arıyoruz. Örneğin güvenlik testi, çeviri ve erişilebilirlik testi bu hizmetlerdendir. Başka teklifleri de memnuniyetle inceleriz."
       sfaq-duration:
-        title: "Kayıt süreci ne kadar sürer?"
-        text: "Çoğunlukla iki ile dört hafta arasında. Sürenin büyük bölümünü güvenlik ve veri koruma incelemesi alır. Bu incelemeyi sizinle birlikte yürütürüz."
+        title: "Başlangıç ne kadar sürer?"
+        text: "Süre hizmete göre değişir. En uzun adım güvenlik ve veri koruma incelemesidir. Bu incelemeyi sizinle birlikte yaparız."
       sfaq-payment:
         title: "Faturaları ne zaman ödüyorsunuz?"
-        text: "Eksiksiz bir fatura elimize ulaştıktan sonraki 30 gün içinde, avro olarak ve banka havalesiyle öderiz. En çok XRechnung ya da ZUGFeRD biçimindeki elektronik faturaları tercih ederiz."
+        text: "Ödeme süresini ve ödeme yolunu sözleşme belirler."
       sfaq-small:
         title: "Küçük şirketlerle de çalışıyor musunuz?"
-        text: "Memnuniyetle. En iyi ortaklarımızın çoğu birkaç kişilik ekiplerdir. İncelemenin kapsamını, bizim için yaptığınız işin büyüklüğüne göre ayarlarız."
+        text: "Evet. İncelemeyi bizim için yaptığınız işe göre ayarlarız."
       sfaq-review:
-        title: "İş birliği ne sıklıkla gözden geçirilir?"
-        text: "Yılda bir kez kısa bir görüşmeyle. Kritik hizmetlerde ayrıca her büyük değişiklikten sonra. Neyin iyi gittiğini ve neyi farklı görmek istediğimizi açıkça söyleriz."
+        title: "İş birliği ne sıklıkla değerlendirilir?"
+        text: "Yılda bir kez kısa bir görüşme yaparız. Kritik hizmetlerde her büyük değişiklikten sonra da görüşürüz. Neyin iyi gittiğini açıkça söyleriz. Neyin farklı olmasını istediğimizi de söyleriz."
+      cta:
+        title: "Bize işinizi gösterin"
+        md: "Hizmetinizi birkaç cümleyle anlatın. İletişim formunda konu olarak “Tedarikçiler” seçin."
+        button: "Teklif gönderin"

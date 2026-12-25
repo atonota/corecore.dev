@@ -1,0 +1,197 @@
+id: enterprise
+type: feature
+owner: site-team
+order: 10
+readiness: ready
+related: [security, identity-access, model-gateway]
+product_ids: [cloud, sdk, ai-assistant]
+translations:
+  de-DE:
+    status: published
+    slug: unternehmensfunktionen
+    title: Unternehmensfunktionen
+    summary: "Die Firma steuert Support-Zugriff, Datenexport und Ausstieg. Regeln für Netze, Speicher, Modelle und Prüfprotokoll gelten je Firma."
+    body: |
+      Die Unternehmensfunktionen geben einer Firma die Kontrolle über den Support-Zugriff, über ihre Daten und über den Ausstieg. Sie gehören zum Enterprise-Tarif. Den Preis dieses Tarifs legt ein individuelles Angebot fest. Eigene Apps gibt es nur in diesem Tarif.
+
+      ## Support-Zugriff mit Freigabe
+
+      Der Support der Plattform sieht Firmendaten nur mit Freigabe der Firma.
+
+      - Die Freigabe gehört zu einer Firma und nennt die Datensätze, die der Support sehen darf. Außerhalb davon sieht der Support nichts.
+      - Niemand kann die eigene Anfrage freigeben. Eine Freigabe aus einer anderen Firma lehnt das System ab.
+      - Die Freigabe gilt 3, 6, 12 oder 24 Stunden. Danach endet die Support-Sitzung von selbst.
+      - Zieht die Firma die Freigabe zurück, endet die Sitzung sofort. Das System speichert den Grund.
+      - Der Support startet mit einem Einmal-Ticket, das 60 Sekunden gilt. Der Server prüft die Freigabe bei jeder Anfrage erneut.
+
+      ## Datenpaket, Schließung und Löschung
+
+      - Ein Administrator fordert ein Paket mit den Datensätzen und Anhängen der Firma an. Nur dieser Administrator darf es herunterladen. Verliert er die Administratorrolle oder verlässt er die Firma, lehnt das System den Download ab.
+      - Schließt eine Firma, enden neue Anmeldungen und offene Sitzungen. Geteilte Links einer geschlossenen Firma zeigen keinen Datensatz mehr.
+      - Ein Betreiber der Plattform kann freigegebene Datensätze nach Ablauf der Aufbewahrungsfrist entfernen. Offene und zurückgehaltene Datensätze bleiben. Die Firmenhistorie zeigt die Zahl der gelöschten Datensätze, aber nicht ihren Inhalt.
+
+      ## Felder und Dateien
+
+      - Jedes Lesen eines Feldes hat einen Zweck. Ein Feld kann auf dem Bildschirm lesbar sein und trotzdem in einem Export fehlen.
+      - Hochgeladene Dateien landen im Speicherbereich, den die Firma gewählt hat. Einen versteckten Ausweichspeicher gibt es nicht.
+      - Ansichten zeigen von einer Ausweisnummer nur die letzten Ziffern.
+
+      ## KI unter Kontrolle der Firma
+
+      - Eine Firma kann ihre eigene Modellverbindung vorschreiben. Dann geht jede Modellanfrage dorthin. Fällt diese Verbindung aus, geht keine Anfrage an einen anderen Dienst.
+      - Daten für ein Modell bleiben in der Region, die die Firma gewählt hat. Ein Endpunkt ohne angegebene Region wird nie genutzt.
+      - Das System protokolliert jede Modellentscheidung ohne Inhalt. Das Protokoll enthält Art der Entscheidung, Feld und Modellversion.
+      - Modellspuren werden nach der Aufbewahrungsfrist der Firma gelöscht. Geschützte Prüfeinträge bleiben erhalten.
+
+      ## Zugriff, Prüfprotokoll und Vertrag
+
+      - Ein Administrator kann nur Rechte vergeben, die er selbst hat.
+      - Das Prüfprotokoll nimmt nur neue Einträge an. Ein Eintrag lässt sich später nicht ändern.
+      - Das System sendet die Rechteänderungen der Firma der Reihe nach an ein externes Prüfsystem. Sensible Felder bleiben draußen. Nach einer Unterbrechung setzt es beim ersten unbestätigten Ereignis fort.
+      - Eine Firma kann den Zugriff auf ihre eigenen Netze begrenzen. Gefälschte Weiterleitungs-Header umgehen diese Regel nicht. Eine ungültige Einstellung sperrt den Zugriff.
+      - Eine Firma kann die Anmeldung über ihren eigenen Unternehmens-Identitätsanbieter vorschreiben.
+      - Ein Vertrag kann Grenzen für einen festen Zeitraum anheben. Danach gelten wieder die Standardgrenzen.
+
+      ## Erweiterungen und Wartung
+
+      - Die Firma führt eine Liste freigegebener Erweiterungen und Versionen. Jede andere Erweiterung lehnt das System ab, bevor es auf die Site schreibt.
+      - Jede Firmen-Site hat ein eigenes Wartungsfenster. Während des Fensters sperrt nur diese Site das Schreiben von Datensätzen. Ein Fenster kann über Mitternacht reichen.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Sechs weitere Unternehmensaufgaben sind geplant. Der Umzug einer Firma auf einen eigenen Server ist ebenfalls geplant. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Kann der Support der Plattform unsere Daten sehen?
+        a: Nur mit Ihrer Freigabe. Die Freigabe nennt die Datensätze und endet nach 3, 6, 12 oder 24 Stunden.
+      - q: Kann eine Firma ihre Daten mitnehmen?
+        a: Ja. Ein Administrator fordert ein Paket mit Datensätzen und Anhängen an. Nur dieser Administrator kann es herunterladen.
+      - q: Kann eine Firma ihr eigenes Modell nutzen?
+        a: Ja. Die Firma kann ihre eigene Modellverbindung vorschreiben. Fällt sie aus, geht keine Anfrage an einen anderen Dienst.
+  en-GB:
+    status: published
+    slug: enterprise-features
+    title: Enterprise features
+    summary: "The company controls support access, data export and exit. Rules for networks, storage, models and the audit trail apply per company."
+    body: |
+      Enterprise features give a company control over support access, over its data and over leaving the platform. They belong to the Enterprise plan. The price of this plan is set in an individual offer. Custom apps are available only on this plan.
+
+      ## Support access with approval
+
+      Platform support sees company data only with the company's approval.
+
+      - The approval belongs to one company and names the records support may see. Support sees nothing outside this scope.
+      - Nobody can approve their own request. The system refuses an approval from another company.
+      - The approval lasts 3, 6, 12 or 24 hours. After that the support session ends by itself.
+      - When the company withdraws the approval, the session ends at once. The system records the reason.
+      - Support starts with a single-use ticket that is valid for 60 seconds. The server checks the approval again on every request.
+
+      ## Data package, closing and deletion
+
+      - An administrator requests one package with the company's records and attachments. Only this administrator may download it. If they lose the administrator role or leave the company, the system refuses the download.
+      - When a company closes, new sign-ins and open sessions stop. Share links of a closed company no longer show any record.
+      - A platform operator can remove approved records whose retention period has ended. Pending records and records on hold stay. The company history shows how many records were deleted, but not their contents.
+
+      ## Fields and files
+
+      - Every field read has a purpose. A field can be readable on screen and still be left out of an export.
+      - Uploaded files go to the storage area the company chose. There is no hidden fallback storage.
+      - Views show only the last digits of an identity number.
+
+      ## AI under company control
+
+      - A company can make its own model connection mandatory. Then every model request goes there. If that connection fails, no request goes to another service.
+      - Data for a model stays in the region the company chose. An endpoint without a declared region is never used.
+      - The system logs each model decision without its content. The log holds the decision type, the field and the model version.
+      - Model traces are deleted after the company's retention period. Protected audit entries stay.
+
+      ## Access, audit trail and contracts
+
+      - An administrator can grant only the rights they hold themselves.
+      - The audit trail accepts only new entries. Nobody can change an entry later.
+      - The system sends the company's permission changes in order to an external audit system. Sensitive fields stay out. After an interruption it resumes from the first unconfirmed event.
+      - A company can limit access to its own networks. Forged forwarding headers do not bypass this rule. An invalid setting blocks access.
+      - A company can require sign-in through its own corporate identity provider.
+      - A contract can raise limits for a fixed period. After that the standard limits apply again.
+
+      ## Extensions and maintenance
+
+      - The company keeps a list of approved extensions and versions. The system refuses any other extension before it writes to the site.
+      - Each company site has its own maintenance window. During the window only this site blocks record writes. A window can run past midnight.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. Six further enterprise tasks are planned. Moving a company to its own dedicated server is also planned. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Can platform support see our data?
+        a: Only with your approval. The approval names the records and ends after 3, 6, 12 or 24 hours.
+      - q: Can a company take its data with it?
+        a: Yes. An administrator requests one package with records and attachments. Only this administrator can download it.
+      - q: Can a company use its own model?
+        a: Yes. The company can make its own model connection mandatory. If it fails, no request goes to another service.
+  tr-TR:
+    status: published
+    slug: kurumsal-ozellikler
+    title: Kurumsal özellikler
+    summary: "Destek erişimi, veri paketi ve ayrılma şirketin elindedir. Ağ, depolama, model ve denetim kuralları her şirket için ayrı işler."
+    body: |
+      Kurumsal özellikler şirkete üç konuda söz hakkı verir. Bu konular destek erişimi, şirketin verisi ve platformdan ayrılmaktır. Bu özellikler Kurumsal plana aittir. Kurumsal planın fiyatı şirkete özel teklifle belirlenir. Şirkete özel uygulamalar yalnız bu planda kullanılır.
+
+      ## Onaylı destek erişimi
+
+      Platformun destek ekibi şirketin verisini yalnız şirketin onayıyla görür.
+
+      - Onay tek bir şirkete aittir. Onay, destek ekibinin görebileceği kayıtları sayar. Destek ekibi bu kayıtların dışında bir şey görmez.
+      - Kimse kendi isteğini onaylayamaz. Sistem başka şirketten gelen onayı reddeder.
+      - Onay 3, 6, 12 ya da 24 saat sürer. Süre bitince destek oturumu kendiliğinden kapanır.
+      - Şirket onayı geri alırsa oturum hemen kapanır. Sistem kapanma nedenini kaydeder.
+      - Destek ekibi tek kullanımlık bir giriş koduyla başlar. Bu kod 60 saniye geçerlidir. Sunucu onayı her istekte yeniden denetler.
+
+      ## Veri paketi, kapanış ve silme
+
+      - Yönetici şirketin kayıtlarını ve eklerini tek bir paket olarak ister. Paketi yalnız bu yönetici indirebilir. Yönetici yetkisini kaybederse sistem indirmeyi reddeder. Yönetici şirketten ayrılırsa sistem indirmeyi yine reddeder.
+      - Şirket kapanırsa yeni girişler durur. Açık oturumlar da kapanır. Kapanan şirketin paylaşım bağlantıları hiçbir kaydı göstermez.
+      - Saklama süresi, bir kaydın saklanacağı süredir. Platformun işletmecisi, saklama süresi biten onaylı kayıtları silebilir. Bekleyen kayıtlar silinmez. Bekletmeye alınmış kayıtlar da silinmez. Sistem silinen kayıt sayısını şirket geçmişine yazar. Sistem kayıtların içeriğini bu geçmişe yazmaz.
+
+      ## Alanlar ve dosyalar
+
+      - Her alan okumasının bir amacı vardır. Bir alan ekranda görünebilir. Aynı alan dışa aktarılan dosyada bulunmayabilir.
+      - Yüklenen dosyalar şirketin seçtiği depolama yerine gider. Sistem gizlice başka bir depolama yerine geçmez.
+      - Ekranlar kimlik numarasının yalnız son rakamlarını gösterir.
+
+      ## Şirketin denetimindeki yapay zekâ
+
+      Model, yapay zekânın metin üreten parçasıdır. Model izi, bir model çağrısının kaydıdır.
+
+      - Şirket kendi model bağlantısını zorunlu yapabilir. O zaman her model isteği bu bağlantıya gider. Bu bağlantı çalışmazsa istek başka bir hizmete gitmez.
+      - Modele giden veri şirketin seçtiği bölgede kalır. Sistem bölgesi belli olmayan bir adresi kullanmaz.
+      - Sistem her model kararını içeriği olmadan kaydeder. Kayıtta karar türü, alan ve model sürümü bulunur.
+      - Sistem model izlerini şirketin saklama süresine göre siler. Korunan denetim kayıtları silinmez.
+
+      ## Erişim, denetim ve sözleşme
+
+      Denetim geçmişi, kimin neyi değiştirdiğini gösteren kayıttır.
+
+      - Yönetici başkasına yalnız kendi sahip olduğu yetkileri verebilir.
+      - Denetim geçmişine yalnız yeni kayıt eklenir. Kimse eski bir kaydı sonradan değiştiremez.
+      - Sistem şirketin yetki değişikliklerini sırayla dış bir denetim sistemine gönderir. Hassas alanlar gönderilmez. Gönderim kesilirse sistem onaylanmamış ilk olaydan devam eder.
+      - Şirket erişimi kendi ağlarıyla sınırlayabilir. Sahte adres bilgisi bu kuralı aşamaz. Ayar hatalıysa sistem erişimi kapatır.
+      - Şirket, çalışanlarının kendi kurumsal kimlik sistemiyle girmesini zorunlu yapabilir.
+      - Sözleşme, belli bir süre için sınırları yükseltebilir. Süre bitince standart sınırlar yeniden geçerli olur.
+
+      ## Eklentiler ve bakım
+
+      Eklenti, ürüne sonradan eklenen yazılım parçasıdır.
+
+      - Şirket onaylı eklentilerin ve sürümlerin listesini tutar. Sistem listede olmayan eklentiyi reddeder. Sistem bu denetimi siteye bir şey yazmadan önce yapar.
+      - Her şirket sitesinin kendi bakım aralığı vardır. Bakım aralığında yalnız o sitede kayıt yazma durur. Bakım aralığı gece yarısını geçebilir.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Altı kurumsal iş daha planlandı. Şirketi kendine ayrılmış bir sunucuya taşıma işi de planlandı. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: Platformun destek ekibi verimizi görebilir mi?
+        a: Destek ekibi verinizi yalnız sizin onayınızla görür. Onay, görülebilecek kayıtları sayar. Onay 3, 6, 12 ya da 24 saat sonra biter.
+      - q: Şirket verisini alıp gidebilir mi?
+        a: Evet. Yönetici kayıtları ve ekleri tek bir paket olarak ister. Paketi yalnız bu yönetici indirebilir.
+      - q: Şirket kendi modelini kullanabilir mi?
+        a: Evet. Şirket kendi model bağlantısını zorunlu yapabilir. Bu bağlantı çalışmazsa istek başka bir hizmete gitmez.

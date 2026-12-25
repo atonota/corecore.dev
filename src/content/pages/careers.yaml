@@ -2,244 +2,222 @@ id: careers
 type: page
 owner: site-team
 image: head-careers
-demo: true
 sections:
   - id: values
     type: iconlist
-    demo: true
     items:
       - { id: val-open, icon: code }
       - { id: val-care, icon: heart }
       - { id: val-clarity, icon: compass }
-      - { id: val-craft, icon: spark }
+      - { id: val-craft, icon: check }
   - { id: list, type: roles, band: true }
   - id: benefits
     type: bento
-    demo: true
     items:
-      - { id: ben-remote, icon: globe, photo: office-istanbul, size: wide }
-      - { id: ben-open, icon: code }
-      - { id: ben-learning, icon: book }
-      - { id: ben-time, icon: clock }
+      - { id: work-repo, icon: code, photo: office-istanbul, size: wide }
+      - { id: work-task, icon: doc }
+      - { id: work-review, icon: shield }
+      - { id: work-gates, icon: check }
   - id: numbers
     type: stats
-    demo: true
     band: true
     items:
-      - { id: car-team, value: 34 }
-      - { id: car-nations, value: 11 }
-      - { id: car-remote, value: 60, unit: percent }
-  - id: voice
-    type: quote
-    demo: true
-    person: Emre Yıldız
-    company: "{{product}}"
-    photo: portrait-emre-yildiz
+      - { id: car-tests, value: 831 }
+      - { id: car-specs, value: 47 }
+      - { id: car-gates, value: 13 }
   - id: process
     type: steps
     demo: true
     band: true
     items:
       - { id: proc-apply }
-      - { id: proc-call }
-      - { id: proc-task }
-      - { id: proc-offer }
+      - { id: proc-read }
+      - { id: proc-talk }
+      - { id: proc-decision }
 translations:
   de-DE:
     status: published
-    title: Arbeit, die man vorzeigen kann
-    summary: Bei uns entsteht ein offenes Fundament für SaaS-Produkte, und jede Zeile, die Sie dazu beitragen, ist öffentlich. Arbeiten Sie remote oder in Berlin, Istanbul oder London.
+    title: "Arbeit, die man vorzeigen kann"
+    summary: "Wir bauen ein offenes Fundament für SaaS-Produkte. Jede Änderung ist öffentlich, beginnt mit einem Test und wird ein zweites Mal geprüft."
     texts:
-      list:
-        title: "Offene Stellen"
-        text: "Jede Stelle mit Ort, Umfang und einem ehrlichen Blick auf den Arbeitsalltag. Ein Klick führt zur Ausschreibung und zum Bewerbungsformular."
-      benefits:
-        title: "Was Sie bei uns erwartet"
-        text: "Gute Arbeit braucht Ruhe, Werkzeug und Vertrauen. So sorgen wir für alle drei."
-      ben-remote:
-        title: "Ortsunabhängig"
-        text: "Arbeiten Sie im eigenen Arbeitszimmer, am Küchentisch oder in einem unserer drei Büros, ganz wie es Ihr Tag verlangt."
-      ben-open:
-        title: "Open Source im Alltag"
-        text: "Ihr Code ist öffentlich und trägt Ihren Namen. Zeigen Sie ihn im Lebenslauf, statt ihn nur zu beschreiben."
-      ben-learning:
-        title: "Lernbudget"
-        text: "1.500 € pro Jahr für Kurse, Bücher und Konferenzen. Wohin das Geld fließt, bestimmt Ihre Neugier."
-      ben-time:
-        title: "Planbare Zeiten"
-        text: "Kernzeit von 10 bis 15 Uhr, damit Gespräche einen festen Platz haben. Den Rest des Tages ordnen Sie selbst."
-      process:
-        title: "So läuft die Bewerbung"
-        text: "Vier Schritte, meist in drei Wochen abgeschlossen. Bei jedem Schritt wissen Sie, woran Sie sind."
-      proc-apply:
-        title: "Bewerbung"
-        text: "Ein paar ehrliche Zeilen über Sie genügen. Ein Lebenslauf ist willkommen, aber kein Muss."
-      proc-call:
-        title: "Kennenlernen"
-        text: "Ein Gespräch von 30 Minuten mit der Teamleitung. Sie dürfen uns mindestens so viel fragen wie wir Sie."
-      proc-task:
-        title: "Praxisaufgabe"
-        text: "Eine kleine, bezahlte Aufgabe aus unserem echten Alltag statt eines ausgedachten Rätsels."
-      proc-offer:
-        title: "Angebot"
-        text: "Innerhalb einer Woche hören Sie von uns, mit einer klaren Entscheidung und auf Wunsch mit ihrer Begründung."
       values:
-        title: "Woran wir uns halten"
-        text: "Vier Grundsätze, die wir nicht an die Wand hängen, sondern jeden Tag im Code und im Gespräch beherzigen."
+        title: "Wofür wir stehen"
+        text: "Vier Grundsätze aus den Projektdokumenten. Jeder lässt sich im Repository nachprüfen."
       val-open:
         title: "Offen statt verschlossen"
-        text: "Was wir bauen, liegt öffentlich auf dem Tisch. Wer offen arbeitet, schreibt sorgfältiger, und wer sorgfältig schreibt, muss weniger erklären."
+        text: "Der Quellcode ist öffentlich. Jeder kann Ihre Änderungen, Prüfungen und Entscheidungen lesen."
       val-care:
-        title: "Rücksicht als Handwerk"
-        text: "Eine Oberfläche, die jemand nicht bedienen kann, ist nicht fertig. Barrierefreiheit ist bei uns Pflicht, nicht Kür."
+        title: "Barrierefreiheit als Regel"
+        text: "Die Anmeldeseiten werden bei 320 und 1366 Pixeln Breite automatisch auf Barrieren und Tastaturbedienung geprüft."
       val-clarity:
-        title: "Klarheit vor Tempo"
-        text: "Wir entscheiden lieber einmal gründlich als dreimal hastig. Jede größere Entscheidung wird aufgeschrieben, samt den Gründen, die dagegen sprachen."
+        title: "Erst denken, dann schreiben"
+        text: "Jede Architekturentscheidung steht in einer nummerierten Notiz mit Begründung."
       val-craft:
-        title: "Stolz auf das Unsichtbare"
-        text: "Ein Fundament fällt nur auf, wenn es nachgibt. Wir freuen uns über die Arbeit, die niemand bemerkt, weil einfach alles hält."
+        title: "Erst der Test"
+        text: "Ein Test zeigt zuerst das fehlende Verhalten und scheitert. Erst danach entsteht der Code."
+      list:
+        title: "Offene Stellen"
+        text: "Jede Stelle mit Stufe und Aufgabenbereich. Ein Klick führt zur Ausschreibung und zum Bewerbungsformular."
+      benefits:
+        title: "Wie die Arbeit aussieht"
+        text: "Leistungen und Vergütung nennen wir hier nicht. Wir beschreiben nur, wie die Arbeit abläuft."
+      work-repo:
+        title: "Arbeit in einem öffentlichen Repository"
+        text: "Jede Änderung ist ein Pull Request in einem öffentlichen Repository. Ein Pull Request ist der Antrag, Code in den Hauptzweig aufzunehmen."
+      work-task:
+        title: "Eine Aufgabe, zwei Kriterien"
+        text: "Jede Änderung beginnt mit einer Planaufgabe. Die Aufgabe nennt zwei Abnahmekriterien."
+      work-review:
+        title: "Eine zweite Prüfung"
+        text: "Jede Änderung prüft eine zweite Instanz mit dem Blick eines Angreifers."
+      work-gates:
+        title: "Automatische Prüfungen"
+        text: "Bei jedem Pull Request laufen 13 automatische Prüfungen, darunter eine Sicherheitsprüfung."
       numbers:
-        title: "Das Team in Zahlen"
-        text: "Ein kleines Team mit weitem Horizont, verteilt auf drei Städte und viele Küchentische."
-      car-team:
-        title: "Menschen im Team"
-      car-nations:
-        title: "Nationalitäten"
-      car-remote:
-        title: "arbeiten überwiegend remote"
-      voice:
-        title: "Eine Stimme aus dem Team"
-        quote: "Hier zählt nicht, wer am lautesten argumentiert, sondern wer die beste Begründung aufschreibt. Ich habe selten so viel gelernt wie in den Code-Reviews dieses Teams, und selten so gern."
-        role: "Technischer Leiter"
+        title: "Die Codebasis, an der Sie arbeiten würden"
+        text: "Gezählt im Produkt-Repository am 25. Dezember 2026."
+      car-tests:
+        title: "Python-Testdateien"
+      car-specs:
+        title: "Ende-zu-Ende- und Theme-Tests in TypeScript"
+      car-gates:
+        title: "automatische Prüfungen pro Pull Request"
+      process:
+        title: "So läuft die Bewerbung"
+        text: "Die Schritte stehen fest. Dauer und Einzelheiten legt das Team für jede Stelle fest."
+      proc-apply:
+        title: "Bewerbung"
+        text: "Sie bewerben sich über das Formular in der Stellenanzeige."
+      proc-read:
+        title: "Lesen"
+        text: "Das Team liest Ihre Bewerbung vollständig."
+      proc-talk:
+        title: "Gespräch"
+        text: "Passt die Bewerbung, laden wir Sie zu einem Gespräch ein."
+      proc-decision:
+        title: "Entscheidung"
+        text: "Sie erhalten eine klare Antwort, auch wenn sie eine Absage ist."
   en-GB:
     status: published
-    title: Work you can show the world
-    summary: We are building an open foundation for SaaS products, and every line you contribute to it is public. Work remotely or in Berlin, Istanbul or London.
+    title: "Work you can show the world"
+    summary: "We are building an open foundation for SaaS products. Every change is public, starts with a test and gets a second review before it is merged."
     texts:
-      list:
-        title: "Open positions"
-        text: "Each role with its location, scope and an honest look at the working day. One click takes you to the full job advert and the application form."
-      benefits:
-        title: "What you can expect"
-        text: "Good work needs calm, proper tools and trust. Here is what we provide to make that possible."
-      ben-remote:
-        title: "Work from anywhere"
-        text: "Work from your study, the kitchen table or one of our three offices, whatever your day calls for."
-      ben-open:
-        title: "Open source every day"
-        text: "Your code is public and bears your name. Show it on your CV instead of merely describing it."
-      ben-learning:
-        title: "Learning budget"
-        text: "€1,500 per year for courses, books and conferences. Your curiosity decides where the money goes."
-      ben-time:
-        title: "Predictable hours"
-        text: "Core hours from 10:00 to 15:00, so that there is a fixed time for conversations. The rest of the day is yours to arrange."
-      process:
-        title: "How applying works"
-        text: "Four steps, usually finished within three weeks. At every stage you know where you stand."
-      proc-apply:
-        title: "Application"
-        text: "A few honest lines about yourself are enough. A CV is welcome but not required."
-      proc-call:
-        title: "First conversation"
-        text: "A 30-minute conversation with the team lead. You may ask us at least as much as we ask you."
-      proc-task:
-        title: "Practical task"
-        text: "A small, paid task from our real working day rather than an invented puzzle."
-      proc-offer:
-        title: "Offer"
-        text: "You will hear from us within a week, with a clear decision and, if you wish, the reasons behind it."
       values:
         title: "What we stand by"
-        text: "Four principles we do not hang on the wall but live by every day, in the code and in conversation."
+        text: "Four principles from the project documents. You can check each of them in the repository."
       val-open:
         title: "Open rather than closed"
-        text: "Everything we build is public. People who work in the open write more carefully, and careful writing needs less explaining."
+        text: "The source code is public. Anyone can read your changes, reviews and decisions."
       val-care:
-        title: "Consideration as a craft"
-        text: "An interface someone cannot use is not finished. For us, accessibility is part of the definition of good, not an optional extra."
+        title: "Accessibility as a rule"
+        text: "The sign-in pages are checked automatically for barriers and keyboard use at widths of 320 and 1366 pixels."
       val-clarity:
-        title: "Clarity before speed"
-        text: "We would rather decide once and thoroughly than three times in haste. Every major decision is written down, together with the reasons against it."
+        title: "Think first, then write"
+        text: "Every architecture decision is in a numbered record with its reasons."
       val-craft:
-        title: "Pride in the invisible"
-        text: "A foundation is only noticed when it gives way. We take pleasure in the work nobody sees, because everything simply holds."
+        title: "Test first"
+        text: "A test first shows the missing behaviour and fails. Only then is the code written."
+      list:
+        title: "Open positions"
+        text: "Each role with its level and scope. One click takes you to the full job advert and the application form."
+      benefits:
+        title: "What the work looks like"
+        text: "We do not list benefits or pay here. We only describe how the work is done."
+      work-repo:
+        title: "Work in a public repository"
+        text: "Every change is a pull request in a public repository. A pull request is the request to add code to the main branch."
+      work-task:
+        title: "One task, two criteria"
+        text: "Every change starts from one plan task. The task names two acceptance criteria."
+      work-review:
+        title: "A second review"
+        text: "A second reviewer checks every change from an attacker's point of view."
+      work-gates:
+        title: "Automatic checks"
+        text: "Thirteen automatic checks run on every pull request, a security check among them."
       numbers:
-        title: "The team in numbers"
-        text: "A small team with a wide horizon, spread across three cities and a good many kitchen tables."
-      car-team:
-        title: "people in the team"
-      car-nations:
-        title: "nationalities"
-      car-remote:
-        title: "work mainly remotely"
-      voice:
-        title: "A voice from the team"
-        quote: "What counts here is not who argues loudest but who writes down the best reasoning. I have rarely learnt as much as in this team's code reviews, and rarely enjoyed it more."
-        role: "Chief Technology Officer"
+        title: "The code base you would work on"
+        text: "Counted in the product repository on 25 December 2026."
+      car-tests:
+        title: "Python test files"
+      car-specs:
+        title: "end-to-end and theme test specs in TypeScript"
+      car-gates:
+        title: "automatic checks per pull request"
+      process:
+        title: "How applying works"
+        text: "The steps are fixed. The team sets the timing and details for each role."
+      proc-apply:
+        title: "Application"
+        text: "You apply through the form on the job advert."
+      proc-read:
+        title: "Reading"
+        text: "The team reads your application in full."
+      proc-talk:
+        title: "Conversation"
+        text: "If your application fits, we invite you to a conversation."
+      proc-decision:
+        title: "Decision"
+        text: "You receive a clear answer, even if it is a no."
   tr-TR:
     status: published
-    title: Dünyaya gösterebileceğiniz bir iş
-    summary: SaaS ürünleri için açık bir temel kuruyoruz ve bu temele eklediğiniz her satır herkesin gözü önünde duruyor. İster uzaktan çalışın, ister Berlin, İstanbul ya da Londra'daki ofislerimizden.
+    title: "Herkese gösterebileceğiniz bir iş"
+    summary: "SaaS ürünleri için açık bir temel kuruyoruz. Her değişiklik herkese açıktır. Her değişiklik bir testle başlar ve ikinci kez incelenir."
     texts:
-      list:
-        title: "Açık pozisyonlar"
-        text: "Her pozisyonu yeri, çalışma biçimi ve iş gününe dürüst bir bakışla birlikte görürsünüz. Tek tıkla ilana ve başvuru formuna ulaşırsınız."
-      benefits:
-        title: "Sizi neler bekliyor?"
-        text: "İyi bir iş sükûnet, doğru araçlar ve güven ister. Bunlar için sunduklarımız burada."
-      ben-remote:
-        title: "İstediğiniz yerden"
-        text: "Çalışma odanızda, mutfak masanızda ya da üç ofisimizden birinde çalışın. Gününüz nereyi gerektiriyorsa orası sizin masanızdır."
-      ben-open:
-        title: "Her gün açık kaynak"
-        text: "Yazdığınız kod herkese açık ve üzerinde sizin adınız var. Özgeçmişinizde onu anlatmakla kalmayın, doğrudan gösterin."
-      ben-learning:
-        title: "Eğitim bütçesi"
-        text: "Kurslar, kitaplar ve konferanslar için yılda 1.500 avro. Paranın nereye gideceğine merakınız karar verir."
-      ben-time:
-        title: "Öngörülebilir saatler"
-        text: "Ortak çalışma saatlerimiz 10.00 ile 15.00 arasında, böylece toplantıların sabit bir yeri olur. Günün geri kalanını siz düzenlersiniz."
-      process:
-        title: "Başvuru nasıl ilerler?"
-        text: "Dört adım, çoğunlukla üç hafta içinde tamamlanır. Her adımda nerede durduğunuzu bilirsiniz."
-      proc-apply:
-        title: "Başvuru"
-        text: "Kendinizi anlatan birkaç içten cümle yeterli. Özgeçmiş gönderirseniz seviniriz, ama zorunlu değil."
-      proc-call:
-        title: "Tanışma"
-        text: "Ekip lideriyle 30 dakikalık bir görüşme yaparız. Siz de bize en az bizim size sorduğumuz kadar soru sorabilirsiniz."
-      proc-task:
-        title: "Uygulama görevi"
-        text: "Uydurma bir bulmaca yerine, gerçek iş günümüzden alınmış küçük ve ücretli bir görev."
-      proc-offer:
-        title: "Teklif"
-        text: "Bir hafta içinde size net bir kararla döneriz. İsterseniz kararın gerekçesini de paylaşırız."
       values:
-        title: "Bağlı kaldığımız ilkeler"
-        text: "Duvara asmadığımız, her gün kodda ve sohbette yaşattığımız dört ilke."
+        title: "Neye önem veriyoruz?"
+        text: "Proje belgelerinden dört ilke seçtik. Her ilkeyi kod deposunda denetleyebilirsiniz."
       val-open:
         title: "Kapalı değil, açık"
-        text: "Kurduğumuz her şey herkesin gözü önünde duruyor. Açık çalışan özenle yazar. Özenle yazan da daha az açıklama yapmak zorunda kalır."
+        text: "Kaynak kod herkese açıktır. Herkes sizin değişikliklerinizi, incelemelerinizi ve kararlarınızı okuyabilir."
       val-care:
-        title: "Zanaatkâr özeni"
-        text: "Birinin kullanamadığı bir arayüz bitmiş sayılmaz. Erişilebilirlik bizim için iyi işin tanımına dâhildir, süs değildir."
+        title: "Erişilebilirlik bir kuraldır"
+        text: "Erişilebilirlik, herkesin ekranı kullanabilmesidir. Giriş sayfaları 320 ve 1366 piksel genişlikte otomatik olarak denetlenir. Bu denetim klavyeyle kullanımı da kapsar."
       val-clarity:
-        title: "Hızdan önce açıklık"
-        text: "Üç kez aceleyle karar vermektense bir kez enine boyuna düşünüp karar vermeyi yeğleriz. Her büyük karar, karşı gerekçeleriyle birlikte yazıya geçer."
+        title: "Önce düşün, sonra yaz"
+        text: "Her mimari karar numaralı bir kayda yazılır. Kayıt kararın nedenini de anlatır."
       val-craft:
-        title: "Görünmeyen işle gurur"
-        text: "Bir temel ancak çöktüğünde fark edilir. Kimsenin görmediği işten keyif alırız, çünkü o sayede her şey ayakta kalır."
+        title: "Önce test"
+        text: "Ekip önce eksik davranışı gösteren testi yazar. Bu test başarısız olur. Kod ancak bundan sonra yazılır."
+      list:
+        title: "Açık pozisyonlar"
+        text: "Her pozisyonun seviyesi ve görev alanı tabloda yazılıdır. Bir tıklamayla ilanı ve başvuru formunu açabilirsiniz."
+      benefits:
+        title: "İş nasıl yürür?"
+        text: "Bu sayfada yan hak ve ücret yazmıyoruz. Yalnız işin nasıl yürüdüğünü anlatıyoruz."
+      work-repo:
+        title: "Herkese açık bir depoda çalışma"
+        text: "Depo, kodun saklandığı yerdir. Her değişiklik herkese açık depoda bir değişiklik isteğidir. Değişiklik isteği, kodu ana dala ekleme başvurusudur."
+      work-task:
+        title: "Bir görev, iki ölçüt"
+        text: "Her değişiklik bir plan göreviyle başlar. Görevde iki kabul ölçütü yazılıdır."
+      work-review:
+        title: "İkinci inceleme"
+        text: "İkinci bir inceleyici her değişikliği saldırgan gözüyle okur."
+      work-gates:
+        title: "Otomatik denetimler"
+        text: "Her değişiklik isteğinde 13 otomatik denetim çalışır. Bunlardan biri güvenlik denetimidir."
       numbers:
-        title: "Rakamlarla ekibimiz"
-        text: "Üç şehre ve sayısız mutfak masasına dağılmış, ufku geniş küçük bir ekip."
-      car-team:
-        title: "kişilik ekip"
-      car-nations:
-        title: "farklı uyruk"
-      car-remote:
-        title: "ağırlıklı olarak uzaktan çalışıyor"
-      voice:
-        title: "Ekipten bir ses"
-        quote: "Burada en yüksek sesle tartışan değil, en iyi gerekçeyi yazıya döken kazanır. Bu ekibin kod incelemelerinde öğrendiğim kadarını pek az yerde öğrendim, üstelik hiç bu kadar keyifle öğrenmemiştim."
-        role: "Teknoloji direktörü"
+        title: "Üzerinde çalışacağınız kod tabanı"
+        text: "Rakamları 25 Aralık 2026 Cuma günü ürünün kod deposunda saydık."
+      car-tests:
+        title: "Python test dosyası"
+      car-specs:
+        title: "TypeScript ile yazılmış tarayıcı testi"
+      car-gates:
+        title: "her değişiklik isteğinde otomatik denetim"
+      process:
+        title: "Başvuru nasıl ilerler?"
+        text: "Adımlar bellidir. Süreyi ve ayrıntıları ekip her pozisyon için ayrıca belirler."
+      proc-apply:
+        title: "Başvuru"
+        text: "İlandaki formu doldurarak başvurursunuz."
+      proc-read:
+        title: "Okuma"
+        text: "Ekip başvurunuzu baştan sona okur."
+      proc-talk:
+        title: "Görüşme"
+        text: "Başvurunuz uygunsa sizi bir görüşmeye çağırırız."
+      proc-decision:
+        title: "Karar"
+        text: "Size açık bir cevap veririz. Cevap olumsuz olsa da bunu size bildiririz."

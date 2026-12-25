@@ -4,7 +4,6 @@ kind: industry
 owner: site-team
 image: solution-hr-software
 order: 4
-demo: true
 readiness: progress
 product_ids: [sdk, panel, ai-assistant]
 service_ids: [app-development, implementation]
@@ -13,53 +12,74 @@ translations:
     status: published
     slug: personalwesen
     title: "Personalwesen"
-    summary: "Personalanwendungen mit Freigaben, Rollen und Datenschutz nach KVKK und DSGVO. Gebaut auf {{app}}, damit kein Antrag mehr im Postfach verstaubt."
-    outcome: "Urlaubsfreigaben in Stunden statt in Tagen"
+    summary: "Personaldaten brauchen feine Rechte, Freigaben und Datenschutz. {{product}} bringt diese Bausteine mit. {{app}} ist die erste Personalanwendung darauf."
+    outcome: "Feldgenaue Rechte und KI-Vorschläge nur mit Freigabe"
     blocks:
       audience:
         md: |
-          Montagmorgen in der Personalabteilung: Urlaubsanträge stecken in E-Mail-Verläufen, Bescheinigungen warten in Tabellen, Stammdaten gibt es in drei Fassungen. Eine Freigabe bleibt liegen, weil die Teamleitung selbst im Urlaub ist. Und wer hat eigentlich die Adresse geändert? Das kann niemand sagen.
+          Diese Lösung richtet sich an Personalabteilungen und an Anbieter von Personalsoftware.
 
-          Diese Lösung richtet sich an Personalabteilungen und an Anbieter von Personalsoftware, die diesen Zustand hinter sich lassen wollen.
+          Personaldaten sind empfindlich. Eine Teamleitung darf Urlaubsanträge ihres Teams sehen, aber nicht jedes Gehalt. Jede Änderung soll nachvollziehbar sein. Eine Person kann Auskunft über ihre Daten verlangen. Nach dem Austritt sollen Daten nicht länger bleiben als nötig.
       approach:
         md: |
-          1. {{app}} legt den Grundstein mit Urlaubsanträgen und ihrer Freigabe.
-          2. Rollen und Berechtigungen bis hinunter zu einzelnen Datensätzen und Feldern schützen Personaldaten. Wer ein Gehalt nicht sehen darf, sieht es auch nicht.
-          3. Der KI-Assistent bereitet Anträge vor. Freigeben darf nur ein Mensch, und jede Aktion wird protokolliert.
-          4. Werkzeuge nach KVKK regeln Aufbewahrung und Löschung, damit Daten nicht länger bleiben, als sie dürfen.
+          {{product}} bringt dafür diese Bausteine im Code mit:
+
+          1. **Rechte auf drei Ebenen.** Die Rolle öffnet eine Aktion. Eine Zugriffsregel begrenzt die Datensätze. Die Feldebene schließt einzelne Felder, zum Beispiel ein Gehalt. [Mehr zu Identität und Zugriff](/~features/identity-access)
+          2. **KI nur mit Freigabe.** Die KI macht Vorschläge mit Vorschau. Ein Mensch gibt sie frei. Personenbezogene Daten werden maskiert, bevor sie den Server verlassen. [Mehr zur KI mit Freigabe](/~features/ai-approval)
+          3. **Datenschutz nach KVKK.** Eine angemeldete Person fordert eine Kopie ihrer Daten an. Beim Löschen eines Kontos werden die persönlichen Felder anonymisiert. Geschäftsdaten bleiben erhalten.
+          4. **Unveränderliche Historie.** Die Prüfhistorie lässt sich nicht bearbeiten oder löschen.
+          5. **Türkische Daten.** Identitätsnummern erscheinen in Ansichten nur teilweise. Telefonnummern werden einheitlich gespeichert. [Mehr zur Lokalisierung](/~features/localisation)
+
+          {{app}} ist die erste Personalanwendung auf dieser Grundlage. Sie liegt in einem eigenen Repository und steht unter GPL-3.0. Die Architekturentscheidung beschreibt Urlaubsanträge mit drei Rollen: Mitarbeitende, Teamleitung und Personalverwaltung. Die KI bereitet eine Freigabe vor. Erst ein Mensch gibt sie frei. Lohnabrechnung gehört nicht dazu.
+
+          Der Code der Plattform ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert.
   en-GB:
     status: published
     slug: human-resources
     title: "Human resources"
-    summary: "HR applications with approvals, roles and data protection under KVKK and the GDPR. Built on {{app}}, so no request is left gathering dust in an inbox."
-    outcome: "Leave approvals in hours instead of days"
+    summary: "HR data needs fine-grained rights, approvals and data protection. {{product}} provides these building blocks. {{app}} is the first HR app on top."
+    outcome: "Field-level rights and AI suggestions only with approval"
     blocks:
       audience:
         md: |
-          Monday morning in HR: leave requests are buried in email threads, certificates wait in spreadsheets, and master data exists in three versions. An approval stalls because the team lead happens to be on holiday. And who changed that address? Nobody can say.
+          This solution is for HR departments and HR software vendors.
 
-          This solution is for HR departments and HR software vendors who are ready to leave all that behind.
+          HR data is sensitive. A team lead may see the leave requests of their team, but not every salary. Every change should be traceable. A person can ask for a copy of their data. After someone leaves, data should not stay longer than needed.
       approach:
         md: |
-          1. {{app}} lays the foundation with leave requests and their approval.
-          2. Roles and permissions, down to individual records and fields, protect personnel data. If someone is not allowed to see a salary, they never see it.
-          3. The AI assistant prepares requests. Only a person may approve, and every action is logged.
-          4. KVKK tools govern retention and deletion, so data stays no longer than it is allowed to.
+          {{product}} provides these building blocks in code:
+
+          1. **Rights on three layers.** The role opens an action. An access rule narrows the records. The field level closes single fields, such as a salary. [More on identity and access](/~features/identity-access)
+          2. **AI only with approval.** The AI makes proposals with a preview. A person approves them. Personal data is masked before it leaves the server. [More on AI with approval](/~features/ai-approval)
+          3. **Data protection under KVKK.** A signed-in person requests a copy of their data. When an account is deleted, the personal fields are anonymised. Business records are kept.
+          4. **An unchangeable history.** The audit history cannot be edited or deleted.
+          5. **Turkish data.** Identity numbers appear only partly in views. Phone numbers are stored in one format. [More on localisation](/~features/localisation)
+
+          {{app}} is the first HR application on this foundation. It lives in its own repository and is under GPL-3.0. The architecture decision describes leave requests with three roles: employee, manager and HR administrator. The AI prepares an approval. Only a person grants it. Payroll is out of scope.
+
+          The platform code is merged and tested. The environments are not installed yet.
   tr-TR:
     status: published
     slug: insan-kaynaklari
     title: "İnsan kaynakları"
-    summary: "Onay akışları, roller ve KVKK ile GDPR'a uygun veri koruması sunan insan kaynakları uygulamaları. Hepsi {{app}} üzerine kurulur, böylece hiçbir talep bir e-posta kutusunun dibinde tozlanıp kalmaz."
-    outcome: "İzin onayları günler yerine saatler içinde"
+    summary: "Çalışan verisi ayrıntılı yetki, onay ve veri koruması ister. Bu parçaları {{product}} getirir. İlk uygulama olan {{app}} bu temel üzerinde çalışır."
+    outcome: "Alan düzeyinde yetki ve yalnız onaylı yapay zekâ önerisi"
     blocks:
       audience:
         md: |
-          Pazartesi sabahı, insan kaynakları bölümü. İzin talepleri e-posta yazışmalarının arasında kaybolmuş, belgeler tablolarda sıra bekliyor, çalışan bilgilerinin üç ayrı sürümü ortalıkta dolaşıyor. Ekip lideri de izinde olduğu için bir onay günlerdir askıda. Peki bir çalışanın adresini en son kim değiştirdi? Bunu kimse söyleyemiyor.
+          Bu çözüm insan kaynakları bölümleri içindir. İnsan kaynakları yazılımı satan şirketler de bu çözümü kullanabilir.
 
-          Bu çözüm, o manzarayı geride bırakmaya hazır insan kaynakları bölümleri ve insan kaynakları yazılımı sunan şirketler içindir.
+          Çalışan verisi hassastır. Ekip lideri kendi ekibinin izin taleplerini görebilir. Ama ekip lideri her maaşı görmemelidir. Her değişikliğin izi kalmalıdır. Bir çalışan kendi verisinin kopyasını isteyebilir. Çalışan ayrılınca veri gereğinden uzun saklanmamalıdır.
       approach:
         md: |
-          1. Temeli {{app}} atar: izin talepleri ve bu taleplerin onay akışı.
-          2. Tek tek kayıtlara ve alanlara kadar inen roller ve yetkiler çalışan verisini korur. Bir maaşı görmemesi gereken kişi o maaşı hiçbir zaman görmez.
-          3. AI asistanı talepleri hazırlar. Onayı yalnız bir insan verir ve her işlem kayda geçer.
-          4. KVKK araçları saklama ve silme kurallarını yönetir. Böylece hiçbir veri, saklanmasına izin verilen süreyi aşmaz.
+          {{product}} bu iş için şu parçaları kodda getirir:
+
+          1. **Üç düzeyde yetki.** Rol bir işi açar. Erişim kuralı kayıtları daraltır. Alan düzeyi tek tek alanları kapatır. Örneğin maaş alanı kapatılabilir. [Kimlik ve erişim sayfasını okuyun](/~features/identity-access)
+          2. **Yalnız onaylı yapay zekâ.** Yapay zekâ önizlemeli öneriler sunar. Öneriyi bir kişi onaylar. Kişisel veriler sunucudan çıkmadan önce gizlenir. [Onaylı yapay zekâ sayfasını okuyun](/~features/ai-approval)
+          3. **KVKK için araçlar.** KVKK, Türkiye'deki kişisel veri koruma yasasıdır. Giriş yapan kişi kendi verisinin kopyasını isteyebilir. Bir hesap silinince kişisel alanlar anonim yapılır. İş kayıtları silinmez.
+          4. **Değişmeyen geçmiş.** Denetim geçmişi düzenlenemez ve silinemez.
+          5. **Türkiye'ye uygun veri.** Ekranlarda kimlik numarasının yalnız son haneleri görünür. Telefon numaraları tek biçimde saklanır. [Türkiye yerelleştirmesi sayfasını okuyun](/~features/localisation)
+
+          {{app}} bu temel üzerindeki ilk insan kaynakları uygulamasıdır. Uygulama ayrı bir depoda durur. Uygulama GPL-3.0 lisanslıdır. Mimari karar izin taleplerini üç rolle anlatır. Bu roller çalışan, yönetici ve insan kaynakları yöneticisidir. Yapay zekâ onayı hazırlar. Onayı yalnız bir kişi verir. Bordro hesabı bu uygulamanın kapsamında değildir.
+
+          Platformun kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı.

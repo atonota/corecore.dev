@@ -5,196 +5,271 @@ owner: site-team
 image: guide-roadmap
 order: 5
 product_ids: [sdk, panel]
+# The five delivery stages of the product plan. No task of one stage depends on a task of
+# another stage (checked in the plan data on 25 December 2026), so every stage has `after: []`.
 phases:
-  - { id: P0, after: [] }
-  - { id: P1, after: [P0] }
-  - { id: P2, after: [P0] }
-  - { id: P3, after: [P1] }
-  - { id: P4, after: [P1] }
-  - { id: P6, after: [P2] }
-  - { id: P5, after: [P2, P4] }
-  - { id: P7, after: [P1, P2] }
+  - { id: PoC, after: [] }
+  - { id: MVP, after: [] }
+  - { id: Post-MVP, after: [] }
+  - { id: Scale, after: [] }
+  - { id: Enterprise, after: [] }
 sections:
   - { id: how, type: prose }
   - { id: phases, type: phases, band: true }
+  - { id: more, type: prose }
 translations:
   de-DE:
     status: published
     slug: fahrplan
-    title: "Fahrplan: Phasen P0 bis P7"
-    summary: "Das Projekt hat acht Phasen und keinen einzigen Termin. Die Reihenfolge ergibt sich allein aus den Abhängigkeiten, so wie beim Hausbau das Dach erst kommt, wenn die Mauern stehen."
+    title: "Fahrplan: fünf Ausbaustufen"
+    summary: "Der Produktplan von {{product}} hat fünf Ausbaustufen, vom PoC bis zum Unternehmenseinsatz. Hier steht, was jede Stufe im Code schon enthält."
     texts:
       how:
         title: "So lesen Sie den Fahrplan"
-        md: "Eine Phase beginnt, sobald alle Phasen fertig sind, von denen sie abhängt. Phasen auf derselben Stufe warten nicht aufeinander, sie können parallel laufen. Die Nummer einer Phase ist ein Name, kein Platz in einer Warteschlange: P6 kann beginnen, bevor P5 beginnt."
+        md: |
+          Der Produktplan teilt die Arbeit an {{product}} in fünf Ausbaustufen. Jede Stufe hat ein eigenes Ziel. Die Reihenfolge der Stufen folgt diesen Zielen: von der Trennung zweier Firmen bis zum Einsatz in großen Organisationen.
+
+          Keine Aufgabe im Plan wartet auf eine Aufgabe aus einer anderen Stufe. Das Team arbeitet deshalb an allen Stufen gleichzeitig. Für jede Stufe gibt es schon zusammengeführten Code. Der Plan nennt keine Termine.
+
+          Der Plan umfasst 235 Aufgaben. Für 148 davon nennt ein zusammengeführter Pull Request die Aufgabe. Gezählt am 25. Dezember 2026. Ein zusammengeführter Pull Request beweist noch nicht, dass jede Abnahmebedingung erfüllt ist.
       phases:
-        title: "Phasen nach Abhängigkeit"
-      P0:
-        title: "Infrastruktur"
+        title: "Die fünf Stufen und ihr Inhalt"
+      PoC:
+        title: "Machbarkeitsnachweis (PoC)"
         points:
-          - "Das Team richtet die Server in Rechenzentren in Deutschland (EU) ein."
-          - "Die Steuerung der Mandanten und Instanzen und die Auslieferungsstrecke werden vorbereitet."
-          - "Vier Umgebungen entstehen: alpha, beta, rc und production."
-          - "Auch Sicherungen, Überwachung und Netzwerksicherheit gehören in diese Phase."
-      P1:
-        title: "Plattformkern"
+          - "Ziel der Stufe: Die Daten zweier Firmen bleiben getrennt. Die Anmeldung läuft über den Identitätsdienst."
+          - "Dieselbe App läuft auf zwei Sites. Jede Site hat eine eigene Datenbank."
+          - "Ein Datensatz bleibt an seine eigene Sammlung gebunden. Datensätze einer anderen Firma sind gesperrt."
+          - "Ein Modul beschreibt sich in einem Manifest. Namenskonflikte werden abgelehnt. Ein Modul lässt sich schließen, ohne Daten zu verlieren."
+          - "Eine Domain öffnet nur ihre eigene Site. Jedes Feld hat eine eigene KI-Regel."
+          - "Geplant sind noch: Modellanbieter in der Oberfläche wechseln und eine Auswahl von Ländern und Regionen."
+      MVP:
+        title: "Erste nutzbare Version (MVP)"
         points:
-          - "Die Plattform-Kern-App wird eingerichtet."
-          - "Single Sign-on funktioniert auf den Mandanten-Sites."
-          - "Berechtigungslogik und das Panel aus Metadaten kommen hinzu."
-          - "Auch Hilfe und Designsystem gehören in diese Phase."
-      P2:
-        title: "Kaufmännische Schicht"
+          - "Ziel der Stufe: Die erste Firma kann starten. Mitglieder nutzen erlaubte Felder und geben Vorschläge frei."
+          - "Jede Firma erhält eine Site mit einer Anwendung, ein erstes Administratorkonto und eine Sitzung, die an die Firma gebunden ist."
+          - "Lese- und Schreibrecht sind getrennt. Endet eine Mitgliedschaft, endet auch der Zugang."
+          - "Module prüfen ihre Version. Die Einrichtung lässt sich wiederholen. Ereignisse folgen erst nach dem Speichern."
+          - "Der Server prüft Eingaben selbst. Die KI schlägt Feldwerte vor, und ein Mensch gibt sie frei."
+          - "Modellschlüssel sind je Firma getrennt. Ein Ausgabenlimit gilt je Firma."
+          - "Türkische Zahlen-, Datums- und Währungsformate, der kostenlose Tarif und Kontingente je Abrechnungszeitraum sind dabei."
+          - "Dienstkonten haben einen festen Umfang. Ein Schreibaufruf wirkt auch bei Wiederholung nur einmal."
+          - "Code für verschlüsselte Sicherungen und einen Wiederherstellungstest ist zusammengeführt. Die Verschlüsselung ist noch nicht eingeschaltet."
+          - "Geplant sind noch: Schutz bei gleichzeitiger Bearbeitung, ein eigenes Löschrecht sowie Übersetzungs- und Regionsaufgaben."
+      Post-MVP:
+        title: "Nach dem MVP"
         points:
-          - "Preise und Bezahlung in türkischer Lira kommen hinzu."
-          - "Abonnements, Rechnungen und E-Belege werden eingerichtet."
-          - "Vertrags- und KVKK-Zustimmungen werden protokolliert."
-        gate: "Beginnt erst, wenn der Schritt zur Identitätsverwaltung aus P1 abgeschlossen ist."
-      P3:
-        title: "KI"
+          - "Ziel der Stufe: Abonnement und Bezahlung kommen hinzu. Pakete, Links und die generative Oberfläche werden erweitert."
+          - "Eine Zahlung wirkt genau einmal auf ein Abonnement. Verlängern, Kündigen zum Periodenende und Tarifwechsel sind abgebildet."
+          - "Nach einer fehlgeschlagenen Zahlung startet die Firma einen neuen Versuch von Hand. Eine Nachfrist gilt je Tarif."
+          - "Die Firma lädt ihre eigene Rechnung herunter. Erstattungen werden je Position erfasst."
+          - "Module erhalten Feldergänzungen, eine Vorschau vor dem Entfernen, wiederholbare Upgrades und ein Zurückrollen."
+          - "Eine Firma verbindet eine eigene Domain mit einem DNS-Nachweis. Eine gesperrte Firma lässt sich wieder öffnen."
+          - "Die KI erhält ein Ausweichmodell und versionierte Prompt-Vorlagen."
+          - "Provinz und Bezirk, Telefonnummern im Format E.164 und Fremdwährungsbeträge mit ihrer Quelle kommen hinzu."
+          - "Ausgehende Nachrichten sind signiert. Benachrichtigungen kennen Kanaleinstellungen. CSV-Exporte sind gegen Formeln geschützt."
+          - "Geplant sind noch: Rechte am Ende der Testphase, das Zurücknehmen des letzten Vorschlags und Lokalisierungsaufgaben."
+      Scale:
+        title: "Skalierung"
         points:
-          - "Agentendienst und Modell-Gateway werden eingerichtet."
-          - "Jede schreibende Aktion zeigt zuerst eine Vorschau."
-          - "Eine Aktion läuft erst nach der Freigabe, und jede Aktion wird protokolliert."
-      P4:
-        title: "Erste Anwendung: {{app}}"
+          - "Ziel der Stufe: Starke Nutzung durch eine Firma bremst die anderen Firmen nicht."
+          - "Anfrage- und Massenlimits gelten je Firma. Die Antwortzeiten werden je Firma gemessen."
+          - "Ein lokaler Test prüft, ob Last bei einer Firma eine andere Firma bremst."
+          - "Übertragungen und große Uploads lassen sich fortsetzen. Das Speicherkontingent hält auch bei parallelen Uploads."
+          - "Ein Schutzschalter stoppt ein Modell nach wiederholten Fehlern für kurze Zeit. Der Cache beachtet Berechtigungen."
+          - "Funktionsschalter gelten je Firma. Hintergrundjobs kennen ihre Site. Geplante Jobs laufen nur einmal."
+          - "Die letzte gute Sicherung bleibt erhalten. Die Wiederherstellungszeit wurde auf einer Test-Site gemessen."
+          - "Einige Aufgaben dieser Stufe sind noch geplant."
+      Enterprise:
+        title: "Unternehmenseinsatz"
         points:
-          - "Mit {{app}} kommt der Anwendungsrahmen zum ersten Mal zum Einsatz."
-          - "{{app}} ist eine Personalanwendung auf Basis von HRMS."
-          - "Den Anfang machen Urlaubsanträge mit Freigabe."
-      P6:
-        title: "Betriebsebene"
-        points:
-          - "CRM und Helpdesk für das Support-Team werden eingerichtet."
-          - "Betreiberansichten, doppelte Freigabe und ein Prüfprotokoll kommen hinzu."
-          - "Das Betreiberpanel folgt in dieser Phase, nach dem MVP."
-      P5:
-        title: "CRM und Webshop"
-        points:
-          - "CRM und Webshop gehen live."
-          - "Beide durchlaufen dieselbe Prüfliste wie zuvor {{app}}."
-      P7:
-        title: "Produkt {{idp}}"
-        points:
-          - "{{idp}} geht als eigenständiges Anmeldeprodukt live."
-          - "Dann können auch andere Anwendungen ihre Anmeldung von dort beziehen."
+          - "Ziel der Stufe: Die Organisation steuert den Support-Zugang. Sie kann ihre Daten mitnehmen und den Dienst verlassen."
+          - "Support-Zugang braucht die Zustimmung der Organisation. Er lässt sich sofort beenden und läuft von selbst ab."
+          - "Datensätze und Anhänge kommen in einem Paket. Das Paket erhält nur die Person, die es angefordert hat."
+          - "Schließt eine Organisation, enden Zugang und geteilte Links. Freigegebene Datensätze werden nach der Aufbewahrungsfrist gelöscht."
+          - "Die Prüfhistorie lässt sich nicht ändern. Ereignisse gehen auf Wunsch an ein externes Prüfsystem."
+          - "Dazu kommen Netzwerk-Freigabelisten, Wartungsfenster je Firma, eigene Modellverbindung, eigener Dateispeicher und vertragliche Limits."
+          - "Einige Aufgaben dieser Stufe sind noch geplant."
+      more:
+        title: "Stand und weitere Informationen"
+        md: |
+          Der Code aller Stufen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+
+          Das Identitätsprodukt {{idp}} hat einen eigenen Plan mit denselben fünf Stufen.
+
+          Die einzelnen Fähigkeiten beschreiben wir im Bereich [Plattform](/~page/platform). Zum Beispiel: [Mandantenfähigkeit](/~features/multi-tenancy), [Abonnement und Abrechnung](/~features/billing), [Skalierung](/~features/scale) und [Unternehmensfunktionen](/~features/enterprise).
   en-GB:
     status: published
     slug: roadmap
-    title: "Roadmap: phases P0 to P7"
-    summary: "The project has eight phases and not a single date. Only their dependencies decide the order, just as a house gets its roof once the walls are standing."
+    title: "Roadmap: five delivery stages"
+    summary: "The {{product}} product plan has five delivery stages, from proof of concept to enterprise use. Here is what each stage already holds in code."
     texts:
       how:
         title: "How to read the roadmap"
-        md: "A phase starts as soon as every phase it depends on is finished. Phases on the same level do not wait for each other and can run side by side. A phase number is a name, not a place in a queue: P6 can start before P5 does."
+        md: |
+          The product plan divides the work on {{product}} into five delivery stages. Each stage has its own goal. The order of the stages follows these goals: from separating two companies to use in large organisations.
+
+          No task in the plan waits for a task from another stage. The team therefore works on all stages at the same time. Every stage already has merged code. The plan names no dates.
+
+          The plan holds 235 tasks. For 148 of them, a merged pull request names the task. Counted on 25 December 2026. A merged pull request does not yet prove that every acceptance criterion is met.
       phases:
-        title: "Phases by dependency"
-      P0:
-        title: "Infrastructure"
+        title: "The five stages and what they hold"
+      PoC:
+        title: "Proof of concept (PoC)"
         points:
-          - "The team sets up the servers in data centres in Germany (EU)."
-          - "The tenant management control plane and the delivery pipeline are prepared."
-          - "Four environments are created: alpha, beta, rc and production."
-          - "Backups, monitoring and network security belong to this phase too."
-      P1:
-        title: "Platform core"
+          - "Goal of the stage: the data of two companies stays apart. Sign-in runs through the identity service."
+          - "The same app runs on two sites. Each site has its own database."
+          - "A record stays bound to its own collection. Records of another company are blocked."
+          - "A module describes itself in a manifest. Name conflicts are refused. A module can be closed without losing data."
+          - "A domain opens only its own site. Every field has its own AI rule."
+          - "Still planned: switching the model provider in the interface, and a set of countries and regions to choose from."
+      MVP:
+        title: "First usable version (MVP)"
         points:
-          - "The platform core app is set up."
-          - "Single sign-on works on the tenant sites."
-          - "The permission engine and the metadata-driven panel arrive."
-          - "Help and the design system are part of this phase too."
-      P2:
-        title: "Commercial layer"
+          - "Goal of the stage: the first company can start. Members use permitted fields and approve suggestions."
+          - "Each company gets a site with one application, a first administrator account and a session bound to the company."
+          - "Read and edit rights are separate. When a membership ends, access ends too."
+          - "Modules check their version. Set-up can be repeated safely. Events follow only after a save."
+          - "The server validates input itself. The AI suggests field values, and a person approves them."
+          - "Model keys are kept apart per company. A spending limit applies per company."
+          - "Turkish number, date and currency formats, the free plan and quotas per billing period are included."
+          - "Service accounts have a fixed scope. A repeated write call takes effect only once."
+          - "Code for encrypted backups and a restore test is merged. Encryption is not switched on yet."
+          - "Still planned: protection against concurrent edits, a separate delete right, and translation and region tasks."
+      Post-MVP:
+        title: "After the MVP"
         points:
-          - "Prices and payment in Turkish lira arrive."
-          - "Subscriptions, invoices and e-documents are set up."
-          - "Contract acceptance and KVKK consent are recorded."
-        gate: "Starts only when the identity management step of P1 is finished."
-      P3:
-        title: "AI"
+          - "Goal of the stage: subscriptions and payments are added. Packages, links and the generative interface are extended."
+          - "A payment applies to a subscription exactly once. Renewal, stopping at period end and plan changes are covered."
+          - "After a failed payment, the company starts a new attempt by hand. A grace period applies per plan."
+          - "The company downloads its own invoice. Refunds are recorded per line."
+          - "Modules gain field extensions, a preview before removal, repeatable upgrades and a rollback."
+          - "A company connects its own domain with a DNS proof. A suspended company can be reopened."
+          - "The AI gains a fallback model and versioned prompt templates."
+          - "Province and district, phone numbers in E.164 format and foreign amounts with their source are added."
+          - "Outbound messages are signed. Notifications have channel preferences. CSV exports are protected against formulas."
+          - "Still planned: rights at the end of a trial, undoing the last suggestion, and localisation tasks."
+      Scale:
+        title: "Scale"
         points:
-          - "The agent service and the model gateway are set up."
-          - "Every write action shows a preview first."
-          - "An action runs only after approval, and every action is logged."
-      P4:
-        title: "First application: {{app}}"
+          - "Goal of the stage: heavy use by one company does not slow down the others."
+          - "Request and bulk limits apply per company. Response times are measured per company."
+          - "A local test checks whether load on one company slows down another."
+          - "Transfers and large uploads can be resumed. The storage quota holds during parallel uploads too."
+          - "A circuit breaker stops a model for a short time after repeated errors. The cache respects permissions."
+          - "Feature flags apply per company. Background jobs know their site. Scheduled jobs run only once."
+          - "The last good backup is kept. Recovery time was measured on a test site."
+          - "Some tasks of this stage are still planned."
+      Enterprise:
+        title: "Enterprise use"
         points:
-          - "With {{app}}, the application framework is put to work for the first time."
-          - "{{app}} is an HR application built on HRMS."
-          - "The first slice is leave requests with approval."
-      P6:
-        title: "Operations plane"
-        points:
-          - "CRM and Helpdesk for the support team are set up."
-          - "Operator screens, dual approval and an audit log arrive."
-          - "The operator panel follows in this phase, after the MVP."
-      P5:
-        title: "CRM and Webshop"
-        points:
-          - "CRM and Webshop go live."
-          - "Both go through the same checklist that {{app}} went through before them."
-      P7:
-        title: "{{idp}} product"
-        points:
-          - "{{idp}} goes live as a stand-alone sign-in product."
-          - "Other applications can then take their sign-in from it too."
+          - "Goal of the stage: the organisation controls support access. It can take its data and leave the service."
+          - "Support access needs the organisation's consent. It can be ended at once and expires on its own."
+          - "Records and attachments come in one package. Only the person who requested it receives the package."
+          - "When an organisation closes, access and share links end. Approved records are purged after their retention period."
+          - "The audit history cannot be changed. Events can be forwarded to an external audit system."
+          - "Network allow-lists, maintenance windows per company, an own model connection, own file storage and contract limits are added."
+          - "Some tasks of this stage are still planned."
+      more:
+        title: "Status and further reading"
+        md: |
+          The code of all stages is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+
+          The identity product {{idp}} has its own plan with the same five stages.
+
+          We describe each capability in the [platform](/~page/platform) section. For example: [multi-tenancy](/~features/multi-tenancy), [subscriptions and billing](/~features/billing), [scale](/~features/scale) and [enterprise features](/~features/enterprise).
   tr-TR:
     status: published
     slug: yol-haritasi
-    title: "Yol haritası: P0'dan P7'ye fazlar"
-    summary: "Projede sekiz faz var ve tek bir tarih yok. Sırayı yalnızca bağımlılıklar belirler, tıpkı bir evde çatının ancak duvarlar yükseldikten sonra gelmesi gibi."
+    title: "Yol haritası: beş geliştirme aşaması"
+    summary: "{{product}} ürün planında beş geliştirme aşaması var. Bu sayfa her aşamanın bugün kodda neleri içerdiğini anlatır."
     texts:
       how:
         title: "Yol haritasını nasıl okurum?"
-        md: "Bir faz, bağlı olduğu bütün fazlar biter bitmez başlar. Aynı basamaktaki fazlar birbirini beklemez, yan yana yürüyebilir. Faz numarası bir addır, kuyruktaki bir sıra değil: P6, P5 başlamadan önce başlayabilir."
+        md: |
+          Ürün planı {{product}} işini beş aşamaya ayırır. Her aşamanın kendi hedefi vardır. Aşamaların sırası bu hedefleri izler. İlk aşama iki şirketin verisini ayırır. Son aşama büyük kurumların ihtiyaçlarını karşılar.
+
+          Her aşamanın kısa bir kodu vardır. Bu kodlar İngilizcedir. Örneğin PoC bir fikrin çalıştığını gösteren ilk denemedir. MVP ise kullanılabilir ilk sürümdür.
+
+          Plandaki hiçbir görev başka bir aşamanın görevini beklemez. Bu yüzden ekip beş aşamada birden çalışır. Her aşamanın birleşmiş kodu var. Planda tarih yoktur.
+
+          Planda 235 görev var. Bu görevlerin 148 tanesi birleşmiş bir değişiklikte adıyla geçer. Bu sayıları 25 Aralık 2026 Cuma günü saydık. Birleşmiş değişiklik, görevin bütün koşullarının karşılandığını tek başına kanıtlamaz.
       phases:
-        title: "Bağımlılığa göre fazlar"
-      P0:
-        title: "Altyapı"
+        title: "Beş aşama ve içerikleri"
+      PoC:
+        title: "İlk deneme (PoC)"
         points:
-          - "Ekip, sunucuları Almanya'daki veri merkezlerinde (AB) kurar."
-          - "Kiracı yönetiminin kontrol düzlemi ve dağıtım hattı hazırlanır."
-          - "Dört ortam kurulur: alpha, beta, rc ve production."
-          - "Yedekleme, izleme ve ağ güvenliği de bu fazın işidir."
-      P1:
-        title: "Platform çekirdeği"
+          - "Bu aşamanın hedefi iki şirketin verisini ayırmaktır. Oturum açma kimlik hizmetiyle çalışır."
+          - "Aynı uygulama iki ayrı sitede çalışır. Her sitenin kendi veritabanı vardır."
+          - "Her kayıt kendi koleksiyonuna bağlı kalır. Sistem başka şirketin kayıtlarını kapatır."
+          - "Her modül kendini bir tanım dosyasıyla anlatır. Sistem aynı adı taşıyan ikinci modülü reddeder."
+          - "Bir modül kapanınca veri kaybolmaz."
+          - "Bir alan adı yalnız kendi sitesini açar. Yapay zekâ her alan için ayrı bir kurala uyar."
+          - "Model sağlayıcısını ekrandan değiştirme işi planlandı. Ülke ve bölge seçimi de planlandı."
+      MVP:
+        title: "İlk kullanılabilir sürüm (MVP)"
         points:
-          - "Platform çekirdeği uygulaması kurulur."
-          - "Kiracı sitelerinde tek oturum açma çalışır hâle gelir."
-          - "Yetki motoru ve meta veriden doğan panel eklenir."
-          - "Yardım katmanı ve tasarım sistemi de bu fazın parçasıdır."
-      P2:
-        title: "Ticari katman"
+          - "Bu aşamanın hedefi ilk şirketi sisteme almaktır. Üyeler izinli alanları kullanır ve önerileri onaylar."
+          - "Her şirket tek uygulamalı bir site alır. Şirketin ilk yönetici hesabı da bu aşamada açılır."
+          - "Oturum yalnız kendi şirketinde geçerlidir."
+          - "Okuma izni ile düzenleme izni ayrıdır. Üyelik bitince erişim de biter."
+          - "Modüller sürümlerini denetler. Kurulum tekrar edilse de sonuç değişmez."
+          - "Sistem olayları ancak kayıt tamamlandıktan sonra gönderir."
+          - "Sunucu girilen bilgiyi kendisi denetler. Yapay zekâ alan değeri önerir. Öneriyi bir kişi onaylar."
+          - "Her şirketin model anahtarı ayrı durur. Her şirketin bir harcama sınırı vardır."
+          - "Türkçe sayı, tarih ve para biçimleri bu aşamadadır. Ücretsiz plan ve dönem kotaları da bu aşamadadır."
+          - "Hizmet hesapları yalnız izin verilen işlemleri yapar. Tekrarlanan yazma isteği yalnız bir kez işlenir."
+          - "Şifreli yedek ve geri yükleme denemesi için kod birleşti. Şifreleme henüz açılmadı."
+          - "Aynı kaydı iki kişinin birden düzenlemesine karşı koruma planlandı. Ayrı bir silme izni de planlandı."
+          - "Çeviri ve bölge görevleri de planlandı."
+      Post-MVP:
+        title: "İlk sürümden sonra"
         points:
-          - "Türk lirasıyla fiyatlandırma ve ödeme eklenir."
-          - "Abonelikler, faturalar ve e-belgeler kurulur."
-          - "Sözleşme ve KVKK onayları kayda geçirilir."
-        gate: "Ancak P1 fazındaki kimlik yönetimi adımı tamamlandığında başlar."
-      P3:
-        title: "AI"
+          - "Bu aşamanın hedefi abonelik ve ödeme eklemektir. Paketler, bağlantılar ve üretken arayüz de genişler."
+          - "Bir ödeme aboneliğe yalnız bir kez işlenir. Yenileme, dönem sonunda durdurma ve plan değişikliği de koddadır."
+          - "Ödeme başarısız olursa şirket ödemeyi elle yeniden dener. Her planın bir ek süresi vardır."
+          - "Şirket kendi faturasını indirir. Sistem iadeleri satır satır kaydeder."
+          - "Modüllere alan eklenebilir. Sistem bir modülü kaldırmadan önce sonucu gösterir."
+          - "Modül güncellemesi yeniden çalıştırılabilir. Güncelleme geri de alınabilir."
+          - "Şirket kendi alan adını DNS kaydıyla bağlar. DNS, alan adlarını sunuculara yönlendiren sistemdir."
+          - "Askıya alınan şirket yeniden açılabilir."
+          - "Yapay zekâ bir yedek modele geçebilir. Komut şablonlarının sürümleri saklanır."
+          - "İl ve ilçe seçimi bu aşamadadır. Telefon numaraları uluslararası biçimde saklanır."
+          - "Giden mesajlar imzalıdır. Kullanıcı bildirim kanallarını seçer. CSV dosyaları formül saldırısına karşı korunur."
+          - "Deneme süresi bitince geçerli olacak haklar planlandı. Son öneriyi geri alma işi de planlandı."
+      Scale:
+        title: "Artan kullanım"
         points:
-          - "AI ajan servisi ve model geçidi kurulur."
-          - "Her yazma işlemi önce bir önizleme gösterir."
-          - "Bir işlem ancak onaydan sonra çalışır ve her işlem kayda geçer."
-      P4:
-        title: "İlk uygulama: {{app}}"
+          - "Bu aşamanın hedefi şudur. Bir şirket sistemi yoğun kullansa da diğer şirketler yavaşlamaz."
+          - "Her şirketin ayrı istek sınırı vardır. Sistem her şirketin yanıt süresini ayrı ölçer."
+          - "Yerel bir test, bir şirketteki yükün diğer şirketi yavaşlatıp yavaşlatmadığını denetler."
+          - "Yarıda kalan büyük dosya yüklemesi kaldığı yerden sürer. Depolama kotası aynı anda yapılan yüklemelerde de korunur."
+          - "Bir model art arda hata verirse sistem modeli kısa bir süre durdurur."
+          - "Önbellek kullanıcının izinlerine uyar. Önbellek, sık kullanılan bilgiyi hızlı vermek için saklar."
+          - "Özellikler şirket başına açılıp kapatılabilir. Arka plan işleri kendi sitesini bilir. Zamanlanmış işler yalnız bir kez çalışır."
+          - "Sistem son sağlam yedeği saklar. Geri dönüş süresi bir deneme sitesinde ölçüldü."
+          - "Bu aşamanın birkaç görevi daha planlandı."
+      Enterprise:
+        title: "Kurumsal kullanım"
         points:
-          - "Uygulama çerçevesi ilk kez {{app}} ile sahaya iner."
-          - "{{app}}, HRMS üzerine kurulan bir insan kaynakları uygulamasıdır."
-          - "İlk dilimi onaylı izin talepleri oluşturur."
-      P6:
-        title: "Operasyon düzlemi"
-        points:
-          - "Destek ekibi için CRM ve Helpdesk kurulur."
-          - "Operatör ekranları, çift onay ve denetim kaydı eklenir."
-          - "Operatör paneli de bu fazda, MVP sürümünden sonra gelir."
-      P5:
-        title: "CRM ve Webshop"
-        points:
-          - "CRM ve Webshop yayına çıkar."
-          - "İkisi de daha önce {{app}} uygulamasının geçtiği kontrol listesinden geçer."
-      P7:
-        title: "{{idp}} ürünü"
-        points:
-          - "{{idp}}, bağımsız bir giriş ürünü olarak yayına çıkar."
-          - "Bundan sonra başka uygulamalar da girişlerini bu üründen alabilir."
+          - "Bu aşamanın hedefi şudur. Kurum destek erişimini kendisi yönetir. Kurum verisini alıp hizmetten ayrılabilir."
+          - "Destek ekibi kurumun onayı olmadan kuruma giremez. Kurum destek oturumunu hemen bitirebilir. Süresi dolan izin kendiliğinden biter."
+          - "Kurum kayıtlarını ve eklerini tek pakette alır. Paketi yalnız isteyen yönetici indirir."
+          - "Kurum kapanınca erişim ve paylaşım bağlantıları durur. Saklama süresi dolan onaylı kayıtlar silinir."
+          - "Denetim geçmişi değiştirilemez. Kurum olayları kendi denetim sistemine gönderebilir."
+          - "Kurum yalnız izin verdiği ağlardan erişime izin verebilir. Her şirket kendi bakım saatini seçer."
+          - "Kurum kendi model bağlantısını ve kendi dosya deposunu kullanabilir. Sözleşmeye özel sınırlar da tanımlanabilir."
+          - "Bu aşamanın birkaç görevi daha planlandı."
+      more:
+        title: "Bugünkü durum ve diğer sayfalar"
+        md: |
+          Bütün aşamaların kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+
+          Kimlik ürünü {{idp}} için ayrı bir plan var. Bu plan da aynı beş aşamayı kullanır.
+
+          Her yeteneği [platform](/~page/platform) bölümünde ayrı ayrı anlatıyoruz. Örneğin şu sayfaları okuyabilirsiniz:
+
+          - [Çok kiracılı yapı](/~features/multi-tenancy)
+          - [Abonelik ve ödeme](/~features/billing)
+          - [Artan kullanım](/~features/scale)
+          - [Kurumsal özellikler](/~features/enterprise)

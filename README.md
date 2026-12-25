@@ -2,7 +2,9 @@
 
 Bu depo, ürünün geliştiriciler ve teknik alıcılar için yazılan sitesidir. Site Astro ile üretilir. Site GitHub Pages üzerinde `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküdür.
 
-Site bugün arama motorlarına kapalıdır. Her sayfada `noindex, nofollow` etiketi bulunur. Bunu `src/site.config.mjs` dosyasındaki `SEARCH_INDEXING` ayarı belirler. Ayrıntı `ICERIK.md` dosyasındadır.
+Site 25 Aralık 2026 Cuma günü arama motorlarına açıldı. Bunu `src/site.config.mjs` dosyasındaki `SEARCH_INDEXING` ayarı belirler. Arama ve yapay zekâ aramalarına uyumun kuralları `SEO-CERCEVESI.md` dosyasındadır.
+
+Sitedeki ürün bilgileri ürün deposunun ana dalından alındı. Ürün bilgileri 25 Aralık 2026 Cuma günü denetlendi. Platform bölümü her özelliği ayrı bir sayfada anlatır.
 
 ## Diller
 
@@ -60,7 +62,7 @@ Test, sayfa yüklendikten ve ağ durulduktan sonra inen bütün fotoğrafları s
 | `/de` | 41,4 KB | 71,8 KB | 7,4 KB | 34,2 KB |
 | `/de/produkte/sdk` | 4,5 KB | 7,2 KB | 4,5 KB | 7,2 KB |
 | `/de/unternehmen` | 23,3 KB | 113,1 KB | 7,8 KB | 13,6 KB |
-| `/en-gb/customer-stories/brightwell-analytics` | 26,0 KB | 40,0 KB | 7,1 KB | 13,0 KB |
+| `/en-gb/use-cases/own-identity-provider` | 26,0 KB | 40,0 KB | 7,1 KB | 13,0 KB |
 | `/en-gb/solutions` | 46,7 KB | 51,5 KB | 21,3 KB | 51,5 KB |
 | `/tr/haberler` | 45,3 KB | 50,5 KB | 27,2 KB | 50,5 KB |
 
@@ -68,4 +70,4 @@ Test, sayfa yüklendikten ve ağ durulduktan sonra inen bütün fotoğrafları s
 
 ## Lisans
 
-Kod MIT lisanslıdır. Ayrıntı `LICENSE` dosyasındadır.
+Bu sitenin kodu MIT lisanslıdır. Ayrıntı `LICENSE` dosyasındadır.

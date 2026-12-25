@@ -8,7 +8,7 @@ export function robotsTxt({ siteUrl, base }) {
   return [
     `# robots.txt for ${siteUrl}${base}/`,
     '# Search engines and AI search assistants may read every page.',
-    '# The pages carry "noindex, nofollow" for now: they are reachable but not listed in results yet.',
+    '# Every page may be indexed, except the thank-you page, redirects and the 404 page.',
     ...SEARCH_BOTS.map((b) => `User-agent: ${b}`),
     'Allow: /',
     "# Yandex: the contact page's query parameters do not make separate pages.",

@@ -8,253 +8,291 @@ capabilities:
   - id: shell
     readiness: progress
     items:
-      - { id: metadata-ui, readiness: progress }
-      - { id: api-only, readiness: progress }
-      - { id: shell-search, readiness: progress }
-      - { id: users-roles, readiness: progress }
+      - { id: metadata-ui, readiness: ready }
+      - { id: form-checks, readiness: ready }
+      - { id: api-only, readiness: ready }
+      - { id: shell-search, readiness: ready }
+      - { id: users-roles, readiness: ready }
       - { id: ai-area, readiness: progress }
   - id: reports
-    readiness: planned
+    readiness: ready
     items:
-      - { id: reports-list, readiness: planned }
-      - { id: dashboards, readiness: planned }
-      - { id: print-views, readiness: planned }
+      - { id: reports-list, readiness: ready }
+      - { id: saved-views, readiness: ready }
+      - { id: csv-export, readiness: ready }
   - id: settings
-    readiness: planned
+    readiness: ready
     items:
-      - { id: customise, readiness: planned }
-      - { id: data-import, readiness: planned }
+      - { id: customise, readiness: ready }
+      - { id: data-import, readiness: ready }
   - id: help
-    readiness: planned
+    readiness: progress
     items:
-      - { id: screen-help, readiness: planned }
-      - { id: guided-tour, readiness: planned }
+      - { id: screen-help, readiness: ready }
+      - { id: guided-tour, readiness: progress }
+      - { id: next-task, readiness: ready }
 translations:
   de-DE:
     status: published
     slug: headless-panel
     title: Headless Panel
-    summary: Eine eigenständige Oberfläche aus React und einem bewährten Designsystem. Sie spricht ausschließlich über die API mit dem Backend und baut Listen und Formulare aus Metadaten.
+    summary: "Eine eigene Weboberfläche für {{product}}. Sie spricht nur über die API mit dem Backend und baut Listen und Formulare aus den Metadaten des Servers."
     blocks:
       problem:
         md: |
-          Viele Verwaltungsoberflächen sind mit ihrem Backend verwachsen wie Efeu mit einer alten Mauer. Dann kann jede Änderung hinter den Kulissen die Oberfläche aus dem Tritt bringen, oft genau dort, wo niemand hinsieht.
+          Viele Verwaltungsoberflächen sind eng mit ihrem Backend verbunden. Dann kann eine kleine Änderung im Hintergrund die Oberfläche stören. Oft bemerkt das zuerst niemand.
 
-          Headless bedeutet: Die Oberfläche lebt getrennt vom Backend. Das Panel kennt den API-Vertrag und sonst nichts. Listen und Formulare entstehen aus den Datenmodell-Definitionen. Ein Datenmodell beschreibt eine Art von Datensatz, etwa einen Urlaubsantrag.
+          Headless bedeutet: Die Oberfläche lebt getrennt vom Backend. Das Panel kennt den API-Vertrag und sonst nichts. Listen und Formulare entstehen aus den Definitionen der Datentypen. Ein Datentyp beschreibt eine Art von Datensatz, etwa einen Urlaubsantrag.
+
+          Die Backend-Verträge für das Panel sind zusammengeführt und getestet. Das Panel selbst liegt in einem eigenen Repository, {{panel_repo_name}}. Dort geht die Entwicklung weiter.
       integrations:
         md: |
-          - **React und ein bewährtes Designsystem** formen die Oberfläche.
-          - **OpenAPI-Verträge** sind die einzige Brücke zum Backend.
-          - **Metadaten des Backends** liefern den Stoff für Listen, Formulare, Menüs und Suche.
-          - **Anmeldung über OIDC**, standardmäßig mit {{idp}}.
+          - **OpenAPI-Verträge** sind die einzige Brücke zum Backend. Das Panel nutzt unter anderem die Verträge für Rahmen, Listen, Anpassung, Hilfe und Touren.
+          - **Metadaten des Servers** liefern Datentypen, Menüs und Feldregeln.
+          - **Anmeldung über OIDC** mit {{idp}}.
+          - **Sprachen der Oberfläche** sind Englisch und Türkisch.
+
+          Mehr zur API steht auf der Seite [SDK und API](/~features/api-sdk).
       pricing:
         md: |
-          Das Panel gehört zu {{product}} und steht unter der MIT-Lizenz.
+          Der Code des Panels steht unter der MIT-Lizenz. Er liegt im eigenen Repository {{panel_repo_name}}.
 
-          Für den Betrieb als Dienst gelten die vorläufigen Preise von {{product}} Cloud. Die endgültige Preisliste ist noch nicht veröffentlicht.
+          Im verwalteten Dienst gehört das Panel zu [{{product}} Cloud](/~products/cloud). Preise sind noch nicht veröffentlicht.
     texts:
       shell:
         title: Rahmen und Grundfunktionen
-        text: Das Panel ist eine eigene React-Anwendung. Mit dem Backend verständigt es sich ausschließlich über die API.
+        text: Das Panel ist eine eigene Webanwendung. Mit dem Backend spricht es nur über die API.
       metadata-ui:
         title: Listen und Formulare aus Metadaten
-        text: Statt jede Maske von Hand zu zeichnen, liest das Panel die Datenmodell-Definitionen und baut daraus Listen und Formulare.
+        text: Das Backend sendet die Definition jedes Datentyps. Sie enthält nur die Felder, die diese Person sehen darf.
+      form-checks:
+        title: Formularprüfung auf dem Server
+        text: Der Server prüft Pflichtfelder und Zahlengrenzen vor dem Speichern. Schreibgeschützte Werte berechnet er, ohne zu speichern.
       api-only:
         title: Nur über die API verbunden
-        text: Das Panel liest und schreibt Daten nur über die API. An den Oberflächen des Backends hängt es nicht.
+        text: Das Panel liest und schreibt Daten nur über die API. Jede Anfrage durchläuft dieselbe Berechtigungsprüfung.
       shell-search:
-        title: Menü, Suche und Befehle
-        text: Das Seitenmenü wächst aus den Metadaten. Globale Suche und Befehlspalette gehören fest zum Rahmen.
+        title: Menü nach Berechtigungen
+        text: Das Backend sendet das Menü der Person, schon nach ihren Berechtigungen gefiltert. Daraus baut das Panel sein Seitenmenü.
       users-roles:
         title: Personen und Rollen
-        text: Die Administration verwaltet Personen, Rollen und Rechte direkt im Panel.
+        text: Die Administration eines Mandanten verwaltet Rollenrechte, Feldebenen und Rollenprofile. Sie kann nur Rechte vergeben, die sie selbst hat.
       ai-area:
         title: KI-Bereich im Panel
-        text: Neben dem Panel öffnet sich ein KI-Bereich. Dort holen Sie sich Vorschläge.
+        text: Das Backend liefert Vorschläge, Feldvorschläge und Layout-Vorschläge. Das Panel zeigt sie neben dem Formular. Der Teil im Panel ist noch in Entwicklung.
       reports:
-        title: Berichte und Druck
-        text: Auch Berichte, Dashboards und Druckansichten entstehen aus Metadaten.
+        title: Listen und Export
+        text: Listen zeigen nur Datensätze, die eine Person lesen darf. Zählen und Export folgen derselben Regel.
       reports-list:
-        title: Berichte
-        text: Sie filtern, gruppieren und summieren Datensätze. Berichte folgen denselben Berechtigungen wie alles andere.
-      dashboards:
-        title: Dashboards
-        text: Ein Dashboard versammelt die wichtigsten Zahlen auf einem Bildschirm.
-      print-views:
-        title: Druckansichten
-        text: Belege öffnen sich druckfertig und als PDF-Datei.
+        title: Listenseiten und Zählungen
+        text: Das Backend liefert lesbare Datensätze seitenweise. Es zählt Datensätze auch nach einem Feld.
+      saved-views:
+        title: Gespeicherte Listenansichten
+        text: Jede Person speichert ihre eigenen Listenansichten. Andere Personen sehen sie nicht.
+      csv-export:
+        title: Sicherer CSV-Export
+        text: Sie exportieren lesbare Listenzeilen als CSV-Datei. Das System entschärft Zellen, die als Formel laufen könnten.
       settings:
         title: Einstellungen und Datenimport
-        text: Die Administration richtet das System im Panel ein und übernimmt Altdaten aus Dateien.
+        text: Die Administration passt Bezeichnungen und Arbeitsbereiche an. Vor einem Import prüft das System die Datei.
       customise:
-        title: Einstellungen und Anpassung
-        text: Die Administration ändert Einstellungen und Felder im Panel. Jede Änderung nimmt einen geregelten Weg.
+        title: Bezeichnungen und Arbeitsbereiche
+        text: Die Administration eines Mandanten ändert Feldbezeichnungen und blendet Felder aus. Sie kann gemeinsame Arbeitsbereiche ausblenden und neu ordnen.
       data-import:
-        title: Datenimport
-        text: Sie übernehmen Datensätze gesammelt aus einer Datei, statt sie einzeln abzutippen.
+        title: Prüfung vor dem Import
+        text: Das System prüft eine Tabellendatei gegen die Felder eines Datentyps. Die Prüfung schreibt nichts.
       help:
         title: Hilfe und Touren
-        text: Die Hilfe erscheint dort, wo gerade gearbeitet wird. Beim ersten Besuch führt eine kurze Tour durch den Bildschirm.
+        text: Die Hilfe kommt vom Server, für jedes Feld, jede Komponente und jede Seite. Den Fortschritt einer Tour speichert der Server für jede Person.
       screen-help:
         title: Hilfe am Bildschirm
-        text: Neben jeder Ansicht öffnet sich der passende Hilfetext.
+        text: Der Server liefert den Hilfetext für ein Feld, eine Komponente oder eine Seite. Fehlt ein eigener Text des Mandanten, gilt der Text der Anwendung.
       guided-tour:
         title: Geführte Tour
-        text: Schritt für Schritt zeigt die Tour neuen Nutzerinnen und Nutzern, was in einer Ansicht wo zu finden ist.
+        text: Der Server speichert den Tour-Fortschritt jeder Person. Der Inhalt der Tour liegt im Panel und ist noch in Entwicklung.
+      next-task:
+        title: Vorschlag für die nächste Aufgabe
+        text: Jede Anwendung legt Regeln fest. Daraus schlägt der Server die nächste Aufgabe vor, die diese Person erledigen darf.
     faq:
       - q: Kann ich das Panel mit einem anderen Backend nutzen?
-        a: Das Panel kennt nur den API-Vertrag. Heute ist das Backend von {{product}} allerdings die einzige Umsetzung dieses Vertrags.
+        a: Das Panel kennt nur den API-Vertrag. Heute ist das Backend von {{product}} die einzige Umsetzung dieses Vertrags.
       - q: Wo liegt der Code des Panels?
-        a: Im Repository {{panel_repo_name}}. Dieses Repository ist noch nicht angelegt.
+        a: Im eigenen Repository {{panel_repo_name}}. Der Code steht unter der MIT-Lizenz.
+      - q: In welchen Sprachen gibt es das Panel?
+        a: In Englisch und Türkisch. Die Standardsprache ist britisches Englisch.
   en-GB:
     status: published
     slug: headless-panel
     title: Headless panel
-    summary: A self-contained interface built with React and a proven design system. It speaks to the back end only through the API and builds lists and forms from metadata.
+    summary: "A separate web interface for {{product}}. It talks to the back end only through the API and builds lists and forms from the server's metadata."
     blocks:
       problem:
         md: |
-          Many admin interfaces have grown into their back end like ivy into an old wall. So every change behind the scenes can knock the interface off its stride, often exactly where nobody is looking.
+          Many admin screens are tied closely to their back end. A small change behind the scenes can then break the screen. Often nobody notices at first.
 
-          Headless means that the interface lives apart from the back end. The panel knows the API contract and nothing else. Lists and forms come from the data model definitions. A data model describes one kind of record, such as a leave request.
+          Headless means that the interface lives apart from the back end. The panel knows the API contract and nothing else. Lists and forms come from the data type definitions. A data type describes one kind of record, such as a leave request.
+
+          The back-end contracts for the panel are merged and tested. The panel itself lives in a separate repository, {{panel_repo_name}}. Its development continues there.
       integrations:
         md: |
-          - **React and a proven design system** shape the interface.
-          - **OpenAPI contracts** are the only bridge to the back end.
-          - **Back-end metadata** supplies the material for lists, forms, menus and search.
-          - **Sign-in over OIDC**, with {{idp}} by default.
+          - **OpenAPI contracts** are the only bridge to the back end. The panel uses, among others, the contracts for the shell, lists, customisation, help and tours.
+          - **Server metadata** supplies data types, menus and field rules.
+          - **Sign-in over OIDC** with {{idp}}.
+          - **Interface languages** are English and Turkish.
+
+          More about the API is on the [SDK and API](/~features/api-sdk) page.
       pricing:
         md: |
-          The panel is part of {{product}} and is released under the MIT licence.
+          The panel's code is under the MIT licence. It lives in its own repository, {{panel_repo_name}}.
 
-          If you run it as a service, the provisional prices of {{product}} Cloud apply. The final price list is not published yet.
+          In the managed service, the panel is part of [{{product}} Cloud](/~products/cloud). Prices are not published yet.
     texts:
       shell:
         title: Shell and core features
-        text: The panel is a React application in its own right. It talks to the back end through the API and nothing else.
+        text: The panel is a separate web application. It talks to the back end only through the API.
       metadata-ui:
         title: Lists and forms from metadata
-        text: Rather than drawing every screen by hand, the panel reads the data model definitions and builds lists and forms from them.
+        text: The back end sends the definition of each data type. It contains only the fields this person may see.
+      form-checks:
+        title: Form checks on the server
+        text: The server checks required fields and number limits before saving. It calculates read-only values without saving.
       api-only:
         title: Connected only through the API
-        text: The panel reads and writes data only through the API. It is not tied to the back end's screens.
+        text: The panel reads and writes data only through the API. Every request passes the same permission checks.
       shell-search:
-        title: Menu, search and commands
-        text: The side menu grows out of the metadata. Global search and a command palette are built into the shell.
+        title: Menu from permissions
+        text: The back end sends the person's menu, already filtered by their permissions. The panel builds its side menu from it.
       users-roles:
         title: Users and roles
-        text: Administrators manage users, roles and permissions directly in the panel.
+        text: Tenant administrators manage role permissions, field levels and role profiles. An administrator can grant only rights they hold.
       ai-area:
         title: AI area in the panel
-        text: An AI area opens beside the panel. There, people can ask the AI assistant for suggestions.
+        text: The back end provides proposals, field suggestions and layout choices. The panel shows them beside the form. The panel part is still in development.
       reports:
-        title: Reports and printing
-        text: Reports, dashboards and print views are built from metadata as well.
+        title: Lists and export
+        text: Lists show only the records a person may read. Counting and export follow the same rule.
       reports-list:
-        title: Reports
-        text: People filter, group and total records. Reports obey the same permission rules as everything else.
-      dashboards:
-        title: Dashboards
-        text: A dashboard gathers the key figures on a single screen.
-      print-views:
-        title: Print views
-        text: Documents open ready to print or to save as PDF.
+        title: List pages and counts
+        text: The back end returns readable records one page at a time. It can also count records by one field.
+      saved-views:
+        title: Saved list views
+        text: Each person saves their own list views. Other people do not see them.
+      csv-export:
+        title: Safe CSV export
+        text: People export readable list rows as a CSV file. The system neutralises cells that could run as formulas.
       settings:
         title: Settings and data import
-        text: Administrators set up the system in the panel and bring in legacy data from files.
+        text: Administrators adjust labels and workspaces. Before an import, the system checks the file.
       customise:
-        title: Settings and customisation
-        text: Administrators change settings and fields in the panel. Every change follows a controlled path.
+        title: Labels and workspaces
+        text: A tenant administrator changes field labels and hides fields. They can also hide shared workspaces and change their order.
       data-import:
-        title: Data import
-        text: People import records in bulk from a file instead of typing them in one by one.
+        title: Check before import
+        text: The system checks a table file against the fields of a data type. The check writes nothing.
       help:
         title: Help and tours
-        text: Help appears where the work happens. On a first visit, a short tour walks through the screen.
+        text: Help comes from the server, for each field, component and page. The server stores each person's tour progress.
       screen-help:
         title: On-screen help
-        text: The right help text opens beside every screen.
+        text: The server returns the help text for a field, a component or a page. If the tenant has no text of its own, the application's text is used.
       guided-tour:
         title: Guided tour
-        text: Step by step, the tour shows newcomers what lives where on a screen.
+        text: The server stores each person's tour progress. The tour content lives in the panel and is still in development.
+      next-task:
+        title: Next task suggestions
+        text: Each application sets rules. From them, the server suggests the next task this person is allowed to do.
     faq:
       - q: Can I use the panel with another back end?
-        a: The panel knows only the API contract. Today, however, the {{product}} back end is the only implementation of that contract.
+        a: The panel knows only the API contract. Today the {{product}} back end is the only implementation of that contract.
       - q: Where is the panel's code?
-        a: In the {{panel_repo_name}} repository. That repository has not been created yet.
+        a: In its own repository, {{panel_repo_name}}. The code is under the MIT licence.
+      - q: Which languages does the panel offer?
+        a: English and Turkish. The default language is British English.
   tr-TR:
     status: published
     slug: headless-panel
     title: Headless panel
-    summary: React ve olgun bir tasarım sistemiyle kurulmuş, kendi ayakları üzerinde duran bir arayüz. Arka uçla yalnızca API üzerinden konuşur, listeleri ve formları meta veriden örer.
+    summary: "Headless panel, {{product}} için ayrı bir web arayüzüdür. Panel arka uçla yalnız API üzerinden konuşur ve formları sunucunun tanımlarından kurar."
     blocks:
       problem:
         md: |
-          Pek çok yönetim ekranı, arka ucuyla tek gövdeden çıkmış iki dal gibidir: biri sarsılınca öteki de titrer. Perde arkasındaki küçük bir değişiklik ekranı tökezletebilir, hem de çoğu zaman kimsenin bakmadığı bir köşede.
+          Pek çok yönetim ekranı arka ucuna sıkıca bağlıdır. Arka uç, ekranın arkasında çalışan sunucu yazılımıdır. Arka uçtaki küçük bir değişiklik bu yüzden ekranı bozabilir. Çoğu zaman bunu ilk anda kimse fark etmez.
 
-          Headless, arayüzün arka uçtan ayrı yaşaması demektir. Panel API sözleşmesini bilir, başka hiçbir şeyi bilmez. Listeler ve formlar veri modeli tanımlarından doğar. Veri modeli bir kayıt türünü tarif eder, örneğin bir izin talebini.
+          Headless, arayüzün arka uçtan ayrı çalışması demektir. API, programların birbiriyle konuştuğu kapıdır. Panel yalnız API kurallarını bilir. Panel listeleri ve formları veri türü tanımlarından kurar. Veri türü bir kayıt çeşidini tarif eder. Örneğin izin talebi bir veri türüdür.
+
+          Panelin kullandığı arka uç kuralları ana dalda. Bu kuralları testler denetliyor. Panelin kendisi ayrı bir depoda durur. Deponun adı {{panel_repo_name}} olur. Panelin geliştirmesi orada sürüyor.
       integrations:
         md: |
-          - **React ve olgun bir tasarım sistemi** arayüze biçim verir.
-          - **OpenAPI sözleşmeleri** arka uca uzanan tek köprüdür.
-          - **Arka ucun meta verisi** listelerin, formların, menülerin ve aramanın malzemesini sağlar.
-          - **OIDC ile giriş.** Varsayılan sağlayıcı {{idp}} ürünüdür.
+          - **OpenAPI sözleşmeleri** arka uca giden tek yoldur. OpenAPI, bir API'yi tarif eden ortak dosya biçimidir. Panel menü, liste, özelleştirme, yardım ve tur sözleşmelerini kullanır.
+          - **Sunucunun tanımları** veri türlerini, menüleri ve alan kurallarını verir.
+          - **OIDC ile giriş.** OIDC, güvenli giriş için ortak bir standarttır. Kişiler {{idp}} ile giriş yapar.
+          - **Arayüz dilleri** İngilizce ve Türkçedir.
+
+          API ile ilgili ayrıntıları [SDK ve API](/~features/api-sdk) sayfasında okuyabilirsiniz.
       pricing:
         md: |
-          Panel {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur.
+          Panelin kodu MIT lisansıyla sunulur. Kod {{panel_repo_name}} adlı ayrı depoda durur.
 
-          Yönetilen hizmette {{product}} Cloud için geçici fiyatlar geçerlidir. Kesin fiyat listesi henüz yayımlanmadı.
+          Yönetilen hizmette panel [{{product}} Cloud](/~products/cloud) hizmetinin bir parçasıdır. Fiyatlar henüz yayımlanmadı.
     texts:
       shell:
-        title: Kabuk ve temel işlevler
-        text: Panel kendi başına bir React uygulamasıdır. Arka uçla API dışında hiçbir yoldan konuşmaz.
+        title: Panelin temel işlevleri
+        text: Panel ayrı bir web uygulamasıdır. Panel arka uçla yalnız API üzerinden konuşur.
       metadata-ui:
-        title: Meta veriden liste ve form
-        text: Panel her ekranı elle çizmek yerine veri modeli tanımlarını okur, listeleri ve formları bu tanımlardan kurar.
+        title: Tanımlardan liste ve form
+        text: Arka uç her veri türünün tanımını gönderir. Tanımda yalnız kişinin görebileceği alanlar bulunur.
+      form-checks:
+        title: Sunucuda form denetimi
+        text: Sunucu, kaydetmeden önce zorunlu alanları ve sayı sınırlarını denetler. Sunucu, değiştirilemeyen alanların değerini kaydetmeden hesaplar.
       api-only:
-        title: Yalnızca API ile bağlı
-        text: Panel veriyi yalnızca API üzerinden okur ve yazar. Arka ucun kendi ekranlarına bağımlı değildir.
+        title: Yalnız API ile bağlı
+        text: Panel veriyi yalnız API üzerinden okur ve yazar. Her istek aynı yetki denetiminden geçer.
       shell-search:
-        title: Menü, arama ve komutlar
-        text: Yan menü meta veriden filizlenir. Genel arama ve komut paleti kabuğun ayrılmaz parçasıdır.
+        title: Yetkiye göre menü
+        text: Arka uç kişinin menüsünü gönderir. Menüde yalnız kişinin yetkili olduğu yerler bulunur. Panel yan menüsünü bu bilgiyle kurar.
       users-roles:
         title: Kullanıcılar ve roller
-        text: Yönetici kişileri, rolleri ve yetkileri doğrudan panelden yönetir.
+        text: Kiracının yöneticisi rol yetkilerini, alan ayarlarını ve rol profillerini yönetir. Yönetici yalnız kendi sahip olduğu yetkileri verebilir.
       ai-area:
-        title: Paneldeki AI alanı
-        text: Panelin yanında bir AI alanı açılır. Kullanıcı önerileri orada ister.
+        title: Paneldeki yapay zekâ alanı
+        text: Arka uç yapay zekânın önerilerini, alan önerilerini ve yerleşim seçimlerini verir. Panel bu önerileri formun yanında gösterir. Panelin bu bölümü henüz geliştiriliyor.
       reports:
-        title: Raporlar ve yazdırma
-        text: Raporlar, gösterge panoları ve yazdırma görünümleri de meta veriden doğar.
+        title: Listeler ve dışa aktarma
+        text: Listeler yalnız kişinin okuyabildiği kayıtları gösterir. Sayma ve dışa aktarma da aynı kurala uyar.
       reports-list:
-        title: Raporlar
-        text: Kişiler kayıtları süzer, gruplar ve toplar. Raporlar da geri kalan her şeyle aynı yetki kurallarına uyar.
-      dashboards:
-        title: Gösterge panoları
-        text: Bir gösterge panosu en önemli sayıları tek ekranda bir araya getirir.
-      print-views:
-        title: Yazdırma görünümleri
-        text: Belgeler hem yazdırmaya hazır hem de PDF dosyası olarak açılır.
+        title: Liste sayfaları ve sayımlar
+        text: Arka uç okunabilen kayıtları sayfa sayfa gönderir. Arka uç kayıtları bir alana göre de sayar.
+      saved-views:
+        title: Kayıtlı liste görünümleri
+        text: Her kişi kendi liste görünümlerini kaydeder. Bu görünümleri başka kişiler görmez.
+      csv-export:
+        title: Güvenli CSV aktarımı
+        text: Kişi liste satırlarını bir CSV dosyasına aktarır. CSV, tablo verisi için yaygın bir dosya biçimidir. Sistem formül gibi çalışabilecek hücreleri zararsız yapar.
       settings:
-        title: Ayarlar ve veri içe aktarma
-        text: Yönetici sistemi panelden kurar ve eski verileri dosyalardan içeri alır.
+        title: Ayarlar ve veri alma
+        text: Yönetici alan adlarını ve çalışma alanlarını düzenler. Sistem veri almadan önce dosyayı denetler.
       customise:
-        title: Ayarlar ve özelleştirme
-        text: Yönetici ayarları ve alanları panelden değiştirir. Her değişiklik, kuralları önceden belirlenmiş bir yoldan geçer.
+        title: Alan adları ve çalışma alanları
+        text: Kiracının yöneticisi alanların adını değiştirir ve alanları gizler. Yönetici ortak çalışma alanlarını gizleyebilir ve sıralayabilir.
       data-import:
-        title: Veri içe aktarma
-        text: Kişiler kayıtları tek tek yazmak yerine bir dosyadan topluca içeri alır.
+        title: Veri almadan önce denetim
+        text: Sistem bir tablo dosyasını veri türünün alanlarıyla karşılaştırır. Bu denetim hiçbir şey yazmaz.
       help:
         title: Yardım ve turlar
-        text: Yardım, işin yapıldığı yerde belirir. İlk ziyarette kısa bir tur, ekranı baştan sona gezdirir.
+        text: Sunucu her alan, bileşen ve sayfa için yardım metni verir. Sunucu her kişinin turdaki ilerlemesini saklar.
       screen-help:
-        title: Ekran içi yardım
-        text: Her ekranın yanında ona uygun yardım metni açılır.
+        title: Ekranda yardım
+        text: Sunucu bir alanın, bir bileşenin ya da bir sayfanın yardım metnini verir. Kiracının kendi metni yoksa uygulamanın metni gösterilir.
       guided-tour:
         title: Rehberli tur
-        text: Tur, yeni gelen kişiye bir ekranda neyin nerede durduğunu adım adım gösterir.
+        text: Sunucu her kişinin turdaki ilerlemesini saklar. Turun içeriği panelin içindedir. Tur içeriği henüz geliştiriliyor.
+      next-task:
+        title: Sıradaki iş önerisi
+        text: Her uygulama kendi kurallarını yazar. Sunucu bu kurallarla kişiye yapabileceği sıradaki işi önerir.
     faq:
       - q: Paneli başka bir arka uçla kullanabilir miyim?
-        a: "Panel yalnızca API sözleşmesini tanır. Ne var ki bugün bu sözleşmenin tek uygulaması {{product}} arka ucudur."
+        a: "Panel yalnız API kurallarını bilir. Bugün bu kuralları yalnız {{product}} arka ucu uygular."
       - q: Panelin kodu nerede?
-        a: "Kod {{panel_repo_name}} deposunda yer alacak. Bu depo henüz açılmadı."
+        a: "Kod {{panel_repo_name}} adlı ayrı depoda durur. Kod MIT lisansıyla sunulur."
+      - q: Panel hangi dillerde çalışıyor?
+        a: "Panel İngilizce ve Türkçe çalışır. Varsayılan dil İngiltere İngilizcesidir."

@@ -12,80 +12,143 @@ translations:
     status: published
     slug: anmeldung-mit-oidc
     title: "Anmeldung mit OIDC und {{idp}}"
-    summary: "Wer sich anmeldet, will hinein, und {{product}} will wissen, wer da klopft. Hier steht, woher die Antwort kommt und warum {{product}} und {{idp}} einander brauchen."
+    summary: "{{product}} meldet Personen über OIDC mit PKCE bei {{idp}} an. Dieser Leitfaden zeigt Ablauf, zweite Faktoren, Passkeys und Sitzungsregeln."
     body: |
-      ## OIDC in einem Satz
+      OIDC ist ein offener Standard, mit dem eine Anwendung prüft, wer sich angemeldet hat. Die Anwendung fragt einen Identitätsdienst und erhält eine geprüfte Antwort. Bei {{product}} ist dieser Dienst {{idp}}, unser Produkt für Identität und Zugriff.
 
-      OIDC ist der Standard, mit dem eine Anwendung prüft, wer sich angemeldet hat. Die Anwendung fragt bei einem Identitätsanbieter nach und erhält eine geprüfte Antwort, ähnlich wie ein Empfang, der keine Ausweise ausstellt, aber der ausstellenden Stelle vertraut.
+      ## So läuft die Anmeldung
 
-      ## {{idp}} als Standard
+      1. {{product}} leitet die Person zu {{idp}} weiter. Die Anfrage nutzt PKCE mit S256 sowie die Werte `state` und `nonce`.
+      2. Die Person meldet sich bei {{idp}} an.
+      3. {{product}} prüft das Token mit einer eigenen Bibliothek. Erlaubt sind nur RS256, genau ein Aussteller und genau eine Zielgruppe. Die Schlüssel kommen über HTTPS, mit Grenzen für Größe und Zeit.
+      4. {{product}} ordnet die Person über Aussteller und Kennung (Subject) zu. Eine neue E-Mail-Adresse ändert diese Zuordnung nicht.
+      5. Die Sitzung öffnet sich nur, wenn die Person Mitglied der Firma dieser Site ist.
 
-      {{idp}} ist das Produkt des Projekts für Identitäts- und Zugriffsverwaltung. {{product}} bezieht die Anmeldung standardmäßig von dort. Bindend ist diese Wahl nicht: Jeder andere OIDC-Anbieter kann {{idp}} ersetzen.
+      ## Anmeldearten in {{idp}}
 
-      ## Was schon verfügbar ist
+      - **Passwort.** Mindestens 12 Zeichen. Die letzten 5 Passwörter sind gesperrt, ebenso Benutzername und E-Mail-Adresse. Ein Schutz gegen wiederholtes Raten ist eingeschaltet.
+      - **TOTP.** Ein Code mit 6 Ziffern aus einer App. Normale Nutzer werden nur gefragt, wenn sie TOTP eingerichtet haben.
+      - **Passkeys und WebAuthn.** Plattform-Administratoren müssen bei jeder Anmeldung einen Passkey oder Hardwareschlüssel nutzen. TOTP zählt für sie nicht.
+      - **Magic Link per E-Mail.** Der Link gilt 300 Sekunden, nur einmal und nur im selben Browser.
+      - **Soziale Anmeldung.** Mehrere Anbieter sind vorbereitet. Alle sind standardmäßig ausgeschaltet.
+      - **Firmen-Identitätsdienst.** Eine Organisation kann die Anmeldung über ihren eigenen Identitätsdienst vorschreiben.
 
-      - Einmal anmelden, einmal abmelden über {{idp}}.
-      - Eine dauerhafte Kennung je Person, die auch eine neue E-Mail-Adresse übersteht.
-      - Berechtigungen je Datensatz und Feld, entschieden auf dem Server.
+      SAML bieten wir nicht an. Eine Site kann die lokale Passwortanmeldung des Frameworks abschalten.
 
-      Verfügbar heißt hier: Code und Tests sind fertig. Live ist noch nichts.
+      ## Sitzungen und Abmeldung
 
-      ## Gegenseitige Abhängigkeit
+      - Eine Sitzung in der Anwendung endet nach 1 Stunde ohne Aktivität und spätestens nach 24 Stunden.
+      - Ein Zugriffstoken von {{idp}} gilt 300 Sekunden.
+      - Für heikle Aktionen fragt {{product}} erneut nach der Anmeldung (Step-up). Die letzte Anmeldung darf dann höchstens 300 Sekunden alt sein.
+      - Meldet sich eine Person bei {{idp}} ab, erfährt {{product}} das über eine Abmeldung im Hintergrund. Geht diese Nachricht verloren, prüft {{product}} die Sitzung bei der nächsten Anfrage.
+      - Jede Person sieht ihre eigenen Sitzungen und kann eine davon beenden.
 
-      Die Abhängigkeit läuft in beide Richtungen, und sie ist gewollt. Im Betrieb bezieht {{product}} die Anmeldung von {{idp}}. In der Entwicklung wird die Anwendungsschicht von {{idp}} mit {{product}} gebaut.
+      ## Konten verknüpfen
 
-      {{idp}} steht im Fahrplan in Phase P7. Diese Phase beginnt, wenn P1 und P2 abgeschlossen sind.
+      Ein Konto wird nur verknüpft, wenn die E-Mail-Adresse bestätigt ist und die Person ihr Passwort erneut eingibt. Eine gleiche E-Mail-Adresse allein verknüpft nie zwei Konten.
+
+      ## Wie {{product}} und {{idp}} zusammenhängen
+
+      {{idp}} liefert die Anmeldung für {{product}}. Ein Abgleichdienst nimmt signierte Identitätsereignisse an. Er legt Personen auf den Sites an oder sperrt sie. Geplant ist außerdem, die Anwendungsschicht von {{idp}} mit dem SDK von {{product}} zu bauen. Diese Arbeit hat noch nicht begonnen.
+
+      ## Stand
+
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Ein vollständiger Test gegen einen laufenden Identitätsdienst steht noch aus. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+
+      Mehr dazu unter [Identität und Zugriff](/~features/identity-access) und [Sicherheit und Datenschutz](/~features/security).
   en-GB:
     status: published
     slug: oidc-sign-in
     title: "Sign-in with OIDC and {{idp}}"
-    summary: "Anyone signing in wants to get through the door, and {{product}} wants to know who is knocking. Here is where the answer comes from, and why {{product}} and {{idp}} need each other."
+    summary: "{{product}} signs people in through {{idp}} with OIDC and PKCE. This guide shows the flow, second factors, passkeys and the session rules."
     body: |
-      ## OIDC in one sentence
+      OIDC is an open standard an application uses to check who has signed in. The application asks an identity service and receives a verified answer. For {{product}}, that service is {{idp}}, our identity and access product.
 
-      OIDC is the standard an application uses to check who has signed in. The application asks an identity provider and receives a verified answer, much as a reception desk issues no passes itself but trusts the office that does.
+      ## How sign-in works
 
-      ## {{idp}} as the default
+      1. {{product}} sends the person to {{idp}}. The request uses PKCE with S256, plus the `state` and `nonce` values.
+      2. The person signs in at {{idp}}.
+      3. {{product}} checks the token with its own library. Only RS256, exactly one issuer and exactly one audience are accepted. The keys come over HTTPS, with limits on size and time.
+      4. {{product}} matches the person by issuer and subject. A new email address does not change this match.
+      5. The session opens only if the person is a member of the company of this site.
 
-      {{idp}} is the project's identity and access management product. {{product}} takes its sign-in from there by default. The choice is not binding: any other OIDC provider can replace {{idp}}.
+      ## Sign-in methods in {{idp}}
 
-      ## What is already available
+      - **Password.** At least 12 characters. The last 5 passwords are blocked, and so are the user name and the email address. Protection against repeated guessing is switched on.
+      - **TOTP.** A 6-digit code from an app. Normal users are asked only if they have set up TOTP.
+      - **Passkeys and WebAuthn.** Platform administrators must use a passkey or hardware key at every sign-in. TOTP does not count for them.
+      - **Magic link by email.** The link is valid for 300 seconds, once, and only in the same browser.
+      - **Social sign-in.** Several providers are prepared. All of them are switched off by default.
+      - **Corporate identity provider.** An organisation can require sign-in through its own identity provider.
 
-      - Single sign-on and sign-out through {{idp}}.
-      - A permanent identifier for each person, one that survives a new email address.
-      - Record and field permissions, decided on the server.
+      We do not offer SAML. A site can switch off the framework's local password sign-in.
 
-      Available here means that the code and tests are done. Nothing is live yet.
+      ## Sessions and sign-out
 
-      ## Mutual dependency
+      - A session in the application ends after 1 hour without activity, and after 24 hours at the latest.
+      - An access token from {{idp}} is valid for 300 seconds.
+      - For sensitive actions, {{product}} asks the person to sign in again (step-up). The last sign-in may then be at most 300 seconds old.
+      - When a person signs out of {{idp}}, {{product}} learns about it through a back-channel logout. If that notice is lost, {{product}} checks the session on the next request.
+      - Every person sees their own sessions and can end one of them.
 
-      The dependency runs both ways, and it is deliberate. In operation, {{product}} takes its sign-in from {{idp}}. In development, the application layer of {{idp}} is built with {{product}}.
+      ## Linking accounts
 
-      {{idp}} sits in phase P7 of the roadmap. That phase starts when P1 and P2 are finished.
+      An account is linked only if the email address is verified and the person enters their password again. A matching email address alone never links two accounts.
+
+      ## How {{product}} and {{idp}} fit together
+
+      {{idp}} provides sign-in for {{product}}. A sync service receives signed identity events. It creates people on the sites or disables them. It is also planned to build the application layer of {{idp}} with the {{product}} SDK. This work has not started yet.
+
+      ## Status
+
+      The code is merged into the main branch of the product repository and covered by tests. A full test against a running identity service is still open. The environments are not installed yet. Our DevOps lead carries out the installation.
+
+      More on [identity and access](/~features/identity-access) and [security and privacy](/~features/security).
   tr-TR:
     status: published
     slug: oidc-ile-giris
     title: "OIDC ve {{idp}} ile giriş"
-    summary: "Kullanıcı içeri girmek ister, {{product}} ise kapıyı çalanın kim olduğunu bilmek. Bu sorunun yanıtının nereden geldiğini ve {{product}} ile {{idp}} ürünlerinin neden birbirine ihtiyaç duyduğunu burada bulacaksınız."
+    summary: "{{product}} kullanıcıları {{idp}} üzerinden OIDC ile içeri alır. Bu rehber giriş adımlarını, ikinci doğrulamayı ve oturum kurallarını anlatır."
     body: |
-      ## Tek cümlede OIDC
+      OIDC, bir uygulamanın kimin giriş yaptığını doğrulamak için kullandığı açık bir standarttır. Uygulama bir kimlik hizmetine sorar. Kimlik hizmeti doğrulanmış bir yanıt verir. Bu yanıtı {{product}} için {{idp}} verir. Biz bu ürünü kimlik ve erişim için geliştirdik.
 
-      OIDC, bir uygulamanın kimin giriş yaptığını doğrulamak için kullandığı standarttır. Uygulama bir kimlik sağlayıcısına danışır ve doğrulanmış bir yanıt alır. Kendisi kimlik kartı basmayan ama kartı basan kuruma güvenen bir resepsiyon görevlisini düşünün.
+      ## Giriş nasıl çalışır?
 
-      ## Varsayılan sağlayıcı {{idp}}
+      1. {{product}} kullanıcıyı {{idp}} sayfasına gönderir. İstek PKCE adlı korumayı kullanır. PKCE, girişin yolda çalınmasını önleyen bir yöntemdir.
+      2. Kullanıcı {{idp}} sayfasında giriş yapar.
+      3. {{product}} gelen giriş belgesini kendi aracıyla denetler. Bu belgeye jeton denir. Araç yalnız RS256 imzasını kabul eder. Araç tek bir yayıncıyı ve tek bir alıcıyı kabul eder. Araç imza anahtarlarını HTTPS ile indirir.
+      4. {{product}} kullanıcıyı yayıncı ve kalıcı kimlik numarasıyla eşleştirir. Kullanıcı e-posta adresini değiştirse de eşleşme bozulmaz.
+      5. Kullanıcı bu sitenin şirketine üye değilse oturum açılmaz.
 
-      {{idp}}, projenin kimlik ve erişim yönetimi ürünüdür. {{product}} girişi varsayılan olarak oradan alır. Ama bu seçim bağlayıcı değildir: OIDC destekleyen başka herhangi bir sağlayıcı {{idp}} ürününün yerini alabilir.
+      ## {{idp}} hangi giriş yollarını sunar?
 
-      ## Bugün hazır olanlar
+      - **Parola.** Parola en az 12 karakter olur. Son 5 parola yeniden kullanılamaz. Parola kullanıcı adı ya da e-posta adresi olamaz. Sistem art arda yapılan tahminlere karşı korur.
+      - **TOTP.** TOTP, bir telefon uygulamasının ürettiği 6 haneli koddur. Sistem bu kodu yalnız TOTP kuran kullanıcıya sorar.
+      - **Geçiş anahtarı.** Geçiş anahtarı, parolasız giriş sağlayan dijital anahtardır. İngilizce adı passkey olur. Platform yöneticileri her girişte geçiş anahtarı ya da donanım anahtarı kullanır. Yöneticiler için TOTP yeterli sayılmaz.
+      - **E-postayla gelen giriş bağlantısı.** Bağlantı 300 saniye geçerlidir. Bağlantı yalnız bir kez ve aynı tarayıcıda çalışır.
+      - **Sosyal hesapla giriş.** Birkaç sağlayıcı hazır bekler. Hepsi başlangıçta kapalıdır.
+      - **Kurumun kimlik hizmeti.** Bir kurum, üyelerinin kendi kimlik hizmetiyle giriş yapmasını zorunlu tutabilir.
 
-      - {{idp}} üzerinden tek oturum açma ve kapatma.
-      - Her kişi için kalıcı bir kimlik. Kişi e-posta adresini değiştirse bile bu kimlik yerinde kalır.
-      - Kayıt ve alan düzeyinde yetkiler. Kararı her zaman sunucu verir.
+      SAML desteği sunmuyoruz. Bir site, çatının kendi parolayla giriş yolunu kapatabilir.
 
-      Buradaki “hazır” sözcüğü, kodun ve testlerin bittiğini anlatır. Henüz hiçbir şey canlı değil.
+      ## Oturum ve çıkış
 
-      ## Karşılıklı bağ
+      - Kullanıcı 1 saat işlem yapmazsa uygulama oturumu kapanır. Oturum en geç 24 saat sonra kapanır.
+      - {{idp}} jetonu 300 saniye geçerlidir.
+      - Önemli işlemlerde {{product}} kullanıcıdan yeniden giriş ister. Son giriş en fazla 300 saniye önce yapılmış olmalıdır.
+      - Kullanıcı {{idp}} oturumunu kapatırsa {{idp}} bunu {{product}} sistemine bildirir. Bildirim kaybolursa {{product}} oturumu bir sonraki istekte denetler.
+      - Her kullanıcı kendi oturumlarını görür. Kullanıcı bu oturumlardan birini kapatabilir.
 
-      Bağ iki yönlüdür ve bilerek böyle kurulmuştur. Ürün çalışırken {{product}} girişi {{idp}} ürününden alır. Geliştirme sırasında ise {{idp}} ürününün uygulama katmanı {{product}} ile yazılır.
+      ## Hesap bağlama
 
-      {{idp}}, yol haritasında P7 fazında yer alır. Bu faz, P1 ve P2 tamamlandığında başlar.
+      Sistem iki hesabı yalnız iki koşulla bağlar. E-posta adresi doğrulanmış olmalıdır. Kullanıcı parolasını yeniden girmelidir. E-posta adresinin aynı olması tek başına yetmez.
+
+      ## {{product}} ve {{idp}} nasıl birlikte çalışır?
+
+      {{idp}}, {{product}} için girişi sağlar. Bir eşitleme hizmeti imzalı kimlik olaylarını alır. Hizmet bu olaylara göre sitelerde kullanıcı açar ya da kullanıcıyı kapatır. Ayrıca {{idp}} ürününün uygulama katmanını {{product}} SDK ile yazmayı planlıyoruz. Bu iş henüz başlamadı.
+
+      ## Bugünkü durum
+
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Çalışan bir kimlik hizmetiyle tam deneme henüz yapılmadı. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+
+      Ayrıntılar [kimlik ve erişim](/~features/identity-access) ile [güvenlik ve gizlilik](/~features/security) sayfalarındadır.

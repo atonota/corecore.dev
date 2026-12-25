@@ -4,34 +4,84 @@ kind: news
 owner: site-team
 image: news-trust-centre
 order: 20
-demo: true
-date: "2026-11-28"
+date: "2026-12-25"
 product_ids: [sdk]
 translations:
   de-DE:
     status: published
-    slug: trust-center-online
-    title: "Das Trust Center ist online"
-    summary: "Wer Antworten zu Sicherheit und Datenschutz sucht, findet sie jetzt an einem Ort: Grundsätze, Meldewege und Dokumente."
+    slug: support-zugang-netzwerke-pruefprotokoll
+    title: "Support nur mit Freigabe, Zugriff nur aus erlaubten Netzen"
+    summary: "Drei neue Kontrollen im Hauptzweig: Support-Zugang mit Freigabe der Organisation, erlaubte Netzwerke je Site und ein unveränderbarer Prüfverlauf."
     body: |
-      Bisher lagen die Antworten zu Sicherheit und Datenschutz hinter mehreren Türen. Ab heute genügt eine: Das Trust Center bündelt alle Informationen an einer Stelle, vom Auftragsverarbeitungsvertrag bis zur Liste der Unterauftragsverarbeiter.
+      Am Freitag, 25. Dezember 2026, wurden drei Kontrollen für Unternehmen in den Hauptzweig von {{product}} zusammengeführt. Sie legen fest, wer die Site einer Firma betreten darf. Und sie halten Ereignisse so fest, dass niemand sie später ändern kann.
 
-      Eines bleibt, wie es war: Sicherheitslücken melden Sie weiterhin vertraulich über GitHub.
+      ## Support-Zugang mit Freigabe
+
+      Ein Support-Mitarbeiter betritt die Site einer Organisation nur, wenn die Organisation zustimmt.
+
+      - Die Organisation kann eine Support-Sitzung sofort beenden.
+      - Läuft die Erlaubnis ab, endet die Sitzung von selbst.
+
+      ## Zugriff nur aus erlaubten Netzwerken
+
+      Eine Organisation kann für ihre Site erlaubte Netzwerke eintragen. Sie nutzt dafür CIDR-Bereiche. Eine Anfrage aus einem anderen Netz lehnt der Server ab. Kann der Server nicht sicher entscheiden, lehnt er ebenfalls ab. Weiterleitungs-Header, die der Client selbst schreibt, beachtet er nicht.
+
+      ## Prüfverlauf, der sich nicht ändern lässt
+
+      Einträge im Prüfverlauf lassen sich nur hinzufügen. Niemand kann einen Eintrag bearbeiten, umbenennen, stornieren oder löschen. Die Einträge sind nicht kryptografisch verkettet. Ereignisse einer Organisation kann der Server in begrenzten Paketen an ein externes Prüfsystem über HTTPS senden.
+
+      ## Stand
+
+      Der Code ist im Hauptzweig zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung. Mehr lesen Sie unter [Sicherheit und Datenschutz](/~features/security), [Unternehmensfunktionen](/~features/enterprise) und im [Trust Center](/~page/trust).
   en-GB:
     status: published
-    slug: trust-centre-online
-    title: "The trust centre is online"
-    summary: "Anyone looking for answers on security and data protection now finds them in one place: principles, reporting channels and documents."
+    slug: support-access-networks-audit-history
+    title: "Support only with consent, access only from allowed networks"
+    summary: "Three new controls in the main branch: support access with the organisation's consent, allowed networks per site and an audit history that cannot change."
     body: |
-      Until now, the answers on security and data protection lay behind several doors. From today, one is enough: the trust centre brings all the information together in one place, from the data processing agreement to the list of sub-processors.
+      On Friday, 25 December 2026, three enterprise controls were merged into the main branch of {{product}}. They decide who may enter a company's site. They also record events in a way that nobody can change later.
 
-      One thing stays as it was: you still report vulnerabilities privately through GitHub.
+      ## Support access with consent
+
+      A support engineer enters an organisation's site only when the organisation agrees.
+
+      - The organisation can end a support session at once.
+      - When the permission expires, the session ends by itself.
+
+      ## Access only from allowed networks
+
+      An organisation can list allowed networks for its site. It uses CIDR ranges for this. The server refuses a request from any other network. If the server cannot decide safely, it refuses as well. It ignores forwarding headers that the client writes itself.
+
+      ## An audit history that cannot change
+
+      Entries in the audit history can only be added. Nobody can edit, rename, cancel or delete an entry. The entries are not cryptographically chained. The server can send an organisation's events in bounded batches to an external audit system over HTTPS.
+
+      ## Status
+
+      The code is merged into the main branch and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation. Read more under [security and privacy](/~features/security), [enterprise features](/~features/enterprise) and in the [trust centre](/~page/trust).
   tr-TR:
     status: published
-    slug: guven-merkezi-yayinda
-    title: "Güven merkezi yayında"
-    summary: "Güvenlik ve kişisel verilerin korunması üzerine soruları olanlar artık aradıkları her şeyi tek bir yerde buluyor: ilkeler, bildirim yolları ve belgeler."
+    slug: destek-erisimi-ag-listesi-denetim-gecmisi
+    title: "Destek erişimi onayla, giriş izinli ağlardan"
+    summary: "Ana dala üç yeni denetim eklendi. Bunlar kuruluş onaylı destek erişimi, izinli ağlar ve değiştirilemeyen denetim geçmişidir."
     body: |
-      Güvenlik ve kişisel verilerle ilgili soruların yanıtları şimdiye kadar birkaç ayrı kapının ardındaydı. Bugünden itibaren tek bir kapı yetiyor: güven merkezi, veri işleme sözleşmesinden alt veri işleyenler listesine kadar bütün bilgiyi tek bir yerde topluyor.
+      Ekibimiz 25 Aralık 2026 Cuma günü {{product}} ana dalına üç kurumsal denetim ekledi. Ana dal, ürün kodunun ortak ve onaylı hâlidir. Bu denetimler bir şirketin sitesine kimin girebileceğini belirler. Olayları da sonradan değiştirilemeyecek biçimde kaydeder.
 
-      Bir şey ise olduğu gibi kalıyor: güvenlik açıklarını yine GitHub üzerinden, gizlilik içinde bildirebilirsiniz.
+      ## Destek erişimi kuruluşun onayıyla
+
+      Kuruluş onay verirse destek çalışanı kuruluşun sitesine girer. Onay yoksa destek çalışanı giremez.
+
+      - Kuruluş destek oturumunu hemen kapatabilir.
+      - İznin süresi biterse oturum kendiliğinden kapanır.
+
+      ## Yalnız izinli ağlardan erişim
+
+      Kuruluş, sitesi için izinli ağları yazabilir. Ağ, birbirine bağlı bilgisayarların adres grubudur. Kuruluş bu grupları CIDR biçimiyle yazar. Başka bir ağdan gelen isteği sunucu reddeder. Sunucu kesin karar veremezse yine reddeder. İstemcinin kendi yazdığı yönlendirme bilgisini sunucu dikkate almaz.
+
+      ## Değiştirilemeyen denetim geçmişi
+
+      Denetim geçmişine yalnız yeni kayıt eklenir. Hiç kimse bir kaydı düzenleyemez, adını değiştiremez, iptal edemez ve silemez. Kayıtlar şifreli bir zincirle birbirine bağlı değildir. Sunucu kuruluşun olaylarını sınırlı paketlerle dış bir denetim sistemine gönderebilir. Gönderim HTTPS ile yapılır.
+
+      ## Bugünkü durum
+
+      Bu kod ana dalda. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak. Ayrıntılar [güvenlik ve gizlilik](/~features/security) ve [kurumsal özellikler](/~features/enterprise) sayfalarındadır. [Güven merkezi](/~page/trust) sayfasını da okuyabilirsiniz.

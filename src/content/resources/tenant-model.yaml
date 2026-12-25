@@ -11,86 +11,186 @@ translations:
     status: published
     slug: mandantenmodell
     title: Das Mandantenmodell
-    summary: "Eine Site und eine Datenbank je Mandant. So hält {{product}} die Daten seiner Kunden auseinander, nicht mit Etiketten in einer gemeinsamen Tabelle, sondern mit Wänden."
+    summary: "Bei {{product}} hat jede Firma eine eigene Site mit eigener Datenbank. Der Leitfaden erklärt Trennung, Einrichtung, Tarife und den Austritt."
     body: |
-      ## Was ist ein Mandant?
+      Ein Mandant ist eine Firma, die {{product}} nutzt. Jeder Mandant arbeitet auf einer eigenen Site. Jede Site hat eine eigene Datenbank. Die Daten zweier Firmen liegen also nie in derselben Tabelle.
 
-      Ein Mandant ist eine Kundenorganisation, die das Produkt nutzt. Stellen Sie sich zwei Firmen vor, die am selben Tag mit {{product}} beginnen: Jede arbeitet in ihrem eigenen Arbeitsbereich, und keine bekommt von der anderen etwas zu sehen.
+      ## Trennung im Bauplan
 
-      ## Eine Site je Mandant
+      Schon die lokale Einrichtung lehnt einen Datenbanknamen ab, den eine andere Site nutzt. Der Server prüft außerdem jede Anfrage:
 
-      Die Mandanten- und Instanzverwaltung legt für jeden Mandanten eine eigene Instanz an, und jede Instanz bekommt eine eigene Datenbank. Die Trennung ist also keine Frage von Filtern, sie steckt im Bauplan. Daten eines Mandanten gelangen so nicht auf eine andere Site.
+      - Anfragen an eine andere Site lehnt er ab. Das gilt für den Host-Header, einen eigenen Site-Header und eine Sitzung einer anderen Site.
+      - Eine Domain öffnet nur die Site, für die sie registriert ist. Ein unbekannter Host erhält eine einfache 404-Antwort.
+      - Eine Sitzung öffnet sich nur, wenn die Person Mitglied dieser Firma ist.
+      - Anfrage- und Massenlimits gelten je Firma.
 
-      ## Gemeinsame Teile auf jeder Site
+      ## Gemeinsame Regeln auf jeder Site
 
-      Getrennt heißt nicht beliebig. Die Plattform-Kern-App läuft auf jeder Mandanten-Site und bringt Identität, Berechtigungen und Menüdaten mit. So folgt jede Site denselben Regeln, so wie die Wohnungen eines Hauses derselben Hausordnung.
+      Auf jeder Site läuft derselbe Plattform-Kern. Er bringt Identität, Berechtigungen und Zugriffsregeln mit. So gelten auf jeder Site dieselben Regeln, auch wenn die Daten getrennt bleiben.
+
+      ## Eine Site entsteht
+
+      1. Die Person startet die Testphase ohne Passwort. Das Konto entsteht über den Identitätsdienst. Die E-Mail-Adresse wird bestätigt.
+      2. Die Firma reserviert ihre Adresse (Subdomain). Namen der Plattform sind gesperrt.
+      3. Die Firma beantragt ihre Site. Die Anfrage zeigt drei Schritte: Anfrage gespeichert, Site bestellt, Einrichtung abgeschlossen.
+      4. Die neue Site erhält den kostenlosen Tarif.
+      5. Das erste Administratorkonto lädt weitere Personen ein. Eine Einladung gilt nur einmal.
+
+      Ein Idempotenzschlüssel sorgt dafür, dass eine wiederholte Anfrage keine zweite Site anlegt.
 
       ## Tarife
 
-      Die Projektunterlagen nennen die Tarife Başlangıç (Start), Büyüme (Wachstum) und Kurumsal (Unternehmen) sowie einen Testtarif. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
+      Die Projektdaten nennen vier Tarife des Hosting-Panels:
 
-      ## Anmeldung je Site
+      - **Testphase:** 14 Tage, 1 GB Speicher und 1 GB Datenbank, kein E-Mail-Versand. Danach ist die Anwendung nur noch lesbar.
+      - **Starter:** 5 GB Speicher, 5 GB Datenbank, 500 E-Mails pro Tag.
+      - **Growth:** 10 GB Speicher, 10 GB Datenbank, 2.000 E-Mails pro Tag.
+      - **Enterprise:** 20 GB Speicher, 20 GB Datenbank, E-Mail-Menge nach Angebot.
 
-      Eine Sitzung gilt nur auf ihrer eigenen Site, wie ein Schlüssel, der genau eine Tür öffnet. Die Anmeldung kommt über OIDC, standardmäßig von {{idp}}.
+      Preise veröffentlichen wir hier nicht.
+
+      ## Status einer Firma
+
+      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen.
 
       ## Austritt
 
-      Auch der Abschied soll geordnet verlaufen. Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht. Diese Arbeit ist in Entwicklung.
+      - Die Administratorin fordert ein Paket mit allen Datensätzen und Anhängen an. Nur sie erhält das Paket, höchstens fünfmal pro Stunde.
+      - Schließt die Organisation, werden das Team deaktiviert und die Sitzungen beendet. Die Daten bleiben erhalten.
+      - Geteilte Links einer geschlossenen Firma funktionieren nicht mehr.
+      - Freigegebene Datensätze ohne rechtliche Sperre werden nach ihrer Aufbewahrungsfrist gelöscht. Ein Systemverwalter startet das von Hand.
+      - Die Zahl der gelöschten Datensätze steht in der Firmenhistorie.
+
+      Das vollständige Löschen einer Site samt Datenbank beim Austritt beschreiben wir hier nicht. Dafür gibt es noch keinen Code.
+
+      ## Stand
+
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+
+      Mehr dazu unter [Mandantenfähigkeit](/~features/multi-tenancy), [Abonnement und Abrechnung](/~features/billing) und [Unternehmensfunktionen](/~features/enterprise).
   en-GB:
     status: published
     slug: tenant-model
     title: The tenant model
-    summary: "One site and one database per tenant. This is how {{product}} keeps its customers' data apart: not with labels in a shared table, but with walls."
+    summary: "In {{product}}, every company has its own site with its own database. This guide explains separation, set-up, plans and how a tenant leaves."
     body: |
-      ## What is a tenant?
+      A tenant is a company that uses {{product}}. Each tenant works on its own site. Each site has its own database. The data of two companies never sits in the same table.
 
-      A tenant is a customer organisation that uses the product. Picture two companies starting with {{product}} on the same day: each works in its own workspace, and neither gets to see anything of the other.
+      ## Separation by design
 
-      ## One site per tenant
+      Even the local set-up refuses a database name that another site uses. The server also checks every request:
 
-      Tenant and site management creates a separate instance for each tenant, and each instance gets its own database. The separation is therefore not a matter of filters. It is part of the blueprint. One tenant's data never reaches another site.
+      - It refuses requests that aim at another site. This covers the host header, a separate site header and a session of another site.
+      - A domain opens only the site it is registered for. An unknown host gets a plain 404 answer.
+      - A session opens only if the person is a member of that company.
+      - Request and bulk limits apply per company.
 
-      ## Shared parts on every site
+      ## Shared rules on every site
 
-      Separate does not mean arbitrary. The platform core app runs on every tenant site and brings identity, permissions and menu data with it. Every site therefore follows the same rules, just as the flats in one building follow the same house rules.
+      The same platform core runs on every site. It brings identity, permissions and access rules. Every site therefore follows the same rules, while the data stays apart.
+
+      ## How a site is created
+
+      1. The person starts the trial without a password. The account is created through the identity service. The email address is confirmed.
+      2. The company reserves its address (a subdomain). Platform names are blocked.
+      3. The company requests its site. The request shows three steps: request saved, site ordered, set-up finished.
+      4. The new site gets the free plan.
+      5. The first administrator invites other people. An invitation works only once.
+
+      An idempotency key makes sure that a repeated request does not create a second site.
 
       ## Plans
 
-      The project documents name the Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise) plans and a trial plan. The prices are provisional. The final price list is not published yet.
+      The project data names four hosting panel plans:
 
-      ## Sign-in per site
+      - **Trial:** 14 days, 1 GB storage and 1 GB database, no email sending. After that, the application becomes read-only.
+      - **Starter:** 5 GB storage, 5 GB database, 500 emails per day.
+      - **Growth:** 10 GB storage, 10 GB database, 2,000 emails per day.
+      - **Enterprise:** 20 GB storage, 20 GB database, email volume set in the offer.
 
-      A session is valid only on its own site, like a key cut for a single door. Sign-in comes over OIDC, from {{idp}} by default.
+      We do not publish prices here.
+
+      ## Company status
+
+      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed.
 
       ## Leaving
 
-      Even the farewell should be orderly. When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
+      - The administrator requests one package with all records and attachments. Only she receives it, at most five times per hour.
+      - When the organisation closes, the team is disabled and sessions are ended. The data is kept.
+      - Share links of a closed company stop working.
+      - Approved records without a legal hold are purged after their retention period. A system manager starts this by hand.
+      - The number of deleted records is written to the company history.
+
+      We do not describe a full deletion of the site and its database on exit here. There is no code for it yet.
+
+      ## Status
+
+      The code is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+
+      More on [multi-tenancy](/~features/multi-tenancy), [subscriptions and billing](/~features/billing) and [enterprise features](/~features/enterprise).
   tr-TR:
     status: published
     slug: kiraci-modeli
     title: "Kiracı modeli"
-    summary: "Her kiracıya bir site, her siteye bir veri tabanı. {{product}} müşterilerinin verisini ortak bir tablodaki etiketlerle değil, duvarlarla ayırır."
+    summary: "{{product}} sisteminde her şirketin kendi sitesi ve kendi veritabanı vardır. Bu rehber ayrımı, kurulumu, planları ve ayrılmayı anlatır."
     body: |
-      ## Kiracı nedir?
+      Kiracı, {{product}} kullanan bir şirkettir. Her kiracı kendi sitesinde çalışır. Her sitenin kendi veritabanı vardır. Veritabanı, bilgilerin düzenli saklandığı yerdir. Bu yüzden iki şirketin verisi aynı tabloda durmaz.
 
-      Kiracı, ürünü kullanan müşteri kuruluştur. Aynı gün {{product}} ile çalışmaya başlayan iki şirket düşünün: her biri kendi çalışma alanında işini görür ve hiçbiri ötekinin tek bir kaydını bile göremez.
+      ## Ayrım baştan kurulur
 
-      ## Her kiracıya bir site
+      Yerel kurulum bile başka sitenin veritabanı adını reddeder. Sunucu ayrıca her isteği denetler:
 
-      Kiracı ve site yönetimi her kiracı için ayrı bir site açar ve her site kendi veri tabanını alır. Yani ayrım bir süzgeç ayarına bırakılmamıştır, binanın projesine işlenmiştir. Bu yüzden bir kiracının verisi başka bir siteye geçmez.
+      - Sunucu başka bir siteye yönelen isteği reddeder. Bu kural oturum için de geçerlidir.
+      - Bir alan adı yalnız kayıtlı olduğu siteyi açar. Sunucu tanımadığı adrese boş bir "bulunamadı" yanıtı verir.
+      - Kullanıcı şirkete üye değilse oturum açılmaz.
+      - Her şirketin kendi istek sınırı vardır.
 
-      ## Her sitedeki ortak parçalar
+      ## Her sitede ortak kurallar
 
-      Ayrı olmak, kuralsız olmak demek değildir. Platform çekirdeği uygulaması her kiracı sitesinde çalışır ve kimliği, yetkileri, menü verisini beraberinde getirir. Böylece her site aynı kurallara uyar, tıpkı bir apartmandaki dairelerin aynı yönetim planına uyması gibi.
+      Her sitede aynı platform çekirdeği çalışır. Çekirdek kimlik, izin ve erişim kurallarını getirir. Bu yüzden her sitede aynı kurallar geçerli olur. Veriler yine ayrı kalır.
+
+      ## Site nasıl açılır?
+
+      1. Kullanıcı deneme süresini parolasız başlatır. Hesap kimlik hizmetiyle açılır. Kullanıcı e-posta adresini doğrular.
+      2. Şirket kendi adresini ayırır. Platformun kullandığı adlar ayrılamaz.
+      3. Şirket sitesini ister. İstek üç aşamadan geçer. Sistem isteği kaydeder, siteyi sipariş eder ve kurulumu bitirir.
+      4. Yeni site ücretsiz planla açılır.
+      5. İlk yönetici diğer kişileri davet eder. Her davet yalnız bir kez çalışır.
+
+      Aynı istek iki kez gelirse sistem ikinci bir site açmaz.
 
       ## Planlar
 
-      Proje belgeleri Başlangıç, Büyüme ve Kurumsal planlarını, bir de deneme planını sayar. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
+      Proje verilerinde barındırma panelinin dört planı vardır:
 
-      ## Her sitede ayrı giriş
+      - **Deneme planı** 14 gün sürer. Bu planda 1 GB dosya alanı ve 1 GB veritabanı vardır. Bu plan e-posta göndermez. Süre bitince uygulama yalnız okunur.
+      - **Başlangıç planında** 5 GB dosya alanı ve 5 GB veritabanı vardır. Sistem günde 500 e-posta gönderir.
+      - **Büyüme planında** 10 GB dosya alanı ve 10 GB veritabanı vardır. Sistem günde 2.000 e-posta gönderir.
+      - **Kurumsal planda** 20 GB dosya alanı ve 20 GB veritabanı vardır. E-posta sayısını teklif belirler.
 
-      Bir oturum yalnızca kendi sitesinde geçerlidir, tek bir kapı için kesilmiş bir anahtar gibi. Giriş OIDC ile gelir ve varsayılan sağlayıcı {{idp}} ürünüdür.
+      Fiyatları bu sayfada yayımlamıyoruz.
+
+      ## Şirketin durumu
+
+      Bir şirket etkin, askıda ya da kapalı olur. Askıya alınan şirket yeniden açılabilir. Kapalı şirket bir daha açılmaz.
 
       ## Kiracı ayrılınca
 
-      Vedanın da düzenli olması gerekir. Bir kiracı hizmetten ayrıldığında verisi, adımları önceden belirlenmiş bir süreçle silinir. Bu iş hâlâ geliştiriliyor.
+      - Yönetici bütün kayıtları ve ekleri tek bir paket olarak ister. Paketi yalnız bu yönetici alır. Yönetici bir saatte en fazla 5 paket isteyebilir.
+      - Kurum kapanınca ekip erişimi kapanır. Açık oturumlar sona erer. Veriler silinmez.
+      - Kapalı şirketin paylaşım bağlantıları çalışmaz.
+      - Saklama süresi dolan onaylı kayıtlar silinir. Yasal saklama kuralı olan kayıtlar silinmez. Bu silme işini sistem yöneticisi elle başlatır.
+      - Silinen kayıtların sayısı şirketin geçmişine yazılır.
+
+      Ayrılırken sitenin ve veritabanının tamamen silinmesi için henüz kod yok. Bu yüzden bu sayfa o işi anlatmaz.
+
+      ## Bugünkü durum
+
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+
+      Ayrıntılar şu sayfalardadır:
+
+      - [Çok kiracılı yapı](/~features/multi-tenancy)
+      - [Abonelik ve ödeme](/~features/billing)
+      - [Kurumsal özellikler](/~features/enterprise)

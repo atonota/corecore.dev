@@ -1,0 +1,194 @@
+id: api-sdk
+type: feature
+owner: site-team
+order: 6
+readiness: ready
+related: [multi-tenancy, ai-approval, security]
+product_ids: [sdk]
+translations:
+  de-DE:
+    status: published
+    slug: sdk-und-api
+    title: SDK und API
+    summary: Ein serverseitiges Python-SDK für eigene Module und eine API mit 27 OpenAPI-Verträgen. Jede Änderung folgt klaren Versionsregeln.
+    body: |
+      {{product}} bietet zwei Wege für Entwickler. Das SDK hilft beim Bau eigener Module auf dem Server. Die API verbindet andere Programme mit {{product}}. Beide Wege halten die Daten jeder Firma getrennt.
+
+      ## Das SDK
+
+      Das SDK ist in Python geschrieben und läuft auf dem Server. Ein Modul meldet sich mit Name, Version und einer festen Liste von Aktionen an. Nur Aktionen auf dieser Liste lassen sich aufrufen. Die Standardantwort auf eine Berechtigungsfrage ist „nein“.
+
+      Das SDK enthält außerdem:
+
+      - ein Feldschema und eine Vorschau für KI-Vorschläge,
+      - eine generierte Oberfläche aus erlaubten Feldern,
+      - Hintergrundaufträge, die die Site der Anfrage mitnehmen,
+      - geplante Aufträge mit genau einem ausführenden Prozess je Zeitraum,
+      - ein Speicherkontingent, das auch bei gleichzeitigen Uploads hält,
+      - Prüfungen für Verknüpfungen und Beträge in Fremdwährung,
+      - ein Lieferpaket mit den Datensätzen und Anhängen einer Firma,
+      - signierte Webhooks.
+
+      Es gibt kein Client-SDK für andere Sprachen.
+
+      ## Die API
+
+      Die API ist in 27 OpenAPI-3.1-Dateien beschrieben. Sie enthalten 241 Operationen auf 230 Pfaden. Jede freigegebene Servermethode steht in einem Verzeichnis der Zuständigkeiten. Es hat 210 Einträge.
+
+      - Alle Fehler haben dasselbe Antwortformat.
+      - Schreibende Aufrufe nutzen Idempotenzschlüssel. Eine wiederholte Anfrage schreibt nicht doppelt.
+      - Ein Dienstkonto darf nur die Operationen nutzen, die für es freigegeben sind.
+      - Ein widerrufener Schlüssel funktioniert nicht mehr.
+
+      ## Versionsregeln
+
+      Jeder Endpunkt hat eine von zwei Stufen: `stable` oder `experimental`. Heute sind alle Endpunkte `experimental`. Es gibt noch keinen stabilen Endpunkt.
+
+      - Eine inkompatible Änderung braucht eine neue Hauptversion.
+      - Vor dem Entfernen kommt ein Hinweis auf das Auslaufen. Die Antwort trägt dann die Header `Deprecation` und `X-API-Deprecation`.
+      - Eine Modulaktion kann eine bestimmte Version ihres Handlers nennen.
+
+      ## Webhooks und Audit-Ereignisse
+
+      Ein Webhook ist eine Nachricht an ein anderes System, wenn ein Ereignis eintritt. Das SDK signiert jede Nachricht mit HMAC. Es versucht die Zustellung bis zu 3-mal. Ein Abonnement gilt immer nur für eine Firma. Einen HTTP-Endpunkt zur Verwaltung der Abonnements gibt es noch nicht.
+
+      Audit-Ereignisse lassen sich an einen externen HTTPS-Empfänger weiterleiten. Das System sendet sie in begrenzten Paketen.
+
+      ## Lizenz
+
+      Der Kern von {{product}} steht unter der MIT-Lizenz. Das SDK gehört zum Kern. Eine Erweiterung für das Hosting-Panel steht unter AGPL-3.0.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Gibt es ein SDK für TypeScript oder Mobilgeräte?
+        a: Nein. Das SDK läuft nur auf dem Server und ist in Python geschrieben.
+      - q: Sind die Endpunkte schon stabil?
+        a: Nein. Heute sind alle Endpunkte experimentell. Es gibt noch keinen stabilen Endpunkt.
+      - q: Wie erkenne ich, dass ein Webhook echt ist?
+        a: Jede Nachricht trägt eine HMAC-Signatur. Ihr System prüft die Signatur mit dem gemeinsamen Schlüssel.
+  en-GB:
+    status: published
+    slug: sdk-and-api
+    title: SDK and API
+    summary: A server-side Python SDK for your own modules and an API described in 27 OpenAPI contracts. Every change follows clear versioning rules.
+    body: |
+      {{product}} offers developers two ways in. The SDK helps you build your own modules on the server. The API connects other programs to {{product}}. Both keep each company's data separate.
+
+      ## The SDK
+
+      The SDK is written in Python and runs on the server. A module registers with a name, a version and a fixed list of actions. Only actions on that list can be called. The default answer to a permission check is "no".
+
+      The SDK also contains:
+
+      - a field schema and a preview for AI suggestions,
+      - a generated interface built from permitted fields,
+      - background jobs that carry the site of the request,
+      - scheduled jobs with exactly one runner per period,
+      - a storage quota that holds even during parallel uploads,
+      - checks for links and for amounts in foreign currency,
+      - a delivery package with a company's records and attachments,
+      - signed webhooks.
+
+      There is no client SDK for other languages.
+
+      ## The API
+
+      The API is described in 27 OpenAPI 3.1 files. They hold 241 operations on 230 paths. Every exposed server method is listed in an ownership registry. It has 210 entries.
+
+      - All errors share one response format.
+      - Write calls use idempotency keys. A repeated request does not write twice.
+      - A service account may use only the operations granted to it.
+      - A revoked key stops working.
+
+      ## Versioning rules
+
+      Every endpoint has one of two levels: `stable` or `experimental`. Today every endpoint is `experimental`. There is no stable endpoint yet.
+
+      - A breaking change needs a new major version.
+      - Removal needs a deprecation notice first. The answer then carries the `Deprecation` and `X-API-Deprecation` headers.
+      - A module action can name a specific version of its handler.
+
+      ## Webhooks and audit events
+
+      A webhook is a message to another system when an event happens. The SDK signs every message with HMAC. It tries delivery up to 3 times. A subscription always applies to one company only. There is no HTTP endpoint for managing subscriptions yet.
+
+      Audit events can be forwarded to an external HTTPS receiver. The system sends them in bounded batches.
+
+      ## Licence
+
+      The core of {{product}} is under the MIT licence. The SDK is part of the core. One hosting control panel extension is under AGPL-3.0.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Is there an SDK for TypeScript or mobile?
+        a: No. The SDK runs only on the server and is written in Python.
+      - q: Are the endpoints stable yet?
+        a: No. Today every endpoint is experimental. There is no stable endpoint yet.
+      - q: How do I know a webhook is genuine?
+        a: Every message carries an HMAC signature. Your system checks the signature with the shared key.
+  tr-TR:
+    status: published
+    slug: sdk-ve-api
+    title: SDK ve API
+    summary: Kendi modülleriniz için sunucuda çalışan bir Python SDK vardır. API 27 OpenAPI belgesiyle tarif edilir. Her değişiklik sürüm kurallarına uyar.
+    body: |
+      {{product}} geliştiricilere iki yol sunar. SDK, geliştiricinin uygulama yazarken kullandığı hazır araç takımıdır. API, programların birbiriyle konuştuğu kapıdır. SDK ile sunucuda kendi modülünüzü yazarsınız. API başka programları {{product}} ile bağlar. İki yol da her şirketin verisini ayrı tutar.
+
+      ## SDK
+
+      SDK Python diliyle yazıldı ve sunucuda çalışır. Modül, sisteme eklenen bir iş parçasıdır. Her modül adını, sürümünü ve işlem listesini sisteme bildirir. Sistem yalnız bu listedeki işlemleri çalıştırır. İzin sorusunun varsayılan cevabı “hayır” olur.
+
+      SDK şu parçaları da içerir:
+
+      - yapay zekâ önerileri için alan tanımı ve önizleme,
+      - izinli alanlardan kurulan bir ekran,
+      - isteğin sitesini taşıyan arka plan işleri,
+      - her dönemde yalnız bir kez çalışan zamanlanmış işler,
+      - aynı anda yüklenen dosyalarda da bozulmayan depolama kotası,
+      - bağlantı ve yabancı para tutarı denetimleri,
+      - bir şirketin kayıtlarını ve eklerini içeren teslim paketi,
+      - imzalı web kancaları.
+
+      Başka diller için istemci SDK yoktur.
+
+      ## API
+
+      OpenAPI, bir API'yi tarif eden standart bir belge biçimidir. API 27 OpenAPI 3.1 belgesiyle tarif edilir. Bu belgelerde 230 adreste 241 işlem vardır. Sunucunun dışa açık her yöntemi bir sahiplik listesindedir. Bu listede 210 kayıt vardır.
+
+      - Bütün hata yanıtları aynı biçimi kullanır.
+      - Yazan çağrılar tekrar anahtarı taşır. Aynı istek iki kez gelirse sistem iki kez yazmaz.
+      - Hizmet hesabı, programların kullandığı kişisiz bir hesaptır. Hizmet hesabı yalnız izin verilen işlemleri kullanır.
+      - Bir anahtar iptal edilirse o anahtar artık çalışmaz.
+
+      ## Sürüm kuralları
+
+      Her adresin iki düzeyden biri vardır. Bu düzeyler `stable` ve `experimental` düzeyleridir. `stable` kararlı demektir. `experimental` deneme aşamasında demektir. Bugün bütün adresler `experimental` düzeyindedir. Henüz kararlı bir adres yoktur.
+
+      - Eski programları bozan bir değişiklik yeni bir ana sürüm ister.
+      - Sistem bir adresi kaldırmadan önce uyarı verir. Bu durumda yanıt `Deprecation` ve `X-API-Deprecation` başlıklarını taşır.
+      - Bir modül işlemi kendi kodunun belirli bir sürümünü seçebilir.
+
+      ## Web kancaları ve denetim olayları
+
+      Web kancası, bir olay olunca başka bir sisteme giden mesajdır. SDK her mesajı HMAC ile imzalar. İmza, mesajın yolda değişmediğini gösterir. SDK mesajı en çok 3 kez göndermeyi dener. Bir abonelik her zaman tek bir şirket için geçerlidir. Abonelikleri yönetmek için henüz bir HTTP adresi yoktur.
+
+      Denetim olayı, sistemde kimin ne yaptığını gösteren kayıttır. Sistem bu olayları dış bir HTTPS alıcısına gönderebilir. Sistem olayları sınırlı gruplar hâlinde gönderir.
+
+      ## Lisans
+
+      {{product}} çekirdeği MIT lisansıyla açıktır. SDK bu çekirdeğin parçasıdır. Barındırma paneline ait bir eklenti AGPL-3.0 lisansıyla açıktır.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: TypeScript ya da telefon için SDK var mı?
+        a: Hayır. SDK yalnız sunucuda çalışır. SDK Python diliyle yazıldı.
+      - q: Adresler artık kararlı mı?
+        a: Hayır. Bugün bütün adresler deneme aşamasındadır. Henüz kararlı bir adres yoktur.
+      - q: Web kancasının gerçek olduğunu nasıl anlarım?
+        a: Her mesaj bir HMAC imzası taşır. Sizin sisteminiz bu imzayı ortak anahtarla denetler.

@@ -17,9 +17,11 @@ export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 export const PAGE_REGISTRY = {
   home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
   products: { 'de-DE': ['Produkte', '/produkte'], 'en-GB': ['Products', '/products'], 'tr-TR': ['Ürünler', '/urunler'] },
+  platform: { 'de-DE': ['Plattform', '/plattform'], 'en-GB': ['Platform', '/platform'], 'tr-TR': ['Platform', '/platform'] },
   services: { 'de-DE': ['Dienstleistungen', '/dienstleistungen'], 'en-GB': ['Services', '/services'], 'tr-TR': ['Hizmetler', '/hizmetler'] },
   solutions: { 'de-DE': ['Lösungen', '/loesungen'], 'en-GB': ['Solutions', '/solutions'], 'tr-TR': ['Çözümler', '/cozumler'] },
-  customers: { 'de-DE': ['Kundengeschichten', '/kundengeschichten'], 'en-GB': ['Customer stories', '/customer-stories'], 'tr-TR': ['Müşteri hikâyeleri', '/musteri-hikayeleri'] },
+  // Use cases: worked examples of how a kind of company uses the real features. No invented customers.
+  customers: { 'de-DE': ['Anwendungsbeispiele', '/anwendungsbeispiele'], 'en-GB': ['Use cases', '/use-cases'], 'tr-TR': ['Kullanım örnekleri', '/kullanim-ornekleri'] },
   resources: { 'de-DE': ['Ressourcen', '/ressourcen'], 'en-GB': ['Resources', '/resources'], 'tr-TR': ['Kaynaklar', '/kaynaklar'] },
   company: { 'de-DE': ['Über uns', '/unternehmen'], 'en-GB': ['About us', '/company'], 'tr-TR': ['Hakkımızda', '/sirket'] },
   trust: { 'de-DE': ['Trust Center', '/trust-center'], 'en-GB': ['Trust centre', '/trust-centre'], 'tr-TR': ['Güven merkezi', '/guven-merkezi'] },
@@ -51,6 +53,7 @@ export const SYSTEM_PAGES = new Set(['thank_you']);
 /** Detail templates: collection -> parent listing page id. Paths reuse the parent path. */
 export const DETAIL_TEMPLATES = {
   products: { parent: 'products', type: 'product' },
+  features: { parent: 'platform', type: 'feature' },
   services: { parent: 'services', type: 'service' },
   solutions: { parent: 'solutions', type: 'solution' },
   customer_stories: { parent: 'customers', type: 'customer_story' },
@@ -74,7 +77,7 @@ export const PAGE_PARENT = {
 
 /** Header navigation (maximum depth two). Labels for dropdowns live in the message files. */
 export const HEADER_NAV = [
-  { id: 'offerings_menu', type: 'dropdown', label: 'nav.offerings', pages: ['products', 'services'] },
+  { id: 'offerings_menu', type: 'dropdown', label: 'nav.offerings', pages: ['products', 'platform', 'services'] },
   { id: 'solutions_link', type: 'link', page: 'solutions' },
   { id: 'customers_link', type: 'link', page: 'customers' },
   { id: 'resources_menu', type: 'dropdown', label: 'nav.resources', pages: ['resources', 'news', 'support'] },
@@ -84,7 +87,7 @@ export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', int
 
 /** Footer structure. Empty columns are removed. */
 export const FOOTER_COLUMNS = [
-  { label: 'footer.explore', pages: ['products', 'services', 'solutions', 'customers'] },
+  { label: 'footer.explore', pages: ['products', 'platform', 'services', 'solutions', 'customers'] },
   { label: 'footer.resources', pages: ['resources', 'news', 'support'] },
   { label: 'footer.company', pages: ['company', 'careers', 'partners', 'suppliers', 'contact'] },
   { label: 'footer.trust', pages: ['trust', 'responsibility', 'governance', 'investors', 'speak_up'] },

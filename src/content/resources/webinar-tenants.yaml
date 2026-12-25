@@ -1,62 +1,140 @@
 id: webinar-tenants
 type: resource
-kind: event
+kind: guide
 owner: site-team
 image: event-webinar-tenants
 order: 9
-demo: true
-date: "2027-01-21"
 product_ids: [sdk, cloud]
 solution_ids: [multi-tenant-hosting]
 translations:
   de-DE:
     status: published
-    slug: webinar-mandanten-verwalten
-    title: "Webinar: Wie die Instanzverwaltung Mandanten sicher trennt"
-    summary: "Eine Stunde Live-Vorführung, danach gehört die Bühne Ihren Fragen. Online und kostenlos."
+    slug: firmen-site-und-domain-einrichten
+    title: "Firmen-Site und eigene Domain einrichten"
+    summary: "Vom Testzugang bis zur eigenen Domain: die Schritte, mit denen eine Firma in {{product}} ihre Site öffnet und eine Domain per DNS-TXT-Eintrag bindet."
     body: |
-      ## Inhalt
+      Dieser Leitfaden zeigt die Reihenfolge der Schritte, mit denen eine Firma ihre Site öffnet. Warum jede Firma eine eigene Site hat, erklärt der Leitfaden [Das Mandantenmodell](/~resources/tenant-model). Den Überblick über die Funktion gibt die Seite [Mandantenfähigkeit](/~features/multi-tenancy).
 
-      Ein neuer Kunde kommt hinzu. Was geschieht jetzt hinter den Kulissen? Wir zeigen es live:
+      ## 1. Testzugang und Adresse
 
-      - Wie die Mandanten- und Instanzverwaltung für jeden Mandanten eine eigene Instanz anlegt.
-      - Wie Sicherungen und Updates für jeden Mandanten einzeln laufen.
-      - Fragen und Antworten mit dem Plattformteam.
+      Der Testzugang beginnt ohne Passwort. Das Konto entsteht über den Identitätsdienst. Die Person bestätigt ihre E-Mail-Adresse. Danach reserviert die Firma ihre Adresse, also die Subdomain ihrer künftigen Site.
 
-      ## Teilnahme
+      - Die Adresse hat 3 bis 63 Zeichen: Kleinbuchstaben, Ziffern und Bindestriche.
+      - Der Server wandelt türkische Buchstaben in ASCII um. Aus „ı“ und „İ“ wird zum Beispiel „i“.
+      - Ein Punkt ist nicht erlaubt. Namen der Plattform wie `www`, `api` und `panel` sind gesperrt.
+      - Die Reservierung legt noch keine Site an.
 
-      Das Webinar findet online statt und dauert 60 Minuten. Melden Sie sich über die [Kontaktseite](/~page/contact) an. Bringen Sie Ihre kniffligste Frage mit, das Plattformteam freut sich darauf.
+      ## 2. Die Site beantragen
+
+      Die Firma beantragt ihre Site über die API. Ein Idempotenzschlüssel sorgt dafür, dass eine wiederholte Anfrage keine zweite Site öffnet. Die Firma sieht drei Schritte: Anfrage gespeichert, Site bestellt, Einrichtung abgeschlossen. Die Einrichtung hat zwei Teile, die Site und die Grundeinstellungen. Scheitert nur der zweite Teil, wiederholt eine neue Anfrage nur diesen Teil. Die neue Site erhält den kostenlosen Tarif.
+
+      ## 3. Das Team einladen
+
+      Das erste Administratorkonto lädt weitere Personen ein. Eine Einladung gilt nur einmal und lässt sich zurückziehen. Der letzte Administrator kann nicht entfernt werden.
+
+      ## 4. Eine eigene Domain verbinden
+
+      1. Ein Administrator der Firma fordert für die Domain einen Prüfwert an.
+      2. Die Antwort nennt einen TXT-Eintrag und seinen Wert. Der Wert gilt 24 Stunden. Eine neue Anforderung ersetzt den alten Wert.
+      3. Die Firma legt den TXT-Eintrag bei ihrem DNS-Anbieter an.
+      4. Der Administrator bestätigt die Prüfung. Der Server liest den Eintrag. Stimmt der aktuelle Wert, bindet er die Domain an die Site. Der Wert gilt danach nicht mehr.
+
+      Nur die Rollen „System Manager“ und „Tenant Admin“ dürfen diese Schritte ausführen. Jeder dieser Endpunkte nimmt je Person 10 Aufrufe in 600 Sekunden an.
+
+      ## 5. Was das System ablehnt
+
+      - Eine Domain, die schon zu einer anderen Site gehört.
+      - Einen abgelaufenen, ersetzten oder auf einer anderen Site erzeugten Prüfwert.
+      - Einen unbekannten Host. Er erhält eine einfache 404-Antwort, ohne Standard-Site als Rückfall.
+
+      Der Code für diese Schritte ist im Hauptzweig zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
     status: published
-    slug: webinar-managing-tenants
-    title: "Webinar: how tenant management keeps tenants safely apart"
-    summary: "A one-hour live demonstration, after which the floor is yours. Online and free."
+    slug: company-site-and-domain-setup
+    title: "Setting up a company site and your own domain"
+    summary: "From trial sign-up to your own domain: the steps that open a company site in {{product}} and bind a domain to it with a DNS TXT record."
     body: |
-      ## Agenda
+      This guide shows the order of the steps that open a company site. The guide [the tenant model](/~resources/tenant-model) explains why every company has its own site. The [multi-tenancy](/~features/multi-tenancy) page gives an overview of the feature.
 
-      A new customer comes on board. What happens behind the scenes? We show it live:
+      ## 1. Trial and address
 
-      - How tenant and site management creates a separate instance for each tenant.
-      - How backups and updates run for each tenant on its own.
-      - Questions and answers with the platform team.
+      The trial starts without a password. The account is created through the identity service. The person confirms their email address. Next, the company reserves its address, which is the subdomain of its future site.
 
-      ## Taking part
+      - The address has 3 to 63 characters: lowercase letters, digits and hyphens.
+      - The server turns Turkish letters into ASCII. For example, “ı” and “İ” become “i”.
+      - A dot is not allowed. Platform names such as `www`, `api` and `panel` are blocked.
+      - The reservation does not create a site yet.
 
-      The webinar is online and lasts 60 minutes. Register through the [contact page](/~page/contact). Bring your trickiest question: the platform team is looking forward to it.
+      ## 2. Requesting the site
+
+      The company requests its site through the API. An idempotency key makes sure that a repeated request does not open a second site. The company sees three steps: request saved, site ordered, set-up finished. The set-up has two parts, the site and the initial settings. If only the second part fails, a new request repeats only that part. The new site gets the free plan.
+
+      ## 3. Inviting the team
+
+      The first administrator invites other people. An invitation works once and can be withdrawn. The last administrator cannot be removed.
+
+      ## 4. Connecting your own domain
+
+      1. A company administrator asks for a verification value for the domain.
+      2. The answer names a TXT record and its value. The value is valid for 24 hours. A new request replaces the old value.
+      3. The company creates the TXT record at its DNS provider.
+      4. The administrator confirms the check. The server reads the record. If the current value matches, it binds the domain to the site. The value cannot be used again.
+
+      Only the “System Manager” and “Tenant Admin” roles may carry out these steps. Each of these endpoints accepts 10 calls per person in 600 seconds.
+
+      ## 5. What the system refuses
+
+      - A domain that already belongs to another site.
+      - A verification value that has expired, was replaced or was made on another site.
+      - An unknown host. It gets a plain 404 answer, with no default site to fall back on.
+
+      The code for these steps is merged into the main branch and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
   tr-TR:
     status: published
-    slug: webinar-kiraci-yonetimi
-    title: "Webinar: Kiracı yönetimi kiracıları nasıl güvenle ayırır?"
-    summary: "Bir saatlik canlı gösterim, ardından söz sizde. Çevrim içi ve ücretsiz."
+    slug: sirket-sitesi-ve-alan-adi-kurulumu
+    title: "Şirket sitesi ve alan adı kurulumu"
+    summary: "Bu rehber deneme hesabından alan adına kadar bütün adımları anlatır. Şirket {{product}} içinde sitesini açar ve alan adını DNS kaydıyla bağlar."
     body: |
-      ## Konular
+      Bu rehber, şirketin sitesini açtığı adımları sırayla anlatır. Her şirketin neden kendi sitesi olduğunu [kiracı modeli](/~resources/tenant-model) rehberi anlatır. Özelliğin genel tanıtımı [çok kiracılı yapı](/~features/multi-tenancy) sayfasındadır.
 
-      Yeni bir müşteri aramıza katılıyor. Peki o anda perde arkasında neler oluyor? Bunu canlı olarak gösteriyoruz:
+      ## 1. Deneme hesabı ve adres
 
-      - Kiracı ve site yönetimi her kiracı için nasıl ayrı bir site açar?
-      - Yedekler ve güncellemeler her kiracıda nasıl ayrı ayrı çalışır?
-      - Platform ekibiyle soru ve cevap.
+      Deneme hesabı parolasız başlar. Hesap kimlik hizmetinde açılır. Kişi e-posta adresini onaylar. Sonra şirket kendi adresini ayırır. Bu adres, açılacak sitenin alt alan adıdır. Örneğin `sirketim` adresi bir alt alan adı olabilir.
 
-      ## Katılım
+      - Adres 3 ile 63 karakter arasında olur. Adreste küçük harf, rakam ve kısa çizgi kullanılır.
+      - Sunucu Türkçe harfleri İngilizce harflere çevirir. Örneğin “ı” ve “İ” harfleri “i” olur.
+      - Adreste nokta kullanılamaz. Platformun `www`, `api` ve `panel` gibi adları da kullanılamaz.
+      - Adresi ayırmak henüz site açmaz.
 
-      Webinar çevrim içi yapılıyor ve 60 dakika sürüyor. Kaydınızı [iletişim sayfasından](/~page/contact) yapabilirsiniz. En çetrefil sorunuzu da yanınızda getirin, platform ekibi onu merakla bekliyor.
+      ## 2. Site isteği
+
+      Şirket sitesini API ile ister. API, programların birbiriyle konuştuğu kapıdır. Aynı istek iki kez gelebilir. Sistem bu durumda ikinci bir site açmaz. İstek üç adımda ilerler. Şirket her adımı görür:
+
+      1. İstek kaydedildi.
+      2. Site sipariş edildi.
+      3. Kurulum bitti.
+
+      Kurulumun iki parçası vardır. Birinci parça sitedir. İkinci parça ilk ayarlardır. Yalnız ikinci parça hata verirse yeni istek yalnız bu parçayı yeniden yapar. Yeni site ücretsiz planla açılır.
+
+      ## 3. Ekibi davet etme
+
+      İlk yönetici diğer kişileri davet eder. Davet bir kez kullanılır. Yönetici daveti geri alabilir. Son yönetici silinemez.
+
+      ## 4. Kendi alan adınızı bağlama
+
+      DNS, alan adını doğru sunucuya bağlayan sistemdir. TXT kaydı, DNS'e yazılan kısa bir metindir. Alan adını bağlamak için şu adımları izleyin:
+
+      1. Şirket yöneticisi alan adı için bir doğrulama kodu ister.
+      2. Sistem bir TXT kaydı adı ve bir kod verir. Kod 24 saat geçerlidir. Yeni istek eski kodun yerini alır.
+      3. Şirket bu TXT kaydını kendi DNS hizmetine yazar.
+      4. Yönetici doğrulamayı onaylar. Sunucu kaydı okur. Kod doğruysa sunucu alan adını siteye bağlar. Kod bundan sonra bir daha kullanılamaz.
+
+      Bu adımları yalnız “System Manager” ve “Tenant Admin” rolleri yapabilir. Her kişi bu adımların her biri için 600 saniyede en çok 10 istek gönderebilir.
+
+      ## 5. Sistemin reddettikleri
+
+      - Alan adı başka bir sitedeyse sistem bağlantıyı reddeder.
+      - Kodun süresi geçtiyse sistem kodu reddeder. Kod değiştiyse ya da başka sitede üretildiyse sistem yine reddeder.
+      - Bilinmeyen bir adres boş bir 404 yanıtı alır. Sistem varsayılan bir siteye geçmez.
+
+      Bu adımların kodu ana dalda. Ana dal, ürün kodunun ortak ve onaylı hâlidir. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

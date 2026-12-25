@@ -2,7 +2,6 @@ id: news
 type: page
 owner: site-team
 image: head-news
-demo: true
 sections:
   - { id: list, type: collection, source: news, count: true }
   - id: topics
@@ -12,84 +11,84 @@ sections:
       - { id: top-product, icon: layers }
       - { id: top-trust, icon: shield }
       - { id: top-partners, icon: handshake }
-      - { id: top-events, icon: users }
+      - { id: top-events, icon: code }
   - { id: press, type: cta, target: contact, intent: media }
 translations:
   de-DE:
     status: published
     title: Neuigkeiten
-    summary: "Was sich bewegt: Meldungen aus Produkt, Projekt und Team."
+    summary: "Meldungen aus dem Projekt {{product}}: zusammengeführter Code, neue Sicherheitskontrollen und der Stand der Umgebungen, jeweils mit Datum."
     texts:
       list:
         title: "Alle Neuigkeiten"
       topics:
         title: "Worüber wir berichten"
-        text: "Vier Themen ziehen sich durch unsere Meldungen. Jeder Beitrag erzählt, was gebaut, geprüft oder entschieden wurde."
+        text: "Vier Themen ziehen sich durch unsere Meldungen. Jede Meldung sagt, was zusammengeführt, getestet oder entschieden wurde, und nennt das Datum."
       top-product:
-        title: "Produkt und Fahrplan"
-        text: "Neue Fähigkeiten, geänderte Statusangaben und die nächsten Schritte auf dem Weg zum Start."
+        title: "Produkt und Lieferstufen"
+        text: "Zusammengeführter Code, die fünf Lieferstufen und die Installation der Umgebungen."
       top-trust:
         title: "Sicherheit und Datenschutz"
-        text: "Prüfungen, neue Dokumente im Trust Center und alles, was Ihre Daten betrifft."
+        text: "Neue Kontrollen für Zugriff, Prüfverlauf und personenbezogene Daten."
       top-partners:
-        title: "Partner und Pilotkunden"
-        text: "Wer mit uns baut, wer neu dazukommt und was die Pilotteams gelernt haben."
+        title: "Anwendungen und Wiederverkäufer"
+        text: "Die erste Geschäftsanwendung auf {{product}} und das Modul für Wiederverkäufer."
       top-events:
-        title: "Veranstaltungen"
-        text: "Konferenzen, Webinare und Workshops, auf denen Sie uns treffen und ausfragen können."
+        title: "Schnittstellen und Verträge"
+        text: "Änderungen an den OpenAPI-Verträgen und die Regeln für Änderungen an der API."
       press:
         title: "Für die Presse"
-        md: "Sie schreiben über {{product}}? Wir nehmen uns Zeit für Gespräche, liefern Hintergründe und erklären die Architektur so oft, bis sie sitzt."
+        md: "Sie schreiben über {{product}}? Senden Sie Ihre Frage über die Kontaktseite. Wir antworten mit Angaben aus dem Produkt-Repository."
         button: "Presseanfrage senden"
   en-GB:
     status: published
     title: News
-    summary: "What is happening: news from the product, the project and the team."
+    summary: "News from the {{product}} project: merged code, new security controls and the status of the environments, each item with its date."
     texts:
       list:
         title: "All news"
       topics:
         title: "What we report on"
-        text: "Four themes run through our news. Each item tells you what was built, tested or decided."
+        text: "Four themes run through our news. Each item says what was merged, tested or decided, and gives the date."
       top-product:
-        title: "Product and roadmap"
-        text: "New capabilities, status changes and the next steps on the road to launch."
+        title: "Product and delivery stages"
+        text: "Merged code, the five delivery stages and the installation of the environments."
       top-trust:
         title: "Security and data protection"
-        text: "Audits, new documents in the trust centre and everything that touches your data."
+        text: "New controls for access, audit history and personal data."
       top-partners:
-        title: "Partners and pilot customers"
-        text: "Who builds with us, who has just joined and what the pilot teams have learned."
+        title: "Applications and resellers"
+        text: "The first business application on {{product}} and the reseller module."
       top-events:
-        title: "Events"
-        text: "Conferences, webinars and workshops where you can meet us and ask us anything."
+        title: "Interfaces and contracts"
+        text: "Changes to the OpenAPI contracts and the rules for changes to the API."
       press:
         title: "For the press"
-        md: "Writing about {{product}}? We make time for interviews, provide background and will explain the architecture as often as it takes."
+        md: "Writing about {{product}}? Send your question through the contact page. We answer with facts from the product repository."
         button: "Send a press enquiry"
   tr-TR:
     status: published
     title: Haberler
-    summary: "Üründen, projeden ve ekipten haberler: neyin yola çıktığını, neyin yol aldığını buradan izleyin."
+    summary: "{{product}} projesinden tarihli haberler. Bu sayfa eklenen kodu, yeni güvenlik denetimlerini ve ortamların durumunu anlatır."
     texts:
       list:
         title: "Bütün haberler"
       topics:
         title: "Neleri anlatıyoruz?"
-        text: "Haberlerimizin içinden dört konu geçer. Her haber neyin kurulduğunu, sınandığını ya da karara bağlandığını anlatır."
+        text: "Haberlerimiz dört konuyu anlatır. Her haber neyin eklendiğini, sınandığını ya da karara bağlandığını söyler. Her haberin bir tarihi vardır."
       top-product:
-        title: "Ürün ve yol haritası"
-        text: "Yeni yetenekler, değişen durum etiketleri ve yayına giden yoldaki sonraki adımlar."
+        title: "Ürün ve teslim aşamaları"
+        text: "Ana dala eklenen kod, beş teslim aşaması ve ortamların kurulumu."
       top-trust:
         title: "Güvenlik ve veri koruma"
-        text: "Denetimler, güven merkezine eklenen yeni belgeler ve verilerinize dokunan her konu."
+        text: "Erişim, denetim geçmişi ve kişisel veriler için yeni denetimler."
       top-partners:
-        title: "İş ortakları ve pilot müşteriler"
-        text: "Bizimle birlikte kimlerin ürün geliştirdiği, aramıza kimlerin katıldığı ve pilot ekiplerin neler öğrendiği."
+        title: "Uygulamalar ve bayiler"
+        text: "{{product}} üzerindeki ilk iş uygulaması ve bayi modülü."
       top-events:
-        title: "Etkinlikler"
-        text: "Bizimle tanışabileceğiniz ve aklınıza takılan her şeyi sorabileceğiniz konferanslar, web seminerleri ve çalıştaylar."
+        title: "API ve sözleşmeler"
+        text: "OpenAPI sözleşmelerindeki değişiklikler ve API değişikliği kuralları."
       press:
         title: "Basın için"
-        md: "{{product}} üzerine bir yazı mı hazırlıyorsunuz? Görüşmeye vakit ayırır, arka planı anlatır, mimariyi de taşlar yerine oturana kadar sabırla yeniden açıklarız."
+        md: "{{product}} hakkında bir yazı mı hazırlıyorsunuz? Sorunuzu iletişim sayfasından gönderin. Yanıtımızı ürün deposundaki bilgilere dayandırırız."
         button: "Basın talebi gönder"

@@ -2,125 +2,145 @@ id: customers
 type: page
 owner: site-team
 image: head-customers
-demo: true
 sections:
   - { id: list, type: collection, source: customer_stories, count: true }
   - id: impact
     type: stats
-    demo: true
     band: true
     items:
-      - { id: imp-people, value: 2600, suffix: "+" }
-      - { id: imp-tenants, value: 46 }
-      - { id: imp-queries, value: 70, unit: percent }
-      - { id: imp-countries, value: 3 }
-  - id: highlight
-    type: quote
-    demo: true
-    person: Imogen Ashford
-    company: Brightwell Analytics Ltd.
-    photo: portrait-imogen-ashford
+      - { id: imp-database, value: 1 }
+      - { id: imp-risk, value: 4 }
+      - { id: imp-operations, value: 241 }
+      - { id: imp-languages, value: 2 }
+  - { id: highlight, type: pullquote }
+  # Open standards the examples use, shown as a word list (no customer names).
   - id: logos
     type: logos
-    demo: true
     band: true
-    items: [Nordlicht Logistik, Atlas Ölçüm, Brightwell Analytics, Kestrel Health, Lindenberg Bau, Marmara Lojistik]
-  - { id: lesson, type: pullquote, demo: true }
+    items: [OIDC, OAuth 2.0, PKCE, WebAuthn, TOTP, OpenAPI 3.1, DNS TXT, MCP]
+  - { id: lesson, type: prose }
   - { id: cta, type: cta, target: contact, intent: demo, band: true }
 translations:
   de-DE:
     status: published
-    title: Kundengeschichten
-    summary: "Ein Lager in Hamburg, ein Kalibrierlabor in Izmir, ein Analyseteam in Manchester. Drei Pilotteams erzählen, wie sie mit {{product}} arbeiten und was sich dadurch verändert hat."
+    title: Anwendungsbeispiele
+    summary: "Drei Beispiele zeigen, wie eine Firma {{product}} nutzt: mit eigenem Identitätsdienst, für Urlaubsanträge mit Freigabe und als Anbieter vieler Mandanten."
     texts:
       list:
-        title: "Alle Geschichten"
+        title: "Alle Beispiele"
       impact:
-        title: "Was die Pilotteams gemeinsam erreicht haben"
-        text: "Zusammengerechnet über alle drei Geschichten, Stand Ende November 2026."
-      imp-people:
-        title: "Menschen arbeiten täglich mit {{product}}"
-      imp-tenants:
-        title: "Mandanten mit eigener Datenbank"
-      imp-queries:
-        title: "weniger Rückfragen bei der Personalabteilung"
-      imp-countries:
-        title: "Länder, ein gemeinsames Fundament"
+        title: "Die Zahlen hinter den Beispielen"
+        text: "Werte und Zählungen aus dem Produktcode, gezählt am Freitag, 25. Dezember 2026."
+      imp-database:
+        title: "Datenbank je Firma"
+      imp-risk:
+        title: "Risikostufen für KI-Vorschläge"
+      imp-operations:
+        title: "API-Operationen in den OpenAPI-Verträgen"
+      imp-languages:
+        title: "Sprachen der Produktoberfläche: Englisch und Türkisch"
       highlight:
-        title: "Die Stimme hinter einer Geschichte"
-        quote: "Ich habe in meinem Berufsleben viele Identitätsprojekte begleitet, die Monate verschlungen haben. Hier war es ein Nachmittag, und am nächsten Morgen hat niemand mehr darüber gesprochen. Das ist das schönste Lob, das Infrastruktur bekommen kann."
-        role: "Leiterin Plattformentwicklung"
+        title: "Ein Grundsatz aller Beispiele"
+        quote: "Die KI schlägt vor, ein Mensch entscheidet. Vor dem Schreiben prüft der Server den Vorschlag erneut."
+        cite: "Regel der KI-Schicht von {{product}}"
       logos:
-        title: "Teams, die schon mit {{product}} planen"
+        title: "Offene Standards in den Beispielen"
+        text: "{{product}} erfindet kein eigenes Anmeldeverfahren. Die Beispiele nutzen diese offenen Standards. MCP steht für Model Context Protocol."
       lesson:
-        title: "Was alle drei Geschichten verbindet"
-        quote: "Keines der drei Teams hat neue Mauern hochgezogen. Alle haben auf ein Fundament gebaut, das schon stand, und ihre Zeit dem gewidmet, was nur sie können."
-        cite: "Aus der Auswertung der Pilotprojekte"
+        title: "Was alle drei Beispiele verbindet"
+        md: |
+          Alle drei Beispiele bauen auf demselben Fundament:
+
+          - Jede Firma arbeitet auf einer eigenen Site mit eigener Datenbank.
+          - Personen melden sich über OIDC an.
+          - Jede Änderung durch die KI ist ein Vorschlag. Ein Mensch gibt ihn frei.
+
+          Die Beispiele beschreiben keine echten Kunden. Sie beschreiben Code, der im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt ist. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+
+          Alle Funktionen finden Sie im Überblick über die [Plattform](/~page/platform).
       cta:
-        title: "Wird Ihre Geschichte die nächste?"
-        md: "In einer Vorführung zeigen wir Ihnen, wie {{product}} zu Ihrem Vorhaben passt. Bringen Sie Ihre Fragen mit. Wir nehmen uns die Zeit."
+        title: "Sieht Ihr Vorhaben ähnlich aus?"
+        md: "In einer Vorführung zeigen wir Ihnen, wie {{product}} zu Ihrem Vorhaben passt. Bringen Sie Ihre Fragen mit."
         button: "Vorführung anfragen"
   en-GB:
     status: published
-    title: Customer stories
-    summary: "A warehouse in Hamburg, a calibration lab in Izmir, an analytics team in Manchester. Three teams describe how they work with {{product}} and what changed along the way."
+    title: Use cases
+    summary: "Three worked examples show how a company uses {{product}}: with its own identity provider, for leave requests with approval, and as a provider of many tenants."
     texts:
       list:
-        title: "All stories"
+        title: "All examples"
       impact:
-        title: "What the pilot teams achieved together"
-        text: "Added up across all three stories, as at the end of November."
-      imp-people:
-        title: "people work with {{product}} every day"
-      imp-tenants:
-        title: "tenants, each with its own database"
-      imp-queries:
-        title: "fewer follow-up questions for HR"
-      imp-countries:
-        title: "countries, one shared foundation"
+        title: "The numbers behind the examples"
+        text: "Values and counts from the product code, counted on Friday 25 December 2026."
+      imp-database:
+        title: "database per company"
+      imp-risk:
+        title: "risk levels for AI proposals"
+      imp-operations:
+        title: "API operations in the OpenAPI contracts"
+      imp-languages:
+        title: "product interface languages: English and Turkish"
       highlight:
-        title: "The voice behind a story"
-        quote: "I have seen many identity projects in my career swallow months. Here it took an afternoon, and by the next morning nobody was talking about it any more. That is the finest praise infrastructure can receive."
-        role: "Head of Platform Engineering"
+        title: "A principle behind every example"
+        quote: "The AI proposes, a person decides. Before anything is written, the server checks the proposal again."
+        cite: "Rule of the AI layer in {{product}}"
       logos:
-        title: "Teams already planning with {{product}}"
+        title: "Open standards in the examples"
+        text: "{{product}} does not invent its own sign-in method. The examples use these open standards. MCP stands for Model Context Protocol."
       lesson:
-        title: "What all three stories share"
-        quote: "None of the three teams raised new walls. Each of them built on a foundation that was already standing and spent its time on what only it could do."
-        cite: "From the review of the pilot projects"
+        title: "What all three examples share"
+        md: |
+          All three examples build on the same foundation:
+
+          - Every company works on its own site with its own database.
+          - People sign in over OIDC.
+          - Every change by the AI is a proposal. A person approves it.
+
+          The examples describe no real customers. They describe code that is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+
+          You find all features in the [platform](/~page/platform) overview.
       cta:
-        title: "Will yours be the next story?"
-        md: "In a demonstration we show you how {{product}} fits your plans. Bring your questions. We will make the time."
+        title: "Does your plan look similar?"
+        md: "In a demonstration we show you how {{product}} fits your plans. Bring your questions."
         button: "Request a demonstration"
   tr-TR:
     status: published
-    title: Müşteri hikâyeleri
-    summary: "Hamburg'da bir depo, İzmir'de bir kalibrasyon laboratuvarı, Manchester'da bir analiz ekibi. Üç ekip, {{product}} ile nasıl çalıştığını ve yol boyunca nelerin değiştiğini anlatıyor."
+    title: Kullanım örnekleri
+    summary: "Üç örnek, bir şirketin {{product}} ürününü nasıl kullanacağını anlatır. Örnekler kimlik, izin talepleri ve bayi işlerini kapsar."
     texts:
       list:
-        title: "Bütün hikâyeler"
+        title: "Bütün örnekler"
       impact:
-        title: "Pilot ekiplerin birlikte vardığı yer"
-        text: "Üç hikâyenin toplamı, kasım sonu itibarıyla."
-      imp-people:
-        title: "kişi her gün {{product}} üzerinde çalışıyor"
-      imp-tenants:
-        title: "kiracı, her biri kendi veri tabanıyla"
-      imp-queries:
-        title: "insan kaynaklarına daha az soru"
-      imp-countries:
-        title: "ülke, tek ve ortak bir temel"
+        title: "Örneklerin ardındaki sayılar"
+        text: "Bu değerler ürünün kodundan alındı. Sayım 25 Aralık 2026 Cuma günü yapıldı. API, programların birbiriyle konuştuğu kapıdır."
+      imp-database:
+        title: "veritabanı, her şirket için ayrı"
+      imp-risk:
+        title: "risk düzeyi yapay zekâ önerilerini ayırır"
+      imp-operations:
+        title: "API işlemi yazılı sözleşmelerde tanımlı"
+      imp-languages:
+        title: "ekran dili, İngilizce ve Türkçe"
       highlight:
-        title: "Bir hikâyenin ardındaki ses"
-        quote: "Meslek hayatımda aylarca süren pek çok kimlik projesine tanık oldum. Burada iş bir öğleden sonra sürdü ve ertesi sabah kimse ondan söz etmiyordu bile. Bir altyapının alabileceği en güzel övgü budur."
-        role: "Platform Geliştirme Müdürü"
+        title: "Bütün örneklerin ilkesi"
+        quote: "Yapay zekâ önerir, kararı kişi verir. Sunucu yazmadan önce öneriyi yeniden denetler."
+        cite: "{{product}} içindeki yapay zekâ kuralı"
       logos:
-        title: "Şimdiden {{product}} ile plan yapan ekipler"
+        title: "Örneklerin kullandığı açık standartlar"
+        text: "Açık standart, herkesin kullanabildiği ortak bir kuraldır. {{product}} kendi giriş yöntemini icat etmez. Örnekler bu açık standartları kullanır. MCP, yapay zekâ programlarının bağlandığı ortak bir kuraldır."
       lesson:
-        title: "Üç hikâyeyi birbirine bağlayan şey"
-        quote: "Üç ekibin hiçbiri yeni duvarlar örmedi. Her biri binasını zaten ayakta duran bir temelin üzerine kurdu ve zamanını yalnızca kendisinin yapabileceği işe ayırdı."
-        cite: "Pilot projelerin değerlendirmesinden"
+        title: "Üç örneğin ortak yanı"
+        md: |
+          Üç örnek de aynı temele dayanır:
+
+          - Her şirket kendi sitesinde ve kendi veritabanında çalışır.
+          - OIDC, giriş için kullanılan açık bir standarttır. Kişiler OIDC ile giriş yapar.
+          - Yapay zekânın her değişikliği bir öneridir. Öneriyi bir kişi onaylar.
+
+          Örnekler gerçek müşterileri anlatmaz. Örnekler ürün deposunun ana dalındaki kodu anlatır. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+
+          Bütün özellikler [Platform](/~page/platform) sayfasındadır.
       cta:
-        title: "Sıradaki hikâye sizin mi olacak?"
-        md: "Bir tanıtım gösteriminde {{product}} ürününün planlarınıza nasıl oturduğunu birlikte görelim. Sorularınızı da getirin. Acele etmeden hepsini konuşalım."
-        button: "Tanıtım iste"
+        title: "Planınız buna benziyor mu?"
+        md: "Bir tanıtım görüşmesinde {{product}} ürününü size gösterelim. Ürünün planınıza uyup uymadığına birlikte bakalım. Sorularınızı da getirin."
+        button: "Tanıtım isteyin"

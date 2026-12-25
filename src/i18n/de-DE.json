@@ -30,10 +30,10 @@
     "company": "Unternehmen",
     "trust": "Vertrauen & Verantwortung",
     "cookieSettings": "Cookie-Einstellungen",
-    "summary": "{product} ist ein Open-Source-SaaS-SDK auf Basis eines bewährten Anwendungs-Frameworks. Das Produkt ist in Entwicklung und noch nicht live.",
-    "licence": "Der Code von {product} steht unter der MIT-Lizenz.",
+    "summary": "{product} ist eine offene SaaS-Plattform für Anwendungen mit vielen Mandanten. Der Code ist fertig und getestet. Die Installation steht an.",
+    "licence": "Der Kern von {product} steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Panel steht unter der AGPL-3.0.",
     "noTracking": "Diese Website setzt keine Cookies und keine Analysewerkzeuge ein.",
-    "checked": "Die Angaben wurden am {date} mit den Projektunterlagen abgeglichen.",
+    "checked": "Die Angaben wurden am {date} mit dem Hauptzweig des Produkt-Repositorys abgeglichen.",
     "copyright": "© {year} {company}",
     "noTraining": "Die Texte und Fotos dieser Website dürfen nicht zum Training von KI-Modellen verwendet werden."
   },
@@ -42,15 +42,15 @@
     "ready": "Verfügbar",
     "progress": "In Entwicklung",
     "planned": "Geplant",
-    "readyText": "Der Code ist zusammengeführt und die Tests laufen erfolgreich. Live ist noch nichts.",
+    "readyText": "Der Code ist zusammengeführt und die Tests laufen erfolgreich. Die Umgebungen sind noch nicht installiert.",
     "progressText": "Für einen Teil der Arbeit gibt es Code. Die Entwicklung läuft.",
     "plannedText": "Die Arbeit ist in den Projektunterlagen beschrieben. Nachgewiesenen Code gibt es noch nicht.",
     "legendTitle": "Was bedeuten die Statusangaben?",
-    "source": "Die Statusangaben stammen aus unserer internen Anforderungsliste."
+    "source": "Die Statusangaben folgen dem Hauptzweig des Produkt-Repositorys am 25. Dezember 2026."
   },
   "notice": {
-    "notLiveTitle": "In Entwicklung, noch nicht live",
-    "notLiveText": "{product} ist noch nicht live. Registrierung, Bezahlung und Kundenarbeitsbereiche gibt es noch nicht. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.",
+    "notLiveTitle": "Code fertig, Installation steht an",
+    "notLiveText": "Der Code von {product} ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Registrierung und Bezahlung öffnen wir, sobald sie laufen. Preise veröffentlichen wir dann.",
     "draftLegalTitle": "Entwurf: rechtliche Prüfung ausstehend",
     "draftLegalText": "Dieser Text ist ein Entwurf. Eine juristische Prüfung steht noch aus. Er beschreibt den Stand vom {date}."
   },
@@ -64,17 +64,18 @@
     "all": "Alle",
     "featured": "Empfohlen",
     "latest": "Neueste Meldung",
-    "readStory": "Geschichte lesen"
+    "readStory": "Beispiel lesen"
   },
   "detail": {
     "back": {
       "products": "Alle Produkte ansehen",
       "services": "Alle Dienstleistungen ansehen",
       "solutions": "Alle Lösungen ansehen",
-      "customer_stories": "Alle Kundengeschichten ansehen",
+      "customer_stories": "Alle Anwendungsbeispiele ansehen",
       "resources": "Alle Ressourcen ansehen",
       "news": "Alle Neuigkeiten ansehen",
-      "jobs": "Alle offenen Stellen ansehen"
+      "jobs": "Alle offenen Stellen ansehen",
+      "features": "Alle Plattformbereiche ansehen"
     },
     "publishedBy": "Herausgegeben vom Team von {org}",
     "toc": "Auf dieser Seite",
@@ -88,7 +89,7 @@
     "solutions": "Passende Lösungen",
     "services": "Passende Dienstleistungen",
     "resources": "Weiterführende Ressourcen",
-    "stories": "Kundengeschichten",
+    "stories": "Anwendungsbeispiele",
     "faq": "Häufige Fragen"
   },
   "solution": {
@@ -96,7 +97,7 @@
     "approach": "Empfohlener Ansatz",
     "products": "Verwendete Produkte",
     "services": "Passende Dienstleistungen",
-    "stories": "Kundengeschichten",
+    "stories": "Anwendungsbeispiele",
     "resources": "Weiterführende Ressourcen",
     "ctaTitle": "Sprechen Sie mit uns",
     "ctaText": "Sie möchten wissen, ob diese Lösung zu Ihrem Vorhaben passt? Schreiben Sie uns über die Kontaktseite."
@@ -151,7 +152,7 @@
   },
   "repo": {
     "backend": "Backend. Anwendungen und die Plattform-Kern-App.",
-    "panel": "Headless Panel. Oberfläche mit React und einem Designsystem.",
+    "panel": "Headless Panel. Die Oberfläche, die nur über die API mit dem Back End spricht.",
     "identity": "{idp}, unser Produkt für Identitäts- und Zugriffsverwaltung.",
     "dev-site": "Diese Website.",
     "app-site": "Die Website für Kundinnen und Kunden.",
@@ -161,8 +162,8 @@
     "licence": "Lizenz: {licence}"
   },
   "roadmap": {
-    "level": "Stufe {level}",
-    "noDependency": "Hängt von keiner anderen Phase ab.",
+    "level": "Ebene {level}",
+    "noDependency": "Hängt von keiner anderen Stufe ab.",
     "after": {
       "one": "Beginnt, wenn {list} abgeschlossen ist.",
       "other": "Beginnt, wenn {list} abgeschlossen sind."
@@ -185,7 +186,7 @@
     "company": "Unternehmen",
     "trust": "Vertrauen",
     "legal": "Rechtliches und Service",
-    "exploreText": "Produkte, Dienstleistungen, Lösungen und die Geschichten unserer Kundschaft.",
+    "exploreText": "Produkte, Plattform, Dienstleistungen, Lösungen und Anwendungsbeispiele.",
     "resourcesText": "Leitfäden, Neuigkeiten und der Weg zu schneller Hilfe.",
     "companyText": "Wer wir sind, wie wir arbeiten und wie Sie mit uns zusammenarbeiten.",
     "trustText": "Sicherheit, Datenschutz und die Verträge zur Auftragsverarbeitung.",
@@ -216,12 +217,12 @@
   },
   "arch": {
     "title": "Architektur von {product}, von oben nach unten",
-    "desc": "Die Nutzerin oder der Nutzer kommt über den Browser. Die Anmeldung läuft über {idp} mit OIDC. Das Headless Panel und der KI-Assistent sprechen nur über die API mit den Mandanten-Sites. Jeder Mandant hat eine eigene Instanz und eine eigene Datenbank. Die Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen. Alles läuft in Rechenzentren in Deutschland (EU).",
+    "desc": "Die Person kommt über den Browser. Die Anmeldung läuft über {idp} mit OIDC. Das Panel und der KI-Assistent sprechen nur über die API mit den Mandanten-Sites. Jede Firma hat eine eigene Site und eine eigene Datenbank. Das Hosting-Panel verwaltet Sites, Tarife und Rechnungen. Betrieben wird bei einem europäischen Cloud-Anbieter.",
     "user": "Nutzende im Browser",
     "signIn": "Anmeldung: {idp}",
     "oidc": "über den Standard OIDC",
     "panel": "Headless Panel",
-    "panelTech": "React und Designsystem",
+    "panelTech": "Oberfläche über die API",
     "ai": "KI-Assistent",
     "aiNote": "Jede Aktion braucht eine Freigabe",
     "api": "Nur API",
@@ -231,16 +232,16 @@
     "tenantsCore": "Plattform-Kern auf jeder Instanz",
     "sites": "Mandanten- und Instanzverwaltung",
     "sitesNote": "Instanzen, Tarife, Rechnungen",
-    "hosting": "Rechenzentren in Deutschland (EU)",
+    "hosting": "Europäischer Cloud-Anbieter",
     "envs": "alpha, beta, rc, production",
     "caption": "Die Zeichnung zeigt die Schichten von oben nach unten. Der Text daneben enthält dieselben Angaben."
   },
   "dep": {
     "title": "Gegenseitige Abhängigkeit von {product} und {idp}",
-    "desc": "{idp} stellt die Anmeldung für {product} bereit. {product} wird genutzt, um die Anwendungsschicht von {idp} zu bauen.",
+    "desc": "{idp} stellt die Anmeldung für {product} bereit. Geplant ist, dass {product} auch die Anwendungsschicht von {idp} trägt.",
     "productNote": "SaaS-SDK",
     "idpNote": "Identitäts- und Zugriffsverwaltung",
-    "builds": "{product} baut die Anwendungsschicht von {idp}.",
+    "builds": "Geplant: {product} trägt die Anwendungsschicht von {idp}.",
     "gives": "{idp} liefert die Anmeldung für {product}.",
     "caption": "Die Pfeile zeigen, was ein Produkt dem anderen liefert."
   },
@@ -379,5 +380,14 @@
     "rejectAll": "Alle ablehnen",
     "settings": "Einstellungen",
     "save": "Auswahl speichern"
+  },
+  "sheet": {
+    "open": "Details",
+    "close": "Schließen",
+    "hint": "Tippen Sie auf eine Zeile, um alle Angaben zu sehen."
+  },
+  "feature": {
+    "eyebrow": "Plattform",
+    "related": "Verwandte Bereiche der Plattform"
   }
 }

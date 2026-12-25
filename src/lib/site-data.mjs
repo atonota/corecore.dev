@@ -13,7 +13,7 @@ import {
   registryPath,
 } from './registry.mjs';
 
-export const DETAIL_COLLECTIONS = ['products', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'];
+export const DETAIL_COLLECTIONS = ['products', 'features', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'];
 
 export function isPublished(record, locale) {
   return record?.translations?.[locale]?.status === 'published';
@@ -61,7 +61,9 @@ export function allRoutes(records) {
         locale,
         record,
         path: localPath(locale, registryPath(id, locale)),
-        indexable: !SYSTEM_PAGES.has(id),
+        // Sample content (a record marked demo: true) is published but never indexed (owner's order,
+        // 25 December 2026): search engines and AI answers see only real content.
+        indexable: !SYSTEM_PAGES.has(id) && !record.demo,
       });
     }
   }
@@ -82,7 +84,7 @@ export function allRoutes(records) {
           locale,
           record,
           path: localPath(locale, detailPath(template, record.translations[locale].slug, locale)),
-          indexable: true,
+          indexable: !record.demo,
         });
       }
     }

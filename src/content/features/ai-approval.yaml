@@ -1,0 +1,206 @@
+id: ai-approval
+type: feature
+owner: site-team
+order: 4
+readiness: ready
+related: [model-gateway, security, identity-access]
+product_ids: [ai-assistant, sdk]
+translations:
+  de-DE:
+    status: published
+    slug: ki-mit-freigabe
+    title: KI mit Freigabe
+    summary: Die KI schreibt nie direkt in Ihre Daten. Jede Änderung ist ein Vorschlag mit Vorschau, und ein Mensch gibt ihn frei oder lehnt ihn ab.
+    body: |
+      In {{product}} kann eine KI Felder ausfüllen, Texte zusammenfassen und Datensätze vorbereiten. Sie ändert dabei nichts selbst. Jede Änderung wird zuerst ein Vorschlag. Eine Person sieht die Vorschau und entscheidet.
+
+      ## Vorschlag, Vorschau, Freigabe
+
+      Jeder Schreibzugriff der KI erzeugt einen Vorschlag. Der Vorschlag zeigt genau, welche Werte sich ändern. Der Ablauf hat drei Schritte:
+
+      1. Die KI legt einen Vorschlag mit Vorschau an.
+      2. Eine Person prüft die Vorschau und gibt frei oder lehnt ab.
+      3. Der Server baut die Vorschau bei der Freigabe neu auf. Hat sich etwas geändert, lehnt er die Ausführung ab.
+
+      Eine Freigabe gilt nur einmal. Ein veralteter Vorschlag lässt sich nicht ausführen.
+
+      ## Risikostufen
+
+      Der Server legt für jedes Werkzeug eine Risikostufe fest. Das Modell kann die Stufe nicht wählen. Es gibt vier Stufen:
+
+      - R0: Lesen. Es entsteht kein Vorschlag.
+      - R1: Eine normale Änderung.
+      - R2: Eine Änderung, die löscht, Kosten auslöst oder Verwaltung betrifft.
+      - R3: Eine Änderung, die zwei dieser Risiken verbindet. Eine zweite Person muss sie ebenfalls freigeben.
+
+      ## Rückgängig machen
+
+      Eine Feldänderung lässt sich zurücknehmen. Das System schreibt dafür nichts direkt. Es legt einen neuen Vorschlag an, der die alten Werte zurückschreibt. Dieser Vorschlag durchläuft dieselbe Freigabe.
+
+      ## Welche Felder die KI sieht
+
+      Jedes Feld fällt in eine von 11 Kategorien. Für jede Kategorie gilt eine eigene Regel.
+
+      - Passwort- und Geheimfelder erreichen das Modell nie.
+      - Personenbezogene Daten werden maskiert, bevor sie den Server verlassen.
+      - Die KI sieht nur Felder, die die Person selbst lesen darf.
+      - Zitierte Quellen werden geprüft. Sie müssen Datensätze sein, die die Person lesen darf.
+
+      Werkzeugaufrufe werden auf eingeschleuste Anweisungen geprüft. Die Prüfung kennt englische und türkische Muster.
+
+      ## Vorschläge für Felder
+
+      Die KI schlägt Werte für viele Feldarten vor: Text, Zahl, Datum, Auswahl und Verknüpfung. Sie kann auch Daten aus Dateien lesen, zusammenfassen und übersetzen. Sie füllt Zellen in Tabellen. Bei mehreren Feldern wählt die Person aus, welche Werte sie übernimmt.
+
+      ## Agenten, Protokoll und Abschaltung
+
+      KI-Agenten sprechen über MCP (Model Context Protocol) mit {{product}}. Es gibt 19 eingebaute Werkzeuge. Apps können eigene Werkzeuge hinzufügen.
+
+      - Ein Agent erhält ein kurzlebiges Token aus der Sitzung einer Person. Es gilt 300 Sekunden und für 20 Aufrufe.
+      - Externe Agenten können sich über OAuth 2.0 mit PKCE anmelden. Diese Möglichkeit ist standardmäßig aus.
+      - Ein Protokoll erfasst jeden Aufruf, jede Ablehnung, jede Freigabe und jede Rücknahme. Argumente werden nur als Hash gespeichert.
+      - Das Protokoll bleibt mindestens 365 Tage. Vorschläge bleiben 30 Tage. Eine Person löscht alte Einträge von Hand, zuerst im Probelauf.
+      - Jede Site kann die KI vollständig abschalten.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Kein KI-Dienst läuft bisher. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Kann die KI Daten ohne Zustimmung ändern?
+        a: Nein. Jede Änderung ist ein Vorschlag. Erst die Freigabe durch eine Person führt ihn aus.
+      - q: Wer legt die Risikostufe fest?
+        a: Der Server legt sie fest. Das Modell kann die Stufe nicht wählen oder senken.
+      - q: Sieht das Modell Passwörter?
+        a: Nein. Passwort- und Geheimfelder erreichen das Modell nie. Personenbezogene Daten werden vorher maskiert.
+  en-GB:
+    status: published
+    slug: ai-with-approval
+    title: AI with approval
+    summary: The AI never writes straight into your data. Every change is a proposal with a preview, and a person approves or rejects it.
+    body: |
+      In {{product}} an AI can fill in fields, summarise text and prepare records. It does not change anything on its own. Every change becomes a proposal first. A person sees the preview and decides.
+
+      ## Proposal, preview, approval
+
+      Every AI write creates a proposal. The proposal shows exactly which values change. The flow has three steps:
+
+      1. The AI creates a proposal with a preview.
+      2. A person checks the preview and approves or rejects it.
+      3. At approval the server rebuilds the preview. If anything has changed, it refuses to run the proposal.
+
+      An approval works once. An out-of-date proposal cannot be run.
+
+      ## Risk levels
+
+      The server sets a risk level for every tool. The model cannot choose the level. There are four levels:
+
+      - R0: reading. No proposal is created.
+      - R1: a normal change.
+      - R2: a change that deletes, causes cost or touches administration.
+      - R3: a change that combines two of these risks. A second person must approve it as well.
+
+      ## Undo
+
+      A field change can be reverted. The system does not write anything directly for this. It creates a new proposal that writes the old values back. That proposal goes through the same approval.
+
+      ## Which fields the AI sees
+
+      Every field falls into one of 11 categories. Each category has its own rule.
+
+      - Password and secret fields never reach the model.
+      - Personal data is masked before it leaves the server.
+      - The AI sees only fields that the person may read.
+      - Cited sources are checked. They must be records that the person may read.
+
+      Tool calls are checked for injected instructions. The check knows English and Turkish patterns.
+
+      ## Field suggestions
+
+      The AI suggests values for many field types: text, number, date, choice and link. It can also extract data from files, summarise and translate. It fills table cells. When several fields change, the person picks which values to accept.
+
+      ## Agents, log and switch-off
+
+      AI agents talk to {{product}} through MCP (Model Context Protocol). There are 19 built-in tools. Apps can add their own tools.
+
+      - An agent gets a short-lived token from a person's session. It is valid for 300 seconds and 20 calls.
+      - External agents can sign in through OAuth 2.0 with PKCE. This option is off by default.
+      - A log records every call, denial, approval and revert. Arguments are stored only as a hash.
+      - The log is kept for at least 365 days. Proposals are kept for 30 days. A person purges old entries by hand, with a dry run first.
+      - Each site can switch the AI off completely.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. No AI service is running yet. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Can the AI change data without consent?
+        a: No. Every change is a proposal. Only a person's approval runs it.
+      - q: Who sets the risk level?
+        a: The server sets it. The model cannot choose or lower the level.
+      - q: Does the model see passwords?
+        a: No. Password and secret fields never reach the model. Personal data is masked first.
+  tr-TR:
+    status: published
+    slug: onayli-yapay-zeka
+    title: Onaylı yapay zekâ
+    summary: Yapay zekâ verinize kendi başına yazmaz. Her değişiklik önizlemeli bir öneridir. Öneriyi bir kişi onaylar ya da reddeder.
+    body: |
+      {{product}} içinde yapay zekâ alanları doldurabilir. Metni özetleyebilir ve kayıt hazırlayabilir. Yapay zekâ bu işlerde kendi başına hiçbir şeyi değiştirmez. Her değişiklik önce bir öneri olur. Önizleme, değişikliğin yapılmadan önce gösterilen hâlidir. Bir kişi önizlemeyi görür ve karar verir.
+
+      ## Öneri, önizleme ve onay
+
+      Yapay zekânın her yazma isteği bir öneri açar. Öneri hangi değerlerin değişeceğini tam olarak gösterir. İş üç adımda ilerler:
+
+      1. Yapay zekâ önizlemeli bir öneri açar.
+      2. Bir kişi önizlemeyi inceler. Kişi öneriyi onaylar ya da reddeder.
+      3. Sunucu onay anında önizlemeyi yeniden kurar. Bir şey değiştiyse sunucu öneriyi çalıştırmaz.
+
+      Bir onay yalnız bir kez geçerlidir. Sistem eskimiş bir öneriyi çalıştırmaz.
+
+      ## Risk düzeyleri
+
+      Araç, yapay zekânın kullandığı hazır bir iştir. Sunucu her araç için bir risk düzeyi belirler. Model, metin üreten yapay zekâ programıdır. Model bu düzeyi seçemez. Dört düzey vardır:
+
+      - R0 düzeyi okumadır. Bu düzeyde öneri açılmaz.
+      - R1 düzeyi sıradan bir değişikliktir.
+      - R2 düzeyi silen, ücret doğuran ya da yönetimi etkileyen değişikliktir.
+      - R3 düzeyi bu risklerden ikisini birden taşır. Bu öneriyi ikinci bir kişi de onaylamalıdır.
+
+      ## Geri alma
+
+      Kişi bir alan değişikliğini geri alabilir. Sistem bunun için doğrudan yazmaz. Sistem eski değerleri geri yazan yeni bir öneri açar. Bu öneri de aynı onaydan geçer.
+
+      ## Yapay zekânın gördüğü alanlar
+
+      Her alan 11 türden birine girer. Her türün kendi kuralı vardır.
+
+      - Parola ve gizli bilgi alanları modele hiç gitmez.
+      - Sistem kişisel veriyi sunucudan çıkmadan önce gizler.
+      - Yapay zekâ yalnız kişinin okuyabildiği alanları görür.
+      - Sistem gösterilen kaynakları denetler. Kaynak, kişinin okuyabildiği bir kayıt olmalıdır.
+
+      Bazı metinler modele gizli komut vermeye çalışır. Sistem araç çağrılarında bu komutları arar. Sistem İngilizce ve Türkçe kalıpları tanır.
+
+      ## Alan önerileri
+
+      Yapay zekâ birçok alan için değer önerir. Bu alanlar metin, sayı, tarih, seçim ve bağlantı alanlarıdır. Yapay zekâ dosyadan bilgi çıkarabilir. Metni özetleyebilir ve çevirebilir. Tablodaki hücreleri de doldurabilir. Birden çok alan değişirse kişi hangi değerleri alacağını seçer.
+
+      ## Ajanlar, kayıt ve kapatma
+
+      Ajan, sizin adınıza iş yapan bir yapay zekâ programıdır. Ajanlar {{product}} ile MCP (Model Context Protocol) üzerinden konuşur. MCP, ajanların araçlarla konuştuğu ortak bir dildir. Sistemde 19 hazır araç vardır. Uygulamalar kendi araçlarını ekleyebilir.
+
+      - Ajan, kişinin oturumundan kısa ömürlü bir jeton alır. Jeton, kısa süre geçerli bir giriş anahtarıdır. Jeton 300 saniye ve 20 çağrı için geçerlidir.
+      - Dış ajanlar OAuth 2.0 ve PKCE ile giriş yapabilir. OAuth, bir programa sınırlı izin vermenin standart yoludur. Bu yol başta kapalıdır.
+      - Sistem her çağrıyı, reddi, onayı ve geri almayı kayda yazar. Sistem çağrı bilgilerinin yalnız özetini saklar. Bu özetten asıl bilgi geri çıkarılamaz.
+      - Sistem bu kaydı en az 365 gün saklar. Sistem önerileri 30 gün saklar. Eski kayıtları bir kişi elle siler. Kişi önce deneme silmesi yapar.
+      - Her site yapay zekâyı tamamen kapatabilir.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Hiçbir yapay zekâ hizmeti henüz çalışmıyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: Yapay zekâ onay almadan veriyi değiştirebilir mi?
+        a: Hayır. Her değişiklik bir öneridir. Öneriyi ancak bir kişinin onayı çalıştırır.
+      - q: Risk düzeyini kim belirler?
+        a: Risk düzeyini sunucu belirler. Model bu düzeyi seçemez ve düşüremez.
+      - q: Model parolaları görür mü?
+        a: Hayır. Parola ve gizli bilgi alanları modele hiç gitmez. Sistem kişisel veriyi önceden gizler.

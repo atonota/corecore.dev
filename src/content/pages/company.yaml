@@ -3,335 +3,390 @@ type: page
 owner: site-team
 image: head-company
 sections:
-  - { id: story, type: prose, demo: true }
+  - { id: story, type: prose }
   - id: approach
     type: features
     band: true
     items:
       - { id: approach-open, icon: code }
       - { id: approach-tests, icon: check }
+      - { id: approach-review, icon: shield }
+      - { id: approach-decisions, icon: doc }
       - { id: approach-languages, icon: globe }
       - { id: approach-approval, icon: spark }
   - id: numbers
     type: stats
-    demo: true
     items:
-      - { id: num-people, value: 24 }
-      - { id: num-offices, value: 3 }
-      - { id: num-languages, value: 3 }
-      - { id: num-repos, value: 5 }
+      - { id: num-decisions, value: 31 }
+      - { id: num-operations, value: 241 }
+      - { id: num-test-files, value: 831 }
+      - { id: num-tasks, value: 148 }
   - id: team
-    type: team
-    demo: true
+    type: features
     band: true
     items:
-      - { id: team-ceo, name: Lena Hartmann, photo: portrait-lena-hartmann }
-      - { id: team-cto, name: Emre Yıldız, photo: portrait-emre-yildiz }
-      - { id: team-product, name: Oliver Pemberton, photo: portrait-oliver-pemberton }
-      - { id: team-design, name: Selin Aydın, photo: portrait-selin-aydin }
-      - { id: team-success, name: Jonas Weidner, photo: portrait-jonas-weidner }
-      - { id: team-security, name: Charlotte Byrne, photo: portrait-charlotte-byrne }
-  - id: offices
-    type: offices
-    demo: true
+      - { id: team-owner, icon: compass }
+      - { id: team-devops, icon: server }
+      - { id: team-platform, icon: code }
+      - { id: team-legal, icon: scale }
+      - { id: team-domain, icon: globe }
+  - id: working
+    type: steps
     items:
-      - { id: office-berlin, address: "Musterstraße 1, 10115 Berlin, Deutschland", photo: office-berlin }
-      - { id: office-istanbul, address: "Örnek Caddesi 1, 34000 İstanbul, Türkiye", photo: office-istanbul }
-      - { id: office-london, address: "1 Example Street, London EC1A 1AA, United Kingdom", photo: office-london }
+      - { id: work-task }
+      - { id: work-abuse }
+      - { id: work-test }
+      - { id: work-review }
+      - { id: work-merge }
   - id: milestones
     type: milestones
-    demo: true
     band: true
     items:
-      - { id: ms-start, date: "2026-03-02" }
-      - { id: ms-identity, date: "2026-11-24" }
-      - { id: ms-ai, date: "2026-11-25" }
-      - { id: ms-languages, date: "2026-11-30" }
+      - { id: ms-decisions, date: "2026-11-22" }
+      - { id: ms-identity, date: "2026-11-23" }
+      - { id: ms-brand, date: "2026-11-30" }
+      - { id: ms-white-label, date: "2026-12-22" }
   - { id: investor, type: prose }
   - { id: cta, type: cta, target: careers }
 translations:
   de-DE:
     status: published
-    title: Wir bauen das Fundament, das uns selbst gefehlt hat
-    summary: Ein Team in drei Ländern, ein offenes Fundament für SaaS-Produkte und Code, den alle lesen können. Hier erzählen wir, wie es dazu kam.
+    title: "Über {{product}}: das Produkt und unsere Arbeitsweise"
+    summary: "{{product}} ist ein offenes Fundament für SaaS-Anwendungen. Diese Seite zeigt das Produkt, die Rollen im Projekt und unsere Arbeitsweise."
     texts:
       story:
-        title: Wie alles begann
+        title: "Worum es geht"
         md: |
-          Hinter {{product}} steht ein Team aus Entwicklung, Design und Betrieb. Wir alle haben schon SaaS-Produkte gebaut, und jedes Mal begann die Arbeit im Keller: Mandanten, Anmeldung, Berechtigungen, Abrechnung. Dieselben Mauern, immer wieder neu hochgezogen.
+          {{product}} ist ein gemeinsames Fundament für SaaS-Anwendungen. SaaS ist Software, die Kunden über das Internet nutzen. Jedes Unternehmen erhält eine eigene Site mit eigener Datenbank. {{idp}} prüft, wer eine Person ist. {{product}} prüft Mitgliedschaft und Berechtigungen.
 
-          An einem Montag im März beschlossen wir, dieses Fundament ein einziges Mal zu gießen, offen und geprüft, für uns und für alle, die nach uns kommen. Das erste Haus darauf bauen wir selbst: {{app}}, eine Personalanwendung für Unternehmen in der Türkei und in Europa. Sie beginnt mit Urlaubsanträgen und ihrer Freigabe.
+          Viele SaaS-Produkte beginnen mit denselben Grundlagen: Mandanten, Anmeldung, Berechtigungen und Abrechnung. {{product}} baut diese Grundlagen einmal, offen und mit Tests. Fachanwendungen kommen als Module darauf. Die Entscheidungsnotiz 0008 beschreibt die erste: Urlaubsanträge in einer Personalanwendung für die Türkei.
+
+          Die Arbeit ist in fünf Stufen geplant: PoC, MVP, Post-MVP, Skalierung und Unternehmenseinsatz. Der Plan umfasst 235 Aufgaben. Am 25. Dezember 2026 hatten 148 davon eine zusammengeführte Änderung. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+
+          Mehr dazu unter [Plattformfunktionen](/~page/platform) und [Mandantenfähigkeit](/~features/multi-tenancy).
       approach:
-        title: Wie wir arbeiten
-        text: Vier Grundsätze, die bei uns nicht an der Wand hängen, sondern jeden Tag gelten.
+        title: "Wie wir arbeiten"
+        text: "Sechs Regeln aus den Projektdokumenten. Jede lässt sich im Repository nachprüfen."
       approach-open:
-        title: "Offen"
-        text: "Der Code steht unter der MIT-Lizenz. Auch unsere Anforderungen und Entscheidungen liegen öffentlich aus, für alle zum Nachlesen."
+        title: "Offener Code"
+        text: "Der Quellcode ist öffentlich. Der Kern steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Kontrollpanel steht unter AGPL-3.0."
       approach-tests:
         title: "Erst der Test"
-        text: "Jede neue Funktion beginnt mit einem Test, der zunächst scheitert. Erst wenn feststeht, woran wir Erfolg messen, schreiben wir den Code."
+        text: "Jeder Sicherheitsbefund wird zuerst zu einem Test. Danach entfernt das Team den Schutz einmal. Der Test muss dann fehlschlagen."
+      approach-review:
+        title: "Prüfung mit dem Blick eines Angreifers"
+        text: "Ein KI-Modell schreibt Code nach festen Regeln. Ein anderes KI-Modell prüft jede Änderung mit dem Blick eines Angreifers."
+      approach-decisions:
+        title: "Entscheidungen schriftlich"
+        text: "Jede Architekturentscheidung erhält eine nummerierte Notiz mit Begründung. Am 25. Dezember 2026 waren es 31 Notizen."
       approach-languages:
-        title: "Drei Sprachen"
-        text: "Deutsch, Englisch und Türkisch sind von Anfang an gleichberechtigt. Keine Sprache muss sich hinten anstellen."
+        title: "Zwei Produktsprachen"
+        text: "Die Oberfläche des Produkts spricht Englisch und Türkisch. Diese Website gibt es zusätzlich auf Deutsch."
       approach-approval:
         title: "Menschen entscheiden"
-        text: "Die KI darf vorschlagen, so viel sie will. Freigeben darf nur ein Mensch."
+        text: "Die KI darf Änderungen nur vorschlagen. Jede Änderung gibt ein Mensch frei."
       numbers:
-        title: Das Team in Zahlen
-      num-people:
-        title: "Menschen im Team"
-      num-offices:
-        title: "Standorte"
-      num-languages:
-        title: "Arbeitssprachen"
-      num-repos:
-        title: "öffentliche Repositories"
+        title: "Die Codebasis in Zahlen"
+        text: "Gezählt im Produkt-Repository am 25. Dezember 2026."
+      num-decisions:
+        title: "Architektur-Entscheidungsnotizen"
+      num-operations:
+        title: "API-Operationen in OpenAPI-Verträgen"
+      num-test-files:
+        title: "Python-Testdateien"
+      num-tasks:
+        title: "von 235 Planaufgaben mit zusammengeführter Änderung"
       team:
-        title: Leitung
-        text: Sechs Menschen, die für {{product}} geradestehen.
-      team-ceo:
-        title: "Geschäftsführerin"
-        text: "Verantwortet Strategie und Partnerschaften. Hat zuvor zehn Jahre lang B2B-Software aufgebaut und weiß, wo Fundamente nachgeben."
-      team-cto:
-        title: "Technischer Leiter"
-        text: "Verantwortet Architektur und Plattform. Kennt ERP-Plattformen seit vielen Jahren bis in die unterste Schicht."
-      team-product:
-        title: "Leiter Produkt"
-        text: "Hört Kundinnen und Kunden genau zu und übersetzt ihre Wünsche in Anforderungen und eine klare Reihenfolge."
-      team-design:
-        title: "Leiterin Design"
-        text: "Verantwortet Oberfläche, Barrierefreiheit und das Designsystem. Misst jeden Entwurf daran, ob ihn alle bedienen können."
-      team-success:
-        title: "Leiter Kundenerfolg"
-        text: "Begleitet Kunden von der ersten Einführung bis in einen gelassenen Alltag."
-      team-security:
-        title: "Leiterin Informationssicherheit"
-        text: "Verantwortet Sicherheitsprozesse, Prüfungen und Notfallpläne. Denkt an den Ernstfall, damit andere ruhig schlafen."
-      offices:
-        title: Standorte
-        text: Wir arbeiten verteilt und finden doch zusammen, an drei Orten mit jeweils eigenem Charakter.
-      office-berlin:
-        title: "Berlin"
-        text: "Unser Hauptsitz. Hier arbeiten Vertrieb, Produkt und Kundenerfolg Tür an Tür."
-      office-istanbul:
-        title: "Istanbul"
-        text: "Entwicklung und Betrieb, nah an unseren Kunden in der Türkei."
-      office-london:
-        title: "London"
-        text: "Unser Tor zu Partnern und Kunden in Großbritannien und Irland."
+        title: "Rollen und Zuständigkeiten"
+        text: "Wir nennen hier Rollen, keine Namen. Die Aufgaben jeder Rolle stehen in den Projektdokumenten."
+      team-owner:
+        title: "Produktverantwortlicher"
+        text: "Legt Ziele und Plan fest. Gibt jede Veröffentlichung schriftlich frei. Kann jede Entscheidung des Teams ändern."
+      team-devops:
+        title: "DevOps-Verantwortlicher"
+        text: "Installiert die Umgebungen. Verwaltet Geheimnisse, Sicherungen und DNS-Prüfungen. Spielt neue Versionen ein und nimmt sie bei Bedarf zurück."
+      team-platform:
+        title: "Entwicklungsteam"
+        text: "Schreibt den Code in kleinen Änderungen, jede mit Tests. Bewertet, ob eine neue Sicherheitslücke das Produkt betrifft."
+      team-legal:
+        title: "Rechtsverantwortliche Person"
+        text: "Bevor echte personenbezogene Daten verarbeitet werden, muss auch diese Rolle zustimmen."
+      team-domain:
+        title: "Domainverwaltung"
+        text: "Setzt die DNS-Einträge um, die der DevOps-Verantwortliche vorbereitet hat."
+      working:
+        title: "Wie eine Änderung in den Hauptzweig kommt"
+        text: "Der Hauptzweig ist der freigegebene gemeinsame Stand des Codes. Jede Änderung durchläuft diese Schritte."
+      work-task:
+        title: "Eine Aufgabe"
+        text: "Jede Änderung beginnt mit genau einer Planaufgabe. Die Aufgabe nennt zwei Abnahmekriterien."
+      work-abuse:
+        title: "Missbrauch zuerst"
+        text: "Vor der Arbeit schreibt das Team auf, wie jemand die Funktion missbrauchen könnte. Es beantwortet drei Fragen: Wer darf das? Wem gehören die Daten? Was sieht jemand ohne Anmeldung?"
+      work-test:
+        title: "Zuerst ein scheiternder Test"
+        text: "Ein Test zeigt das fehlende Verhalten und scheitert. Danach entsteht der Code, und der Test besteht."
+      work-review:
+        title: "Prüfung und Gates"
+        text: "Eine zweite Instanz prüft die Änderung. Bei jedem Pull Request laufen 13 automatische Prüfungen."
+      work-merge:
+        title: "Zusammenführen"
+        text: "Die Änderung kommt mit ihren Testergebnissen in den Hauptzweig."
       milestones:
-        title: Wegmarken
-      ms-start:
-        title: "Der erste Spatenstich"
-        text: "Das Team beginnt, das gemeinsame Fundament zu legen."
+        title: "Wegmarken aus den Entscheidungsnotizen"
+      ms-decisions:
+        title: "Die ersten Entscheidungsnotizen"
+        text: "Das Team schreibt die ersten Architekturentscheidungen auf, etwa zum Identitätsabgleich und zur KI-Schicht. Am selben Tag entsteht die Liste der Sicherheitsanforderungen."
       ms-identity:
-        title: "Identitätsabgleich fertig"
-        text: "Ereignisse aus der Identitätsverwaltung werden mit der Mandantenverwaltung und den Anwendungen abgeglichen. Code und Tests sind fertig."
-      ms-ai:
-        title: "Anbindung der KI-Anbieter fertig"
-        text: "Ein KI-Anbieter lässt sich über ein Formular anbinden. Sein Schlüssel wird verschlüsselt gespeichert."
-      ms-languages:
-        title: "Drei Sprachen für die Websites"
-        text: "Die Websites sprechen zuerst Deutsch, danach Englisch und Türkisch."
+        title: "Start des Identitätsprodukts"
+        text: "Der Produktverantwortliche startet die Entwicklung des Identitätsprodukts. Heute heißt es {{idp}}."
+      ms-brand:
+        title: "Unabhängig von der Marke"
+        text: "Entscheidungsnotiz 0024: Der Produktcode enthält keine Markennamen. Sichtbare Markenwerte kommen aus einer einzigen Einstellungsdatei."
+      ms-white-label:
+        title: "Antworten verraten keine Infrastruktur"
+        text: "Entscheidungsnotiz 0030: Antwortköpfe, Cookies und Fehlerseiten verraten nicht, welche Software darunter läuft."
       investor:
-        title: "AtonotA, unsere Investorin"
+        title: "AtonotA, die Holding hinter den Produkten"
         md: |
-          Hinter {{product}} steht AtonotA, eine Holding, die sich an wenigen Softwareunternehmen beteiligt und sie über Jahre begleitet. AtonotA hat auch in {{idp}} investiert, den Identitätsdienst, über den sich Menschen bei {{product}} anmelden. So wachsen zwei Produkte unter einem Dach, jedes mit eigenem Team und eigenem Fahrplan.
+          AtonotA ist die Holding hinter {{product}} und dem Identitätsprodukt {{idp}}. Zahlen, Anteile oder Prognosen veröffentlichen wir hier nicht, denn wir können sie auf dieser Website nicht belegen.
 
-          [Die Geschichte der Beteiligung lesen](/~page/investors)
+          [Über den Projektträger: AtonotA](/~resources/news-atonota-investment)
+
+          [Investor Relations](/~page/investors)
 
           [AtonotA besuchen](https://atonota.com)
       cta:
-        title: Bauen Sie mit
-        md: Am Fundament wird noch gebaut, und es gibt Platz für weitere Hände. Wenn Sie Open Source lieben, sehen Sie sich unsere offenen Stellen an.
-        button: Offene Stellen ansehen
+        title: "Bauen Sie mit"
+        md: "Die Arbeit am Fundament geht weiter. Wenn Sie an offenem Code arbeiten möchten, sehen Sie sich unsere offenen Stellen an."
+        button: "Offene Stellen ansehen"
   en-GB:
     status: published
-    title: We are building the foundation we always wished we had
-    summary: A team in three countries, an open foundation for SaaS products and code that anyone can read. This is how it came about.
+    title: "About {{product}}: the product and how we work"
+    summary: "{{product}} is an open foundation for SaaS applications. This page sets out the product, the roles in the project and the way we work."
     texts:
       story:
-        title: How it all began
+        title: "What it is about"
         md: |
-          Behind {{product}} is a team of engineers, designers and operators. Each of us had built SaaS products before, and every time the work began in the basement: tenants, sign-in, permissions, billing. The same walls, raised again and again.
+          {{product}} is a shared foundation for SaaS applications. SaaS is software that customers use over the internet. Every company gets its own site with its own database. {{idp}} checks who a person is. {{product}} checks membership and permissions.
 
-          One Monday in March we decided to pour that foundation once and for all, in the open and with tests, for ourselves and for everyone who comes after us. We are building the first house on it with our own hands: {{app}}, an HR application for companies in Turkey and Europe. It starts with leave requests and their approval.
+          Many SaaS products start with the same groundwork: tenants, sign-in, permissions and billing. {{product}} builds this groundwork once, in the open and with tests. Business applications sit on top as modules. Decision record 0008 describes the first one: leave requests in an HR application for Turkey.
+
+          The work is planned in five stages: PoC, MVP, post-MVP, Scale and Enterprise. The plan has 235 tasks. On 25 December 2026, 148 of them had a merged change. The code is merged and tested. The environments are not installed yet. Our DevOps lead does the installation.
+
+          Read more under [platform features](/~page/platform) and [multi-tenancy](/~features/multi-tenancy).
       approach:
-        title: How we work
-        text: Four principles that do not hang on a wall but hold every day.
+        title: "How we work"
+        text: "Six rules from the project documents. You can check each of them in the repository."
       approach-open:
-        title: "Open"
-        text: "The code is released under the MIT licence. Our requirements and decisions are public too, for anyone to read."
+        title: "Open code"
+        text: "The source code is public. The core is under the MIT licence. One extension for the hosting control panel is under AGPL-3.0."
       approach-tests:
         title: "Test first"
-        text: "Every new feature starts with a test that fails. Only once we know how success will be measured do we write the code."
+        text: "Every security finding becomes a test first. The team then removes the protection once. The test must fail."
+      approach-review:
+        title: "Review through an attacker's eyes"
+        text: "One AI model writes code under fixed rules. A different AI model reviews every change from an attacker's point of view."
+      approach-decisions:
+        title: "Decisions in writing"
+        text: "Every architecture decision gets a numbered record with its reasons. On 25 December 2026 there were 31 records."
       approach-languages:
-        title: "Three languages"
-        text: "German, English and Turkish have stood on an equal footing from the start. No language has to wait its turn."
+        title: "Two product languages"
+        text: "The product interface speaks English and Turkish. This website is also available in German."
       approach-approval:
         title: "People decide"
-        text: "The AI may suggest as much as it likes. Only a person may approve."
+        text: "The AI may only propose changes. A person approves every change."
       numbers:
-        title: The team in numbers
-      num-people:
-        title: "people in the team"
-      num-offices:
-        title: "offices"
-      num-languages:
-        title: "working languages"
-      num-repos:
-        title: "public repositories"
+        title: "The code base in numbers"
+        text: "Counted in the product repository on 25 December 2026."
+      num-decisions:
+        title: "architecture decision records"
+      num-operations:
+        title: "API operations in OpenAPI contracts"
+      num-test-files:
+        title: "Python test files"
+      num-tasks:
+        title: "of 235 plan tasks with a merged change"
       team:
-        title: Leadership
-        text: Six people who answer for {{product}}.
-      team-ceo:
-        title: "Chief Executive Officer"
-        text: "Leads strategy and partnerships. Spent ten years building B2B software and knows where foundations give way."
-      team-cto:
-        title: "Chief Technology Officer"
-        text: "Leads architecture and the platform. Has known ERP platforms for many years, down to the lowest layer."
-      team-product:
-        title: "Head of Product"
-        text: "Listens closely to customers and turns their wishes into requirements and clear priorities."
-      team-design:
-        title: "Head of Design"
-        text: "Leads the interface, accessibility and the design system. Judges every draft by whether everyone can use it."
-      team-success:
-        title: "Head of Customer Success"
-        text: "Supports customers from the first roll-out to a calm working day."
-      team-security:
-        title: "Head of Information Security"
-        text: "Leads security processes, audits and incident plans. Thinks about the worst case so that others can sleep soundly."
-      offices:
-        title: Offices
-        text: We work remotely and still come together in three places, each with a character of its own.
-      office-berlin:
-        title: "Berlin"
-        text: "Our head office. Sales, product and customer success work side by side here."
-      office-istanbul:
-        title: "Istanbul"
-        text: "Engineering and operations, close to our customers in Turkey."
-      office-london:
-        title: "London"
-        text: "Our door to partners and customers in the UK and Ireland."
+        title: "Roles and responsibilities"
+        text: "We name roles here, not people. The duties of each role are written in the project documents."
+      team-owner:
+        title: "Product owner"
+        text: "Sets the goals and the plan. Approves every release in writing. Can change any decision the team has made."
+      team-devops:
+        title: "DevOps lead"
+        text: "Installs the environments. Looks after secrets, backups and DNS checks. Deploys new versions and rolls them back when needed."
+      team-platform:
+        title: "Development team"
+        text: "Writes the code in small changes, each with tests. Assesses whether a new vulnerability affects the product."
+      team-legal:
+        title: "Legal officer"
+        text: "Before real personal data is processed, this role must approve as well."
+      team-domain:
+        title: "Domain administrator"
+        text: "Applies the DNS records that the DevOps lead has prepared."
+      working:
+        title: "How a change reaches the main branch"
+        text: "The main branch is the approved, shared version of the code. Every change goes through these steps."
+      work-task:
+        title: "One task"
+        text: "Every change starts from exactly one plan task. The task names two acceptance criteria."
+      work-abuse:
+        title: "Misuse first"
+        text: "Before the work starts, the team writes down how someone could misuse the feature. It answers three questions: who may do this, whose data is it, and what does an anonymous visitor see?"
+      work-test:
+        title: "A failing test first"
+        text: "A test shows the missing behaviour and fails. Then the code is written, and the test passes."
+      work-review:
+        title: "Review and gates"
+        text: "A second reviewer checks the change. Thirteen automatic checks run on every pull request."
+      work-merge:
+        title: "Merge"
+        text: "The change enters the main branch together with its test results."
       milestones:
-        title: Milestones
-      ms-start:
-        title: "Breaking ground"
-        text: "The team begins to lay the shared foundation."
+        title: "Milestones from the decision records"
+      ms-decisions:
+        title: "The first decision records"
+        text: "The team writes down the first architecture decisions, for example on identity sync and the AI layer. The list of security requirements is written the same day."
       ms-identity:
-        title: "Identity sync complete"
-        text: "Identity management events are synchronised with tenant management and the applications. Code and tests are done."
-      ms-ai:
-        title: "AI provider connection complete"
-        text: "An AI provider can be connected through a form. Its key is stored encrypted."
-      ms-languages:
-        title: "Three languages for the websites"
-        text: "The websites speak German first, then English and Turkish."
+        title: "The identity product starts"
+        text: "The product owner starts the development of the identity product. Today it is called {{idp}}."
+      ms-brand:
+        title: "Independent of the brand"
+        text: "Decision record 0024: the product code holds no brand names. Visible brand values come from a single settings file."
+      ms-white-label:
+        title: "Responses reveal no infrastructure"
+        text: "Decision record 0030: response headers, cookies and error pages do not reveal which software runs underneath."
       investor:
-        title: "AtonotA, our investor"
+        title: "AtonotA, the holding company behind the products"
         md: |
-          {{product}} is backed by AtonotA, a holding company that takes stakes in a handful of software businesses and stays with them for years. AtonotA has also invested in {{idp}}, the identity service through which people sign in to {{product}}. So two products grow under one roof, each with its own team and its own roadmap.
+          AtonotA is the holding company behind {{product}} and the identity product {{idp}}. We publish no figures, shares or forecasts about it here, because we cannot prove them on this website.
 
-          [Read the story of the investment](/~page/investors)
+          [About the project owner: AtonotA](/~resources/news-atonota-investment)
+
+          [Investor relations](/~page/investors)
 
           [Visit AtonotA](https://atonota.com)
       cta:
-        title: Build with us
-        md: Work on the foundation is still under way, and there is room for more hands. If you love open-source software, take a look at our open positions.
-        button: View open positions
+        title: "Build with us"
+        md: "Work on the foundation continues. If you would like to work on open code, take a look at our open positions."
+        button: "View open positions"
   tr-TR:
     status: published
-    title: Hep aradığımız temeli şimdi kendimiz kuruyoruz
-    summary: Üç ülkeye yayılmış bir ekip, SaaS ürünleri için açık bir temel ve herkesin okuyabileceği bir kod. Bu sayfada işin nasıl başladığını anlatıyoruz.
+    title: "{{product}} hakkında: ürün ve çalışma biçimimiz"
+    summary: "{{product}}, SaaS uygulamaları için açık bir temeldir. Bu sayfa ürünü, projedeki rolleri ve çalışma biçimimizi anlatır."
     texts:
       story:
-        title: Her şey nasıl başladı?
+        title: "Ürün ne işe yarar?"
         md: |
-          {{product}} ürününün ardında yazılım, tasarım ve işletim alanlarından gelen bir ekip var. Hepimiz daha önce SaaS ürünleri geliştirdik ve her seferinde iş bodrum katta başladı: kiracılar, giriş, yetkiler, faturalama. Aynı duvarları defalarca, sıfırdan yeniden ördük.
+          {{product}}, SaaS uygulamaları için ortak bir temeldir. SaaS, müşterinin internetten kullandığı yazılımdır. Her şirketin kendi sitesi ve kendi veritabanı vardır. {{idp}}, kişinin kim olduğunu denetler. {{product}} üyeliği ve izinleri denetler.
 
-          Bir mart pazartesisinde bu temeli bir kez ve kalıcı olarak dökmeye karar verdik. Açık olacaktı, sınanmış olacaktı ve hem bizim hem de bizden sonra gelecek herkesin işine yarayacaktı. Üzerindeki ilk evi kendimiz kuruyoruz. {{app}}, Türkiye ve Avrupa'daki şirketler için bir insan kaynakları uygulaması. İlk adımını izin talepleri ve onaylarıyla atıyor.
+          Pek çok SaaS ürünü aynı temel işlerle başlar. Bu işler şirketler, giriş, izinler ve ödemedir. {{product}} bu temeli bir kez kurar. Kod herkese açıktır ve testlerle denetlenir. İş uygulamaları bu temelin üstüne modül olarak eklenir. Modül, temele takılan ayrı bir parçadır. 0008 numaralı karar kaydı ilk iş uygulamasını anlatır. Bu uygulama Türkiye için bir insan kaynakları uygulamasıdır. Uygulamanın ilk işi izin talepleridir.
+
+          İş beş aşamaya bölündü. Aşamaların adları şunlardır:
+
+          1. İlk deneme
+          2. İlk kullanılabilir sürüm
+          3. İlk sürümden sonra
+          4. Artan kullanım
+          5. Kurumsal kullanım
+
+          Planda 235 görev var. 25 Aralık 2026 Cuma günü 148 görevin kodu ana dala eklenmişti. Ana dal, kodun onaylanmış ortak sürümüdür. Kod testlerden geçiyor. Ortamlar henüz kurulmadı. DevOps sorumlusu sunucuları kuran ve işleten kişidir. Kurulumu DevOps sorumlumuz yapacak.
+
+          Ayrıntıları [platform özellikleri](/~page/platform) ve [çok kiracılı yapı](/~features/multi-tenancy) sayfalarında okuyabilirsiniz.
       approach:
-        title: Nasıl çalışıyoruz?
-        text: Duvarda asılı duran değil, her gün yaşattığımız dört ilke.
+        title: "Nasıl çalışıyoruz?"
+        text: "Proje belgelerinden altı kural seçtik. Her kuralı kod deposunda denetleyebilirsiniz."
       approach-open:
-        title: "Açık"
-        text: "Kod MIT lisansıyla yayımlanır. Gereksinimlerimiz ve kararlarımız da ortada, isteyen herkes okuyabilir."
+        title: "Açık kod"
+        text: "Kaynak kod herkese açıktır. Lisans, kodun kullanım koşullarını belirler. Çekirdeğin lisansı MIT'dir. Sunucu yönetim panelinin bir eklentisi AGPL-3.0 lisansını kullanır."
       approach-tests:
         title: "Önce test"
-        text: "Her yeni yetenek, ilk çalıştırıldığında başarısız olan bir testle başlar. Başarıyı neyle ölçeceğimiz netleşmeden tek satır kod yazmayız."
+        text: "Bulunan her güvenlik açığı önce bir teste dönüşür. Sonra ekip korumayı bir kez kaldırır. Test bu durumda başarısız olmalıdır."
+      approach-review:
+        title: "Saldırgan gözüyle inceleme"
+        text: "Bir yapay zekâ modeli kodu kurallara göre yazar. Başka bir yapay zekâ modeli her değişikliği saldırgan gözüyle inceler."
+      approach-decisions:
+        title: "Yazılı kararlar"
+        text: "Mimari, yazılımın parçalarının nasıl kurulduğudur. Her mimari karar numaralı bir kayda yazılır. Kayıt kararın nedenini de anlatır. 25 Aralık 2026 Cuma günü 31 karar kaydı vardı."
       approach-languages:
-        title: "Üç dil"
-        text: "Almanca, İngilizce ve Türkçe ilk günden beri eşit haklara sahip. Hiçbir dil kapıda sırasını beklemez."
+        title: "İki ürün dili"
+        text: "Ürünün arayüzü İngilizce ve Türkçedir. Bu site Almanca da yayımlanır."
       approach-approval:
         title: "Kararı insan verir"
-        text: "AI dilediği kadar öneride bulunabilir. Onay vermek ise yalnızca bir insanın işidir."
+        text: "Yapay zekâ yalnız değişiklik önerir. Her değişikliği bir insan onaylar."
       numbers:
-        title: Rakamlarla ekip
-      num-people:
-        title: "kişilik ekip"
-      num-offices:
-        title: "ofis"
-      num-languages:
-        title: "çalışma dili"
-      num-repos:
-        title: "herkese açık depo"
+        title: "Rakamlarla kod tabanı"
+        text: "API, programların birbiriyle konuştuğu kapıdır. Rakamları 25 Aralık 2026 Cuma günü ürünün kod deposunda saydık."
+      num-decisions:
+        title: "mimari karar kaydı"
+      num-operations:
+        title: "API işlemi"
+      num-test-files:
+        title: "Python test dosyası"
+      num-tasks:
+        title: "görevin kodu hazır (toplam 235 görev)"
       team:
-        title: Yönetim
-        text: "{{product}} için sorumluluğu omuzlayan altı kişi."
-      team-ceo:
-        title: "Genel Müdür"
-        text: "Stratejiyi ve iş ortaklıklarını yönetir. Daha önce on yıl boyunca B2B yazılımlar geliştirdi ve temellerin nereden çatladığını iyi bilir."
-      team-cto:
-        title: "Teknoloji Direktörü"
-        text: "Mimariyi ve platformu yönetir. ERP platformlarını uzun yıllardır, en alt katmanına kadar tanır."
-      team-product:
-        title: "Ürün Direktörü"
-        text: "Müşterileri dikkatle dinler, isteklerini gereksinimlere ve net bir iş sırasına dönüştürür."
-      team-design:
-        title: "Tasarım Direktörü"
-        text: "Arayüzü, erişilebilirliği ve tasarım sistemini yönetir. Her taslağı, herkesin onu kullanıp kullanamayacağına bakarak tartar."
-      team-success:
-        title: "Müşteri Başarısı Direktörü"
-        text: "Müşterilere ilk kurulumdan sakin ve düzenli bir iş gününe varana dek eşlik eder."
-      team-security:
-        title: "Bilgi Güvenliği Direktörü"
-        text: "Güvenlik süreçlerini, denetimleri ve acil durum planlarını yönetir. Başkaları rahat uyusun diye en kötü senaryoyu o düşünür."
-      offices:
-        title: Ofisler
-        text: Dağınık çalışıyoruz, ama yollarımız her birinin kendine özgü bir havası olan üç şehirde kesişiyor.
-      office-berlin:
-        title: "Berlin"
-        text: "Merkez ofisimiz. Satış, ürün ve müşteri başarısı ekipleri burada kapı komşusu."
-      office-istanbul:
-        title: "İstanbul"
-        text: "Yazılım ve işletim ekiplerimizin evi. Türkiye'deki müşterilerimizin hemen yanı başında."
-      office-london:
-        title: "Londra"
-        text: "Birleşik Krallık ve İrlanda'daki ortaklarımıza ve müşterilerimize açılan kapımız."
+        title: "Roller ve görevler"
+        text: "Burada kişi adı vermiyoruz. Yalnız rolleri yazıyoruz. Her rolün görevi proje belgelerinde yazılıdır."
+      team-owner:
+        title: "Ürün sahibi"
+        text: "Ürün sahibi hedefleri ve planı belirler. Her yayına yazılı onay verir. Ekibin verdiği her kararı değiştirebilir."
+      team-devops:
+        title: "DevOps sorumlusu"
+        text: "DevOps sorumlusu ortamları kurar. Gizli anahtarları, yedekleri ve DNS denetimlerini yönetir. Yeni sürümü yayına alır. Gerekirse sürümü geri alır."
+      team-platform:
+        title: "Geliştirme ekibi"
+        text: "Geliştirme ekibi kodu küçük değişikliklerle yazar. Her değişiklik testlerle gelir. Ekip yeni bir güvenlik açığının ürünü etkileyip etkilemediğini de inceler."
+      team-legal:
+        title: "Hukuk sorumlusu"
+        text: "Hukuk sorumlusu, gerçek kişi verisinin kullanımına önce onay verir."
+      team-domain:
+        title: "Alan adı sorumlusu"
+        text: "DNS, alan adını sunucuya bağlayan sistemdir. DevOps sorumlusu DNS kayıtlarını hazırlar. Alan adı sorumlusu bu kayıtları uygular."
+      working:
+        title: "Bir değişiklik ana dala nasıl girer?"
+        text: "Her değişiklik aşağıdaki adımlardan geçer."
+      work-task:
+        title: "Tek görev"
+        text: "Her değişiklik tek bir plan göreviyle başlar. Görevde iki kabul ölçütü yazılıdır."
+      work-abuse:
+        title: "Önce kötüye kullanım"
+        text: "Ekip işten önce kötüye kullanım yollarını yazar. Sonra üç soruyu cevaplar. Bu işi kim yapabilir? Veri kimin? Giriş yapmamış biri ne görür?"
+      work-test:
+        title: "Önce başarısız test"
+        text: "Ekip önce eksik davranışı gösteren testi yazar. Bu test ilk çalışmada başarısız olur. Sonra ekip kodu yazar. Test bu kez geçer."
+      work-review:
+        title: "İnceleme ve denetimler"
+        text: "Değişiklik isteği, kodu ana dala ekleme başvurusudur. İkinci bir inceleyici her isteği okur. Her istekte 13 otomatik denetim çalışır."
+      work-merge:
+        title: "Birleştirme"
+        text: "Ekip değişikliği test sonuçlarıyla birlikte ana dala ekler."
       milestones:
-        title: Kilometre taşları
-      ms-start:
-        title: "İlk kazma vuruldu"
-        text: "Ekip, ortak temeli atmaya başladı."
+        title: "Karar kayıtlarından kilometre taşları"
+      ms-decisions:
+        title: "İlk karar kayıtları"
+        text: "Ekip ilk mimari kararları yazdı. Kimlik eşitleme ve yapay zekâ katmanı bu kararlar arasındadır. Güvenlik gereksinimleri listesi de aynı gün yazıldı."
       ms-identity:
-        title: "Kimlik eşitleme tamamlandı"
-        text: "Kimlik yönetimi olayları artık kiracı yönetimi ve uygulamalarla eşitleniyor. Kod ve testler hazır."
-      ms-ai:
-        title: "AI sağlayıcı bağlantısı tamamlandı"
-        text: "Bir AI sağlayıcısı artık bir form üzerinden bağlanabiliyor. Sağlayıcının anahtarı şifrelenerek saklanıyor."
-      ms-languages:
-        title: "Siteler için üç dil"
-        text: "Siteler önce Almanca, ardından İngilizce ve Türkçe konuşuyor."
+        title: "Kimlik ürünü başladı"
+        text: "Ürün sahibi kimlik ürününün geliştirmesini başlattı. Bu ürün bugün {{idp}} adını taşır."
+      ms-brand:
+        title: "Markadan bağımsız kod"
+        text: "0024 numaralı karara göre ürün kodu marka adı taşımaz. Görünen marka bilgileri tek bir ayar dosyasından gelir."
+      ms-white-label:
+        title: "Yanıtlar altyapıyı göstermez"
+        text: "0030 numaralı karara göre sunucu yanıtları alttaki yazılımı göstermez. Bu kural başlıklar, çerezler ve hata sayfaları için geçerlidir."
       investor:
-        title: "Yatırımcımız AtonotA"
+        title: "Ürünlerin arkasındaki holding: AtonotA"
         md: |
-          {{product}} ürününün arkasında AtonotA duruyor. AtonotA, az sayıda yazılım şirketine ortak olan ve onlara yıllarca eşlik eden bir holding. AtonotA, insanların {{product}} ürününe giriş yaptığı kimlik hizmeti {{idp}} ürününe de yatırım yaptı. Böylece iki ürün aynı çatı altında büyüyor. Her birinin kendi ekibi ve kendi yol haritası var.
+          Holding, başka şirketlerin sahibi olan şirkettir. AtonotA, {{product}} ürününün ve {{idp}} kimlik ürününün arkasındaki holdingdir. Bu sitede AtonotA hakkında rakam, pay ya da tahmin yayımlamıyoruz. Bu bilgileri burada kanıtlayamayız.
 
-          [Ortaklığın hikâyesini okuyun](/~page/investors)
+          [Projenin sahibi AtonotA hakkında okuyun](/~resources/news-atonota-investment)
+
+          [Yatırımcı ilişkileri sayfasını açın](/~page/investors)
 
           [AtonotA sitesini ziyaret edin](https://atonota.com)
       cta:
-        title: Temeli bizimle birlikte kurun
-        md: Temel üzerinde çalışma sürüyor ve yeni ellere yer var. Açık kaynağı seviyorsanız açık pozisyonlarımıza bir göz atın.
-        button: Açık pozisyonları gör
+        title: "Temeli bizimle birlikte kurun"
+        md: "Temel üzerindeki çalışma sürüyor. Açık kod üzerinde çalışmak isterseniz açık pozisyonlarımıza bakın."
+        button: "Açık pozisyonları gör"

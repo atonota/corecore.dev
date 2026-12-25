@@ -11,7 +11,33 @@ translations:
     status: published
     slug: glossar
     title: "Glossar"
-    summary: "Damit ein Mandant in jeder Sprache derselbe Mandant bleibt: Hier stehen die vereinbarten Begriffe auf Deutsch, Englisch und Türkisch, Seite an Seite."
+    summary: "Die vereinbarten Begriffe von {{product}} auf Deutsch, Englisch und Türkisch, mit einer kurzen Erklärung, was jeder Begriff im Produkt bedeutet."
+    body: |
+      Dieses Glossar hält fest, welche Wörter wir in allen drei Sprachen verwenden. Die Tabelle unten zeigt die Begriffe nebeneinander. Hier steht zuerst, was sie im Produkt bedeuten.
+
+      ## Begriffe kurz erklärt
+
+      - **SaaS:** Software, die als Dienst im Internet angeboten wird.
+      - **SDK:** Werkzeuge zum Bauen eigener Module. Bei {{product}} ist das SDK eine serverseitige Python-Bibliothek.
+      - **Mandant:** eine Firma, die {{product}} nutzt. Jeder Mandant hat eine eigene Site und eine eigene Datenbank.
+      - **Mandanten-Site:** die Site eines Mandanten. Domain, Sitzungen und Daten gehören nur zu dieser Site.
+      - **Arbeitsbereich:** der Bereich, in dem die Mitglieder einer Firma arbeiten. Administratoren können Feldbezeichnungen und den Aufbau anpassen.
+      - **Anmeldung:** läuft über {{idp}} mit dem offenen Standard OIDC.
+      - **Berechtigung:** das Recht auf eine Aktion. Sie wirkt auf drei Ebenen: Rolle, Datensatz und Feld. Der Server entscheidet.
+      - **Freigabe:** die Entscheidung eines Menschen über einen Vorschlag der KI. Bei der höchsten Risikostufe braucht es eine zweite Person.
+      - **Tarif:** ein Paket des Hosting-Panels. Es gibt Testphase, Starter, Growth und Enterprise. Die Testphase dauert 14 Tage.
+      - **Headless Panel:** die Oberfläche, die nur über die API mit dem Backend spricht. Sie entsteht in einem eigenen Repository.
+      - **Metadaten und Datenmodell:** die Beschreibung von Datensätzen und Feldern. Aus ihr entsteht das gemeinsame Schema.
+      - **API-Vertrag:** eine OpenAPI-Datei, die Endpunkte und Daten beschreibt. {{product}} hat 27 davon.
+      - **Pull Request:** eine vorgeschlagene Änderung. Die CI-Pipeline prüft sie, das Team liest sie.
+      - **Sicherheitslücke:** ein Fehler, der Daten oder Zugang gefährdet. Sie melden ihn vertraulich über das Trust Center.
+      - **Personenbezogene Daten:** Angaben zu einer Person. Bevor Daten den Server Richtung KI-Modell verlassen, werden diese Angaben maskiert.
+      - **Entwurf:** ein Text oder eine Übersetzung, die noch nicht veröffentlicht ist.
+      - **Phase:** der Fahrplan nennt seine Phasen Ausbaustufen. Es gibt fünf: PoC, MVP, Nach dem MVP, Skalierung und Unternehmenseinsatz.
+      - **Umgebung:** eine Installation für einen Zweck. Geplant sind alpha, beta, rc und prod. Noch keine ist installiert.
+      - **Verfügbar:** der Code ist zusammengeführt und getestet.
+      - **In Entwicklung:** ein Teil des Codes ist zusammengeführt, ein Teil fehlt noch.
+      - **Geplant:** beschrieben oder vorgesehen, aber noch ohne Code.
     texts:
       terms:
         title: "Begriffe"
@@ -19,7 +45,33 @@ translations:
     status: published
     slug: glossary
     title: "Glossary"
-    summary: "So that a tenant remains the same tenant in every language: here are the agreed terms in German, English and Turkish, side by side."
+    summary: "The agreed terms of {{product}} in German, English and Turkish, with a short explanation of what each term means in the product."
+    body: |
+      This glossary records the words we use in all three languages. The table below shows the terms side by side. First, here is what they mean in the product.
+
+      ## The terms in brief
+
+      - **SaaS:** software offered as a service over the internet.
+      - **SDK:** tools for building your own modules. In {{product}}, the SDK is a server-side Python library.
+      - **Tenant:** a company that uses {{product}}. Each tenant has its own site and its own database.
+      - **Tenant site:** the site of one tenant. Domain, sessions and data belong to this site only.
+      - **Workspace:** the area where the members of a company work. Administrators can adjust field labels and the layout.
+      - **Sign-in:** runs through {{idp}} with the open standard OIDC.
+      - **Permission:** the right to an action. It works on three layers: role, record and field. The server decides.
+      - **Approval:** a person's decision on an AI proposal. At the highest risk level, a second person is needed.
+      - **Plan:** a hosting panel package. There are Trial, Starter, Growth and Enterprise. The trial lasts 14 days.
+      - **Headless panel:** the interface that talks to the back end only through the API. It is built in its own repository.
+      - **Metadata and data model:** the description of records and fields. The shared schema comes from it.
+      - **API contract:** an OpenAPI file that describes endpoints and data. {{product}} has 27 of them.
+      - **Pull request:** a proposed change. The CI pipeline checks it, and the team reviews it.
+      - **Vulnerability:** a flaw that puts data or access at risk. Report it privately through the trust centre.
+      - **Personal data:** information about a person. It is masked before data leaves the server for an AI model.
+      - **Draft:** a text or translation that is not published yet.
+      - **Phase:** the roadmap calls its phases delivery stages. There are five: PoC, MVP, after the MVP, scale and enterprise use.
+      - **Environment:** an installation for one purpose. Alpha, beta, rc and prod are designed. None is installed yet.
+      - **Available:** the code is merged and tested.
+      - **In development:** part of the code is merged, part is still missing.
+      - **Planned:** described or intended, but without code yet.
     texts:
       terms:
         title: "Terms"
@@ -27,7 +79,33 @@ translations:
     status: draft
     slug: sozluk
     title: "Sözlük"
-    summary: "Bir kiracı hangi dilde anılırsa anılsın aynı kiracı kalsın diye, üzerinde uzlaştığımız terimleri Almanca, İngilizce ve Türkçe olarak yan yana veriyoruz."
+    summary: "{{product}} için seçtiğimiz terimler Almanca, İngilizce ve Türkçe olarak burada durur. Her terimin üründeki anlamı kısaca açıklanır."
+    body: |
+      Bu sözlük üç dilde kullandığımız kelimeleri gösterir. Aşağıdaki tablo terimleri yan yana verir. Önce her terimin üründeki anlamını okuyun.
+
+      ## Terimlerin kısa açıklaması
+
+      - **SaaS** internetten hizmet olarak sunulan yazılımdır.
+      - **SDK** kendi modülünüzü yazmak için hazır araçlar takımıdır. {{product}} SDK sunucuda çalışan bir Python kütüphanesidir.
+      - **Kiracı** {{product}} kullanan bir şirkettir. Her kiracının kendi sitesi ve kendi veritabanı vardır.
+      - **Kiracı sitesi** bir kiracıya ait sitedir. Alan adı, oturumlar ve veriler yalnız bu siteye aittir.
+      - **Çalışma alanı** şirket üyelerinin çalıştığı bölümdür. Yönetici alan adlarını ve düzeni değiştirebilir.
+      - **Giriş** {{idp}} üzerinden yapılır. Giriş OIDC adlı açık standardı kullanır.
+      - **Yetki** bir işi yapma hakkıdır. Yetki rol, kayıt ve alan düzeyinde çalışır. Kararı sunucu verir.
+      - **Onay** yapay zekâ önerisi için bir kişinin verdiği karardır. En yüksek risk düzeyinde ikinci bir kişi de onay verir.
+      - **Plan** barındırma panelinin bir paketidir. Deneme, Başlangıç, Büyüme ve Kurumsal planları vardır. Deneme planı 14 gün sürer.
+      - **Headless panel** arka uçla yalnız API üzerinden konuşan ekrandır. Panel ayrı bir depoda geliştiriliyor.
+      - **Meta veri ve veri modeli** kayıtları ve alanları tanımlar. Ortak veri yapısı bu tanımlardan çıkar.
+      - **API sözleşmesi** uçları ve verileri anlatan bir OpenAPI dosyasıdır. {{product}} için 27 sözleşme var.
+      - **PR** önerilen bir değişikliktir. Otomatik denetim hattı değişikliği denetler. Ekip değişikliği inceler.
+      - **Güvenlik açığı** veriyi ya da erişimi tehlikeye atan bir hatadır. Açığı güven merkezi üzerinden gizlice bildirin.
+      - **Kişisel veri** bir kişiye ait bilgidir. Veri yapay zekâ modeline gitmeden önce sunucu bu bilgiyi gizler.
+      - **Taslak** henüz yayımlanmamış bir metin ya da çeviridir.
+      - **Faz** yol haritasında aşama diye anılır. Beş aşama vardır. Aşamaların adı İlk deneme, İlk kullanılabilir sürüm, İlk sürümden sonra, Artan kullanım ve Kurumsal kullanımdır.
+      - **Ortam** belli bir amaç için yapılan kurulumdur. Dört ortam tasarlandı. Ortamların hiçbiri henüz kurulmadı.
+      - **Hazır** etiketi kodun birleştiğini ve testten geçtiğini gösterir.
+      - **Geliştiriliyor** etiketi kodun bir kısmının birleştiğini gösterir. Kodun bir kısmı henüz eksiktir.
+      - **Planlandı** etiketi işin yazılı olduğunu gösterir. Bu iş için henüz kod yoktur.
     texts:
       terms:
         title: "Terimler"

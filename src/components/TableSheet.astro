@@ -1,0 +1,158 @@
+---
+// Tables on phones (owner's rule, 25 December 2026): below the list breakpoint no table scrolls
+// sideways. Each row turns into one list item with a button; a press opens this bottom sheet, which
+// covers 80 % of the screen height and lists every cell of the row under its column name.
+// Without JavaScript the table stays a normal table inside its own scroll box.
+import Icon from './Icon.astro';
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+const labels = { open: ctx.t('sheet.open'), hint: ctx.t('sheet.hint') };
+---
+<dialog class="sheet" aria-labelledby="sheet-title" data-sheet data-nosnippet>
+  <div class="sheet-head">
+    <h2 class="sheet-title" id="sheet-title"></h2>
+    <button type="button" class="btn btn-secondary sheet-close">{ctx.t('sheet.close')}</button>
+  </div>
+  <dl class="sheet-body"></dl>
+</dialog>
+<template data-row-icon><Icon name="arrow" /></template>
+<script is:inline define:vars={{ labels }}>
+  (function () {
+    var sheet = document.querySelector('[data-sheet]');
+    if (!sheet || typeof sheet.showModal !== 'function' || !window.matchMedia) return;
+    var title = sheet.querySelector('.sheet-title');
+    var body = sheet.querySelector('.sheet-body');
+    var icon = document.querySelector('[data-row-icon]');
+    // The list breakpoint: the same value as the narrow layout in global.css (48rem).
+    var narrow = matchMedia('(max-width: 47.99rem)');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)');
+    var opener = null;
+    var wraps = Array.prototype.slice.call(document.querySelectorAll('.table-wrap')).filter(function (w) { return w.querySelector('table'); });
+
+    var text = function (el) { return (el ? el.textContent : '').replace(/\s+/g, ' ').trim(); };
+    var columns = function (table) {
+      return Array.prototype.map.call(table.querySelectorAll('thead tr:first-child > *'), function (c) { return text(c.querySelector('.compare-col') || c); });
+    };
+
+    var enter = function (wrap) {
+      if (wrap.hasAttribute('data-table-list')) return;
+      wrap.setAttribute('data-table-list', '');
+      wrap.removeAttribute('tabindex');
+      var hint = document.createElement('p');
+      hint.className = 'table-hint muted';
+      hint.setAttribute('data-table-hint', '');
+      hint.textContent = labels.hint;
+      wrap.parentNode.insertBefore(hint, wrap);
+      Array.prototype.forEach.call(wrap.querySelectorAll('tbody tr'), function (tr) {
+        var head = tr.cells[0];
+        if (!head) return;
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'row-open';
+        button.setAttribute('aria-haspopup', 'dialog');
+        // A head cell with a link keeps the link; the button sits next to it. Otherwise the whole
+        // head cell becomes the button, so the full row is one large target.
+        if (head.querySelector('a, button, input')) {
+          button.classList.add('row-open-compact');
+          button.textContent = labels.open;
+          button.setAttribute('aria-label', labels.open + ': ' + text(head));
+        } else {
+          var label = document.createElement('span');
+          label.className = 'row-open-label';
+          while (head.firstChild) label.appendChild(head.firstChild);
+          button.appendChild(label);
+        }
+        if (icon) button.appendChild(icon.content.cloneNode(true));
+        head.appendChild(button);
+      });
+    };
+
+    var leave = function (wrap) {
+      if (!wrap.hasAttribute('data-table-list')) return;
+      wrap.removeAttribute('data-table-list');
+      wrap.setAttribute('tabindex', '0');
+      var hint = wrap.previousElementSibling;
+      if (hint && hint.hasAttribute('data-table-hint')) hint.remove();
+      Array.prototype.forEach.call(wrap.querySelectorAll('.row-open'), function (button) {
+        var head = button.parentNode;
+        var label = button.querySelector('.row-open-label');
+        if (label) while (label.firstChild) head.insertBefore(label.firstChild, button);
+        button.remove();
+      });
+    };
+
+    var close = function () {
+      if (!sheet.open || sheet.hasAttribute('data-closing')) return;
+      var done = function () {
+        sheet.removeAttribute('data-closing');
+        sheet.close();
+      };
+      if (calm.matches) return done();
+      sheet.setAttribute('data-closing', '');
+      sheet.addEventListener('animationend', done, { once: true });
+      // A safety net in case the animation never runs (a hidden tab, for example).
+      setTimeout(function () { if (sheet.open) done(); }, 600);
+    };
+
+    var open = function (button) {
+      var tr = button.closest('tr');
+      var table = button.closest('table');
+      var names = columns(table);
+      var head = tr.cells[0];
+      title.textContent = text(head.querySelector('.row-open-label') || head.querySelector('a') || head);
+      body.textContent = '';
+      Array.prototype.forEach.call(tr.cells, function (cell, i) {
+        var dt = document.createElement('dt');
+        dt.textContent = names[i] || '';
+        var dd = document.createElement('dd');
+        var copy = cell.cloneNode(true);
+        Array.prototype.forEach.call(copy.querySelectorAll('.row-open-compact'), function (b) { b.remove(); });
+        Array.prototype.forEach.call(copy.querySelectorAll('.row-open'), function (b) {
+          var label = b.querySelector('.row-open-label');
+          while (label && label.firstChild) b.parentNode.insertBefore(label.firstChild, b);
+          b.remove();
+        });
+        // Icons with a hidden text alternative (the comparison table) show their text here.
+        Array.prototype.forEach.call(copy.querySelectorAll('.sr-only'), function (s) { s.classList.remove('sr-only'); });
+        Array.prototype.forEach.call(copy.querySelectorAll('[id]'), function (s) { s.removeAttribute('id'); });
+        while (copy.firstChild) dd.appendChild(copy.firstChild);
+        // A cell without a column name (the head cell of a comparison row) is already the sheet title.
+        if (!dt.textContent || !text(dd)) return;
+        if (cell.classList.contains('compare-cell')) dd.className = 'sheet-value-icon';
+        body.appendChild(dt);
+        body.appendChild(dd);
+      });
+      opener = button;
+      sheet.showModal();
+      body.scrollTop = 0;
+    };
+
+    var apply = function () {
+      if (!narrow.matches && sheet.open) sheet.close();
+      wraps.forEach(narrow.matches ? enter : leave);
+    };
+
+    document.addEventListener('click', function (e) {
+      var button = e.target.closest && e.target.closest('.row-open');
+      if (button) open(button);
+    });
+    sheet.querySelector('.sheet-close').addEventListener('click', close);
+    // Escape: the same two-way motion as the close button.
+    sheet.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    // A press on the backdrop (outside the sheet's box) closes it.
+    sheet.addEventListener('click', function (e) {
+      if (e.target !== sheet) return;
+      var r = sheet.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) close();
+    });
+    sheet.addEventListener('close', function () {
+      if (opener && opener.isConnected) opener.focus();
+      opener = null;
+    });
+    if (narrow.addEventListener) narrow.addEventListener('change', apply);
+    else narrow.addListener(apply);
+    apply();
+  })();
+</script>

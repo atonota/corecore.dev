@@ -95,9 +95,13 @@ test('every image reference in the content names a registry entry, and every ent
 
 test('portraits next to a name, quote or job title come from Unsplash only', () => {
   const byId = new Map(registry.map((e) => [e.id, e]));
+  // The invented team and testimonial people were removed on 25 December 2026. A real portrait is
+  // either the owner's own photo or an Unsplash photo used with the person's consent.
   const people = imageReferences().filter((r) => r.role === 'person');
-  assert.ok(people.length >= 9, 'team and testimonial portraits are photos');
-  for (const r of people) assert.match(byId.get(r.id)?.page ?? '', /^https:\/\/unsplash\.com\/photos\//, `${r.path} ${r.where}: ${r.id}`);
+  for (const r of people) {
+    const e = byId.get(r.id);
+    assert.ok(e?.licence === 'Own photo' || /^https:\/\/unsplash\.com\/photos\//.test(e?.page ?? ''), `${r.path} ${r.where}: ${r.id}`);
+  }
 });
 
 test('every demo photo is on the demo list (DEMO-ICERIK-LISTESI.md)', () => {

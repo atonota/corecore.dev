@@ -1,0 +1,165 @@
+id: scale
+type: feature
+owner: site-team
+order: 11
+readiness: ready
+related: [multi-tenancy, model-gateway, enterprise]
+product_ids: [sdk, cloud]
+translations:
+  de-DE:
+    status: published
+    slug: skalierung
+    title: Skalierung
+    summary: "Starke Nutzung durch eine Firma darf die anderen nicht bremsen. Grenzen, Warteschlangen, Caches und Upgrades wirken je Firma."
+    body: |
+      Wenn eine Firma {{product}} stark nutzt, dürfen andere Firmen nicht warten müssen. Der Produktplan nennt diese Stufe „Scale“. Deshalb wirken Grenzen, Warteschlangen, Caches und Upgrades je Firma.
+
+      ## Faire Grenzen je Firma
+
+      - Massenaufträge teilen sich die Arbeitsplätze des Servers. Jede Firma hat eine eigene Grenze für gleichzeitig laufende Aufträge. Ein Auftrag über dieser Grenze wartet. Eine andere Firma startet trotzdem in einem freien Platz.
+      - Viele Anfragen werden je Firma begrenzt. Eine Anfrage über der Grenze erhält eine Antwort, die sagt, wann ein neuer Versuch möglich ist. Eine andere Firma wird deswegen nicht abgewiesen.
+      - Jeder Modulaufruf hat ein eigenes Zeitbudget. Eine verspätete Antwort wird verworfen. Andere Module behalten ihre Zeit.
+      - Das System reserviert Speicherplatz, bevor es eine Datei schreibt. Das Kontingent hält auch bei gleichzeitigen Uploads. Eine fehlgeschlagene Übertragung gibt den reservierten Platz frei.
+
+      Das System misst die Antwortzeit jeder Firma getrennt. Eine Verzögerung bei einer Firma erscheint nie in der Messung einer anderen. Ein Lasttest prüft die zweite Firma, während die erste unter Last steht. Die Zeit für die Wiederherstellung nach einem Ausfall wird auf einer getrennten Test-Site gemessen.
+
+      ## Arbeit, die weiterläuft
+
+      - Ein Dateiimport, der mittendrin abbricht, läuft an der gleichen Stelle weiter. Kommt dieselbe Datei erneut, legt das System keine Datensätze doppelt an.
+      - Ein abgebrochener großer Upload sendet nur die fehlenden Teile neu. Ein Teil aus einer anderen Firma wird nicht angefügt.
+      - Scheitert das Schreiben einer Sicherung, bleibt die letzte intakte Kopie erhalten. Ein halbes Archiv bleibt verborgen.
+
+      ## Hintergrundaufträge
+
+      - Ein Hintergrundauftrag trägt die Site der Anfrage, die ihn gestartet hat. Ein Auftrag ohne Site nutzt nie die vorherige Firma.
+      - Ein geplanter Auftrag läuft pro Zeitraum nur auf einem Ausführer. Die Sperre eines gestoppten Ausführers bleibt nicht für immer bestehen.
+      - Ausgehende Ereignisnachrichten an andere Systeme erhalten höchstens drei Versuche. Scheitern alle drei, geht die Nachricht einmal zur Prüfung.
+
+      ## Caches und KI
+
+      - Eine geänderte Einstellung leert nur den Cache der eigenen Firma.
+      - Der Cache für Modellantworten ist nach Firma und Zugriffsstand getrennt. Er ist standardmäßig aus. Nach einem Rollenwechsel liefert er keine alte Antwort.
+      - Drei Fehler in Folge stoppen ein Modell für 60 Sekunden. Die Antwort sagt, wann ein neuer Versuch möglich ist.
+      - Feldvorschläge werden erst angefragt, wenn die Person aufhört zu tippen.
+
+      ## Vorsichtige Änderungen
+
+      - Site-Upgrades laufen in kleinen Gruppen, eine Gruppe nach der anderen. Scheitert die erste Gruppe, ändert sich keine andere Site. Ist eine Site danach nicht gesund, setzt das System ihre Gruppe zurück und hält die nächste Gruppe an.
+      - Eine neue Funktion kann nur für ausgewählte Firmen öffnen. Ist die Einstellung unklar, bleibt das alte Verhalten.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Sechs weitere Aufgaben dieser Stufe sind geplant. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Bremst eine stark genutzte Firma die anderen aus?
+        a: Grenzen, Warteschlangen und Caches wirken je Firma. Ein Lasttest prüft die zweite Firma, während die erste unter Last steht.
+      - q: Was passiert, wenn ein großer Upload abbricht?
+        a: Das System fordert nur die fehlenden Teile neu an. Bereits empfangene Teile bleiben erhalten.
+      - q: Kann ein geplanter Auftrag doppelt laufen?
+        a: Nein. Pro Zeitraum läuft er nur auf einem Ausführer.
+  en-GB:
+    status: published
+    slug: scale
+    title: Scale
+    summary: "Heavy use by one company must not slow down the others. Limits, queues, caches and upgrades work separately for each company."
+    body: |
+      When one company uses {{product}} heavily, other companies must not have to wait. The product plan calls this stage "Scale". That is why limits, queues, caches and upgrades work per company.
+
+      ## Fair limits per company
+
+      - Bulk jobs share the server's worker slots. Each company has its own limit for jobs running at the same time. A job over this limit waits. Another company still starts in a free slot.
+      - Busy requests are limited per company. A request over the limit gets an answer that says when to try again. Another company is not refused because of it.
+      - Every module call has its own time budget. A late answer is dropped. Other modules keep their time.
+      - The system reserves storage space before it writes a file. The quota holds even when uploads run at the same time. A failed transfer releases the reserved space.
+
+      The system measures each company's response time separately. One company's delay never shows up in another company's measurement. A load test checks the second company while the first one is under load. Recovery time after a failure is measured on a separate test site.
+
+      ## Work that resumes
+
+      - A file import that stops half way resumes where it stopped. If the same file arrives again, the system does not create the records twice.
+      - A large upload that breaks off resends only the missing parts. A part from another company is not added.
+      - If writing a backup fails, the last intact copy stays. A partial archive stays hidden.
+
+      ## Background jobs
+
+      - A background job carries the site of the request that queued it. A job without a site never uses the previous company.
+      - A scheduled job runs on one runner per period. The lock of a stopped runner does not stay forever.
+      - Outgoing event messages to other systems get at most three attempts. If all three fail, the message goes to review once.
+
+      ## Caches and AI
+
+      - A changed setting clears only the cache of its own company.
+      - The cache for model answers is kept apart by company and access state. It is off by default. After a role change it never serves an old answer.
+      - Three failures in a row stop a model for 60 seconds. The answer says when to try again.
+      - Field suggestions are requested only when the person stops typing.
+
+      ## Careful changes
+
+      - Site upgrades run in small groups, one group at a time. If the first group fails, no other site changes. If a site is not healthy afterwards, the system restores its group and holds the next group.
+      - A new feature can open for selected companies only. If the setting is unclear, the old behaviour stays.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. Six further tasks of this stage are planned. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Does a busy company slow down the others?
+        a: Limits, queues and caches work per company. A load test checks the second company while the first one is under load.
+      - q: What happens when a large upload breaks off?
+        a: The system asks only for the missing parts again. Parts already received stay.
+      - q: Can a scheduled job run twice?
+        a: No. In each period it runs on one runner only.
+  tr-TR:
+    status: published
+    slug: artan-kullanim
+    title: Artan kullanım
+    summary: "Bir şirketin yoğun kullanımı diğer şirketleri yavaşlatmamalı. Sınırlar, kuyruklar ve önbellekler her şirket için ayrı çalışır."
+    body: |
+      Bir şirket {{product}} ürününü yoğun kullanabilir. Bu durumda diğer şirketler beklememelidir. Ürün planında bu aşamanın adı “Artan kullanım” olur. Bu yüzden sınırlar, kuyruklar ve önbellekler her şirket için ayrı çalışır. Kuyruk, sırasını bekleyen işlerin listesidir. Önbellek, sık kullanılan verinin hazır tutulduğu yerdir.
+
+      ## Her şirkete adil sınır
+
+      - Toplu işler sunucudaki çalışma yerlerini paylaşır. Her şirketin aynı anda çalışan iş sayısı için kendi sınırı vardır. Sınırı aşan iş sırasını bekler. Başka bir şirket boş bir yerde işine başlar.
+      - Sistem yoğun istekleri her şirket için ayrı sınırlar. Sınırı aşan istek bir yanıt alır. Bu yanıt, isteğin ne zaman yeniden denenebileceğini söyler. Birinci şirketin yoğunluğu ikinci şirketi engellemez.
+      - Modül, ürünün bir işi yapan parçasıdır. Her modül çağrısının kendi süre sınırı vardır. Sistem geç gelen yanıtı kullanmaz. Diğer modüllerin süresi azalmaz.
+      - Kota, şirketin kullanabileceği en çok depolama alanıdır. Sistem dosyayı yazmadan önce yerini ayırır. Aynı anda birçok yükleme olsa da kota aşılmaz. Yükleme başarısız olursa sistem ayrılan yeri geri bırakır.
+
+      Sistem her şirketin yanıt süresini ayrı ölçer. Bir şirketin gecikmesi başka bir şirketin ölçümüne karışmaz. Yük testi, sisteme bilerek fazla iş verilen denemedir. Birinci şirket yoğunken bir yük testi ikinci şirketin yanıtını ölçer. Arızadan sonraki toparlanma süresi ayrı bir deneme sitesinde ölçülür.
+
+      ## Kaldığı yerden süren işler
+
+      - Dosya aktarımı yarıda kesilirse sistem işi kaldığı yerden sürdürür. Aynı dosya yeniden gelirse sistem kayıtları ikinci kez eklemez.
+      - Büyük bir yükleme yarıda kesilirse sistem yalnız eksik parçaları yeniden ister. Başka şirketten gelen parça bu yüklemeye eklenmez.
+      - Yedek yazımı başarısız olursa son sağlam yedek korunur. Sistem yarım kalan yedeği kullanıma açmaz.
+
+      ## Arka plan işleri
+
+      Arka plan işi, kişi beklemeden sunucunun sonradan yaptığı iştir. Zamanlanmış iş, belli aralıklarla kendiliğinden başlayan iştir. Çalıştırıcı, bu işleri başlatan program parçasıdır.
+
+      - Her arka plan işi, onu başlatan isteğin sitesini taşır. Sitesi olmayan iş önceki şirketin sitesini kullanmaz.
+      - Zamanlanmış iş her dönemde yalnız bir çalıştırıcıda çalışır. Duran bir çalıştırıcı işi sonsuza kadar kilitlemez.
+      - Sistem başka sistemlere olay iletileri gönderir. Sistem her iletiyi en çok üç kez dener. Üç deneme de başarısız olursa ileti bir kez incelemeye gider.
+
+      ## Önbellek ve yapay zekâ
+
+      Model, yapay zekânın metin üreten parçasıdır.
+
+      - Bir ayar değişirse sistem yalnız o şirketin önbelleğini temizler.
+      - Model yanıtlarının önbelleği şirkete ve yetkiye göre ayrılır. Bu önbellek başlangıçta kapalıdır. Kişinin rolü değişirse sistem eski yanıtı vermez.
+      - Bir model üst üste üç kez hata verirse sistem o modeli 60 saniye durdurur. Yanıt, isteğin ne zaman yeniden denenebileceğini söyler.
+      - Kişi yazmayı bırakınca sistem alan önerisini ister. Sistem her tuşta öneri istemez.
+
+      ## Dikkatli değişiklik
+
+      - Sistem siteleri küçük gruplar halinde yükseltir. Sistem bir seferde yalnız bir grubu yükseltir. İlk grupta sorun çıkarsa başka hiçbir site değişmez. Gruptaki bir site sağlıksız kalırsa sistem grubu eski haline döndürür. Bu durumda sonraki grup bekler.
+      - Yeni bir özellik yalnız seçilen şirketlerde açılabilir. Ayar belirsizse sistem eski davranışı sürdürür.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Bu aşamanın altı işi daha planlandı. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: Yoğun bir şirket diğer şirketleri yavaşlatır mı?
+        a: Sınırlar, kuyruklar ve önbellekler her şirket için ayrı çalışır. Birinci şirket yoğunken bir yük testi ikinci şirketi ölçer.
+      - q: Büyük bir yükleme yarıda kesilirse ne olur?
+        a: Sistem yalnız eksik parçaları yeniden ister. Gelen parçalar korunur.
+      - q: Zamanlanmış bir iş iki kez çalışabilir mi?
+        a: Hayır. Zamanlanmış iş her dönemde yalnız bir çalıştırıcıda çalışır.

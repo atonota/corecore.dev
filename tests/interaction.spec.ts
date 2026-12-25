@@ -123,7 +123,7 @@ test.describe('menu disclosure at 320', () => {
     await expect(page.locator('.nav-toggle')).toBeHidden();
     await expect(page.locator('.theme-toggle')).toBeHidden();
     await expect(page.locator('#site-nav')).toBeVisible();
-    for (const name of ['Products', 'Services', 'Solutions', 'Customer stories', 'Resources', 'News', 'Support', 'About us', 'Careers']) {
+    for (const name of ['Products', 'Platform', 'Services', 'Solutions', 'Use cases', 'Resources', 'News', 'Support', 'About us', 'Careers']) {
       await expect(page.locator('#site-nav').getByRole('link', { name, exact: true }).first()).toBeVisible();
     }
     await context.close();

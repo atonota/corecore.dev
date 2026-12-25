@@ -109,16 +109,22 @@ for (const path of SAMPLE_PAGES) {
   });
 }
 
-test('tables scroll inside their own container at 320', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
+// Owner's rule (25 December 2026): on phones a table never scrolls sideways; its rows become a list
+// (tests/table-sheet.spec.ts covers the bottom sheet). On wide screens the table is a scroll region.
+test('tables at 320 are lists without sideways scrolling; at 1366 they are labelled regions', async ({ page }) => {
   for (const path of ['de/rechtliches/unterauftragsverarbeiter', 'en-gb/resources/licences', 'tr/kaynaklar/lisanslar']) {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await open(page, path);
+    const wide = page.locator('.table-wrap').first();
+    await expect(wide).toHaveAttribute('tabindex', '0');
+    await expect(wide).toHaveAttribute('role', 'region');
+    await page.setViewportSize({ width: 320, height: 568 });
     await open(page, path);
     const wrap = page.locator('.table-wrap').first();
+    await expect(wrap).toHaveAttribute('data-table-list', '');
     const box = await wrap.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth }));
-    expect(box.scroll, `table wider than its box on ${path}`).toBeGreaterThan(box.client);
+    expect(box.scroll, `table wider than its box on ${path}`).toBeLessThanOrEqual(box.client + 1);
     expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
-    await expect(wrap).toHaveAttribute('tabindex', '0');
-    await expect(wrap).toHaveAttribute('role', 'region');
     const breaks = await page.evaluate(() =>
       Array.from(document.querySelectorAll('th, td')).map((c) => {
         const s = getComputedStyle(c);

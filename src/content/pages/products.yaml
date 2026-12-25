@@ -10,16 +10,17 @@ sections:
     columns: [sdk, panel, ai-assistant, cloud]
     highlight: sdk
     rows:
-      - { id: row-tenancy, values: [partial, no, no, { text: cell-planned }] }
-      - { id: row-signin, values: [partial, partial, no, { text: cell-planned }] }
-      - { id: row-permissions, values: [yes, partial, { text: cell-inherits }, { text: cell-planned }] }
-      - { id: row-metadata, values: [no, partial, no, { text: cell-planned }] }
-      - { id: row-ai, values: [yes, partial, yes, { text: cell-planned }] }
-      - { id: row-ailog, values: [partial, no, partial, { text: cell-planned }] }
-      - { id: row-privacy, values: [partial, no, no, { text: cell-planned }] }
-      - { id: row-reports, values: [no, { text: cell-planned }, no, { text: cell-planned }] }
-      - { id: row-mit, values: [yes, yes, yes, no] }
-      - { id: row-managed, values: [no, no, no, { text: cell-planned }] }
+      - { id: row-tenancy, values: [yes, no, no, { text: cell-not-installed }] }
+      - { id: row-signin, values: [yes, partial, { text: cell-session }, { text: cell-not-installed }] }
+      - { id: row-permissions, values: [yes, { text: cell-inherits }, { text: cell-inherits }, { text: cell-not-installed }] }
+      - { id: row-metadata, values: [yes, partial, no, { text: cell-not-installed }] }
+      - { id: row-ai, values: [yes, partial, yes, { text: cell-not-installed }] }
+      - { id: row-ailog, values: [yes, no, yes, { text: cell-not-installed }] }
+      - { id: row-gateway, values: [yes, no, yes, { text: cell-not-installed }] }
+      - { id: row-privacy, values: [yes, no, partial, { text: cell-not-installed }] }
+      - { id: row-reports, values: [yes, partial, no, { text: cell-not-installed }] }
+      - { id: row-mit, values: [{ text: cell-licence-core }, { text: cell-mit }, { text: cell-mit }, no] }
+      - { id: row-managed, values: [no, no, no, { text: cell-not-installed }] }
   - id: path
     type: steps
     items:
@@ -41,13 +42,13 @@ translations:
   de-DE:
     status: published
     title: Produkte
-    summary: "Vier Bausteine, ein Gedanke: das SDK, das Headless Panel, der KI-Assistent und der Betrieb in der Cloud. Jedes Produkt sagt offen, wo es heute steht."
+    summary: "Vier Bausteine: das SDK, das Headless Panel, der KI-Assistent und die verwaltete Cloud. Jede Produktseite zeigt den echten Stand des Codes."
     texts:
       list:
         title: Alle Produkte
       compare:
         title: Die vier Bausteine im Vergleich
-        text: Wer was mitbringt, auf einen Blick. Die Angaben folgen dem Entwicklungsstand der Anforderungsliste, nicht unseren Wünschen.
+        text: Was jeder Baustein mitbringt, auf einen Blick. Wir haben die Angaben am 25. Dezember 2026 mit dem Code abgeglichen.
         caption: Vergleich der Funktionen von SDK, Headless Panel, KI-Assistent und Cloud
       sdk:
         title: SDK
@@ -57,10 +58,16 @@ translations:
         title: KI-Assistent
       cloud:
         title: Cloud
-      cell-planned:
-        title: Geplant
+      cell-not-installed:
+        title: Geplant, noch nicht installiert
       cell-inherits:
         title: Erbt die Berechtigungen der Person
+      cell-session:
+        title: Nutzt die Sitzung der Person
+      cell-licence-core:
+        title: Kern MIT, eine Erweiterung AGPL-3.0
+      cell-mit:
+        title: MIT
       row-tenancy:
         title: Eigene Site und Datenbank je Mandant
       row-signin:
@@ -68,67 +75,69 @@ translations:
       row-permissions:
         title: Berechtigungen bis auf Datensatz- und Feldebene
       row-metadata:
-        title: Oberfläche aus Metadaten
+        title: Listen und Formulare aus Metadaten des Servers
       row-ai:
         title: KI-Aktionen erst nach Freigabe
       row-ailog:
         title: Protokoll jeder KI-Aktion
+      row-gateway:
+        title: Modell-Gateway mit Schlüssel und Ausgabengrenze je Firma
       row-privacy:
-        title: Aufbewahrung und Löschung nach KVKK und DSGVO
+        title: KVKK-Werkzeuge für Datenkopie, Aufbewahrung und Löschung
       row-reports:
-        title: Berichte, Dashboards und Druckansichten
+        title: Listen, gespeicherte Ansichten und CSV-Export
       row-mit:
-        title: Quellcode unter MIT-Lizenz
+        title: Offener Quellcode
       row-managed:
-        title: Verwalteter Betrieb mit täglichen Sicherungen
+        title: Verwalteter Betrieb durch unser Team
       path:
-        title: Vom ersten Commit bis zum Betrieb
-        text: Der Weg einer Anwendung auf {{product}} hat vier Stationen. Keine davon verlangt, dass Sie das Fundament neu erfinden.
+        title: Vom Datenmodell bis zum Betrieb
+        text: Eine Anwendung auf {{product}} durchläuft vier Schritte.
       path-model:
         title: Modellieren
-        text: Sie beschreiben Ihre Fachwelt als Datenmodelle, mit Feldern, Regeln und Berechtigungen. Daraus entstehen Datenbank und API.
+        text: Sie beschreiben jeden Datensatztyp mit Feldern und Berechtigungen. Ihr Modul nennt seine erlaubten Aktionen ausdrücklich. Der Server baut daraus Listen, Formulare und Prüfungen.
       path-tenant:
         title: Mandanten anlegen
-        text: Die Mandanten- und Instanzverwaltung legt für jeden Kunden eine eigene Instanz mit eigener Datenbank an und verwaltet Tarife und Rechnungen.
+        text: Jede Firma erhält eine eigene Site mit eigener Datenbank. Die Anfrage durchläuft drei Schritte. Eine wiederholte Anfrage legt keine zweite Site an.
       path-signin:
         title: Anmeldung anschließen
-        text: "{{idp}} meldet die Menschen über OIDC an. Ein anderer OIDC-Anbieter kann seinen Platz einnehmen."
+        text: Menschen melden sich über OIDC mit {{idp}} an. Eine Firma kann ihren eigenen Unternehmens-Identitätsanbieter anbinden und vorschreiben.
       path-stages:
         title: Stufe für Stufe ausrollen
-        text: Jede Änderung wandert durch die Umgebungen alpha, beta und rc, bevor sie die Produktion erreicht.
+        text: Jede Änderung geht durch alpha, beta und rc, bevor sie prod erreicht. Jeden Schritt gibt ein Mensch frei. Die Umgebungen sind noch nicht installiert.
       legend:
         title: Was bedeuten die Statusangaben?
-        text: Die Angaben stammen aus unserer internen Anforderungsliste. Dort werden sie gepflegt, hier werden sie nur gezeigt.
+        text: Wir haben jeden Status am 25. Dezember 2026 mit dem Hauptzweig des Produkt-Repositorys abgeglichen. Noch läuft nichts im Live-Betrieb.
       faq:
         title: Fragen zu den Produkten
       faq-start:
         title: Womit fange ich an?
-        text: Mit dem SDK. Es enthält bereits Mandanten, Anmeldung, Berechtigungen und die KI mit Freigabe. Panel, Assistent und Cloud setzen darauf auf.
+        text: Mit dem SDK. Es enthält Mandanten, Anmeldung, Berechtigungen und die KI mit Freigabe. Panel, Assistent und Cloud setzen darauf auf.
       faq-together:
         title: Muss ich alle vier Produkte nutzen?
-        text: Nein. Das Panel spricht nur über die API mit dem Backend und lässt sich durch eine eigene Oberfläche ersetzen. Die Cloud ist ein Angebot, kein Muss.
+        text: Nein. Das Panel spricht nur über die API mit dem Backend. Sie können es durch eine eigene Oberfläche ersetzen. Die Cloud ist ein Angebot, keine Pflicht.
       faq-status:
         title: Was heißt „In Entwicklung“ genau?
         text: Für einen Teil der Arbeit gibt es zusammengeführten und getesteten Code, für einen anderen noch nicht. Jede Fähigkeit auf den Produktseiten trägt ihren eigenen Status.
       faq-cloud:
         title: Wann gibt es die Cloud?
-        text: "{{product}} Cloud ist geplant und folgt, wenn Plattformkern und Abrechnung stehen. Die Reihenfolge ergibt sich aus diesen Abhängigkeiten, nicht aus einem Kalender."
+        text: Ein Termin ist noch nicht veröffentlicht. Der Code für die Bereitstellung ist geschrieben und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
       faq-provider:
         title: Kann ich einen anderen Identitätsanbieter nutzen?
-        text: Ja. {{idp}} ist voreingestellt, doch jeder Anbieter, der OIDC beherrscht, kann an seine Stelle treten.
+        text: Eine Firma kann ihren eigenen Unternehmens-Identitätsanbieter anbinden und für ihre Mitglieder vorschreiben. {{idp}} bleibt die Standard-Anmeldung von {{product}}.
       cta:
         title: Welches Produkt passt zu mir?
-        md: Erzählen Sie uns von Ihrem Vorhaben, und wir helfen Ihnen bei der Auswahl. Schreiben Sie uns über die Kontaktseite.
+        md: Erzählen Sie uns von Ihrem Vorhaben. Wir helfen Ihnen bei der Auswahl. Schreiben Sie uns über die Kontaktseite.
   en-GB:
     status: published
     title: Products
-    summary: "Four building blocks, one idea: the SDK, the headless panel, the AI assistant and running it all in the cloud. Each product states plainly where it stands today."
+    summary: "Four building blocks: the SDK, the headless panel, the AI assistant and the managed cloud. Each product page shows the real state of the code."
     texts:
       list:
         title: All products
       compare:
         title: The four building blocks side by side
-        text: What each one offers, at a glance. The entries follow the state of the requirements list, not our wishes.
+        text: What each building block brings, at a glance. We checked the entries against the code on 25 December 2026.
         caption: Comparison of the capabilities of the SDK, the headless panel, the AI assistant and the cloud
       sdk:
         title: SDK
@@ -138,10 +147,16 @@ translations:
         title: AI assistant
       cloud:
         title: Cloud
-      cell-planned:
-        title: Planned
+      cell-not-installed:
+        title: Planned, not installed yet
       cell-inherits:
         title: Inherits the user's permissions
+      cell-session:
+        title: Uses the person's session
+      cell-licence-core:
+        title: Core MIT, one extension AGPL-3.0
+      cell-mit:
+        title: MIT
       row-tenancy:
         title: Own site and database per tenant
       row-signin:
@@ -149,135 +164,145 @@ translations:
       row-permissions:
         title: Permissions down to record and field level
       row-metadata:
-        title: Interface built from metadata
+        title: Lists and forms from server metadata
       row-ai:
         title: AI actions only after approval
       row-ailog:
         title: A log of every AI action
+      row-gateway:
+        title: Model gateway with key and spend limit per company
       row-privacy:
-        title: Retention and deletion under KVKK and GDPR
+        title: KVKK tools for data copy, retention and deletion
       row-reports:
-        title: Reports, dashboards and print views
+        title: Lists, saved views and CSV export
       row-mit:
-        title: Source code under the MIT licence
+        title: Open source code
       row-managed:
-        title: Managed operation with daily backups
+        title: Managed operation by our team
       path:
-        title: From first commit to production
-        text: An application on {{product}} travels through four stations. None of them asks you to reinvent the foundation.
+        title: From data model to operation
+        text: An application on {{product}} passes four steps.
       path-model:
         title: Model
-        text: You describe your domain as data models, with fields, rules and permissions. The database and the API grow from them.
+        text: You describe each record type with its fields and permissions. Your module lists its allowed actions explicitly. The server builds lists, forms and checks from these definitions.
       path-tenant:
         title: Create tenants
-        text: Tenant and site management gives every customer its own instance with its own database and manages plans and invoices.
+        text: Each company gets its own site with its own database. The request passes three steps. A repeated request does not create a second site.
       path-signin:
         title: Connect sign-in
-        text: "{{idp}} signs people in over OIDC. Another OIDC provider can take its place."
+        text: People sign in over OIDC with {{idp}}. A company can connect its own corporate identity provider and make it mandatory.
       path-stages:
         title: Roll out stage by stage
-        text: Every change travels through the alpha, beta and rc environments before it reaches production.
+        text: Every change goes through alpha, beta and rc before it reaches prod. A person approves each step. The environments are not installed yet.
       legend:
         title: What do the statuses mean?
-        text: The statuses come from our internal requirements list. They are maintained there and simply shown here.
+        text: We checked every status against the main branch of the product repository on 25 December 2026. Nothing is live yet.
       faq:
         title: Questions about the products
       faq-start:
         title: Where do I start?
-        text: With the SDK. It carries tenants, sign-in, permissions and AI with approval. The panel, the assistant and the cloud build on top of it.
+        text: With the SDK. It contains tenants, sign-in, permissions and AI with approval. The panel, the assistant and the cloud build on it.
       faq-together:
         title: Do I have to use all four products?
-        text: No. The panel talks to the back end through the API alone and can be replaced by an interface of your own. The cloud is an option, not an obligation.
+        text: No. The panel talks to the back end only through the API. You can replace it with an interface of your own. The cloud is an option, not an obligation.
       faq-status:
         title: What exactly does “In development” mean?
         text: Some of the work already exists as merged and tested code, and some does not yet. Every capability on the product pages carries its own status.
       faq-cloud:
         title: When will the cloud be available?
-        text: "{{product}} Cloud is planned and follows once the platform core and billing are in place. The order comes from these dependencies, not from a calendar."
+        text: No date is published yet. The deployment code is written and tested. The environments are not installed yet. Our DevOps lead does the installation.
       faq-provider:
         title: Can I use a different identity provider?
-        text: Yes. {{idp}} is the default, but any provider that speaks OIDC can take its place.
+        text: A company can connect its own corporate identity provider and make it mandatory for its members. {{idp}} stays the standard sign-in of {{product}}.
       cta:
         title: Which product suits you?
-        md: Tell us about your plans, and we will help you choose. Write to us through the contact page.
+        md: Tell us about your plans. We will help you choose. Write to us through the contact page.
   tr-TR:
     status: published
     title: Ürünler
-    summary: "Dört yapı taşı, tek bir fikir: SDK, headless panel, AI asistanı ve bulutta işletim. Her ürün bugün nerede durduğunu açık yüreklilikle söyler."
+    summary: "Dört yapı taşı vardır: SDK, headless panel, yapay zekâ asistanı ve yönetilen bulut. Her ürün sayfası kodun gerçek durumunu gösterir."
     texts:
       list:
         title: Bütün ürünler
       compare:
         title: Dört yapı taşı yan yana
-        text: Hangi ürünün neyi getirdiğini tek bakışta görün. Bilgiler isteklerimizi değil, gereksinim listesindeki gerçek durumu yansıtır.
-        caption: SDK, headless panel, AI asistanı ve bulut yeteneklerinin karşılaştırması
+        text: Bu tablo her yapı taşının neler getirdiğini gösterir. Bilgileri 25 Aralık 2026 Cuma günü kodla karşılaştırdık.
+        caption: SDK, headless panel, yapay zekâ asistanı ve bulut yeteneklerinin karşılaştırması
       sdk:
         title: SDK
       panel:
         title: Headless panel
       ai-assistant:
-        title: AI asistanı
+        title: Yapay zekâ asistanı
       cloud:
         title: Bulut
-      cell-planned:
-        title: Planlandı
+      cell-not-installed:
+        title: Planlandı, henüz kurulmadı
       cell-inherits:
         title: Kişinin yetkilerini devralır
+      cell-session:
+        title: Kişinin oturumunu kullanır
+      cell-licence-core:
+        title: Çekirdek MIT, bir eklenti AGPL-3.0
+      cell-mit:
+        title: MIT
       row-tenancy:
-        title: Her kiracıya ayrı site ve veri tabanı
+        title: Her kiracıya ayrı site ve veritabanı
       row-signin:
         title: "{{idp}} ile OIDC üzerinden giriş"
       row-permissions:
         title: Kayıt ve alan düzeyinde yetki
       row-metadata:
-        title: Meta veriden kurulan arayüz
+        title: Sunucunun tanımlarından liste ve form
       row-ai:
-        title: AI eylemleri yalnızca onaydan sonra
+        title: Yapay zekâ işlemi yalnız onaydan sonra
       row-ailog:
-        title: Her AI eyleminin kaydı
+        title: Her yapay zekâ işleminin kaydı
+      row-gateway:
+        title: Şirket başına anahtar ve harcama sınırı olan model geçidi
       row-privacy:
-        title: KVKK ve GDPR'a uygun saklama ve silme
+        title: Veri kopyası, saklama ve silme için KVKK araçları
       row-reports:
-        title: Raporlar, panolar ve yazdırma görünümleri
+        title: Listeler, kayıtlı görünümler ve CSV aktarımı
       row-mit:
-        title: MIT lisanslı kaynak kod
+        title: Açık kaynak kod
       row-managed:
-        title: Günlük yedekli, yönetilen işletim
+        title: Ekibimizin yönettiği işletme
       path:
-        title: İlk commit'ten canlı işletime
-        text: "{{product}} üzerindeki bir uygulama dört duraktan geçer. Bu durakların hiçbiri sizden temeli yeniden icat etmenizi istemez."
+        title: Veri modelinden işletmeye
+        text: "{{product}} üzerindeki bir uygulama dört adımdan geçer."
       path-model:
         title: Modelleyin
-        text: İş dünyanızı alanları, kuralları ve yetkileriyle veri modeli olarak tarif edersiniz. Veri tabanı ve API bu tariften doğar.
+        text: Her kayıt türünü alanları ve yetkileriyle tarif edin. Modülünüz yapabileceği işlemleri açıkça listeler. Sunucu listeleri, formları ve denetimleri bu tanımlardan kurar.
       path-tenant:
         title: Kiracı sitelerini açın
-        text: Kiracı ve site yönetimi her müşteriye kendi veri tabanıyla ayrı bir site açar. Planları ve faturaları da bu katman yönetir.
+        text: Kiracı, {{product}} kullanan bir şirkettir. Her şirket kendi veritabanıyla ayrı bir site alır. Aynı istek iki kez gelirse sistem ikinci bir site açmaz.
       path-signin:
         title: Girişi bağlayın
-        text: "{{idp}} kişileri OIDC üzerinden içeri alır. Dilerseniz başka bir OIDC sağlayıcısı onun yerini alır."
+        text: Kişiler {{idp}} ile OIDC üzerinden giriş yapar. OIDC, güvenli giriş için ortak bir standarttır. Şirket kendi kurumsal kimlik sağlayıcısını bağlayabilir.
       path-stages:
         title: Aşama aşama yayına alın
-        text: Her değişiklik canlı ortama varmadan önce alpha, beta ve rc ortamlarından geçer.
+        text: Her değişiklik prod ortamından önce alpha, beta ve rc ortamlarından geçer. Her geçişi bir kişi onaylar. Ortamlar henüz kurulmadı.
       legend:
         title: Durum etiketleri ne anlama gelir?
-        text: Etiketlerin kaynağı, şirket içi gereksinim listemizdir. Durumlar orada güncellenir, bu sayfa yalnızca onlara ayna tutar.
+        text: Her durumu 25 Aralık 2026 Cuma günü ürün deposunun ana dalıyla karşılaştırdık. Henüz hiçbir şey canlı çalışmıyor.
       faq:
         title: Ürünlerle ilgili sorular
       faq-start:
         title: İşe nereden başlamalıyım?
-        text: SDK ile başlayın. Kiracıları, girişi, yetkileri ve insan onayıyla çalışan AI'ı SDK taşır. Panel, asistan ve bulut bu temelin üzerine oturur.
+        text: SDK ile başlayın. SDK kiracıları, girişi, yetkileri ve onaylı yapay zekâyı içerir. Panel, asistan ve bulut bu temelin üzerine kurulur.
       faq-together:
         title: Dört ürünü birden kullanmak zorunda mıyım?
-        text: Hayır. Panel arka uçla yalnızca API üzerinden konuşur, isterseniz yerine kendi arayüzünüzü koyabilirsiniz. Bulut ise bir seçenektir, zorunluluk değildir.
+        text: Hayır. Panel arka uçla yalnız API üzerinden konuşur. Paneli kendi arayüzünüzle değiştirebilirsiniz. Bulut bir seçenektir. Bulutu kullanmak zorunlu değildir.
       faq-status:
         title: "“Geliştiriliyor” tam olarak ne demek?"
-        text: İşin bir bölümü birleştirilmiş ve sınanmış kod olarak hazırdır, bir bölümü ise henüz yoldadır. Ürün sayfalarındaki her yetenek kendi durumunu taşır.
+        text: İşin bir bölümünün kodu ana dalda ve testlerden geçti. İşin diğer bölümü henüz yazılıyor. Ürün sayfalarındaki her yeteneğin kendi durum etiketi vardır.
       faq-cloud:
         title: Bulut ne zaman gelecek?
-        text: "{{product}} Cloud planlandı. Platform çekirdeği ve faturalama yerine oturunca sıra ona gelir. Sırayı takvim değil, bu bağımlılıklar belirler."
+        text: Başlangıç tarihi henüz açıklanmadı. Kurulum kodu yazıldı ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
       faq-provider:
         title: Başka bir kimlik sağlayıcısı kullanabilir miyim?
-        text: Evet. Varsayılan sağlayıcı {{idp}}, ama OIDC konuşan her sağlayıcı onun yerini alabilir.
+        text: Şirket kendi kurumsal kimlik sağlayıcısını bağlayabilir. Şirket bu girişi üyeleri için zorunlu yapabilir. {{product}} girişi varsayılan olarak {{idp}} ile yapar.
       cta:
         title: Bana hangi ürün uyar?
-        md: Bize planınızdan söz edin, seçimi birlikte yapalım. İletişim sayfasından yazmanız yeterli.
+        md: Bize planınızı anlatın. Doğru ürünü birlikte seçelim. Bize iletişim sayfasından yazabilirsiniz.

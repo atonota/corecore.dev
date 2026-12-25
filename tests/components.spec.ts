@@ -155,7 +155,7 @@ test('resource filter chips work without JavaScript; a featured guide leads the 
 });
 
 test('listing grids show 1, 2 and 3 columns on phone, tablet and desktop', async ({ page }) => {
-  for (const path of ['de/produkte', 'en-gb/customer-stories', 'tr/cozumler']) {
+  for (const path of ['de/produkte', 'en-gb/use-cases', 'tr/cozumler']) {
     for (const [width, cols] of [[390, 1], [768, 2], [1366, 3]] as const) {
       await page.setViewportSize({ width, height: 900 });
       await open(page, path);
@@ -167,7 +167,7 @@ test('listing grids show 1, 2 and 3 columns on phone, tablet and desktop', async
 });
 
 test('page characters: story metric, solution outcome, news timeline, open roles, status board, certificates', async ({ page }) => {
-  await open(page, 'de/kundengeschichten');
+  await open(page, 'de/anwendungsbeispiele');
   await expect(page.locator('.story-metric-value').first()).toBeVisible();
   await open(page, 'de/loesungen');
   await expect(page.locator('.tile-outcome').first()).toBeVisible();
@@ -178,15 +178,15 @@ test('page characters: story metric, solution outcome, news timeline, open roles
   await expect(page.locator('table.roles tbody tr')).toHaveCount(5);
   await open(page, 'tr/guven-merkezi');
   expect(await page.locator('.status-row').count()).toBeGreaterThan(3);
-  expect(await page.locator('.cert-card').count()).toBeGreaterThan(1);
 });
 
 test('rich sections render with their own structure: icon list, bento, quote, pull quote, CTA band', async ({ page }) => {
   await open(page, 'de');
   expect(await page.locator('.icon-list > li .icon-badge').count()).toBeGreaterThan(2);
   expect(await page.locator('.bento > .bento-tile').count()).toBeGreaterThan(2);
-  await expect(page.locator('.quote-hero blockquote')).not.toBeEmpty();
-  await expect(page.locator('.quote-hero figcaption strong')).not.toBeEmpty();
+  // The home page states a principle as a pull quote; it names no invented person.
+  await expect(page.locator('.pull-quote blockquote')).not.toBeEmpty();
+  await expect(page.locator('.pull-quote figcaption')).not.toBeEmpty();
   // The call to action is a photo band: a photo under a dark layer with light text.
   const band = page.locator('main [data-photo-band]').last();
   await expect(band.locator('.photo-band-media img')).toHaveCount(1);

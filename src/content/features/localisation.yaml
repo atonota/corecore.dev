@@ -1,0 +1,173 @@
+id: localisation
+type: feature
+owner: site-team
+order: 8
+readiness: ready
+related: [notifications, billing, security]
+product_ids: [sdk, panel, cloud]
+translations:
+  de-DE:
+    status: published
+    slug: lokalisierung-tuerkei
+    title: Lokalisierung für die Türkei
+    summary: "Türkische Formate für Zahlen, Datum, Geld, Telefonnummern und Adressen. Die Suche behandelt das I mit und ohne Punkt richtig."
+    body: |
+      {{product}} hat zwei Produktsprachen: Englisch und Türkisch. Das Standardgebietsschema ist en-GB. Der erste offene Markt ist die Türkei. Ein Kauf ist nur in einem offenen Markt möglich.
+
+      ## Zahlen, Datum und Geld
+
+      Das System zeigt Zahlen, Datumsangaben und Beträge im türkischen Format.
+
+      - Eine Zahl sieht so aus: 1.234,50.
+      - Ein Datum sieht so aus: 25.12.2026.
+      - Ein Betrag in Lira sieht so aus: ₺1.250,05.
+
+      Bei der Eingabe gilt die Reihenfolge der Sprache: Tag, Monat, Jahr. Das System prüft die echten Tage jedes Monats. Den 29. Februar nimmt es nur in einem Schaltjahr an. Ein ungültiges Datum rutscht nie in den nächsten Monat.
+
+      ## Zeitzone
+
+      Das System speichert einen Zeitpunkt einmal. Es zeigt ihn in der Zeitzone der jeweiligen Person. Ein später Abend in UTC kann in der Türkei schon der nächste Tag sein. Wechselt eine Person die Zeitzone, bleibt der gespeicherte Zeitpunkt gleich.
+
+      ## Suche und Übersetzung
+
+      Die Suche beachtet die türkischen Regeln für das I. Eine Suche nach „izmir“ findet „İZMİR“. Das I ohne Punkt gehört zum ı ohne Punkt, nicht zum i mit Punkt.
+
+      Fehlt für eine Bezeichnung die Übersetzung, zeigt das System den lesbaren Ausgangstext. Ein interner Schlüssel erscheint nie.
+
+      ## Telefon, Adresse und Ausweisnummer
+
+      - Das System speichert eine türkische Telefonnummer im internationalen Format E.164. Der Anzeigetext bleibt getrennt davon. Fehlende Ziffern erfindet das System nicht.
+      - Provinz und Bezirk sind verknüpft. Ändert sich die Provinz, wird der alte Bezirk geleert. Die vollständige amtliche Liste ist noch nicht enthalten. Ein Administrator lädt eine geprüfte Liste.
+      - Ansichten zeigen von einer Ausweisnummer nur die letzten zwei Ziffern.
+      - Steuernummer und Ausweisnummer werden auf Länge und Ziffern geprüft. Diese Prüfung bestätigt keine Identität.
+
+      ## Währung, Kurs und Steuer
+
+      - Ein Betrag in fremder Währung wird mit Kurs, Kursdatum und Kursquelle gespeichert. Fehlt für ein Datum ein Kurs, etwa an einem Feiertag, nimmt das System nicht den heutigen Kurs.
+      - Eine Person mit dem passenden Recht importiert das amtliche tägliche Kursblatt von Hand. Das System lehnt ein Kursblatt ab, das älter als sieben Tage ist oder in der Zukunft liegt.
+      - Das System legt türkische Umsatzsteuervorlagen für 20, 10 und 1 Prozent an. Es macht sie nicht zum Standard. Die Person wählt die passende Vorlage.
+
+      ## Geplant
+
+      Regionsverwaltung, ein Übersetzungsablauf, Schrift von rechts nach links und Pluralregeln sind geplant. Die türkische E-Rechnung ist ebenfalls geplant.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Prüfung auf einer echten Site steht noch aus. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Welche Sprachen hat die Produktoberfläche?
+        a: Englisch und Türkisch. Das Standardgebietsschema ist en-GB.
+      - q: Findet die Suche Wörter mit İ und ı?
+        a: Ja. Die Suche beachtet die türkischen Regeln für das I mit und ohne Punkt.
+      - q: Ist die vollständige Liste der Provinzen und Bezirke enthalten?
+        a: Nein. Ein Administrator lädt eine geprüfte Liste. Bis dahin gelten die normalen Adressregeln.
+  en-GB:
+    status: published
+    slug: turkish-localisation
+    title: Turkish localisation
+    summary: "Turkish formats for numbers, dates, money, phone numbers and addresses. Search handles the dotted and the dotless I correctly."
+    body: |
+      {{product}} has two product languages: English and Turkish. The default locale is en-GB. The first open market is Türkiye. A purchase is possible only in an open market.
+
+      ## Numbers, dates and money
+
+      The system shows numbers, dates and amounts in the Turkish format.
+
+      - A number looks like this: 1.234,50.
+      - A date looks like this: 25.12.2026.
+      - An amount in lira looks like this: ₺1.250,05.
+
+      Date input follows the order of the language: day, month, year. The system checks the real days of each month. It accepts 29 February only in a leap year. An invalid date never rolls over into the next month.
+
+      ## Time zone
+
+      The system stores a point in time once. It shows that moment in each person's own time zone. A late evening in UTC can already be the next day in Türkiye. When a person changes time zone, the stored moment stays the same.
+
+      ## Search and translation
+
+      Search follows the Turkish rules for the letter I. A search for "izmir" finds "İZMİR". The dotless capital I pairs with the dotless ı, not with the dotted i.
+
+      If a label has no translation, the system shows its readable source text. A raw internal key never appears.
+
+      ## Phone, address and identity number
+
+      - The system stores a Turkish phone number in the international E.164 format. The display text is kept separately. The system never invents missing digits.
+      - Province and district are linked. When the province changes, the old district is cleared. The full official list is not included yet. An administrator loads a verified list.
+      - Views show only the last two digits of an identity number.
+      - Tax numbers and identity numbers are checked for length and digits. This check does not verify a person.
+
+      ## Currency, rates and tax
+
+      - An amount in a foreign currency is stored with its rate, the rate date and the rate source. If a date has no rate, for example on a holiday, the system does not use today's rate.
+      - A person with the right permission imports the official daily rate bulletin by hand. The system refuses a bulletin that is older than seven days or dated in the future.
+      - The system adds Turkish VAT templates for 20, 10 and 1 per cent. It does not make them the default. The person picks the right template.
+
+      ## Planned
+
+      Region management, a translation workflow, right-to-left scripts and plural rules are planned. Turkish e-invoicing is also planned.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. The check on a real site is still open. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Which languages does the product interface have?
+        a: English and Turkish. The default locale is en-GB.
+      - q: Does search find words with İ and ı?
+        a: Yes. Search follows the Turkish rules for the dotted and the dotless I.
+      - q: Is the full list of provinces and districts included?
+        a: No. An administrator loads a verified list. Until then the normal address rules apply.
+  tr-TR:
+    status: published
+    slug: turkiye-yerellestirmesi
+    title: Türkiye yerelleştirmesi
+    summary: "Sayılar, tarihler, para, telefon ve adres Türkiye biçimiyle görünür. Arama noktalı ve noktasız I harfini doğru eşler."
+    body: |
+      Yerelleştirme, ürünü bir ülkenin dil ve yazım kurallarına uydurmaktır. {{product}} ürününün iki dili vardır. Bu diller İngilizce ve Türkçedir. Varsayılan dil ayarı İngiltere İngilizcesidir. Kodda satışa açık tek ülke Türkiye'dir. Satın alma yalnız satışa açık ülkede tamamlanır.
+
+      ## Sayı, tarih ve para
+
+      Sistem sayıları, tarihleri ve tutarları Türkiye biçimiyle gösterir. Örnekler şunlardır:
+
+      - Bir sayı 1.234,50 biçiminde görünür.
+      - Bir tarih 25.12.2026 biçiminde görünür.
+      - Bir lira tutarı ₺1.250,05 biçiminde görünür.
+
+      Tarih girişinde dilin sırası geçerlidir. Önce gün, sonra ay, sonra yıl yazılır. Sistem her ayın gerçek gün sayısını denetler. Sistem 29 Şubat'ı yalnız artık yılda kabul eder. Artık yıl, şubatın 29 gün çektiği yıldır. Sistem hatalı bir tarihi sonraki aya kaydırmaz.
+
+      ## Saat dilimi
+
+      Sistem bir zamanı bir kez saklar. Sistem bu zamanı her kişiye kendi saat diliminde gösterir. Örneğin UTC saatiyle geç bir akşam, Türkiye'de ertesi gün olabilir. UTC, dünyanın ortak saat ölçüsüdür. Kişi saat dilimini değiştirirse saklanan zaman aynı kalır.
+
+      ## Arama ve çeviri
+
+      Arama, I harfi için Türkçe kuralları uygular. Örneğin “izmir” araması “İZMİR” kaydını bulur. Noktasız büyük I, noktasız küçük ı ile eşleşir. Noktasız büyük I, noktalı küçük i ile eşleşmez.
+
+      Bir etiketin çevirisi eksik olabilir. Bu durumda sistem okunabilir kaynak metni gösterir. Kişi hiçbir zaman ham bir iç kod görmez.
+
+      ## Telefon, adres ve kimlik numarası
+
+      - Sistem Türkiye telefon numarasını E.164 biçiminde saklar. E.164, telefon numaraları için uluslararası yazım kuralıdır. Sistem ekranda görünen yazıyı ayrı tutar. Sistem eksik rakam uydurmaz.
+      - İl ve ilçe seçimi birbirine bağlıdır. Kişi ili değiştirirse sistem eski ilçeyi siler. Tam resmî il ve ilçe listesi henüz ürüne eklenmedi. Yönetici doğrulanmış listeyi yükler.
+      - Ekranlar kimlik numarasının yalnız son iki rakamını gösterir.
+      - Sistem vergi numarasının ve kimlik numarasının uzunluğunu denetler. Sistem bu numaraların yalnız rakamdan oluştuğunu da denetler. Bu denetim kişinin kimliğini doğrulamaz.
+
+      ## Döviz, kur ve vergi
+
+      - Sistem yabancı para tutarını kuruyla birlikte saklar. Sistem kurun tarihini ve kaynağını da saklar. Bir tarihin kuru yoksa sistem bugünün kurunu kullanmaz. Örneğin bayram günlerinde kur olmayabilir.
+      - Yetkisi olan kişi resmî günlük kur listesini elle aktarır. Liste yedi günden eskiyse sistem listeyi reddeder. Listenin tarihi gelecekteki bir günse sistem listeyi yine reddeder.
+      - Sistem yüzde 20, yüzde 10 ve yüzde 1 için KDV şablonu ekler. KDV, katma değer vergisidir. Sistem bu şablonları varsayılan yapmaz. Kişi uygun şablonu kendisi seçer.
+
+      ## Planlanan işler
+
+      Bölge yönetimi planlandı. Çeviri iş akışı da planlandı. Sağdan sola yazılan diller ve çoğul kuralları da planlandı. Türkiye için e-fatura da planlandı.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Gerçek bir sitede deneme henüz yapılmadı. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: Ürünün ekranları hangi dillerde?
+        a: Ürünün ekranları İngilizce ve Türkçedir. Varsayılan dil ayarı İngiltere İngilizcesidir.
+      - q: Arama İ ve ı harflerini doğru bulur mu?
+        a: Evet. Arama, noktalı ve noktasız I harfi için Türkçe kuralları uygular.
+      - q: Tam il ve ilçe listesi üründe var mı?
+        a: Hayır. Yönetici doğrulanmış listeyi yükler. Liste yüklenene kadar olağan adres kuralları geçerlidir.

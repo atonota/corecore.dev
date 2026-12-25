@@ -30,10 +30,10 @@
     "company": "Company",
     "trust": "Trust & responsibility",
     "cookieSettings": "Cookie settings",
-    "summary": "{product} is an open-source SaaS SDK built on a proven application framework. The product is in development and not live yet.",
-    "licence": "The {product} code is released under the MIT licence.",
+    "summary": "{product} is an open SaaS platform for applications with many tenants. The code is ready and tested. Installation comes next.",
+    "licence": "The core of {product} is under the MIT licence. One extension for the hosting panel is under AGPL-3.0.",
     "noTracking": "This site uses no cookies and no analytics tools.",
-    "checked": "The information was checked against the project documents on {date}.",
+    "checked": "These statements were checked against the main branch of the product repository on {date}.",
     "copyright": "© {year} {company}",
     "noTraining": "The texts and photographs on this website may not be used to train AI models."
   },
@@ -42,15 +42,15 @@
     "ready": "Available",
     "progress": "In development",
     "planned": "Planned",
-    "readyText": "The code is merged and its tests pass. Nothing is live yet.",
+    "readyText": "The code is merged and its tests pass. The environments are not installed yet.",
     "progressText": "Part of the work has code. Development is ongoing.",
     "plannedText": "The work is described in the project documents. There is no proven code yet.",
     "legendTitle": "What do the statuses mean?",
-    "source": "The statuses come from our internal requirements list."
+    "source": "The statuses follow the main branch of the product repository on 25 December 2026."
   },
   "notice": {
-    "notLiveTitle": "In development, not live yet",
-    "notLiveText": "{product} is not live yet. Sign-up, payment and customer workspaces are not available. The prices are provisional. The final price list is not published yet.",
+    "notLiveTitle": "Code ready, installation next",
+    "notLiveText": "The {product} code is merged and tested. The environments are not installed yet. We open sign-up and payment once they run. We will publish prices then.",
     "draftLegalTitle": "Draft, awaiting legal review",
     "draftLegalText": "This text is a draft. No lawyer has reviewed it yet. It describes the situation on {date}."
   },
@@ -64,17 +64,18 @@
     "all": "All",
     "featured": "Featured",
     "latest": "Latest news",
-    "readStory": "Read the story"
+    "readStory": "Read the use case"
   },
   "detail": {
     "back": {
       "products": "View all products",
       "services": "View all services",
       "solutions": "View all solutions",
-      "customer_stories": "View all customer stories",
+      "customer_stories": "View all use cases",
       "resources": "View all resources",
       "news": "View all news",
-      "jobs": "View all open positions"
+      "jobs": "View all open positions",
+      "features": "See all platform areas"
     },
     "publishedBy": "Published by the {org} team",
     "toc": "On this page",
@@ -88,7 +89,7 @@
     "solutions": "Related solutions",
     "services": "Related services",
     "resources": "Further resources",
-    "stories": "Customer stories",
+    "stories": "Use cases",
     "faq": "Frequently asked questions"
   },
   "solution": {
@@ -96,7 +97,7 @@
     "approach": "Recommended approach",
     "products": "Products used",
     "services": "Related services",
-    "stories": "Customer stories",
+    "stories": "Use cases",
     "resources": "Further resources",
     "ctaTitle": "Talk to us",
     "ctaText": "Would you like to know whether this solution fits your plans? Write to us through the contact page."
@@ -151,7 +152,7 @@
   },
   "repo": {
     "backend": "Back end. Applications and the platform core app.",
-    "panel": "Headless panel. Interface built with React and a design system.",
+    "panel": "Headless panel. The interface that talks to the back end only through the API.",
     "identity": "{idp}, our identity and access management product.",
     "dev-site": "This website.",
     "app-site": "The website for customers.",
@@ -162,7 +163,7 @@
   },
   "roadmap": {
     "level": "Level {level}",
-    "noDependency": "Does not depend on another phase.",
+    "noDependency": "Does not depend on another stage.",
     "after": {
       "one": "Starts when {list} is finished.",
       "other": "Starts when {list} are finished."
@@ -185,7 +186,7 @@
     "company": "Company",
     "trust": "Trust",
     "legal": "Legal and service",
-    "exploreText": "Products, services, solutions and the stories of our customers.",
+    "exploreText": "Products, the platform, services, solutions and use cases.",
     "resourcesText": "Guides, news and the quickest route to help.",
     "companyText": "Who we are, how we work and how to work with us.",
     "trustText": "Security, data protection and the data processing agreements.",
@@ -216,12 +217,12 @@
   },
   "arch": {
     "title": "{product} architecture, from top to bottom",
-    "desc": "The user arrives through a browser. Sign-in uses {idp} over OIDC. The headless panel and the AI assistant talk to the tenant sites only through the API. Each tenant has its own instance and database. Tenant and site management takes care of instances, plans and invoices. Everything runs in data centres in Germany (EU).",
+    "desc": "The person arrives through a browser. Sign-in uses {idp} over OIDC. The panel and the AI assistant talk to the tenant sites only through the API. Every company has its own site and its own database. The hosting panel manages sites, plans and invoices. Operations run at a European cloud provider.",
     "user": "User in a browser",
     "signIn": "Sign-in: {idp}",
     "oidc": "with the OIDC standard",
     "panel": "Headless panel",
-    "panelTech": "React and a design system",
+    "panelTech": "Interface over the API",
     "ai": "AI assistant",
     "aiNote": "A person approves each action",
     "api": "API only",
@@ -231,16 +232,16 @@
     "tenantsCore": "Platform core on every instance",
     "sites": "Tenant and site management",
     "sitesNote": "Instances, plans, invoices",
-    "hosting": "Data centres in Germany (EU)",
+    "hosting": "European cloud provider",
     "envs": "alpha, beta, rc, production",
     "caption": "The drawing shows the layers from top to bottom. The text beside it gives the same information."
   },
   "dep": {
     "title": "Mutual dependency between {product} and {idp}",
-    "desc": "{idp} provides sign-in for {product}. {product} is used to build the application layer of {idp}.",
+    "desc": "{idp} provides sign-in for {product}. The plan is for {product} to carry the application layer of {idp} as well.",
     "productNote": "SaaS SDK",
     "idpNote": "Identity and access management",
-    "builds": "{product} builds the application layer of {idp}.",
+    "builds": "Planned: {product} carries the application layer of {idp}.",
     "gives": "{idp} provides sign-in for {product}.",
     "caption": "The arrows show what each product gives the other."
   },
@@ -379,5 +380,14 @@
     "rejectAll": "Reject all",
     "settings": "Settings",
     "save": "Save my choice"
+  },
+  "sheet": {
+    "open": "Details",
+    "close": "Close",
+    "hint": "Tap a row to see all its details."
+  },
+  "feature": {
+    "eyebrow": "Platform",
+    "related": "Related platform areas"
   }
 }

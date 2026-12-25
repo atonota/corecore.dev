@@ -3,109 +3,180 @@ type: customer_story
 owner: site-team
 image: story-atlas-olcum
 order: 2
-demo: true
-company: "Atlas Ölçüm A.Ş."
+# Use case, not a customer: the eyebrow shows the product name in every language.
+company: "{{product}}"
 product_ids: [sdk, cloud]
 solution_ids: [multi-tenant-hosting, vertical-saas]
 service_ids: [app-development, managed-operations]
 sections:
-  - { id: challenge, type: prose, demo: true }
-  - { id: approach, type: prose, demo: true }
+  - { id: challenge, type: prose }
+  - id: approach
+    type: steps
+    items:
+      - { id: step-reseller }
+      - { id: step-request }
+      - { id: step-setup }
+      - { id: step-domain }
+      - { id: step-apart }
   - id: results
     type: stats
-    demo: true
     band: true
     items:
-      - { id: res-tenants, value: 40 }
-      - { id: res-uptime, value: 99.95, unit: percent }
-      - { id: res-incidents, value: 0 }
-  - id: quote
-    type: testimonials
-    demo: true
-    items:
-      - { id: story-quote, person: Kerem Aksoy, company: "Atlas Ölçüm A.Ş.", photo: portrait-kerem-aksoy }
+      - { id: res-database, value: 1 }
+      - { id: res-steps, value: 3 }
+      - { id: res-domain, value: 24 }
+  - { id: for-your-team, type: prose }
 translations:
   de-DE:
     status: published
-    slug: atlas-olcum
-    title: "40 Auftraggeber, 40 getrennte Datenbanken"
-    summary: "Atlas Ölçüm betreibt seine Kalibrieranwendung für 40 Auftraggeber, jeden mit eigener Datenbank. Im ersten Jahr gab es keinen einzigen Datenschutzvorfall."
-    industry: "Messtechnik, Izmir"
+    slug: viele-mandanten-ein-anbieter
+    title: "Viele Mandanten, ein Anbieter"
+    summary: "Ein Wiederverkäufer betreut viele Kundenfirmen. Jede hat ihre eigene Site und Datenbank. Geschäftsdaten der Kunden sieht er nicht."
+    industry: "Wiederverkäufer und Dienstleister"
     texts:
       challenge:
         title: "Die Ausgangslage"
         md: |
-          Im Labor in Izmir trägt jeder Kalibrierschein eine Seriennummer und eine Unterschrift. Genauso sauber getrennt wollten die Auftraggeber ihre Messdaten wissen. Die alte Lösung legte jedoch alles in eine gemeinsame Datenbank, und jedes Audit begann mit derselben unbequemen Frage.
+          Ein Wiederverkäufer oder Dienstleister betreut viele Kundenfirmen. Jede Kundenfirma will ihre Daten getrennt von den anderen wissen. Der Anbieter will alle Kunden an einer Stelle sehen.
+
+          Dieses Beispiel zeigt, wie ein solcher Anbieter mit {{product}} arbeitet. Es beschreibt keinen echten Kunden. Es beschreibt Funktionen, die im Code vorhanden sind.
       approach:
-        title: "Der Wendepunkt"
-        md: |
-          Das Team baute die Prüf-App auf {{product}} neu. Seitdem legt die Mandanten- und Instanzverwaltung für jeden Auftraggeber eine eigene Instanz mit eigener Datenbank an, und den Betrieb übernimmt {{product}} Cloud. Die unbequeme Frage beantwortet der technische Leiter heute mit einem Blick in die Liste der Sites.
+        title: "Schritt für Schritt"
+        text: "Die Arbeit läuft in fünf Schritten."
+      step-reseller:
+        title: "Als Wiederverkäufer-Mandant arbeiten"
+        text: "Der Anbieter arbeitet mit einem eigenen Wiederverkäufer-Mandanten. Es gibt zwei Rollen: die Administration und ihre Assistenz. Der Anbieter listet seine verknüpften Kunden, bis zu 100 je Seite. Er liest den Site-Status jedes Kunden. Er sieht nur Mandant, Name und Status. Geschäftsdaten der Kunden sieht er nie."
+      step-request:
+        title: "Einen neuen Kunden beantragen"
+        text: "Die Administration des Anbieters beantragt eine neue Kundenfirma. Ein Betreiber der Plattform gibt den Antrag frei. Die Freigabe setzt nur den Status. Sie legt keine Site an."
+      step-setup:
+        title: "Die Site des Kunden einrichten"
+        text: "Die Site wird über die API beantragt. Die Einrichtung zeigt drei Schritte: Anfrage gespeichert, Site bestellt, Einrichtung abgeschlossen. Ein Idempotenzschlüssel verhindert, dass eine wiederholte Anfrage eine zweite Site anlegt. Jeder Kunde erhält eine eigene Site mit eigener Datenbank."
+      step-domain:
+        title: "Die Domain des Kunden verbinden"
+        text: "Ein Kunde kann eine eigene Domain verbinden. Er beweist den Besitz mit einem DNS-TXT-Eintrag. Die Prüfaufgabe gilt 24 Stunden und nur einmal. Eine Domain, die schon zu einer anderen Site gehört, lehnt das System ab."
+      step-apart:
+        title: "Kunden getrennt halten"
+        text: "Der Server prüft bei jeder Anfrage, zu welcher Site sie gehört. Anfragen an eine fremde Site lehnt er ab. Eine Sitzung öffnet sich nur für Mitglieder der Firma. Jede Firma hat eigene Grenzen für Anfragen."
       results:
-        title: "Was sich verändert hat"
-      res-tenants:
-        title: "Mandanten mit eigener Datenbank"
-      res-uptime:
-        title: "Verfügbarkeit im ersten Jahr"
-      res-incidents:
-        title: "Datenschutzvorfälle im ersten Jahr"
-      quote:
-        title: "Im O-Ton"
-      story-quote:
-        quote: "Unsere Kunden fragen nicht nach Funktionen. Sie fragen: Wo liegen meine Daten, und wer kommt da ran? Seit jeder seine eigene Datenbank hat, ist dieses Gespräch sehr kurz."
-        role: "Technischer Leiter"
+        title: "Die Regeln in Zahlen"
+        text: "Werte aus dem Produktcode, geprüft am Freitag, 25. Dezember 2026."
+      res-database:
+        title: "Datenbank je Kundenfirma"
+      res-steps:
+        title: "sichtbare Schritte bis zur fertigen Site"
+      res-domain:
+        title: "Stunden gilt die Prüfaufgabe für eine Domain"
+      for-your-team:
+        title: "Was das für Ihr Team bedeutet"
+        md: |
+          - Die Daten Ihrer Kunden bleiben getrennt. Jeder Kunde hat seine eigene Datenbank.
+          - Sie sehen alle Kunden und den Status ihrer Sites in einer Liste. Die Geschäftsdaten der Kunden sehen Sie nicht.
+          - Ein neuer Kunde kann die Testphase ohne Passwort starten. Die Testphase dauert 14 Tage. Danach ist die App nur noch lesbar.
+          - Schließt eine Firma, endet der Zugang. Die Daten bleiben erhalten.
+
+          Mehr dazu auf der Seite [Mandantenfähigkeit](/~features/multi-tenancy) und im Überblick über die [Plattform](/~page/platform).
+
+          Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
     status: published
-    slug: atlas-olcum
-    title: "40 clients, 40 separate databases"
-    summary: "Atlas Ölçüm runs its calibration inspection app for 40 clients, each with its own database. In the first year there was not a single data incident."
-    industry: "Metrology, Izmir"
+    slug: many-tenants-one-provider
+    title: "Many tenants, one provider"
+    summary: "A reseller looks after many customer companies. Each has its own site and database. The reseller never sees its customers' business data."
+    industry: "Resellers and service providers"
     texts:
       challenge:
-        title: "Where it started"
+        title: "Where it starts"
         md: |
-          In the Izmir lab, every calibration certificate carries a serial number and a signature. The clients wanted their measurement data kept just as cleanly apart. The old solution, however, put everything into one shared database, and every audit opened with the same uncomfortable question.
+          A reseller or service provider looks after many customer companies. Each customer wants its data kept apart from the others. The provider wants to see all customers in one place.
+
+          This example shows how such a provider works with {{product}}. It describes no real customer. It describes features that exist in the code.
       approach:
-        title: "The turning point"
-        md: |
-          The team rebuilt the inspection app on {{product}}. Tenant and site management now creates a separate instance with its own database for each client, and {{product}} Cloud takes care of operation. Today the technical director answers the uncomfortable question with a glance at the list of sites.
+        title: "Step by step"
+        text: "The work runs in five steps."
+      step-reseller:
+        title: "Work as a reseller tenant"
+        text: "The provider works with its own reseller tenant. There are two roles: the admin and the admin assistant. The provider lists its linked customers, up to 100 per page. It reads each customer's site status. It sees only the tenant, the name and the status. It never sees its customers' business data."
+      step-request:
+        title: "Request a new customer"
+        text: "The provider's admin requests a new customer company. A platform operator approves the request. The approval only sets the status. It does not create a site."
+      step-setup:
+        title: "Set up the customer's site"
+        text: "The site is requested through the API. The setup shows three steps: request saved, site ordered, setup finished. An idempotency key makes sure a repeated request does not create a second site. Every customer gets its own site with its own database."
+      step-domain:
+        title: "Connect the customer's domain"
+        text: "A customer can connect its own domain. It proves ownership with a DNS TXT record. The challenge is valid for 24 hours and can be used once. The system refuses a domain that already belongs to another site."
+      step-apart:
+        title: "Keep customers apart"
+        text: "The server checks which site each request belongs to. It refuses requests aimed at another site. A session opens only for members of the company. Each company has its own request limits."
       results:
-        title: "What changed"
-      res-tenants:
-        title: "tenants with their own database"
-      res-uptime:
-        title: "availability in the first year"
-      res-incidents:
-        title: "data incidents in the first year"
-      quote:
-        title: "In his own words"
-      story-quote:
-        quote: "Our clients don’t ask about features. They ask: where is my data, and who can get at it? Now that every client has a database of its own, that conversation is a very short one."
-        role: "Technical Director"
+        title: "The rules in numbers"
+        text: "Values from the product code, checked on Friday 25 December 2026."
+      res-database:
+        title: "database per customer company"
+      res-steps:
+        title: "visible steps to a finished site"
+      res-domain:
+        title: "hours is how long a domain challenge is valid"
+      for-your-team:
+        title: "What this means for your team"
+        md: |
+          - Your customers' data stays apart. Each customer has its own database.
+          - You see all customers and the status of their sites in one list. You do not see their business data.
+          - A new customer can start a trial without a password. The trial lasts 14 days. After that the app becomes read-only.
+          - When a company closes, access stops. The data is kept.
+
+          Read more on [Multi-tenancy](/~features/multi-tenancy) and in the [platform](/~page/platform) overview.
+
+          The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
   tr-TR:
     status: published
-    slug: atlas-olcum
-    title: "40 müşteri, 40 ayrı veri tabanı"
-    summary: "Atlas Ölçüm, kalibrasyon denetimi uygulamasını her birinin kendi veri tabanı olan 40 müşteri için çalıştırıyor. İlk yılda tek bir veri güvenliği olayı bile yaşanmadı."
-    industry: "Metroloji, İzmir"
+    slug: bir-bayi-cok-kiraci
+    title: "Bir bayi, birçok kiracı"
+    summary: "Bir bayi birçok müşteri şirketle çalışır. Her müşterinin kendi sitesi ve veritabanı vardır. Bayi müşterilerin iş verisini görmez."
+    industry: "Bayiler ve hizmet sağlayıcılar"
     texts:
       challenge:
-        title: "Her şey nasıl başladı?"
+        title: "Başlangıç noktası"
         md: |
-          İzmir'deki laboratuvarda her kalibrasyon sertifikası bir seri numarası ve bir imza taşır. Müşteriler ölçüm verilerinin de aynı titizlikle birbirinden ayrı tutulmasını istiyordu. Oysa eski çözüm bütün müşterilerin verilerini ortak bir veri tabanına koyuyordu ve her denetim aynı tedirgin edici soruyla açılıyordu.
+          Bayi, birden çok müşteri şirketle çalışan firmadır. Kiracı, {{product}} kullanan bir şirkettir. Her müşteri kendi verisinin ayrı durmasını ister. Bayi ise bütün müşterilerini tek yerden görmek ister.
+
+          Bu örnek böyle bir bayiyi anlatır. Bayi {{product}} ile çalışır. Örnekte gerçek bir müşteri yoktur. Örnek yalnız koddaki özellikleri anlatır.
       approach:
-        title: "Dönüm noktası"
-        md: |
-          Ekip denetim yazılımını {{product}} üzerinde baştan yazdı. O günden beri kiracı ve site yönetimi her müşteriye kendi veri tabanı olan ayrı bir site açıyor, işletimi ise {{product}} Cloud üstleniyor. Teknik müdür bugün o tedirgin edici soruyu site listesine tek bir bakışla yanıtlıyor.
+        title: "Adım adım"
+        text: "İş beş adımda ilerler."
+      step-reseller:
+        title: "Bayi olarak çalışın"
+        text: "Bayi, {{product}} içinde kendi kiracısıyla çalışır. Bayi için iki rol vardır. Biri bayi yöneticisidir. Öteki yöneticinin yardımcısıdır. Bayi bağlı müşterilerini listeler. Bir sayfada en çok 100 müşteri görünür. Bayi her müşterinin site durumunu görür. Bayi yalnız kiracıyı, şirket adını ve durumu görür. Bayi müşterilerin iş verisini hiç görmez."
+      step-request:
+        title: "Yeni müşteri isteyin"
+        text: "Bayi yöneticisi yeni bir müşteri şirket ister. Platformun işletmecisi isteği onaylar. Onay yalnız isteğin durumunu değiştirir. Onay kendi başına site açmaz."
+      step-setup:
+        title: "Müşterinin sitesini açın"
+        text: "API, programların birbiriyle konuştuğu kapıdır. Site isteği API ile gelir. Kurulum üç adımda ilerler. İlk adımda istek kaydedilir. İkinci adımda site sipariş edilir. Üçüncü adımda kurulum biter. Aynı istek iki kez gelirse sistem ikinci bir site açmaz. Her müşteri kendi sitesini ve kendi veritabanını alır."
+      step-domain:
+        title: "Müşterinin alan adını bağlayın"
+        text: "Alan adı, bir sitenin internetteki adıdır. Müşteri kendi alan adını bağlayabilir. DNS, alan adlarının adres defteridir. Müşteri alan adının sahibi olduğunu bir DNS kaydıyla gösterir. Bu kaydın türü TXT'dir. Doğrulama kodu 24 saat geçerlidir. Kod yalnız bir kez kullanılır. Alan adı başka bir sitedeyse sistem bağlantıyı reddeder."
+      step-apart:
+        title: "Müşterileri ayrı tutun"
+        text: "Sunucu her istekte isteğin hangi siteye ait olduğunu denetler. Başka bir siteye ulaşmak isteyen isteği reddeder. Kişi o şirketin üyesi değilse oturum açılmaz. Her şirketin istek sınırı ayrıdır."
       results:
-        title: "Neler değişti?"
-      res-tenants:
-        title: "kiracı, her biri kendi veri tabanıyla"
-      res-uptime:
-        title: "ilk yıldaki kullanılabilirlik"
-      res-incidents:
-        title: "ilk yılda yaşanan veri güvenliği olayı"
-      quote:
-        title: "Kendi sözleriyle"
-      story-quote:
-        quote: "Müşterilerimiz özellik sormuyor. Şunu soruyorlar: Verilerim nerede duruyor ve onlara kim ulaşabiliyor? Her müşteri kendi veri tabanına kavuştuğundan beri bu sohbet birkaç cümlede bitiyor."
-        role: "Teknik Müdür"
+        title: "Koddaki kurallar"
+        text: "Bu değerler ürünün kodundan alındı. Değerler 25 Aralık 2026 Cuma günü denetlendi."
+      res-database:
+        title: "veritabanı, her müşteri şirket için ayrı"
+      res-steps:
+        title: "adımda site kurulumu"
+      res-domain:
+        title: "saat geçerli alan adı doğrulama kodu"
+      for-your-team:
+        title: "Ekibiniz için anlamı"
+        md: |
+          - Müşterilerinizin verisi ayrı durur. Her müşterinin kendi veritabanı vardır.
+          - Bütün müşterilerinizi tek listede görürsünüz. Sitelerinin durumunu da aynı listede görürsünüz. Müşterilerin iş verisini görmezsiniz.
+          - Yeni müşteri deneme süresini parolasız başlatabilir. Deneme süresi 14 gündür. Süre bitince uygulama yalnız okunabilir.
+          - Bir şirket kapanırsa erişim durur. Sistem şirketin verisini saklar.
+
+          Ayrıntılar [Çok kiracılı yapı](/~features/multi-tenancy) sayfasındadır. Bütün özellikler [Platform](/~page/platform) sayfasındadır.
+
+          Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

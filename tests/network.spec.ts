@@ -68,7 +68,7 @@ for (const width of [320, 1366]) {
 const IMAGE_BUDGET: Record<number, number> = { 390: 200 * 1024, 1366: 400 * 1024 };
 const IMAGE_FILE_MAX = 250 * 1024;
 for (const [width, dpr] of [[390, 1], [1366, 1], [390, 3], [1366, 2]] as const) {
-  for (const path of ['de', 'de/produkte/sdk', 'de/unternehmen', 'en-gb/customer-stories/brightwell-analytics', 'en-gb/solutions', 'tr/haberler']) {
+  for (const path of ['de', 'de/produkte/sdk', 'de/unternehmen', 'en-gb/use-cases/own-identity-provider', 'en-gb/solutions', 'tr/haberler']) {
     test(`images /${path} at ${width} (${dpr}x): first view within the image budget`, async ({ browser }, testInfo) => {
       const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: dpr, serviceWorkers: 'block' });
       const page = await context.newPage();

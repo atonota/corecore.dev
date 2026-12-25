@@ -4,33 +4,96 @@ kind: news
 owner: site-team
 image: news-conference
 order: 23
-demo: true
-date: "2026-09-15"
+date: "2026-12-25"
+product_ids: [sdk]
 translations:
   de-DE:
     status: published
-    slug: vortrag-musterkonferenz
-    title: "Musterkonferenz 2026: Mauern zwischen Mandanten"
-    summary: "Auf der Musterkonferenz 2026 zeigte unser Team, wie mandantenfähige SaaS-Produkte die Daten ihrer Kunden sauber trennen."
+    slug: api-vertraege-27-dateien-241-operationen
+    title: "Öffentliche API-Verträge: 27 OpenAPI-Dateien mit 241 Operationen"
+    summary: "Jede öffentliche Schnittstelle von {{product}} ist in einem Vertrag nach OpenAPI 3.1 beschrieben. Gezählt am 25. Dezember 2026: 27 Dateien, 241 Operationen."
     body: |
-      Der Saal in Musterstadt war bis in die hinteren Reihen besetzt, als unser technischer Leiter die Architektur von {{product}} vorstellte. Im Mittelpunkt standen getrennte Datenbanken je Mandant und eine KI, die erst nach Freigabe handelt.
+      {{product}} beschreibt seine Schnittstellen als Verträge, bevor sie gebaut werden. Ein Vertrag legt fest, welche Anfragen ein Programm senden darf und welche Antworten es erhält. Am Freitag, 25. Dezember 2026, haben wir die Verträge im Hauptzweig gezählt.
 
-      Sein Schlusssatz blieb im Raum stehen: „Vertrauen entsteht aus Grenzen, die man zeigen kann.“
+      ## Die Zahlen
+
+      - 27 Vertragsdateien, alle im Format OpenAPI 3.1.0. Eine Datei enthält nur ein gemeinsames Schema für Preis und Steuer, ohne Pfade.
+      - 241 Operationen auf 230 Pfaden.
+      - 210 Server-Endpunkte im Eigentümer-Register.
+      - 0 stabile Endpunkte. Heute ist jeder Endpunkt experimentell.
+
+      ## Was die Verträge abdecken
+
+      Die größten Verträge betreffen die Anmeldung und Identität mit 55 Operationen und die Einrichtung von Sites und Zahlungen mit 33 Operationen. Es folgen Zugriffsregeln und Protokolle mit 24, die mobile Offline-Synchronisierung mit 16 und das Modell-Gateway mit 15 Operationen. Vorschläge und Freigaben der KI umfassen 11 Operationen.
+
+      ## Regeln für Änderungen
+
+      - Jeder Endpunkt ist `stable` oder `experimental`.
+      - Eine inkompatible Änderung braucht eine neue Hauptversion.
+      - Vor dem Entfernen kommt ein Hinweis mit den Headern `Deprecation` und `X-API-Deprecation`.
+      - Fehler haben ein gemeinsames Antwortformat.
+      - Schreibende Operationen nutzen Idempotenzschlüssel.
+
+      ## Stand
+
+      Die Verträge sind im Hauptzweig und werden durch Vertragstests geprüft. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung. Mehr lesen Sie unter [SDK und API](/~features/api-sdk) und im Leitfaden [API-Verträge mit OpenAPI](/~resources/api-contracts).
   en-GB:
     status: published
-    slug: talk-at-sample-conference
-    title: "Sample Conference 2026: walls between tenants"
-    summary: "At Sample Conference 2026 our team showed how multi-tenant SaaS products keep their customers' data cleanly apart."
+    slug: api-contracts-27-files-241-operations
+    title: "Public API contracts: 27 OpenAPI files with 241 operations"
+    summary: "Every public interface of {{product}} is described in an OpenAPI 3.1 contract. Counted on 25 December 2026: 27 files and 241 operations."
     body: |
-      The room was full to the back rows when our technical director presented the {{product}} architecture. The focus was on separate databases per tenant and on AI that acts only after approval.
+      {{product}} describes its interfaces as contracts before they are built. A contract states which requests a program may send and which answers it receives. On Friday, 25 December 2026, we counted the contracts in the main branch.
 
-      His closing line stayed with the audience: “Trust grows from boundaries you can show.”
+      ## The numbers
+
+      - 27 contract files, all in the OpenAPI 3.1.0 format. One file holds only a shared schema for price and tax, with no paths.
+      - 241 operations on 230 paths.
+      - 210 server endpoints in the ownership registry.
+      - 0 stable endpoints. Today every endpoint is experimental.
+
+      ## What the contracts cover
+
+      The largest contracts cover sign-in and identity with 55 operations, and site set-up and payments with 33 operations. Next come access rules and logs with 24, mobile offline sync with 16 and the model gateway with 15 operations. AI proposals and approvals cover 11 operations.
+
+      ## Rules for change
+
+      - Every endpoint is `stable` or `experimental`.
+      - A breaking change needs a new major version.
+      - Before removal, a notice comes first, with the `Deprecation` and `X-API-Deprecation` headers.
+      - Errors share one response format.
+      - Write operations use idempotency keys.
+
+      ## Status
+
+      The contracts are in the main branch and are checked by contract tests. The environments are not installed yet. Our DevOps lead carries out the installation. Read more under [SDK and API](/~features/api-sdk) and in the guide [API contracts with OpenAPI](/~resources/api-contracts).
   tr-TR:
     status: published
-    slug: ornek-konferans-konusmasi
-    title: "Örnek Konferans 2026: kiracılar arasındaki duvarlar"
-    summary: "Örnek Konferans 2026'da ekibimiz, çok kiracılı SaaS ürünlerinin müşteri verisini birbirinden nasıl temiz bir çizgiyle ayırdığını gösterdi."
+    slug: api-sozlesmeleri-27-dosya-241-islem
+    title: "Açık API sözleşmeleri: 27 OpenAPI dosyası, 241 işlem"
+    summary: "{{product}} her açık API'sini bir OpenAPI 3.1 sözleşmesiyle anlatır. 25 Aralık 2026 Cuma günü 27 dosya ve 241 işlem saydık."
     body: |
-      Teknoloji direktörümüz {{product}} mimarisini perde perde açarken salon arka sıralara kadar doluydu. Konuşmanın merkezinde iki fikir duruyordu: her kiracıya ayrı bir veri tabanı ve ancak onay aldıktan sonra harekete geçen bir AI.
+      API, programların birbiriyle konuştuğu kapıdır. {{product}} her API'yi yapmadan önce bir sözleşmeye yazar. Sözleşme, bir programın hangi istekleri gönderebileceğini söyler. Programın hangi yanıtları alacağını da söyler. OpenAPI, bu sözleşmelerin ortak yazım biçimidir. Ekibimiz 25 Aralık 2026 Cuma günü ana daldaki sözleşmeleri saydı.
 
-      Kapanış cümlesi ise salondan çıkanların aklında kaldı: “Güven, gösterebildiğiniz sınırlardan doğar.”
+      ## Sayılar
+
+      - Ana dalda 27 sözleşme dosyası var. Hepsi OpenAPI 3.1.0 biçimindedir. Bir dosya yalnız fiyat ve vergi için ortak bir şema taşır. Bu dosyada yol yoktur.
+      - Sözleşmelerde 230 yol ve 241 işlem var.
+      - Sahiplik kaydında 210 sunucu ucu var.
+      - Kararlı uç sayısı sıfırdır. Bugün her uç deneme aşamasındadır.
+
+      ## Sözleşmeler neleri kapsar?
+
+      En büyük sözleşme giriş ve kimlik içindir. Bu sözleşmede 55 işlem var. Site kurulumu ve ödeme sözleşmesinde 33 işlem var. Erişim kuralları ve kayıtlar için 24 işlem var. Çevrim dışı mobil eşitleme için 16 işlem var. Model geçidi için 15 işlem var. Yapay zekâ önerileri ve onayları için 11 işlem var.
+
+      ## Değişiklik kuralları
+
+      - Her uç ya `stable` ya da `experimental` olarak işaretlenir.
+      - Eski programları bozan bir değişiklik yeni bir ana sürüm ister.
+      - Bir uç kaldırılmadan önce uyarı verilir. Uyarı `Deprecation` ve `X-API-Deprecation` başlıklarıyla gelir.
+      - Bütün hatalar aynı yanıt biçimini kullanır.
+      - Yazan işlemler tekrar korumalı anahtar kullanır. Bu anahtar, aynı isteğin iki kez işlenmesini önler.
+
+      ## Bugünkü durum
+
+      Sözleşmeler ana dalda. Sözleşme testleri onları denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak. Ayrıntılar [SDK ve API](/~features/api-sdk) sayfasındadır. [OpenAPI ile API sözleşmeleri](/~resources/api-contracts) rehberini de okuyabilirsiniz.

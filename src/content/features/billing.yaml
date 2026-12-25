@@ -1,0 +1,200 @@
+id: billing
+type: feature
+owner: site-team
+order: 3
+readiness: progress
+related: [multi-tenancy, localisation, enterprise]
+product_ids: [panel, cloud]
+translations:
+  de-DE:
+    status: published
+    slug: abonnement-und-abrechnung
+    title: Abonnement und Abrechnung
+    summary: Tarife, eine Testphase von 14 Tagen, Kartenzahlung und Rechnungen. Das System bucht jede Zahlung genau einmal auf ein Abonnement.
+    body: |
+      {{product}} verwaltet das Abonnement jeder Firma. Dazu gehören Testphase, Tarif, Verlängerung, Zahlung und Rechnung. Die Tarife liegen im Control Panel. Zahlungen laufen über einen türkischen Anbieter für Kartenzahlungen.
+
+      ## Tarife und Testphase
+
+      - Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar.
+      - Im Control Panel gibt es vier Tarife:
+        - Testphase: 1 GB Dateispeicher und 1 GB Datenbank.
+        - Starter: 5 GB Dateispeicher, 5 GB Datenbank und 500 E-Mails pro Tag.
+        - Wachstum: 10 GB Dateispeicher, 10 GB Datenbank und 2000 E-Mails pro Tag.
+        - Enterprise: 20 GB Dateispeicher und 20 GB Datenbank. Das E-Mail-Limit steht im Angebot.
+      - Der Tarif legt fest, welche Funktionen eine Firma nutzt. Kontingente gelten pro Abrechnungszeitraum.
+      - Nach einem Upgrade gelten die neuen Rechte sofort.
+      - Ein Downgrade lehnt das System ab, wenn mehr aktive Mitglieder da sind, als der neue Tarif erlaubt.
+
+      ## Zahlungen
+
+      Der Zahlungsanbieter meldet jede Zahlung an das System. Das System prüft die Meldung in vier Schritten:
+
+      1. Es prüft die HMAC-SHA256-Signatur der Meldung.
+      2. Es speichert pro Referenzcode genau eine Zeile im Protokoll.
+      3. Es liest den Status der Zahlung beim Anbieter neu.
+      4. Es bucht die Zahlung nur, wenn Betrag, Währung und Tarif passen.
+
+      - Eine Zahlung wirkt genau einmal auf ein Abonnement.
+      - Eine Zahlungsmeldung der Plattform prüft das System beim Control Panel nach. Dem Inhalt der Anfrage vertraut es nicht.
+      - Schreibende Aufrufe tragen einen Idempotenzschlüssel (UUIDv4). Eine wiederholte Anfrage läuft nur einmal.
+      - Käufe sind nur in geöffneten Märkten möglich. Heute ist das die Türkei.
+      - Der Start eines Bezahlvorgangs über die API ist geplant.
+
+      ## Verlängerung und verspätete Zahlung
+
+      - Die Verlängerung ist an den Abrechnungszeitraum gebunden.
+      - Eine Firma kann die Verlängerung zum Ende des Zeitraums stoppen.
+      - Bei verspäteter Zahlung gilt eine Nachfrist. Ihre Länge hängt vom Tarif ab.
+      - Scheitert eine Zahlung, startet die Firma einen neuen Versuch von Hand. Jeder Versuch nutzt einen neuen Schlüssel. Automatische Mahnungen gibt es nicht.
+
+      ## Preise, Steuern und Rechnungen
+
+      - Den Preis in türkischer Lira berechnet das System aus dem täglichen amtlichen Wechselkurs. Fehlt dieser Kurs, nutzt es eine Ersatzquelle.
+      - Das Land der Rechnungsadresse bestimmt die Steuer. Das System rundet jede Zeile mit Banker's Rounding. Ein genau halber Wert geht dabei zur nächsten geraden Zahl.
+      - Ist die Steuer unbekannt, stoppt das System den Kauf.
+      - Das Adressformat richtet sich nach dem Land der Rechnungsadresse. Die Prüfung der Steuernummer ergibt gültig, ungültig oder nicht prüfbar.
+      - Eine Firma lädt ihre eigene Rechnung herunter.
+      - Firmen, die ihre Buchhaltung in {{product}} führen, erhalten Vorlagen für die türkische Umsatzsteuer mit 20, 10 und 1 Prozent.
+      - Das System speichert jede Annahme der Nutzungsbedingungen mit Version und angezeigter Sprache. Diese Einträge lassen sich nicht ändern.
+      - Die türkische E-Rechnung (e-Fatura, e-Arşiv) ist geplant.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Wie lange dauert die Testphase?
+        a: Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar.
+      - q: Was passiert, wenn eine Zahlung scheitert?
+        a: Die Firma startet einen neuen Versuch von Hand. Automatische Mahnungen gibt es nicht. Bei verspäteter Zahlung gilt eine Nachfrist je nach Tarif.
+      - q: Können wir türkische E-Rechnungen ausstellen?
+        a: Noch nicht. Die Unterstützung für e-Fatura und e-Arşiv ist geplant.
+  en-GB:
+    status: published
+    slug: subscriptions-and-billing
+    title: Subscriptions and billing
+    summary: Plans, a 14-day trial, card payments and invoices in one place. The system applies every payment to a subscription exactly once.
+    body: |
+      {{product}} manages the subscription of every company. This covers the trial, the plan, renewal, payment and the invoice. The plans live in the control panel. Payments go through a Turkish card payment provider.
+
+      ## Plans and trial
+
+      - The trial lasts 14 days. After that the application becomes read-only.
+      - The control panel has four plans:
+        - Trial: 1 GB file storage and 1 GB database.
+        - Starter: 5 GB file storage, 5 GB database and 500 emails per day.
+        - Growth: 10 GB file storage, 10 GB database and 2000 emails per day.
+        - Enterprise: 20 GB file storage and 20 GB database. The email limit is set in the offer.
+      - The plan decides which features a company can use. Quotas count per billing period.
+      - After an upgrade the new rights apply at once.
+      - The system refuses a downgrade when there are more active members than the new plan allows.
+
+      ## Payments
+
+      The payment provider reports every payment to the system. The system checks the report in four steps:
+
+      1. It checks the HMAC-SHA256 signature of the report.
+      2. It keeps exactly one log row per reference code.
+      3. It reads the payment status again from the provider.
+      4. It books the payment only when amount, currency and plan match.
+
+      - A payment applies to a subscription exactly once.
+      - The system checks a payment notice from the platform again with the control panel. It does not trust the body of the request.
+      - Write calls carry an idempotency key (UUIDv4). A repeated request runs only once.
+      - Purchases are possible only in open markets. Today this is Türkiye.
+      - Starting a checkout through the API is planned.
+
+      ## Renewal and late payment
+
+      - Renewal is tied to the billing period.
+      - A company can stop renewal at the end of the period.
+      - A grace period applies to late payments. Its length depends on the plan.
+      - When a payment fails, the company starts a new attempt by hand. Every attempt uses a new key. There are no automatic payment reminders.
+
+      ## Prices, tax and invoices
+
+      - The system calculates the Turkish lira price from the daily official exchange rate. If this rate is missing, it uses a fallback source.
+      - The billing country decides the tax. The system rounds each line with banker's rounding. An exact half goes to the nearest even number.
+      - If the tax is unknown, the system stops the purchase.
+      - The address format follows the billing country. The tax number check returns valid, invalid or unavailable.
+      - A company downloads its own invoice.
+      - Companies that keep their books in {{product}} get Turkish VAT templates with 20, 10 and 1 per cent.
+      - The system records every acceptance of the terms with the terms version and the language shown. These records cannot be changed.
+      - Turkish e-invoicing (e-Fatura, e-Arşiv) is planned.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: How long is the trial?
+        a: The trial lasts 14 days. After that the application becomes read-only.
+      - q: What happens when a payment fails?
+        a: The company starts a new attempt by hand. There are no automatic payment reminders. A grace period per plan applies to late payments.
+      - q: Can we issue Turkish e-invoices?
+        a: Not yet. Support for e-Fatura and e-Arşiv is planned.
+  tr-TR:
+    status: published
+    slug: abonelik-ve-odeme
+    title: Abonelik ve ödeme
+    summary: Planlar, 14 günlük deneme süresi, kartla ödeme ve fatura bir aradadır. Sistem her ödemeyi aboneliğe yalnız bir kez işler.
+    body: |
+      {{product}} her şirketin aboneliğini yönetir. Abonelik deneme süresini, planı, yenilemeyi, ödemeyi ve faturayı kapsar. Planları yönetim paneli tutar. Ödemeler Türkiye'deki bir kart ödeme hizmetinden geçer.
+
+      ## Planlar ve deneme süresi
+
+      - Deneme süresi 14 gündür. Süre bitince uygulama salt okunur olur. Kişi kayıtları görür. Kişi kayıtları değiştiremez.
+      - Yönetim panelinde dört plan vardır:
+        - Deneme planında 1 GB dosya alanı ve 1 GB veritabanı alanı vardır.
+        - Başlangıç planında 5 GB dosya alanı ve 5 GB veritabanı alanı vardır. Şirket günde 500 e-posta gönderebilir.
+        - Büyüme planında 10 GB dosya alanı ve 10 GB veritabanı alanı vardır. Şirket günde 2000 e-posta gönderebilir.
+        - Kurumsal planda 20 GB dosya alanı ve 20 GB veritabanı alanı vardır. E-posta sınırını teklif belirler.
+      - Plan, şirketin hangi özellikleri kullanacağını belirler.
+      - Kota, bir dönemde kullanılabilecek en yüksek miktardır. Sistem kotayı her dönem için ayrı sayar.
+      - Şirket planını yükseltirse yeni haklar hemen açılır.
+      - Etkin üye sayısı yeni planın sınırını aşarsa sistem plan düşürmeyi reddeder.
+
+      ## Ödeme
+
+      Ödeme hizmeti her ödemeyi sisteme bildirir. Sistem bu bildirimi dört adımda denetler:
+
+      1. Sistem bildirimin HMAC-SHA256 imzasını denetler. Bu imza, bildirimin gerçekten ödeme hizmetinden geldiğini gösterir.
+      2. Sistem her referans kodu için tek bir kayıt tutar.
+      3. Sistem ödemenin durumunu ödeme hizmetinden yeniden okur.
+      4. Tutar, para birimi ve plan tutarsa sistem ödemeyi işler.
+
+      - Sistem bir ödemeyi aboneliğe yalnız bir kez işler.
+      - Platform bir ödeme bildirimi gönderebilir. Sistem bu bildirimi yönetim paneline yeniden sorar. Sistem isteğin içeriğine güvenmez.
+      - Her yazma isteği benzersiz bir anahtar taşır. Aynı istek iki kez gelirse sistem işi bir kez yapar.
+      - Satın alma yalnız açık pazarlarda tamamlanır. Bugün tek açık pazar Türkiye'dir.
+      - API, programların birbiriyle konuştuğu kapıdır. API ile ödeme başlatma planlandı.
+
+      ## Yenileme ve geciken ödeme
+
+      - Abonelik her dönemin sonunda yenilenir.
+      - Şirket yenilemeyi dönem sonunda durdurabilir.
+      - Ödeme gecikirse şirket ek süre alır. Ek sürenin uzunluğu plana göre değişir.
+      - Ödeme başarısız olursa şirket ödemeyi elle yeniden dener. Her deneme yeni bir anahtar kullanır. Sistem otomatik ödeme hatırlatması göndermez.
+
+      ## Fiyat, vergi ve fatura
+
+      - Sistem Türk lirası fiyatını günlük resmî kurdan hesaplar. Bu kur yoksa sistem yedek bir kaynak kullanır.
+      - Vergiyi fatura adresinin ülkesi belirler.
+      - Sistem her satırı bankacı yuvarlamasıyla yuvarlar. Bu yöntemde tam yarım değer en yakın çift sayıya gider.
+      - Vergi bilinmiyorsa sistem satın almayı durdurur.
+      - Adres biçimi fatura adresinin ülkesine göre değişir.
+      - Sistem vergi numarasını denetler. Numara geçerli ya da geçersiz çıkar. Denetim yapılamazsa sistem bunu da bildirir.
+      - Şirket kendi faturasını indirebilir.
+      - Şirket muhasebesini {{product}} içinde tutabilir. Bu şirketler için KDV şablonları hazırdır. Şablonlarda yüzde 20, yüzde 10 ve yüzde 1 oranları vardır.
+      - Kişi kullanım şartlarını kabul edince sistem bunu kaydeder. Kayıtta şartların sürümü ve gösterilen dil yer alır. Bu kayıtlar sonradan değiştirilemez.
+      - e-Fatura ve e-Arşiv desteği planlandı.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: Deneme süresi ne kadar?
+        a: Deneme süresi 14 gündür. Süre bitince uygulama salt okunur olur.
+      - q: Ödeme başarısız olursa ne olur?
+        a: Şirket ödemeyi elle yeniden dener. Sistem otomatik hatırlatma göndermez. Ödeme gecikirse şirket plana göre ek süre alır.
+      - q: e-Fatura kesebilir miyiz?
+        a: Henüz kesemezsiniz. e-Fatura ve e-Arşiv desteği planlandı.

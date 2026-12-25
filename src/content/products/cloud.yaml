@@ -3,177 +3,233 @@ type: product
 owner: site-team
 image: product-cloud
 order: 4
-readiness: planned
-demo: true
+readiness: progress
 capabilities:
   - id: hosting
-    readiness: planned
+    readiness: progress
     items:
-      - { id: managed-sites, readiness: planned }
-      - { id: backups, readiness: planned }
-      - { id: environments, readiness: planned }
-      - { id: monitoring, readiness: planned }
+      - { id: managed-sites, readiness: progress }
+      - { id: environments, readiness: progress }
+      - { id: deploy-images, readiness: ready }
+      - { id: backups, readiness: progress }
+      - { id: monitoring, readiness: progress }
+      - { id: tenant-limits, readiness: ready }
 sections:
   - id: plans
     type: pricing
-    demo: true
+    hide_price: true
     product: cloud
     items:
-      - { id: plan-trial, plan: Deneme, price: 0 }
-      - { id: plan-start, plan: Başlangıç, price: 49 }
-      - { id: plan-growth, plan: Büyüme, price: 149, featured: true }
+      - { id: plan-trial, plan: Deneme, price: null }
+      - { id: plan-start, plan: Başlangıç, price: null }
+      - { id: plan-growth, plan: Büyüme, price: null }
       - { id: plan-enterprise, plan: Kurumsal, price: null }
 translations:
   de-DE:
     status: published
     slug: cloud
     title: "{{product}} Cloud"
-    summary: "{{product}} als verwalteter Dienst, derzeit in Entwicklung. Wir werden Ihre Mandanten-Instanzen in Rechenzentren in Deutschland betreiben, und Sie können sich ganz Ihrer Anwendung widmen."
+    summary: "{{product}} als verwalteter Dienst bei einem europäischen Cloud-Anbieter. Der Code ist geschrieben, die Umgebungen sind aber noch nicht installiert."
     blocks:
       problem:
-        md: Ein mandantenfähiges System selbst zu betreiben frisst Zeit. Server, Sicherungen, Updates und Überwachung verlangen ein eigenes Team, und dieses Team schläft selten ruhig. Mit {{product}} Cloud nehmen wir Ihnen diese Arbeit ab.
+        md: |
+          Ein mandantenfähiges System selbst zu betreiben kostet Zeit. Server, Sicherungen, Updates und Überwachung brauchen ein eigenes Team. Mit {{product}} Cloud soll unser Team diese Arbeit übernehmen.
+
+          Heute ist der Betrieb geplant, und der Code für die Bereitstellung ist geschrieben. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung. Ein Starttermin ist noch nicht veröffentlicht.
       integrations:
         md: |
-          - **Hosting in der EU** in Rechenzentren in Deutschland und Finnland.
-          - **Vier Umgebungen:** alpha, beta, rc und production.
-          - **Anmeldung über OIDC** mit {{idp}} oder Ihrem eigenen Anbieter.
+          - **Ein europäischer Cloud-Anbieter** stellt Server und Objektspeicher.
+          - **Vier Umgebungen:** alpha, beta, rc und prod. Alpha folgt dem Hauptzweig. Den Schritt in die nächste Umgebung gibt ein Mensch frei.
+          - **Container je Komponente:** Mandanten-Site, Identitätsserver, Identitätsabgleich und Hosting-Kontrollpanel. Davor steht ein Edge-Proxy.
+          - **Anmeldung über OIDC** mit {{idp}}.
+
+          Mehr dazu steht auf den Seiten [Skalierung](/~features/scale), [Unternehmensfunktionen](/~features/enterprise) und [Abonnement und Abrechnung](/~features/billing).
       pricing:
-        md: Alle Preise verstehen sich pro Mandant und Monat in Euro, zuzüglich Umsatzsteuer.
+        md: |
+          Die Namen und Grenzen der Tarife sind im Code festgelegt. Preise sind noch nicht veröffentlicht. Fragen Sie uns nach einem Angebot.
+
+          Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar. Käufe lassen sich heute nur in der Türkei abschließen.
     texts:
       hosting:
         title: "Verwalteter Betrieb"
-        text: "Wir betreiben, sichern und überwachen Ihre Mandanten-Sites, damit Sie sich nicht darum kümmern müssen."
+        text: "Unser Team soll die Mandanten-Sites betreiben, sichern und überwachen. Der Code dafür ist geschrieben. Die Umgebungen sind noch nicht installiert."
       managed-sites:
-        title: "Sites auf Knopfdruck"
-        text: "Neue Mandanten-Instanzen entstehen automatisch über die Mandanten- und Instanzverwaltung."
-      backups:
-        title: "Tägliche Sicherungen"
-        text: "Jeden Tag eine Sicherung, jede davon 30 Tage aufbewahrt."
+        title: "Sites eröffnen"
+        text: "Eine Firma beantragt ihre Site über die API. Die Anfrage durchläuft drei Schritte: gespeichert, bestellt, eingerichtet. Der automatische Abgleich der Tarife ist noch nicht angeschlossen."
       environments:
         title: "Vier Umgebungen"
-        text: "Jede Änderung reist von alpha über beta und rc bis nach production."
+        text: "Jede Änderung geht von alpha über beta und rc nach prod. Jeden Schritt gibt ein Mensch frei. Keine dieser Umgebungen ist bisher installiert."
+      deploy-images:
+        title: "Container je Komponente"
+        text: "Jede Komponente hat ein eigenes Container-Image. Jede Umgebung läuft als eigene Gruppe von Containern hinter einem Edge-Proxy."
+      backups:
+        title: "Sicherungen"
+        text: "Vor jeder Bereitstellung legt das System eine Sicherung mit Prüfsummen an. Auf rc und prod ist eine Kopie an einem anderen Ort Pflicht. Geplante Sicherungen sind noch nicht eingerichtet."
       monitoring:
-        title: "Überwachung rund um die Uhr"
-        text: "Wir wollen Störungen erkennen, bevor Ihre Nutzerinnen und Nutzer sie bemerken."
+        title: "Überwachung"
+        text: "Regeln für Alarme und Kapazität sind geschrieben. Die Fehlererfassung soll auf eigenen Servern laufen. Die Regeln werden noch nicht automatisch angewendet."
+      tenant-limits:
+        title: "Faire Last zwischen Mandanten"
+        text: "Anfrage- und Massengrenzen gelten je Firma. Starke Last bei einer Firma soll die anderen nicht bremsen."
       plans:
-        title: "Vorläufige Preise"
-        text: "Monatlich kündbar. Preise pro Mandant. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht."
+        title: "Tarife"
+        text: "Die Tarife unterscheiden sich in Speicher und E-Mail-Menge. Preise sind noch nicht veröffentlicht."
       plan-trial:
-        text: "14 Tage lang alle Funktionen testen."
-        features: [1 Mandant, 5 Personen, Community-Support]
+        text: "Der Testtarif. Sie testen {{product}} 14 Tage kostenlos. Danach ist die Anwendung nur noch lesbar."
+        features: [14 Tage, 1 GB Dateispeicher, 1 GB Datenbank, Kein E-Mail-Versand]
       plan-start:
-        text: "Für kleine Teams, die mit einer Anwendung starten."
-        features: [1 Mandant, 25 Personen, Tägliche Sicherungen, Standard-Support]
+        text: "Der Einstiegstarif (Starter) des verwalteten Dienstes."
+        features: [5 GB Dateispeicher, 5 GB Datenbank, 500 E-Mails pro Tag]
       plan-growth:
-        text: "Für wachsende Teams mit mehreren Anwendungen."
-        features: [Bis zu 5 Mandanten, 250 Personen, KI-Assistent, Standard-Support]
+        text: "Der Wachstumstarif (Growth) mit mehr Platz für Dateien und E-Mails."
+        features: [10 GB Dateispeicher, 10 GB Datenbank, 2.000 E-Mails pro Tag]
       plan-enterprise:
-        text: "Für große Organisationen mit eigenen Regeln und Anforderungen."
-        features: [Unbegrenzt viele Mandanten, Eigener Identitätsanbieter, Premium-Support, Auftragsverarbeitungsvertrag]
+        text: "Der Tarif für Unternehmen. Unser Team vergibt ihn nach einem Angebot."
+        features: [20 GB Dateispeicher, 20 GB Datenbank, E-Mail-Menge laut Angebot, Eigene Anwendungen nur in diesem Tarif]
     faq:
       - q: Wo liegen unsere Daten?
-        a: In Rechenzentren in Deutschland und Finnland (EU). Jeder Mandant hat eine eigene Datenbank.
+        a: Auf Servern eines europäischen Cloud-Anbieters. Jeder Mandant hat eine eigene Datenbank. Die Umgebungen sind noch nicht installiert.
       - q: Kann ich später selbst hosten?
-        a: Ja. Der Code steht unter der MIT-Lizenz, Sie sind also nicht an uns gebunden. Wir unterstützen den Umzug in Ihren eigenen Betrieb.
+        a: Ja. Der Quellcode ist offen. Der Kern steht unter der MIT-Lizenz. Eine Erweiterung des Hosting-Kontrollpanels steht unter AGPL-3.0. Vor dem Austritt lädt die Administration alle Datensätze und Anhänge als ein Archiv herunter.
+      - q: Wann startet die Cloud?
+        a: Ein Termin ist noch nicht veröffentlicht. Der Code ist zusammengeführt und getestet. Unsere DevOps-Leitung installiert die Umgebungen. Jede Freigabe bestätigt der Projektverantwortliche.
   en-GB:
     status: published
     slug: cloud
     title: "{{product}} Cloud"
-    summary: "{{product}} as a managed service. We will run your tenant instances in data centres in Germany while you give your full attention to your application."
+    summary: "{{product}} as a managed service on a European cloud provider. The deployment code is written, but the environments are not installed yet."
     blocks:
       problem:
-        md: Running a multi-tenant system yourself eats time. Servers, backups, updates and monitoring demand a team of their own, and that team rarely sleeps soundly. With {{product}} Cloud, we take that work off your hands.
+        md: |
+          Running a multi-tenant system yourself takes time. Servers, backups, updates and monitoring need a team of their own. With {{product}} Cloud, our team is to take on this work.
+
+          Today the operation is planned, and the deployment code is written. The environments are not installed yet. Our DevOps lead does the installation. No start date is published yet.
       integrations:
         md: |
-          - **Hosting in the EU** in data centres in Germany and Finland.
-          - **Four environments:** alpha, beta, rc and production.
-          - **Sign-in over OIDC** with {{idp}} or your own provider.
+          - **A European cloud provider** supplies servers and object storage.
+          - **Four environments:** alpha, beta, rc and prod. Alpha follows the main branch. A person approves each step to the next environment.
+          - **Containers per component:** tenant site, identity server, identity sync and hosting control panel. An edge proxy sits in front.
+          - **Sign-in over OIDC** with {{idp}}.
+
+          More is on the pages [scale](/~features/scale), [enterprise features](/~features/enterprise) and [subscriptions and billing](/~features/billing).
       pricing:
-        md: All prices are per tenant per month, in euros, excluding VAT.
+        md: |
+          The plan names and limits are set in the code. Prices are not published yet. Ask us for an offer.
+
+          The trial lasts 14 days. After that, the application is read-only. Today, purchases can be completed only in Türkiye.
     texts:
       hosting:
         title: "Managed operation"
-        text: "We run, back up and monitor your tenant sites, so that you do not have to."
+        text: "Our team is to run, back up and monitor the tenant sites. The code for this is written. The environments are not installed yet."
       managed-sites:
-        title: "Sites at the push of a button"
-        text: "New tenant instances are created automatically by tenant and site management."
-      backups:
-        title: "Daily backups"
-        text: "A backup every day, each one kept for 30 days."
+        title: "Opening sites"
+        text: "A company requests its site through the API. The request passes three steps: saved, ordered, set up. The automatic plan sync is not connected yet."
       environments:
         title: "Four environments"
-        text: "Every change travels from alpha through beta and rc to production."
+        text: "Every change goes from alpha through beta and rc to prod. A person approves each step. None of these environments is installed yet."
+      deploy-images:
+        title: "Containers per component"
+        text: "Each component has its own container image. Each environment runs as its own group of containers behind an edge proxy."
+      backups:
+        title: "Backups"
+        text: "Before each deployment, the system makes a backup with checksums. On rc and prod, an off-site copy is required. Scheduled backups are not set up yet."
       monitoring:
-        title: "Round-the-clock monitoring"
-        text: "We aim to detect incidents before your users notice them."
+        title: "Monitoring"
+        text: "Rules for alerts and capacity are written. Error tracking is to run on our own servers. The rules are not applied automatically yet."
+      tenant-limits:
+        title: "Fair load between tenants"
+        text: "Request and bulk limits apply per company. Heavy use by one company should not slow the others."
       plans:
-        title: "Provisional prices"
-        text: "Cancellable monthly. Prices per tenant. The prices are provisional. The final price list is not published yet."
+        title: "Plans"
+        text: "The plans differ in storage and in the amount of email. Prices are not published yet."
       plan-trial:
-        text: "Try every feature for 14 days."
-        features: [1 tenant, 5 users, Community support]
+        text: "The trial plan. You try {{product}} free of charge for 14 days. After that, the application is read-only."
+        features: [14 days, 1 GB file storage, 1 GB database, No email sending]
       plan-start:
-        text: "For small teams starting out with one application."
-        features: [1 tenant, 25 users, Daily backups, Standard support]
+        text: "The starter plan of the managed service."
+        features: [5 GB file storage, 5 GB database, 500 emails per day]
       plan-growth:
-        text: "For growing teams running several applications."
-        features: [Up to 5 tenants, 250 users, AI assistant, Standard support]
+        text: "The growth plan, with more room for files and email."
+        features: [10 GB file storage, 10 GB database, "2,000 emails per day"]
       plan-enterprise:
-        text: "For large organisations with rules and requirements of their own."
-        features: [Unlimited tenants, Your own identity provider, Premium support, Data processing agreement]
+        text: "The enterprise plan. Our team assigns it after an offer."
+        features: [20 GB file storage, 20 GB database, Email amount set in the offer, Custom apps only on this plan]
     faq:
       - q: Where is my data stored?
-        a: In data centres in Germany and Finland (EU). Each tenant has its own database.
+        a: On servers of a European cloud provider. Each tenant has its own database. The environments are not installed yet.
       - q: Can I host it myself later?
-        a: Yes. The code is released under the MIT licence, so you are never tied to us. We will help you move to running it yourself.
+        a: Yes. The source code is open. The core is under the MIT licence. One extension of the hosting control panel is under AGPL-3.0. Before leaving, an administrator downloads all records and attachments as one archive.
+      - q: When does the cloud start?
+        a: No date is published yet. The code is merged and tested. Our DevOps lead installs the environments. The project owner approves each release.
   tr-TR:
     status: published
     slug: bulut
     title: "{{product}} Cloud"
-    summary: "{{product}} ürününü yönetilen bir hizmet olarak sunmaya hazırlanıyoruz. Kiracı sitelerinizi Almanya'daki veri merkezlerinde biz çalıştıracağız, siz de bütün dikkatinizi uygulamanıza verebileceksiniz."
+    summary: "{{product}} ürününü Avrupalı bir bulut sağlayıcısında yönetilen hizmet olarak sunacağız. Kurulum kodu hazırdır ama ortamlar henüz kurulmadı."
     blocks:
       problem:
-        md: Çok kiracılı bir sistemi kendiniz işletmek, zamanınızı sessizce kemirir. Sunucular, yedekler, güncellemeler ve izleme başlı başına bir ekip ister ve o ekibin uykusu nadiren rahat geçer. {{product}} Cloud ile bu yükü sizin yerinize biz taşırız.
+        md: |
+          Çok kiracılı bir sistemi kendiniz işletmek zaman alır. Kiracı, {{product}} kullanan bir şirkettir. Sunucular, yedekler, güncellemeler ve izleme ayrı bir ekip ister. Bu işi {{product}} Cloud hizmetinde ekibimiz üstlenecek.
+
+          Bugün işletme planı hazır. Kurulum kodu da yazıldı. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak. Başlangıç tarihi henüz açıklanmadı.
       integrations:
         md: |
-          - **AB içinde barındırma.** Veri merkezleri Almanya ve Finlandiya'dadır.
-          - **Dört ortam:** alpha, beta, rc ve production.
-          - **OIDC ile giriş.** {{idp}} ürününü ya da kendi sağlayıcınızı kullanabilirsiniz.
+          - **Avrupalı bir bulut sağlayıcısı** sunucuları ve dosya deposunu sağlar. Bulut sağlayıcısı, sunucu kiralayan bir şirkettir.
+          - **Dört ortam vardır.** Ortamların adları alpha, beta, rc ve prod olur. Ortam, yazılımın çalıştığı ayrı bir sunucu düzenidir. Alpha ortamı ana daldaki kodu izler. Kod bir sonraki ortama geçmeden önce bir kişi onay verir.
+          - **Her parça kendi kapsayıcısında çalışır.** Kapsayıcı, bir programı gereken her şeyle birlikte taşıyan pakettir. Parçalar kiracı sitesi, kimlik sunucusu, kimlik eşitleme ve barındırma panelidir. Önlerinde bir giriş sunucusu durur.
+          - **OIDC ile giriş.** OIDC, güvenli giriş için ortak bir standarttır. Kişiler {{idp}} ile giriş yapar.
+
+          Ayrıntıları şu sayfalarda okuyabilirsiniz:
+
+          - [Artan kullanım](/~features/scale)
+          - [Kurumsal özellikler](/~features/enterprise)
+          - [Abonelik ve ödeme](/~features/billing)
       pricing:
-        md: Bütün fiyatlar kiracı başına, aylık ve avro cinsindendir. KDV fiyatlara dâhil değildir.
+        md: |
+          Planların adları ve sınırları kodda yazılıdır. Fiyatlar henüz yayımlanmadı. Teklif için bize yazabilirsiniz.
+
+          Deneme süresi 14 gündür. Süre bitince uygulamada yalnız okuma yapılır. Satın alma bugün yalnız Türkiye'de tamamlanır.
     texts:
       hosting:
-        title: "Yönetilen barındırma"
-        text: "Kiracı sitelerinizi biz çalıştırır, yedekler ve izleriz. Bu yük sizin omzunuzda kalmaz."
+        title: "Yönetilen işletme"
+        text: "Kiracı sitelerini ekibimiz çalıştıracak, yedekleyecek ve izleyecek. Bu işin kodu yazıldı. Ortamlar henüz kurulmadı."
       managed-sites:
-        title: "Tek tıkla site"
-        text: "Yeni kiracı siteleri, kiracı ve site yönetimi aracılığıyla kendiliğinden kurulur."
-      backups:
-        title: "Günlük yedek"
-        text: "Her gün bir yedek alınır ve her yedek 30 gün saklanır."
+        title: "Site açma"
+        text: "Şirket sitesini API ile ister. API, programların birbiriyle konuştuğu kapıdır. İstek üç adımda ilerler. Planların otomatik eşitlenmesi henüz bağlanmadı."
       environments:
         title: "Dört ortam"
-        text: "Her değişiklik alpha, beta ve rc duraklarından geçerek production ortamına ulaşır."
+        text: "Her değişiklik alpha, beta ve rc ortamlarından geçip prod ortamına ulaşır. Her geçişi bir kişi onaylar. Bu ortamların hiçbiri henüz kurulmadı."
+      deploy-images:
+        title: "Her parça için kapsayıcı"
+        text: "Her parçanın kendi kapsayıcı paketi vardır. Her ortam ayrı bir kapsayıcı grubu olarak çalışır."
+      backups:
+        title: "Yedekler"
+        text: "Sistem her kurulumdan önce bir yedek alır. Sistem yedeğin bozulmadığını denetler. Yedeğin bir kopyası rc ve prod ortamında başka bir yerde de durmalıdır. Takvimli yedekler henüz kurulmadı."
       monitoring:
-        title: "Gece gündüz izleme"
-        text: "Arızalar, kullanıcılarınız fark etmeden yakalanır."
+        title: "İzleme"
+        text: "Uyarı ve kapasite kuralları yazıldı. Hata kayıtları kendi sunucularımızda tutulacak. Kurallar henüz kendiliğinden uygulanmıyor."
+      tenant-limits:
+        title: "Kiracılar arasında adil yük"
+        text: "İstek ve toplu işlem sınırları her şirket için ayrı çalışır. Bir şirketin yoğun kullanımı diğer şirketleri yavaşlatmamalıdır."
       plans:
-        title: "Geçici fiyatlar"
-        text: "Aboneliği dilediğiniz ay iptal edebileceksiniz. Her kiracı ayrı ücretlendirilir. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı."
+        title: "Planlar"
+        text: "Planlar dosya alanı ve e-posta sayısıyla ayrılır. Fiyatlar henüz yayımlanmadı."
       plan-trial:
-        text: "Hizmet açılınca bütün işlevleri 14 gün boyunca deneyebileceksiniz."
-        features: [1 kiracı, 5 kullanıcı, Topluluk desteği]
+        text: "Deneme planı. {{product}} ürününü 14 gün ücretsiz denersiniz. Süre bitince uygulamada yalnız okuma yapılır."
+        features: [14 gün, 1 GB dosya alanı, 1 GB veritabanı, E-posta gönderimi yok]
       plan-start:
-        text: "Tek bir uygulamayla yola çıkan küçük ekipler için."
-        features: [1 kiracı, 25 kullanıcı, Günlük yedek, Standart destek]
+        text: "Yönetilen hizmetin giriş planı."
+        features: [5 GB dosya alanı, 5 GB veritabanı, Günde 500 e-posta]
       plan-growth:
-        text: "Birden çok uygulamayı yürüten, büyüyen ekipler için."
-        features: [En fazla 5 kiracı, 250 kullanıcı, AI asistanı, Standart destek]
+        text: "Dosyalar ve e-postalar için daha çok yer veren plan."
+        features: [10 GB dosya alanı, 10 GB veritabanı, Günde 2.000 e-posta]
       plan-enterprise:
-        text: "Kendi kuralları ve gereksinimleri olan büyük kurumlar için."
-        features: [Sınırsız kiracı, Kendi kimlik sağlayıcınız, Premium destek, Veri işleme sözleşmesi]
+        text: "Kurumlar için plan. Ekibimiz bu planı tekliften sonra açar."
+        features: [20 GB dosya alanı, 20 GB veritabanı, E-posta sayısı teklifte belirlenir, Özel uygulama yalnız bu planda açılır]
     faq:
       - q: Verilerimiz nerede durur?
-        a: Verileriniz Almanya ve Finlandiya'daki veri merkezlerinde (AB) durur. Her kiracının kendi veri tabanı vardır.
+        a: "Verileriniz Avrupalı bir bulut sağlayıcısının sunucularında duracak. Her kiracının kendi veritabanı vardır. Ortamlar henüz kurulmadı."
       - q: Sonra kendi sunucumda çalıştırabilir miyim?
-        a: Evet. Kod MIT lisansı altındadır, yani bize bağlı kalmazsınız. Kendi sunucularınıza geçerken bu yolda size eşlik ederiz.
+        a: "Evet. Kaynak kod açıktır. Çekirdek MIT lisansıyla sunulur. Barındırma panelinin bir eklentisi AGPL-3.0 lisanslıdır. Yönetici ayrılmadan önce bütün kayıtları ve ekleri tek bir arşiv olarak indirir."
+      - q: Bulut ne zaman başlayacak?
+        a: "Başlangıç tarihi henüz açıklanmadı. Kod ana dalda. Kodu testler denetliyor. Ortamları DevOps sorumlumuz kuracak. Her sürümü proje sahibi onaylar."

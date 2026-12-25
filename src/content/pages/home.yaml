@@ -3,11 +3,10 @@ type: page
 owner: site-team
 image: hero-team-laptop
 sections:
-  - { id: hero, type: hero, primary: "/~page/products", secondary: "/~page/contact" }
+  - { id: hero, type: hero, primary: "/~page/platform", secondary: "/~page/contact" }
   - id: logos
     type: logos
-    demo: true
-    items: [Nordlicht Logistik, Atlas Ölçüm, Brightwell Analytics, Kestrel Health, Lindenberg Bau, Marmara Lojistik]
+    items: [OIDC, OAuth 2.0, PKCE, WebAuthn, TOTP, OpenAPI 3.1, MCP, HMAC]
   - { id: status, type: notice }
   - id: audience
     type: iconlist
@@ -17,10 +16,10 @@ sections:
       - { id: aud-isv, icon: building }
       - { id: aud-platform, icon: server }
       - { id: aud-agencies, icon: handshake }
-  - { id: products, type: collection, source: products }
+  - { id: platform, type: collection, source: features, limit: 6 }
+  - { id: products, type: collection, source: products, band: true }
   - id: how
     type: tabs
-    band: true
     items:
       - { id: how-model, icon: code }
       - { id: how-tenants, icon: layers }
@@ -28,6 +27,7 @@ sections:
       - { id: how-panel, icon: compass }
   - id: why
     type: bento
+    band: true
     items:
       - { id: why-open, icon: code, size: wide, photo: product-sdk }
       - { id: why-headless, icon: layers }
@@ -37,44 +37,34 @@ sections:
       - { id: why-kvkk, icon: shield, size: wide }
   - id: stats
     type: stats
-    demo: true
-    band: true
     items:
-      - { id: stat-tenants, value: 120, suffix: "+" }
-      - { id: stat-uptime, value: 99.95, unit: percent }
-      - { id: stat-faster, value: 40, unit: percent }
-      - { id: stat-languages, value: 3 }
-  - { id: arch, type: diagram, diagram: arch }
-  - { id: solutions, type: collection, source: solutions, band: true }
+      - { id: stat-contracts, value: 27 }
+      - { id: stat-operations, value: 241 }
+      - { id: stat-tools, value: 19 }
+      - { id: stat-languages, value: 2 }
+  - { id: arch, type: diagram, diagram: arch, band: true }
+  - { id: solutions, type: collection, source: solutions }
   - id: pricing
     type: pricing
-    demo: true
     product: cloud
-    items:
-      - { id: home-plan-trial, plan: Deneme, price: 0 }
-      - { id: home-plan-start, plan: Başlangıç, price: 49 }
-      - { id: home-plan-growth, plan: Büyüme, price: 149, featured: true }
-      - { id: home-plan-enterprise, plan: Kurumsal, price: null }
-  - id: highlight
-    type: quote
-    demo: true
-    band: true
-    person: Kerem Aksoy
-    company: Atlas Ölçüm A.Ş.
-    photo: portrait-kerem-aksoy
-  - { id: stories, type: collection, source: customer_stories, limit: 3 }
-  - id: quotes
-    type: testimonials
-    demo: true
+    hide_price: true
     band: true
     items:
-      - { id: quote-1, person: Johanna Brandt, company: Nordlicht Logistik GmbH, photo: portrait-johanna-brandt }
-      - { id: quote-3, person: Imogen Ashford, company: Brightwell Analytics Ltd., photo: portrait-imogen-ashford }
-  - { id: news, type: collection, source: news, limit: 3 }
+      - { id: home-plan-trial, plan: Deneme }
+      - { id: home-plan-start, plan: Başlangıç }
+      - { id: home-plan-growth, plan: Büyüme, featured: true }
+      - { id: home-plan-enterprise, plan: Kurumsal }
+  - { id: highlight, type: pullquote }
+  - { id: stories, type: collection, source: customer_stories, limit: 3, band: true }
+  - id: principles
+    type: features
+    items:
+      - { id: principle-approval, icon: spark }
+      - { id: principle-contract, icon: code }
+      - { id: principle-evidence, icon: shield }
+  - { id: news, type: collection, source: news, limit: 3, band: true }
   - id: faq
     type: faq
-    demo: true
-    band: true
     items:
       - { id: faq-licence }
       - { id: faq-hosting }
@@ -84,549 +74,581 @@ sections:
       - { id: faq-price }
   - id: links
     type: cards
+    band: true
     items:
+      - { id: link-platform, target: "/~page/platform" }
       - { id: link-resources, target: "/~page/resources" }
       - { id: link-github, target: "{{github}}" }
       - { id: link-appsite, target: "{{appsite}}" }
-  - { id: cta, type: cta, target: contact, intent: sales, band: true }
+  - { id: cta, type: cta, target: contact, intent: sales }
 translations:
   de-DE:
     status: published
-    title: Bauen Sie Ihr Haus, nicht schon wieder den Keller
-    summary: "{{product}} ist ein Open-Source-SaaS-SDK auf Basis eines bewährten Anwendungs-Frameworks. Mandanten, Anmeldung, Berechtigungen und ein Headless Panel sind schon eingebaut, damit Ihr Team dort anfängt, wo Ihr Produkt wirklich beginnt: bei dem, was es unverwechselbar macht."
+    title: Die Grundlage für mandantenfähige SaaS-Anwendungen
+    summary: "{{product}} ist eine offene SaaS-Plattform: eigene Datenbank je Mandant, OIDC-Anmeldung, Abonnements, KI mit menschlicher Freigabe und 27 OpenAPI-Verträge."
     texts:
       hero:
-        eyebrow: In Entwicklung, noch nicht live
-        md: "Ein SDK ist ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler ihre eigene Software bauen. Der Code steht unter der MIT-Lizenz: offen zum Lesen, Ändern und Weitergeben."
-        primary: Produkte entdecken
+        eyebrow: Code fertig, Installation steht an
+        md: "Ein SDK ist ein Werkzeugkasten für Entwicklerteams. {{product}} bringt Mandanten, Anmeldung, Berechtigungen, Abrechnung und KI mit Freigabe schon mit. Ihr Team schreibt nur noch die eigene Fachlogik."
+        primary: Plattform ansehen
         secondary: Schreiben Sie uns
       logos:
-        title: Diese Teams planen schon mit {{product}}
+        title: Gebaut auf offenen Standards
       status:
         title: Stand der Entwicklung
-        notice_title: In Entwicklung, noch nicht live
-        md: "{{product}} ist noch nicht live. Registrierung, Bezahlung und Kundenarbeitsbereiche gibt es noch nicht. Jede Funktion auf dieser Website zeigt ihren aktuellen Status."
+        notice_title: Der Code ist fertig, die Installation übernimmt unsere DevOps-Leitung
+        md: "Der Code aller fünf Ausbaustufen ist im Hauptzweig zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Registrierung und Bezahlung öffnen wir, sobald die Umgebungen laufen. Jede Funktion auf dieser Website nennt ihren Status."
       audience:
-        title: Für wen wir das Fundament gießen
-        text: Vier Arten von Teams kennen das Gefühl, jedes Mal wieder beim Keller anzufangen. Für sie ist {{product}} gemacht.
+        title: Für wen {{product}} gemacht ist
+        text: Vier Arten von Teams bauen immer wieder dieselbe Grundlage. Für sie ist {{product}} gemacht.
       aud-founders:
         title: SaaS-Gründerinnen und -Gründer
-        text: Sie haben eine Idee, die einen Markt verändern kann, und keine Zeit für Anmeldemasken. Ihr erstes Quartal gehört dem Produkt, nicht der Infrastruktur.
+        text: Sie wollen ein Produkt bauen, keine Anmeldemasken. Anmeldung, Tarife und Mandanten bringt {{product}} mit.
       aud-isv:
         title: Softwarehäuser auf dem Weg zur Mandantenfähigkeit
-        text: Ihre Software läuft heute bei jedem Kunden als eigene Installation. Morgen soll sie als Dienst laufen, ohne dass ein Kunde die Daten eines anderen je zu Gesicht bekommt.
+        text: Ihre Software läuft heute bei jedem Kunden als eigene Installation. Mit {{product}} läuft sie als Dienst, und jede Firma hat eine eigene Datenbank.
       aud-platform:
         title: Interne Plattformteams
-        text: Sie bauen Fachanwendungen für die eigenen Abteilungen und wollen dafür ein gemeinsames Fundament, das vor Revision, Datenschutz und Betrieb gleichermaßen besteht.
+        text: Sie bauen Fachanwendungen für die eigenen Abteilungen. Sie brauchen Berechtigungen, Prüfprotokolle und Datenschutz auf einer gemeinsamen Grundlage.
       aud-agencies:
-        title: Agenturen und Integratoren
-        text: Sie liefern Anwendungen für viele Auftraggeber. Mit {{product}} beginnt jedes Projekt auf festem Grund statt auf der grünen Wiese.
+        title: Agenturen, Integratoren und Wiederverkäufer
+        text: Sie betreuen viele Kundenfirmen. Das Wiederverkäufer-Modul zeigt Ihre Kunden und ihren Status, aber nie ihre Geschäftsdaten.
+      platform:
+        title: Was die Plattform mitbringt
+        text: Jeder Bereich ist am Hauptzweig des Produkt-Repositorys geprüft. Alle Bereiche finden Sie auf der Seite Plattform.
       products:
         title: Produkte
-        text: Vom Werkzeugkasten bis zum Betrieb in der Cloud. Jede Karte verrät, wie weit das Produkt gediehen ist.
+        text: Vom Werkzeugkasten bis zum Betrieb in der Cloud. Jede Karte nennt den aktuellen Stand.
       how:
         title: So funktioniert es
-        text: Vier Handgriffe, und aus einem Datenmodell wird ein Dienst, den viele Kunden zugleich nutzen. Wählen Sie einen Schritt.
+        text: Vier Schritte führen vom Datenmodell zu einem Dienst für viele Firmen. Wählen Sie einen Schritt.
       how-model:
-        title: Datenmodell entwerfen
+        title: Datenmodell beschreiben
         md: |
-          Alles beginnt mit Datenmodellen, den Bauplänen Ihrer Anwendung. Ein Datenmodell beschreibt ein Objekt Ihres Fachgebiets, etwa einen Urlaubsantrag oder ein Messgerät, mit seinen Feldern, Regeln und Berechtigungen.
+          Alles beginnt mit Datenmodellen. Ein Datenmodell beschreibt ein Objekt Ihres Fachgebiets mit Feldern, Regeln und Berechtigungen. Ein Beispiel ist ein Urlaubsantrag.
 
-          Sie schreiben keine Tabellen von Hand und keine Formulare. Das Modell ist die einzige Quelle, aus der Datenbank, API und Oberfläche entstehen.
+          Aus dem Modell entstehen Datenbank, API und Oberfläche. Ein Modul beschreibt seine erlaubten Aktionen ausdrücklich. Die Plattform prüft Namenskonflikte schon bei der Installation.
       how-tenants:
         title: Mandanten anlegen
         md: |
-          Die Mandanten- und Instanzverwaltung legt für jeden Kunden eine eigene Instanz mit eigener Datenbank an. Tarife und Rechnungen verwaltet sie gleich mit.
+          Eine Firma beantragt ihre Site über die API. Die Einrichtung läuft in drei sichtbaren Schritten: Anfrage gespeichert, Site bestellt, Einrichtung abgeschlossen.
 
-          Die gemeinsame Plattform-Kern-App bringt Identität, Berechtigungen und Menüs auf jede Site. So bleibt jeder Mandant für sich und doch Teil eines Ganzen.
+          Jede Site hat eine eigene Datenbank. Der Server lehnt jede Anfrage ab, die eine andere Site ansprechen will. [Mehr zur Mandantenfähigkeit](/~features/multi-tenancy)
       how-signin:
         title: Anmeldung verbinden
         md: |
-          Die Anmeldung läuft über OIDC, den offenen Standard, mit dem Anwendungen eine Identität prüfen. Voreingestellt ist {{idp}}, unser Produkt für Identitäts- und Zugriffsverwaltung.
+          Die Anmeldung läuft über OIDC mit PKCE. Voreingestellt ist {{idp}}, unser Produkt für Identitäts- und Zugriffsverwaltung. Passkeys, TOTP und Anmeldung per E-Mail-Link sind eingebaut.
 
-          Hat Ihr Kunde schon einen eigenen Identitätsdienst, tritt dieser an die Stelle von {{idp}}. Am Code Ihrer Anwendung ändert sich dabei nichts.
+          Eine Organisation kann auch ihren eigenen Identitätsanbieter vorschreiben. [Mehr zu Identität und Zugriff](/~features/identity-access)
       how-panel:
         title: Oberfläche entstehen lassen
         md: |
-          Das Headless Panel liest die Definitionen der Datenmodelle über die API und baut daraus Listen, Formulare, Berichte und Druckansichten. Eine eigene Oberfläche müssen Sie dafür nicht zeichnen.
+          Das Panel liest Schema, Formularprüfungen und Hilfetexte über die API. Daraus baut es Listen und Formulare. Eine eigene Oberfläche müssen Sie dafür nicht zeichnen.
 
           - Neue Felder erscheinen, sobald das Modell sie kennt.
-          - Der KI-Assistent schlägt Aktionen vor, ein Mensch gibt sie frei.
-          - Jede Ansicht spricht Deutsch, Englisch und Türkisch.
+          - Die KI schlägt Änderungen vor, ein Mensch gibt sie frei.
+          - Die Produktoberfläche spricht Englisch und Türkisch.
       stats:
         title: "{{product}} in Zahlen"
-        text: Was der Pilotbetrieb bisher zeigt.
-      stat-tenants:
-        title: Mandanten im Pilotbetrieb
-      stat-uptime:
-        title: Verfügbarkeit im Pilotbetrieb
-      stat-faster:
-        title: schnellere Einführung neuer Anwendungen
+        text: Gezählt am 25. Dezember 2026 im Hauptzweig des Produkt-Repositorys.
+      stat-contracts:
+        title: OpenAPI-Verträge
+      stat-operations:
+        title: API-Operationen in diesen Verträgen
+      stat-tools:
+        title: eingebaute Werkzeuge für KI-Agenten
       stat-languages:
-        title: Sprachen auf der Oberfläche
+        title: Sprachen der Produktoberfläche
       why:
         title: Sechs tragende Entscheidungen
-        text: Ein Fundament ist nur so gut wie die Entscheidungen, die man in seinen Beton gießt. Diese sechs tragen alles, was darauf entsteht.
+        text: Diese sechs Entscheidungen tragen alles, was auf {{product}} entsteht.
       why-open:
-        title: Offen unter MIT-Lizenz
-        text: Lesen Sie jede Zeile, ändern Sie, was Sie brauchen, und geben Sie es weiter. Eine Lizenzgebühr fällt nicht an.
+        title: Offener Quellcode
+        text: Der Kern steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Panel steht unter der AGPL-3.0. Sie können jede Zeile lesen und prüfen.
       why-headless:
         title: Headless von Anfang an
-        text: Das Panel spricht mit dem Backend ausschließlich über die API. So gehen beide ihr eigenes Tempo, und die Oberfläche kann sich wandeln, ohne dass am Fundament ein Stein wackelt.
+        text: Das Panel spricht mit dem Backend nur über die API. Jede Schnittstelle ist in einem OpenAPI-Vertrag beschrieben.
       why-tenants:
         title: Jeder Mandant für sich
-        text: "Jeder Mandant bekommt eine eigene Instanz und eine eigene Datenbank. Wände statt Vorhänge: Daten bleiben, wo sie hingehören."
+        text: Jede Firma bekommt eine eigene Site und eine eigene Datenbank. Eine Domain öffnet nur ihre eigene Site.
       why-ai:
         title: KI, die erst fragt
-        text: Die KI schlägt vor, ein Mensch entscheidet. Erst nach seiner Freigabe geschieht etwas, und jede Aktion landet im Protokoll.
+        text: Jede schreibende KI-Aktion ist ein Vorschlag mit Vorschau. Ein Mensch gibt ihn frei. Bei hohem Risiko muss eine zweite Person zustimmen.
       why-signin:
         title: Anmeldung über OIDC
-        text: OIDC ist der verbreitete Standard, mit dem Anwendungen eine Anmeldung prüfen. Voreingestellt ist {{idp}}, doch jeder andere OIDC-Anbieter kann seinen Platz einnehmen.
+        text: Die Anmeldung nutzt OIDC mit PKCE. Voreingestellt ist {{idp}}. Ein anderer OIDC-Anbieter kann an seine Stelle treten.
       why-kvkk:
         title: Datenschutz von Grund auf
-        text: Aufbewahrungsfristen, Anfragen betroffener Personen und das Löschen beim Austritt eines Mandanten gehören zum Fundament. Nachträglich angebaut wird hier nichts.
+        text: Eine Person kann eine Kopie ihrer Daten anfordern. Eine Organisation kann ihre Daten als Paket exportieren. Abgelaufene Datensätze werden nach festen Regeln gelöscht.
       solutions:
         title: Lösungen
-        text: Was Teams auf diesem Fundament errichten.
+        text: Was Teams auf dieser Grundlage bauen können.
       arch:
         title: Vier Schichten, ein klarer Bauplan
         md: |
-          Jede Schicht erledigt genau eine Aufgabe und spricht mit ihren Nachbarn nur über festgelegte Verträge. So bleibt das Ganze verständlich und prüfbar, Stockwerk für Stockwerk.
+          Jede Schicht erledigt eine Aufgabe. Sie spricht mit ihren Nachbarn nur über festgelegte Verträge.
 
           1. **Anmeldung.** Voreingestellt über {{idp}} mit OIDC, auf Wunsch über einen anderen OIDC-Anbieter.
-          2. **Panel und KI.** Das Headless Panel holt seine Daten ausschließlich über die API.
-          3. **Mandanten-Sites.** Jeder Mandant wohnt in einer eigenen Instanz mit eigener Datenbank.
-          4. **Verwaltung und Betrieb.** Die Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen. Die Server stehen in Rechenzentren in Deutschland (EU).
+          2. **Panel und KI.** Das Panel holt seine Daten nur über die API. Die KI arbeitet mit den Rechten der fragenden Person.
+          3. **Mandanten-Sites.** Jede Firma hat eine eigene Site mit eigener Datenbank.
+          4. **Verwaltung und Betrieb.** Das Hosting-Panel verwaltet Sites, Tarife und Rechnungen. Betrieben wird bei einem europäischen Cloud-Anbieter.
 
           [Die Architektur im Detail lesen](/~resources/architecture-layers)
-      quotes:
-        title: Was Pilotteams erzählen
-      quote-1:
-        quote: Früher wanderte jeder Urlaubsantrag als Zettel durch das halbe Haus. In drei Wochen haben wir auf {{app}} umgestellt, und seitdem laufen die Freigaben ohne Papier und ohne Rückfragen.
-        role: Leiterin Personal
-      quote-3:
-        quote: Wir hatten mit Wochen gerechnet. Unser bestehender Identitätsdienst war an einem Nachmittag angebunden, denn OIDC ist ein Standard und kein Versprechen.
-        role: Leiterin Plattformentwicklung
+      pricing:
+        title: Tarife für den Betrieb als Dienst
+        text: Der Code ist offen. Für den Betrieb als Dienst sind vier Tarife angelegt. Die Preise veröffentlichen wir, wenn die Umgebungen laufen.
+        button: Tarif anfragen
+      home-plan-trial:
+        text: Vierzehn Tage alles ausprobieren. Danach ist die Anwendung nur noch lesbar.
+        features: [14 Tage, 1 GB Speicher, 1 GB Datenbank]
+      home-plan-start:
+        text: Für kleine Teams mit einer ersten Anwendung.
+        features: [5 GB Speicher, 5 GB Datenbank, 500 E-Mails pro Tag]
+      home-plan-growth:
+        text: Für Teams mit mehr Daten und mehr Nutzung.
+        features: [10 GB Speicher, 10 GB Datenbank, 2000 E-Mails pro Tag]
+      home-plan-enterprise:
+        text: Für Organisationen mit eigenen Regeln und eigenen Anwendungen.
+        features: [20 GB Speicher, 20 GB Datenbank, Eigene Anwendungen nur in diesem Tarif, Konditionen nach Angebot]
+      highlight:
+        title: Unser Grundsatz
+        quote: Die KI schlägt vor. Ein Mensch entscheidet. Jede Aktion steht im Protokoll.
+        cite: Grundsatz der KI-Schicht von {{product}}
       stories:
-        title: Kundengeschichten
-        text: Wie Teams mit {{product}} arbeiten und was sich dadurch für sie verändert hat.
+        title: Anwendungsbeispiele
+        text: So setzen verschiedene Arten von Firmen die Funktionen von {{product}} ein.
+      principles:
+        title: Woran Sie uns messen können
+        text: Drei Regeln gelten für jede Zeile Code.
+      principle-approval:
+        title: Freigabe vor Wirkung
+        text: Schreibende KI-Aktionen laufen erst nach einer menschlichen Freigabe. Der Server prüft die Vorschau bei der Freigabe noch einmal.
+      principle-contract:
+        title: Erst der Vertrag, dann der Code
+        text: Jede API ist in einem OpenAPI-Vertrag beschrieben. Eine Änderung, die etwas bricht, braucht eine neue Hauptversion.
+      principle-evidence:
+        title: Kein Endpunkt ohne Test
+        text: Jeder Endpunkt hat zwei Pflichttests. Ein anonymer Aufruf wird abgelehnt. Die Daten eines anderen Kontos bleiben unsichtbar.
       news:
-        title: Neues von der Baustelle
-        text: Was wir zuletzt gebaut, geprüft und entschieden haben.
+        title: Neues aus der Entwicklung
+        text: Was wir zuletzt gebaut und entschieden haben.
+      faq:
+        title: Häufige Fragen
+        text: Was Teams uns vor der ersten Zeile Code am häufigsten fragen.
+      faq-licence:
+        title: Unter welcher Lizenz steht {{product}}?
+        text: Der Kern von {{product}} steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Panel steht unter der AGPL-3.0, weil das Panel selbst diese Lizenz nutzt. {{app}} steht unter der GPL-3.0.
+      faq-hosting:
+        title: Muss ich die Cloud nutzen?
+        text: Nein. Der Code ist offen, Sie können ihn selbst betreiben. {{product}} Cloud ist das Angebot für Teams, die den Betrieb abgeben möchten.
+      faq-data:
+        title: Wo liegen unsere Daten?
+        text: Jede Firma hat eine eigene Datenbank. Für den Betrieb als Dienst ist ein europäischer Cloud-Anbieter vorgesehen. Bei eigenem Betrieb wählen Sie den Standort selbst.
+      faq-migration:
+        title: Können wir Daten aus einer bestehenden Anwendung übernehmen?
+        text: Ja. Eine Tabellendatei wird vor dem Import geprüft, ohne dass etwas geschrieben wird. Danach übernehmen Sie die Daten Bereich für Bereich.
+      faq-support:
+        title: Welche Unterstützung bekommen wir?
+        text: Fragen und Fehler melden Sie öffentlich in den GitHub-Issues. Für Einführung und Betrieb bieten wir Dienstleistungen an.
+      faq-price:
+        title: Was kostet {{product}}?
+        text: Der Code kostet nichts. Für {{product}} Cloud sind vier Tarife angelegt. Die Preise veröffentlichen wir, wenn die Umgebungen laufen.
       links:
         title: Tiefer einsteigen
-        text: "Für alle, die es genau wissen wollen: Dokumentation, Quellcode und unsere Website für Kunden."
+        text: "Für alle, die es genau wissen wollen: Plattform, Leitfäden, Quellcode und unsere Website für Kunden."
+      link-platform:
+        title: Plattform
+        text: Alle Bereiche der Plattform, jeder mit Stand und häufigen Fragen.
       link-resources:
         title: Ressourcen
-        text: Praxisnahe Leitfäden zu Architektur, Mandanten, Anmeldung und API-Verträgen.
+        text: Leitfäden zu Architektur, Mandanten, Anmeldung und API-Verträgen.
       link-github:
         title: GitHub
         text: Alle Repositories und Issues der Organisation, offen für jeden Blick.
       link-appsite:
         title: Website für Kunden
         text: Die Vorstellung für Unternehmen und Fachabteilungen, in der Sprache des Alltags.
-      pricing:
-        title: Vorläufige Preise
-        text: Der Code ist frei. Wer den Betrieb lieber uns überlässt, zahlt für {{product}} Cloud einen festen Betrag pro Mandant und Monat. Der Dienst ist geplant. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
-        button: Tarif anfragen
-      home-plan-trial:
-        text: Vierzehn Tage lang alles ausprobieren, ohne Kreditkarte.
-        features: [1 Mandant, 5 Personen, Community-Support]
-      home-plan-start:
-        text: Für kleine Teams, die mit einer ersten Anwendung starten.
-        features: [1 Mandant, 25 Personen, Tägliche Sicherungen, Standard-Support]
-      home-plan-growth:
-        text: Für Teams, deren Anwendungen schneller wachsen als ihre Geduld.
-        features: [Bis zu 5 Mandanten, 250 Personen, KI-Assistent, Standard-Support]
-      home-plan-enterprise:
-        text: Für Organisationen mit eigenen Regeln, eigener Prüfung und eigenem Takt.
-        features: [Unbegrenzt viele Mandanten, Eigener Identitätsanbieter, Premium-Support, Auftragsverarbeitungsvertrag]
-      highlight:
-        title: Stimme aus dem Pilotbetrieb
-        quote: Wir haben zwölf Jahre lang für jeden Kunden eine eigene Installation gepflegt. Mit {{product}} pflegen wir ein einziges Fundament, und jeder Kunde wohnt trotzdem hinter seiner eigenen Tür.
-        role: Technischer Leiter
-      faq:
-        title: Häufige Fragen
-        text: Was Teams uns vor der ersten Zeile Code am häufigsten fragen.
-      faq-licence:
-        title: Unter welcher Lizenz steht {{product}}?
-        text: Der eigene Code von {{product}} steht unter der MIT-Lizenz. Sie dürfen ihn lesen, ändern, in eigene Produkte einbauen und weitergeben. {{app}} steht unter GPL-3.0. Die Open-Source-Komponenten darunter behalten ihre eigenen Lizenzen. Die vollständige Liste senden wir auf Anfrage.
-      faq-hosting:
-        title: Muss ich die Cloud nutzen?
-        text: Nein. Sie können {{product}} auf eigenen Servern betreiben. {{product}} Cloud ist ein zusätzliches Angebot für alle, die den Betrieb abgeben möchten.
-      faq-data:
-        title: Wo liegen unsere Daten?
-        text: In der Cloud, in Rechenzentren in Deutschland und Finnland (EU). Jeder Mandant hat eine eigene Datenbank. Bei eigenem Betrieb entscheiden Sie selbst über den Standort.
-      faq-migration:
-        title: Können wir eine bestehende Anwendung migrieren?
-        text: Ja, Schritt für Schritt. Wir bilden Ihre Daten als Datenmodelle ab, übernehmen Stammdaten über den Datenimport und schalten Bereich für Bereich um, ohne einen großen Stichtag.
-      faq-support:
-        title: Welche Unterstützung bekommen wir?
-        text: Fragen und Fehler landen öffentlich in den GitHub-Issues. Für verbindliche Antwortzeiten, Einführung und Betrieb gibt es unsere Dienstleistungen zu Festpreisen in Euro.
-      faq-price:
-        title: Was kostet {{product}}?
-        text: Das SDK kostet nichts. Für {{product}} Cloud planen wir Tarife ab 49 € pro Mandant und Monat zuzüglich Umsatzsteuer. Der Dienst ist noch nicht live. Die Preise sind vorläufig. Die endgültige Preisliste ist noch nicht veröffentlicht.
       cta:
         title: Was möchten Sie darauf bauen?
-        md: Erzählen Sie uns von Ihrem Vorhaben, ob Skizze auf dem Bierdeckel oder ausgearbeitetes Konzept. Wir zeigen Ihnen ehrlich, wie {{product}} dazu passt und an welchen Stellen noch gebaut wird.
+        md: Erzählen Sie uns von Ihrem Vorhaben. Wir zeigen Ihnen ehrlich, wie {{product}} dazu passt.
         button: Mit unserem Team sprechen
   en-GB:
     status: published
-    title: Build your house, not yet another basement
-    summary: "{{product}} is an open-source SaaS SDK built on a proven application framework. Tenants, sign-in, permissions and a headless panel are already built in, so your team can start where your product truly begins: with whatever makes it unmistakably yours."
+    title: The groundwork for multi-tenant SaaS applications
+    summary: "{{product}} is an open SaaS platform: a database per tenant, OIDC sign-in, subscriptions, AI with human approval and 27 OpenAPI contracts."
     texts:
       hero:
-        eyebrow: In development, not live yet
-        md: "An SDK is a toolkit that developers use to build their own software. The code is released under the MIT licence: open to read, change and pass on."
-        primary: Explore the products
+        eyebrow: Code ready, installation next
+        md: "An SDK is a toolkit for development teams. {{product}} already brings tenants, sign-in, permissions, billing and AI with approval. Your team writes only its own business logic."
+        primary: See the platform
         secondary: Write to us
       logos:
-        title: Teams already planning with {{product}}
+        title: Built on open standards
       status:
         title: Development status
-        notice_title: In development, not live yet
-        md: "{{product}} is not live yet. Sign-up, payment and customer workspaces are not available. Every capability on this site shows its current status."
+        notice_title: The code is ready, our DevOps lead handles the installation
+        md: "The code of all five delivery stages is merged into the main branch and tested. The environments are not installed yet. We open sign-up and payment once the environments run. Every capability on this site shows its status."
       audience:
-        title: Who we pour the foundation for
-        text: Four kinds of team know the feeling of starting from the basement every single time. {{product}} is made for them.
+        title: Who {{product}} is made for
+        text: Four kinds of team build the same groundwork again and again. {{product}} is made for them.
       aud-founders:
         title: SaaS founders
-        text: You have an idea that could reshape a market and no time for sign-in screens. Your first quarter belongs to the product, not to the plumbing.
+        text: You want to build a product, not sign-in screens. {{product}} brings sign-in, plans and tenants with it.
       aud-isv:
         title: Software vendors moving to multi-tenancy
-        text: Today your software runs as a separate installation for every customer. Tomorrow you want it to run as a service, without one customer ever glimpsing another's data.
+        text: Today your software runs as a separate installation for every customer. With {{product}} it runs as a service, and every company has its own database.
       aud-platform:
         title: In-house platform teams
-        text: You build business applications for your own departments and want one shared foundation that satisfies audit, data protection and operations alike.
+        text: You build business applications for your own departments. You need permissions, audit history and data protection on one shared base.
       aud-agencies:
-        title: Agencies and integrators
-        text: You deliver applications for many clients. With {{product}}, every project starts on solid ground instead of an empty field.
+        title: Agencies, integrators and resellers
+        text: You look after many customer companies. The reseller module shows your customers and their status, never their business data.
+      platform:
+        title: What the platform brings
+        text: Each area is checked against the main branch of the product repository. All areas are on the Platform page.
       products:
         title: Products
-        text: From the toolkit to running in the cloud. Each card tells you how far the product has come.
+        text: From the toolkit to running in the cloud. Each card shows the current status.
       how:
         title: How it works
-        text: Four moves turn a data model into a service that many customers use at once. Choose a step.
+        text: Four steps lead from a data model to a service for many companies. Choose a step.
       how-model:
-        title: Model your data
+        title: Describe your data model
         md: |
-          Everything starts with data models, the blueprints of your application. A data model describes a thing in your domain, a leave request or a measuring instrument, say, with its fields, rules and permissions.
+          Everything starts with data models. A data model describes a thing in your domain with its fields, rules and permissions. A leave request is one example.
 
-          You write neither tables nor forms by hand. The model is the single source from which the database, the API and the interface all grow.
+          The database, the API and the interface grow from the model. A module lists its allowed actions explicitly. The platform checks for name conflicts at installation.
       how-tenants:
         title: Create tenants
         md: |
-          Tenant and site management gives every customer an instance of its own with a database of its own. It handles plans and invoices along the way.
+          A company requests its site through the API. Set-up passes three visible steps: request saved, site ordered, set-up finished.
 
-          The shared platform core app carries identity, permissions and menus to every site. Each tenant stays apart, yet remains part of one whole.
+          Every site has its own database. The server refuses every request that tries to reach another site. [More on multi-tenancy](/~features/multi-tenancy)
       how-signin:
         title: Connect sign-in
         md: |
-          Sign-in runs over OIDC, the open standard applications use to verify an identity. The default is {{idp}}, our identity and access management product.
+          Sign-in runs over OIDC with PKCE. The default is {{idp}}, our identity and access management product. Passkeys, TOTP and email link sign-in are built in.
 
-          If your customer already runs an identity service, it simply takes the place of {{idp}}. Your application's code does not change.
+          An organisation can also require its own identity provider. [More on identity and access](/~features/identity-access)
       how-panel:
-        title: Generate the interface
+        title: Let the interface take shape
         md: |
-          The headless panel reads the data model definitions through the API and builds lists, forms, reports and print views from them. You never have to draw a screen of your own.
+          The panel reads the schema, form checks and help texts through the API. From them it builds lists and forms. You do not have to draw your own screens.
 
           - New fields appear as soon as the model knows them.
-          - The AI assistant proposes actions, and a person approves them.
-          - Every view speaks German, English and Turkish.
+          - The AI suggests changes, a person approves them.
+          - The product interface speaks English and Turkish.
       stats:
         title: "{{product}} in numbers"
-        text: What the pilot has shown so far.
-      stat-tenants:
-        title: tenants in the pilot
-      stat-uptime:
-        title: availability during the pilot
-      stat-faster:
-        title: faster roll-out of new applications
+        text: Counted on 25 December 2026 in the main branch of the product repository.
+      stat-contracts:
+        title: OpenAPI contracts
+      stat-operations:
+        title: API operations in these contracts
+      stat-tools:
+        title: built-in tools for AI agents
       stat-languages:
-        title: interface languages
+        title: languages of the product interface
       why:
         title: Six load-bearing decisions
-        text: A foundation is only as good as the decisions poured into its concrete. These six carry everything that rises on top.
+        text: These six decisions carry everything that is built on {{product}}.
       why-open:
-        title: Open under the MIT licence
-        text: Read every line, change whatever you need and pass it on. There is no licence fee.
+        title: Open source code
+        text: The core is under the MIT licence. One extension for the hosting panel is under AGPL-3.0. You can read and check every line.
       why-headless:
         title: Headless from the start
-        text: The panel talks to the back end through the API and nothing else. Each side keeps its own pace, and the interface can be reshaped without a single stone of the foundation shifting.
+        text: The panel talks to the back end only through the API. Every interface is described in an OpenAPI contract.
       why-tenants:
         title: Every tenant on its own
-        text: "Each tenant gets its own instance and its own database. Walls, not curtains: data stays where it belongs."
+        text: Every company gets its own site and its own database. A domain opens only its own site.
       why-ai:
         title: AI that asks first
-        text: The AI proposes, a person decides. Nothing happens until that person approves, and every action goes into the log.
+        text: Every AI write is a proposal with a preview. A person approves it. For high risk a second person must agree.
       why-signin:
         title: Sign-in over OIDC
-        text: OIDC is the widely used standard that lets applications verify a sign-in. {{idp}} is the default, but any other OIDC provider can take its place.
+        text: Sign-in uses OIDC with PKCE. The default is {{idp}}. Another OIDC provider can take its place.
       why-kvkk:
-        title: Data protection from the ground up
-        text: Retention periods, data subject requests and deletion when a tenant leaves are part of the foundation. Nothing here is bolted on afterwards.
+        title: Data protection at the base
+        text: A person can request a copy of their data. An organisation can export its data as a package. Expired records are purged by fixed rules.
       solutions:
         title: Solutions
-        text: What teams are raising on this foundation.
+        text: What teams can build on this groundwork.
       arch:
-        title: Four layers, one clear blueprint
+        title: Four layers, one clear plan
         md: |
-          Each layer does exactly one job and talks to its neighbours only through agreed contracts. That keeps the whole system easy to understand and easy to test, floor by floor.
+          Each layer does one job. It talks to its neighbours only through agreed contracts.
 
           1. **Sign-in.** By default through {{idp}} over OIDC, or through another OIDC provider if you prefer.
-          2. **Panel and AI.** The headless panel fetches its data through the API alone.
-          3. **Tenant sites.** Every tenant lives in its own instance with its own database.
-          4. **Management and hosting.** Tenant and site management takes care of instances, plans and invoices. The servers are in data centres in Germany (EU).
+          2. **Panel and AI.** The panel gets its data only through the API. The AI works with the rights of the person who asks.
+          3. **Tenant sites.** Every company has its own site with its own database.
+          4. **Management and operations.** The hosting panel manages sites, plans and invoices. Operations run at a European cloud provider.
 
           [Read the architecture in detail](/~resources/architecture-layers)
-      quotes:
-        title: What pilot teams tell us
-      quote-1:
-        quote: Every leave request used to travel on paper through half the building. We moved to {{app}} in three weeks, and since then approvals have run without paper and without follow-up questions.
-        role: Head of HR
-      quote-3:
-        quote: We had expected it to take weeks. Our existing identity service was connected in a single afternoon, because OIDC is a standard, not a promise.
-        role: Head of Platform Engineering
+      pricing:
+        title: Plans for running as a service
+        text: The code is open. Four plans are set up for running as a service. We will publish the prices once the environments run.
+        button: Ask about a plan
+      home-plan-trial:
+        text: Try everything for fourteen days. After that the application becomes read-only.
+        features: [14 days, 1 GB storage, 1 GB database]
+      home-plan-start:
+        text: For small teams with a first application.
+        features: [5 GB storage, 5 GB database, 500 emails a day]
+      home-plan-growth:
+        text: For teams with more data and more use.
+        features: [10 GB storage, 10 GB database, 2,000 emails a day]
+      home-plan-enterprise:
+        text: For organisations with their own rules and their own applications.
+        features: [20 GB storage, 20 GB database, Custom applications only on this plan, Terms by offer]
+      highlight:
+        title: Our principle
+        quote: The AI suggests. A person decides. Every action is in the log.
+        cite: Principle of the {{product}} AI layer
       stories:
-        title: Customer stories
-        text: How teams work with {{product}} and what has changed for them.
+        title: Use cases
+        text: How different kinds of company use the features of {{product}}.
+      principles:
+        title: What you can hold us to
+        text: Three rules apply to every line of code.
+      principle-approval:
+        title: Approval before effect
+        text: AI writes run only after a person approves them. The server checks the preview again at approval.
+      principle-contract:
+        title: Contract first, then code
+        text: Every API is described in an OpenAPI contract. A breaking change needs a new major version.
+      principle-evidence:
+        title: No endpoint without a test
+        text: Every endpoint has two mandatory tests. An anonymous call is refused. Another account's data stays invisible.
       news:
-        title: News from the building site
-        text: What we have recently built, tested and decided.
+        title: News from development
+        text: What we have recently built and decided.
+      faq:
+        title: Common questions
+        text: What teams ask us most often before writing the first line of code.
+      faq-licence:
+        title: Which licence covers {{product}}?
+        text: The core of {{product}} is under the MIT licence. One extension for the hosting panel is under AGPL-3.0, because the panel itself uses that licence. {{app}} is under GPL-3.0.
+      faq-hosting:
+        title: Do I have to use the cloud?
+        text: No. The code is open, and you can run it yourself. {{product}} Cloud is the offer for teams that want to hand over operations.
+      faq-data:
+        title: Where is our data kept?
+        text: Every company has its own database. A European cloud provider is planned for running as a service. If you run it yourself, you choose the location.
+      faq-migration:
+        title: Can we bring data from an existing application?
+        text: Yes. A table file is checked before import, without writing anything. Then you move the data area by area.
+      faq-support:
+        title: What support do we get?
+        text: You report questions and bugs in the public GitHub issues. For introduction and operations we offer services.
+      faq-price:
+        title: What does {{product}} cost?
+        text: The code costs nothing. Four plans are set up for {{product}} Cloud. We will publish the prices once the environments run.
       links:
         title: Go deeper
-        text: "For anyone who wants the detail: documentation, source code and our website for customers."
+        text: "For everyone who wants the details: the platform, guides, the source code and our website for customers."
+      link-platform:
+        title: Platform
+        text: Every area of the platform, each with its status and common questions.
       link-resources:
         title: Resources
-        text: Practical guides on architecture, tenants, sign-in and API contracts.
+        text: Guides on architecture, tenants, sign-in and API contracts.
       link-github:
         title: GitHub
         text: Every repository and issue of the organisation, open for anyone to see.
       link-appsite:
-        title: Customer website
+        title: Website for customers
         text: The introduction for companies and business teams, in everyday language.
-      pricing:
-        title: Provisional prices
-        text: The code is free. If you would rather leave operations to us, {{product}} Cloud costs a fixed amount per tenant per month. The service is planned. The prices are provisional. The final price list is not published yet.
-        button: Ask about a plan
-      home-plan-trial:
-        text: Fourteen days to try everything, no credit card required.
-        features: [1 tenant, 5 people, Community support]
-      home-plan-start:
-        text: For small teams starting out with a first application.
-        features: [1 tenant, 25 people, Daily backups, Standard support]
-      home-plan-growth:
-        text: For teams whose applications grow faster than their patience.
-        features: [Up to 5 tenants, 250 people, AI assistant, Standard support]
-      home-plan-enterprise:
-        text: For organisations with their own rules, their own audits and their own rhythm.
-        features: [Unlimited tenants, Your own identity provider, Premium support, Data processing agreement]
-      highlight:
-        title: A voice from the pilot
-        quote: For twelve years we maintained a separate installation for every customer. With {{product}} we maintain one foundation, and every customer still lives behind a door of their own.
-        role: Technical Director
-      faq:
-        title: Frequently asked questions
-        text: What teams most often ask us before they write the first line of code.
-      faq-licence:
-        title: Which licence does {{product}} use?
-        text: The code of {{product}} itself is released under the MIT licence. You may read it, change it, build it into your own products and pass it on. {{app}} is GPL-3.0. The open-source components underneath keep their own licences. We send the full list on request.
-      faq-hosting:
-        title: Do we have to use the cloud?
-        text: No. You can run {{product}} on servers of your own. {{product}} Cloud is an optional service for anyone who would rather hand over operations.
-      faq-data:
-        title: Where is our data stored?
-        text: In the cloud, in data centres in Germany and Finland (EU). Every tenant has its own database. If you run it yourself, you choose the location.
-      faq-migration:
-        title: Can we bring an existing application across?
-        text: Yes, step by step. We map your data to data models, bring master data across with the data import and switch over area by area, with no big-bang cut-over day.
-      faq-support:
-        title: What support do we get?
-        text: Questions and bugs go into the public GitHub issues. For guaranteed response times, roll-out and operations, our services come at fixed prices in euros.
-      faq-price:
-        title: How much does {{product}} cost?
-        text: The SDK costs nothing. For {{product}} Cloud we plan prices from €49 per tenant per month, excluding VAT. The service is not live yet. The prices are provisional. The final price list is not published yet.
       cta:
         title: What would you like to build on it?
-        md: Tell us what you have in mind, whether a sketch on the back of an envelope or a fully worked-out plan. We will show you honestly how {{product}} fits and which parts we are still building.
+        md: Tell us about your plans. We will show you honestly how {{product}} fits.
         button: Talk to our team
   tr-TR:
     status: published
-    title: Bu kez temeli değil, evinizi inşa edin
-    summary: "{{product}}, olgun bir uygulama çatısı üzerine kurulmuş açık kaynaklı bir SaaS SDK'sıdır. Kiracılar, giriş, yetkiler ve headless panel pakette bir arada geliyor. Böylece ekibiniz işe, ürününüzü başkalarından ayıran noktadan başlar."
+    title: Çok kiracılı SaaS uygulamaları için ortak temel
+    summary: "{{product}} açık kaynaklı bir SaaS platformudur. Her kiracının kendi veritabanı, OIDC girişi, aboneliği ve onaylı yapay zekâsı vardır."
     texts:
       hero:
-        eyebrow: Geliştiriliyor, henüz canlı değil
-        md: "SDK, geliştiricilerin kendi yazılımlarını kurarken ellerinin altında tuttukları bir alet çantasıdır. Kodun tamamı MIT lisansıyla açık. Dilediğiniz gibi okuyabilir, değiştirebilir ve başkalarıyla paylaşabilirsiniz."
-        primary: Ürünleri keşfedin
+        eyebrow: Kod hazır, sırada kurulum var
+        md: "SDK, geliştirici ekiplerin kullandığı bir alet çantasıdır. {{product}} kiracıları, girişi, yetkileri, ödemeyi ve onaylı yapay zekâyı hazır getirir. Ekibiniz yalnız kendi iş kurallarını yazar."
+        primary: Platformu görün
         secondary: Bize yazın
       logos:
-        title: "Şimdiden {{product}} ile plan yapan ekipler"
+        title: Açık standartlar üzerine kurulu
       status:
-        title: Geliştirme durumu
-        notice_title: Ürün geliştiriliyor ve henüz canlı değil
-        md: "{{product}} henüz canlı değil. Kayıt, ödeme ve müşteri çalışma alanı açık değil. Bu sitedeki her yetenek bugünkü durumunu gösterir."
+        title: Bugünkü durum
+        notice_title: Kod hazır, canlıya geçişi DevOps sorumlumuz yürütecek
+        md: "Beş geliştirme aşamasının kodu ana dalda birleşti. Kod testlerden geçti. Ortamlar henüz kurulmadı. Ortamlar çalışınca kayıt ve ödemeyi açacağız. Bu sitedeki her özellik kendi durumunu gösterir."
       audience:
-        title: Bu temeli kimler için döküyoruz?
-        text: Dört tür ekip, her yeni işe bodrum katından başlamanın yorgunluğunu iyi bilir. {{product}} tam da bu ekipler için yapıldı.
+        title: "{{product}} kimler için yapıldı?"
+        text: Dört tür ekip aynı temeli tekrar tekrar kurar. {{product}} bu ekipler için yapıldı.
       aud-founders:
         title: SaaS girişimcileri
-        text: Elinizde bir pazarı değiştirebilecek bir fikir var, giriş ekranlarıyla uğraşacak vaktiniz yok. İlk çeyreğiniz altyapıya değil, ürününüze ait olsun.
+        text: Siz giriş ekranı değil, ürün yapmak istiyorsunuz. {{product}} girişi, planları ve kiracıları hazır getirir.
       aud-isv:
         title: Çok kiracılı yapıya geçen yazılım şirketleri
-        text: Yazılımınız bugün her müşterinizde ayrı bir kurulum olarak çalışıyor. Yarın bir hizmet olarak çalışsın ve hiçbir müşteri bir başkasının verisini görmesin.
+        text: Yazılımınız bugün her müşteride ayrı kurulumla çalışıyor. {{product}} ile yazılımınız hizmet olarak çalışır. Her şirketin kendi veritabanı olur.
       aud-platform:
         title: Kurum içi platform ekipleri
-        text: Kendi birimleriniz için iş uygulamaları geliştiriyorsunuz. Denetimden de, veri korumadan da, işletimden de alnının akıyla çıkan ortak bir temel arıyorsunuz.
+        text: Siz kendi birimleriniz için iş uygulamaları yapıyorsunuz. Yetkiler, denetim kaydı ve veri koruması ortak temelde hazır olur.
       aud-agencies:
-        title: Ajanslar ve entegratörler
-        text: Pek çok müşteriye uygulama teslim ediyorsunuz. {{product}} ile her proje boş bir arsada değil, sağlam bir zeminde başlar.
+        title: Ajanslar, entegratörler ve bayiler
+        text: Siz birçok müşteri şirketle çalışıyorsunuz. Bayi modülü müşterilerinizi ve durumlarını gösterir. Müşterilerin iş verisini göstermez.
+      platform:
+        title: Platform neler getirir?
+        text: Her alanı ürün deposunun ana dalında denetledik. Bütün alanlar Platform sayfasındadır.
       products:
         title: Ürünler
-        text: Alet çantasından bulutta işletmeye kadar. Her kart, ürünün yolun neresinde olduğunu size söyler.
+        text: Alet çantasından bulutta işletmeye kadar her ürün burada. Her kart bugünkü durumu gösterir.
       how:
         title: Nasıl çalışır?
-        text: Dört hamlede bir veri modeli, pek çok müşterinin aynı anda kullandığı bir hizmete dönüşür. Bir adım seçin.
+        text: Veri modeli dört adımda birçok şirketin kullandığı bir hizmete dönüşür. Bir adım seçin.
       how-model:
-        title: Veri modelinizi kurun
+        title: Veri modelini tanımlayın
         md: |
-          Her şey veri modeliyle başlar. Veri modeli, uygulamanızın yapı planıdır. Bir izin talebi ya da bir ölçüm cihazı gibi iş dünyanızdaki bir nesneyi alanları, kuralları ve yetkileriyle birlikte tarif eder.
+          Her şey veri modeliyle başlar. Veri modeli, işinizdeki bir şeyi tanımlar. Modelde alanlar, kurallar ve yetkiler vardır. Örneğin izin talebi bir veri modelidir.
 
-          Tabloları elle yazmazsınız, formları da çizmezsiniz. Veri tabanı, API ve arayüz aynı modelden, tek bir kaynaktan doğar.
+          Veritabanı, API ve ekran bu modelden oluşur. API, programların birbiriyle konuştuğu kapıdır. Her modül izin verilen işlerini açıkça yazar. Platform kurulumda ad çakışmasını denetler.
       how-tenants:
-        title: Kiracı sitelerini açın
+        title: Kiracıları açın
         md: |
-          Kiracı ve site yönetimi, her müşteriye kendi veri tabanıyla birlikte ayrı bir site açar. Planları ve faturaları da bu katman yönetir.
+          Kiracı, platformu kullanan bir şirkettir. Şirket sitesini API ile ister. Kurulum üç adımda ilerler. Şirket her adımı görür.
 
-          Ortak platform çekirdeği uygulaması kimliği, yetkileri ve menüleri her siteye taşır. Böylece her kiracı kendi evinde oturur ama aynı mahallenin bir parçası olarak kalır.
+          Her sitenin kendi veritabanı vardır. Sunucu başka bir siteye ulaşmak isteyen her isteği reddeder. [Çok kiracılı yapıyı okuyun](/~features/multi-tenancy)
       how-signin:
         title: Girişi bağlayın
         md: |
-          Giriş, uygulamaların bir kimliği doğrularken kullandığı açık standart OIDC üzerinden gelir. Varsayılan sağlayıcı, kimlik ve erişim yönetimi ürünümüz {{idp}} olur.
+          Giriş OIDC ile çalışır. OIDC, kimlik doğrulamak için kullanılan açık bir standarttır. Varsayılan hizmet {{idp}} ürünümüzdür. Geçiş anahtarı, TOTP kodu ve e-posta bağlantısıyla giriş hazırdır.
 
-          Müşterinizin zaten bir kimlik hizmeti varsa {{idp}} yerine o hizmet devreye girer. Uygulamanızın kodunda tek bir satır bile değişmez.
+          Bir kurum kendi kimlik hizmetini zorunlu tutabilir. [Kimlik ve erişimi okuyun](/~features/identity-access)
       how-panel:
-        title: Arayüzü panele bırakın
+        title: Ekran kendiliğinden oluşsun
         md: |
-          Headless panel, veri modeli tanımlarını API üzerinden okur. Listeleri, formları, raporları ve yazdırma görünümlerini bu tanımlardan kurar. Sizin ayrıca ekran çizmeniz gerekmez.
+          Panel şemayı, form denetimlerini ve yardım metinlerini API ile okur. Panel listeleri ve formları bu bilgilerle kurar. Sizin ayrıca ekran çizmeniz gerekmez.
 
-          - Yeni bir alan, model onu tanıdığı anda ekrana gelir.
-          - AI asistanı eylem önerir, bir insan onaylar.
-          - Her görünüm Almanca, İngilizce ve Türkçe konuşur.
+          - Model yeni bir alanı tanıyınca alan ekrana gelir.
+          - Yapay zekâ değişiklik önerir. Bir kişi öneriyi onaylar.
+          - Ürünün ekranı İngilizce ve Türkçe çalışır.
       stats:
         title: "Rakamlarla {{product}}"
-        text: Pilot çalışmanın şimdiye kadar gösterdikleri.
-      stat-tenants:
-        title: pilottaki kiracı
-      stat-uptime:
-        title: pilot boyunca kullanılabilirlik
-      stat-faster:
-        title: yeni uygulamaları devreye almada hızlanma
+        text: Rakamları 25 Aralık 2026 Cuma günü ürün deposunun ana dalında saydık.
+      stat-contracts:
+        title: OpenAPI sözleşmesi
+      stat-operations:
+        title: Bu sözleşmelerdeki API işlemi
+      stat-tools:
+        title: Yapay zekâ ajanları için hazır araç
       stat-languages:
-        title: arayüz dili
+        title: Ürün ekranının dili
       why:
         title: Yükü taşıyan altı karar
-        text: Bir binanın sağlamlığı, temeline dökülen betondaki kararlarla ölçülür. Üzerinde yükselecek her katı bu altı karar taşıyor.
+        text: "{{product}} üzerinde kurulan her şeyi bu altı karar taşır."
       why-open:
-        title: MIT lisansıyla açık
-        text: Her satırı okuyun, ihtiyacınız olanı değiştirin, sonra dilediğinizle paylaşın. Lisans ücreti diye bir kalem yok.
+        title: Açık kaynak kod
+        text: Çekirdek kod MIT lisanslıdır. Barındırma paneli için yazılan bir eklenti AGPL-3.0 lisanslıdır. Her satırı okuyabilir ve denetleyebilirsiniz.
       why-headless:
-        title: İlk günden headless
-        text: Panel arka uçla yalnızca API üzerinden konuşur, başka hiçbir kapıdan girmez. Böylece iki taraf kendi hızında ilerler ve arayüz baştan aşağı yenilense bile temelde tek bir taş yerinden oynamaz.
+        title: İlk günden ekrandan bağımsız
+        text: Panel arka uçla yalnız API üzerinden konuşur. Her API bir OpenAPI sözleşmesinde tanımlıdır.
       why-tenants:
-        title: Her kiracıya kendi evi
-        text: "Kiracının, yani platformu kullanan her müşterinin kendi sitesi ve kendi veri tabanı vardır. Aralarında perde değil duvar var. Veriler ait oldukları yerde kalır."
+        title: Her kiracıya kendi veritabanı
+        text: Her şirketin kendi sitesi ve kendi veritabanı vardır. Bir alan adı yalnız kendi sitesini açar.
       why-ai:
-        title: Önce izin isteyen AI
-        text: AI önerir, kararı bir insan verir. O kişi onay vermeden hiçbir şey olmaz ve atılan her adım kayda geçer.
+        title: Önce soran yapay zekâ
+        text: Yapay zekânın her değişikliği önizlemeli bir öneridir. Bir kişi öneriyi onaylar. Risk yüksekse ikinci bir kişi de onay verir.
       why-signin:
         title: OIDC ile giriş
-        text: "OIDC, uygulamaların bir girişi doğrulamak için kullandığı yaygın standarttır. Varsayılan sağlayıcı {{idp}}, ama dilerseniz başka herhangi bir OIDC sağlayıcısı onun yerini alabilir."
+        text: Giriş OIDC ile çalışır. Varsayılan hizmet {{idp}} ürünümüzdür. Başka bir OIDC hizmeti de onun yerini alabilir.
       why-kvkk:
-        title: Veri koruması temelden
-        text: Saklama süreleri, kişilerin veri talepleri ve bir kiracı ayrıldığında verilerinin silinmesi temelin bir parçasıdır. Burada hiçbir şey sonradan yapıştırılmış bir yama değil.
+        title: Temelden veri koruması
+        text: Bir kişi kendi verisinin kopyasını isteyebilir. Bir kurum verisini paket olarak dışa aktarabilir. Süresi dolan kayıtlar belli kurallarla silinir.
       solutions:
         title: Çözümler
-        text: Ekiplerin bu temelin üzerine neler kurduğuna bakın.
+        text: Ekipler bu temelin üzerine neler kurabilir?
       arch:
-        title: Dört katman, tek ve net bir plan
+        title: Dört katman, açık bir plan
         md: |
-          Her katman tek bir işi üstlenir ve komşularıyla yalnızca önceden kararlaştırılmış sözleşmeler üzerinden konuşur. Böylece bütün yapı kat kat anlaşılır ve sınanabilir kalır.
+          Her katman tek bir iş yapar. Katman komşularıyla yalnız belirli sözleşmeler üzerinden konuşur.
 
-          1. **Giriş.** Varsayılan olarak {{idp}} ile OIDC üzerinden yapılır. Dilerseniz başka bir OIDC sağlayıcısını da kullanabilirsiniz.
-          2. **Panel ve AI.** Headless panel verisini yalnızca API üzerinden alır.
-          3. **Kiracı siteleri.** Her kiracı, kendi veri tabanı olan ayrı bir sitede yaşar.
-          4. **Yönetim ve barındırma.** Kiracı ve site yönetimi siteleri, planları ve faturaları yönetir. Sunucular Almanya'daki veri merkezlerinde (AB) durur.
+          1. **Giriş.** Giriş varsayılan olarak {{idp}} ile OIDC üzerinden yapılır. İsterseniz başka bir OIDC hizmeti de kullanılır.
+          2. **Panel ve yapay zekâ.** Panel verisini yalnız API üzerinden alır. Yapay zekâ, soruyu soran kişinin yetkileriyle çalışır.
+          3. **Kiracı siteleri.** Her şirketin kendi veritabanı olan ayrı bir sitesi vardır.
+          4. **Yönetim ve işletim.** Barındırma paneli siteleri, planları ve faturaları yönetir. Sistem Avrupalı bir bulut sağlayıcısında çalışacak.
 
           [Mimarinin ayrıntılarını okuyun](/~resources/architecture-layers)
-      quotes:
-        title: Pilot ekipler anlatıyor
-      quote-1:
-        quote: "Eskiden her izin talebi kâğıt üstünde binanın yarısını dolaşırdı. Üç haftada {{app}} uygulamasına geçtik. O günden beri onaylar ne kâğıt istiyor ne de ek soru."
-        role: İnsan Kaynakları Müdürü
-      quote-3:
-        quote: Haftalar süreceğini sanıyorduk. Var olan kimlik hizmetimizi tek bir öğleden sonrada bağladık, çünkü OIDC bir vaat değil, bir standart.
-        role: Platform Geliştirme Müdürü
-      stories:
-        title: Müşteri hikâyeleri
-        text: "Ekipler {{product}} ile nasıl çalışıyor ve işlerinde neler değişti?"
-      news:
-        title: Şantiyeden haberler
-        text: Son günlerde neler kurduk, neleri sınadık ve hangi kararları verdik.
-      links:
-        title: Daha derine inin
-        text: Ayrıntıyı merak edenler için belgeler, kaynak kod ve müşterilerimize seslenen sitemiz burada.
-      link-resources:
-        title: Kaynaklar
-        text: Mimari, kiracılar, giriş ve API sözleşmeleri üzerine uygulamaya dönük rehberler.
-      link-github:
-        title: GitHub
-        text: GitHub kuruluşumuzun bütün depoları ve iş kayıtları, herkesin gözü önünde.
-      link-appsite:
-        title: Müşteri sitesi
-        text: Şirketler ve iş birimleri için gündelik dille yazılmış bir tanıtım.
       pricing:
-        title: Geçici fiyatlar
-        text: Kod ücretsizdir. İşletimi bize bırakmak isterseniz {{product}} Cloud için kiracı başına aylık sabit bir bedel ödersiniz. Hizmet planlanıyor. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
-        button: Planları bize sorun
+        title: Hizmet olarak kullanım için planlar
+        text: Kod açıktır. Hizmet olarak kullanım için dört plan hazır. Ortamlar çalışınca fiyatları yayımlayacağız.
+        button: Plan hakkında sorun
       home-plan-trial:
-        text: Hizmet açılınca on dört gün boyunca her şeyi deneyebilirsiniz. Kredi kartı gerekmeyecek.
-        features: [1 kiracı, 5 kişi, Topluluk desteği]
+        text: Her şeyi on dört gün deneyin. Süre bitince uygulama yalnız okunur.
+        features: [14 gün, 1 GB depolama, 1 GB veritabanı]
       home-plan-start:
-        text: İlk uygulamasıyla yola çıkan küçük ekipler için.
-        features: [1 kiracı, 25 kişi, Günlük yedek, Standart destek]
+        text: İlk uygulamasını kuran küçük ekipler için.
+        features: [5 GB depolama, 5 GB veritabanı, Günde 500 e-posta]
       home-plan-growth:
-        text: Uygulamaları sabırlarından hızlı büyüyen ekipler için.
-        features: [En fazla 5 kiracı, 250 kişi, AI asistanı, Standart destek]
+        text: Daha çok verisi ve kullanıcısı olan ekipler için.
+        features: [10 GB depolama, 10 GB veritabanı, Günde 2.000 e-posta]
       home-plan-enterprise:
-        text: Kendi kuralları, kendi denetimi ve kendi temposu olan kurumlar için.
-        features: [Sınırsız kiracı, Kendi kimlik sağlayıcınız, Premium destek, Veri işleme sözleşmesi]
+        text: Kendi kuralları ve kendi uygulamaları olan kurumlar için.
+        features: [20 GB depolama, 20 GB veritabanı, Özel uygulamalar yalnız bu planda, Koşullar teklifle belirlenir]
       highlight:
-        title: Pilot çalışmadan bir ses
-        quote: On iki yıl boyunca her müşterimiz için ayrı bir kurulumun bakımını yaptık. {{product}} ile artık tek bir temelin bakımını yapıyoruz ve her müşteri yine kendi kapısının ardında oturuyor.
-        role: Teknik Müdür
+        title: İlkemiz
+        quote: Yapay zekâ önerir. Kararı bir kişi verir. Her işlem kayda geçer.
+        cite: "{{product}} yapay zekâ katmanının ilkesi"
+      stories:
+        title: Kullanım örnekleri
+        text: Farklı şirketler {{product}} özelliklerini nasıl kullanır?
+      principles:
+        title: Bizi bu kurallarla ölçün
+        text: Bu üç kural her satır kod için geçerlidir.
+      principle-approval:
+        title: Önce onay, sonra işlem
+        text: Yapay zekânın değişiklikleri bir kişi onaylayınca çalışır. Sunucu onay anında önizlemeyi yeniden denetler.
+      principle-contract:
+        title: Önce sözleşme, sonra kod
+        text: Her API bir OpenAPI sözleşmesinde tanımlıdır. Bir değişiklik eski kullanımı bozarsa yeni bir ana sürüm gerekir.
+      principle-evidence:
+        title: Testsiz uç nokta yok
+        text: Uç nokta, API'nin tek bir kapısıdır. Her uç noktanın iki zorunlu testi vardır. Kimliksiz istek reddedilir. Başka hesabın verisi görünmez.
+      news:
+        title: Geliştirmeden haberler
+        text: Son zamanlarda neler yaptık ve neye karar verdik?
       faq:
         title: Sık sorulan sorular
-        text: Ekiplerin ilk kod satırını yazmadan önce bize en çok sorduğu sorular.
+        text: Ekipler ilk satır koddan önce bize en çok bunları soruyor.
       faq-licence:
-        title: "{{product}} hangi lisansla dağıtılıyor?"
-        text: "{{product}} ürününün kendi kodu MIT lisanslıdır. Kodu okuyabilir, değiştirebilir, kendi ürünlerinize katabilir ve başkalarıyla paylaşabilirsiniz. {{app}} GPL-3.0 lisanslıdır. Alttaki açık kaynak bileşenler kendi lisanslarını korur. Tam listeyi istek üzerine göndeririz."
+        title: "{{product}} hangi lisansla yayımlanır?"
+        text: "{{product}} çekirdeği MIT lisanslıdır. Barındırma paneli için yazılan bir eklenti AGPL-3.0 lisanslıdır. Bunun nedeni panelin kendisinin de bu lisansı kullanmasıdır. {{app}} uygulaması GPL-3.0 lisanslıdır."
       faq-hosting:
         title: Bulutu kullanmak zorunda mıyım?
-        text: Hayır. {{product}} ürününü kendi sunucularınızda çalıştırabilirsiniz. {{product}} Cloud, işletimi devretmek isteyenler için ek bir seçenektir.
+        text: Hayır. Kod açıktır ve sistemi kendiniz çalıştırabilirsiniz. {{product}} Cloud, işletimi bize bırakmak isteyen ekipler içindir.
       faq-data:
         title: Verilerimiz nerede durur?
-        text: Bulutta, Almanya ve Finlandiya'daki veri merkezlerinde (AB) durur. Her kiracının kendi veri tabanı vardır. Kendi sunucunuzda çalıştırırsanız yeri siz seçersiniz.
+        text: Her şirketin kendi veritabanı vardır. Hizmet olarak kullanımda Avrupalı bir bulut sağlayıcısı kullanılacak. Sistemi kendiniz çalıştırırsanız yeri siz seçersiniz.
       faq-migration:
-        title: Var olan bir uygulamayı taşıyabilir miyim?
-        text: Evet, adım adım taşıyabilirsiniz. Verilerinizi veri modeli olarak kurarız, ana verileri içe aktarırız ve tek bir büyük geçiş gününü beklemeden bölüm bölüm ilerleriz.
+        title: Eski bir uygulamadan veri aktarabilir miyiz?
+        text: Evet. Sistem tablo dosyasını aktarmadan önce denetler. Bu denetim hiçbir şey yazmaz. Sonra verileri bölüm bölüm aktarırsınız.
       faq-support:
-        title: Nasıl destek alırım?
-        text: Sorular ve hatalar herkese açık GitHub kayıtlarına yazılır. Garantili yanıt süreleri, kurulum ve işletim için avro cinsinden sabit fiyatlı hizmetlerimiz vardır.
+        title: Hangi desteği alırız?
+        text: Soruları ve hataları herkese açık GitHub kayıtlarına yazabilirsiniz. Kurulum ve işletim için hizmet de veriyoruz.
       faq-price:
         title: "{{product}} ne kadar tutar?"
-        text: SDK ücretsizdir. {{product}} Cloud için kiracı başına aylık 49 avrodan başlayan planlar tasarlıyoruz. Fiyatlara KDV dâhil değildir. Hizmet henüz canlı değil. Fiyatlar geçicidir. Kesin fiyat listesi henüz yayımlanmadı.
+        text: Kod ücretsizdir. {{product}} Cloud için dört plan hazırdır. Ortamlar çalışınca fiyatları yayımlayacağız.
+      links:
+        title: Daha derine inin
+        text: Platform, rehberler, kaynak kod ve müşteri sitemiz burada.
+      link-platform:
+        title: Platform
+        text: Platformun bütün alanları burada. Her alan durumunu ve sık soruları gösterir.
+      link-resources:
+        title: Kaynaklar
+        text: Mimari, kiracılar, giriş ve API sözleşmeleri için rehberler.
+      link-github:
+        title: GitHub
+        text: Kuruluşun bütün depoları ve kayıtları herkese açıktır.
+      link-appsite:
+        title: Müşteriler için site
+        text: Şirketler ve iş birimleri için günlük dille yazılmış tanıtım sitesi.
       cta:
-        title: Bu temelin üzerine ne kurmak istersiniz?
-        md: "Planınızı bize anlatın. Bir peçetenin köşesine çizilmiş bir taslak da olabilir, her ayrıntısı düşünülmüş bir proje de. {{product}} ürününün planınıza nasıl oturduğunu ve hangi bölümlerde inşaatın hâlâ sürdüğünü size açık yüreklilikle gösterelim."
+        title: Bu temelin üzerine ne kurmak istiyorsunuz?
+        md: Bize planınızı anlatın. {{product}} ürününün planınıza nasıl uyduğunu açıkça gösterelim.
         button: Ekibimizle konuşun

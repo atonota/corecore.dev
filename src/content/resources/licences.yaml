@@ -7,6 +7,8 @@ order: 7
 product_ids: [sdk, panel]
 licences:
   - { id: core, licence: "MIT" }
+  - { id: panel-extension, licence: "AGPL-3.0" }
+  - { id: docs, licence: "CC BY 4.0" }
   - { id: hrms-tr, licence: "GPL-3.0" }
   - { id: outfit, licence: "SIL OFL 1.1" }
   - { id: jetbrains, licence: "SIL OFL 1.1" }
@@ -17,32 +19,50 @@ translations:
     status: published
     slug: lizenzen
     title: "Lizenzen"
-    summary: "Der Code von {{product}} steht unter der MIT-Lizenz. Die Open-Source-Komponenten, auf denen er aufbaut, bringen eigene Lizenzen mit."
+    summary: "{{product}} ist Open Source. Der Kern steht unter MIT, eine Erweiterung für das Hosting-Panel unter AGPL-3.0. Hier steht, was das für Sie heißt."
     body: |
-      ## Was erlaubt die MIT-Lizenz?
+      Der Code von {{product}} liegt öffentlich in unserer GitHub-Organisation. Nicht alles steht unter derselben Lizenz. Jedes Modul nennt seine Lizenz in einer eigenen Datei.
 
-      MIT ist eine kurze, freie Open-Source-Lizenz, die sich in einer Kaffeepause lesen lässt. Sie dürfen den Code kostenlos nutzen, ändern, weitergeben und verkaufen.
+      ## Was steht unter MIT?
 
-      Eine Bedingung gilt: Der Copyright-Hinweis und der Lizenztext gehören zum Code. Außerdem wird der Code ohne Gewähr bereitgestellt.
+      Der Kern steht unter der MIT-Lizenz. Dazu gehören der Plattform-Kern mit dem SDK, die App für die türkische Lokalisierung, die Identitätsdienste und die Bibliothek zur Tokenprüfung.
 
-      ## Was bedeutet GPL-3.0?
+      MIT ist eine kurze, freie Lizenz. Sie dürfen den Code nutzen, ändern, weitergeben und verkaufen. Der Copyright-Hinweis und der Lizenztext bleiben beim Code. Der Code kommt ohne Gewähr.
 
-      GPL-3.0 ist eine Copyleft-Lizenz: Wer die Software verteilt, muss auch den Quellcode unter derselben Lizenz weitergeben. Die Freiheit reist also mit.
+      ## Warum steht eine Erweiterung unter AGPL-3.0?
 
-      ## Auf welchen Komponenten baut {{product}} auf?
+      Die Sites entstehen über ein Open-Source-Hosting-Panel. Dieses Panel steht unter AGPL-3.0. Unsere Erweiterung dafür nutzt das Panel direkt. Deshalb steht auch die Erweiterung unter AGPL-3.0, und zwar nur in Version 3.
 
-      {{product}} baut auf Open-Source-Komponenten auf. Jede Komponente steht unter ihrer eigenen Lizenz. Die vollständige Liste der Komponenten und ihrer Lizenzen senden wir Ihnen auf Anfrage.
+      AGPL-3.0 ist eine Copyleft-Lizenz. Wer eine geänderte Fassung als Dienst im Netz anbietet, muss den Nutzern den Quellcode dieser Fassung zugänglich machen.
 
-      Diese Zusammenfassung ist keine Rechtsberatung. Maßgeblich ist der vollständige Lizenztext.
+      Der Kern bleibt MIT. Eine AGPL-Komponente kommt nicht in den Plattform-Kern. Braucht das Projekt eine solche Komponente, wird sie eine eigene App oder ein eigener Dienst.
+
+      ## Was steht unter GPL-3.0?
+
+      {{app}} ist eine eigene Personalanwendung für die Türkei. Sie liegt außerhalb des Produkt-Repositorys und steht unter GPL-3.0, nur in Version 3. Wer diese Software weitergibt, gibt auch den Quellcode unter derselben Lizenz weiter.
+
+      ## Was steht unter CC BY 4.0?
+
+      Die Dokumentation in vier Modulen steht unter CC BY 4.0. Das sind der Plattform-Kern, der Identitätsabgleich, die Einrichtung des Identitätsservers und die Bibliothek zur Tokenprüfung. Sie dürfen diese Texte teilen und bearbeiten, wenn Sie die Quelle nennen. Der Code dieser Module bleibt MIT.
+
+      ## Hinweis
+
+      Die Komponenten, auf denen {{product}} aufbaut, behalten ihre eigenen Lizenzen. Die vollständige Liste senden wir Ihnen auf Anfrage. Diese Zusammenfassung ist keine Rechtsberatung. Maßgeblich ist der vollständige Lizenztext im Repository.
     texts:
       table:
         title: "Unsere Projekte und ihre Lizenzen"
       core:
-        title: "{{product}}"
-        text: "Der Kern: SDK, Mandantenverwaltung und Headless Panel."
+        title: "{{product}} Kern"
+        text: "Plattform-Kern mit SDK, türkische Lokalisierung, Identitätsdienste und Tokenprüfung."
+      panel-extension:
+        title: "Erweiterung für das Hosting-Panel"
+        text: "Site-Einrichtung, Testphase, Tarife und Bezahlung. AGPL-3.0, weil das erweiterte Panel diese Lizenz nutzt."
+      docs:
+        title: "Dokumentation"
+        text: "Die Dokumentation in vier Modulen. Der Code dieser Module bleibt MIT."
       hrms-tr:
         title: "{{app}}"
-        text: "Unsere erste Anwendung, für die Personalverwaltung."
+        text: "Eigene Personalanwendung für die Türkei, außerhalb des Produkt-Repositorys."
       outfit:
         title: "Schrift Outfit"
         text: "Die Schrift, in der Sie gerade lesen."
@@ -53,32 +73,50 @@ translations:
     status: published
     slug: licences
     title: "Licences"
-    summary: "The {{product}} code is released under the MIT licence. The open-source components it builds on bring licences of their own."
+    summary: "{{product}} is open source. The core is under MIT, and one hosting panel extension is under AGPL-3.0. Here is what that means for you."
     body: |
-      ## What does the MIT licence allow?
+      The {{product}} code is public in our GitHub organisation. Not everything is under the same licence. Each module names its licence in a file of its own.
 
-      MIT is a short, permissive open-source licence that you can read over a cup of coffee. You may use, change, share and sell the code free of charge.
+      ## What is under MIT?
 
-      Two conditions apply: the copyright notice and the licence text stay with the code. The code is provided without warranty.
+      The core is under the MIT licence. It covers the platform core with the SDK, the Turkish localisation app, the identity services and the token verification library.
 
-      ## What does GPL-3.0 mean?
+      MIT is a short, permissive licence. You may use, change, share and sell the code. The copyright notice and the licence text stay with the code. The code comes without warranty.
 
-      GPL-3.0 requires the source code to be shared. Anyone who distributes the code must pass the source on under the same licence. The freedom, in other words, travels with it.
+      ## Why is one extension under AGPL-3.0?
 
-      ## Which components does {{product}} build on?
+      The sites are created through an open-source hosting control panel. That panel is under AGPL-3.0. Our extension uses the panel directly. The extension is therefore under AGPL-3.0 too, version 3 only.
 
-      {{product}} builds on open-source components. Each component keeps its own licence. We send you the full list of components and their licences on request.
+      AGPL-3.0 is a copyleft licence. Anyone who offers a changed version as a network service must make the source code of that version available to its users.
 
-      This summary is not legal advice. The full licence text applies.
+      The core stays MIT. No AGPL component goes into the platform core. If the project needs such a component, it becomes a separate app or a separate service.
+
+      ## What is under GPL-3.0?
+
+      {{app}} is a separate HR application for Türkiye. It lives outside the product repository and is under GPL-3.0, version 3 only. Anyone who distributes this software passes on the source code under the same licence.
+
+      ## What is under CC BY 4.0?
+
+      The documentation in four modules is under CC BY 4.0. These are the platform core, the identity sync service, the identity server set-up and the token verification library. You may share and adapt these texts if you credit the source. The code of these modules stays MIT.
+
+      ## Note
+
+      The components {{product}} builds on keep their own licences. We send you the full list on request. This summary is not legal advice. The full licence text in the repository applies.
     texts:
       table:
         title: "Our projects and their licences"
       core:
-        title: "{{product}}"
-        text: "The core: SDK, tenant management and the headless panel."
+        title: "{{product}} core"
+        text: "Platform core with the SDK, Turkish localisation, identity services and token verification."
+      panel-extension:
+        title: "Hosting panel extension"
+        text: "Site set-up, trials, plans and payments. AGPL-3.0, because the panel it extends uses that licence."
+      docs:
+        title: "Documentation"
+        text: "The documentation in four modules. The code of these modules stays MIT."
       hrms-tr:
         title: "{{app}}"
-        text: "Our first application, for HR management."
+        text: "Separate HR application for Türkiye, outside the product repository."
       outfit:
         title: "Outfit typeface"
         text: "The typeface you are reading right now."
@@ -89,32 +127,62 @@ translations:
     status: published
     slug: lisanslar
     title: "Lisanslar"
-    summary: "{{product}} kodu MIT lisansıyla yayımlanır. Üzerine kurulduğu açık kaynak bileşenler kendi lisanslarını beraberinde getirir."
+    summary: "{{product}} açık kaynaklıdır. Çekirdek MIT lisanslıdır. Barındırma paneli için yazılan bir eklenti ise AGPL-3.0 lisanslıdır."
     body: |
-      ## MIT lisansı neye izin verir?
+      Lisans, bir yazılımı nasıl kullanabileceğinizi anlatan metindir. {{product}} kodu GitHub kuruluşumuzda herkese açıktır. Bütün parçalar aynı lisansı kullanmaz. Her modül lisansını kendi dosyasında yazar.
 
-      MIT, bir çay molasında baştan sona okunabilecek kadar kısa ve serbest bir açık kaynak lisansıdır. Kodu ücretsiz kullanabilir, değiştirebilir, paylaşabilir ve satabilirsiniz.
+      ## Hangi parçalar MIT lisanslıdır?
 
-      Karşılığında iki koşul var. Telif bildirimi ve lisans metni kodla birlikte kalır. Kod hiçbir garanti verilmeden sunulur.
+      Çekirdek MIT lisanslıdır. Çekirdekte şu parçalar vardır:
 
-      ## GPL-3.0 ne anlama gelir?
+      - SDK ile birlikte platform çekirdeği
+      - Türkiye yerelleştirme uygulaması
+      - Kimlik hizmetleri
+      - Giriş jetonunu denetleyen kütüphane
 
-      GPL-3.0 kaynak kodunun paylaşılmasını şart koşar. Kodu dağıtan, kaynak kodunu da aynı lisansla birlikte verir. Başka bir deyişle özgürlük, kodla birlikte yolculuk eder.
+      MIT kısa ve serbest bir lisanstır. Kodu kullanabilir, değiştirebilir, paylaşabilir ve satabilirsiniz. Telif bildirimi ve lisans metni kodla birlikte kalır. Kod hiçbir garanti olmadan sunulur.
 
-      ## {{product}} hangi bileşenlerin üzerine kurulu?
+      ## Bir eklenti neden AGPL-3.0 lisanslıdır?
 
-      {{product}} açık kaynak bileşenlerin üzerine kuruludur. Her bileşen kendi lisansını korur. Bileşenlerin ve lisanslarının tam listesini istek üzerine size göndeririz.
+      Siteleri açık kaynaklı bir barındırma paneli açar. Bu panel AGPL-3.0 lisanslıdır. Bizim eklentimiz bu paneli doğrudan kullanır. Bu yüzden eklenti de AGPL-3.0 lisanslıdır. Eklenti yalnız bu lisansın 3. sürümünü kullanır.
 
-      Bu özet hukuki danışmanlık yerine geçmez. Bağlayıcı olan, lisansın tam metnidir.
+      AGPL-3.0 bir paylaşım lisansıdır. Bir kişi değiştirdiği sürümü internetten hizmet olarak sunabilir. Bu durumda kişi o sürümün kaynak kodunu kullanıcılara açmalıdır.
+
+      Çekirdek MIT lisanslı kalır. Platform çekirdeğine AGPL lisanslı bir parça girmez. Böyle bir parça gerekirse ayrı bir uygulama ya da ayrı bir hizmet olur.
+
+      ## Hangi parça GPL-3.0 lisanslıdır?
+
+      {{app}}, Türkiye için ayrı bir insan kaynakları uygulamasıdır. Bu uygulama ürün deposunun dışında durur. Uygulama GPL-3.0 lisansının yalnız 3. sürümünü kullanır. Bir kişi bu yazılımı dağıtırsa kaynak kodunu da aynı lisansla vermelidir.
+
+      ## Hangi parça CC BY 4.0 lisanslıdır?
+
+      Dört modülün belgeleri CC BY 4.0 lisanslıdır. Bu modüller şunlardır:
+
+      - Platform çekirdeği
+      - Kimlik eşitleme hizmeti
+      - Kimlik sunucusunun kurulumu
+      - Giriş jetonunu denetleyen kütüphane
+
+      Kaynağı belirtirseniz bu belgeleri paylaşabilir ve değiştirebilirsiniz. Bu modüllerin kodu MIT lisanslı kalır.
+
+      ## Not
+
+      {{product}} başka açık kaynak parçalar da kullanır. Bu parçalar kendi lisanslarını korur. Tam listeyi istek üzerine size göndeririz. Bu özet hukuki danışmanlık değildir. Depodaki tam lisans metni geçerlidir.
     texts:
       table:
         title: "Projelerimiz ve lisansları"
       core:
-        title: "{{product}}"
-        text: "Çekirdek ürün: SDK, kiracı yönetimi ve headless panel."
+        title: "{{product}} çekirdeği"
+        text: "SDK ile platform çekirdeği, Türkiye yerelleştirmesi, kimlik hizmetleri ve jeton denetimi."
+      panel-extension:
+        title: "Barındırma paneli eklentisi"
+        text: "Site kurulumu, deneme süresi, planlar ve ödeme. Panelin kendisi AGPL-3.0 kullandığı için eklenti de bu lisansı kullanır."
+      docs:
+        title: "Belgeler"
+        text: "Dört modülün belgeleri. Bu modüllerin kodu MIT lisanslı kalır."
       hrms-tr:
         title: "{{app}}"
-        text: "İK yönetimi için ilk uygulamamız."
+        text: "Türkiye için ayrı insan kaynakları uygulaması. Ürün deposunun dışında durur."
       outfit:
         title: "Outfit yazı tipi"
         text: "Şu anda okuduğunuz yazı tipi."

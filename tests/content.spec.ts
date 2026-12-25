@@ -12,9 +12,10 @@ const STATUS_LABELS: Record<string, string[]> = {
 
 test('home pages keep the real product facts', async ({ page }) => {
   for (const [path, words] of [
-    ['de', ['SaaS-SDK', 'Open-Source', 'MIT', 'noch nicht live']],
-    ['en-gb', ['SaaS SDK', 'open-source', 'MIT', 'not live yet']],
-    ['tr', ['SaaS SDK', 'açık kaynak', 'MIT', 'canlı değil']],
+    // Real state on 25 December 2026: code merged and tested, environments not installed yet.
+    ['de', ['SaaS-Plattform', 'MIT-Lizenz', 'AGPL-3.0', 'noch nicht installiert', 'DevOps-Leitung']],
+    ['en-gb', ['SaaS platform', 'MIT licence', 'AGPL-3.0', 'not installed yet', 'DevOps lead']],
+    ['tr', ['SaaS platformudur', 'MIT lisanslıdır', 'AGPL-3.0', 'henüz kurulmadı', 'DevOps sorumlumuz']],
   ] as const) {
     await open(page, path);
     const text = await page.locator('main').innerText();
@@ -162,14 +163,15 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
   expect(problems).toEqual([]);
 });
 
-test('contact details put address, telephone and e-mail on separate lines in every language', async ({ page }) => {
+// The invented telephone and e-mail lines were removed (25 December 2026); name and address stay.
+test('contact details put each part on its own line in every language', async ({ page }) => {
   for (const path of ['de/kontakt', 'en-gb/contact', 'tr/iletisim']) {
     await open(page, path);
     const address = page.locator('#details address').first();
     await expect(address).toBeVisible();
     expect(await address.innerText()).not.toContain('·');
     const lines = await address.locator('.address-line').allInnerTexts();
-    expect(lines.length, path).toBeGreaterThanOrEqual(4);
+    expect(lines.length, path).toBeGreaterThanOrEqual(2);
     const tops = await address.locator('.address-line').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
     expect(new Set(tops).size, `${path}: one line each`).toBe(tops.length);
   }

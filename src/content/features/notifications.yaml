@@ -1,0 +1,193 @@
+id: notifications
+type: feature
+owner: site-team
+order: 7
+readiness: ready
+related: [identity-access, localisation, api-sdk]
+product_ids: [sdk, panel, cloud]
+translations:
+  de-DE:
+    status: published
+    slug: benachrichtigungen
+    title: Benachrichtigungen
+    summary: "Benachrichtigungen gehen in der App und per E-Mail hinaus. Der Server prüft vor jeder Zustellung Empfänger, Rechte und Sprache."
+    body: |
+      {{product}} benachrichtigt Personen über zwei Kanäle: in der App und per E-Mail. Vor jeder Zustellung entscheidet der Server, wer die Nachricht erhält, über welchen Kanal sie geht und in welcher Sprache sie erscheint.
+
+      ## Wer eine Nachricht erhält
+
+      Der Server prüft den Empfänger im Moment des Versands. Eine frühere Prüfung reicht nicht.
+
+      - Die Person muss aktives Mitglied der Firma sein. Ein früheres Mitglied erhält keinen Inhalt.
+      - Ein deaktiviertes Konto erhält nichts.
+      - Auf einer Firmen-Site gehört jede Nachricht zu einem Datensatz. Die Person muss diesen Datensatz lesen dürfen.
+      - Auch ein direkter Versand durchläuft diese Prüfung.
+
+      ## Kanäle und Einstellungen
+
+      Jede Person wählt ihre Kanäle selbst. Sie kann Nachrichten in der App und E-Mails getrennt abschalten. Für E-Mails gibt es zusätzlich Schalter je Ereignisart, zum Beispiel für Zuweisungen, geteilte Dokumente und Erinnerungen. Der Server nutzt nur die Kanäle, die die Person erlaubt hat.
+
+      ## Gelesen und ungelesen
+
+      Jedes Mitglied erhält eine eigene Kopie der Nachricht. Wer eine Nachricht liest, ändert nur den eigenen Zähler. Wer dieselbe Nachricht zweimal liest, senkt den Zähler nur einmal. Die Kopie einer anderen Person lässt sich nicht als gelesen markieren.
+
+      ## Sprache der Nachricht
+
+      Der Server wählt die Sprache in dieser Reihenfolge:
+
+      1. die Sprache des Empfängers,
+      2. sonst die Sprache der Firma,
+      3. sonst en-GB.
+
+      Die Sprache des Absenders entscheidet nie. Datumsangaben erscheinen im Format der gewählten Sprache. Die Produktsprachen sind Englisch und Türkisch. Neun wichtige Meldungen sind für jede Produktsprache festgelegt, etwa zu fehlgeschlagener Anmeldung, abgelaufener Sitzung und fehlgeschlagener Zahlung. Ein Test prüft, dass jede dieser Meldungen in jeder Produktsprache vorhanden ist.
+
+      ## Zustellung im Hintergrund
+
+      Nachrichten laufen über Warteschlangen. Dringende Ereignisse wie Sicherheitshinweise und Freigabeanfragen nutzen eine kurze Warteschlange. Berichte und Zusammenfassungen nutzen eine lange Warteschlange. Die Zustellung beginnt erst, wenn der zugehörige Datensatz gespeichert ist.
+
+      ## E-Mail-Versand
+
+      Das Hosting-Kontrollpanel versendet die E-Mails. Vor jeder E-Mail prüft es diese Bedingungen:
+
+      - Der Betreiber hat den Versand eingeschaltet.
+      - Absenderadresse und Mailserver sind freigegeben.
+      - Die DNS-Prüfungen für SPF, DKIM, DMARC und PTR sind bestanden.
+      - Die Verbindung ist mit STARTTLS verschlüsselt, und das Zertifikat des Servers ist gültig.
+      - Das tägliche E-Mail-Kontingent des Tarifs ist nicht aufgebraucht.
+
+      Fehlt eine Bedingung, geht die E-Mail nicht hinaus. Für sieben E-Mail-Arten gibt es türkische Vorlagen.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Eine echte E-Mail-Zustellung ist noch nicht nachgewiesen. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Über welche Kanäle kommen Benachrichtigungen?
+        a: Es gibt zwei Kanäle. Eine Nachricht erscheint in der App oder kommt per E-Mail.
+      - q: Erhält ein früheres Mitglied noch Nachrichten?
+        a: Nein. Der Server prüft die Mitgliedschaft im Moment des Versands. Ein früheres Mitglied erhält keinen Inhalt.
+      - q: In welcher Sprache kommt eine Nachricht an?
+        a: In der Sprache des Empfängers. Fehlt sie, gilt die Sprache der Firma. Fehlt auch diese, gilt en-GB.
+  en-GB:
+    status: published
+    slug: notifications
+    title: Notifications
+    summary: "Notifications go out in the app and by email. Before every delivery the server checks the recipient, their rights and the language."
+    body: |
+      {{product}} notifies people through two channels: in the app and by email. Before every delivery the server decides who receives the message, which channel it uses and which language it appears in.
+
+      ## Who receives a message
+
+      The server checks the recipient at the moment of sending. An earlier check is not enough.
+
+      - The person must be an active member of the company. A former member receives no content.
+      - A disabled account receives nothing.
+      - On a company site every message belongs to a record. The person must be allowed to read that record.
+      - A direct send goes through the same check.
+
+      ## Channels and preferences
+
+      Each person chooses their own channels. They can switch off in-app messages and emails separately. For emails there are also switches per event type, for example for assignments, shared documents and reminders. The server uses only the channels the person allows.
+
+      ## Read and unread
+
+      Each member gets their own copy of a message. Reading a message changes only the reader's own counter. Reading the same message twice lowers the counter once. Nobody can mark another person's copy as read.
+
+      ## Language of a message
+
+      The server picks the language in this order:
+
+      1. the recipient's language,
+      2. otherwise the company's language,
+      3. otherwise en-GB.
+
+      The sender's language never decides. Dates appear in the format of the chosen language. The product languages are English and Turkish. Nine important messages are fixed for every product language, for example a failed sign-in, an expired session and a failed payment. A test checks that each of these messages exists in every product language.
+
+      ## Delivery in the background
+
+      Messages pass through queues. Urgent events such as security notices and approval requests use a short queue. Reports and summaries use a long queue. Delivery starts only after the related record is saved.
+
+      ## Sending email
+
+      The hosting control panel sends the emails. Before every email it checks these conditions:
+
+      - The operator has switched sending on.
+      - The sender address and the mail server are approved.
+      - The DNS checks for SPF, DKIM, DMARC and PTR have passed.
+      - The connection is encrypted with STARTTLS, and the server certificate is valid.
+      - The plan's daily email quota is not used up.
+
+      If one condition fails, the email does not go out. Seven email types have Turkish templates.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. Real email delivery has not been proven yet. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Which channels do notifications use?
+        a: There are two channels. A message appears in the app or arrives by email.
+      - q: Does a former member still receive messages?
+        a: No. The server checks membership at the moment of sending. A former member receives no content.
+      - q: In which language does a message arrive?
+        a: In the recipient's language. If that is missing, the company's language applies. If that is missing too, en-GB applies.
+  tr-TR:
+    status: published
+    slug: bildirimler
+    title: Bildirimler
+    summary: "Bildirimler uygulamanın içinde ve e-postayla gider. Sunucu her gönderimden önce alıcıyı, izinleri ve bildirimin dilini denetler."
+    body: |
+      {{product}} kişilere iki kanaldan bildirim gönderir. Kanal, bildirimin gittiği yoldur. Birinci kanal uygulamanın içidir. İkinci kanal e-postadır. Sunucu her gönderimden önce alıcıyı, kanalı ve dili seçer.
+
+      ## Bildirimi kim alır
+
+      Sunucu alıcıyı gönderim anında denetler. Daha önce yapılan denetim yeterli sayılmaz.
+
+      - Kişi şirketin etkin üyesi olmalıdır. Eski üye bildirimin içeriğini almaz.
+      - Hesabı kapalı olan kişi bildirim almaz.
+      - Şirket sitesinde her bildirim bir kayda bağlıdır. Kişinin bu kaydı okuma izni olmalıdır.
+      - Doğrudan gönderilen bildirim de bu denetimden geçer.
+
+      ## Kanallar ve tercihler
+
+      Her kişi kanallarını kendisi seçer. Kişi uygulama içi bildirimleri kapatabilir. Kişi e-postaları da ayrıca kapatabilir. Olay, sistemde olan bir iştir. Örneğin bir görevin atanması bir olaydır. E-posta için her olay türünün ayrı ayarı vardır. Görev atama, paylaşım ve hatırlatma bu türlerdendir. Sunucu yalnız kişinin izin verdiği kanalları kullanır.
+
+      ## Okundu bilgisi
+
+      Her üye bildirimin kendi kopyasını alır. Üye bildirimi okuyunca yalnız kendi sayacı değişir. Üye aynı bildirimi iki kez okursa sayaç bir kez düşer. Hiç kimse başka bir üyenin kopyasını okundu yapamaz.
+
+      ## Bildirimin dili
+
+      Sunucu dili şu sırayla seçer:
+
+      1. Sunucu önce alıcının dilini kullanır.
+      2. Alıcının dili yoksa şirketin dilini kullanır.
+      3. İkisi de yoksa İngilizceyi kullanır.
+
+      Gönderen kişinin dili bu seçimi etkilemez. Tarihler seçilen dilin biçimiyle yazılır. Ürünün dilleri İngilizce ve Türkçedir. Dokuz önemli ileti her ürün dilinde hazırdır. Örneğin hatalı giriş, biten oturum ve başarısız ödeme iletileri bunlardandır. Bir test her iletinin her dilde olduğunu denetler.
+
+      ## Arka planda gönderim
+
+      Sistem bildirimleri kuyruk ile gönderir. Kuyruk, sırasını bekleyen işlerin listesidir. Acil bildirimler kısa kuyruğa girer. Güvenlik uyarısı ve onay isteği acil bildirimlerdir. Rapor ve özet bildirimleri uzun kuyruğa girer. Gönderim, ilgili kayıt veritabanına yazıldıktan sonra başlar.
+
+      ## E-posta gönderimi
+
+      Barındırma paneli e-postaları gönderir. Barındırma paneli, sunucuları ve siteleri yöneten programdır. DNS, alan adlarının kayıt sistemidir. SPF, DKIM, DMARC ve PTR birer DNS kaydıdır. Bu kayıtlar gönderenin o alan adına ait olduğunu gösterir.
+
+      Panel her e-postadan önce şu kuralları denetler:
+
+      - İşletmeci gönderimi açmış olmalıdır.
+      - Gönderen adres ve e-posta sunucusu onaylı olmalıdır.
+      - SPF, DKIM, DMARC ve PTR denetimleri geçmiş olmalıdır.
+      - Bağlantı şifreli olmalıdır. Sunucunun sertifikası geçerli olmalıdır.
+      - Planın günlük e-posta sınırı dolmamış olmalıdır.
+
+      Bir kural sağlanmazsa e-posta gitmez. Yedi e-posta türünün Türkçe şablonu vardır. Şablon, e-postanın hazır metnidir.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Gerçek bir e-posta teslimi henüz denenmedi. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: Bildirimler hangi kanallardan gelir?
+        a: İki kanal vardır. Bildirim uygulamanın içinde görünür ya da e-postayla gelir.
+      - q: Şirketten ayrılan kişi bildirim alır mı?
+        a: Hayır. Sunucu üyeliği gönderim anında denetler. Eski üye bildirimin içeriğini almaz.
+      - q: Bildirim hangi dilde gelir?
+        a: Bildirim alıcının dilinde gelir. Alıcının dili yoksa şirketin dili kullanılır. Şirketin dili de yoksa İngilizce kullanılır.

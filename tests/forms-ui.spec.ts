@@ -124,9 +124,6 @@ test('one shape and clear-space scale: controls share a radius, cards share radi
   for (const sel of ['.story-card', '.bento-tile', '.tile', '.quote figure, .quote-hero, .card']) expect(await radius(sel), sel).toBe(card);
   const pad = await padding('.bento-copy');
   expect(await padding('.story-copy')).toBe(pad);
-  await open(page, 'en-gb/trust-centre');
-  expect(await radius('.cert-card')).toBe(card);
-  expect(await padding('.cert-card')).toBe(pad);
   await open(page, 'en-gb/sitemap');
   expect(await radius('.sitemap-group')).toBe(card);
   expect(await padding('.sitemap-group')).toBe(pad);

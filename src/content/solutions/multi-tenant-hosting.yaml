@@ -12,53 +12,68 @@ translations:
     status: published
     slug: mandantenfaehiges-hosting
     title: Mandantenfähiges Hosting
-    summary: "Jeder Mandant wohnt in seinem eigenen Haus: eigene Instanz, eigene Datenbank. Die Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen."
-    outcome: "Ein neuer Mandant steht in Minuten, mit eigener Datenbank"
+    summary: "Viele Firmen auf einer Plattform, jede auf eigener Site mit eigener Datenbank. {{product}} trennt Anfragen, Domains, Sitzungen und Limits je Firma."
+    outcome: "Eine eigene Site und Datenbank für jede Firma"
     blocks:
       audience:
         md: |
-          Diese Lösung richtet sich an Teams, die viele Kunden auf einer Plattform betreiben. Mandant heißt hier: eine Kundenorganisation, die das Produkt nutzt.
+          Diese Lösung richtet sich an Teams, die viele Kundenfirmen auf einer Plattform betreiben. Ein Mandant ist eine Firma, die das Produkt nutzt.
 
-          Teilen sich alle Kunden eine Datenbank, genügt eine vergessene Filterbedingung, und Kunde A sieht die Rechnungen von Kunde B. Verlorenes Vertrauen kehrt danach nur schwer zurück. Das Projekt trennt die Mandanten deshalb von Anfang an.
+          Teilen sich alle Kunden eine Datenbank, genügt eine vergessene Filterbedingung. Dann sieht Kunde A die Daten von Kunde B. {{product}} trennt die Mandanten deshalb schon im Aufbau.
       approach:
         md: |
-          - **Eine Site und eine Datenbank je Mandant.** Daten eines Mandanten gelangen nicht auf eine andere Site.
-          - **Eine zentrale Steuerung.** Die Mandanten- und Instanzverwaltung legt Instanzen an und verwaltet Tarife und Rechnungen.
-          - **Vier Umgebungen in Rechenzentren in Deutschland (EU):** alpha, beta, rc und production. Das Kürzel rc steht für Release Candidate, den Kandidaten für die nächste Version.
-          - **Austritt mit Löschung.** Verlässt ein Mandant den Dienst, werden seine Daten in einem geregelten Ablauf gelöscht. Diese Arbeit ist in Entwicklung.
+          - **Eine Site und eine Datenbank je Firma.** Der Server lehnt Anfragen ab, die eine andere Site erreichen wollen. Eine Domain öffnet nur ihre eigene Site. [Mehr zur Mandantenfähigkeit](/~features/multi-tenancy)
+          - **Site-Einrichtung über die API.** Eine Firma reserviert ihre Adresse und beantragt ihre Site. Ein Idempotenzschlüssel verhindert eine doppelte Site.
+          - **Eigene Domain.** Die Firma beweist den Besitz mit einem DNS-TXT-Eintrag.
+          - **Limits je Firma.** Anfrage- und Massenlimits gelten je Firma. Die Antwortzeiten werden je Firma gemessen. [Mehr zur Skalierung](/~features/scale)
+          - **Tarife und Testphase.** Das Hosting-Panel kennt Testphase, Starter, Growth und Enterprise. Die Testphase dauert 14 Tage. [Mehr zu Abonnement und Abrechnung](/~features/billing)
+          - **Wiederverkauf.** Ein Wiederverkäufer sieht seine Kundenfirmen und deren Status. Geschäftsdaten der Kunden sieht er nicht.
+          - **Geordneter Austritt.** Die Firma erhält ein Paket mit Datensätzen und Anhängen. Danach endet der Zugang. Die Daten bleiben erhalten. Freigegebene Datensätze lassen sich nach ihrer Aufbewahrungsfrist löschen.
+
+          Geplant sind vier Umgebungen bei einem europäischen Cloud-Anbieter: alpha, beta, rc und prod. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
     status: published
     slug: multi-tenant-hosting
     title: Multi-tenant hosting
-    summary: "Every tenant lives in a house of its own: its own instance, its own database. Tenant and site management takes care of instances, plans and invoices."
-    outcome: "A new tenant ready in minutes, with its own database"
+    summary: "Many companies on one platform, each on its own site with its own database. {{product}} separates requests, domains, sessions and limits per company."
+    outcome: "A site and a database of its own for every company"
     blocks:
       audience:
         md: |
-          This solution is for teams that run many customers on one platform. Here a tenant means a customer organisation that uses the product.
+          This solution is for teams that run many customer companies on one platform. A tenant is a company that uses the product.
 
-          If all customers share one database, a single forgotten filter is enough for customer A to see customer B's invoices. Trust lost that way is hard to win back. That is why the project separates tenants from the start.
+          If all customers share one database, a single forgotten filter is enough. Customer A then sees the data of customer B. {{product}} therefore separates tenants by design.
       approach:
         md: |
-          - **One site and one database per tenant.** One tenant's data never reaches another site.
-          - **One control plane.** Tenant and site management creates instances and manages plans and invoices.
-          - **Four environments in data centres in Germany (EU):** alpha, beta, rc and production. The abbreviation rc stands for release candidate, the candidate for the next version.
-          - **Leaving with deletion.** When a tenant leaves the service, its data is deleted through a defined process. This work is in development.
+          - **One site and one database per company.** The server refuses requests that try to reach another site. A domain opens only its own site. [More on multi-tenancy](/~features/multi-tenancy)
+          - **Site set-up through the API.** A company reserves its address and requests its site. An idempotency key prevents a second site.
+          - **Own domain.** The company proves ownership with a DNS TXT record.
+          - **Limits per company.** Request and bulk limits apply per company. Response times are measured per company. [More on scale](/~features/scale)
+          - **Plans and trial.** The hosting panel knows Trial, Starter, Growth and Enterprise. The trial lasts 14 days. [More on subscriptions and billing](/~features/billing)
+          - **Reselling.** A reseller sees its customer companies and their status. It never sees their business data.
+          - **An orderly exit.** The company receives one package with its records and attachments. Access then ends. The data is kept. Approved records can be purged after their retention period.
+
+          Four environments are designed with a European cloud provider: alpha, beta, rc and prod. The code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation.
   tr-TR:
     status: published
     slug: cok-kiracili-barindirma
     title: Çok kiracılı barındırma
-    summary: "Her kiracı kendi evinde oturur: kendi sitesi, kendi veri tabanı. Siteleri, planları ve faturaları kiracı ve site yönetimi katmanı yönetir."
-    outcome: "Yeni kiracı dakikalar içinde, kendi veri tabanıyla hazır"
+    summary: "Birçok şirket tek platformda çalışır. Her şirketin kendi sitesi ve veritabanı vardır. {{product}} istekleri ve sınırları şirket başına ayırır."
+    outcome: "Her şirkete ayrı site ve ayrı veritabanı"
     blocks:
       audience:
         md: |
-          Bu çözüm, birçok müşteriyi tek bir platformda ağırlayan ekipler içindir. Kiracı derken ürünü kullanan müşteri kuruluşunu kastediyoruz.
+          Bu çözüm, birçok müşteri şirketini tek platformda çalıştıran ekipler içindir. Kiracı, ürünü kullanan şirkettir.
 
-          Bütün müşteriler tek bir veri tabanını paylaşıyorsa unutulmuş tek bir filtre koşulu yeter: A müşterisi, B müşterisinin faturalarını görür. Böyle yitirilen güveni geri kazanmak çok zordur. Bu yüzden kiracıları ilk günden birbirinden ayırıyoruz.
+          Bütün müşteriler tek veritabanını kullanırsa tek bir unutulmuş süzgeç yeter. O zaman A müşterisi B müşterisinin verisini görür. Bu yüzden {{product}} kiracıları baştan ayırır.
       approach:
         md: |
-          - **Her kiracıya bir site ve bir veri tabanı.** Bir kiracının verisi başka bir siteye geçmez.
-          - **Tek kontrol düzlemi.** Kiracı ve site yönetimi siteleri açar, planları ve faturaları da yönetir.
-          - **Almanya'daki veri merkezlerinde (AB) dört ortam:** alpha, beta, rc ve production. Kısaltması rc olan ortam, bir sonraki sürüm olmayı bekleyen yapıyı, yani sürüm adayını barındırır.
-          - **Ayrılırken silme.** Bir kiracı hizmetten ayrıldığında verisi silinir ve bu silme, kuralları önceden belirlenmiş bir süreci izler. Bu iş geliştiriliyor.
+          - **Her şirkete bir site ve bir veritabanı.** Sunucu başka siteye yönelen isteği reddeder. Bir alan adı yalnız kendi sitesini açar. [Çok kiracılı yapı sayfasını okuyun](/~features/multi-tenancy)
+          - **API ile site kurulumu.** Şirket kendi adresini ayırır ve sitesini ister. Aynı istek iki kez gelirse sistem ikinci site açmaz.
+          - **Şirketin kendi alan adı.** Şirket alan adının sahibi olduğunu bir DNS kaydıyla gösterir.
+          - **Şirket başına sınır.** Her şirketin kendi istek sınırı vardır. Sistem her şirketin yanıt süresini ayrı ölçer. [Artan kullanım sayfasını okuyun](/~features/scale)
+          - **Planlar ve deneme süresi.** Barındırma panelinde Deneme, Başlangıç, Büyüme ve Kurumsal planları vardır. Deneme süresi 14 gündür. [Abonelik ve ödeme sayfasını okuyun](/~features/billing)
+          - **Bayilik.** Bayi kendi müşteri şirketlerini ve bu şirketlerin durumunu görür. Bayi müşterinin iş verisini görmez.
+          - **Düzenli ayrılık.** Şirket kayıtlarını ve eklerini tek pakette alır. Sonra erişim kapanır. Veriler silinmez. Saklama süresi dolan onaylı kayıtlar sonra silinebilir.
+
+          Dört ortam tasarlandı. Ortamlar Avrupalı bir bulut sağlayıcısında çalışacak. Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
