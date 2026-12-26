@@ -41,7 +41,7 @@ test('every status badge uses one of the three labels of its language', async ({
 });
 
 test('legal pages start with the draft notice in their language', async ({ page }) => {
-  const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft, awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
+  const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft, awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor', 'ru-RU': 'Черновик, ждёт проверки юристом' };
   for (const r of ROUTES.filter((x) => ['privacy', 'cookies', 'terms', 'accessibility', 'impressum', 'data_processing', 'subprocessors'].includes(x.id))) {
     await page.goto(rel(r.path));
     const first = page.locator('main .notice').first();

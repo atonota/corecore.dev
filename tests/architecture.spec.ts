@@ -167,7 +167,7 @@ test('the language selector lists Deutsch, English (UK), Türkçe and goes to th
 });
 
 test('an unpublished translation shows a disabled "not yet available" option', async ({ page }) => {
-  const notAvailable: Record<string, string> = { 'de-DE': 'Noch nicht verfügbar', 'en-GB': 'Not yet available', 'tr-TR': 'Henüz mevcut değil' };
+  const notAvailable: Record<string, string> = { 'de-DE': 'Noch nicht verfügbar', 'en-GB': 'Not yet available', 'tr-TR': 'Henüz mevcut değil', 'ru-RU': 'Пока недоступно' };
   let checked = 0;
   for (const r of ROUTES) {
     const missing = LOCALE_CODES.filter((l) => !ROUTES.some((x) => x.collection === r.collection && x.id === r.id && x.locale === l));
@@ -310,12 +310,12 @@ for (const [path, lang, title, homeText] of [
   });
 }
 
-test('without JavaScript the 404 page lists Deutsch, English (UK), Türkçe in this order', async ({ browser }) => {
+test('without JavaScript the 404 page lists Deutsch, English (UK), Türkçe, Русский in this order', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   const response = await page.goto('tr/yok-boyle-bir-sayfa');
   expect(response?.status()).toBe(404);
-  expect(await page.locator('.nf-block').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))).toEqual(['de-DE', 'en-GB', 'tr-TR']);
+  expect(await page.locator('.nf-block').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))).toEqual(['de-DE', 'en-GB', 'tr-TR', 'ru-RU']);
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE');
   await context.close();
@@ -376,7 +376,7 @@ test('the footer shows company information and the copyright line from the setti
     expect(footer).not.toMatch(/HRB|Registergericht|Amtsgericht/);
     // The cookie settings link reopens the consent banner; without JavaScript it leads to the policy.
     const settings = footer.match(/<a[^>]*data-consent-open-link[^>]*>([^<]+)<\/a>/);
-    expect(settings?.[1]).toBe({ 'de-DE': 'Cookie-Einstellungen', 'en-GB': 'Cookie settings', 'tr-TR': 'Çerez ayarları' }[locale]);
+    expect(settings?.[1]).toBe({ 'de-DE': 'Cookie-Einstellungen', 'en-GB': 'Cookie settings', 'tr-TR': 'Çerez ayarları', 'ru-RU': 'Настройки cookie' }[locale]);
     expect(settings?.[0]).toContain(`href="${localPath(locale, registryPath('cookies', locale))}"`);
   }
 });

@@ -15,7 +15,7 @@ test('production addresses: the custom domain at its root', () => {
   const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(locs.length).toBeGreaterThan(100);
-  for (const loc of locs) expect(loc).toMatch(/^https:\/\/corecore\.dev\/(de|en-gb|tr)(\/|$)/);
+  for (const loc of locs) expect(loc).toMatch(/^https:\/\/corecore\.dev\/(de|en-gb|tr|ru)(\/|$)/);
   const home = readFileSync(join(DIST, 'de.html'), 'utf8');
   expect(home).toContain('<link rel="canonical" href="https://corecore.dev/de">');
   expect(home).toContain('hreflang="x-default" href="https://corecore.dev/de"');
