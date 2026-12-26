@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readPage, sitemapXml, expectedPaths, writeSitemaps } from '../src/integrations/sitemap.ts';
-import { robotsTxt, SEARCH_BOTS, TRAINING_BOTS } from '../src/lib/crawlers.mjs';
+import { robotsTxt, SEARCH_BOTS, AI_MODEL_BOTS } from '../src/lib/crawlers.mjs';
 
 const doc = (head) => `<!doctype html><html lang="de-DE"><head>${head}</head><body><main>x</main></body></html>`;
 const U = 'https://example.org/de/x';
@@ -35,13 +35,16 @@ test('a registry page missing from the build stops the build with a clear messag
   assert.throws(() => writeSitemaps(dist, '.', 'https://corecore.dev', ''), /missing from the build/);
 });
 
-test('robots.txt: search bots read, training bots do not, everything parses as groups', () => {
+test('robots.txt: search bots and AI model bots read every page, everything parses as groups', () => {
   const txt = robotsTxt({ siteUrl: 'https://corecore.dev', base: '' });
   for (const line of txt.split('\n')) assert.match(line, /^(|#.*|User-agent: \S+|Allow: \/|Disallow: \/|Clean-param: \S+ \/|Sitemap: https:\/\/\S+)$/, line);
   const groups = txt.split('\n\n').map((g) => g.split('\n').filter((l) => !l.startsWith('#')));
   const groupOf = (bot) => groups.find((g) => g.includes(`User-agent: ${bot}`));
   for (const b of SEARCH_BOTS) assert.ok(groupOf(b).includes('Allow: /'), b);
-  for (const b of TRAINING_BOTS) assert.ok(groupOf(b).includes('Disallow: /'), b);
+  // Owner's decision (26 December 2026): AI training and dataset crawlers may read the site too.
+  assert.ok(AI_MODEL_BOTS.includes('GPTBot') && AI_MODEL_BOTS.includes('ClaudeBot') && AI_MODEL_BOTS.includes('Google-Extended'));
+  for (const b of AI_MODEL_BOTS) assert.ok(groupOf(b).includes('Allow: /'), b);
+  assert.ok(!/^Disallow:/m.test(txt), 'no crawler is refused');
   assert.ok(groupOf('*').includes('Allow: /'));
   assert.match(txt, /^Sitemap: https:\/\/corecore\.dev\/sitemap\.xml$/m);
   assert.ok(!/msvalidate|google-site-verification|yandex-verification/.test(readFileSync('src/components/SeoHead.astro', 'utf8')), 'no verification tags');

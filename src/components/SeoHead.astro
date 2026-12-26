@@ -46,7 +46,7 @@ const published = record?.date && record.date <= site.asOf ? record.date : undef
 const modified = record && route ? recordDate(route.collection, record.id) : site.asOf;
 const otherLocales = versions.filter((v) => v.locale !== locale).map((v) => localeInfo(v.locale).og);
 const orgName = site.productName;
-const rights = [ctx.t('footer.licence'), ctx.t('footer.noTraining'), company.legal_company_name ? ctx.t('footer.copyright', { year: new Date().getUTCFullYear(), company: company.legal_company_name }) : '']
+const rights = [ctx.t('footer.licence'), ctx.t('footer.aiUse'), company.legal_company_name ? ctx.t('footer.copyright', { year: new Date().getUTCFullYear(), company: company.legal_company_name }) : '']
   .filter(Boolean)
   .join(' ');
 const sections = trail.slice(1, -1).map((c) => c.label);
@@ -116,8 +116,6 @@ const graph = jsonLdGraph({
 <link rel="author" href={`${SITE_BASE}/humans.txt`} />
 {/* The Atom feed of this language: guides, news and platform pages (src/pages/[lang]/feed.xml.ts). */}
 <link rel="alternate" type="application/atom+xml" href={`${siteUrl}${localeInfo(locale).prefix}/feed.xml`} title={`${site.productName} (${localeInfo(locale).name})`} />
-{/* Text and data mining rights are reserved (W3C TDMRep); see /.well-known/tdmrep.json and /ai.txt. */}
-<meta name="tdm-reservation" content="1" />
 <meta property="og:type" content={isArticle ? 'article' : 'website'} />
 <meta property="og:site_name" content={site.productName} />
 <meta property="og:title" content={fullTitle} />
