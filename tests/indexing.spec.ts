@@ -44,11 +44,15 @@ test('every built page carries the robots and googlebot tags the indexing switch
 test('robots.txt allows crawling, so crawlers can read the noindex tags, and lists the sitemap', async ({ request }) => {
   const robots = await (await request.get(`${new URL(BASE_URL).origin}${SITE_BASE}/robots.txt`)).text();
   expect(robots).toMatch(/^User-agent: \*$/m);
-  // Search engines (and every unnamed crawler) may read everything; only training bots are refused.
+  // Every crawler may read everything: search engines, AI search assistants and AI training bots
+  // (owner's decision, 26 December 2026).
   const groups = robots.split('\n\n').map((g) => g.split('\n').filter((l) => !l.startsWith('#')));
   expect(groups.find((g) => g.includes('User-agent: Googlebot'))).toContain('Allow: /');
   expect(groups.find((g) => g.includes('User-agent: *'))).toContain('Allow: /');
-  expect(groups.find((g) => g.includes('User-agent: GPTBot'))).toContain('Disallow: /');
+  for (const bot of ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider', 'cohere-training-data-crawler', 'Amazonbot', 'img2dataset']) {
+    expect(groups.find((g) => g.includes(`User-agent: ${bot}`)), bot).toContain('Allow: /');
+  }
+  expect(robots).not.toMatch(/^Disallow:/m);
   expect(robots).toContain(`Sitemap: ${SITE_URL}${SITE_BASE}/sitemap.xml`);
   // Yandex: the contact page's query parameters are not separate pages.
   expect(robots).toMatch(/^Clean-param: intent&product_id&service_id&solution_id \/$/m);
