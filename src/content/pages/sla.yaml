@@ -8,7 +8,7 @@ owner: site-team
 #   moving the backup not measured). Measured in an isolated test environment, not in live operation.
 # - Decision IP-E11 (same folder): no availability promise before the IP-S01 measurement, outage notice by e-mail
 #   (to be rehearsed in IP-B63), no support response time promise.
-# - corecore: no written availability, recovery or data loss target in the product repository (owner's brief).
+# - corecore: no written availability or recovery target; data loss at most 24 hours by backup rule G-37 (docs/contracts/backup-sla.md).
 sections:
   - { id: live, type: notice }
   - id: terms
@@ -88,7 +88,7 @@ translations:
       product:
         title: "Ziele für {{product}}"
         md: |
-          Für {{product}} gibt es noch kein schriftliches Ziel. Für Verfügbarkeit, Wiederherstellungszeit und Datenverlust ist kein Wert festgelegt. Sobald Werte festgelegt und gemessen sind, veröffentlichen wir sie auf dieser Seite.
+          Für {{product}} gibt es noch kein schriftliches Ziel für Verfügbarkeit und Wiederherstellungszeit. Für den Datenverlust legt die Sicherungsregel G-37 im Produkt-Repository höchstens 24 Stunden fest. Dazu gehören ein monatlicher Bericht über eine Probe-Wiederherstellung und alle drei Monate eine vollständige Wiederherstellung. Auf einem Server ist das noch nicht nachgewiesen. Sobald Werte festgelegt und gemessen sind, veröffentlichen wir sie auf dieser Seite.
 
           Was es für Sicherung und Wiederherstellung schon im Code gibt, zeigt das [Trust Center](/~page/trust). Wie die starke Nutzung einer Firma andere Firmen nicht ausbremsen soll, beschreibt die Seite [Scale](/~features/scale).
       not-covered:
@@ -176,7 +176,7 @@ translations:
       product:
         title: "Targets for {{product}}"
         md: |
-          There is no written target for {{product}} yet. No value is set for availability, recovery time or data loss. Once values are set and measured, we will publish them on this page.
+          There is no written availability or recovery time target for {{product}} yet. For data loss, backup rule G-37 in the product repository sets at most 24 hours. It adds a monthly report on a trial restore and a full restore every three months. This is not proven on a server yet. Once values are set and measured, we will publish them on this page.
 
           The [trust centre](/~page/trust) shows what already exists in the code for backup and recovery. The [Scale](/~features/scale) page describes how heavy use by one company is meant not to slow down other companies.
       not-covered:
@@ -264,7 +264,7 @@ translations:
       product:
         title: "{{product}} için hedefler"
         md: |
-          {{product}} için yazılı bir hedef henüz yoktur. Çalışma oranı, kurtarma süresi ve veri kaybı için bir değer belirlenmedi. Değerler belirlenip ölçülünce bu sayfada yayımlanacak.
+          {{product}} için çalışma oranı ve kurtarma süresi hedefi henüz yazılmadı. Veri kaybı için ürün deposundaki G-37 yedek kuralı vardır. Bu kurala göre en çok 24 saatlik veri kaybolabilir. DevOps sorumlusu her ay deneme geri yüklemesi yapar ve rapor yazar. Üç ayda bir tam geri yükleme yapılır. Bu kural henüz bir sunucuda kanıtlanmadı. Değerler belirlenip ölçülünce bu sayfada yayımlanacak.
 
           Yedek ve geri yükleme için kodda bulunanları [güven merkezi](/~page/trust) anlatır. Bir şirketin yoğun kullanımı başka şirketleri yavaşlatmamalı. Bu konudaki kodu [Scale](/~features/scale) sayfası anlatır.
       not-covered:
