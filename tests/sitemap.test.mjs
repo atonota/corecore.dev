@@ -1,51 +1,39 @@
-// Node tests for the build-verified sitemap (src/integrations/sitemap.ts) and the crawler policy.
+// Node tests for the findability settings (bulunabilirlik.config.mjs). The shared bulunabilirlik
+// package writes the sitemap, robots.txt, ai.txt, llms.txt and the Markdown twins; its own tests
+// cover those files. These tests cover what this site feeds into it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { readPage, sitemapXml, expectedPaths, writeSitemaps } from '../src/integrations/sitemap.ts';
-import { robotsTxt, SEARCH_BOTS, AI_MODEL_BOTS } from '../src/lib/crawlers.mjs';
+import { readFileSync } from 'node:fs';
+import { findReservations, normalizeConfig } from 'bulunabilirlik';
+import config from '../bulunabilirlik.config.mjs';
+import { LOCALES } from '../src/lib/registry.mjs';
+import { INDEXNOW_KEY } from '../src/site.config.mjs';
 
-const doc = (head) => `<!doctype html><html lang="de-DE"><head>${head}</head><body><main>x</main></body></html>`;
-const U = 'https://example.org/de/x';
-
-test('only full documents with a self-referencing canonical are listed', () => {
-  const ok = readPage(doc(`<link rel="canonical" href="${U}"><meta name="DCTERMS.modified" content="2026-12-01"><link rel="alternate" hreflang="en-GB" href="https://example.org/en-gb/x"><meta property="og:image" content="https://example.org/_astro/a.jpg">`), U);
-  assert.deepEqual(ok, { url: U, lastmod: '2026-12-01', alternates: [{ hreflang: 'en-GB', href: 'https://example.org/en-gb/x' }], image: 'https://example.org/_astro/a.jpg' });
-  assert.equal(readPage(doc('<link rel="canonical" href="https://example.org/de/other">'), U), null, 'canonical elsewhere');
-  assert.equal(readPage(doc(''), U), null, 'no canonical (thank-you, 404)');
-  assert.equal(readPage(doc(`<link rel="canonical" href="${U}"><meta http-equiv="refresh" content="0; url=/de">`), U), null, 'redirect');
-  assert.equal(readPage('<html><body>fragment', U), null, 'not a full document');
-  assert.equal(readPage(doc(`<link rel="canonical" href="${U}"><meta property="og:image" content="https://example.org/og/default.png">`), U).image, undefined, 'the branded default is not a page photo');
+test('the settings are valid and follow the site config', () => {
+  const c = normalizeConfig(config);
+  assert.equal(c.siteRoot, 'https://corecore.dev/');
+  assert.deepEqual(c.locales.map((l) => l.code), LOCALES.map((l) => l.code));
+  assert.equal(c.indexnow.key, INDEXNOW_KEY);
+  assert.equal(c.consent.selector, '[data-consent]');
 });
 
-test('the XML has lastmod, alternates and images', () => {
-  const xml = sitemapXml([{ url: U, lastmod: '2026-12-01', alternates: [{ hreflang: 'x-default', href: U }], image: 'https://example.org/a.jpg' }]);
-  assert.match(xml, /<lastmod>2026-12-01<\/lastmod>/);
-  assert.match(xml, /hreflang="x-default"/);
-  assert.match(xml, /<image:image><image:loc>https:\/\/example\.org\/a\.jpg<\/image:loc><\/image:image>/);
+test('every indexable registry page is expected in the build', () => {
+  const paths = config.expectedPages();
+  assert.ok(paths.length > 100, `${paths.length} pages`);
+  assert.ok(paths.includes('/de/plattform'));
+  assert.ok(!paths.some((p) => /danke|thank|tesekkur/.test(p)), 'the thank-you page is never expected');
 });
 
-test('a registry page missing from the build stops the build with a clear message', () => {
-  const dist = mkdtempSync(join(tmpdir(), 'sitemap-'));
-  mkdirSync(join(dist, 'de'));
-  writeFileSync(join(dist, 'de.html'), doc('<link rel="canonical" href="https://corecore.dev/de"><meta name="DCTERMS.modified" content="2026-12-01">'));
-  assert.ok(expectedPaths('.').length > 100);
-  assert.throws(() => writeSitemaps(dist, '.', 'https://corecore.dev', ''), /missing from the build/);
+test('llms.txt lists the home page first, then the platform pages, then the rest', () => {
+  const rank = (path) => config.llms.rank({ url: `https://corecore.dev${path}` });
+  assert.equal(rank('/de'), -1);
+  assert.equal(rank('/de/plattform'), 0);
+  assert.equal(rank('/en-gb/platform/tenancy'), 0);
+  assert.equal(rank('/de/produkte'), 1);
 });
 
-test('robots.txt: search bots and AI model bots read every page, everything parses as groups', () => {
-  const txt = robotsTxt({ siteUrl: 'https://corecore.dev', base: '' });
-  for (const line of txt.split('\n')) assert.match(line, /^(|#.*|User-agent: \S+|Allow: \/|Disallow: \/|Clean-param: \S+ \/|Sitemap: https:\/\/\S+)$/, line);
-  const groups = txt.split('\n\n').map((g) => g.split('\n').filter((l) => !l.startsWith('#')));
-  const groupOf = (bot) => groups.find((g) => g.includes(`User-agent: ${bot}`));
-  for (const b of SEARCH_BOTS) assert.ok(groupOf(b).includes('Allow: /'), b);
-  // Owner's decision (26 December 2026): AI training and dataset crawlers may read the site too.
-  assert.ok(AI_MODEL_BOTS.includes('GPTBot') && AI_MODEL_BOTS.includes('ClaudeBot') && AI_MODEL_BOTS.includes('Google-Extended'));
-  for (const b of AI_MODEL_BOTS) assert.ok(groupOf(b).includes('Allow: /'), b);
-  assert.ok(!/^Disallow:/m.test(txt), 'no crawler is refused');
-  assert.ok(groupOf('*').includes('Allow: /'));
-  assert.match(txt, /^Sitemap: https:\/\/corecore\.dev\/sitemap\.xml$/m);
+test('llms.txt and ai.txt make no training reservation; stock photos keep their licence; no verification tag', () => {
+  assert.deepEqual(config.llms.details.flatMap((d) => findReservations(d)), []);
+  assert.ok(config.ai.notes.some((n) => /Third-party photos .* keep their own licence/.test(n)));
   assert.ok(!/msvalidate|google-site-verification|yandex-verification/.test(readFileSync('src/components/SeoHead.astro', 'utf8')), 'no verification tags');
 });

@@ -75,10 +75,7 @@
       ],
       "allowIn": [
         "robots.txt",
-        "ai.txt",
-        "src/pages/robots.txt.ts",
-        "src/pages/ai.txt.ts",
-        "src/lib/crawlers.mjs"
+        "ai.txt"
       ]
     },
     "F6 library": {

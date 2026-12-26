@@ -367,6 +367,7 @@
     "none": "Şu an açık pozisyon yok. Yeni pozisyonları bu sayfada yayımlarız."
   },
   "consent": {
+    "skip": "Çerez ayarlarına geç",
     "eyebrow": "Gizlilik",
     "title": "Verileriniz, kararınız",
     "text": "Bu site bugün çerez kullanmıyor. Analiz ya da reklam hizmeti de yüklemiyor. Yine de şimdiden soruyoruz. Böyle bir hizmet ileride eklenirse yalnız sizin seçiminiz geçerli olur. Seçiminizi alt bilgideki “Çerez ayarları” bağlantısıyla dilediğiniz an değiştirebilirsiniz.",

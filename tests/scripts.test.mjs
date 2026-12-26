@@ -64,9 +64,12 @@ test('robots meta: indexing is on; system pages noindex, every other page index 
   assert.equal(robotsContent({ indexing: true, noindex: true }), 'noindex, follow');
 });
 
-test('the IndexNow key file matches the key', () => {
-  const { INDEXNOW_KEY } = { INDEXNOW_KEY: readFileSync('src/site.config.mjs', 'utf8').match(/INDEXNOW_KEY = '([0-9a-f]{32})'/)[1] };
-  assert.equal(readFileSync(`public/${INDEXNOW_KEY}.txt`, 'utf8'), INDEXNOW_KEY);
+test('the IndexNow key file comes from the bulunabilirlik package, not from public/', async () => {
+  const { existsSync } = await import('node:fs');
+  const { default: findability } = await import('../bulunabilirlik.config.mjs');
+  const INDEXNOW_KEY = readFileSync('src/site.config.mjs', 'utf8').match(/INDEXNOW_KEY = '([0-9a-f]{32})'/)[1];
+  assert.equal(findability.indexnow.key, INDEXNOW_KEY);
+  assert.ok(!existsSync(`public/${INDEXNOW_KEY}.txt`), 'the package writes dist/<key>.txt; a copy in public/ would stop the build');
 });
 
 // White label (owner's order, 1 December 2026): the hashed deny list catches a planted name in the
