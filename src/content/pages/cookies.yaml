@@ -6,7 +6,7 @@ legal: true
 # 26 December 2026: GA4, Yandex Metrica and Microsoft Clarity through Google Tag Manager, loaded only after
 # analytics consent. Sources: src/components/ConsentBanner.astro (key "corecore-consent", no expiry, the GTM
 # loader), src/layouts/Base.astro (key "corecore-theme") and the cookie lists in the providers' own documents.
-# Only the controller section holds placeholder company data.
+# The controller section shows the real company data (owner, 26 December 2026) through the company tokens.
 sections:
   - { id: status, type: prose }
   - { id: what, type: prose }
@@ -17,7 +17,7 @@ sections:
   - { id: retention, type: prose }
   - { id: basis, type: prose }
   - { id: rights, type: prose }
-  - { id: controller, type: prose, demo: true }
+  - { id: controller, type: prose }
   - { id: hosting, type: prose }
 translations:
   de-DE:
@@ -111,11 +111,10 @@ translations:
       controller:
         title: Verantwortliche Stelle
         md: |
-          Die Angaben zum Unternehmen fehlen noch. Die folgenden Zeilen sind Platzhalter.
+          Verantwortlich für diese Website ist:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
-
-          E-Mail: info@example.com
+          {{company_name}}\
+          {{company_address}}
       hosting:
         title: Hosting
         md: Die Website wird über GitHub Pages ausgeliefert, den Website-Dienst von GitHub. Wie GitHub mit Daten umgeht, beschreibt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
@@ -210,11 +209,10 @@ translations:
       controller:
         title: Controller
         md: |
-          The company details are not filled in yet. The following lines are placeholders.
+          The controller for this website is:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
-
-          Email: info@example.com
+          {{company_name}}\
+          {{company_address}}
       hosting:
         title: Hosting
         md: The website is served through GitHub Pages, GitHub's website hosting service. [GitHub's privacy statement]({{github_privacy}}) describes how GitHub handles data.
@@ -311,11 +309,10 @@ translations:
       controller:
         title: Veri sorumlusu
         md: |
-          Şirket bilgileri henüz girilmedi. Aşağıdaki satırlar yer tutucudur.
+          Veri sorumlusu, verilerin neden ve nasıl işleneceğine karar veren şirkettir. Bu sitenin veri sorumlusu şu şirkettir:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
-
-          E-posta: info@example.com
+          {{company_name}}\
+          {{company_address}}
       hosting:
         title: Barındırma
         md: Bu site GitHub Pages üzerinden yayımlanır. GitHub Pages, GitHub'ın web sitesi yayımlama hizmetidir. GitHub'ın verilerle ne yaptığını [GitHub gizlilik bildirimi]({{github_privacy}}) anlatır.

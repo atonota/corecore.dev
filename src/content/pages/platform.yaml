@@ -68,7 +68,7 @@ translations:
         title: Nach dem MVP
         text: Abonnement und Bezahlung kommen hinzu. Pakete, Links und die generative Oberfläche werden erweitert.
       stage-scale:
-        title: Skalierung
+        title: Scale
         text: Starke Nutzung durch eine Firma bremst die anderen Firmen nicht.
       stage-enterprise:
         title: Unternehmenseinsatz
@@ -192,8 +192,8 @@ translations:
         title: İlk sürümden sonra
         text: Abonelik ve ödeme eklenir. Paketler, bağlantılar ve üretken arayüz genişler.
       stage-scale:
-        title: Artan kullanım
-        text: Bir şirket sistemi yoğun kullansa da diğer şirketler yavaşlamaz.
+        title: Scale
+        text: Scale, artan kullanım demektir. Bir şirket sistemi yoğun kullansa da diğer şirketler yavaşlamaz.
       stage-enterprise:
         title: Kurumsal kullanım
         text: Kurum destek erişimini kendisi yönetir. Kurum verisini dışa aktarabilir ve hizmetten ayrılabilir.

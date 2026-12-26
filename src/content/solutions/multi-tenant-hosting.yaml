@@ -25,7 +25,7 @@ translations:
           - **Eine Site und eine Datenbank je Firma.** Der Server lehnt Anfragen ab, die eine andere Site erreichen wollen. Eine Domain öffnet nur ihre eigene Site. [Mehr zur Mandantenfähigkeit](/~features/multi-tenancy)
           - **Site-Einrichtung über die API.** Eine Firma reserviert ihre Adresse und beantragt ihre Site. Ein Idempotenzschlüssel verhindert eine doppelte Site.
           - **Eigene Domain.** Die Firma beweist den Besitz mit einem DNS-TXT-Eintrag.
-          - **Limits je Firma.** Anfrage- und Massenlimits gelten je Firma. Die Antwortzeiten werden je Firma gemessen. [Mehr zur Skalierung](/~features/scale)
+          - **Limits je Firma.** Anfrage- und Massenlimits gelten je Firma. Die Antwortzeiten werden je Firma gemessen. [Mehr zur Stufe Scale](/~features/scale)
           - **Tarife und Testphase.** Das Hosting-Panel kennt Testphase, Starter, Growth und Enterprise. Die Testphase dauert 14 Tage. [Mehr zu Abonnement und Abrechnung](/~features/billing)
           - **Wiederverkauf.** Ein Wiederverkäufer sieht seine Kundenfirmen und deren Status. Geschäftsdaten der Kunden sieht er nicht.
           - **Geordneter Austritt.** Die Firma erhält ein Paket mit Datensätzen und Anhängen. Danach endet der Zugang. Die Daten bleiben erhalten. Freigegebene Datensätze lassen sich nach ihrer Aufbewahrungsfrist löschen.
@@ -71,7 +71,7 @@ translations:
           - **Her şirkete bir site ve bir veritabanı.** Sunucu başka siteye yönelen isteği reddeder. Bir alan adı yalnız kendi sitesini açar. [Çok kiracılı yapı sayfasını okuyun](/~features/multi-tenancy)
           - **API ile site kurulumu.** Şirket kendi adresini ayırır ve sitesini ister. Aynı istek iki kez gelirse sistem ikinci site açmaz.
           - **Şirketin kendi alan adı.** Şirket alan adının sahibi olduğunu bir DNS kaydıyla gösterir.
-          - **Şirket başına sınır.** Her şirketin kendi istek sınırı vardır. Sistem her şirketin yanıt süresini ayrı ölçer. [Artan kullanım sayfasını okuyun](/~features/scale)
+          - **Şirket başına sınır.** Her şirketin kendi istek sınırı vardır. Sistem her şirketin yanıt süresini ayrı ölçer. [Scale sayfasını okuyun](/~features/scale)
           - **Planlar ve deneme süresi.** Barındırma panelinde Deneme, Başlangıç, Büyüme ve Kurumsal planları vardır. Deneme süresi 14 gündür. [Abonelik ve ödeme sayfasını okuyun](/~features/billing)
           - **Bayilik.** Bayi kendi müşteri şirketlerini ve bu şirketlerin durumunu görür. Bayi müşterinin iş verisini görmez.
           - **Düzenli ayrılık.** Şirket kayıtlarını ve eklerini tek pakette alır. Sonra erişim kapanır. Veriler silinmez. Saklama süresi dolan onaylı kayıtlar sonra silinebilir.

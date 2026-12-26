@@ -33,7 +33,7 @@ translations:
       - **Sicherheitslücke:** ein Fehler, der Daten oder Zugang gefährdet. Sie melden ihn vertraulich über das Trust Center.
       - **Personenbezogene Daten:** Angaben zu einer Person. Bevor Daten den Server Richtung KI-Modell verlassen, werden diese Angaben maskiert.
       - **Entwurf:** ein Text oder eine Übersetzung, die noch nicht veröffentlicht ist.
-      - **Phase:** der Fahrplan nennt seine Phasen Ausbaustufen. Es gibt fünf: PoC, MVP, Nach dem MVP, Skalierung und Unternehmenseinsatz.
+      - **Phase:** der Fahrplan nennt seine Phasen Ausbaustufen. Es gibt fünf: PoC, MVP, Nach dem MVP, Scale und Unternehmenseinsatz.
       - **Umgebung:** eine Installation für einen Zweck. Geplant sind alpha, beta, rc und prod. Noch keine ist installiert.
       - **Verfügbar:** der Code ist zusammengeführt und getestet.
       - **In Entwicklung:** ein Teil des Codes ist zusammengeführt, ein Teil fehlt noch.
@@ -101,7 +101,7 @@ translations:
       - **Güvenlik açığı** veriyi ya da erişimi tehlikeye atan bir hatadır. Açığı güven merkezi üzerinden gizlice bildirin.
       - **Kişisel veri** bir kişiye ait bilgidir. Veri yapay zekâ modeline gitmeden önce sunucu bu bilgiyi gizler.
       - **Taslak** henüz yayımlanmamış bir metin ya da çeviridir.
-      - **Faz** yol haritasında aşama diye anılır. Beş aşama vardır. Aşamaların adı İlk deneme, İlk kullanılabilir sürüm, İlk sürümden sonra, Artan kullanım ve Kurumsal kullanımdır.
+      - **Faz** yol haritasında aşama diye anılır. Beş aşama vardır. Aşamaların adı İlk deneme, İlk kullanılabilir sürüm, İlk sürümden sonra, Scale ve Kurumsal kullanımdır. Scale, artan kullanım demektir.
       - **Ortam** belli bir amaç için yapılan kurulumdur. Dört ortam tasarlandı. Ortamların hiçbiri henüz kurulmadı.
       - **Hazır** etiketi kodun birleştiğini ve testten geçtiğini gösterir.
       - **Geliştiriliyor** etiketi kodun bir kısmının birleştiğini gösterir. Kodun bir kısmı henüz eksiktir.

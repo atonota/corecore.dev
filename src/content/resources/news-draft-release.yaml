@@ -19,10 +19,10 @@ translations:
       - **PoC:** Die Daten zweier Firmen sind getrennt. Die Anmeldung läuft über den Identitätsdienst.
       - **MVP:** Die erste Firma arbeitet mit Modulen, erlaubten Feldern und freigegebenen Vorschlägen.
       - **Post-MVP:** Abonnement und Zahlung kommen hinzu. Pakete, Verknüpfungen und generative Oberflächen werden erweitert.
-      - **Skalierung:** Starke Nutzung durch eine Firma bremst die anderen Firmen nicht aus.
+      - **Scale:** Starke Nutzung durch eine Firma bremst die anderen Firmen nicht aus.
       - **Unternehmenseinsatz:** Die Organisation steuert den Support-Zugang. Sie kann ihre Daten exportieren und den Dienst verlassen.
 
-      Mehr dazu lesen Sie unter [Skalierung](/~features/scale) und [Unternehmensfunktionen](/~features/enterprise).
+      Mehr dazu lesen Sie unter [Scale](/~features/scale) und [Unternehmensfunktionen](/~features/enterprise).
 
       ## Was fertig ist und was nicht
 
@@ -77,10 +77,10 @@ translations:
       - **PoC** aşamasında iki şirketin verisi ayrı durur. Giriş kimlik hizmetiyle yapılır.
       - **MVP** aşamasında ilk şirket modüllerle, izinli alanlarla ve onaylı önerilerle çalışır.
       - **Post-MVP** aşamasında abonelik ve ödeme eklenir. Paketler, bağlantılar ve üretilen ekranlar genişler.
-      - **Artan kullanım** aşamasında bir şirketin yoğun kullanımı diğer şirketleri yavaşlatmaz.
+      - **Scale** aşamasında bir şirketin yoğun kullanımı diğer şirketleri yavaşlatmaz. Scale, artan kullanım demektir.
       - **Kurumsal kullanım** aşamasında kuruluş destek erişimini kendisi yönetir. Kuruluş verisini dışa aktarabilir ve hizmetten ayrılabilir.
 
-      Ayrıntılar [artan kullanım](/~features/scale) ve [kurumsal özellikler](/~features/enterprise) sayfalarındadır.
+      Ayrıntılar [Scale](/~features/scale) ve [kurumsal özellikler](/~features/enterprise) sayfalarındadır.
 
       ## Neler bitti, neler bitmedi?
 
