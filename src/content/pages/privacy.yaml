@@ -14,6 +14,7 @@ sections:
   - { id: hosting, type: prose }
   - { id: storage, type: prose }
   - { id: cookies, type: prose }
+  - { id: measurement, type: prose }
   - { id: forms, type: prose }
   - { id: controller, type: prose }
   - { id: service, type: prose }
@@ -30,9 +31,9 @@ translations:
       summary:
         title: Kurz gesagt
         md: |
-          - Diese Website erhebt selbst keine personenbezogenen Daten.
-          - Sie setzt keine Cookies und keine Analysewerkzeuge ein.
-          - Sie lädt keine Skripte, Schriften oder Bilder von anderen Anbietern.
+          - Diese Website misst Besuche mit Google Analytics 4, Yandex Metrica und Microsoft Clarity. Google Tag Manager lädt diese Werkzeuge.
+          - Die Werkzeuge laden nur nach Ihrer Einwilligung. Ohne Einwilligung setzt die Website keine Cookies.
+          - Ohne Einwilligung lädt die Website keine Skripte, Schriften oder Bilder von anderen Anbietern.
           - {{product}} ist noch nicht installiert. Für den Dienst gelten die Abschnitte ab „Der Dienst {{product}}“.
       hosting:
         title: Hosting durch GitHub Pages
@@ -51,9 +52,28 @@ translations:
         md: |
           Wie wir mit Cookies und ähnlichen Techniken umgehen, beschreibt unsere [Cookie-Richtlinie](/~page/cookies) ausführlich.
 
-          Beim ersten Besuch fragt Sie ein Hinweis am unteren Bildschirmrand nach Ihrer Einwilligung. Die Kategorien „Statistik“ und „Marketing“ sind für Werkzeuge vorgesehen, die vielleicht später hinzukommen. Heute nutzt die Website keines.
+          Beim ersten Besuch fragt Sie ein Hinweis am unteren Bildschirmrand nach Ihrer Einwilligung. Die Kategorie „Statistik“ umfasst die drei Werkzeuge im nächsten Abschnitt. Die Kategorie „Marketing“ ist für Werkzeuge vorgesehen, die vielleicht später hinzukommen. Heute nutzt die Website kein Marketingwerkzeug.
 
           Ihre Wahl speichert der Browser nur im lokalen Speicher Ihres Geräts, unter dem Namen `corecore-consent`. Der Eintrag hält die Kategorien sowie Datum und Uhrzeit Ihrer Wahl fest. Er hat kein Ablaufdatum und wird an keinen Server gesendet. Ändern können Sie Ihre Wahl jederzeit über den Link „Cookie-Einstellungen“ im Fußbereich jeder Seite.
+      measurement:
+        title: Besuchsmessung mit Ihrer Einwilligung
+        md: |
+          Mit Ihrer Einwilligung messen wir, wie diese Website genutzt wird. So sehen wir, welche Seiten gelesen werden und wo etwas nicht funktioniert. Diese Werkzeuge setzen wir ein:
+
+          - **Google Tag Manager** von Google. Der Dienst lädt die drei Werkzeuge in die Seite. Beim Laden erhält Google Ihre IP-Adresse.
+          - **Google Analytics 4** von Google. Das Werkzeug zählt Seitenaufrufe und Sitzungen. Google bewahrt die Ereignisdaten 14 Monate auf. Google Signals und die Verknüpfung mit Werbediensten sind ausgeschaltet.
+          - **Yandex Metrica** von Yandex. Das Werkzeug zählt Seitenaufrufe. Seine Sitzungsaufzeichnung ist ausgeschaltet.
+          - **Microsoft Clarity** von Microsoft. Das Werkzeug zeichnet Klicks, Scrollen und Bewegungen auf der Seite auf.
+
+          Die Werkzeuge erhalten dabei zum Beispiel die besuchte Adresse, Angaben zu Browser und Gerät, Ihre IP-Adresse und eine zufällige Kennung aus einem Cookie. Welche Cookies das sind, steht in der [Cookie-Richtlinie](/~page/cookies).
+
+          Wir werten IP-Adressen nicht selbst aus. Die Werkzeuge verarbeiten die IP-Adresse so, wie es ihre Standardeinstellung vorsieht. Wir haben keine zusätzliche Auswertung nach IP-Adresse eingerichtet.
+
+          Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Für Besucherinnen und Besucher aus der Türkei ist es die ausdrückliche Einwilligung nach Art. 5 Abs. 1 KVKK. Ohne Einwilligung laden die Werkzeuge nicht.
+
+          Die Anbieter können Daten außerhalb der EU und der Türkei verarbeiten, zum Beispiel in den USA oder in Russland. Wie jeder Anbieter mit Daten umgeht und welches Unternehmen genau verantwortlich ist, steht in seiner eigenen Erklärung: [Google](https://policies.google.com/privacy), [Yandex](https://yandex.com/legal/confidential/) und [Microsoft](https://privacy.microsoft.com/privacystatement).
+
+          Sie können Ihre Einwilligung jederzeit widerrufen. Nutzen Sie dazu den Link „Cookie-Einstellungen“ im Fußbereich und wählen Sie „Alle ablehnen“. Die Werkzeuge erfahren den Widerruf sofort. Der Widerruf gilt für die Zukunft.
       forms:
         title: Formulare
         md: |
@@ -123,9 +143,9 @@ translations:
       summary:
         title: In short
         md: |
-          - This website collects no personal data itself.
-          - It uses no cookies and no analytics tools.
-          - It loads no scripts, fonts or images from other providers.
+          - This website measures visits with Google Analytics 4, Yandex Metrica and Microsoft Clarity. Google Tag Manager loads these tools.
+          - The tools load only after your consent. Without consent, the website sets no cookies.
+          - Without consent, the website loads no scripts, fonts or images from other providers.
           - {{product}} is not deployed yet. The sections from “The {{product}} service” onwards apply to the service.
       hosting:
         title: Hosting by GitHub Pages
@@ -144,9 +164,28 @@ translations:
         md: |
           Our [cookie policy](/~page/cookies) sets out in detail how we handle cookies and similar technologies.
 
-          On your first visit, a notice at the bottom of the screen asks for your consent. The “Analytics” and “Marketing” categories are kept for tools that might be added later. The website uses none of them today.
+          On your first visit, a notice at the bottom of the screen asks for your consent. The “Analytics” category covers the three tools in the next section. The “Marketing” category is kept for tools that might be added later. The website uses no marketing tool today.
 
           Your browser stores your choice only in your device's local storage, under the name `corecore-consent`. The entry records the categories and the date and time of your choice. It has no expiry date and is never sent to a server. You can change your choice at any time through the “Cookie settings” link in the footer of every page.
+      measurement:
+        title: Measuring visits with your consent
+        md: |
+          With your consent, we measure how this website is used. This shows us which pages are read and where something does not work. We use these tools:
+
+          - **Google Tag Manager** from Google. The service loads the three tools into the page. When it loads, Google receives your IP address.
+          - **Google Analytics 4** from Google. The tool counts page views and sessions. Google keeps the event data for 14 months. Google Signals and the links to advertising services are switched off.
+          - **Yandex Metrica** from Yandex. The tool counts page views. Its session recording is switched off.
+          - **Microsoft Clarity** from Microsoft. The tool records clicks, scrolling and movements on the page.
+
+          The tools receive, for example, the address you visit, details about your browser and device, your IP address and a random identifier from a cookie. The [cookie policy](/~page/cookies) lists these cookies.
+
+          We do not analyse IP addresses ourselves. The tools process the IP address as their default settings provide. We have set up no extra analysis by IP address.
+
+          The legal basis is your consent under Article 6(1)(a) GDPR and section 25(1) TDDDG. For visitors from Türkiye, it is explicit consent under Article 5(1) KVKK. Without consent, the tools do not load.
+
+          The providers may process data outside the EU and Türkiye, for example in the USA or in Russia. Each provider's own statement explains how it handles data and which company exactly is responsible: [Google](https://policies.google.com/privacy), [Yandex](https://yandex.com/legal/confidential/) and [Microsoft](https://privacy.microsoft.com/privacystatement).
+
+          You can withdraw your consent at any time. Use the “Cookie settings” link in the footer and choose “Reject all”. The tools learn about the withdrawal at once. The withdrawal applies from then on.
       forms:
         title: Forms
         md: |
@@ -216,9 +255,9 @@ translations:
       summary:
         title: Kısaca
         md: |
-          - Bu site kendi başına hiçbir kişisel veri toplamaz.
-          - Bu site çerez ya da analiz aracı kullanmaz. Çerez, bir sitenin tarayıcınıza bıraktığı küçük bir dosyadır.
-          - Bu site başka sağlayıcılardan betik, yazı tipi veya görsel yüklemez. Betik, sayfada çalışan küçük bir programdır.
+          - Bu site ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçer. Bu araçları Google Tag Manager yükler.
+          - Araçlar yalnız onayınızdan sonra yüklenir. Onayınız yoksa site çerez bırakmaz. Çerez, bir sitenin tarayıcınıza bıraktığı küçük bir dosyadır.
+          - Onayınız yoksa site başka sağlayıcılardan betik, yazı tipi veya görsel yüklemez. Betik, sayfada çalışan küçük bir programdır.
           - {{product}} henüz kurulmadı. “{{product}} hizmeti” bölümü ve sonraki bölümler hizmeti anlatır.
       hosting:
         title: GitHub Pages ile barındırma
@@ -237,9 +276,28 @@ translations:
         md: |
           [Çerez politikamız](/~page/cookies) çerezleri ve benzer teknikleri ayrıntısıyla anlatır.
 
-          İlk ziyaretinizde ekranın altındaki bir bildirim onayınızı sorar. Bildirimde “İstatistik” ve “Pazarlama” kategorileri vardır. Bu kategoriler ileride gelebilecek araçlar içindir. Site bugün bu araçların hiçbirini kullanmaz.
+          İlk ziyaretinizde ekranın altındaki bir bildirim onayınızı sorar. Bildirimde “İstatistik” ve “Pazarlama” kategorileri vardır. “İstatistik” kategorisi sonraki bölümdeki üç aracı kapsar. “Pazarlama” kategorisi ileride gelebilecek araçlar içindir. Site bugün hiçbir pazarlama aracı kullanmaz.
 
           Tarayıcınız seçiminizi yalnız yerel depolama alanında saklar. Kaydın adı `corecore-consent` olur. Kayıt, kategorileri ve seçiminizin tarihini saklar. Kaydın bitiş tarihi yoktur. Site bu kaydı hiçbir sunucuya göndermez. Seçiminizi istediğiniz an değiştirebilirsiniz. Bunun için alt bilgideki “Çerez ayarları” bağlantısını kullanın.
+      measurement:
+        title: Onayınızla ziyaret ölçümü
+        md: |
+          Onay verirseniz bu sitenin nasıl kullanıldığını ölçeriz. Böylece hangi sayfaların okunduğunu görürüz. Bir şeyin nerede çalışmadığını da görürüz. Şu araçları kullanırız:
+
+          - **Google Tag Manager** Google'ın hizmetidir. Bu hizmet üç aracı sayfaya yükler. Hizmet yüklenirken Google IP adresinizi alır.
+          - **Google Analytics 4** Google'ın aracıdır. Araç sayfa açılışlarını ve ziyaretleri sayar. Google olay verilerini 14 ay saklar. Google Signals kapalıdır. Reklam hizmetleriyle bağlantı da kapalıdır.
+          - **Yandex Metrica** Yandex'in aracıdır. Araç sayfa açılışlarını sayar. Aracın ziyaret kaydı özelliği kapalıdır.
+          - **Microsoft Clarity** Microsoft'un aracıdır. Araç sayfadaki tıklamaları, kaydırmaları ve hareketleri kaydeder.
+
+          Araçlar bazı bilgileri alır. Örneğin açtığınız adresi, tarayıcınızı ve cihazınızı alır. Araçlar IP adresinizi ve bir çerezdeki rastgele numarayı da alır. Bu çerezleri [çerez politikası](/~page/cookies) gösterir.
+
+          IP adreslerini biz incelemeyiz. Araçlar IP adresini kendi varsayılan ayarlarına göre işler. IP adresine göre ek bir inceleme kurmadık.
+
+          Bu ölçümün dayanağı sizin onayınızdır. Onay GDPR'ın 6. maddesinin 1. fıkrasının (a) bendine dayanır. Onay TDDDG'nin 25. maddesinin 1. fıkrasına da dayanır. Türkiye'den gelen ziyaretçiler için KVKK'nın 5. maddesinin 1. fıkrası açık rıza ister. Açık rıza, bilerek ve özgürce verdiğiniz onaydır. Onay vermezseniz araçlar yüklenmez.
+
+          Sağlayıcılar verileri yurt dışına aktarabilir. Veriler Avrupa Birliği ve Türkiye dışında işlenebilir. Örneğin veriler ABD'de ya da Rusya'da işlenebilir. Her sağlayıcı verilerle ne yaptığını kendi bildiriminde anlatır. Bildirim, sorumlu şirketin tam adını da verir: [Google](https://policies.google.com/privacy), [Yandex](https://yandex.com/legal/confidential/) ve [Microsoft](https://privacy.microsoft.com/privacystatement).
+
+          Onayınızı istediğiniz an geri alabilirsiniz. Bunun için alt bilgideki “Çerez ayarları” bağlantısını açın. Sonra “Tümünü reddet” düğmesine basın. Araçlar bu kararı hemen öğrenir. Geri alma kararınız o andan sonrası için geçerlidir.
       forms:
         title: Formlar
         md: |

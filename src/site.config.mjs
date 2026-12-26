@@ -24,6 +24,14 @@ export const SEARCH_INDEXING = true;
  */
 export const INDEXNOW_KEY = '527b4d4efdd9086154a398823994cf4f';
 
+/**
+ * Google Tag Manager container of this site. It is public, not a secret. The owner decided on
+ * 26 December 2026 to measure the site with GA4, Yandex Metrica and Microsoft Clarity, all loaded
+ * through this container. The consent banner loads it only after analytics or marketing consent.
+ * An empty value turns measurement off.
+ */
+export const GTM_ID = 'GTM-5KW82K7S';
+
 /** Origin of the deployed site, without a trailing slash. Production: the custom domain. */
 export const SITE_URL = String(env.SITE_URL || 'https://corecore.dev').replace(/\/+$/, '');
 

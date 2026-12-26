@@ -2,14 +2,16 @@ id: cookies
 type: page
 owner: site-team
 legal: true
-# Draft cookie policy awaiting legal review. It describes what the site really does (26 December 2026):
-# no cookies, no analytics or marketing tool, two local storage entries. Sources: src/components/ConsentBanner.astro
-# (key "corecore-consent", no expiry) and src/layouts/Base.astro (key "corecore-theme").
+# Draft cookie policy awaiting legal review. It describes what the site really does. Owner's decision,
+# 26 December 2026: GA4, Yandex Metrica and Microsoft Clarity through Google Tag Manager, loaded only after
+# analytics consent. Sources: src/components/ConsentBanner.astro (key "corecore-consent", no expiry, the GTM
+# loader), src/layouts/Base.astro (key "corecore-theme") and the cookie lists in the providers' own documents.
 # The controller section shows the real company data (owner, 26 December 2026) through the company tokens.
 sections:
   - { id: status, type: prose }
   - { id: what, type: prose }
   - { id: table, type: table, band: true }
+  - { id: measurement, type: table }
   - { id: categories, type: prose }
   - { id: consent, type: prose }
   - { id: retention, type: prose }
@@ -21,16 +23,16 @@ translations:
   de-DE:
     status: published
     title: Cookie-Richtlinie
-    summary: Diese Website setzt keine Cookies und lädt keine Tracking-Werkzeuge. Hier stehen die zwei Einträge in Ihrem Browser und wie Sie Ihre Wahl steuern.
+    summary: Diese Website misst Besuche nur mit Ihrer Einwilligung. Hier stehen alle Einträge und Cookies in Ihrem Browser und wie Sie Ihre Wahl steuern.
     texts:
       status:
         title: Der Stand heute
         md: |
-          Diese Website setzt keine Cookies. Sie lädt keine Analyse- und keine Marketingwerkzeuge.
+          Diese Website misst Besuche mit drei Statistikwerkzeugen: Google Analytics 4, Yandex Metrica und Microsoft Clarity. Google Tag Manager lädt diese Werkzeuge. Google Tag Manager ist ein Dienst von Google, der andere Werkzeuge in die Seite lädt.
 
-          Die Website lädt auch keine Skripte, Pixel oder Schriften anderer Anbieter. Ein Skript ist ein kleines Programm, das in der Seite läuft. Ein Pixel ist ein unsichtbares Bild, das einem anderen Anbieter Ihren Besuch meldet.
+          Die Werkzeuge laden erst, wenn Sie der Kategorie „Statistik“ zugestimmt haben. Vorher setzt die Website keine Cookies. Sie lädt dann auch keine Skripte, Pixel oder Schriften anderer Anbieter. Ein Skript ist ein kleines Programm, das in der Seite läuft. Ein Pixel ist ein unsichtbares Bild, das einem anderen Anbieter Ihren Besuch meldet.
 
-          Ihr Browser speichert für diese Website höchstens zwei Einträge im lokalen Speicher. Die Tabelle unten nennt beide.
+          Ihr Browser speichert für diese Website immer höchstens zwei Einträge im lokalen Speicher. Die erste Tabelle nennt beide. Die zweite Tabelle nennt die Cookies, die die Statistikwerkzeuge nach Ihrer Einwilligung setzen.
       what:
         title: Cookies und lokaler Speicher
         md: |
@@ -38,7 +40,7 @@ translations:
 
           Der lokale Speicher ist ein Speicherbereich in Ihrem Browser. Seine Einträge bleiben auf Ihrem Gerät. Der Browser schickt sie nicht an die Website.
 
-          Diese Website nutzt nur den lokalen Speicher.
+          Ohne Ihre Einwilligung nutzt diese Website nur den lokalen Speicher. Cookies setzen nur die Statistikwerkzeuge und nur nach Ihrer Einwilligung.
       table:
         title: Die zwei Einträge in Ihrem Browser
         text: Beide Einträge bleiben auf Ihrem Gerät. Die Website sendet sie an keinen Server.
@@ -47,16 +49,30 @@ translations:
         rows:
           - [corecore-consent, Speichert Ihre Einwilligungsentscheidung., "Versionsnummer, die drei Kategorien sowie Datum und Uhrzeit Ihrer Wahl", Kein Ablaufdatum, Notwendig]
           - [corecore-theme, Speichert das Design, das Sie gewählt haben., Hell oder dunkel, Bis Sie wieder die Systemeinstellung wählen, Notwendig]
+      measurement:
+        title: Cookies der Statistikwerkzeuge
+        text: Diese Cookies entstehen nur, wenn Sie der Kategorie „Statistik“ zugestimmt haben. Die Dauern stammen aus den Unterlagen der Anbieter.
+        caption: Cookies, die die Statistikwerkzeuge nach Ihrer Einwilligung setzen
+        columns: [Name, Anbieter, Zweck, Dauer, Kategorie]
+        rows:
+          - [_ga, Google (Google Analytics 4), Unterscheidet Besucherinnen und Besucher mit einer zufälligen Kennung., 2 Jahre, Statistik]
+          - [_ga_<ID>, Google (Google Analytics 4), Speichert den Stand der Sitzung., 2 Jahre, Statistik]
+          - [_ym_uid, Yandex (Yandex Metrica), Unterscheidet Besucherinnen und Besucher mit einer zufälligen Kennung., 1 Jahr, Statistik]
+          - [_ym_d, Yandex (Yandex Metrica), Speichert das Datum des ersten Besuchs., 1 Jahr, Statistik]
+          - [_ym_isad, Yandex (Yandex Metrica), "Prüft, ob ein Werbeblocker aktiv ist.", 20 Stunden, Statistik]
+          - [_ym_visorc, Yandex (Yandex Metrica), Wird nur für die Sitzungsaufzeichnung von Yandex Metrica gebraucht. Diese Funktion ist auf dieser Website ausgeschaltet., 30 Minuten, Statistik]
+          - [_clck, Microsoft (Microsoft Clarity), Speichert die Clarity-Kennung und die Einstellungen für diesen Browser., 1 Jahr, Statistik]
+          - [_clsk, Microsoft (Microsoft Clarity), Verbindet mehrere Seitenaufrufe zu einer Sitzung., 1 Tag, Statistik]
       categories:
         title: Die Kategorien im Einwilligungshinweis
         md: |
           Der Einwilligungshinweis zeigt drei Kategorien:
 
-          - **Notwendig.** Diese Kategorie umfasst die zwei Einträge oben. Sie ist immer aktiv und braucht keine Einwilligung.
-          - **Statistik.** Die Website nutzt heute kein Statistikwerkzeug.
-          - **Marketing.** Die Website nutzt heute kein Marketingwerkzeug.
+          - **Notwendig.** Diese Kategorie umfasst die zwei Einträge im lokalen Speicher. Sie ist immer aktiv und braucht keine Einwilligung.
+          - **Statistik.** Diese Kategorie umfasst Google Analytics 4, Yandex Metrica und Microsoft Clarity. Die Werkzeuge zeigen uns, welche Seiten besucht werden und wie die Website genutzt wird. Microsoft Clarity zeichnet dafür auch Klicks und Bewegungen auf der Seite auf. Die Sitzungsaufzeichnung von Yandex Metrica ist ausgeschaltet.
+          - **Marketing.** Die Website nutzt heute kein Marketingwerkzeug. Die Kategorie ist für Werkzeuge vorgesehen, die vielleicht später hinzukommen.
 
-          Der Hinweis hält die Kategorien „Statistik“ und „Marketing“ für Werkzeuge bereit, die vielleicht später hinzukommen. Ein solches Werkzeug lädt erst, wenn Sie seiner Kategorie zugestimmt haben. Ohne Ihre Einwilligung startet kein Werkzeug.
+          Ein Werkzeug lädt erst, wenn Sie seiner Kategorie zugestimmt haben. Ohne Ihre Einwilligung startet kein Werkzeug.
       consent:
         title: Einwilligung erteilen, ändern und widerrufen
         md: |
@@ -68,23 +84,27 @@ translations:
 
           Sie können Ihre Wahl jederzeit ändern. Nutzen Sie dazu den Link „Cookie-Einstellungen“ im Fußbereich jeder Seite. Wenn Sie Ihre Einwilligung widerrufen möchten, wählen Sie dort „Alle ablehnen“.
 
-          Wenn Sie die Browserdaten dieser Website löschen, verschwinden beide Einträge. Der Hinweis erscheint dann beim nächsten Besuch erneut.
+          Nach einem Widerruf melden wir den Werkzeugen sofort, dass keine Einwilligung mehr besteht. Die Website löscht dann die Cookies der Statistikwerkzeuge, die sie erreichen kann. Ihre Browsereinstellungen löschen alle übrigen Cookies. Ein Werkzeug, das auf der offenen Seite schon läuft, stoppt vollständig erst beim nächsten Seitenaufruf. Ab dann lädt die Website kein Werkzeug mehr und löscht die Cookies erneut.
+
+          Wenn Sie die Browserdaten dieser Website löschen, verschwinden alle Einträge und Cookies. Der Hinweis erscheint dann beim nächsten Besuch erneut.
 
           Ist JavaScript in Ihrem Browser ausgeschaltet, speichert die Website nichts und zeigt den Hinweis nicht. JavaScript ist die Sprache, in der Skripte geschrieben sind.
       retention:
         title: Wie lange die Einträge bleiben
         md: |
-          Beide Einträge liegen nur in Ihrem Browser. Kein Server speichert sie.
+          Die zwei Einträge im lokalen Speicher liegen nur in Ihrem Browser. Kein Server speichert sie.
 
           Der Eintrag `corecore-consent` hat kein Ablaufdatum. Er bleibt, bis Sie Ihre Wahl ändern oder die Browserdaten löschen. Eine neue Wahl ersetzt den alten Eintrag.
 
           Der Eintrag `corecore-theme` entsteht nur, wenn Sie über die Schaltfläche das helle oder das dunkle Design wählen. Wählen Sie wieder die Systemeinstellung, löscht die Website den Eintrag.
+
+          Wie lange die Cookies der Statistikwerkzeuge bleiben, steht in der zweiten Tabelle. Die Anbieter speichern die gemessenen Daten auf ihren eigenen Servern. Unser [Datenschutzhinweis](/~page/privacy) nennt die Anbieter.
       basis:
         title: Rechtsgrundlage
         md: |
           Die zwei Einträge merken sich nur Ihre eigene Wahl. Sie sind für den Dienst, den Sie anfordern, unbedingt erforderlich. Deshalb brauchen sie keine Einwilligung. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.
 
-          Käme später ein Statistik- oder Marketingwerkzeug hinzu, bräuchte es Ihre Einwilligung. Rechtsgrundlage wären dann § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Für Besucherinnen und Besucher aus der Türkei wäre die ausdrückliche Einwilligung nach Art. 5 Abs. 1 KVKK nötig.
+          Die Statistikwerkzeuge brauchen Ihre Einwilligung. Rechtsgrundlage sind § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Für Besucherinnen und Besucher aus der Türkei ist die ausdrückliche Einwilligung nach Art. 5 Abs. 1 KVKK nötig.
       rights:
         title: Ihre Rechte
         md: Ihre Rechte nach der DSGVO und nach dem türkischen Datenschutzgesetz KVKK beschreibt unser [Datenschutzhinweis](/~page/privacy).
@@ -101,16 +121,16 @@ translations:
   en-GB:
     status: published
     title: Cookie policy
-    summary: This website sets no cookies and loads no tracking tools. Here are the two entries your browser stores and how you manage your choice.
+    summary: This website measures visits only with your consent. Here are all entries and cookies in your browser and how you manage your choice.
     texts:
       status:
         title: Where things stand today
         md: |
-          This website sets no cookies. It loads no analytics or marketing tools.
+          This website measures visits with three analytics tools: Google Analytics 4, Yandex Metrica and Microsoft Clarity. Google Tag Manager loads these tools. Google Tag Manager is a Google service that loads other tools into the page.
 
-          The website also loads no scripts, pixels or fonts from other providers. A script is a small program that runs in the page. A pixel is an invisible image that reports your visit to another provider.
+          The tools load only after you consent to the “Analytics” category. Before that, the website sets no cookies. It then also loads no scripts, pixels or fonts from other providers. A script is a small program that runs in the page. A pixel is an invisible image that reports your visit to another provider.
 
-          Your browser stores at most two entries in its local storage for this website. The table below lists both.
+          Your browser always stores at most two entries in its local storage for this website. The first table lists both. The second table lists the cookies that the analytics tools set after your consent.
       what:
         title: Cookies and local storage
         md: |
@@ -118,7 +138,7 @@ translations:
 
           Local storage is a storage area in your browser. Its entries stay on your device. The browser does not send them to the website.
 
-          This website uses only local storage.
+          Without your consent, this website uses only local storage. Only the analytics tools set cookies, and only after your consent.
       table:
         title: The two entries in your browser
         text: Both entries stay on your device. The website never sends them to a server.
@@ -127,16 +147,30 @@ translations:
         rows:
           - [corecore-consent, Records your consent choice., "Version number, the three categories and the date and time of your choice", No expiry date, Necessary]
           - [corecore-theme, Records the theme you chose., Light or dark, Until you choose the system theme again, Necessary]
+      measurement:
+        title: Cookies of the analytics tools
+        text: These cookies are set only after you consent to the “Analytics” category. The durations come from the providers' own documents.
+        caption: Cookies that the analytics tools set after your consent
+        columns: [Name, Provider, Purpose, Duration, Category]
+        rows:
+          - [_ga, Google (Google Analytics 4), Tells visitors apart with a random identifier., 2 years, Analytics]
+          - [_ga_<ID>, Google (Google Analytics 4), Keeps the state of the session., 2 years, Analytics]
+          - [_ym_uid, Yandex (Yandex Metrica), Tells visitors apart with a random identifier., 1 year, Analytics]
+          - [_ym_d, Yandex (Yandex Metrica), Records the date of the first visit., 1 year, Analytics]
+          - [_ym_isad, Yandex (Yandex Metrica), Checks whether an ad blocker is active., 20 hours, Analytics]
+          - [_ym_visorc, Yandex (Yandex Metrica), Is needed only for the session recording of Yandex Metrica. This feature is switched off on this website., 30 minutes, Analytics]
+          - [_clck, Microsoft (Microsoft Clarity), Keeps the Clarity identifier and the settings for this browser., 1 year, Analytics]
+          - [_clsk, Microsoft (Microsoft Clarity), Joins several page views into one session., 1 day, Analytics]
       categories:
         title: The categories in the consent notice
         md: |
           The consent notice shows three categories:
 
-          - **Necessary.** This category covers the two entries above. It is always on and needs no consent.
-          - **Analytics.** The website uses no analytics tool today.
-          - **Marketing.** The website uses no marketing tool today.
+          - **Necessary.** This category covers the two entries in local storage. It is always on and needs no consent.
+          - **Analytics.** This category covers Google Analytics 4, Yandex Metrica and Microsoft Clarity. The tools show us which pages are visited and how the website is used. For this, Microsoft Clarity also records clicks and movements on the page. The session recording of Yandex Metrica is switched off.
+          - **Marketing.** The website uses no marketing tool today. The category is kept for tools that might be added later.
 
-          The notice keeps the “Analytics” and “Marketing” categories for tools that might be added later. Such a tool would load only after you consent to its category. Without your consent, no tool starts.
+          A tool loads only after you consent to its category. Without your consent, no tool starts.
       consent:
         title: Giving, changing and withdrawing consent
         md: |
@@ -148,23 +182,27 @@ translations:
 
           You can change your choice at any time. Use the “Cookie settings” link in the footer of every page. If you want to withdraw your consent, choose “Reject all” there.
 
-          If you delete this website's data in your browser, both entries are gone. The notice then appears again on your next visit.
+          After you withdraw, we tell the tools at once that there is no consent any more. The website then deletes the analytics cookies that it can reach. Your browser settings delete any other cookies. A tool that is already running on the open page stops fully only when you open the next page. From then on, the website loads no tool and deletes the cookies again.
+
+          If you delete this website's data in your browser, all entries and cookies are gone. The notice then appears again on your next visit.
 
           If JavaScript is switched off in your browser, the website stores nothing and does not show the notice. JavaScript is the language that scripts are written in.
       retention:
         title: How long the entries stay
         md: |
-          Both entries exist only in your browser. No server stores them.
+          The two entries in local storage exist only in your browser. No server stores them.
 
           The `corecore-consent` entry has no expiry date. It stays until you change your choice or delete your browser data. A new choice replaces the old entry.
 
           The `corecore-theme` entry is created only when you choose the light or the dark theme with the button. If you choose the system theme again, the website deletes the entry.
+
+          The second table shows how long the cookies of the analytics tools stay. The providers store the measured data on their own servers. Our [privacy notice](/~page/privacy) names the providers.
       basis:
         title: Legal basis
         md: |
           The two entries only remember your own choice. They are strictly necessary for the service you ask for. That is why they need no consent. The legal basis is section 25(2) no. 2 of the German TDDDG.
 
-          If an analytics or marketing tool were added later, it would need your consent. The legal basis would then be section 25(1) TDDDG and Article 6(1)(a) GDPR. Visitors from Türkiye would need to give explicit consent under Article 5(1) KVKK.
+          The analytics tools need your consent. The legal basis is section 25(1) TDDDG and Article 6(1)(a) GDPR. Visitors from Türkiye give explicit consent under Article 5(1) KVKK.
       rights:
         title: Your rights
         md: Our [privacy notice](/~page/privacy) describes your rights under the GDPR and under KVKK, the Turkish data protection law.
@@ -181,16 +219,16 @@ translations:
   tr-TR:
     status: published
     title: Çerez politikası
-    summary: Bu site çerez bırakmaz ve izleme aracı yüklemez. Bu sayfa tarayıcınızdaki iki kaydı ve seçiminizi nasıl yöneteceğinizi anlatır.
+    summary: Bu site ziyaretleri yalnız onayınızla ölçer. Bu sayfa tarayıcınızdaki bütün kayıtları ve çerezleri anlatır. Sayfa seçiminizi nasıl yöneteceğinizi de anlatır.
     texts:
       status:
         title: Bugünkü durum
         md: |
-          Bu site çerez bırakmaz. Site analiz ya da pazarlama aracı yüklemez.
+          Bu site ziyaretleri üç istatistik aracıyla ölçer. Araçların adları Google Analytics 4, Yandex Metrica ve Microsoft Clarity'dir. Bu araçları Google Tag Manager yükler. Google Tag Manager, başka araçları sayfaya yükleyen bir Google hizmetidir.
 
-          Site başka sağlayıcılardan betik, piksel ya da yazı tipi de yüklemez. Betik, sayfada çalışan küçük bir programdır. Piksel, ziyaretinizi başka bir sağlayıcıya bildiren görünmez bir resimdir.
+          Araçlar yalnız siz “İstatistik” kategorisine onay verince yüklenir. Onay vermeden önce site çerez bırakmaz. Site o zaman başka sağlayıcılardan betik, piksel ya da yazı tipi de yüklemez. Betik, sayfada çalışan küçük bir programdır. Piksel, ziyaretinizi başka bir sağlayıcıya bildiren görünmez bir resimdir.
 
-          Tarayıcınız bu site için en fazla iki kayıt saklar. Kayıtlar tarayıcının yerel depolama alanında durur. Aşağıdaki tablo iki kaydı da gösterir.
+          Tarayıcınız bu site için her zaman en fazla iki kayıt saklar. Kayıtlar tarayıcının yerel depolama alanında durur. İlk tablo iki kaydı da gösterir. İkinci tablo, istatistik araçlarının onayınızdan sonra bıraktığı çerezleri gösterir.
       what:
         title: Çerez ve yerel depolama
         md: |
@@ -198,7 +236,7 @@ translations:
 
           Yerel depolama, tarayıcınızın içindeki bir saklama alanıdır. Buradaki kayıtlar cihazınızda kalır. Tarayıcı bu kayıtları siteye göndermez.
 
-          Bu site yalnız yerel depolama alanını kullanır.
+          Onayınız yoksa bu site yalnız yerel depolama alanını kullanır. Çerezleri yalnız istatistik araçları bırakır. Araçlar bunu da yalnız onayınızdan sonra yapar.
       table:
         title: Tarayıcınızdaki iki kayıt
         text: İki kayıt da cihazınızda kalır. Site bu kayıtları hiçbir sunucuya göndermez.
@@ -207,16 +245,30 @@ translations:
         rows:
           - [corecore-consent, Onay seçiminizi saklar., "Sürüm numarası, kategoriler ve seçim zamanı", Süresi dolmaz, Zorunlu]
           - [corecore-theme, Seçtiğiniz temayı saklar., Açık ya da koyu tema, Sistem temasını seçene kadar kalır, Zorunlu]
+      measurement:
+        title: İstatistik araçlarının çerezleri
+        text: Bu çerezler yalnız “İstatistik” kategorisine onay verirseniz oluşur. Süreleri sağlayıcıların kendi belgelerinden aldık.
+        caption: İstatistik araçlarının onayınızdan sonra bıraktığı çerezler
+        columns: [Ad, Sağlayıcı, Amaç, Süre, Kategori]
+        rows:
+          - [_ga, Google (Google Analytics 4), Ziyaretçileri rastgele bir numarayla birbirinden ayırır., 2 yıl, İstatistik]
+          - [_ga_<ID>, Google (Google Analytics 4), Ziyaretin durumunu saklar., 2 yıl, İstatistik]
+          - [_ym_uid, Yandex (Yandex Metrica), Ziyaretçileri rastgele bir numarayla birbirinden ayırır., 1 yıl, İstatistik]
+          - [_ym_d, Yandex (Yandex Metrica), İlk ziyaretin tarihini saklar., 1 yıl, İstatistik]
+          - [_ym_isad, Yandex (Yandex Metrica), Reklam engelleyicinin açık olup olmadığını denetler., 20 saat, İstatistik]
+          - [_ym_visorc, Yandex (Yandex Metrica), Yalnız Yandex Metrica'nın ziyaret kaydı için gerekir. Bu sitede ziyaret kaydı kapalıdır., 30 dakika, İstatistik]
+          - [_clck, Microsoft (Microsoft Clarity), Bu tarayıcının Clarity numarasını ve ayarlarını saklar., 1 yıl, İstatistik]
+          - [_clsk, Microsoft (Microsoft Clarity), Birkaç sayfa açılışını tek bir ziyarette birleştirir., 1 gün, İstatistik]
       categories:
         title: Onay bildirimindeki kategoriler
         md: |
           Onay bildirimi üç kategori gösterir:
 
-          - **Zorunlu.** Bu kategori yukarıdaki iki kaydı kapsar. Kategori her zaman açıktır ve onay gerektirmez.
-          - **İstatistik.** Site bugün hiçbir istatistik aracı kullanmaz.
-          - **Pazarlama.** Site bugün hiçbir pazarlama aracı kullanmaz.
+          - **Zorunlu.** Bu kategori yerel depolama alanındaki iki kaydı kapsar. Kategori her zaman açıktır ve onay gerektirmez.
+          - **İstatistik.** Bu kategori Google Analytics 4, Yandex Metrica ve Microsoft Clarity araçlarını kapsar. Araçlar hangi sayfaların açıldığını gösterir. Araçlar sitenin nasıl kullanıldığını da gösterir. Microsoft Clarity bunun için sayfadaki tıklamaları ve hareketleri de kaydeder. Yandex Metrica ziyaret kaydı yapmaz. Bu özellik kapalıdır.
+          - **Pazarlama.** Site bugün hiçbir pazarlama aracı kullanmaz. Bu kategori ileride gelebilecek araçlar içindir.
 
-          Bildirim “İstatistik” ve “Pazarlama” kategorilerini ileride gelebilecek araçlar için tutar. Siz bir kategoriye onay verirseniz o kategorinin aracı yüklenir. Onay vermezseniz hiçbir araç çalışmaz.
+          Siz bir kategoriye onay verirseniz o kategorinin aracı yüklenir. Onay vermezseniz hiçbir araç çalışmaz.
       consent:
         title: Onay vermek, değiştirmek ve geri almak
         md: |
@@ -228,25 +280,29 @@ translations:
 
           Seçiminizi istediğiniz an değiştirebilirsiniz. Bunun için alt bilgideki “Çerez ayarları” bağlantısını kullanın. Onayınızı geri almak isterseniz orada “Tümünü reddet” düğmesine basın.
 
-          Tarayıcınızda bu sitenin verilerini silerseniz iki kayıt da silinir. Bildirim sonraki ziyaretinizde yeniden açılır.
+          Onayınızı geri alınca site araçlara hemen onay olmadığını bildirir. Site sonra ulaşabildiği istatistik çerezlerini siler. Kalan çerezleri tarayıcı ayarlarınızdan silebilirsiniz. Açık sayfada çalışan bir araç ancak sonraki sayfada tamamen durur. Site o sayfadan sonra hiçbir araç yüklemez. Site çerezleri de yeniden siler.
+
+          Tarayıcınızda bu sitenin verilerini silerseniz bütün kayıtlar ve çerezler silinir. Bildirim sonraki ziyaretinizde yeniden açılır.
 
           Tarayıcınızda JavaScript kapalıysa site hiçbir şey saklamaz. Site bu durumda bildirimi de göstermez. JavaScript, betiklerin yazıldığı dildir.
       retention:
         title: Kayıtlar ne kadar kalır?
         md: |
-          İki kayıt da yalnız tarayıcınızda durur. Hiçbir sunucu bu kayıtları saklamaz.
+          Yerel depolama alanındaki iki kayıt yalnız tarayıcınızda durur. Hiçbir sunucu bu kayıtları saklamaz.
 
           `corecore-consent` kaydının bitiş tarihi yoktur. Siz seçiminizi değiştirene ya da tarayıcı verilerini silene kadar kayıt kalır. Yeni seçiminiz eski kaydın yerine geçer.
 
           `corecore-theme` kaydı yalnız düğmeyle açık ya da koyu temayı seçtiğinizde oluşur. Sistem temasını yeniden seçerseniz site bu kaydı siler.
+
+          İstatistik çerezlerinin ne kadar kaldığını ikinci tablo gösterir. Sağlayıcılar ölçülen verileri kendi sunucularında saklar. Sağlayıcıları [gizlilik bildirimimiz](/~page/privacy) anlatır.
       basis:
         title: Hukuki dayanak
         md: |
           İki kayıt yalnız sizin seçiminizi hatırlar. Bu kayıtlar istediğiniz hizmet için zorunludur. Bu yüzden kayıtlar onay gerektirmez. Dayanak, Almanya'daki TDDDG yasasının 25. maddesinin 2. fıkrasının 2. bendidir. TDDDG, Almanya'nın dijital hizmetlerde gizliliği koruyan yasasıdır.
 
-          Site ileride bir istatistik ya da pazarlama aracı eklerse bu araç onayınızı gerektirir. Bu onayın dayanağı TDDDG'nin 25. maddesinin 1. fıkrasıdır. GDPR'ın 6. maddesinin 1. fıkrasının (a) bendi de bu onayı ister. GDPR, Avrupa Birliği'nin veri koruma tüzüğüdür.
+          İstatistik araçları onayınızı gerektirir. Bu onayın dayanağı TDDDG'nin 25. maddesinin 1. fıkrasıdır. GDPR'ın 6. maddesinin 1. fıkrasının (a) bendi de bu onayı ister. GDPR, Avrupa Birliği'nin veri koruma tüzüğüdür.
 
-          Türkiye'den gelen ziyaretçiler için KVKK geçerlidir. KVKK, Türkiye'deki kişisel verileri koruma kanunudur. Böyle bir araç için KVKK'nın 5. maddesinin 1. fıkrası açık rızanızı ister.
+          Türkiye'den gelen ziyaretçiler için KVKK geçerlidir. KVKK, Türkiye'deki kişisel verileri koruma kanunudur. İstatistik araçları için KVKK'nın 5. maddesinin 1. fıkrası açık rızanızı ister. Açık rıza, bilerek ve özgürce verdiğiniz onaydır.
       rights:
         title: Haklarınız
         md: GDPR ve KVKK size bazı haklar tanır. [Gizlilik bildirimimiz](/~page/privacy) bu hakları anlatır.

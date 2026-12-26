@@ -56,9 +56,11 @@ test('legal pages start with the draft notice in their language', async ({ page 
 
 test('the privacy notice tells the truth about this site', async ({ page }) => {
   for (const [path, claims] of [
-    ['de/rechtliches/datenschutz', ['keine personenbezogenen Daten', 'keine Cookies', 'GitHub Pages']],
-    ['en-gb/legal/privacy', ['no personal data', 'no cookies', 'GitHub Pages']],
-    ['tr/yasal/gizlilik', ['kişisel veri toplamaz', 'çerez', 'GitHub Pages']],
+    // Measurement with consent (owner's decision, 26 December 2026): the three tools, the tag manager,
+    // consent as the legal basis and a possible transfer outside the EU and Türkiye are named.
+    ['de/rechtliches/datenschutz', ['Google Analytics', 'Yandex Metrica', 'Microsoft Clarity', 'Google Tag Manager', 'Einwilligung', 'außerhalb der EU', 'GitHub Pages']],
+    ['en-gb/legal/privacy', ['Google Analytics', 'Yandex Metrica', 'Microsoft Clarity', 'Google Tag Manager', 'consent', 'outside the EU', 'GitHub Pages']],
+    ['tr/yasal/gizlilik', ['Google Analytics', 'Yandex Metrica', 'Microsoft Clarity', 'Google Tag Manager', 'açık rıza', 'yurt dışına', 'GitHub Pages']],
   ] as const) {
     await open(page, path);
     const text = await page.locator('main').innerText();
@@ -66,7 +68,8 @@ test('the privacy notice tells the truth about this site', async ({ page }) => {
   }
 });
 
-test('the site sets no cookies and loads no third-party script', async ({ page, context }) => {
+// The default test visitor rejected analytics and marketing: then no cookie and no third-party script.
+test('with analytics and marketing rejected the site sets no cookies and loads no third-party script', async ({ page, context }) => {
   for (const path of PAGES.filter((_, i) => i % 5 === 0)) await open(page, path);
   expect(await context.cookies()).toEqual([]);
   const external = await page.evaluate(() => Array.from(document.scripts).filter((s) => s.src).map((s) => s.src));

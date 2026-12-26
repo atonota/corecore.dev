@@ -39,7 +39,7 @@ translations:
         text: "Unser Ziel ist WCAG 2.2 auf Stufe AA. Die Seiten funktionieren ohne JavaScript, mit der Tastatur und ab 320 Pixeln Breite. Bewegungen werden reduziert, wenn Sie das im System einstellen."
       area-privacy:
         title: "Wenig Daten auf dieser Website"
-        text: "Diese Website setzt heute keine Cookies und lädt keine Analysedienste. Sie speichert höchstens zwei Einträge in Ihrem Browser: Ihre Zustimmungsentscheidung und Ihr Farbschema."
+        text: "Diese Website lädt Analysedienste nur nach Ihrer Einwilligung. Ohne Einwilligung setzt sie keine Cookies und speichert höchstens zwei Einträge in Ihrem Browser: Ihre Zustimmungsentscheidung und Ihr Farbschema."
       area-product-data:
         title: "Wenig Daten im Produkt"
         text: "Geheimnis- und Passwortfelder erreichen nie ein KI-Modell. Ausweisnummern erscheinen nur gekürzt. Hochgeladene Bilder verlieren ihre Metadaten. Links nennen keine Personennamen."
@@ -57,7 +57,7 @@ translations:
       fig-text:
         title: "kleinste Schriftgröße"
       fig-cookies:
-        title: "Cookies, die diese Website heute setzt"
+        title: "Cookies, die diese Website ohne Ihre Einwilligung setzt"
       fig-languages:
         title: "Sprachen dieser Website"
       pledge:
@@ -86,7 +86,7 @@ translations:
         text: "Our goal is WCAG 2.2 at level AA. The pages work without JavaScript, with the keyboard and from a width of 320 pixels. Motion is reduced if you set this in your system."
       area-privacy:
         title: "Little data on this website"
-        text: "This website sets no cookies today and loads no analytics services. It keeps at most two entries in your browser: your consent decision and your theme."
+        text: "This website loads analytics services only after your consent. Without consent, it sets no cookies and keeps at most two entries in your browser: your consent decision and your theme."
       area-product-data:
         title: "Little data in the product"
         text: "Secret and password fields never reach an AI model. Identity numbers appear only shortened. Uploaded images lose their metadata. Links carry no personal names."
@@ -104,7 +104,7 @@ translations:
       fig-text:
         title: "smallest text size"
       fig-cookies:
-        title: "cookies this website sets today"
+        title: "cookies this website sets without your consent"
       fig-languages:
         title: "languages of this website"
       pledge:
@@ -133,7 +133,7 @@ translations:
         text: "Erişilebilirlik, herkesin sayfayı kullanabilmesidir. Hedefimiz WCAG 2.2 AA düzeyidir. Sayfalar JavaScript olmadan da çalışır. Sayfaları klavyeyle de kullanabilirsiniz. Sayfalar 320 piksel genişlikten başlayarak düzgün görünür."
       area-privacy:
         title: "Bu sitede az veri"
-        text: "Bu site bugün çerez kullanmaz. Ölçüm hizmeti de yüklemez. Site tarayıcınızda en çok iki kayıt tutar. Biri çerez kararınızdır. Öteki seçtiğiniz renk temasıdır."
+        text: "Bu site ölçüm hizmetlerini yalnız onayınızdan sonra yükler. Onayınız yoksa site çerez bırakmaz. Site o zaman tarayıcınızda en çok iki kayıt tutar. Biri çerez kararınızdır. Öteki seçtiğiniz renk temasıdır."
       area-product-data:
         title: "Üründe az veri"
         text: "Gizli alanlar ve parola alanları yapay zekâ modeline hiç gitmez. Kimlik numaraları yalnız kısaltılmış görünür. Yüklenen resimlerin ek bilgileri silinir. Bağlantılarda kişi adı yer almaz."
@@ -151,7 +151,7 @@ translations:
       fig-text:
         title: "en küçük yazı boyutu"
       fig-cookies:
-        title: "bu sitenin bugün kullandığı çerez"
+        title: "bu sitenin onayınız olmadan bıraktığı çerez"
       fig-languages:
         title: "bu sitenin dili"
       pledge:

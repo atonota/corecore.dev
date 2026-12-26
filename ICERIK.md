@@ -151,7 +151,20 @@ Siteyi ilk kez açan ziyaretçi alt kenarda bir onay bandı görür. Bant ekran�
 
 Seçim yalnız ziyaretçinin tarayıcısında saklanır. Saklama adı `corecore-consent` olur. Seçim hiçbir sunucuya gitmez. Ziyaretçi alt bilgideki "Çerez ayarları" bağlantısıyla bandı yeniden açar.
 
-Site bugün hiçbir izleme aracı yüklemez. Bant yalnız seçimi kaydeder. İleride bir araç eklenirse kod seçimi `window.consent` üzerinden okur. Seçim değişince `consentchange` olayı gelir. Bir aracı yalnız onay varsa yükleyin.
+Kod seçimi `window.consent` üzerinden okur. Seçim değişince `consentchange` olayı gelir.
+
+## Ziyaret ölçümü
+
+Sahip 26 Aralık 2026 Cumartesi günü yeni bir karar verdi. Site ziyaretleri üç araçla ölçer: Google Analytics 4, Yandex Metrica ve Microsoft Clarity. Üç aracı da Google Tag Manager yükler. Bu karar eski "site çerez ve ölçüm aracı kullanmaz" kararının yerine geçer.
+
+- Kapsayıcı numarası `GTM-5KW82K7S` olur. Numara gizli değildir. Numara yalnız `src/site.config.mjs` dosyasındaki `GTM_ID` satırında durur.
+- Ziyaretçi karar vermeden önce site hiçbir şey yüklemez. Site o zaman çerez de bırakmaz.
+- Ziyaretçi reddederse de site hiçbir şey yüklemez ve çerez bırakmaz.
+- Ziyaretçi "İstatistik" ya da "Pazarlama" kategorisine onay verirse bant Google Tag Manager'ı yükler. Bant önce Google'ın onay modunda her şeyi "denied" yapar. Sonra ziyaretçinin seçimini bildirir.
+- Ziyaretçi onayı geri alırsa bant Google Tag Manager'a hemen "denied" bildirir. Bant sonra ölçüm çerezlerini siler. Sayfa yeniden yüklenmez.
+- Yükleyici kod `src/components/ConsentBanner.astro` dosyasındadır. Testler `tests/measurement.spec.ts` dosyasındadır. Testler gerçek ağa çıkmaz.
+
+Kapsayıcı yayımlandı. Üç etiket de `analytics_storage` onayını ister. Clarity etiketi yüklenince onay alır. Clarity, `consent_analytics` değeri `false` olan `consent_update` olayında onayı kaybeder. Google Analytics 4 olay verilerini 14 ay saklar. Google Signals ve reklam bağlantıları kapalıdır. Yandex Metrica ziyaret kaydı kapalıdır. `_ym_isad` çerezi 20 saat kalır. Yeni bir araç gelirse önce iki yasal sayfayı güncelleyin. Bu sayfalar çerez politikası ve gizlilik bildirimidir.
 
 Bandın metinleri `src/i18n` klasöründeki dosyalarda `consent` başlığı altındadır. Bandın kodu `src/components/ConsentBanner.astro` dosyasındadır.
 
@@ -159,11 +172,12 @@ Bandın metinleri `src/i18n` klasöründeki dosyalarda `consent` başlığı alt
 
 Çerez politikası `src/content/pages/cookies.yaml` dosyasındadır. Metin sitenin gerçek davranışını anlatır. Bu, sahibin 26 Aralık 2026 Cumartesi günkü kararıdır.
 
-- Site çerez kullanmaz.
-- Site izleme aracı yüklemez.
 - Tarayıcı iki kaydı yalnız ziyaretçinin cihazında tutar: `corecore-consent` ve `corecore-theme`.
+- Onay yoksa site çerez bırakmaz.
+- İstatistik onayından sonra üç aracın çerezleri oluşur. İkinci tablo bu çerezleri sağlayıcı, amaç ve süreyle gösterir.
+- Tabloda yalnız gerçekten kullanılan araçların çerezleri durur. Kullanılmayan bir sağlayıcı yazılmaz. Bir test bunu denetler.
 
-Siteye bir izleme aracı eklenirse önce bu sayfayı güncelleyin. Araç yalnız ziyaretçi onay verince yüklenir. Metin bir taslaktır. Bir hukukçu metni okumadan son hâli sayılmaz.
+Metin bir taslaktır. Bir hukukçu metni okumadan son hâli sayılmaz.
 
 Gizlilik bildirimi çerez politikasına bağlantı verir.
 

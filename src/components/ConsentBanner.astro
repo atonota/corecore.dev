@@ -2,19 +2,24 @@
 // Cookie consent banner (GDPR, TDDDG, KVKK). It slides in from the bottom and covers 30 to 45 %
 // of the viewport in the inverse theme. "Accept all" and "Reject all" have equal weight; "Settings"
 // opens the category switches. The choice stays on this device (localStorage, key
-// "corecore-consent") until it is withdrawn through the footer link. No tracker is ever loaded:
-// the state is only exposed as window.consent and the "consentchange" event for later use.
+// "corecore-consent") until it is withdrawn through the footer link. The state is exposed as
+// window.consent and the "consentchange" event.
+// Measurement (owner's decision, 26 December 2026): Google Tag Manager carries GA4, Yandex Metrica and
+// Microsoft Clarity. The loader below starts GTM only after analytics or marketing consent. It first
+// sets the Consent Mode default (all denied), then an update that matches the choice. A later
+// rejection pushes a denied update and deletes the measurement cookies; it never reloads the page.
 // It is a labelled region, not a modal: the page stays usable while it is shown.
 // Without JavaScript nothing is stored, so the banner stays hidden and the footer link leads
 // to the cookie policy.
 interface Props {
   ctx: any;
 }
+import { GTM_ID } from '../site.config.mjs';
 const { ctx } = Astro.props;
 const policy = ctx.page('cookies');
 const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
 ---
-<section class="consent" id="consent-banner" aria-labelledby="consent-banner-title" data-consent data-nosnippet hidden>
+<section class="consent" id="consent-banner" aria-labelledby="consent-banner-title" data-consent data-gtm={GTM_ID} data-nosnippet hidden>
   <div class="consent-scroll">
     <div class="wrap consent-inner">
       <div class="consent-body">
@@ -69,6 +74,37 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
     var settings = document.getElementById('consent-banner-settings');
     var saveBtn = banner.querySelector('[data-consent-save]');
     var opener = null;
+    var gtm = banner.getAttribute('data-gtm');
+    var loaded = false;
+    var dl = function () { return (window.dataLayer = window.dataLayer || []); };
+    window.gtag = window.gtag || function () { dl().push(arguments); };
+    // Deletes the measurement cookies of the categories that are off, on this host and its parents.
+    var wipe = function (re) {
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim(), h = location.hostname.split('.'), i;
+        if (!re.test(n)) return;
+        for (i = 0; i < h.length; i++) document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + (i ? ';domain=.' + h.slice(i - 1).join('.') : '');
+      });
+    };
+    var measure = function (s) {
+      var a = !!(s && s.analytics), m = !!(s && s.marketing), ad = m ? 'granted' : 'denied';
+      if (gtm && (loaded || a || m)) {
+        if (!loaded) gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+        gtag('consent', 'update', { analytics_storage: a ? 'granted' : 'denied', ad_storage: ad, ad_user_data: ad, ad_personalization: ad });
+        if (!loaded) dl().push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        dl().push({ event: 'consent_update', consent_analytics: a, consent_marketing: m });
+        if (!a && typeof window.clarity === 'function') window.clarity('consent', false);
+        if (!loaded) {
+          loaded = true;
+          var t = document.createElement('script');
+          t.async = true;
+          t.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm);
+          document.head.appendChild(t);
+        }
+      }
+      if (!a) wipe(/^(_ga(_.+)?|_gid|_ym_.+|_clck|_clsk)$/);
+      if (!m) wipe(/^_gcl_.+$/);
+    };
     var publish = function () {
       window.consent = {
         state: state ? { necessary: true, analytics: !!state.analytics, marketing: !!state.marketing, date: state.date } : null,
@@ -80,6 +116,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
           show(true);
         },
       };
+      measure(window.consent.state);
       document.dispatchEvent(new CustomEvent('consentchange', { detail: window.consent.state }));
     };
     var show = function (focus) {
