@@ -1,0 +1,549 @@
+id: about_product
+type: page
+owner: site-team
+# Answer-engine fact page (owner's brief of 26 December 2026). Every statement was checked against the public
+# product repository, main at ac7a052 (merge of PR #830, Saturday 26 December 2026), and against the fact sheet
+# urun-gercekleri.md (main at d5ca077). Repository metadata (public, MIT, main language) read from the code host
+# on 26 December 2026 for corecore, corecore-web and idpass.
+# - Definition: README.md ("a shared groundwork for building SaaS applications", one site and database per company).
+# - Licences: LICENSE (MIT); apps/press_tr/license.txt and pyproject (AGPL-3.0-only); docs of the core app CC BY 4.0
+#   (LICENSE-CONTENT); two identity server extensions Apache-2.0 (their LICENSE files); finance extension MIT.
+# - State: docs/dagitim/ortamlar.md ("no environment installed, no deployment made"); deploy/README.md;
+#   .github/workflows/ci.yml (14 gates); docs/api-changelog.md (no stable endpoint).
+# - Languages: contracts/locales.json (open languages en and tr, default en-GB).
+sections:
+  - { id: checked, type: notice }
+  - { id: definition, type: prose }
+  - id: audience
+    type: iconlist
+    band: true
+    items:
+      - { id: au-builders, icon: code }
+      - { id: au-operators, icon: server }
+      - { id: au-resellers, icon: handshake }
+      - { id: au-companies, icon: building }
+  - id: is
+    type: features
+    items:
+      - { id: is-tenants, icon: layers }
+      - { id: is-sdk, icon: code }
+      - { id: is-api, icon: doc }
+      - { id: is-signin, icon: lock }
+      - { id: is-ai, icon: spark }
+      - { id: is-hosting, icon: server }
+  - id: isnot
+    type: iconlist
+    band: true
+    items:
+      - { id: no-live, icon: info }
+      - { id: no-stable, icon: info }
+      - { id: no-saml, icon: info }
+      - { id: no-client-sdk, icon: info }
+      - { id: no-german, icon: info }
+  - { id: today, type: prose }
+  - { id: licences, type: table, band: true }
+  - { id: repositories, type: prose }
+  - id: faq
+    type: faq
+    band: true
+    items:
+      - { id: afaq-what }
+      - { id: afaq-live }
+      - { id: afaq-licence }
+      - { id: afaq-languages }
+  - { id: sources, type: prose }
+  - id: links
+    type: cards
+    band: true
+    items:
+      - { id: ln-specifications, target: "/~page/specifications" }
+      - { id: ln-architecture, target: "/~page/architecture" }
+      - { id: ln-comparison, target: "/~page/comparison" }
+      - { id: ln-faq, target: "/~page/product_faq" }
+      - { id: ln-releases, target: "/~page/release_notes" }
+      - { id: ln-platform, target: "/~page/platform" }
+      - { id: ln-tenancy, target: "/~features/multi-tenancy" }
+      - { id: ln-identity, target: "/~features/identity-access" }
+      - { id: ln-ai, target: "/~features/ai-approval" }
+      - { id: ln-api, target: "/~features/api-sdk" }
+translations:
+  de-DE:
+    status: published
+    title: "Was ist {{product}}?"
+    summary: "{{product}} in einem Satz: für wen es gedacht ist, was es ist und was nicht, der Stand am 26. Dezember 2026, die Lizenzen und die Repositorys."
+    texts:
+      checked:
+        title: "Geprüft am 26. Dezember 2026"
+        notice_title: "Geprüft am Samstag, 26. Dezember 2026"
+        md: |
+          Alle Angaben auf dieser Seite haben wir am Samstag, 26. Dezember 2026, am Hauptzweig des öffentlichen Produkt-Repositorys geprüft. Der geprüfte Stand ist der Commit ac7a052.
+
+          Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+      definition:
+        title: "{{product}} in einem Satz"
+        md: |
+          **{{product}} ist eine quelloffene Grundlage für mandantenfähige SaaS-Anwendungen, in denen jede Firma eine eigene Site und eine eigene Datenbank hat.**
+
+          SaaS ist Software, die Firmen über das Internet mieten. Ein Mandant ist eine Firma, die eine Anwendung auf Basis von {{product}} nutzt. {{product}} liefert die Teile, die jede solche Anwendung braucht: Mandanten, Anmeldung, Berechtigungen, Abonnements, eine API und KI mit menschlicher Freigabe. Das Team, das die Anwendung baut, schreibt darauf seine Geschäftslogik.
+      audience:
+        title: "Für wen {{product}} gedacht ist"
+      au-builders:
+        title: "Teams, die Geschäftssoftware bauen"
+        text: "Sie verkaufen eine Anwendung an viele Firmen. Ihre Module schreiben Sie mit dem serverseitigen Python-SDK. Mandanten, Anmeldung, Rollen und Abrechnung kommen von der Plattform."
+      au-operators:
+        title: "Betreiber vieler Firmen-Sites"
+        text: "Eine Erweiterung des Hosting-Panels richtet für jede Firma eine eigene Site ein. Sie verwaltet Testphasen, Tarife, Zahlungen und Rechnungen."
+      au-resellers:
+        title: "Wiederverkäufer"
+        text: "Ein Wiederverkäufer sieht seine verknüpften Kunden und den Status ihrer Sites. Die Geschäftsdaten der Kunden sieht er nie."
+      au-companies:
+        title: "Firmen, die eine Anwendung nutzen"
+        text: "Jede Firma arbeitet auf ihrer eigenen Site mit eigener Datenbank, eigenen Personen und eigenen Rollen. Auf Wunsch nutzt sie ihre eigene Domain."
+      is:
+        title: "Was {{product}} ist"
+      is-tenants:
+        title: "Eine Plattform für Mandanten"
+        text: "Jede Firma läuft auf ihrer eigenen Site mit eigener Datenbank. Der Server lehnt Anfragen ab, die auf die Site einer anderen Firma zielen."
+      is-sdk:
+        title: "Ein serverseitiges Python-SDK"
+        text: "Module erklären ihre Aktionen, Felder und Hintergrundjobs. Die Plattform prüft dafür Berechtigungen und die KI-Regeln."
+      is-api:
+        title: "Eine API mit OpenAPI-Verträgen"
+        text: "34 Verträge im Format OpenAPI 3.1 beschreiben 300 Operationen. Gezählt am 26. Dezember 2026."
+      is-signin:
+        title: "Anmeldung über {{idp}}"
+        text: "Personen melden sich mit OIDC an. Plattform-Administratoren müssen einen Passkey oder einen Hardware-Schlüssel nutzen."
+      is-ai:
+        title: "KI mit menschlicher Freigabe"
+        text: "Ein KI-Agent schlägt Änderungen nur vor. Eine Person gibt jede Änderung frei, bevor der Server sie speichert."
+      is-hosting:
+        title: "Code für Hosting und Abrechnung"
+        text: "Eine Erweiterung des Hosting-Panels richtet Firmen-Sites, Testphasen und Tarife ein. Sie prüft eingehende Zahlungsmeldungen."
+      isnot:
+        title: "Was {{product}} nicht ist"
+      no-live:
+        title: "Noch nicht in Betrieb"
+        text: "Heute nutzt kein Kunde {{product}}. Keine der vier Umgebungen ist installiert."
+      no-stable:
+        title: "Noch keine stabile API"
+        text: "Heute ist jeder Endpunkt experimentell. Noch kein Endpunkt ist als stabil eingefroren."
+      no-saml:
+        title: "Kein SAML"
+        text: "Die Anmeldung nutzt OIDC. Der Code enthält keinen SAML-Client und keinen SAML-Anbieter."
+      no-client-sdk:
+        title: "Kein Client-SDK in anderen Sprachen"
+        text: "Das SDK gibt es nur serverseitig in Python. Das Panel ist eine eigene TypeScript-Anwendung und nutzt die API."
+      no-german:
+        title: "Keine deutsche Produktoberfläche"
+        text: "Die Produktoberfläche gibt es auf Englisch und Türkisch. Diese Website gibt es zusätzlich auf Deutsch."
+      today:
+        title: "Wo {{product}} heute steht"
+        md: |
+          Am 26. Dezember 2026 ist der Code im Hauptzweig des Produkt-Repositorys zusammengeführt und getestet. Jeder Pull-Request durchläuft 14 automatische Prüfstufen.
+
+          - Die vier Umgebungen alpha, beta, rc und Produktion sind geplant. Keine davon ist installiert.
+          - Die Umgebungen installiert unser DevOps-Verantwortlicher. Jede Freigabe bestätigt der Projektverantwortliche.
+          - Jeder API-Endpunkt ist noch experimentell.
+          - Niemand nutzt {{product}} im Betrieb. Deshalb veröffentlichen wir keine Verfügbarkeit, keine Antwortzeiten und keine Kundenzahlen.
+      licences:
+        title: "Lizenzen"
+        text: "{{product}} ist Open Source. Nicht jeder Teil steht unter derselben Lizenz."
+        caption: "Lizenzen der Teile von {{product}}"
+        columns: ["Teil", "Lizenz"]
+        rows:
+          - ["Kern des Back-Ends, Türkei-Lokalisierung, Finanzerweiterung, Identitätsdienste und Token-Bibliothek", "MIT"]
+          - ["Erweiterung des Hosting-Panels", "AGPL-3.0-only, weil das erweiterte Panel selbst unter dieser Lizenz steht"]
+          - ["Dokumentation in der Kern-App", "CC BY 4.0"]
+          - ["Zwei Erweiterungen des Identitätsservers", "Apache-2.0"]
+          - ["Panel im Repository {{panel_repo_name}}", "MIT"]
+          - ["Identitätsprodukt {{idp}} im Repository idpass", "MIT"]
+      repositories:
+        title: "Die Repositorys"
+        md: |
+          Der Code liegt öffentlich auf GitHub.
+
+          - [{{backend_repo_name}}]({{backend_repo}}) ist das Back-End. Es enthält die Kern-App, die Erweiterung des Hosting-Panels, die Identitätsdienste, die API-Verträge und den Code für die Bereitstellung.
+          - [{{panel_repo_name}}]({{github}}/{{panel_repo_name}}) ist das Panel. Es ist eine eigene Weboberfläche in TypeScript und spricht nur über die API mit dem Back-End.
+          - [idpass]({{github}}/idpass) ist das Identitätsprodukt {{idp}}. Es ist ein Paket für Anmeldung, Registrierung und Kontowiederherstellung mit einer Client-Bibliothek für den Browser.
+      faq:
+        title: "Häufige Fragen zu {{product}}"
+      afaq-what:
+        title: "Was ist {{product}}?"
+        text: "{{product}} ist eine quelloffene Grundlage für mandantenfähige SaaS-Anwendungen, in denen jede Firma eine eigene Site und eine eigene Datenbank hat."
+      afaq-live:
+        title: "Kann ich {{product}} heute nutzen?"
+        text: "Noch nicht als Dienst. Der Code ist öffentlich und getestet, aber keine Umgebung ist installiert. Sie können den Code lesen und ihn nach der Anleitung im README lokal ausprobieren."
+      afaq-licence:
+        title: "Ist {{product}} Open Source?"
+        text: "Ja. Der Kern steht unter der MIT-Lizenz. Eine Erweiterung des Hosting-Panels steht unter der AGPL-3.0-only, weil das erweiterte Panel selbst unter dieser Lizenz steht."
+      afaq-languages:
+        title: "In welchen Sprachen arbeitet die Oberfläche?"
+        text: "Auf Englisch und Türkisch. Die Standardsprache ist britisches Englisch. Diese Website gibt es zusätzlich auf Deutsch."
+      sources:
+        title: "Quellen"
+        md: |
+          Alle Quellen liegen im öffentlichen Repository. Die meisten Dokumente sind auf Türkisch geschrieben.
+
+          - [README des Produkt-Repositorys]({{backend_repo}}/blob/main/README.md): Definition, eine Site und eine Datenbank je Firma, lokaler Test
+          - [MIT-Lizenz]({{backend_repo}}/blob/main/LICENSE) und [Lizenz der Panel-Erweiterung]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Umgebungen und Bereitstellung]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md): keine Umgebung installiert
+          - [Bereitstellungscode]({{backend_repo}}/blob/main/deploy/README.md): noch auf keinem echten Server gelaufen
+          - [CI-Workflow]({{backend_repo}}/blob/main/.github/workflows/ci.yml): 14 Prüfstufen je Pull-Request
+          - [API-Änderungsprotokoll]({{backend_repo}}/blob/main/docs/api-changelog.md): noch kein stabiler Endpunkt
+          - [Sprachvertrag]({{backend_repo}}/blob/main/contracts/locales.json): Englisch und Türkisch, Standard en-GB
+      links:
+        title: "Weitere Faktenseiten"
+      ln-specifications:
+        title: "Technische Daten"
+        text: "Sprachen, API-Zahlen, Standards, Lizenzen und Tests mit Datum."
+      ln-architecture:
+        title: "Architektur"
+        text: "Die Bausteine und wie sie zusammenhängen."
+      ln-comparison:
+        title: "Vergleich"
+        text: "{{product}} im Vergleich, Punkt für Punkt."
+      ln-faq:
+        title: "Häufige Fragen"
+        text: "Kurze Antworten auf häufige Fragen zu {{product}}."
+      ln-releases:
+        title: "Versionshinweise"
+        text: "Was sich im Code geändert hat, nach Datum."
+      ln-platform:
+        title: "Plattform"
+        text: "Alle Bereiche der Plattform im Überblick."
+      ln-tenancy:
+        title: "Mandantenfähigkeit"
+        text: "Wie {{product}} Firmen nach Site und Datenbank trennt."
+      ln-identity:
+        title: "Identität und Zugriff"
+        text: "Anmeldung mit {{idp}}, Rollen und Zugriffsregeln."
+      ln-ai:
+        title: "KI mit Freigabe"
+        text: "Wie jede KI-Änderung zur Freigabe vorgelegt wird."
+      ln-api:
+        title: "SDK und API"
+        text: "Das Python-SDK und die OpenAPI-Verträge."
+  en-GB:
+    status: published
+    title: "What is {{product}}?"
+    summary: "{{product}} in one sentence: who it is for, what it is and is not, where it stands on 26 December 2026, its licences and its repositories."
+    texts:
+      checked:
+        title: "Checked on 26 December 2026"
+        notice_title: "Checked on Saturday 26 December 2026"
+        md: |
+          We checked every fact on this page against the main branch of the public product repository on Saturday 26 December 2026. The checked state is commit ac7a052.
+
+          The code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation.
+      definition:
+        title: "{{product}} in one sentence"
+        md: |
+          **{{product}} is an open-source groundwork for multi-tenant SaaS applications in which every company has its own site and its own database.**
+
+          SaaS is software that companies rent over the internet. A tenant is a company that uses an application built on {{product}}. {{product}} provides the parts that every such application needs: tenants, sign-in, permissions, subscriptions, an API and AI with human approval. The team that builds the application writes its business logic on top.
+      audience:
+        title: "Who {{product}} is for"
+      au-builders:
+        title: "Teams that build business software"
+        text: "You sell one application to many companies. You write your modules with the server-side Python SDK. Tenants, sign-in, roles and billing come from the platform."
+      au-operators:
+        title: "Operators of many company sites"
+        text: "A hosting control panel extension sets up a separate site for each company. It handles trials, plans, payments and invoices."
+      au-resellers:
+        title: "Resellers"
+        text: "A reseller sees its linked customers and the status of their sites. It never sees the customers' business data."
+      au-companies:
+        title: "Companies that use an application"
+        text: "Each company works on its own site with its own database, people and roles. If it wishes, it uses its own domain."
+      is:
+        title: "What {{product}} is"
+      is-tenants:
+        title: "A platform for tenants"
+        text: "Every company runs on its own site with its own database. The server refuses requests that reach for another company's site."
+      is-sdk:
+        title: "A server-side Python SDK"
+        text: "Modules declare their actions, fields and background jobs. The platform checks permissions and AI rules for them."
+      is-api:
+        title: "An API with OpenAPI contracts"
+        text: "34 contracts in the OpenAPI 3.1 format describe 300 operations. Counted on 26 December 2026."
+      is-signin:
+        title: "Sign-in through {{idp}}"
+        text: "People sign in with OIDC. Platform admins must use a passkey or a hardware key."
+      is-ai:
+        title: "AI with human approval"
+        text: "An AI agent only proposes changes. A person approves each change before the server saves it."
+      is-hosting:
+        title: "Code for hosting and billing"
+        text: "A hosting control panel extension sets up company sites, trials and plans. It checks incoming payment notifications."
+      isnot:
+        title: "What {{product}} is not"
+      no-live:
+        title: "Not in operation yet"
+        text: "No customer uses {{product}} today. None of the four environments is installed."
+      no-stable:
+        title: "No stable API yet"
+        text: "Every endpoint is experimental today. No endpoint is frozen as stable yet."
+      no-saml:
+        title: "No SAML"
+        text: "Sign-in uses OIDC. The code has no SAML client and no SAML provider."
+      no-client-sdk:
+        title: "No client SDK in other languages"
+        text: "The SDK exists only on the server side, in Python. The panel is a separate TypeScript application that uses the API."
+      no-german:
+        title: "No German product interface"
+        text: "The product interface is available in English and Turkish. This website is also available in German."
+      today:
+        title: "Where {{product}} stands today"
+        md: |
+          On 26 December 2026 the code is merged into the main branch of the product repository and tested. Every pull request runs through 14 automated check gates.
+
+          - The four environments alpha, beta, rc and production are designed. None of them is installed.
+          - Our DevOps lead installs the environments. The project owner approves each release.
+          - Every API endpoint is still experimental.
+          - Nobody uses {{product}} in operation. So we publish no availability, no response times and no customer numbers.
+      licences:
+        title: "Licences"
+        text: "{{product}} is open source. Not every part has the same licence."
+        caption: "Licences of the parts of {{product}}"
+        columns: ["Part", "Licence"]
+        rows:
+          - ["Back-end core, Turkish localisation, finance extension, identity services and token library", "MIT"]
+          - ["Hosting control panel extension", "AGPL-3.0-only, because the control panel it extends uses this licence"]
+          - ["Documentation in the core app", "CC BY 4.0"]
+          - ["Two identity server extensions", "Apache-2.0"]
+          - ["Panel in the {{panel_repo_name}} repository", "MIT"]
+          - ["Identity product {{idp}} in the idpass repository", "MIT"]
+      repositories:
+        title: "The repositories"
+        md: |
+          The code is public on GitHub.
+
+          - [{{backend_repo_name}}]({{backend_repo}}) is the back end. It holds the core app, the hosting control panel extension, the identity services, the API contracts and the deployment code.
+          - [{{panel_repo_name}}]({{github}}/{{panel_repo_name}}) is the panel. It is a separate web interface in TypeScript and talks to the back end only through the API.
+          - [idpass]({{github}}/idpass) is the identity product {{idp}}. It is a package for sign-in, registration and account recovery, with a client library for the browser.
+      faq:
+        title: "Frequently asked questions about {{product}}"
+      afaq-what:
+        title: "What is {{product}}?"
+        text: "{{product}} is an open-source groundwork for multi-tenant SaaS applications in which every company has its own site and its own database."
+      afaq-live:
+        title: "Can I use {{product}} today?"
+        text: "Not as a service yet. The code is public and tested, but no environment is installed. You can read the code and try it locally with the steps in the README."
+      afaq-licence:
+        title: "Is {{product}} open source?"
+        text: "Yes. The core is under the MIT licence. One hosting control panel extension is under AGPL-3.0-only, because the control panel it extends uses that licence."
+      afaq-languages:
+        title: "In which languages does the interface work?"
+        text: "In English and Turkish. The default language is British English. This website is also available in German."
+      sources:
+        title: "Sources"
+        md: |
+          All sources are in the public repository. Most documents are written in Turkish.
+
+          - [README of the product repository]({{backend_repo}}/blob/main/README.md): definition, one site and one database per company, local trial
+          - [MIT licence]({{backend_repo}}/blob/main/LICENSE) and [licence of the control panel extension]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Environments and deployment]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md): no environment installed
+          - [Deployment code]({{backend_repo}}/blob/main/deploy/README.md): not yet run on a real server
+          - [CI workflow]({{backend_repo}}/blob/main/.github/workflows/ci.yml): 14 check gates per pull request
+          - [API changelog]({{backend_repo}}/blob/main/docs/api-changelog.md): no stable endpoint yet
+          - [Language contract]({{backend_repo}}/blob/main/contracts/locales.json): English and Turkish, default en-GB
+      links:
+        title: "More fact pages"
+      ln-specifications:
+        title: "Technical specifications"
+        text: "Languages, API figures, standards, licences and tests, with dates."
+      ln-architecture:
+        title: "Architecture"
+        text: "The building blocks and how they connect."
+      ln-comparison:
+        title: "Comparison"
+        text: "{{product}} compared, point by point."
+      ln-faq:
+        title: "Frequently asked questions"
+        text: "Short answers to common questions about {{product}}."
+      ln-releases:
+        title: "Release notes"
+        text: "What changed in the code, by date."
+      ln-platform:
+        title: "Platform"
+        text: "All areas of the platform at a glance."
+      ln-tenancy:
+        title: "Multi-tenancy"
+        text: "How {{product}} separates companies by site and database."
+      ln-identity:
+        title: "Identity and access"
+        text: "Sign-in with {{idp}}, roles and access rules."
+      ln-ai:
+        title: "AI with approval"
+        text: "How every AI change goes to a person for approval."
+      ln-api:
+        title: "SDK and API"
+        text: "The Python SDK and the OpenAPI contracts."
+  tr-TR:
+    status: published
+    title: "{{product}} nedir?"
+    summary: "Bu sayfa {{product}} ürününü tek cümleyle tanıtır. Kimin için olduğunu, bugünkü durumunu, lisanslarını ve depolarını da anlatır."
+    texts:
+      checked:
+        title: "26 Aralık 2026 günü denetlendi"
+        notice_title: "26 Aralık 2026 Cumartesi günü denetlendi"
+        md: |
+          Bu sayfadaki her bilgiyi 26 Aralık 2026 Cumartesi günü denetledik. Denetimi herkese açık ürün deposunun ana dalında yaptık. Depo, kodun ve belgelerin saklandığı yerdir. Denetlenen sürümün kodu ac7a052'dir.
+
+          Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+      definition:
+        title: "Tek cümlede {{product}}"
+        md: |
+          **{{product}}, her şirketin ayrı site ve veritabanıyla çalıştığı SaaS uygulamaları için açık kaynaklı bir temeldir.**
+
+          SaaS, şirketlerin internetten kiraladığı yazılımdır. Kiracı, {{product}} üzerine kurulan bir uygulamayı kullanan şirkettir. Açık kaynak, kodun herkese açık olduğu anlamına gelir.
+
+          {{product}}, böyle bir uygulamanın ihtiyaç duyduğu ortak parçaları verir:
+
+          - kiracılar,
+          - giriş,
+          - yetkiler,
+          - abonelik,
+          - API,
+          - kişinin onayladığı yapay zekâ.
+
+          API, programların birbiriyle konuştuğu kapıdır. Uygulamayı yapan ekip kendi iş kurallarını bu temelin üzerine yazar.
+      audience:
+        title: "{{product}} kimin için?"
+      au-builders:
+        title: "İş yazılımı yapan ekipler"
+        text: "Siz bir uygulamayı birçok şirkete satarsınız. Modüllerinizi sunucudaki Python SDK ile yazarsınız. Kiracılar, giriş, roller ve ödeme platformdan gelir."
+      au-operators:
+        title: "Birçok şirket sitesini işletenler"
+        text: "Barındırma panelinin eklentisi her şirkete ayrı bir site kurar. Eklenti deneme süresini, planları, ödemeleri ve faturaları yönetir."
+      au-resellers:
+        title: "Bayiler"
+        text: "Bayi, bağlı müşterilerini ve müşteri sitelerinin durumunu görür. Bayi müşterilerin iş verisini hiç görmez."
+      au-companies:
+        title: "Uygulamayı kullanan şirketler"
+        text: "Her şirket kendi sitesinde çalışır. Şirketin kendi veritabanı, kişileri ve rolleri vardır. Şirket isterse kendi alan adını kullanır."
+      is:
+        title: "{{product}} neleri içerir?"
+      is-tenants:
+        title: "Kiracılar için bir platform"
+        text: "Her şirket kendi sitesinde ve kendi veritabanıyla çalışır. Sunucu başka şirketin sitesine yönelen isteği reddeder."
+      is-sdk:
+        title: "Sunucuda çalışan Python SDK"
+        text: "SDK, yazılım geliştirme setidir. Modüller işlemlerini, alanlarını ve arka plan işlerini bildirir. Platform bunlar için yetkiyi ve yapay zekâ kurallarını denetler."
+      is-api:
+        title: "OpenAPI ile tarif edilen bir API"
+        text: "OpenAPI, API'yi tarif eden açık bir belge biçimidir. 34 OpenAPI 3.1 sözleşmesi 300 işlemi tarif eder. Sayım 26 Aralık 2026 günü yapıldı."
+      is-signin:
+        title: "{{idp}} ile giriş"
+        text: "Kişiler OIDC ile giriş yapar. OIDC, güvenli giriş için açık bir standarttır. Platform yöneticileri geçiş anahtarı ya da donanım anahtarı kullanmalıdır."
+      is-ai:
+        title: "Kişinin onayladığı yapay zekâ"
+        text: "Yapay zekâ yalnız değişiklik önerir. Sunucu bir değişikliği kaydetmeden önce bir kişi o değişikliği onaylar."
+      is-hosting:
+        title: "Barındırma ve ödeme kodu"
+        text: "Barındırma panelinin eklentisi şirket sitelerini, deneme süresini ve planları kurar. Eklenti gelen ödeme bildirimlerini denetler."
+      isnot:
+        title: "{{product}} ne değildir?"
+      no-live:
+        title: "Henüz çalışmıyor"
+        text: "Bugün hiçbir müşteri {{product}} kullanmıyor. Dört ortamın hiçbiri kurulmadı."
+      no-stable:
+        title: "Henüz kararlı API yok"
+        text: "Bugün her uç deneme aşamasındadır. Uç, API'deki tek bir adrestir. Henüz hiçbir uç kararlı diye dondurulmadı."
+      no-saml:
+        title: "SAML yok"
+        text: "Giriş OIDC kullanır. Kodda SAML istemcisi ve SAML sağlayıcısı yoktur."
+      no-client-sdk:
+        title: "Başka dillerde istemci SDK yok"
+        text: "SDK yalnız sunucuda ve Python dilinde vardır. Panel ayrı bir TypeScript uygulamasıdır. Panel API'yi kullanır."
+      no-german:
+        title: "Almanca ürün arayüzü yok"
+        text: "Ürün arayüzü İngilizce ve Türkçedir. Bu web sitesi Almanca da yayımlanır."
+      today:
+        title: "{{product}} bugün nerede?"
+        md: |
+          26 Aralık 2026 günü kod ürün deposunun ana dalında birleşti. Kod testlerden geçti. Her değişiklik isteği 14 otomatik denetimden geçer.
+
+          - Dört ortamın planı hazırdır. Ortamların adları alpha, beta, rc ve production'dır. Ortamların hiçbiri kurulmadı.
+          - Ortamları DevOps sorumlumuz kuracak. Her sürümü proje sahibi onaylar.
+          - API'nin her ucu hâlâ deneme aşamasındadır.
+          - {{product}} henüz hiçbir yerde canlı çalışmıyor. Bu yüzden çalışma oranı, yanıt süresi ve müşteri sayısı yayımlamıyoruz.
+      licences:
+        title: "Lisanslar"
+        text: "Lisans, kodun kullanım koşullarını yazar. {{product}} açık kaynaklıdır. Her parçanın lisansı aynı değildir."
+        caption: "{{product}} parçalarının lisansları"
+        columns: ["Parça", "Lisans"]
+        rows:
+          - ["Arka uç çekirdeği, Türkiye yerelleştirmesi, finans eklentisi, kimlik hizmetleri ve belirteç kitaplığı", "MIT"]
+          - ["Barındırma panelinin eklentisi", "AGPL-3.0-only. Eklentinin bağlandığı panel bu lisansı kullanır."]
+          - ["Çekirdek uygulamanın belgeleri", "CC BY 4.0"]
+          - ["Kimlik sunucusunun iki eklentisi", "Apache-2.0"]
+          - ["{{panel_repo_name}} deposundaki panel", "MIT"]
+          - ["idpass deposundaki {{idp}} kimlik ürünü", "MIT"]
+      repositories:
+        title: "Depolar"
+        md: |
+          Kod GitHub'da herkese açıktır.
+
+          - [{{backend_repo_name}}]({{backend_repo}}) arka uçtur. Arka uç, kullanıcının görmediği sunucu kısmıdır. Bu depoda çekirdek uygulama, barındırma panelinin eklentisi ve kimlik hizmetleri vardır. API sözleşmeleri ve kurulum kodu da bu depodadır.
+          - [{{panel_repo_name}}]({{github}}/{{panel_repo_name}}) paneldir. Panel, TypeScript ile yazılmış ayrı bir web arayüzüdür. Panel arka uçla yalnız API üzerinden konuşur.
+          - [idpass]({{github}}/idpass), {{idp}} kimlik ürünüdür. Bu ürün giriş, kayıt ve hesap kurtarma paketidir. Pakette tarayıcı için bir istemci kitaplığı vardır.
+      faq:
+        title: "{{product}} hakkında sık sorulan sorular"
+      afaq-what:
+        title: "{{product}} nedir?"
+        text: "{{product}}, her şirketin ayrı site ve veritabanıyla çalıştığı SaaS uygulamaları için açık kaynaklı bir temeldir."
+      afaq-live:
+        title: "{{product}} bugün kullanılabilir mi?"
+        text: "Henüz hizmet olarak kullanılamaz. Kod herkese açıktır ve testlerden geçti. Ancak hiçbir ortam kurulmadı. Kodu okuyabilirsiniz. README dosyasındaki adımlarla kodu kendi bilgisayarınızda deneyebilirsiniz."
+      afaq-licence:
+        title: "{{product}} açık kaynaklı mı?"
+        text: "Evet. Çekirdek MIT lisansı kullanır. Barındırma panelinin bir eklentisi AGPL-3.0-only lisansı kullanır. Bu eklentinin bağlandığı panel de aynı lisansı kullanır."
+      afaq-languages:
+        title: "Arayüz hangi dillerde çalışır?"
+        text: "Arayüz İngilizce ve Türkçe çalışır. Varsayılan dil İngiliz İngilizcesidir. Bu web sitesi Almanca da yayımlanır."
+      sources:
+        title: "Kaynaklar"
+        md: |
+          Bütün kaynaklar herkese açık ürün deposundadır. Belgelerin çoğu Türkçe yazıldı.
+
+          - [Ürün deposunun README dosyası]({{backend_repo}}/blob/main/README.md) tanımı anlatır. Dosya her şirketin ayrı site ve veritabanını da yazar.
+          - [MIT lisansı]({{backend_repo}}/blob/main/LICENSE) çekirdeğin lisansıdır.
+          - [Panel eklentisinin lisansı]({{backend_repo}}/blob/main/apps/press_tr/license.txt) AGPL-3.0 lisansıdır.
+          - [Ortamlar belgesi]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md) hiçbir ortamın kurulmadığını yazar.
+          - [Kurulum kodu]({{backend_repo}}/blob/main/deploy/README.md) henüz gerçek sunucuda çalışmadı.
+          - [Otomatik denetim dosyası]({{backend_repo}}/blob/main/.github/workflows/ci.yml) 14 denetimi listeler.
+          - [API değişiklik kaydı]({{backend_repo}}/blob/main/docs/api-changelog.md) kararlı uç olmadığını yazar.
+          - [Dil sözleşmesi]({{backend_repo}}/blob/main/contracts/locales.json) İngilizce ve Türkçeyi listeler.
+      links:
+        title: "Diğer bilgi sayfaları"
+      ln-specifications:
+        title: "Teknik özellikler"
+        text: "Dilleri, API sayılarını, standartları, lisansları ve testleri tarihiyle gösterir."
+      ln-architecture:
+        title: "Mimari"
+        text: "Yapı taşlarını ve parçaların nasıl bağlandığını anlatır."
+      ln-comparison:
+        title: "Karşılaştırma"
+        text: "{{product}} ürününü madde madde karşılaştırır."
+      ln-faq:
+        title: "Sık sorulan sorular"
+        text: "{{product}} hakkındaki sık sorulara kısa cevaplar verir."
+      ln-releases:
+        title: "Sürüm notları"
+        text: "Kodda nelerin değiştiğini tarih sırasıyla gösterir."
+      ln-platform:
+        title: "Platform"
+        text: "Platformun bütün alanlarını kısaca gösterir."
+      ln-tenancy:
+        title: "Çok kiracılı yapı"
+        text: "{{product}} şirketleri site ve veritabanıyla ayırır. Bu sayfa ayrımı anlatır."
+      ln-identity:
+        title: "Kimlik ve erişim"
+        text: "{{idp}} ile girişi, rolleri ve erişim kurallarını anlatır."
+      ln-ai:
+        title: "Onaylı yapay zekâ"
+        text: "Yapay zekânın her değişikliği bir kişinin onayına gider. Bu sayfa akışı anlatır."
+      ln-api:
+        title: "SDK ve API"
+        text: "Python SDK'yı ve OpenAPI sözleşmelerini anlatır."

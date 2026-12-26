@@ -1,0 +1,376 @@
+id: product_faq
+type: page
+owner: site-team
+# Answer-engine fact page (owner's brief of 26 December 2026). Answers come from the public product repository,
+# main at ac7a052e (merge of PR #830, 26 December 2026), and from pages the site already publishes: prices from
+# src/content/products/cloud.yaml and home.yaml (owner's decision of 26 December 2026), hosting location and
+# certificates from security_questions.yaml, support from support.yaml and sla.yaml. FAQ answers render as plain
+# text (FAQPage structured data), so the links sit in the sources and cards sections.
+sections:
+  - { id: live, type: notice }
+  - id: f-product
+    type: faq
+    items:
+      - { id: q-what }
+      - { id: q-live }
+      - { id: q-licence }
+      - { id: q-self }
+      - { id: q-languages }
+  - id: f-tech
+    type: faq
+    band: true
+    items:
+      - { id: q-isolation }
+      - { id: q-signin }
+      - { id: q-ai }
+      - { id: q-api }
+  - id: f-buy
+    type: faq
+    items:
+      - { id: q-price }
+      - { id: q-where }
+      - { id: q-support }
+      - { id: q-security }
+      - { id: q-certs }
+  - { id: sources, type: prose, band: true }
+  - id: links
+    type: cards
+    items:
+      - { id: ln-about, target: "/~page/about_product" }
+      - { id: ln-specs, target: "/~page/specifications" }
+      - { id: ln-architecture, target: "/~page/architecture" }
+      - { id: ln-comparison, target: "/~page/comparison" }
+      - { id: ln-releases, target: "/~page/release_notes" }
+      - { id: ln-cloud, target: "/~products/cloud" }
+      - { id: ln-security-questions, target: "/~page/security_questions" }
+      - { id: ln-support, target: "/~page/support" }
+      - { id: ln-api, target: "/~features/api-sdk" }
+      - { id: ln-platform, target: "/~page/platform" }
+translations:
+  de-DE:
+    status: published
+    title: "Häufige Fragen zu {{product}}"
+    summary: "Kurze Antworten zu {{product}}: Stand, Lizenz, eigener Betrieb, Sprachen, Datentrennung, Anmeldung, KI, API, Preise, Support und Meldung von Lücken."
+    texts:
+      live:
+        title: "Stand dieser Antworten"
+        notice_title: "Geprüft am Samstag, 26. Dezember 2026"
+        md: |
+          Wir haben die Antworten am 26. Dezember 2026 mit dem Hauptzweig des öffentlichen Produkt-Repositorys abgeglichen. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+      f-product:
+        title: "Produkt und Stand"
+      q-what:
+        title: "Was ist {{product}}?"
+        text: "{{product}} ist eine quelloffene Grundlage für SaaS-Anwendungen mit mehreren Firmen. Jede Firma hat eine eigene Site mit eigener Datenbank. Anmeldung mit {{idp}}, Abonnements und KI mit Freigabe sind eingebaut. Der Server ist in Python geschrieben."
+      q-live:
+        title: "Ist {{product}} schon in Betrieb?"
+        text: "Nein. Der Code ist zusammengeführt und getestet, aber keine der vier Umgebungen ist installiert. Heute nutzt kein Kunde das Produkt. Die Installation übernimmt unser DevOps-Verantwortlicher."
+      q-licence:
+        title: "Unter welcher Lizenz steht {{product}}?"
+        text: "Der Kern steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Panel steht unter AGPL-3.0, weil das Panel selbst diese Lizenz nutzt. Ein rechtliches Gutachten dazu gibt es nicht."
+      q-self:
+        title: "Können wir {{product}} selbst betreiben?"
+        text: "Ja. Der Quellcode ist offen, und Sie können ihn auf eigenen Servern betreiben. Wer den Betrieb abgeben will, kann später {{product}} Cloud nutzen."
+      q-languages:
+        title: "In welchen Sprachen gibt es {{product}}?"
+        text: "Die Produktoberfläche gibt es auf Englisch und Türkisch. Die Standardsprache ist Englisch (Vereinigtes Königreich). Diese Website gibt es zusätzlich auf Deutsch."
+      f-tech:
+        title: "Technik"
+      q-isolation:
+        title: "Wie bleiben die Daten der Firmen getrennt?"
+        text: "Jede Firma hat eine eigene Site mit eigener Datenbank. Der Server lehnt Anfragen an die Site einer anderen Firma ab. Eine Sitzung öffnet sich nur, wenn die Person Mitglied dieser Firma ist."
+      q-signin:
+        title: "Welche Anmeldestandards nutzt {{product}}?"
+        text: "Die Anmeldung läuft über {{idp}} mit OIDC und PKCE. Möglich sind Passkeys, ein 6-stelliger TOTP-Code und ein einmaliger Link per E-Mail. SAML wird nicht angeboten."
+      q-ai:
+        title: "Darf die KI Daten ändern?"
+        text: "Nur nach Freigabe. Jede Änderung durch KI ist zuerst ein Vorschlag mit Vorschau. Eine Person gibt ihn frei. Der Server baut die Vorschau neu und lehnt ab, wenn sich etwas geändert hat."
+      q-api:
+        title: "Gibt es eine API?"
+        text: "Ja. Die API ist in OpenAPI-3.1-Verträgen beschrieben. Heute sind alle Endpunkte experimentell und können sich ändern. KI-Agenten sprechen über MCP (Model Context Protocol) mit dem Server."
+      f-buy:
+        title: "Preise, Betrieb und Support"
+      q-price:
+        title: "Was kostet {{product}}?"
+        text: "Der Code kostet nichts. Für {{product}} Cloud gibt es vier Tarife. Die Testphase ist 14 Tage kostenlos. Starter kostet 400 US-Dollar und Growth 750 US-Dollar im Monat. Den Unternehmenstarif gibt es auf Anfrage. Anmeldung und Zahlung öffnen wir, sobald die Umgebungen laufen."
+      q-where:
+        title: "Wo werden die Daten gespeichert?"
+        text: "Auf Servern eines Hosting-Anbieters mit Sitz in Deutschland. Einige Server laufen bei einem zweiten Cloud-Anbieter, dessen Region noch nicht entschieden ist. Die Seite der Unterauftragsverarbeiter nennt beide."
+      q-support:
+        title: "Welchen Support gibt es?"
+        text: "Fragen und Fehler melden Sie in den öffentlichen Issues auf GitHub. Für Einführung und Betrieb bieten wir Dienstleistungen an. Eine feste Antwortzeit gibt es nicht."
+      q-security:
+        title: "Wie melden wir eine Sicherheitslücke?"
+        text: "Über die private Meldefunktion von GitHub im Repository von {{product}}. Die Meldung sehen nur Sie und die Verantwortlichen des Repositorys. Die Datei security.txt nennt denselben Weg."
+      q-certs:
+        title: "Hat {{product}} Zertifikate?"
+        text: "Nein. {{product}} hat kein Zertifikat und keinen unabhängigen Prüfbericht. Wir nennen ein Zertifikat erst, wenn eine unabhängige Stelle es ausgestellt hat."
+      sources:
+        title: "Quellen"
+        md: |
+          Alle Quellen liegen im öffentlichen Produkt-Repository (Hauptzweig, Commit ac7a052e):
+
+          - [README: eigene Site und Datenbank je Firma]({{backend_repo}}/blob/main/README.md)
+          - [Lizenz des Kerns (MIT)]({{backend_repo}}/blob/main/LICENSE)
+          - [Lizenz der Erweiterung für das Hosting-Panel (AGPL-3.0)]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Umgebungen: noch keine installiert]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md)
+          - [Freigabe und Installation durch den DevOps-Verantwortlichen]({{backend_repo}}/blob/main/docs/handoff/release-and-deploy.md)
+          - [Offene Sprachen und Standardsprache]({{backend_repo}}/blob/main/contracts/locales.json)
+          - [Sicherheitsanforderungen]({{backend_repo}}/blob/main/docs/security-requirements.md)
+          - [Prüfung der Anmelde-Token]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py)
+          - [Entscheidung 0002 zur KI-Schicht]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md)
+          - [API-Änderungshinweise: noch kein stabiler Endpunkt]({{backend_repo}}/blob/main/docs/api-changelog.md)
+          - [Pull Request #511: eine Domain öffnet nur ihre eigene Site]({{backend_repo}}/pull/511)
+          - [Pull Request #787: Datei security.txt]({{backend_repo}}/pull/787)
+
+          Sicherheitslücken melden Sie über die [private Meldung bei GitHub]({{advisory}}).
+      links:
+        title: "Weitere Faktenseiten"
+      ln-about:
+        title: "Was ist {{product}}?"
+        text: "Das Produkt in wenigen Sätzen, mit Quellen."
+      ln-specs:
+        title: "Technische Daten"
+        text: "Sprachen, Verträge, Tests und Lizenzen in Zahlen."
+      ln-architecture:
+        title: "Architektur"
+        text: "Wie die Teile von {{product}} zusammenarbeiten."
+      ln-comparison:
+        title: "Vergleich"
+        text: "{{product}} neben Odoo und {{idp}} neben Auth0, mit Quellen."
+      ln-releases:
+        title: "Versionshinweise"
+        text: "Was wann in den Hauptzweig gekommen ist, mit Datum."
+      ln-cloud:
+        title: "{{product}} Cloud"
+        text: "Die Tarife des verwalteten Dienstes und ihre Grenzen."
+      ln-security-questions:
+        title: "Sicherheitsfragen"
+        text: "Antworten auf Fragen aus Sicherheitsfragebögen."
+      ln-support:
+        title: "Support"
+        text: "Alle Wege zu uns und was jeder Weg leistet."
+      ln-api:
+        title: "SDK und API"
+        text: "Verträge, Stabilitätsstufen und das SDK."
+      ln-platform:
+        title: "Plattform"
+        text: "Alle Bereiche der Plattform mit ihrem Stand."
+  en-GB:
+    status: published
+    title: "Frequently asked questions about {{product}}"
+    summary: "Short answers about {{product}}: status, licence, self-hosting, languages, data separation, sign-in, AI, API, prices, support and reporting flaws."
+    texts:
+      live:
+        title: "Status of these answers"
+        notice_title: "Checked on Saturday 26 December 2026"
+        md: |
+          We checked the answers against the main branch of the public product repository on 26 December 2026. The code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation.
+      f-product:
+        title: "Product and status"
+      q-what:
+        title: "What is {{product}}?"
+        text: "{{product}} is an open-source base for SaaS applications that serve many companies. Every company has its own site with its own database. Sign-in with {{idp}}, subscriptions and AI with approval are built in. The server is written in Python."
+      q-live:
+        title: "Is {{product}} in operation yet?"
+        text: "No. The code is merged and tested, but none of the four environments is installed. No customer uses the product today. Our DevOps lead carries out the installation."
+      q-licence:
+        title: "Which licence covers {{product}}?"
+        text: "The core is under the MIT licence. One extension for the hosting panel is under AGPL-3.0, because the panel itself uses that licence. There is no legal opinion on this."
+      q-self:
+        title: "Can we run {{product}} ourselves?"
+        text: "Yes. The source code is open, and you can run it on your own servers. Teams that want to hand over operations can use {{product}} Cloud later."
+      q-languages:
+        title: "In which languages is {{product}} available?"
+        text: "The product interface is in English and Turkish. The default language is English (United Kingdom). This website is also in German."
+      f-tech:
+        title: "Technology"
+      q-isolation:
+        title: "How is each company's data kept apart?"
+        text: "Every company has its own site with its own database. The server refuses requests to another company's site. A session opens only if the person is a member of that company."
+      q-signin:
+        title: "Which sign-in standards does {{product}} use?"
+        text: "Sign-in runs through {{idp}} with OIDC and PKCE. People can use passkeys, a 6-digit TOTP code or a one-time link by email. SAML is not offered."
+      q-ai:
+        title: "May the AI change data?"
+        text: "Only after approval. Every change by AI starts as a proposal with a preview. A person approves it. The server rebuilds the preview and refuses if anything has changed."
+      q-api:
+        title: "Is there an API?"
+        text: "Yes. The API is described in OpenAPI 3.1 contracts. Today every endpoint is experimental and can change. AI agents talk to the server over MCP (Model Context Protocol)."
+      f-buy:
+        title: "Prices, hosting and support"
+      q-price:
+        title: "What does {{product}} cost?"
+        text: "The code costs nothing. {{product}} Cloud has four plans. The trial is free for 14 days. Starter costs 400 US dollars and Growth 750 US dollars a month. The enterprise plan is offered on request. We open sign-up and payment once the environments run."
+      q-where:
+        title: "Where is the data stored?"
+        text: "On servers at a hosting provider based in Germany. Some servers run at a second cloud provider whose region has not been decided yet. The sub-processors page names both."
+      q-support:
+        title: "What support is there?"
+        text: "You report questions and bugs in the public GitHub issues. For introduction and operations we offer services. There is no fixed response time."
+      q-security:
+        title: "How do we report a vulnerability?"
+        text: "Through GitHub's private vulnerability reporting in the {{product}} repository. Only you and the repository maintainers see the report. The security.txt file names the same route."
+      q-certs:
+        title: "Does {{product}} hold certificates?"
+        text: "No. {{product}} has no certificate and no independent audit report. We will name a certificate only once an independent body has issued it."
+      sources:
+        title: "Sources"
+        md: |
+          All sources are in the public product repository (main branch, commit ac7a052e):
+
+          - [README: own site and database for each company]({{backend_repo}}/blob/main/README.md)
+          - [Licence of the core (MIT)]({{backend_repo}}/blob/main/LICENSE)
+          - [Licence of the hosting panel extension (AGPL-3.0)]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Environments: none installed yet]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md)
+          - [Release and installation by the DevOps lead]({{backend_repo}}/blob/main/docs/handoff/release-and-deploy.md)
+          - [Open languages and default language]({{backend_repo}}/blob/main/contracts/locales.json)
+          - [Security requirements]({{backend_repo}}/blob/main/docs/security-requirements.md)
+          - [Check of sign-in tokens]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py)
+          - [Decision 0002 on the AI layer]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md)
+          - [API change notes: no stable endpoint yet]({{backend_repo}}/blob/main/docs/api-changelog.md)
+          - [Pull request #511: a domain opens only its own site]({{backend_repo}}/pull/511)
+          - [Pull request #787: security.txt file]({{backend_repo}}/pull/787)
+
+          Report vulnerabilities through [GitHub's private reporting]({{advisory}}).
+      links:
+        title: "More fact pages"
+      ln-about:
+        title: "What is {{product}}?"
+        text: "The product in a few sentences, with sources."
+      ln-specs:
+        title: "Technical specifications"
+        text: "Languages, contracts, tests and licences in numbers."
+      ln-architecture:
+        title: "Architecture"
+        text: "How the parts of {{product}} work together."
+      ln-comparison:
+        title: "Comparison"
+        text: "{{product}} beside Odoo and {{idp}} beside Auth0, with sources."
+      ln-releases:
+        title: "Release notes"
+        text: "What reached the main branch and when, with dates."
+      ln-cloud:
+        title: "{{product}} Cloud"
+        text: "The plans of the managed service and their limits."
+      ln-security-questions:
+        title: "Security questions"
+        text: "Answers to security questionnaire questions."
+      ln-support:
+        title: "Support"
+        text: "Every way to reach us, and what each one offers."
+      ln-api:
+        title: "SDK and API"
+        text: "Contracts, stability levels and the SDK."
+      ln-platform:
+        title: "Platform"
+        text: "Every area of the platform with its status."
+  tr-TR:
+    status: published
+    title: "{{product}} hakkında sık sorulan sorular"
+    summary: "Bu sayfa {{product}} hakkındaki soruları kısaca cevaplar. Konular durum, lisans, diller, veri ayrımı, giriş, yapay zekâ, fiyat ve destektir."
+    texts:
+      live:
+        title: "Bu cevapların durumu"
+        notice_title: "26 Aralık 2026 Cumartesi günü denetlendi"
+        md: |
+          Cevapları 26 Aralık 2026 Cumartesi günü denetledik. Cevapları herkese açık ürün deposunun ana dalıyla karşılaştırdık. Ana dal, kodun asıl hâlidir. Kod ana dala alındı ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+      f-product:
+        title: "Ürün ve durum"
+      q-what:
+        title: "{{product}} nedir?"
+        text: "{{product}}, çok şirketli SaaS uygulamaları için açık kaynaklı bir temeldir. Her şirketin kendi sitesi ve kendi veritabanı vardır. {{idp}} ile giriş hazır gelir. Abonelik ve onaylı yapay zekâ da hazır gelir. Sunucu kodu Python ile yazıldı."
+      q-live:
+        title: "{{product}} çalışıyor mu?"
+        text: "Hayır. Kod ana dala alındı ve testlerden geçti. Dört ortamın hiçbiri henüz kurulmadı. Bugün hiçbir müşteri ürünü kullanmıyor. Kurulumu DevOps sorumlumuz yapacak."
+      q-licence:
+        title: "{{product}} hangi lisansla gelir?"
+        text: "Çekirdek MIT lisansıyla gelir. Barındırma panelinin bir eklentisi AGPL-3.0 lisansıyla gelir. Bunun nedeni panelin kendisinin bu lisansı kullanmasıdır. Bu konuda hukuki görüş alınmadı."
+      q-self:
+        title: "{{product}} ürününü kendimiz çalıştırabilir miyiz?"
+        text: "Evet. Kaynak kod açıktır. Kodu kendi sunucularınızda çalıştırabilirsiniz. İşletimi bize bırakmak isterseniz ileride {{product}} Cloud hizmetini kullanabilirsiniz."
+      q-languages:
+        title: "{{product}} hangi dillerde var?"
+        text: "Ürünün arayüzü İngilizce ve Türkçedir. Varsayılan dil İngiltere İngilizcesidir. Bu site ayrıca Almanca da yayınlanır."
+      f-tech:
+        title: "Teknik konular"
+      q-isolation:
+        title: "Şirketlerin verileri nasıl ayrı tutulur?"
+        text: "Her şirketin kendi sitesi ve kendi veritabanı vardır. Sunucu başka bir şirketin sitesine giden isteği reddeder. Kişi o şirketin üyesiyse oturum açılır."
+      q-signin:
+        title: "{{product}} hangi giriş kurallarını kullanır?"
+        text: "Kullanıcılar {{idp}} ile giriş yapar. Giriş OIDC ve PKCE ile çalışır. Bunlar güvenli giriş için ortak kurallardır. Kullanıcı üç giriş yolundan birini seçer. Bunlar geçiş anahtarı, 6 haneli TOTP kodu ve e-posta bağlantısıdır. E-posta bağlantısı tek kullanımlıktır. {{product}} SAML sunmaz."
+      q-ai:
+        title: "Yapay zekâ verileri değiştirebilir mi?"
+        text: "Yalnız onayla değiştirebilir. Yapay zekânın her değişikliği önce önizlemeli bir öneridir. Bir kişi öneriyi onaylar. Onay anında sunucu önizlemeyi yeniden kurar. Bir şey değiştiyse sunucu öneriyi reddeder."
+      q-api:
+        title: "API var mı?"
+        text: "Evet. API, programların birbiriyle konuştuğu kapıdır. API, OpenAPI 3.1 sözleşmelerinde yazılıdır. Bugün bütün uçlar denemededir ve değişebilir. Yapay zekâ ajanları sunucuyla MCP (Model Context Protocol) üzerinden konuşur."
+      f-buy:
+        title: "Fiyat, işletim ve destek"
+      q-price:
+        title: "{{product}} ne kadar tutar?"
+        text: "Kod ücretsizdir. {{product}} Cloud için dört plan vardır. Deneme planı 14 gün ücretsizdir. Başlangıç planı ayda 400 ABD dolarıdır. Büyüme planı ayda 750 ABD dolarıdır. Kurumsal planın fiyatını teklifle bildiririz. Ortamlar çalışınca kayıt ve ödemeyi açacağız."
+      q-where:
+        title: "Veriler nerede saklanır?"
+        text: "Veriler, Almanya merkezli bir barındırma şirketinin sunucularında saklanır. Bazı sunucular ikinci bir bulut şirketinde çalışır. Bu sunucuların bölgesi henüz seçilmedi. İki şirketin adı da alt veri işleyenler sayfasındadır."
+      q-support:
+        title: "Hangi desteği alırız?"
+        text: "Soruları ve hataları herkese açık GitHub kayıtlarına yazabilirsiniz. Kurulum ve işletim için hizmet de veriyoruz. Destek için sabit bir cevap süresi yoktur."
+      q-security:
+        title: "Bir güvenlik açığını nasıl bildiririz?"
+        text: "Açığı {{product}} deposunda GitHub'ın gizli bildirim özelliğiyle bildirin. Bildirimi yalnız siz ve deponun sorumluları görür. security.txt dosyası da aynı yolu gösterir."
+      q-certs:
+        title: "{{product}} ürününün sertifikası var mı?"
+        text: "Hayır. {{product}} ürününün sertifikası ve bağımsız denetim raporu yok. Bağımsız bir kurum sertifika verirse sertifikayı yazacağız."
+      sources:
+        title: "Kaynaklar"
+        md: |
+          Bütün kaynaklar herkese açık ürün deposundadır. Kaynaklar ana daldaki ac7a052e kaydına göredir:
+
+          - [Ayrı site ve veritabanını anlatan README]({{backend_repo}}/blob/main/README.md)
+          - [Çekirdeğin MIT lisansı]({{backend_repo}}/blob/main/LICENSE)
+          - [Panel eklentisinin AGPL-3.0 lisansı]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Ortamların kurulmadığını yazan belge]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md)
+          - [Yayın ve kurulum işlerini anlatan belge]({{backend_repo}}/blob/main/docs/handoff/release-and-deploy.md)
+          - [Açık dilleri ve varsayılan dili yazan dosya]({{backend_repo}}/blob/main/contracts/locales.json)
+          - [Güvenlik gereksinimleri belgesi]({{backend_repo}}/blob/main/docs/security-requirements.md)
+          - [Giriş anahtarlarını denetleyen kod]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py)
+          - [Yapay zekâ katmanını anlatan 0002 numaralı karar]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md)
+          - [Kararlı ucun olmadığını yazan API değişiklik notu]({{backend_repo}}/blob/main/docs/api-changelog.md)
+          - [Alan adını kendi sitesine bağlayan 511 numaralı PR]({{backend_repo}}/pull/511)
+          - [security.txt dosyasını ekleyen 787 numaralı PR]({{backend_repo}}/pull/787)
+
+          Güvenlik açıklarını [GitHub'daki gizli bildirimle]({{advisory}}) iletebilirsiniz.
+      links:
+        title: "Diğer bilgi sayfaları"
+      ln-about:
+        title: "{{product}} nedir?"
+        text: "Bu sayfa ürünü birkaç cümleyle ve kaynaklarıyla anlatır."
+      ln-specs:
+        title: "Teknik özellikler"
+        text: "Bu sayfa dilleri, sözleşmeleri, testleri ve lisansları sayılarla verir."
+      ln-architecture:
+        title: "Mimari"
+        text: "Bu sayfa {{product}} parçalarının birlikte nasıl çalıştığını anlatır."
+      ln-comparison:
+        title: "Karşılaştırma"
+        text: "Bu sayfa {{product}} ürününü Odoo ile, {{idp}} ürününü Auth0 ile karşılaştırır."
+      ln-releases:
+        title: "Sürüm notları"
+        text: "Bu sayfa ana dala neyin ne zaman girdiğini tarihle verir."
+      ln-cloud:
+        title: "{{product}} Cloud"
+        text: "Bu sayfa yönetilen hizmetin planlarını ve sınırlarını gösterir."
+      ln-security-questions:
+        title: "Güvenlik soruları"
+        text: "Bu sayfa güvenlik formlarındaki soruları cevaplar."
+      ln-support:
+        title: "Destek"
+        text: "Bu sayfa bize ulaşma yollarını ve her yolun desteğini gösterir."
+      ln-api:
+        title: "SDK ve API"
+        text: "Bu sayfa sözleşmeleri, kararlılık düzeylerini ve SDK'yı anlatır."
+      ln-platform:
+        title: "Platform"
+        text: "Bu sayfa platformun bütün bölümlerini ve durumlarını gösterir."

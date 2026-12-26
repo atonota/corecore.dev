@@ -1,0 +1,585 @@
+id: specifications
+type: page
+owner: site-team
+# Answer-engine fact page (owner's brief of 26 December 2026). All counts were made on Saturday 26 December 2026
+# in the public product repository, main at ac7a052 (merge of PR #830). They differ from the fact sheet
+# urun-gercekleri.md, which counted main at d5ca077 on 25 December 2026 (27 contracts, 241 operations).
+# How counted:
+# - OpenAPI: contracts/*.openapi.{yaml,json} parsed with a YAML/JSON parser: 34 files, all "openapi: 3.1.0",
+#   300 get/post/put/patch/delete operations under paths, 289 paths. tax_result.openapi.json has no paths.
+# - contracts/api-ownership.json endpoints: 265. contracts/api-stability.json endpoints: {} (0 stable).
+# - Python test files: tracked test_*.py, 930. Test functions: lines matching "def test_", 10,736.
+#   Plan-task test files: test_cc_*.py in the core app's tests folder, 172.
+#   TypeScript test files: tracked *.spec.* and *.test.* (ts, tsx, js, mjs), 47.
+# - CI: .github/workflows/ci.yml header, fourteen backend gates on every pull request and push to main.
+# - Decision records: files in docs/decisions, 33 (two files carry the number 0033, no 0027).
+# - Python: apps/*/pyproject.toml requires-python >=3.14 (core app >=3.14,<3.15); identity_sync, account_api and
+#   oidc_verify >=3.11; the identity product package >=3.9. identity_sync and account_api: dependencies = [].
+# - Standards: identity/helpers.py (PKCE S256), sign_in.py (state, nonce); libs/oidc_verify (RS256 only);
+#   ai/oauth.py and decision 0017 (OAuth for external agent clients, off by default); identity realm file
+#   (WebAuthn, passkeys, TOTP 6 digits); decision 0001 (HMAC-SHA256 identity events); press_tr/api/billing.py
+#   (HMAC payment notification); sdk/webhooks.py (Standard Webhooks, HMAC SHA-256); net/domain_ownership.py (DNS TXT);
+#   E.164 phone parser (PR #639).
+# Links whose path holds a listed name (the core app folder, the identity server folder) are replaced by the
+# nearest folder or document whose path passes scripts/white-label.mjs.
+sections:
+  - { id: checked, type: notice }
+  - { id: runtime, type: table }
+  - { id: api, type: table, band: true }
+  - { id: standards, type: table }
+  - id: isolation
+    type: iconlist
+    band: true
+    items:
+      - { id: iso-db, icon: server }
+      - { id: iso-request, icon: shield }
+      - { id: iso-domain, icon: globe }
+      - { id: iso-member, icon: users }
+      - { id: iso-limits, icon: chart }
+      - { id: iso-ai, icon: spark }
+  - { id: languages, type: table }
+  - { id: licences, type: table, band: true }
+  - { id: tests, type: table }
+  - id: faq
+    type: faq
+    band: true
+    items:
+      - { id: sfaq-ops }
+      - { id: sfaq-saml }
+      - { id: sfaq-sdk }
+      - { id: sfaq-python }
+  - { id: sources, type: prose }
+  - id: links
+    type: cards
+    band: true
+    items:
+      - { id: ln-about, target: "/~page/about_product" }
+      - { id: ln-architecture, target: "/~page/architecture" }
+      - { id: ln-comparison, target: "/~page/comparison" }
+      - { id: ln-faq, target: "/~page/product_faq" }
+      - { id: ln-releases, target: "/~page/release_notes" }
+      - { id: ln-platform, target: "/~page/platform" }
+      - { id: ln-api, target: "/~features/api-sdk" }
+      - { id: ln-identity, target: "/~features/identity-access" }
+      - { id: ln-security, target: "/~features/security" }
+      - { id: ln-localisation, target: "/~features/localisation" }
+translations:
+  de-DE:
+    status: published
+    title: "Technische Daten"
+    summary: "Technische Daten von {{product}}, gezählt am 26. Dezember 2026: Sprachen, 300 API-Operationen in 34 OpenAPI-Verträgen, Standards, Lizenzen und Tests."
+    texts:
+      checked:
+        title: "Gezählt am 26. Dezember 2026"
+        notice_title: "Geprüft und gezählt am Samstag, 26. Dezember 2026"
+        md: |
+          Alle Angaben auf dieser Seite haben wir am Samstag, 26. Dezember 2026, am Hauptzweig des öffentlichen Produkt-Repositorys geprüft. Alle Zahlen stammen aus dem Commit ac7a052. Wenn sich der Code ändert, ändern sich auch die Zahlen.
+
+          Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+      runtime:
+        title: "Sprachen und Laufzeit"
+        caption: "Programmiersprachen und Laufzeitumgebung von {{product}}"
+        columns: ["Merkmal", "Wert"]
+        rows:
+          - ["Sprache des Back-Ends", "Python"]
+          - ["Python-Version der Apps", "Python 3.14"]
+          - ["Python-Version der Dienste und Bibliotheken", "3.11 oder neuer. Ein Paket des Identitätsprodukts läuft ab 3.9."]
+          - ["Abhängigkeiten der Identitätsdienste", "Keine fremden Pakete. Die Token-Prüfung nutzt die eigene Bibliothek des Projekts."]
+          - ["Anwendungsrahmen", "Ein Full-Stack-Webframework für Python in Version 16, auf den Firmen-Sites mit einer ERP-App"]
+          - ["Identitätsserver", "Ein eigener Open-Source-Server in Java. Das Anmeldedesign ist in TypeScript geschrieben."]
+          - ["Panel", "Eine eigene TypeScript-Anwendung im Repository {{panel_repo_name}}"]
+          - ["Bereitstellung", "Container-Images, eine Container-Gruppe je Umgebung und ein Edge-Proxy davor"]
+      api:
+        title: "API"
+        text: "Gezählt am 26. Dezember 2026 im Commit ac7a052. Ein Endpunkt ist eine einzelne Adresse der API."
+        caption: "Zahlen und Regeln der API von {{product}}"
+        columns: ["Merkmal", "Wert"]
+        rows:
+          - ["Format der Verträge", "OpenAPI 3.1.0 in jeder Vertragsdatei"]
+          - ["OpenAPI-Vertragsdateien", "34. Eine davon beschreibt nur ein gemeinsames Schema für Preis und Steuer, ohne Pfade."]
+          - ["API-Operationen in diesen Verträgen", "300"]
+          - ["API-Pfade", "289"]
+          - ["Server-Endpunkte im Eigentümerregister", "265"]
+          - ["Stabile Endpunkte", "0. Heute ist jeder Endpunkt experimentell."]
+          - ["Inkompatible Änderungen", "Ein stabiler Endpunkt braucht dafür eine neue Hauptversion. Vor dem Entfernen steht eine Abkündigung in den Headern Deprecation und X-API-Deprecation."]
+          - ["Wiederholte Schreibaufrufe", "Schreibende Operationen nehmen einen Idempotenzschlüssel an, eine UUID der Version 4. Ein wiederholter Aufruf wirkt nur einmal."]
+          - ["Endpunkt für KI-Agenten", "MCP (Model Context Protocol), das Protokoll, mit dem KI-Agenten Werkzeuge aufrufen"]
+      standards:
+        title: "Offene Standards im Code"
+        caption: "Offene Standards und wo {{product}} sie nutzt"
+        columns: ["Standard", "Wo er genutzt wird"]
+        rows:
+          - ["OIDC mit PKCE (S256)", "Anmeldung an Firmen-Sites und am Hosting-Panel über {{idp}}. Die Anfrage trägt state und nonce."]
+          - ["JWT-Signatur RS256", "Die eigene Token-Bibliothek akzeptiert nur RS256, genau einen Aussteller und genau eine Zielgruppe."]
+          - ["OAuth 2.0", "Anmeldung externer KI-Agenten. Sie ist standardmäßig ausgeschaltet."]
+          - ["WebAuthn und Passkeys", "Plattform-Administratoren melden sich jedes Mal mit einem Passkey oder einem Hardware-Schlüssel an."]
+          - ["TOTP mit 6 Ziffern", "Zweiter Faktor für Personen, die ihn einrichten"]
+          - ["HMAC-SHA256", "Signierte Identitätsereignisse, eingehende Zahlungsmeldungen und ausgehende Webhooks im Format Standard Webhooks"]
+          - ["DNS-TXT-Eintrag", "Nachweis, dass eine Firma ihre eigene Domain besitzt"]
+          - ["E.164", "Format für türkische Telefonnummern"]
+      isolation:
+        title: "Trennung der Daten"
+        text: "{{product}} trennt Firmen nach Site und Datenbank. Ein Mandant ist eine Firma, die {{product}} nutzt."
+      iso-db:
+        title: "Eine Datenbank je Firma"
+        text: "Jede Firma läuft auf ihrer eigenen Site mit eigener Datenbank. Bei der lokalen Einrichtung wird ein Datenbankname abgelehnt, den schon eine andere Site nutzt."
+      iso-request:
+        title: "Jede Anfrage wird geprüft"
+        text: "Der Server lehnt Anfragen an eine fremde Site ab. Er prüft dafür den Hostnamen, einen Site-Header, einen Abfrageparameter und die Sitzung."
+      iso-domain:
+        title: "Eine Domain öffnet nur ihre Site"
+        text: "Ein unbekannter Host bekommt eine leere 404-Antwort. Es gibt keinen Rückfall auf eine Standard-Site."
+      iso-member:
+        title: "Nur für Mitglieder"
+        text: "Eine Sitzung öffnet sich nur, wenn die Person Mitglied dieser Firma ist."
+      iso-limits:
+        title: "Grenzen je Firma"
+        text: "Anfragegrenzen, Grenzen für Massenaktionen und die Messung der Antwortzeit gelten je Firma."
+      iso-ai:
+        title: "KI-Schlüssel und Cache je Firma"
+        text: "Jede Firma hat ihre eigenen Modellschlüssel. Der Antwort-Cache der KI ist nach Site, Person, Firma und Rechtestand getrennt."
+      languages:
+        title: "Sprachen und Märkte"
+        caption: "Sprachen der Oberfläche und offene Märkte"
+        columns: ["Merkmal", "Wert"]
+        rows:
+          - ["Sprachen der Produktoberfläche", "Englisch und Türkisch"]
+          - ["Standardsprache", "Britisches Englisch (en-GB)"]
+          - ["Sprache einer Benachrichtigung", "Zuerst die Sprache der Person, dann die Sprache der Firma, dann en-GB"]
+          - ["Offene Märkte für Käufe", "Türkei"]
+          - ["Sprachen dieser Website", "Deutsch, Englisch und Türkisch"]
+      licences:
+        title: "Lizenzen"
+        caption: "Lizenzen der Teile von {{product}}"
+        columns: ["Teil", "Lizenz"]
+        rows:
+          - ["Kern des Back-Ends, Türkei-Lokalisierung, Finanzerweiterung, Identitätsdienste und Token-Bibliothek", "MIT"]
+          - ["Erweiterung des Hosting-Panels", "AGPL-3.0-only"]
+          - ["Dokumentation in der Kern-App", "CC BY 4.0"]
+          - ["Zwei Erweiterungen des Identitätsservers", "Apache-2.0"]
+          - ["Panel und {{idp}}", "MIT"]
+      tests:
+        title: "Tests und Prüfungen"
+        text: "Gezählt am 26. Dezember 2026 im Commit ac7a052. Die meisten Tests laufen mit Platzhaltern oder auf lokalen Sites. Kein Test läuft gegen einen Live-Server, weil keine Umgebung installiert ist."
+        caption: "Zahl der Tests und Prüfstufen von {{product}}"
+        columns: ["Merkmal", "Wert"]
+        rows:
+          - ["Python-Testdateien", "930"]
+          - ["Python-Testfunktionen", "etwa 10.700"]
+          - ["Testdateien für einzelne Planaufgaben", "172"]
+          - ["TypeScript-Testdateien für Browser und Anmeldedesign", "47"]
+          - ["Automatische Prüfstufen je Pull-Request", "14"]
+          - ["Festgehaltene Architekturentscheidungen", "33"]
+      faq:
+        title: "Häufige Fragen zu den technischen Daten"
+      sfaq-ops:
+        title: "Wie viele API-Operationen hat {{product}}?"
+        text: "Am 26. Dezember 2026 beschreiben die 34 OpenAPI-3.1-Verträge im Hauptzweig 300 Operationen auf 289 Pfaden. Jeder Endpunkt ist noch experimentell."
+      sfaq-saml:
+        title: "Unterstützt {{product}} SAML?"
+        text: "Nein. Die Anmeldung nutzt OIDC über {{idp}}. Eine Organisation kann ihren eigenen Identitätsanbieter verbinden und ihn für ihre Mitglieder verpflichtend machen."
+      sfaq-sdk:
+        title: "Gibt es ein Client-SDK?"
+        text: "Nein. Das SDK von {{product}} läuft serverseitig in Python. Das Panel ist eine eigene TypeScript-Anwendung und nutzt die API."
+      sfaq-python:
+        title: "Welche Python-Version braucht {{product}}?"
+        text: "Die Apps brauchen Python 3.14. Die Identitätsdienste und die Token-Bibliothek laufen ab Python 3.11."
+      sources:
+        title: "Quellen"
+        md: |
+          Alle Quellen liegen im öffentlichen Repository. Die meisten Dokumente sind auf Türkisch geschrieben.
+
+          - [Ordner mit den API-Verträgen]({{backend_repo}}/tree/main/contracts): 34 OpenAPI-Dateien
+          - [Eigentümerregister]({{backend_repo}}/blob/main/contracts/api-ownership.json) und [Stabilitätsliste]({{backend_repo}}/blob/main/contracts/api-stability.json)
+          - [API-Änderungsprotokoll]({{backend_repo}}/blob/main/docs/api-changelog.md): Stabilitätsstufen und Abkündigung
+          - [Regeln für Idempotenzschlüssel]({{backend_repo}}/blob/main/contracts/idempotency.md)
+          - [Sprachvertrag]({{backend_repo}}/blob/main/contracts/locales.json)
+          - [Token-Bibliothek]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py): nur RS256
+          - [Entscheidung 0017]({{backend_repo}}/blob/main/docs/decisions/0017-external-mcp-oauth.md): OAuth für externe Agenten, standardmäßig aus
+          - [Entscheidung 0001]({{backend_repo}}/blob/main/docs/decisions/0001-identity-sync.md): mit HMAC-SHA256 signierte Identitätsereignisse
+          - [Zahlungsmeldung]({{backend_repo}}/blob/main/apps/press_tr/press_tr/api/billing.py): HMAC-Prüfung
+          - [Ordner der Identitätsdienste]({{backend_repo}}/tree/main/identity): Einstellungen für WebAuthn und TOTP
+          - [Sicherheitsanforderungen]({{backend_repo}}/blob/main/docs/security-requirements.md) und [lokale Einrichtung]({{backend_repo}}/blob/main/dev/bootstrap.py): eine Datenbank je Site
+          - [CI-Workflow]({{backend_repo}}/blob/main/.github/workflows/ci.yml): 14 Prüfstufen
+          - [Python-Version einer App]({{backend_repo}}/blob/main/apps/tr_localization/pyproject.toml) und [eines Dienstes]({{backend_repo}}/blob/main/identity/identity_sync/pyproject.toml)
+          - [MIT-Lizenz]({{backend_repo}}/blob/main/LICENSE) und [Lizenz der Panel-Erweiterung]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Entscheidungen]({{backend_repo}}/tree/main/docs/decisions): 33 Dateien
+      links:
+        title: "Weitere Faktenseiten"
+      ln-about:
+        title: "Was ist {{product}}?"
+        text: "Die Definition, die Zielgruppe und der heutige Stand."
+      ln-architecture:
+        title: "Architektur"
+        text: "Die Bausteine und wie sie zusammenhängen."
+      ln-comparison:
+        title: "Vergleich"
+        text: "{{product}} im Vergleich, Punkt für Punkt."
+      ln-faq:
+        title: "Häufige Fragen"
+        text: "Kurze Antworten auf häufige Fragen zu {{product}}."
+      ln-releases:
+        title: "Versionshinweise"
+        text: "Was sich im Code geändert hat, nach Datum."
+      ln-platform:
+        title: "Plattform"
+        text: "Alle Bereiche der Plattform im Überblick."
+      ln-api:
+        title: "SDK und API"
+        text: "Das Python-SDK und die OpenAPI-Verträge."
+      ln-identity:
+        title: "Identität und Zugriff"
+        text: "Anmeldung mit {{idp}}, Rollen und Zugriffsregeln."
+      ln-security:
+        title: "Sicherheit und Datenschutz"
+        text: "Sicherheitsregeln, Upload-Prüfung und Datenauskunft."
+      ln-localisation:
+        title: "Lokalisierung für die Türkei"
+        text: "Türkische Formate, Telefonnummern und Steuervorlagen."
+  en-GB:
+    status: published
+    title: "Technical specifications"
+    summary: "Technical specifications of {{product}}, counted on 26 December 2026: languages, 300 API operations in 34 OpenAPI contracts, standards, licences, tests."
+    texts:
+      checked:
+        title: "Counted on 26 December 2026"
+        notice_title: "Checked and counted on Saturday 26 December 2026"
+        md: |
+          We checked every fact on this page against the main branch of the public product repository on Saturday 26 December 2026. All figures come from commit ac7a052. When the code changes, the figures change too.
+
+          The code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation.
+      runtime:
+        title: "Languages and runtime"
+        caption: "Programming languages and runtime of {{product}}"
+        columns: ["Item", "Value"]
+        rows:
+          - ["Back-end language", "Python"]
+          - ["Python version of the apps", "Python 3.14"]
+          - ["Python version of the services and libraries", "3.11 or later. One package of the identity product runs from 3.9."]
+          - ["Dependencies of the identity services", "No outside packages. The token check uses the project's own library."]
+          - ["Application framework", "A full-stack Python web framework, version 16, with an ERP app on the company sites"]
+          - ["Identity server", "A separate open-source server written in Java. The login theme is written in TypeScript."]
+          - ["Panel", "A separate TypeScript application in the {{panel_repo_name}} repository"]
+          - ["Deployment", "Container images, one container group per environment and an edge proxy in front"]
+      api:
+        title: "API"
+        text: "Counted on 26 December 2026 in commit ac7a052. An endpoint is a single address of the API."
+        caption: "Figures and rules of the {{product}} API"
+        columns: ["Item", "Value"]
+        rows:
+          - ["Contract format", "OpenAPI 3.1.0 in every contract file"]
+          - ["OpenAPI contract files", "34. One of them describes only a shared price and tax schema, with no paths."]
+          - ["API operations in these contracts", "300"]
+          - ["API paths", "289"]
+          - ["Server endpoints in the ownership registry", "265"]
+          - ["Stable endpoints", "0. Every endpoint is experimental today."]
+          - ["Breaking changes", "A stable endpoint needs a new major version for them. Removal starts with a deprecation notice in the Deprecation and X-API-Deprecation headers."]
+          - ["Repeated writes", "Write operations take an idempotency key, a version 4 UUID. A repeated call takes effect only once."]
+          - ["Endpoint for AI agents", "MCP (Model Context Protocol), the protocol AI agents use to call tools"]
+      standards:
+        title: "Open standards in the code"
+        caption: "Open standards and where {{product}} uses them"
+        columns: ["Standard", "Where it is used"]
+        rows:
+          - ["OIDC with PKCE (S256)", "Sign-in to company sites and to the hosting control panel through {{idp}}. The request carries state and nonce."]
+          - ["JWT signature RS256", "The project's own token library accepts only RS256, exactly one issuer and exactly one audience."]
+          - ["OAuth 2.0", "Sign-in for external AI agent clients. It is switched off by default."]
+          - ["WebAuthn and passkeys", "Platform admins sign in with a passkey or a hardware key every time."]
+          - ["TOTP with 6 digits", "Second factor for people who set it up"]
+          - ["HMAC-SHA256", "Signed identity events, incoming payment notifications and outgoing webhooks in the Standard Webhooks format"]
+          - ["DNS TXT record", "Proof that a company owns its own domain"]
+          - ["E.164", "Format for Turkish phone numbers"]
+      isolation:
+        title: "Data isolation"
+        text: "{{product}} separates companies by site and database. A tenant is a company that uses {{product}}."
+      iso-db:
+        title: "A database per company"
+        text: "Each company runs on its own site with its own database. In local setup, a database name that another site already uses is refused."
+      iso-request:
+        title: "Every request is checked"
+        text: "The server refuses requests to another company's site. It checks the host name, a site header, a query parameter and the session."
+      iso-domain:
+        title: "A domain opens only its own site"
+        text: "An unknown host gets a bare 404 answer. There is no fallback to a default site."
+      iso-member:
+        title: "Members only"
+        text: "A session opens only if the person is a member of that company."
+      iso-limits:
+        title: "Limits per company"
+        text: "Rate limits, limits for bulk actions and response time tracking work per company."
+      iso-ai:
+        title: "AI keys and cache per company"
+        text: "Each company has its own model keys. The AI answer cache is separated by site, person, company and access version."
+      languages:
+        title: "Languages and markets"
+        caption: "Interface languages and open markets"
+        columns: ["Item", "Value"]
+        rows:
+          - ["Languages of the product interface", "English and Turkish"]
+          - ["Default language", "British English (en-GB)"]
+          - ["Language of a notification", "First the person's language, then the company's language, then en-GB"]
+          - ["Open markets for purchases", "Türkiye"]
+          - ["Languages of this website", "German, English and Turkish"]
+      licences:
+        title: "Licences"
+        caption: "Licences of the parts of {{product}}"
+        columns: ["Part", "Licence"]
+        rows:
+          - ["Back-end core, Turkish localisation, finance extension, identity services and token library", "MIT"]
+          - ["Hosting control panel extension", "AGPL-3.0-only"]
+          - ["Documentation in the core app", "CC BY 4.0"]
+          - ["Two identity server extensions", "Apache-2.0"]
+          - ["Panel and {{idp}}", "MIT"]
+      tests:
+        title: "Tests and checks"
+        text: "Counted on 26 December 2026 in commit ac7a052. Most tests run with stand-ins or on local sites. No test runs against a live server, because no environment is installed."
+        caption: "Number of tests and check gates of {{product}}"
+        columns: ["Item", "Value"]
+        rows:
+          - ["Python test files", "930"]
+          - ["Python test functions", "About 10,700"]
+          - ["Test files for single plan tasks", "172"]
+          - ["TypeScript test files for the browser and the login theme", "47"]
+          - ["Automated check gates per pull request", "14"]
+          - ["Recorded architecture decisions", "33"]
+      faq:
+        title: "Frequently asked questions about the specifications"
+      sfaq-ops:
+        title: "How many API operations does {{product}} have?"
+        text: "On 26 December 2026 the 34 OpenAPI 3.1 contracts in the main branch describe 300 operations on 289 paths. Every endpoint is still experimental."
+      sfaq-saml:
+        title: "Does {{product}} support SAML?"
+        text: "No. Sign-in uses OIDC through {{idp}}. An organisation can connect its own identity provider and make it mandatory for its members."
+      sfaq-sdk:
+        title: "Is there a client SDK?"
+        text: "No. The {{product}} SDK runs on the server, in Python. The panel is a separate TypeScript application that uses the API."
+      sfaq-python:
+        title: "Which Python version does {{product}} need?"
+        text: "The apps need Python 3.14. The identity services and the token library run on Python 3.11 or later."
+      sources:
+        title: "Sources"
+        md: |
+          All sources are in the public repository. Most documents are written in Turkish.
+
+          - [Folder with the API contracts]({{backend_repo}}/tree/main/contracts): 34 OpenAPI files
+          - [Ownership registry]({{backend_repo}}/blob/main/contracts/api-ownership.json) and [stability list]({{backend_repo}}/blob/main/contracts/api-stability.json)
+          - [API changelog]({{backend_repo}}/blob/main/docs/api-changelog.md): stability levels and deprecation
+          - [Rules for idempotency keys]({{backend_repo}}/blob/main/contracts/idempotency.md)
+          - [Language contract]({{backend_repo}}/blob/main/contracts/locales.json)
+          - [Token library]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py): RS256 only
+          - [Decision 0017]({{backend_repo}}/blob/main/docs/decisions/0017-external-mcp-oauth.md): OAuth for external agents, off by default
+          - [Decision 0001]({{backend_repo}}/blob/main/docs/decisions/0001-identity-sync.md): identity events signed with HMAC-SHA256
+          - [Payment notification]({{backend_repo}}/blob/main/apps/press_tr/press_tr/api/billing.py): HMAC check
+          - [Folder of the identity services]({{backend_repo}}/tree/main/identity): WebAuthn and TOTP settings
+          - [Security requirements]({{backend_repo}}/blob/main/docs/security-requirements.md) and [local setup]({{backend_repo}}/blob/main/dev/bootstrap.py): one database per site
+          - [CI workflow]({{backend_repo}}/blob/main/.github/workflows/ci.yml): 14 check gates
+          - [Python version of an app]({{backend_repo}}/blob/main/apps/tr_localization/pyproject.toml) and [of a service]({{backend_repo}}/blob/main/identity/identity_sync/pyproject.toml)
+          - [MIT licence]({{backend_repo}}/blob/main/LICENSE) and [licence of the control panel extension]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Decision records]({{backend_repo}}/tree/main/docs/decisions): 33 files
+      links:
+        title: "More fact pages"
+      ln-about:
+        title: "What is {{product}}?"
+        text: "The definition, who it is for and where it stands today."
+      ln-architecture:
+        title: "Architecture"
+        text: "The building blocks and how they connect."
+      ln-comparison:
+        title: "Comparison"
+        text: "{{product}} compared, point by point."
+      ln-faq:
+        title: "Frequently asked questions"
+        text: "Short answers to common questions about {{product}}."
+      ln-releases:
+        title: "Release notes"
+        text: "What changed in the code, by date."
+      ln-platform:
+        title: "Platform"
+        text: "All areas of the platform at a glance."
+      ln-api:
+        title: "SDK and API"
+        text: "The Python SDK and the OpenAPI contracts."
+      ln-identity:
+        title: "Identity and access"
+        text: "Sign-in with {{idp}}, roles and access rules."
+      ln-security:
+        title: "Security and privacy"
+        text: "Security rules, upload checks and personal data requests."
+      ln-localisation:
+        title: "Turkish localisation"
+        text: "Turkish formats, phone numbers and tax templates."
+  tr-TR:
+    status: published
+    title: "Teknik özellikler"
+    summary: "{{product}} teknik özellikleri 26 Aralık 2026 günü sayıldı. 34 OpenAPI sözleşmesinde 300 API işlemi vardır. Sayfa dilleri, lisansları ve testleri de verir."
+    texts:
+      checked:
+        title: "26 Aralık 2026 günü sayıldı"
+        notice_title: "26 Aralık 2026 Cumartesi günü denetlendi ve sayıldı"
+        md: |
+          Bu sayfadaki her bilgiyi 26 Aralık 2026 Cumartesi günü denetledik. Denetimi herkese açık ürün deposunun ana dalında yaptık. Depo, kodun ve belgelerin saklandığı yerdir. Bütün sayılar ac7a052 kodlu sürümden gelir. Kod değişirse sayılar da değişir.
+
+          Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+      runtime:
+        title: "Diller ve çalışma ortamı"
+        caption: "{{product}} programlama dilleri ve çalışma ortamı"
+        columns: ["Özellik", "Değer"]
+        rows:
+          - ["Arka ucun dili", "Python"]
+          - ["Uygulamaların Python sürümü", "Python 3.14"]
+          - ["Hizmetlerin ve kitaplıkların Python sürümü", "3.11 ya da daha yeni bir sürüm. Kimlik ürününün bir paketi 3.9 sürümünde de çalışır."]
+          - ["Kimlik hizmetlerinin bağımlılıkları", "Dışarıdan paket kullanılmaz. Belirteç denetimi projenin kendi kitaplığıyla yapılır."]
+          - ["Uygulama çatısı", "Python için tam bir web çatısının 16. sürümü. Şirket sitelerinde bir ERP uygulaması da çalışır."]
+          - ["Kimlik sunucusu", "Java ile yazılmış ayrı bir açık kaynak sunucu. Giriş ekranının teması TypeScript ile yazıldı."]
+          - ["Panel", "{{panel_repo_name}} deposundaki ayrı bir TypeScript uygulaması"]
+          - ["Kurulum", "Kapsayıcı kalıpları kullanılır. Her ortamda bir kapsayıcı grubu vardır. Grubun önünde bir kenar sunucusu durur."]
+      api:
+        title: "API"
+        text: "API, programların birbiriyle konuştuğu kapıdır. Uç, API'deki tek bir adrestir. Sayım 26 Aralık 2026 günü ac7a052 sürümünde yapıldı."
+        caption: "{{product}} API'sinin sayıları ve kuralları"
+        columns: ["Özellik", "Değer"]
+        rows:
+          - ["Sözleşmelerin biçimi", "Her sözleşme dosyası OpenAPI 3.1.0 biçimindedir. OpenAPI, API'yi tarif eden açık bir belge biçimidir."]
+          - ["OpenAPI sözleşme dosyaları", "34. Bunlardan biri yalnız ortak fiyat ve vergi şemasını tarif eder. Bu dosyada yol yoktur."]
+          - ["Bu sözleşmelerdeki API işlemleri", "300"]
+          - ["API yolları", "289"]
+          - ["Sahiplik kaydındaki sunucu uçları", "265"]
+          - ["Kararlı uçlar", "0. Bugün her uç deneme aşamasındadır."]
+          - ["Uyumsuz değişiklikler", "Kararlı bir uç için yeni bir büyük sürüm gerekir. Sistem bir ucu silmeden önce uyarı verir. Uyarı Deprecation ve X-API-Deprecation başlıklarında yazar."]
+          - ["Tekrarlanan yazma istekleri", "Yazma işlemleri bir tekrar anahtarı alır. Anahtar 4. sürüm bir UUID değeridir. Aynı istek iki kez gelirse bir kez işlenir."]
+          - ["Yapay zekâ ajanları için uç", "MCP (Model Context Protocol). Yapay zekâ ajanları araçları bu protokolle çağırır."]
+      standards:
+        title: "Koddaki açık standartlar"
+        caption: "Açık standartlar ve {{product}} içinde kullanıldıkları yerler"
+        columns: ["Standart", "Kullanıldığı yer"]
+        rows:
+          - ["PKCE (S256) ile OIDC", "Kişiler şirket sitelerine ve barındırma paneline {{idp}} ile girer. OIDC, güvenli giriş için açık bir standarttır. İstek state ve nonce değerlerini taşır."]
+          - ["RS256 ile JWT imzası", "Projenin belirteç kitaplığı yalnız RS256 imzasını kabul eder. Kitaplık tek bir yayıncıyı ve tek bir hedefi kabul eder."]
+          - ["OAuth 2.0", "Dış yapay zekâ ajanları bu yöntemle giriş yapar. Bu özellik başlangıçta kapalıdır."]
+          - ["WebAuthn ve geçiş anahtarları", "Platform yöneticileri her girişte geçiş anahtarı ya da donanım anahtarı kullanır."]
+          - ["6 haneli TOTP", "Kullanıcı isterse bunu ikinci adım olarak kurar."]
+          - ["HMAC-SHA256", "Kimlik olayları, gelen ödeme bildirimleri ve giden web kancaları bu yöntemle imzalanır. Giden web kancaları Standard Webhooks biçimini kullanır."]
+          - ["DNS TXT kaydı", "Şirket kendi alan adının sahibi olduğunu bu kayıtla gösterir."]
+          - ["E.164", "Türk telefon numaraları bu biçimde saklanır."]
+      isolation:
+        title: "Verilerin ayrılması"
+        text: "Kiracı, {{product}} kullanan bir şirkettir. {{product}} şirketleri site ve veritabanıyla birbirinden ayırır."
+      iso-db:
+        title: "Her şirkete ayrı veritabanı"
+        text: "Her şirket kendi sitesinde ve kendi veritabanıyla çalışır. Yerel kurulumda başka sitenin kullandığı veritabanı adı reddedilir."
+      iso-request:
+        title: "Her istek denetlenir"
+        text: "Sunucu başka şirketin sitesine yönelen isteği reddeder. Sunucu sunucu adına, site başlığına, sorgu değerine ve oturuma bakar."
+      iso-domain:
+        title: "Alan adı yalnız kendi sitesini açar"
+        text: "Bilinmeyen bir adres boş bir 404 yanıtı alır. Sistem varsayılan bir siteye geçmez."
+      iso-member:
+        title: "Yalnız üyeler girer"
+        text: "Kişi o şirketin üyesi değilse oturum açılmaz."
+      iso-limits:
+        title: "Her şirkete ayrı sınırlar"
+        text: "İstek sınırı, toplu işlem sınırı ve yanıt süresi ölçümü her şirket için ayrı çalışır."
+      iso-ai:
+        title: "Her şirkete ayrı yapay zekâ anahtarı"
+        text: "Her şirketin kendi model anahtarları vardır. Yapay zekânın yanıt önbelleği site, kişi, şirket ve yetki sürümüne göre ayrılır."
+      languages:
+        title: "Diller ve pazarlar"
+        caption: "Arayüz dilleri ve açık pazarlar"
+        columns: ["Özellik", "Değer"]
+        rows:
+          - ["Ürün arayüzünün dilleri", "İngilizce ve Türkçe"]
+          - ["Varsayılan dil", "İngiliz İngilizcesi (en-GB)"]
+          - ["Bildirimin dili", "Önce alıcının dili seçilir. Sonra şirketin dili seçilir. En son en-GB seçilir."]
+          - ["Satın almaya açık pazarlar", "Türkiye"]
+          - ["Bu web sitesinin dilleri", "Almanca, İngilizce ve Türkçe"]
+      licences:
+        title: "Lisanslar"
+        text: "Lisans, kodun kullanım koşullarını yazar."
+        caption: "{{product}} parçalarının lisansları"
+        columns: ["Parça", "Lisans"]
+        rows:
+          - ["Arka uç çekirdeği, Türkiye yerelleştirmesi, finans eklentisi, kimlik hizmetleri ve belirteç kitaplığı", "MIT"]
+          - ["Barındırma panelinin eklentisi", "AGPL-3.0-only"]
+          - ["Çekirdek uygulamanın belgeleri", "CC BY 4.0"]
+          - ["Kimlik sunucusunun iki eklentisi", "Apache-2.0"]
+          - ["Panel ve {{idp}}", "MIT"]
+      tests:
+        title: "Testler ve denetimler"
+        text: "Sayım 26 Aralık 2026 günü ac7a052 sürümünde yapıldı. Testlerin çoğu taklit nesnelerle ya da yerel sitelerde çalışır. Hiçbir ortam kurulmadı. Bu yüzden hiçbir test canlı sunucuda çalışmadı."
+        caption: "{{product}} testlerinin ve denetimlerinin sayısı"
+        columns: ["Özellik", "Değer"]
+        rows:
+          - ["Python test dosyaları", "930"]
+          - ["Python test işlevleri", "Yaklaşık 10.700"]
+          - ["Tek bir plan görevine ait test dosyaları", "172"]
+          - ["Tarayıcı ve giriş teması için TypeScript test dosyaları", "47"]
+          - ["Her değişiklik isteğindeki otomatik denetimler", "14"]
+          - ["Yazılı mimari kararlar", "33"]
+      faq:
+        title: "Teknik özellikler hakkında sık sorulan sorular"
+      sfaq-ops:
+        title: "{{product}} kaç API işlemi sunar?"
+        text: "26 Aralık 2026 günü ana dalda 34 OpenAPI 3.1 sözleşmesi vardı. Bu sözleşmeler 289 yolda 300 işlemi tarif eder. Her uç hâlâ deneme aşamasındadır."
+      sfaq-saml:
+        title: "{{product}} SAML destekler mi?"
+        text: "Hayır. Giriş {{idp}} üzerinden OIDC ile yapılır. Bir kurum kendi kimlik sağlayıcısını bağlayabilir. Kurum üyelerinin bu sağlayıcıyla girmesini zorunlu yapabilir."
+      sfaq-sdk:
+        title: "İstemci SDK var mı?"
+        text: "Hayır. {{product}} SDK'sı sunucuda ve Python dilinde çalışır. Panel ayrı bir TypeScript uygulamasıdır. Panel API'yi kullanır."
+      sfaq-python:
+        title: "{{product}} hangi Python sürümünü ister?"
+        text: "Uygulamalar Python 3.14 ister. Kimlik hizmetleri ve belirteç kitaplığı Python 3.11 ve sonraki sürümlerde çalışır."
+      sources:
+        title: "Kaynaklar"
+        md: |
+          Bütün kaynaklar herkese açık ürün deposundadır. Belgelerin çoğu Türkçe yazıldı.
+
+          - [API sözleşmeleri klasöründe]({{backend_repo}}/tree/main/contracts) 34 OpenAPI dosyası vardır.
+          - [Sahiplik kaydı]({{backend_repo}}/blob/main/contracts/api-ownership.json) sunucu uçlarını listeler.
+          - [Kararlılık listesi]({{backend_repo}}/blob/main/contracts/api-stability.json) kararlı uçları listeler. Liste bugün boştur.
+          - [API değişiklik kaydı]({{backend_repo}}/blob/main/docs/api-changelog.md) kararlılık düzeylerini anlatır.
+          - [Tekrar anahtarı kuralları]({{backend_repo}}/blob/main/contracts/idempotency.md) UUID anahtarını anlatır.
+          - [Dil sözleşmesi]({{backend_repo}}/blob/main/contracts/locales.json) açık dilleri listeler.
+          - [Belirteç kitaplığı]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py) yalnız RS256 kabul eder.
+          - [0017 kararı]({{backend_repo}}/blob/main/docs/decisions/0017-external-mcp-oauth.md) dış ajanlar için OAuth yöntemini anlatır.
+          - [0001 kararı]({{backend_repo}}/blob/main/docs/decisions/0001-identity-sync.md) HMAC-SHA256 ile imzalanan kimlik olaylarını anlatır.
+          - [Ödeme bildirimi kodu]({{backend_repo}}/blob/main/apps/press_tr/press_tr/api/billing.py) HMAC imzasını denetler.
+          - [Kimlik hizmetleri klasörü]({{backend_repo}}/tree/main/identity) WebAuthn ve TOTP ayarlarını içerir.
+          - [Güvenlik gereksinimleri]({{backend_repo}}/blob/main/docs/security-requirements.md) her kiracıya ayrı veritabanı ister.
+          - [Yerel kurulum betiği]({{backend_repo}}/blob/main/dev/bootstrap.py) aynı veritabanı adını reddeder.
+          - [Otomatik denetim dosyası]({{backend_repo}}/blob/main/.github/workflows/ci.yml) 14 denetimi listeler.
+          - [Bir uygulamanın Python sürümü]({{backend_repo}}/blob/main/apps/tr_localization/pyproject.toml) ve [bir hizmetin Python sürümü]({{backend_repo}}/blob/main/identity/identity_sync/pyproject.toml) bu dosyalarda yazar.
+          - [MIT lisansı]({{backend_repo}}/blob/main/LICENSE) ve [panel eklentisinin lisansı]({{backend_repo}}/blob/main/apps/press_tr/license.txt) lisans metinleridir.
+          - [Kararlar klasöründe]({{backend_repo}}/tree/main/docs/decisions) 33 dosya vardır.
+      links:
+        title: "Diğer bilgi sayfaları"
+      ln-about:
+        title: "{{product}} nedir?"
+        text: "Tanımı, kimin için olduğunu ve bugünkü durumu anlatır."
+      ln-architecture:
+        title: "Mimari"
+        text: "Yapı taşlarını ve parçaların nasıl bağlandığını anlatır."
+      ln-comparison:
+        title: "Karşılaştırma"
+        text: "{{product}} ürününü madde madde karşılaştırır."
+      ln-faq:
+        title: "Sık sorulan sorular"
+        text: "{{product}} hakkındaki sık sorulara kısa cevaplar verir."
+      ln-releases:
+        title: "Sürüm notları"
+        text: "Kodda nelerin değiştiğini tarih sırasıyla gösterir."
+      ln-platform:
+        title: "Platform"
+        text: "Platformun bütün alanlarını kısaca gösterir."
+      ln-api:
+        title: "SDK ve API"
+        text: "Python SDK'yı ve OpenAPI sözleşmelerini anlatır."
+      ln-identity:
+        title: "Kimlik ve erişim"
+        text: "{{idp}} ile girişi, rolleri ve erişim kurallarını anlatır."
+      ln-security:
+        title: "Güvenlik ve gizlilik"
+        text: "Güvenlik kurallarını, dosya denetimini ve kişisel veri isteğini anlatır."
+      ln-localisation:
+        title: "Türkiye yerelleştirmesi"
+        text: "Türkçe biçimleri, telefon numaralarını ve vergi şablonlarını anlatır."

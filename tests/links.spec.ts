@@ -24,6 +24,8 @@ const ALLOWED_HOSTS = new Set([
 ]);
 
 test('internal links and in-page anchors resolve on every page; addresses have no trailing slash', async ({ page, request }) => {
+  // One pass over every page: the limit grows with the page count.
+  test.setTimeout(Math.max(90_000, PAGES.length * 1_000));
   const status = new Map<string, number>();
   const ids = new Map<string, Set<string>>();
   const problems: string[] = [];
@@ -63,6 +65,8 @@ test('internal links and in-page anchors resolve on every page; addresses have n
 });
 
 test('each page has a description and a title', async ({ page }) => {
+  // One pass over every page: the limit grows with the page count.
+  test.setTimeout(Math.max(90_000, PAGES.length * 1_000));
   for (const path of PAGES) {
     await open(page, path);
     const description = await page.locator('meta[name="description"]').getAttribute('content');

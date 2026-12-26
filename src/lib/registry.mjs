@@ -1,7 +1,7 @@
 // Page registry, locales, header and footer structure from the owner's information
 // architecture (BILGI-MIMARISI.yaml and DIL-VE-GILT.md). Pure data and URL helpers:
 // Astro pages and the Node tests both import this file.
-import { SITE_URL, SITE_BASE } from '../site.config.mjs';
+import { SITE_URL, SITE_BASE, site } from '../site.config.mjs';
 
 /** Locales in the owner's order. The first one is the default and source locale. */
 export const LOCALES = [
@@ -47,7 +47,12 @@ export const PAGE_REGISTRY = {
   security_questions: { 'de-DE': ['Sicherheitsfragen', '/trust-center/sicherheitsfragen'], 'en-GB': ['Security questions', '/trust-centre/security-questions'], 'tr-TR': ['Güvenlik soruları', '/guven-merkezi/guvenlik-sorulari'] },
   // Answer-engine fact pages (owner's brief of 26 December 2026): short, dated, sourced statements about
   // the product. Every statement names a file or decision in the public product repository.
-  about_product: { 'de-DE': ['Was ist corecore?', '/plattform/was-ist-corecore'], 'en-GB': ['What is corecore?', '/platform/what-is-corecore'], 'tr-TR': ['corecore nedir?', '/platform/corecore-nedir'] },
+  // The product name comes from the config file (white label): label and address both use it.
+  about_product: {
+    'de-DE': [`Was ist ${site.productName}?`, `/plattform/was-ist-${site.productName.toLowerCase()}`],
+    'en-GB': [`What is ${site.productName}?`, `/platform/what-is-${site.productName.toLowerCase()}`],
+    'tr-TR': [`${site.productName} nedir?`, `/platform/${site.productName.toLowerCase()}-nedir`],
+  },
   specifications: { 'de-DE': ['Technische Daten', '/plattform/technische-daten'], 'en-GB': ['Technical specifications', '/platform/specifications'], 'tr-TR': ['Teknik özellikler', '/platform/teknik-ozellikler'] },
   architecture: { 'de-DE': ['Architektur', '/plattform/architektur'], 'en-GB': ['Architecture', '/platform/architecture'], 'tr-TR': ['Mimari', '/platform/mimari'] },
   comparison: { 'de-DE': ['Vergleich', '/plattform/vergleich'], 'en-GB': ['Comparison', '/platform/comparison'], 'tr-TR': ['Karşılaştırma', '/platform/karsilastirma'] },

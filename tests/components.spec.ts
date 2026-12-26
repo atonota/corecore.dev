@@ -76,8 +76,9 @@ test.describe('select-only combobox (WAI-ARIA APG)', () => {
     await expect(partner).toBeFocused();
   });
 
-  test('the support and speak-up topics are comboboxes too; the open panel shows only a bottom bar', async ({ page }) => {
-    for (const path of ['de/support', 'tr/sirket/etik-bildirim']) {
+  // The speak-up page is a sample record and is not built (owner's decision, 26 December 2026).
+  test('the support topics are a combobox too; the open panel shows only a bottom bar', async ({ page }) => {
+    for (const path of ['de/support']) {
       await open(page, path);
       const combo = page.locator('form [role="combobox"]').first();
       await expect(combo).toBeVisible();

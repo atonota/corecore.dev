@@ -1,0 +1,560 @@
+id: comparison
+type: page
+owner: site-team
+# Answer-engine fact page (owner's brief of 26 December 2026). Product facts: public product repository, main at
+# ac7a052e (merge of PR #830, 26 December 2026). Alternatives: only stable public facts (licence, hosting model,
+# scope) from the vendor's own pages, read on 26 December 2026:
+# - Odoo licences: odoo.com/documentation/19.0/legal/licenses.html (Community LGPLv3, Enterprise under the
+#   Odoo Enterprise Edition License v1.0). Hosting types: odoo.com/documentation/19.0/administration/hosting.html
+#   (Odoo Online, Odoo.sh, on-premise). Odoo.sh: odoo.sh ("The Odoo Cloud Platform"). Apps: odoo.com/page/all-apps.
+# - Auth0 (identity part only): auth0.com/docs/deploy-monitor/deployment-options (multi-tenant public cloud,
+#   private cloud), SAML, OIDC and passkey pages in auth0.com/docs. Auth0 is a product of Okta, Inc. (auth0.com).
+# No prices of other vendors. The underlying framework, its hosted cloud, its ERP app and the identity server
+# are not compared: the white-label rule keeps their names off the site.
+sections:
+  - { id: live, type: notice }
+  - { id: method, type: prose }
+  - id: platform
+    type: compare
+    band: true
+    columns: [col-product, col-odoo]
+    rows:
+      - { id: row-scope, values: [{ text: cell-scope-product }, { text: cell-scope-odoo }] }
+      - { id: row-licence, values: [{ text: cell-licence-product }, { text: cell-licence-odoo }] }
+      - { id: row-self, values: [yes, yes] }
+      - { id: row-managed, values: [{ text: cell-not-installed }, { text: cell-managed-odoo }] }
+  - id: identity
+    type: compare
+    columns: [col-idp, col-auth0]
+    rows:
+      - { id: row-i-hosting, values: [{ text: cell-i-hosting-idp }, { text: cell-i-hosting-auth0 }] }
+      - { id: row-i-licence, values: [{ text: cell-i-licence-idp }, { text: cell-i-licence-auth0 }] }
+      - { id: row-i-oidc, values: [yes, yes] }
+      - { id: row-i-passkey, values: [yes, yes] }
+      - { id: row-i-saml, values: [no, yes] }
+      - { id: row-i-running, values: [{ text: cell-i-running-idp }, { text: cell-i-running-auth0 }] }
+  - id: weaker
+    type: iconlist
+    band: true
+    items:
+      - { id: w-env, icon: server }
+      - { id: w-customers, icon: users }
+      - { id: w-certs, icon: shield }
+      - { id: w-languages, icon: globe }
+      - { id: w-market, icon: euro }
+      - { id: w-api, icon: code }
+  - id: differs
+    type: iconlist
+    items:
+      - { id: d-tenant, icon: layers }
+      - { id: d-ai, icon: spark }
+      - { id: d-open, icon: github }
+  - { id: sources, type: prose, band: true }
+  - id: links
+    type: cards
+    items:
+      - { id: ln-about, target: "/~page/about_product" }
+      - { id: ln-specs, target: "/~page/specifications" }
+      - { id: ln-architecture, target: "/~page/architecture" }
+      - { id: ln-faq, target: "/~page/product_faq" }
+      - { id: ln-releases, target: "/~page/release_notes" }
+      - { id: ln-tenancy, target: "/~features/multi-tenancy" }
+      - { id: ln-identity, target: "/~features/identity-access" }
+      - { id: ln-ai, target: "/~features/ai-approval" }
+      - { id: ln-platform, target: "/~page/platform" }
+translations:
+  de-DE:
+    status: published
+    title: "Vergleich mit Alternativen"
+    summary: "{{product}} neben Odoo und Odoo.sh, {{idp}} neben Auth0: Lizenz, Betrieb und Umfang, mit Quellen und Prüfdatum. Wo {{product}} heute schwächer ist."
+    texts:
+      live:
+        title: "Stand dieser Seite"
+        notice_title: "Geprüft am Samstag, 26. Dezember 2026"
+        md: |
+          Wir haben die Angaben zu {{product}} am 26. Dezember 2026 mit dem Hauptzweig des öffentlichen Produkt-Repositorys abgeglichen. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+      method:
+        title: "So vergleichen wir"
+        md: |
+          Für {{product}} nennen wir nur, was im Code oder in einer schriftlichen Entscheidung steht. Für die anderen Anbieter nennen wir nur allgemein bekannte, öffentliche Angaben: Lizenz, Betriebsform und Umfang. Jede Angabe verweist auf die eigene Seite des Anbieters. Wir haben diese Seiten am 26. Dezember 2026 gelesen.
+
+          Preise anderer Anbieter nennen wir nicht. Sie ändern sich oft, und der Anbieter nennt sie selbst am besten. Wo wir eine Angabe nicht belegen können, steht sie nicht in der Tabelle.
+      platform:
+        title: "{{product}} und Odoo"
+        text: "Odoo ist eine Sammlung fertiger Geschäftsanwendungen. Odoo.sh ist die Cloud-Plattform von Odoo für den Betrieb."
+        caption: "Vergleich von {{product}} und Odoo nach Umfang, Lizenz und Betrieb"
+      col-product:
+        title: "{{product}}"
+      col-odoo:
+        title: "Odoo"
+      row-scope:
+        title: "Umfang"
+      cell-scope-product:
+        title: "Grundlage für eigene SaaS-Anwendungen mit Mandanten"
+      cell-scope-odoo:
+        title: "Fertige Geschäftsanwendungen, zum Beispiel Buchhaltung"
+      row-licence:
+        title: "Lizenz"
+      cell-licence-product:
+        title: "Kern MIT, eine Erweiterung AGPL-3.0"
+      cell-licence-odoo:
+        title: "Community LGPLv3, Enterprise eigene Lizenz"
+      row-self:
+        title: "Betrieb auf eigenen Servern"
+      row-managed:
+        title: "Betrieb durch den Anbieter"
+      cell-not-installed:
+        title: "Geplant, noch nicht installiert"
+      cell-managed-odoo:
+        title: "Odoo Online und Odoo.sh"
+      identity:
+        title: "{{idp}} und Auth0"
+        text: "Dieser Vergleich betrifft nur die Anmeldung. {{product}} meldet Personen über {{idp}} an. Auth0 ist ein Anmeldedienst von Okta. Bei {{idp}} bedeutet der Eintrag Enthalten hier, dass die Funktion im Code gebaut ist. Sie ist noch nicht in Betrieb."
+        caption: "Vergleich von {{idp}} und Auth0 nach Betrieb, Lizenz und Anmeldeverfahren"
+      col-idp:
+        title: "{{idp}}"
+      col-auth0:
+        title: "Auth0"
+      row-i-hosting:
+        title: "Betriebsform"
+      cell-i-hosting-idp:
+        title: "Eigener Betrieb oder unser Dienst"
+      cell-i-hosting-auth0:
+        title: "Cloud-Dienst, geteilt oder als Private Cloud"
+      row-i-licence:
+        title: "Lizenz"
+      cell-i-licence-idp:
+        title: "Offener Quellcode, Repository unter MIT"
+      cell-i-licence-auth0:
+        title: "Kommerzieller Dienst"
+      row-i-oidc:
+        title: "Anmeldung über OIDC mit PKCE"
+      row-i-passkey:
+        title: "Passkeys"
+      row-i-saml:
+        title: "SAML"
+      row-i-running:
+        title: "Dienst heute in Betrieb"
+      cell-i-running-idp:
+        title: "Nein, noch nicht installiert"
+      cell-i-running-auth0:
+        title: "Ja"
+      weaker:
+        title: "Wo {{product}} heute schwächer ist"
+        text: "Diese Punkte sollten Sie kennen, bevor Sie entscheiden."
+      w-env:
+        title: "Keine installierte Umgebung"
+        text: "Keine der vier Umgebungen ist installiert. Es gibt noch keinen Dienst, den Sie nutzen können."
+      w-customers:
+        title: "Keine Kunden"
+        text: "Heute nutzt kein Kunde {{product}}. Es gibt keine Erfahrung aus dem laufenden Betrieb."
+      w-certs:
+        title: "Keine Zertifikate"
+        text: "{{product}} hat kein Zertifikat und keinen unabhängigen Prüfbericht. Auch ein Penetrationstest hat noch nicht stattgefunden."
+      w-languages:
+        title: "Oberfläche nur auf Englisch und Türkisch"
+        text: "Die Produktoberfläche gibt es in zwei Sprachen: Englisch und Türkisch. Deutsch gibt es nur auf dieser Website."
+      w-market:
+        title: "Käufe nur in der Türkei"
+        text: "Ein Kauf lässt sich heute nur im offenen Markt Türkei abschließen."
+      w-api:
+        title: "Noch keine stabile API und kein SAML"
+        text: "Alle API-Endpunkte sind noch experimentell und können sich ändern. SAML bietet {{idp}} nicht an."
+      differs:
+        title: "Was {{product}} im Code mitbringt"
+        text: "Diese Punkte sind im Code von {{product}} gebaut. Wir sagen damit nichts über die Produkte anderer Anbieter."
+      d-tenant:
+        title: "Eigene Datenbank je Firma"
+        text: "Jede Firma hat eine eigene Site mit eigener Datenbank. Der Server lehnt Anfragen an die Site einer anderen Firma ab."
+      d-ai:
+        title: "KI schreibt nur nach Freigabe"
+        text: "Jede Änderung durch KI ist zuerst ein Vorschlag. Eine Person gibt ihn frei. Der Server prüft vor dem Speichern erneut."
+      d-open:
+        title: "Offener Code mit Tests"
+        text: "Der gesamte Quellcode liegt in einem öffentlichen Repository. Jede Änderung kommt über einen Pull Request in den Hauptzweig. Bei jedem Pull Request laufen automatische Tests."
+      sources:
+        title: "Quellen"
+        md: |
+          Die Quellen für {{product}} und {{idp}} liegen im Hauptzweig des öffentlichen Produkt-Repositorys bei Commit ac7a052e:
+
+          - [Lizenz des Kerns (MIT)]({{backend_repo}}/blob/main/LICENSE)
+          - [Lizenz der Erweiterung für das Hosting-Panel (AGPL-3.0)]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Eigene Site und Datenbank je Firma (README)]({{backend_repo}}/blob/main/README.md)
+          - [Sicherheitsanforderungen]({{backend_repo}}/blob/main/docs/security-requirements.md)
+          - [Entscheidung 0002 zur KI-Schicht]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md)
+          - [Lizenz des Repositorys idpass (MIT)]({{github}}/idpass/blob/main/LICENSE)
+          - [Prüfung der Anmelde-Token]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py)
+          - [Offene Sprachen und offener Markt]({{backend_repo}}/blob/main/contracts/locales.json)
+          - [API-Änderungshinweise: noch kein stabiler Endpunkt]({{backend_repo}}/blob/main/docs/api-changelog.md)
+          - [Umgebungen: noch keine installiert]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md)
+
+          Quellen der anderen Anbieter, gelesen am 26. Dezember 2026:
+
+          - [Odoo: Lizenzen](https://www.odoo.com/documentation/19.0/legal/licenses.html)
+          - [Odoo: Betriebsformen](https://www.odoo.com/documentation/19.0/administration/hosting.html)
+          - [Odoo.sh](https://www.odoo.sh/)
+          - [Odoo: alle Anwendungen](https://www.odoo.com/page/all-apps)
+          - [Auth0: Betriebsformen](https://auth0.com/docs/deploy-monitor/deployment-options)
+          - [Auth0 OIDC sayfası](https://auth0.com/docs/authenticate/protocols/openid-connect-protocol)
+          - [Auth0 PKCE sayfası](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce)
+          - [Auth0: Passkeys](https://auth0.com/docs/authenticate/database-connections/passkeys)
+          - [Auth0 SAML sayfası](https://auth0.com/docs/authenticate/protocols/saml)
+      links:
+        title: "Weitere Faktenseiten"
+      ln-about:
+        title: "Was ist {{product}}?"
+        text: "Das Produkt in wenigen Sätzen, mit Quellen."
+      ln-specs:
+        title: "Technische Daten"
+        text: "Sprachen, Verträge, Tests und Lizenzen in Zahlen."
+      ln-architecture:
+        title: "Architektur"
+        text: "Wie die Teile von {{product}} zusammenarbeiten."
+      ln-faq:
+        title: "Häufige Fragen"
+        text: "Kurze Antworten auf die Fragen von Käufern und Entwicklern."
+      ln-releases:
+        title: "Versionshinweise"
+        text: "Was wann in den Hauptzweig gekommen ist, mit Datum."
+      ln-tenancy:
+        title: "Mandantenfähigkeit"
+        text: "Eigene Site und Datenbank für jede Firma."
+      ln-identity:
+        title: "Identität und Zugriff"
+        text: "Anmeldung mit {{idp}}, Rollen und Rechte."
+      ln-ai:
+        title: "KI mit Freigabe"
+        text: "Vorschläge der KI und die Freigabe durch eine Person."
+      ln-platform:
+        title: "Plattform"
+        text: "Alle Bereiche der Plattform mit ihrem Stand."
+  en-GB:
+    status: published
+    title: "Comparison with alternatives"
+    summary: "{{product}} beside Odoo and Odoo.sh, {{idp}} beside Auth0: licence, hosting and scope, with sources and a check date. Where {{product}} is weaker today."
+    texts:
+      live:
+        title: "Status of this page"
+        notice_title: "Checked on Saturday 26 December 2026"
+        md: |
+          We checked the statements about {{product}} against the main branch of the public product repository on 26 December 2026. The code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation.
+      method:
+        title: "How we compare"
+        md: |
+          For {{product}}, we state only what is in the code or in a written decision. For the other vendors, we state only generally known, public facts: licence, hosting model and scope. Each fact links to the vendor's own page. We read these pages on 26 December 2026.
+
+          We do not give other vendors' prices. They change often, and the vendor states them best. Where we cannot back a fact, it is not in the table.
+      platform:
+        title: "{{product}} and Odoo"
+        text: "Odoo is a collection of ready-made business applications. Odoo.sh is Odoo's cloud platform for running it."
+        caption: "Comparison of {{product}} and Odoo by scope, licence and hosting"
+      col-product:
+        title: "{{product}}"
+      col-odoo:
+        title: "Odoo"
+      row-scope:
+        title: "Scope"
+      cell-scope-product:
+        title: "A base for your own multi-tenant SaaS applications"
+      cell-scope-odoo:
+        title: "Ready-made business applications, for example accounting"
+      row-licence:
+        title: "Licence"
+      cell-licence-product:
+        title: "Core MIT, one extension AGPL-3.0"
+      cell-licence-odoo:
+        title: "Community LGPLv3, Enterprise under its own licence"
+      row-self:
+        title: "Run on your own servers"
+      row-managed:
+        title: "Run by the vendor"
+      cell-not-installed:
+        title: "Planned, not installed yet"
+      cell-managed-odoo:
+        title: "Odoo Online and Odoo.sh"
+      identity:
+        title: "{{idp}} and Auth0"
+        text: "This comparison covers sign-in only. {{product}} signs people in through {{idp}}. Auth0 is a sign-in service from Okta. For {{idp}}, “Included” means built in the code, not in operation yet."
+        caption: "Comparison of {{idp}} and Auth0 by hosting, licence and sign-in methods"
+      col-idp:
+        title: "{{idp}}"
+      col-auth0:
+        title: "Auth0"
+      row-i-hosting:
+        title: "Hosting model"
+      cell-i-hosting-idp:
+        title: "Run it yourself or use our service"
+      cell-i-hosting-auth0:
+        title: "Cloud service, shared or as a private cloud"
+      row-i-licence:
+        title: "Licence"
+      cell-i-licence-idp:
+        title: "Open source, repository under MIT"
+      cell-i-licence-auth0:
+        title: "Commercial service"
+      row-i-oidc:
+        title: "Sign-in over OIDC with PKCE"
+      row-i-passkey:
+        title: "Passkeys"
+      row-i-saml:
+        title: "SAML"
+      row-i-running:
+        title: "Service in operation today"
+      cell-i-running-idp:
+        title: "No, not installed yet"
+      cell-i-running-auth0:
+        title: "Yes"
+      weaker:
+        title: "Where {{product}} is weaker today"
+        text: "You should know these points before you decide."
+      w-env:
+        title: "No installed environment"
+        text: "None of the four environments is installed. There is no service you can use yet."
+      w-customers:
+        title: "No customers"
+        text: "No customer uses {{product}} today. There is no experience from live operation."
+      w-certs:
+        title: "No certificates"
+        text: "{{product}} has no certificate and no independent audit report. No penetration test has taken place yet either."
+      w-languages:
+        title: "Interface in English and Turkish only"
+        text: "The product interface exists in two languages: English and Turkish. German exists only on this website."
+      w-market:
+        title: "Purchases only in Türkiye"
+        text: "Today a purchase can be completed only in the open market Türkiye."
+      w-api:
+        title: "No stable API and no SAML yet"
+        text: "Every API endpoint is still experimental and can change. {{idp}} does not offer SAML."
+      differs:
+        title: "What {{product}} brings in the code"
+        text: "These points are built in the {{product}} code. They say nothing about other vendors' products."
+      d-tenant:
+        title: "A database for each company"
+        text: "Every company has its own site with its own database. The server refuses requests to another company's site."
+      d-ai:
+        title: "AI writes only after approval"
+        text: "Every change by AI starts as a proposal. A person approves it. The server checks again before saving."
+      d-open:
+        title: "Open code with tests"
+        text: "All source code is in a public repository. Every change reaches the main branch through a pull request. Automatic tests run on every pull request."
+      sources:
+        title: "Sources"
+        md: |
+          Sources for {{product}} and {{idp}} in the public product repository (main branch, commit ac7a052e):
+
+          - [Licence of the core (MIT)]({{backend_repo}}/blob/main/LICENSE)
+          - [Licence of the hosting panel extension (AGPL-3.0)]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Own site and database for each company (README)]({{backend_repo}}/blob/main/README.md)
+          - [Security requirements]({{backend_repo}}/blob/main/docs/security-requirements.md)
+          - [Decision 0002 on the AI layer]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md)
+          - [Licence of the idpass repository (MIT)]({{github}}/idpass/blob/main/LICENSE)
+          - [Check of sign-in tokens]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py)
+          - [Open languages and open market]({{backend_repo}}/blob/main/contracts/locales.json)
+          - [API change notes: no stable endpoint yet]({{backend_repo}}/blob/main/docs/api-changelog.md)
+          - [Environments: none installed yet]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md)
+
+          Sources for the other vendors, read on 26 December 2026:
+
+          - [Odoo: licences](https://www.odoo.com/documentation/19.0/legal/licenses.html)
+          - [Odoo: hosting types](https://www.odoo.com/documentation/19.0/administration/hosting.html)
+          - [Odoo.sh](https://www.odoo.sh/)
+          - [Odoo: all apps](https://www.odoo.com/page/all-apps)
+          - [Auth0: deployment options](https://auth0.com/docs/deploy-monitor/deployment-options)
+          - [Auth0 OIDC sayfası](https://auth0.com/docs/authenticate/protocols/openid-connect-protocol)
+          - [Auth0 PKCE sayfası](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce)
+          - [Auth0: passkeys](https://auth0.com/docs/authenticate/database-connections/passkeys)
+          - [Auth0 SAML sayfası](https://auth0.com/docs/authenticate/protocols/saml)
+      links:
+        title: "More fact pages"
+      ln-about:
+        title: "What is {{product}}?"
+        text: "The product in a few sentences, with sources."
+      ln-specs:
+        title: "Technical specifications"
+        text: "Languages, contracts, tests and licences in numbers."
+      ln-architecture:
+        title: "Architecture"
+        text: "How the parts of {{product}} work together."
+      ln-faq:
+        title: "Frequently asked questions"
+        text: "Short answers to the questions of buyers and developers."
+      ln-releases:
+        title: "Release notes"
+        text: "What reached the main branch and when, with dates."
+      ln-tenancy:
+        title: "Multi-tenancy"
+        text: "An own site and database for every company."
+      ln-identity:
+        title: "Identity and access"
+        text: "Signing in with {{idp}}, roles and rights."
+      ln-ai:
+        title: "AI with approval"
+        text: "AI proposals and the approval by a person."
+      ln-platform:
+        title: "Platform"
+        text: "Every area of the platform with its status."
+  tr-TR:
+    status: published
+    title: "Diğer ürünlerle karşılaştırma"
+    summary: "Bu sayfa {{product}} ürününü Odoo ile, {{idp}} ürününü Auth0 ile karşılaştırır. Konular lisans, işletim ve kapsamdır. Kaynaklar ve tarih yazılıdır."
+    texts:
+      live:
+        title: "Bu sayfanın durumu"
+        notice_title: "26 Aralık 2026 Cumartesi günü denetlendi"
+        md: |
+          {{product}} bilgilerini 26 Aralık 2026 Cumartesi günü denetledik. Bilgileri herkese açık ürün deposunun ana dalıyla karşılaştırdık. Ana dal, kodun asıl hâlidir. Kod ana dala alındı ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+      method:
+        title: "Nasıl karşılaştırıyoruz?"
+        md: |
+          {{product}} için yalnız kodda ya da yazılı bir kararda olanı yazıyoruz. Diğer şirketler için yalnız herkesin bildiği açık bilgileri yazıyoruz. Bu bilgiler lisans, işletim biçimi ve kapsamdır. Her bilgi şirketin kendi sayfasına bağlanır. Bu sayfaları 26 Aralık 2026 Cumartesi günü okuduk.
+
+          Diğer şirketlerin fiyatlarını yazmıyoruz. Fiyatlar sık değişir. Fiyatı en doğru şirketin kendisi söyler. Kanıtlayamadığımız bilgi tabloda yer almaz.
+      platform:
+        title: "{{product}} ve Odoo"
+        text: "Odoo hazır iş uygulamalarından oluşan bir pakettir. Odoo.sh, Odoo'nun işletim için bulut platformudur."
+        caption: "{{product}} ve Odoo karşılaştırması: kapsam, lisans ve işletim"
+      col-product:
+        title: "{{product}}"
+      col-odoo:
+        title: "Odoo"
+      row-scope:
+        title: "Kapsam"
+      cell-scope-product:
+        title: "Çok kiracılı kendi SaaS uygulamanız için bir temel"
+      cell-scope-odoo:
+        title: "Hazır iş uygulamaları, örneğin muhasebe"
+      row-licence:
+        title: "Lisans"
+      cell-licence-product:
+        title: "Çekirdek MIT, bir eklenti AGPL-3.0"
+      cell-licence-odoo:
+        title: "Community LGPLv3, Enterprise kendi lisansıyla"
+      row-self:
+        title: "Kendi sunucunuzda çalıştırma"
+      row-managed:
+        title: "Şirketin işlettiği hizmet"
+      cell-not-installed:
+        title: "Planlandı, henüz kurulmadı"
+      cell-managed-odoo:
+        title: "Odoo Online ve Odoo.sh"
+      identity:
+        title: "{{idp}} ve Auth0"
+        text: "Bu karşılaştırma yalnız girişi kapsar. {{product}} kullanıcıları {{idp}} ile içeri alır. Auth0, Okta şirketinin giriş hizmetidir. {{idp}} sütunundaki “Dahil” sözü kodda var demektir. Bu hizmet henüz çalışmıyor."
+        caption: "{{idp}} ve Auth0 karşılaştırması: işletim, lisans ve giriş yolları"
+      col-idp:
+        title: "{{idp}}"
+      col-auth0:
+        title: "Auth0"
+      row-i-hosting:
+        title: "İşletim biçimi"
+      cell-i-hosting-idp:
+        title: "Kendiniz çalıştırırsınız ya da hizmetimizi kullanırsınız"
+      cell-i-hosting-auth0:
+        title: "Bulut hizmeti, ortak ya da size ayrılmış"
+      row-i-licence:
+        title: "Lisans"
+      cell-i-licence-idp:
+        title: "Açık kaynak, depo MIT lisanslı"
+      cell-i-licence-auth0:
+        title: "Ticari hizmet"
+      row-i-oidc:
+        title: "OIDC ve PKCE ile giriş"
+      row-i-passkey:
+        title: "Geçiş anahtarı (passkey)"
+      row-i-saml:
+        title: "SAML"
+      row-i-running:
+        title: "Bugün çalışan hizmet"
+      cell-i-running-idp:
+        title: "Yok, henüz kurulmadı"
+      cell-i-running-auth0:
+        title: "Var"
+      weaker:
+        title: "{{product}} bugün nerede zayıf?"
+        text: "Karar vermeden önce bu noktaları bilmelisiniz."
+      w-env:
+        title: "Kurulu ortam yok"
+        text: "Dört ortamın hiçbiri kurulmadı. Kullanabileceğiniz bir hizmet henüz yok."
+      w-customers:
+        title: "Müşteri yok"
+        text: "Bugün hiçbir müşteri {{product}} ürününü kullanmıyor. Çalışan sistemden gelen deneyim de yok."
+      w-certs:
+        title: "Sertifika yok"
+        text: "{{product}} ürününün sertifikası ve bağımsız denetim raporu yok. Sızma testinde uzmanlar sisteme bilerek girmeye çalışır. Bu test de henüz yapılmadı."
+      w-languages:
+        title: "Arayüz yalnız İngilizce ve Türkçe"
+        text: "Ürünün arayüzü iki dildedir: İngilizce ve Türkçe. Almanca yalnız bu sitede var."
+      w-market:
+        title: "Satın alma yalnız Türkiye'de"
+        text: "Satın alma bugün yalnız Türkiye pazarında tamamlanır."
+      w-api:
+        title: "Kararlı API ve SAML henüz yok"
+        text: "API, programların birbiriyle konuştuğu kapıdır. Bütün API uçları henüz denemededir ve değişebilir. {{idp}} SAML sunmaz."
+      differs:
+        title: "{{product}} kodda neler getirir?"
+        text: "Bu özellikler {{product}} kodunda var. Bu cümleler diğer şirketlerin ürünleri hakkında bir şey söylemez."
+      d-tenant:
+        title: "Her şirkete ayrı veritabanı"
+        text: "Her şirketin kendi sitesi ve kendi veritabanı vardır. Sunucu başka şirketin sitesine giden isteği reddeder."
+      d-ai:
+        title: "Yapay zekâ yalnız onayla yazar"
+        text: "Yapay zekânın her değişikliği önce bir öneridir. Bir kişi öneriyi onaylar. Sunucu kayıttan önce yeniden denetler."
+      d-open:
+        title: "Testli açık kod"
+        text: "Bütün kaynak kod herkese açık bir depodadır. Her değişiklik bir değişiklik isteğiyle ana dala girer. Bu isteğin kısa adı PR'dır. Her PR için testler kendiliğinden çalışır."
+      sources:
+        title: "Kaynaklar"
+        md: |
+          {{product}} ve {{idp}} için kaynaklar herkese açık ürün deposundadır. Kaynaklar ana daldaki ac7a052e kaydına göredir:
+
+          - [Çekirdeğin MIT lisansı]({{backend_repo}}/blob/main/LICENSE)
+          - [Panel eklentisinin AGPL-3.0 lisansı]({{backend_repo}}/blob/main/apps/press_tr/license.txt)
+          - [Ayrı site ve veritabanını anlatan README]({{backend_repo}}/blob/main/README.md)
+          - [Güvenlik gereksinimleri belgesi]({{backend_repo}}/blob/main/docs/security-requirements.md)
+          - [Yapay zekâ katmanını anlatan 0002 numaralı karar]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md)
+          - [idpass deposunun MIT lisansı]({{github}}/idpass/blob/main/LICENSE)
+          - [Giriş anahtarlarını denetleyen kod]({{backend_repo}}/blob/main/libs/oidc_verify/src/oidc_verify/verification.py)
+          - [Açık dilleri ve açık pazarı yazan dosya]({{backend_repo}}/blob/main/contracts/locales.json)
+          - [Kararlı ucun olmadığını yazan API değişiklik notu]({{backend_repo}}/blob/main/docs/api-changelog.md)
+          - [Ortamların kurulmadığını yazan belge]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md)
+
+          Diğer şirketlerin kaynaklarını 26 Aralık 2026 Cumartesi günü okuduk:
+
+          - [Odoo lisans sayfası](https://www.odoo.com/documentation/19.0/legal/licenses.html)
+          - [Odoo işletim biçimleri sayfası](https://www.odoo.com/documentation/19.0/administration/hosting.html)
+          - [Odoo.sh](https://www.odoo.sh/)
+          - [Odoo uygulamalar sayfası](https://www.odoo.com/page/all-apps)
+          - [Auth0 işletim biçimleri sayfası](https://auth0.com/docs/deploy-monitor/deployment-options)
+          - [Auth0 OIDC sayfası](https://auth0.com/docs/authenticate/protocols/openid-connect-protocol)
+          - [Auth0 PKCE sayfası](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce)
+          - [Auth0 geçiş anahtarı sayfası](https://auth0.com/docs/authenticate/database-connections/passkeys)
+          - [Auth0 SAML sayfası](https://auth0.com/docs/authenticate/protocols/saml)
+      links:
+        title: "Diğer bilgi sayfaları"
+      ln-about:
+        title: "{{product}} nedir?"
+        text: "Bu sayfa ürünü birkaç cümleyle ve kaynaklarıyla anlatır."
+      ln-specs:
+        title: "Teknik özellikler"
+        text: "Bu sayfa dilleri, sözleşmeleri, testleri ve lisansları sayılarla verir."
+      ln-architecture:
+        title: "Mimari"
+        text: "Bu sayfa {{product}} parçalarının birlikte nasıl çalıştığını anlatır."
+      ln-faq:
+        title: "Sık sorulan sorular"
+        text: "Bu sayfa alıcıların ve geliştiricilerin sorularını kısaca cevaplar."
+      ln-releases:
+        title: "Sürüm notları"
+        text: "Bu sayfa ana dala neyin ne zaman girdiğini tarihle verir."
+      ln-tenancy:
+        title: "Çok kiracılı yapı"
+        text: "Her şirketin kendi sitesi ve kendi veritabanı vardır."
+      ln-identity:
+        title: "Kimlik ve erişim"
+        text: "Bu sayfa {{idp}} ile girişi, rolleri ve hakları anlatır."
+      ln-ai:
+        title: "Onaylı yapay zekâ"
+        text: "Yapay zekâ öneri yapar. Bir kişi öneriyi onaylar."
+      ln-platform:
+        title: "Platform"
+        text: "Bu sayfa platformun bütün bölümlerini ve durumlarını gösterir."

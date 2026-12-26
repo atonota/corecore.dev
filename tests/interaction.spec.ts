@@ -252,6 +252,8 @@ test('pages render without JavaScript', async ({ browser }) => {
 });
 
 test('no console errors on any page', async ({ page }) => {
+  // One pass over every page: the limit grows with the page count.
+  test.setTimeout(Math.max(90_000, PAGES.length * 1_000));
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {

@@ -1,0 +1,485 @@
+id: release_notes
+type: page
+owner: site-team
+# Answer-engine fact page (owner's brief of 26 December 2026). Milestones from merged pull requests of the public
+# product repository, listed with `gh pr list --repo atonota/corecore --state merged` on 26 December 2026:
+# 645 merged PRs, earliest merge 27 November 2026, latest the merge of PR #830 (main at ac7a052e). The repository
+# has no tags and no GitHub releases. Dates are the UTC merge dates. Each text follows the PR title (Turkish) in
+# plain words, with generic names (white-label rule). Generated from one list for all three languages.
+sections:
+  - { id: live, type: notice }
+  - { id: method, type: prose }
+  - id: dec
+    type: milestones
+    band: true
+    items:
+      - { id: m-830, date: "2026-12-26" }
+      - { id: m-720, date: "2026-12-26" }
+      - { id: m-773, date: "2026-12-26" }
+      - { id: m-784, date: "2026-12-26" }
+      - { id: m-787, date: "2026-12-26" }
+      - { id: m-751, date: "2026-12-26" }
+      - { id: m-enterprise, date: "2026-12-25" }
+      - { id: m-exit, date: "2026-12-25" }
+      - { id: m-model, date: "2026-12-25" }
+      - { id: m-payment, date: "2026-12-25" }
+      - { id: m-turkish, date: "2026-12-25" }
+      - { id: m-backup, date: "2026-12-23" }
+      - { id: m-domain, date: "2026-12-23" }
+      - { id: m-stable, date: "2026-12-23" }
+      - { id: m-fields, date: "2026-12-23" }
+      - { id: m-screens, date: "2026-12-08" }
+      - { id: m-advisories, date: "2026-12-06" }
+      - { id: m-csv, date: "2026-12-05" }
+      - { id: m-brand, date: "2026-12-01" }
+  - id: nov
+    type: milestones
+    items:
+      - { id: m-name, date: "2026-11-30" }
+      - { id: m-gateway, date: "2026-11-30" }
+      - { id: m-market, date: "2026-11-29" }
+      - { id: m-session, date: "2026-11-29" }
+      - { id: m-g37, date: "2026-11-29" }
+      - { id: m-licence, date: "2026-11-28" }
+      - { id: m-ci, date: "2026-11-28" }
+      - { id: m-first, date: "2026-11-27" }
+  - { id: sources, type: prose, band: true }
+  - id: links
+    type: cards
+    items:
+      - { id: ln-about, target: "/~page/about_product" }
+      - { id: ln-specs, target: "/~page/specifications" }
+      - { id: ln-architecture, target: "/~page/architecture" }
+      - { id: ln-comparison, target: "/~page/comparison" }
+      - { id: ln-faq, target: "/~page/product_faq" }
+      - { id: ln-enterprise, target: "/~features/enterprise" }
+      - { id: ln-billing, target: "/~features/billing" }
+      - { id: ln-security, target: "/~features/security" }
+      - { id: ln-platform, target: "/~page/platform" }
+translations:
+  de-DE:
+    status: published
+    title: "Versionshinweise"
+    summary: "Was wann in den Hauptzweig von {{product}} kam, nach Monaten und mit Datum. Jede Zeile nennt ihren Pull Request. Gezählt am 26. Dezember 2026."
+    texts:
+      live:
+        title: "Stand dieser Seite"
+        notice_title: "Gezählt am Samstag, 26. Dezember 2026"
+        md: |
+          Wir haben die Liste am 26. Dezember 2026 aus dem Hauptzweig des öffentlichen Produkt-Repositorys erstellt. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+      method:
+        title: "So entsteht diese Liste"
+        md: |
+          {{product}} hat noch keine Versionsnummer. Das Repository hat keine Tags und keine GitHub-Releases. Deshalb zeigt diese Seite Meilensteine aus zusammengeführten Pull Requests.
+
+          Gezählt haben wir am 26. Dezember 2026 nach dem Merge von PR #830 (Commit ac7a052e). Bis dahin waren 645 Pull Requests zusammengeführt. Der früheste stammt vom 27. November 2026.
+
+          Die Liste ist eine Auswahl. Jede Zeile nennt das Datum des Merges in UTC (koordinierte Weltzeit) und die Nummer des Pull Requests. Die Links stehen unten bei den Quellen. Zusammengeführt heißt nicht installiert: Keine dieser Änderungen läuft schon auf einem Server.
+      dec:
+        title: "Dezember 2026"
+      nov:
+        title: "November 2026"
+      m-830:
+        title: "45 Änderungen auf einmal zusammengeführt"
+        text: "PR #830 brachte 45 Pull Requests gemeinsam in den Hauptzweig. Sie betreffen Dateien, die eine zusätzliche Prüfung brauchen. Die Zählung auf dieser Seite endet mit diesem Merge."
+      m-720:
+        title: "Tarifzahlung starten"
+        text: "PR #720 fügt Endpunkte hinzu, die eine Tarifzahlung starten und ihren Stand lesen. PR #719 verbindet eine erfolgreiche Zahlung mit den Rechten des Mandanten."
+      m-773:
+        title: "Prüfprotokoll mit verketteter Prüfsumme"
+        text: "PR #773 exportiert die Einträge des Prüfprotokolls mit einer verketteten Prüfsumme. Jede Prüfsumme baut auf der des vorigen Eintrags auf."
+      m-784:
+        title: "API-Schlüssel mit begrenztem Umfang"
+        text: "PR #784 erlaubt Administratoren einer Firma, API-Schlüssel mit begrenztem Umfang zu erstellen und zu widerrufen."
+      m-787:
+        title: "Datei security.txt"
+        text: "PR #787 fügt die Datei security.txt hinzu. Sie nennt den Kontakt für Meldungen zu Sicherheitslücken. Die Adresse trägt die Installation ein. Dazu kommen Einstellungen für automatische Updates von Abhängigkeiten."
+      m-751:
+        title: "Leitfaden für Datenschutzverletzungen"
+        text: "PR #751 fügt einen schriftlichen Leitfaden für den Umgang mit Verletzungen des Schutzes personenbezogener Daten hinzu."
+      m-enterprise:
+        title: "Kontrollen für Unternehmen"
+        text: "Mit PR #703 braucht der Supportzugang die Freigabe der Organisation. PR #693 begrenzt den Zugang auf erlaubte Netze. PR #690 macht die Prüfhistorie unveränderbar."
+      m-exit:
+        title: "Mit den eigenen Daten gehen"
+        text: "PR #685 legt die Einträge und Anhänge einer Organisation in ein Paket. PR #683 stoppt den Zugang, wenn eine Organisation geschlossen wird."
+      m-model:
+        title: "Schutz im Modell-Gateway"
+        text: "PR #670 stoppt Aufrufe an ein fehlerhaftes Modell für kurze Zeit. PR #697 fügt eine Ausgabengrenze je Firma hinzu."
+      m-payment:
+        title: "Geprüfte Zahlungsmeldungen"
+        text: "PR #640 prüft die Herkunft einer Zahlungsmeldung beim Zahlungsanbieter. PR #625 rechnet eine Zahlung nur einmal auf ein Abonnement an."
+      m-turkish:
+        title: "Türkische Formate"
+        text: "PR #606 zeigt türkische Lira im türkischen Format. PR #604 findet bei der Suche das I mit und ohne Punkt. PR #639 vereinheitlicht türkische Telefonnummern."
+      m-backup:
+        title: "Verschlüsselte Firmensicherungen"
+        text: "PR #552 verschlüsselt die Sicherung jeder Firma mit dem Schlüssel dieser Firma. PR #554 prüft eine Sicherung auf einer leeren Test-Site."
+      m-domain:
+        title: "Eine Domain öffnet nur ihre Site"
+        text: "PR #511 lässt eine Domain nur die Site öffnen, die sie registriert hat. PR #519 bindet eine Sitzung an die Site der Firma, bei der sich die Person angemeldet hat."
+      m-stable:
+        title: "Regeln für eine stabile API"
+        text: "PR #486 legt die Regeln für stabile Endpunkte und für ihre Abschaffung fest. Heute sind noch alle Endpunkte experimentell."
+      m-fields:
+        title: "KI-Zugriff nach Feldart"
+        text: "PR #525 begrenzt den Zugriff der KI nach der Art jedes Feldes."
+      m-screens:
+        title: "Anmeldeseiten für {{idp}}"
+        text: "PR #229 fügt sechs Anmeldeseiten für {{idp}} hinzu, jede mit vier Zuständen."
+      m-advisories:
+        title: "Erste Prüfung auf bekannte Lücken"
+        text: "PR #276 hält die erste Prüfung der Abhängigkeiten auf bekannte Sicherheitslücken fest. Jeder Fund bekam eine schriftliche Entscheidung, insgesamt 139."
+      m-csv:
+        title: "Sicherer CSV-Export"
+        text: "PR #283 fügt dem Panel einen sicheren CSV-Export für Listen hinzu."
+      m-brand:
+        title: "Code ohne Markennamen"
+        text: "PR #182 hält Entscheidung 0024 fest. Der Produktcode hängt an keinem Markennamen und an keiner Domain."
+      m-name:
+        title: "Das Identitätsprodukt bekommt seinen Namen"
+        text: "PR #164 gibt dem Identitätsprodukt den Namen {{idp}}."
+      m-gateway:
+        title: "Nutzungsübersicht im Modell-Gateway"
+        text: "PR #93 fügt dem Modell-Gateway eine Nutzungsübersicht hinzu. Ausgehende Daten werden maskiert."
+      m-market:
+        title: "Käufe nur in offenen Märkten"
+        text: "PR #45 schließt einen Kauf nur in einem offenen Markt ab. Heute ist die Türkei der einzige offene Markt."
+      m-session:
+        title: "Sitzungen höchstens 24 Stunden"
+        text: "PR #73 legt Regeln für Passwörter und Sitzungen fest. Eine Sitzung dauert höchstens 24 Stunden."
+      m-g37:
+        title: "Sicherungsregel G-37"
+        text: "PR #104 fügt die Sicherungsregel G-37, eine lokale Probe-Wiederherstellung und einen Export hinzu."
+      m-licence:
+        title: "MIT-Lizenzdatei"
+        text: "PR #2 legt die MIT-Lizenzdatei in das Hauptverzeichnis des Repositorys."
+      m-ci:
+        title: "Automatische Prüfungen für jede Änderung"
+        text: "PR #32 richtet acht automatische Prüfungen für den Server-Code ein. Ein weiterer Schritt sammelt ihre Ergebnisse."
+      m-first:
+        title: "Erste zusammengeführte Pull Requests"
+        text: "Die frühesten zusammengeführten Pull Requests der Zählung stammen von diesem Tag, zum Beispiel PR #29 und PR #18."
+      sources:
+        title: "Quellen"
+        md: |
+          Alle Pull Requests liegen im öffentlichen Produkt-Repository.
+
+          Dezember 2026: [#830]({{backend_repo}}/pull/830), [#787]({{backend_repo}}/pull/787), [#784]({{backend_repo}}/pull/784), [#773]({{backend_repo}}/pull/773), [#751]({{backend_repo}}/pull/751), [#720]({{backend_repo}}/pull/720), [#719]({{backend_repo}}/pull/719), [#703]({{backend_repo}}/pull/703), [#697]({{backend_repo}}/pull/697), [#693]({{backend_repo}}/pull/693), [#690]({{backend_repo}}/pull/690), [#685]({{backend_repo}}/pull/685), [#683]({{backend_repo}}/pull/683), [#670]({{backend_repo}}/pull/670), [#640]({{backend_repo}}/pull/640), [#639]({{backend_repo}}/pull/639), [#625]({{backend_repo}}/pull/625), [#606]({{backend_repo}}/pull/606), [#604]({{backend_repo}}/pull/604), [#554]({{backend_repo}}/pull/554), [#552]({{backend_repo}}/pull/552), [#525]({{backend_repo}}/pull/525), [#519]({{backend_repo}}/pull/519), [#511]({{backend_repo}}/pull/511), [#486]({{backend_repo}}/pull/486), [#283]({{backend_repo}}/pull/283), [#276]({{backend_repo}}/pull/276), [#229]({{backend_repo}}/pull/229), [#182]({{backend_repo}}/pull/182)
+
+          November 2026: [#164]({{backend_repo}}/pull/164), [#104]({{backend_repo}}/pull/104), [#93]({{backend_repo}}/pull/93), [#73]({{backend_repo}}/pull/73), [#45]({{backend_repo}}/pull/45), [#32]({{backend_repo}}/pull/32), [#29]({{backend_repo}}/pull/29), [#18]({{backend_repo}}/pull/18), [#2]({{backend_repo}}/pull/2)
+
+          Die API-Änderungshinweise sagen, dass es noch keinen stabilen Endpunkt gibt: [API-Änderungshinweise lesen]({{backend_repo}}/blob/main/docs/api-changelog.md)
+      links:
+        title: "Weitere Faktenseiten"
+      ln-about:
+        title: "Was ist {{product}}?"
+        text: "Das Produkt in wenigen Sätzen, mit Quellen."
+      ln-specs:
+        title: "Technische Daten"
+        text: "Sprachen, Verträge, Tests und Lizenzen in Zahlen."
+      ln-architecture:
+        title: "Architektur"
+        text: "Wie die Teile von {{product}} zusammenarbeiten."
+      ln-comparison:
+        title: "Vergleich"
+        text: "{{product}} neben Odoo und {{idp}} neben Auth0, mit Quellen."
+      ln-faq:
+        title: "Häufige Fragen"
+        text: "Kurze Antworten auf die Fragen von Käufern und Entwicklern."
+      ln-enterprise:
+        title: "Unternehmensfunktionen"
+        text: "Freigegebener Supportzugang, erlaubte Netze und unveränderbare Prüfhistorie."
+      ln-billing:
+        title: "Abonnement und Abrechnung"
+        text: "Tarife, Zahlungen und Rechnungen im Code."
+      ln-security:
+        title: "Sicherheit und Datenschutz"
+        text: "Die Schutzmaßnahmen im Code von {{product}}."
+      ln-platform:
+        title: "Plattform"
+        text: "Alle Bereiche der Plattform mit ihrem Stand."
+  en-GB:
+    status: published
+    title: "Release notes"
+    summary: "What reached the main branch of {{product}} and when, by month and with dates. Each line names its pull request. Counted on 26 December 2026."
+    texts:
+      live:
+        title: "Status of this page"
+        notice_title: "Counted on Saturday 26 December 2026"
+        md: |
+          We built this list from the main branch of the public product repository on 26 December 2026. The code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation.
+      method:
+        title: "How this list is made"
+        md: |
+          {{product}} has no version number yet. The repository has no tags and no GitHub releases. This page therefore shows milestones from merged pull requests.
+
+          We counted on 26 December 2026, after the merge of PR #830 (commit ac7a052e). By then, 645 pull requests had been merged. The earliest is from 27 November 2026.
+
+          The list is a selection. Each line gives the merge date in UTC (coordinated universal time) and the pull request number. The links are in the sources below. Merged does not mean installed: none of these changes runs on a server yet.
+      dec:
+        title: "December 2026"
+      nov:
+        title: "November 2026"
+      m-830:
+        title: "45 changes merged in one step"
+        text: "PR #830 brought 45 pull requests into the main branch together. They touch files that need an extra review. The count on this page ends with this merge."
+      m-720:
+        title: "Starting a plan payment"
+        text: "PR #720 adds endpoints that start a plan payment and read its status. PR #719 links a successful payment to the rights of the tenant."
+      m-773:
+        title: "Audit records with a chained digest"
+        text: "PR #773 exports audit records with a chained digest. Each digest builds on the digest of the record before it."
+      m-784:
+        title: "API keys with a limited scope"
+        text: "PR #784 lets a company administrator create and revoke API keys with a limited scope."
+      m-787:
+        title: "security.txt file"
+        text: "PR #787 adds the security.txt file. It gives the contact for reporting vulnerabilities. The installation fills in the address. It also adds settings for automatic dependency updates."
+      m-751:
+        title: "Guideline for personal data breaches"
+        text: "PR #751 adds a written guideline for handling personal data breaches."
+      m-enterprise:
+        title: "Controls for organisations"
+        text: "With PR #703, support access needs the organisation's approval. PR #693 limits access to approved networks. PR #690 makes the audit history unchangeable."
+      m-exit:
+        title: "Leaving with your own data"
+        text: "PR #685 puts the records and attachments of an organisation into one package. PR #683 stops access when an organisation closes."
+      m-model:
+        title: "Safeguards in the model gateway"
+        text: "PR #670 stops calls to a failing model for a short time. PR #697 adds a spending limit for each company."
+      m-payment:
+        title: "Checked payment notices"
+        text: "PR #640 checks the source of a payment notice with the payment provider. PR #625 applies a payment to a subscription only once."
+      m-turkish:
+        title: "Turkish formats"
+        text: "PR #606 shows Turkish lira in Turkish format. PR #604 lets search match the dotted and the dotless I. PR #639 standardises Turkish phone numbers."
+      m-backup:
+        title: "Encrypted company backups"
+        text: "PR #552 encrypts each company backup with that company's own key. PR #554 tests a backup on an empty trial site."
+      m-domain:
+        title: "A domain opens only its own site"
+        text: "PR #511 lets a domain open only the site that registered it. PR #519 binds a session to the company site where the person signed in."
+      m-stable:
+        title: "Rules for a stable API"
+        text: "PR #486 sets the rules for stable endpoints and for retiring them. Today every endpoint is still experimental."
+      m-fields:
+        title: "AI access by field type"
+        text: "PR #525 limits what the AI may access by the type of each field."
+      m-screens:
+        title: "Sign-in screens for {{idp}}"
+        text: "PR #229 adds six sign-in screens for {{idp}}, each with four states."
+      m-advisories:
+        title: "First check for known vulnerabilities"
+        text: "PR #276 records the first check of dependencies for known vulnerabilities. Each finding got a written decision, 139 in all."
+      m-csv:
+        title: "Safe CSV export"
+        text: "PR #283 adds a safe CSV export of lists for the panel."
+      m-brand:
+        title: "Code without brand names"
+        text: "PR #182 records decision 0024. The product code depends on no brand name and no domain."
+      m-name:
+        title: "The identity product gets its name"
+        text: "PR #164 names the identity product {{idp}}."
+      m-gateway:
+        title: "Usage summary in the model gateway"
+        text: "PR #93 adds a usage summary to the model gateway. Outgoing data is masked."
+      m-market:
+        title: "Purchases only in open markets"
+        text: "PR #45 completes a purchase only in an open market. Today Türkiye is the only open market."
+      m-session:
+        title: "Sessions of at most 24 hours"
+        text: "PR #73 sets rules for passwords and sessions. A session lasts at most 24 hours."
+      m-g37:
+        title: "Backup rule G-37"
+        text: "PR #104 adds backup rule G-37, a local trial restore and an export."
+      m-licence:
+        title: "MIT licence file"
+        text: "PR #2 adds the MIT licence file at the root of the repository."
+      m-ci:
+        title: "Automatic checks for every change"
+        text: "PR #32 sets up eight automatic checks for the server code. One more step collects their results."
+      m-first:
+        title: "First merged pull requests"
+        text: "The earliest merged pull requests in the count date from this day, for example PR #29 and PR #18."
+      sources:
+        title: "Sources"
+        md: |
+          All pull requests are in the public product repository.
+
+          December 2026: [#830]({{backend_repo}}/pull/830), [#787]({{backend_repo}}/pull/787), [#784]({{backend_repo}}/pull/784), [#773]({{backend_repo}}/pull/773), [#751]({{backend_repo}}/pull/751), [#720]({{backend_repo}}/pull/720), [#719]({{backend_repo}}/pull/719), [#703]({{backend_repo}}/pull/703), [#697]({{backend_repo}}/pull/697), [#693]({{backend_repo}}/pull/693), [#690]({{backend_repo}}/pull/690), [#685]({{backend_repo}}/pull/685), [#683]({{backend_repo}}/pull/683), [#670]({{backend_repo}}/pull/670), [#640]({{backend_repo}}/pull/640), [#639]({{backend_repo}}/pull/639), [#625]({{backend_repo}}/pull/625), [#606]({{backend_repo}}/pull/606), [#604]({{backend_repo}}/pull/604), [#554]({{backend_repo}}/pull/554), [#552]({{backend_repo}}/pull/552), [#525]({{backend_repo}}/pull/525), [#519]({{backend_repo}}/pull/519), [#511]({{backend_repo}}/pull/511), [#486]({{backend_repo}}/pull/486), [#283]({{backend_repo}}/pull/283), [#276]({{backend_repo}}/pull/276), [#229]({{backend_repo}}/pull/229), [#182]({{backend_repo}}/pull/182)
+
+          November 2026: [#164]({{backend_repo}}/pull/164), [#104]({{backend_repo}}/pull/104), [#93]({{backend_repo}}/pull/93), [#73]({{backend_repo}}/pull/73), [#45]({{backend_repo}}/pull/45), [#32]({{backend_repo}}/pull/32), [#29]({{backend_repo}}/pull/29), [#18]({{backend_repo}}/pull/18), [#2]({{backend_repo}}/pull/2)
+
+          The API change notes say that there is no stable endpoint yet: [Read the API change notes]({{backend_repo}}/blob/main/docs/api-changelog.md)
+      links:
+        title: "More fact pages"
+      ln-about:
+        title: "What is {{product}}?"
+        text: "The product in a few sentences, with sources."
+      ln-specs:
+        title: "Technical specifications"
+        text: "Languages, contracts, tests and licences in numbers."
+      ln-architecture:
+        title: "Architecture"
+        text: "How the parts of {{product}} work together."
+      ln-comparison:
+        title: "Comparison"
+        text: "{{product}} beside Odoo and {{idp}} beside Auth0, with sources."
+      ln-faq:
+        title: "Frequently asked questions"
+        text: "Short answers to the questions of buyers and developers."
+      ln-enterprise:
+        title: "Enterprise features"
+        text: "Approved support access, network allow-lists and an audit history that cannot be changed."
+      ln-billing:
+        title: "Subscriptions and billing"
+        text: "Plans, payments and invoices in the code."
+      ln-security:
+        title: "Security and privacy"
+        text: "The safeguards in the {{product}} code."
+      ln-platform:
+        title: "Platform"
+        text: "Every area of the platform with its status."
+  tr-TR:
+    status: published
+    title: "Sürüm notları"
+    summary: "Bu sayfa {{product}} ana dalına neyin ne zaman girdiğini aylara göre verir. Her satır PR numarasını yazar. Sayım 26 Aralık 2026 Cumartesi günü yapıldı."
+    texts:
+      live:
+        title: "Bu sayfanın durumu"
+        notice_title: "26 Aralık 2026 Cumartesi günü sayıldı"
+        md: |
+          Bu listeyi 26 Aralık 2026 Cumartesi günü hazırladık. Liste herkese açık ürün deposunun ana dalından gelir. Ana dal, kodun asıl hâlidir. Kod ana dala alındı ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+      method:
+        title: "Bu liste nasıl hazırlandı?"
+        md: |
+          {{product}} ürününün henüz sürüm numarası yok. Depoda sürüm etiketi ve GitHub sürümü de yok. Bu yüzden sayfa birleştirilen PR'lardan önemli adımları gösterir. PR, koda değişiklik ekleme isteğidir.
+
+          Sayımı 26 Aralık 2026 Cumartesi günü yaptık. Sayım 830 numaralı PR'ın birleştirilmesinden sonra yapıldı. Bu birleştirmenin kayıt kodu ac7a052e'dir. O ana kadar 645 PR birleştirildi. En eski PR 27 Kasım 2026 Cuma günü birleştirildi.
+
+          Bu liste bir seçkidir. Her satır birleştirme tarihini UTC saatine göre verir. UTC, dünya ortak saatidir. Her satır PR numarasını da yazar. Bağlantılar aşağıdaki kaynaklar bölümündedir. Birleştirilen kod henüz kurulmadı. Bu değişikliklerin hiçbiri bir sunucuda çalışmıyor.
+      dec:
+        title: "Aralık 2026"
+      nov:
+        title: "Kasım 2026"
+      m-830:
+        title: "45 değişiklik birlikte alındı"
+        text: "830 numaralı PR, 45 değişikliği ana dala birlikte aldı. Bu değişiklikler ek inceleme isteyen dosyalara dokunur. Bu sayfadaki sayım bu birleştirmeyle biter."
+      m-720:
+        title: "Plan ödemesini başlatma"
+        text: "720 numaralı PR iki uç ekler. Bir uç plan ödemesini başlatır. Öteki uç ödemenin durumunu okur. 719 numaralı PR başarılı ödemeyi kiracının haklarına bağlar."
+      m-773:
+        title: "Denetim kayıtları zincirli özetle"
+        text: "773 numaralı PR denetim kayıtlarını zincirli bir özetle dışarı verir. Her kaydın özeti önceki kaydın özetine dayanır."
+      m-784:
+        title: "Sınırlı API anahtarları"
+        text: "784 numaralı PR şirket yöneticisine yeni bir yetki verir. Yönetici sınırlı API anahtarı üretebilir ve geri alabilir."
+      m-787:
+        title: "security.txt dosyası"
+        text: "787 numaralı PR security.txt dosyasını ekler. Bu dosya güvenlik açığı için iletişim adresini verir. Adresi kurulum sırasında sistem yazar. PR ayrıca kullanılan paketleri kendiliğinden güncelleme ayarını ekler."
+      m-751:
+        title: "Kişisel veri ihlali yönergesi"
+        text: "751 numaralı PR yazılı bir yönerge ekler. Yönerge kişisel veri ihlalinde yapılacak işleri anlatır."
+      m-enterprise:
+        title: "Kurumlar için denetimler"
+        text: "703 numaralı PR ile destek erişimi kurumun onayını ister. 693 numaralı PR erişimi izinli ağlarla sınırlar. 690 numaralı PR denetim geçmişinin değişmesini engeller."
+      m-exit:
+        title: "Verinizle birlikte ayrılma"
+        text: "685 numaralı PR kurumun kayıtlarını ve eklerini tek pakete koyar. 683 numaralı PR kurum kapanınca erişimi durdurur."
+      m-model:
+        title: "Model geçidinde korumalar"
+        text: "670 numaralı PR arızalı modele giden çağrıları kısa süre durdurur. 697 numaralı PR her şirket için bir harcama sınırı ekler."
+      m-payment:
+        title: "Denetlenen ödeme bildirimleri"
+        text: "640 numaralı PR ödeme bildiriminin kaynağını ödeme şirketine sorar. 625 numaralı PR bir ödemeyi aboneliğe yalnız bir kez işler."
+      m-turkish:
+        title: "Türkçe biçimler"
+        text: "606 numaralı PR Türk lirasını Türkçe biçimde gösterir. 604 numaralı PR ile arama noktalı ve noktasız harfleri eşler. 639 numaralı PR Türkiye telefon numaralarını tek biçime getirir."
+      m-backup:
+        title: "Şifreli şirket yedekleri"
+        text: "552 numaralı PR her şirketin yedeğini o şirketin anahtarıyla şifreler. 554 numaralı PR yedeği boş bir deneme sitesinde sınar."
+      m-domain:
+        title: "Alan adı yalnız kendi sitesini açar"
+        text: "511 numaralı PR ile alan adı yalnız kendisini kaydeden siteyi açar. 519 numaralı PR oturumu kişinin giriş yaptığı şirket sitesine bağlar."
+      m-stable:
+        title: "Kararlı API için kurallar"
+        text: "486 numaralı PR kararlı uçların kurallarını koyar. PR ayrıca bir ucun nasıl kaldırılacağını yazar. Bugün bütün uçlar hâlâ denemededir."
+      m-fields:
+        title: "Alan türüne göre yapay zekâ erişimi"
+        text: "525 numaralı PR yapay zekânın erişimini her alanın türüne göre sınırlar."
+      m-screens:
+        title: "{{idp}} için giriş ekranları"
+        text: "229 numaralı PR {{idp}} için altı giriş ekranı ekler. Her ekranın dört durumu vardır."
+      m-advisories:
+        title: "Bilinen açıklar için ilk tarama"
+        text: "276 numaralı PR kullanılan paketlerin ilk taramasını kaydeder. Tarama bilinen güvenlik açıklarını arar. Her bulgu için yazılı bir karar var. Toplam 139 karar yazıldı."
+      m-csv:
+        title: "Güvenli CSV dışa aktarımı"
+        text: "283 numaralı PR panele güvenli bir liste aktarımı ekler. Liste CSV dosyası olarak iner. CSV, tablo programlarının açtığı bir dosya türüdür."
+      m-brand:
+        title: "Marka adı olmayan kod"
+        text: "182 numaralı PR 0024 numaralı kararı kaydeder. Ürün kodu hiçbir marka adına ve alan adına bağlı değildir."
+      m-name:
+        title: "Kimlik ürünü adını aldı"
+        text: "164 numaralı PR kimlik ürününe {{idp}} adını verir."
+      m-gateway:
+        title: "Model geçidinde kullanım özeti"
+        text: "93 numaralı PR model geçidine bir kullanım özeti ekler. Sistem dışarı giden veriyi gizler."
+      m-market:
+        title: "Satın alma yalnız açık pazarda"
+        text: "45 numaralı PR ile satın alma yalnız açık pazarda tamamlanır. Bugün tek açık pazar Türkiye'dir."
+      m-session:
+        title: "Oturum en çok 24 saat sürer"
+        text: "73 numaralı PR parola ve oturum kurallarını koyar. Bir oturum en çok 24 saat sürer."
+      m-g37:
+        title: "G-37 yedek kuralı"
+        text: "104 numaralı PR G-37 yedek kuralını ekler. PR ayrıca yerel bir geri yükleme denemesi ve dışa aktarım ekler."
+      m-licence:
+        title: "MIT lisans dosyası"
+        text: "2 numaralı PR MIT lisans dosyasını deponun ana klasörüne ekler."
+      m-ci:
+        title: "Her değişiklik için otomatik denetim"
+        text: "32 numaralı PR sunucu kodu için sekiz otomatik denetim kurar. Bir adım da bu denetimlerin sonuçlarını toplar."
+      m-first:
+        title: "İlk birleştirilen PR'lar"
+        text: "Sayımdaki en eski PR'lar bu güne aittir. Örnekler 29 ve 18 numaralı PR'lardır."
+      sources:
+        title: "Kaynaklar"
+        md: |
+          Bütün PR'lar herkese açık ürün deposundadır.
+
+          Aralık 2026: [#830]({{backend_repo}}/pull/830), [#787]({{backend_repo}}/pull/787), [#784]({{backend_repo}}/pull/784), [#773]({{backend_repo}}/pull/773), [#751]({{backend_repo}}/pull/751), [#720]({{backend_repo}}/pull/720), [#719]({{backend_repo}}/pull/719), [#703]({{backend_repo}}/pull/703), [#697]({{backend_repo}}/pull/697), [#693]({{backend_repo}}/pull/693), [#690]({{backend_repo}}/pull/690), [#685]({{backend_repo}}/pull/685), [#683]({{backend_repo}}/pull/683), [#670]({{backend_repo}}/pull/670), [#640]({{backend_repo}}/pull/640), [#639]({{backend_repo}}/pull/639), [#625]({{backend_repo}}/pull/625), [#606]({{backend_repo}}/pull/606), [#604]({{backend_repo}}/pull/604), [#554]({{backend_repo}}/pull/554), [#552]({{backend_repo}}/pull/552), [#525]({{backend_repo}}/pull/525), [#519]({{backend_repo}}/pull/519), [#511]({{backend_repo}}/pull/511), [#486]({{backend_repo}}/pull/486), [#283]({{backend_repo}}/pull/283), [#276]({{backend_repo}}/pull/276), [#229]({{backend_repo}}/pull/229), [#182]({{backend_repo}}/pull/182)
+
+          Kasım 2026: [#164]({{backend_repo}}/pull/164), [#104]({{backend_repo}}/pull/104), [#93]({{backend_repo}}/pull/93), [#73]({{backend_repo}}/pull/73), [#45]({{backend_repo}}/pull/45), [#32]({{backend_repo}}/pull/32), [#29]({{backend_repo}}/pull/29), [#18]({{backend_repo}}/pull/18), [#2]({{backend_repo}}/pull/2)
+
+          Bugün kararlı bir API ucu yoktur. Bunu API değişiklik notu yazar: [API değişiklik notu]({{backend_repo}}/blob/main/docs/api-changelog.md)
+      links:
+        title: "Diğer bilgi sayfaları"
+      ln-about:
+        title: "{{product}} nedir?"
+        text: "Bu sayfa ürünü birkaç cümleyle ve kaynaklarıyla anlatır."
+      ln-specs:
+        title: "Teknik özellikler"
+        text: "Bu sayfa dilleri, sözleşmeleri, testleri ve lisansları sayılarla verir."
+      ln-architecture:
+        title: "Mimari"
+        text: "Bu sayfa {{product}} parçalarının birlikte nasıl çalıştığını anlatır."
+      ln-comparison:
+        title: "Karşılaştırma"
+        text: "Bu sayfa {{product}} ürününü Odoo ile, {{idp}} ürününü Auth0 ile karşılaştırır."
+      ln-faq:
+        title: "Sık sorulan sorular"
+        text: "Bu sayfa alıcıların ve geliştiricilerin sorularını kısaca cevaplar."
+      ln-enterprise:
+        title: "Kurumsal özellikler"
+        text: "Bu sayfa onaylı destek erişimini, izinli ağları ve değişmeyen denetim geçmişini anlatır."
+      ln-billing:
+        title: "Abonelik ve ödeme"
+        text: "Bu sayfa koddaki planları, ödemeleri ve faturaları anlatır."
+      ln-security:
+        title: "Güvenlik ve gizlilik"
+        text: "Bu sayfa {{product}} kodundaki korumaları anlatır."
+      ln-platform:
+        title: "Platform"
+        text: "Bu sayfa platformun bütün bölümlerini ve durumlarını gösterir."
