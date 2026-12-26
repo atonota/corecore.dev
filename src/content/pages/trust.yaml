@@ -46,6 +46,8 @@ sections:
     type: cards
     band: true
     items:
+      - { id: doc-sla, target: "/~page/sla" }
+      - { id: doc-questions, target: "/~page/security_questions" }
       - { id: doc-dpa, target: "/~page/data_processing" }
       - { id: doc-sub, target: "/~page/subprocessors" }
       - { id: doc-privacy, target: "/~page/privacy" }
@@ -137,7 +139,7 @@ translations:
         title: "Was die Statusangaben bedeuten"
       continuity:
         title: "Sicherung und Wiederherstellung"
-        text: "Was es heute im Code gibt. Ziele für Verfügbarkeit oder Wiederherstellungszeit veröffentlichen wir nicht, weil noch nichts in Betrieb ist."
+        text: "Was es heute im Code gibt. Die Ziele für Verfügbarkeit und Wiederherstellung stehen auf der Seite Service-Level."
       cont-predeploy:
         title: "Sicherung vor jedem Einspielen"
         text: "Vor jedem Einspielen entsteht eine Sicherung mit Prüfsummen."
@@ -165,6 +167,12 @@ translations:
       documents:
         title: "Dokumente"
         text: "Verträge und Datenschutzhinweise, alle an einem Ort."
+      doc-sla:
+        title: "Service-Level"
+        text: "Ziele für Verfügbarkeit, Wiederherstellung und Datenverlust."
+      doc-questions:
+        title: "Sicherheitsfragen"
+        text: "Antworten auf typische Fragen aus Sicherheitsfragebögen."
       doc-dpa:
         title: "Auftragsverarbeitungsvertrag"
         text: "Regelt, wie wir Daten in Ihrem Auftrag verarbeiten."
@@ -179,7 +187,7 @@ translations:
         text: "Unsere Erklärung zur Barrierefreiheit dieser Website."
       security-faq:
         title: "Häufige Fragen zur Sicherheit"
-        text: "Was Einkaufsabteilungen und Sicherheitsverantwortliche uns fragen, kurz beantwortet."
+        text: "Was Einkaufsabteilungen und Sicherheitsverantwortliche uns fragen, kurz beantwortet. Ausführliche Antworten stehen auf der Seite Sicherheitsfragen."
       tfaq-encryption:
         title: "Werden Daten verschlüsselt?"
         text: "Noch nicht alles ist eingerichtet. Der Code für verschlüsselte Sicherungen pro Site ist vorhanden, aber noch nicht eingeschaltet. Jede Umgebung wird von außen über HTTPS geprüft. Verschlüsselung im Ruhezustand nennen wir erst, wenn unser DevOps-Verantwortlicher sie eingerichtet und geprüft hat."
@@ -273,7 +281,7 @@ translations:
         title: "What the status labels mean"
       continuity:
         title: "Backup and recovery"
-        text: "What exists in the code today. We publish no availability or recovery time targets, because nothing is in operation yet."
+        text: "What exists in the code today. The targets for availability and recovery are on the service levels page."
       cont-predeploy:
         title: "Backup before every deployment"
         text: "A backup with checksums is taken before every deployment."
@@ -301,6 +309,12 @@ translations:
       documents:
         title: "Documents"
         text: "Agreements and privacy notices, all in one place."
+      doc-sla:
+        title: "Service levels"
+        text: "Targets for availability, recovery and data loss."
+      doc-questions:
+        title: "Security questions"
+        text: "Answers to typical security questionnaire questions."
       doc-dpa:
         title: "Data processing agreement"
         text: "Sets out how we process data on your behalf."
@@ -315,7 +329,7 @@ translations:
         text: "Our accessibility statement for this website."
       security-faq:
         title: "Frequently asked security questions"
-        text: "What procurement teams and security officers ask us, answered briefly."
+        text: "What procurement teams and security officers ask us, answered briefly. Fuller answers are on the security questions page."
       tfaq-encryption:
         title: "Is data encrypted?"
         text: "Not everything is in place yet. The code for encrypted per-site backups exists but is not switched on. Every environment is checked from outside over HTTPS. We will state encryption at rest only once our DevOps lead has set it up and verified it."
@@ -411,7 +425,7 @@ translations:
         title: "Durum etiketleri ne anlama gelir?"
       continuity:
         title: "Yedek ve geri yükleme"
-        text: "Bugün kodda bulunan önlemleri yazıyoruz. Ürün henüz çalışmıyor. Bu yüzden erişilebilirlik ya da geri yükleme süresi hedefi yayımlamıyoruz."
+        text: "Bugün kodda bulunan önlemleri yazıyoruz. Çalışma oranı ve kurtarma süresi hedefleri hizmet düzeyi sayfasındadır."
       cont-predeploy:
         title: "Her kurulumdan önce yedek"
         text: "Sistem her kurulumdan önce bir yedek alır. Yedeğin doğruluğu bir denetim değeriyle sınanır."
@@ -439,6 +453,12 @@ translations:
       documents:
         title: "Belgeler"
         text: "Sözleşmeler ve gizlilik bilgileri bu bölümdedir."
+      doc-sla:
+        title: "Hizmet düzeyi"
+        text: "Çalışma oranı, kurtarma süresi ve veri kaybı hedeflerini gösterir."
+      doc-questions:
+        title: "Güvenlik soruları"
+        text: "Kurumların sık sorduğu güvenlik sorularını cevaplar."
       doc-dpa:
         title: "Veri işleme sözleşmesi"
         text: "Verileri sizin adınıza nasıl işlediğimizi anlatır."
@@ -453,7 +473,7 @@ translations:
         text: "Bu sitenin erişilebilirlik bildirimidir."
       security-faq:
         title: "Güvenlik hakkında sık sorulan sorular"
-        text: "Satın alma ekipleri ve güvenlik sorumluları bize bu soruları sorar. Cevapları kısaca yazdık."
+        text: "Satın alma ekipleri ve güvenlik sorumluları bize bu soruları sorar. Cevapları kısaca yazdık. Daha ayrıntılı cevaplar güvenlik soruları sayfasındadır."
       tfaq-encryption:
         title: "Veriler şifreleniyor mu?"
         text: "Her şey henüz hazır değil. Her site için şifreli yedek kodu var. Bu kod henüz açık değil. Her ortam dışarıdan HTTPS ile denetlenir. DevOps sorumlumuz şifrelemeyi kurup denetleyecek. Ancak bundan sonra saklanan verinin şifrelendiğini yazacağız."

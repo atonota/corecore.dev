@@ -171,6 +171,23 @@ test('old job addresses lead to the new ones with a canonical link and noindex',
   }
 });
 
+// The fourth stage is called "Scale" in all three languages (owner's decision, 26 December 2026).
+// The renamed platform page keeps its old German and Turkish addresses as redirect pages.
+test('old platform page addresses lead to the new ones with a canonical link and noindex', async ({ request }) => {
+  const scale = RECORDS.features.find((x: any) => x.id === 'scale');
+  expect(scale.old_slugs).toEqual({ 'de-DE': 'skalierung', 'tr-TR': 'artan-kullanim' });
+  for (const [locale, prefix, folder] of [['de-DE', 'de', 'plattform'], ['tr-TR', 'tr', 'platform']] as const) {
+    const next = scale.translations[locale].slug;
+    expect(next).toBe('scale');
+    const res = await request.get(`${prefix}/${folder}/${scale.old_slugs[locale]}`);
+    expect(res.status(), `${prefix}/${folder}/${scale.old_slugs[locale]}`).toBe(200);
+    const html = await res.text();
+    expect(html).toContain(`http-equiv="refresh" content="0; url=/${prefix}/${folder}/${next}"`);
+    expect(html).toMatch(new RegExp(`<link rel="canonical" href="[^"]*/${prefix}/${folder}/${next}"`));
+    expect(html).toMatch(/<meta name="robots" content="noindex/);
+  }
+});
+
 test('form fields have their own surface: never the page or card colour, in light and dark', async ({ page }) => {
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });

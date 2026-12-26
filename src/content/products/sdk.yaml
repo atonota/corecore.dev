@@ -92,7 +92,7 @@ translations:
         text: "Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar. Der automatische Abgleich der Tarife ist noch nicht angeschlossen."
       billing:
         title: "Bezahlung und Rechnungen"
-        text: "Das System prüft die Signatur jeder Zahlungsmeldung. Eine Zahlung wird genau einmal verbucht. Der Start des Bezahlvorgangs und die türkische E-Rechnung sind geplant."
+        text: "Das System prüft die Signatur jeder Zahlungsmeldung. Eine Zahlung wird genau einmal verbucht. Der Start des Bezahlvorgangs ist geplant. {{product}} stellt keine türkischen E-Rechnungen für Kunden aus."
       identity:
         title: "Identität und Berechtigungen"
         text: "Die Anmeldung läuft über {{idp}}, den Identitätsdienst von {{product}}. Berechtigungen prüft immer der Server."
@@ -214,7 +214,7 @@ translations:
         text: "The trial lasts 14 days. After that, the application is read-only. The automatic plan sync is not connected yet."
       billing:
         title: "Payment and invoices"
-        text: "The system checks the signature of every payment notice. A payment is applied exactly once. Starting a checkout and the Turkish e-invoice are planned."
+        text: "The system checks the signature of every payment notice. A payment is applied exactly once. Starting a checkout is planned. {{product}} does not issue Turkish e-invoices for customers."
       identity:
         title: "Identity and permissions"
         text: "Sign-in runs through {{idp}}, the identity service of {{product}}. The server always checks permissions."
@@ -336,7 +336,7 @@ translations:
         text: "Deneme süresi 14 gündür. Süre bitince uygulamada yalnız okuma yapılır. Planların otomatik eşitlenmesi henüz bağlanmadı."
       billing:
         title: "Ödeme ve fatura"
-        text: "Sistem her ödeme bildiriminin imzasını denetler. Sistem bir ödemeyi yalnız bir kez işler. Ödemeyi başlatma adımı ve e-Fatura daha sonra gelecek."
+        text: "Sistem her ödeme bildiriminin imzasını denetler. Sistem bir ödemeyi yalnız bir kez işler. Ödemeyi başlatma adımı daha sonra gelecek. {{product}} müşteriler için e-Fatura kesmez."
       identity:
         title: "Kimlik ve yetki"
         text: "Kişiler {{idp}} ile giriş yapar. {{idp}}, {{product}} ürününün kimlik hizmetidir. Yetkileri her zaman sunucu denetler."

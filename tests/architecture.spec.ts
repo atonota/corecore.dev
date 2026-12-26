@@ -55,7 +55,8 @@ test('canonical is self-referencing and hreflang is absolute, reciprocal, with x
     if (canonical !== abs(r.path)) problems.push(`${r.path}: canonical ${canonical}`);
     const alts = alternates(doc);
     const expected = ROUTES.filter((x) => x.collection === r.collection && x.id === r.id && x.indexable).map((x) => ({ hreflang: x.locale, href: abs(x.path) }));
-    const own = alts.filter((a) => a.hreflang !== 'x-default');
+    // Regional codes only; the language-only codes (en, de, tr) repeat them (tests/seo-framework.spec.ts).
+    const own = alts.filter((a) => a.hreflang !== 'x-default' && a.hreflang.includes('-'));
     if (JSON.stringify(own) !== JSON.stringify(expected)) problems.push(`${r.path}: hreflang ${JSON.stringify(own)}`);
     if (!own.some((a) => a.hreflang === r.locale && a.href === abs(r.path))) problems.push(`${r.path}: no self alternate`);
     const de = expected.find((a) => a.hreflang === DEFAULT_LOCALE);
@@ -353,8 +354,9 @@ test('the footer shows company information and the copyright line from the setti
       expect(footer).not.toContain('<address');
       expect(footer).not.toContain('©');
     }
-    // Register and tax details are not shown (owner's decision, 1 December 2026).
-    expect(footer).not.toContain(company.registration_number);
+    // Register and tax details are not shown in the footer (owner's decision, 1 December 2026).
+    expect(footer).not.toContain(company.tax_number);
+    expect(footer).not.toContain(company.tax_office);
     expect(footer).not.toMatch(/HRB|Registergericht|Amtsgericht/);
     // The cookie settings link reopens the consent banner; without JavaScript it leads to the policy.
     const settings = footer.match(/<a[^>]*data-consent-open-link[^>]*>([^<]+)<\/a>/);

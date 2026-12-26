@@ -42,6 +42,21 @@
     "F4 hosting provider": {
       "hashes": [
         "294aa8d75483b8331e3ba6a7f24aea15202747f36de65197e7bc6194880b2558"
+      ],
+      "allowIn": [
+        "src/content/pages/subprocessors.yaml",
+        "src/content/pages/privacy.yaml",
+        "src/content/pages/data_processing.yaml",
+        "de/rechtliches/unterauftragsverarbeiter.html",
+        "en-gb/legal/sub-processors.html",
+        "tr/yasal/alt-veri-isleyenler.html",
+        "de/rechtliches/datenschutz.html",
+        "en-gb/legal/privacy.html",
+        "tr/yasal/gizlilik.html",
+        "de/rechtliches/auftragsverarbeitungsvertrag.html",
+        "en-gb/legal/data-processing-agreement.html",
+        "tr/yasal/veri-isleme-sozlesmesi.html",
+        "llms-full.txt"
       ]
     },
     "F5 IAM product": {

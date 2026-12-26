@@ -1,0 +1,151 @@
+id: kb-sign-in
+type: resource
+kind: guide
+owner: site-team
+image: head-contact
+order: 11
+product_ids: [panel]
+solution_ids: [oidc-sign-in]
+# Knowledge base (owner's brief of 26 December 2026). Sources: fact sheet section 2 (product repository main at
+# d5ca077): OIDC with PKCE, passkeys and WebAuthn, TOTP, magic link (300 s, single use, same browser), step-up
+# (300 s), sessions (1 h idle, 24 h), own sessions list and revoke, account linking, corporate identity provider,
+# recovery after a lost strong key with a separate reviewer. Social sign-in is switched off by default.
+translations:
+  de-DE:
+    status: published
+    slug: anmelden
+    title: "Anmelden: Passkey, TOTP, Link per E-Mail und Step-up"
+    summary: "Welche Anmeldearten {{idp}} bietet, wann {{product}} erneut nach der Anmeldung fragt und wie Sie Ihre eigenen Sitzungen sehen und beenden."
+    body: |
+      Sie melden sich immer unter der Adresse Ihres Unternehmens an. {{product}} leitet Sie dafür zu {{idp}} weiter. {{idp}} ist unser Produkt für Identität und Zugriff. Diese Website hat kein Anmeldeformular und fragt nie nach einem Passwort.
+
+      ## So läuft die Anmeldung
+
+      1. Sie öffnen die Adresse Ihres Unternehmens.
+      2. {{product}} leitet Sie zu {{idp}} weiter. Die Anmeldung nutzt OIDC mit PKCE. OIDC ist ein offener Standard für die Anmeldung. PKCE schützt die Anmeldung auf dem Weg.
+      3. Sie melden sich bei {{idp}} an.
+      4. {{product}} prüft die Antwort und öffnet die Sitzung. Das geschieht nur, wenn Sie Mitglied des Unternehmens dieser Site sind.
+
+      ## Anmeldearten
+
+      - **Passkey.** Ein Passkey ersetzt das Passwort. Ihr Gerät bestätigt die Anmeldung. Plattform-Administratoren müssen bei jeder Anmeldung einen Passkey oder Hardwareschlüssel nutzen.
+      - **TOTP.** Eine App zeigt einen Code mit 6 Ziffern. Normale Nutzer werden nur danach gefragt, wenn sie TOTP eingerichtet haben.
+      - **Link per E-Mail.** Der Link gilt 300 Sekunden, nur einmal und nur im selben Browser.
+      - **Passwort.** Es hat mindestens 12 Zeichen. Die letzten 5 Passwörter sind gesperrt.
+      - **Firmen-Identitätsdienst.** Eine Organisation kann die Anmeldung über ihren eigenen Dienst vorschreiben.
+
+      Soziale Anmeldungen sind vorbereitet, aber standardmäßig ausgeschaltet.
+
+      ## Erneute Anmeldung bei heiklen Aktionen
+
+      Manche Aktionen sind heikel. Dafür fragt {{product}} erneut nach der Anmeldung. Dieser Schritt heißt Step-up. Ihre letzte Anmeldung darf dann höchstens 300 Sekunden alt sein.
+
+      ## Sitzungen
+
+      - Eine Sitzung endet nach 1 Stunde ohne Aktivität und spätestens nach 24 Stunden.
+      - Sie sehen Ihre eigenen Sitzungen mit Geräteart und gekürzter IP-Adresse.
+      - Sie können jede Ihrer Sitzungen einzeln beenden.
+      - Melden Sie sich bei {{idp}} ab, endet auch die Sitzung in {{product}}.
+
+      ## Konten verknüpfen und Zugang wiederherstellen
+
+      - Ein zweites Anmeldekonto wird nur verknüpft, wenn die E-Mail-Adresse bestätigt ist und Sie Ihr Passwort erneut eingeben.
+      - Haben Sie einen Passkey oder Hardwareschlüssel verloren, prüft eine zweite Person Ihre Anfrage auf Wiederherstellung.
+
+      Mehr dazu unter [Identität und Zugriff](/~features/identity-access) und im Leitfaden [Anmeldung mit OIDC](/~resources/oidc-guide).
+
+      ## Stand
+
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Ein vollständiger Test gegen einen laufenden Identitätsdienst steht noch aus. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+  en-GB:
+    status: published
+    slug: signing-in
+    title: "Signing in: passkey, TOTP, email link and step-up"
+    summary: "Which sign-in methods {{idp}} offers, when {{product}} asks you to sign in again, and how you see and end your own sessions."
+    body: |
+      You always sign in at your company's own address. {{product}} sends you to {{idp}} for this. {{idp}} is our identity and access product. This website has no sign-in form and never asks for a password.
+
+      ## How sign-in works
+
+      1. You open your company's address.
+      2. {{product}} sends you to {{idp}}. Sign-in uses OIDC with PKCE. OIDC is an open standard for sign-in. PKCE protects the sign-in on its way.
+      3. You sign in at {{idp}}.
+      4. {{product}} checks the answer and opens the session. It does so only if you are a member of the company of this site.
+
+      ## Sign-in methods
+
+      - **Passkey.** A passkey replaces the password. Your device confirms the sign-in. Platform administrators must use a passkey or hardware key at every sign-in.
+      - **TOTP.** An app shows a 6-digit code. Normal users are asked for it only if they have set up TOTP.
+      - **Email link.** The link is valid for 300 seconds, once, and only in the same browser.
+      - **Password.** It has at least 12 characters. The last 5 passwords are blocked.
+      - **Corporate identity provider.** An organisation can require sign-in through its own provider.
+
+      Social sign-in is prepared but switched off by default.
+
+      ## Signing in again for sensitive actions
+
+      Some actions are sensitive. For these, {{product}} asks you to sign in again. This step is called step-up. Your last sign-in may then be at most 300 seconds old.
+
+      ## Sessions
+
+      - A session ends after 1 hour without activity and after 24 hours at the latest.
+      - You see your own sessions with the device type and a shortened IP address.
+      - You can end each of your sessions on its own.
+      - When you sign out of {{idp}}, the session in {{product}} ends too.
+
+      ## Linking accounts and recovering access
+
+      - A second sign-in account is linked only if the email address is confirmed and you enter your password again.
+      - If you have lost a passkey or hardware key, a second person reviews your recovery request.
+
+      More on [identity and access](/~features/identity-access) and in the guide [sign-in with OIDC](/~resources/oidc-guide).
+
+      ## Status
+
+      The code is merged into the main branch of the product repository and covered by tests. A full test against a running identity service is still open. The environments are not installed yet. Our DevOps lead carries out the installation.
+  tr-TR:
+    status: published
+    slug: giris-yapma
+    title: "Giriş yapma: geçiş anahtarı, TOTP, e-posta bağlantısı"
+    summary: "Bu rehber {{idp}} ile giriş yollarını anlatır. Rehber, girişin ne zaman yeniden istendiğini de anlatır. Oturumlarınızı kapatmayı da gösterir."
+    body: |
+      Her zaman şirketinizin kendi adresinden giriş yaparsınız. Ürün sizi bunun için {{idp}} sayfasına gönderir. Biz {{idp}} ürününü kimlik ve erişim için geliştirdik. Bu sitede giriş formu yoktur. Bu site sizden hiçbir zaman parola istemez.
+
+      ## Giriş nasıl çalışır?
+
+      1. Şirketinizin adresini açın.
+      2. {{product}} sizi {{idp}} sayfasına gönderir. Giriş OIDC ve PKCE ile çalışır. OIDC, giriş için açık bir standarttır. PKCE, girişi yolda korur.
+      3. {{idp}} sayfasında giriş yapın.
+      4. {{product}} gelen cevabı denetler ve oturumu açar. Siz bu sitenin şirketine üyeyseniz oturum açılır.
+
+      ## Giriş yolları
+
+      - **Geçiş anahtarı.** Geçiş anahtarı (passkey) parolanın yerini alır. Girişi cihazınız onaylar. Platform yöneticileri her girişte geçiş anahtarı ya da donanım anahtarı kullanmak zorundadır.
+      - **TOTP.** Bir uygulama 6 haneli bir kod gösterir. Normal kullanıcı TOTP kurduysa sistem bu kodu sorar.
+      - **E-posta bağlantısı.** Bağlantı 300 saniye geçerlidir. Bağlantı yalnız bir kez ve aynı tarayıcıda çalışır.
+      - **Parola.** Parola en az 12 karakterdir. Son 5 parolanızı yeniden kullanamazsınız.
+      - **Kurumun kimlik hizmeti.** Bir kurum, girişin kendi kimlik hizmetiyle yapılmasını zorunlu kılabilir.
+
+      Sosyal ağ hesaplarıyla giriş hazırdır. Bu giriş yolları başlangıçta kapalıdır.
+
+      ## Hassas işlerde yeniden giriş
+
+      Bazı işler hassastır. Bu işlerde {{product}} sizden yeniden giriş ister. Bu adımın adı step-up olur. Son girişiniz en çok 300 saniye önce yapılmış olmalıdır.
+
+      ## Oturumlar
+
+      - Oturum bir saat hareketsiz kalırsa kapanır. Her oturum en geç 24 saat sonra kapanır.
+      - Kendi oturumlarınızı görürsünüz. Listede cihaz türü ve kısaltılmış IP adresi vardır. IP adresi, bir cihazın internetteki adresidir.
+      - Her oturumunuzu tek tek kapatabilirsiniz.
+      - {{idp}} üzerinden çıkış yaparsanız {{product}} oturumu da kapanır.
+
+      ## Hesap bağlama ve erişimi geri alma
+
+      - İkinci bir giriş hesabını bağlamak için iki koşul gerekir. E-posta adresiniz doğrulanmış olmalıdır. Parolanızı da yeniden yazmalısınız.
+      - Geçiş anahtarınızı ya da donanım anahtarınızı kaybettiyseniz ikinci bir kişi geri alma isteğinizi inceler.
+
+      Ayrıntılar [kimlik ve erişim](/~features/identity-access) sayfasındadır. [OIDC ile giriş](/~resources/oidc-guide) rehberini de okuyabilirsiniz.
+
+      ## Bugünkü durum
+
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Çalışan bir kimlik hizmetiyle tam deneme henüz yapılmadı. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

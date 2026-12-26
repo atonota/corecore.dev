@@ -1,0 +1,149 @@
+id: kb-data-export
+type: resource
+kind: guide
+owner: site-team
+image: head-suppliers
+order: 13
+product_ids: [panel, sdk]
+# Knowledge base (owner's brief of 26 December 2026). Sources in the product repository (main at d5ca077):
+# the collection contract getOrganizationDeliveryPackage (System Manager only, own
+# organization only, records/<DocType>.json and files/<id>/<name>, manifest with size and SHA-256, complete or not
+# sent, 256 MiB attachment limit, read with the caller's rights; 5 per hour per fact sheet), CSV export with formula
+# cells neutralised (PR #663), the identity contract requestPersonalData (signed-in user,
+# signed download link by email to the user's own address, 10 per hour; called by the panel's data transfer page).
+translations:
+  de-DE:
+    status: published
+    slug: daten-exportieren
+    title: "Daten exportieren: Lieferpaket und Kopie der eigenen Daten"
+    summary: "Wie eine Firma alle Datensätze und Anhänge in einem Paket erhält, wie Listen als CSV exportiert werden und wie Sie eine Kopie Ihrer Daten anfordern."
+    body: |
+      Ihre Daten gehören Ihnen. {{product}} bietet drei Wege, Daten mitzunehmen: das Lieferpaket der Organisation, den Export von Listen und die Kopie der eigenen personenbezogenen Daten.
+
+      ## Das Lieferpaket der Organisation
+
+      Das Lieferpaket ist ein Archiv mit allen Datensätzen und Anhängen Ihrer Organisation.
+
+      1. Melden Sie sich mit der Rolle „System Manager“ an.
+      2. Fordern Sie das Paket für Ihre eigene Organisation an.
+      3. Das System liest jeden Datensatz und jede Datei mit Ihren Rechten.
+      4. Sie erhalten das Archiv direkt als Antwort. Einen Link zum Herunterladen gibt es nicht.
+
+      So ist das Paket aufgebaut:
+
+      - Die Datensätze liegen als JSON-Dateien vor, eine Datei je Datensatzart. JSON ist ein offenes Textformat für Daten.
+      - Jede Datei liegt in einem eigenen Ordner.
+      - Eine Liste nennt jede Datei mit Größe und Prüfsumme (SHA-256). So prüfen Sie, ob alles vollständig angekommen ist.
+
+      Das Paket ist vollständig oder es kommt gar nicht. Können Sie einen Datensatz nicht lesen, lehnt das System die Anfrage ab. Das gilt auch, wenn die Anhänge zusammen größer als 256 MiB sind. Eine Person kann höchstens 5 Pakete pro Stunde anfordern. Sicherungen des Servers gehören nicht zum Paket.
+
+      ## Listen exportieren
+
+      Sie können eine Liste als CSV-Datei exportieren. CSV ist ein einfaches Tabellenformat. Zellen, die wie eine Formel beginnen, entschärft das System. So startet beim Öffnen in einer Tabellenkalkulation keine fremde Formel.
+
+      ## Eine Kopie Ihrer eigenen Daten
+
+      Jede angemeldete Person kann eine Kopie ihrer personenbezogenen Daten anfordern. Das KVKK, das türkische Datenschutzgesetz, gibt dieses Recht.
+
+      1. Öffnen Sie im Panel die Seite für Datenübertragung.
+      2. Fordern Sie eine Kopie Ihrer Daten an.
+      3. Das System erstellt die Datei.
+      4. Sie erhalten einen signierten Link per E-Mail an Ihre eigene Adresse.
+
+      Eine Person kann höchstens 10 Anfragen pro Stunde stellen. Sie sehen nur Ihre eigenen Anfragen.
+
+      Mehr dazu unter [Sicherheit und Datenschutz](/~features/security) und [Unternehmensfunktionen](/~features/enterprise).
+
+      ## Stand
+
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+  en-GB:
+    status: published
+    slug: exporting-data
+    title: "Exporting data: delivery package and a copy of your own data"
+    summary: "How a company receives all its records and attachments in one package, how lists are exported as CSV and how you request a copy of your data."
+    body: |
+      Your data belongs to you. {{product}} offers three ways to take data with you: the organisation's delivery package, list exports and the copy of your own personal data.
+
+      ## The organisation's delivery package
+
+      The delivery package is one archive with all records and attachments of your organisation.
+
+      1. Sign in with the “System Manager” role.
+      2. Request the package for your own organisation.
+      3. The system reads every record and every file with your rights.
+      4. You receive the archive directly as the answer. There is no download link.
+
+      This is how the package is built:
+
+      - The records are JSON files, one file per record type. JSON is an open text format for data.
+      - Every file sits in its own folder.
+      - A list names every file with its size and checksum (SHA-256). This lets you check that everything arrived complete.
+
+      The package is complete or it is not sent. If you cannot read a record, the system refuses the request. The same holds if the attachments together are larger than 256 MiB. One person can request at most 5 packages per hour. Server backups are not part of the package.
+
+      ## Exporting lists
+
+      You can export a list as a CSV file. CSV is a simple table format. The system defuses cells that start like a formula. So no foreign formula runs when you open the file in a spreadsheet.
+
+      ## A copy of your own data
+
+      Every signed-in person can request a copy of their personal data. KVKK, the Turkish data protection law, gives this right.
+
+      1. Open the data transfer page in the panel.
+      2. Request a copy of your data.
+      3. The system builds the file.
+      4. You receive a signed link by email at your own address.
+
+      One person can make at most 10 requests per hour. You see only your own requests.
+
+      More on [security and privacy](/~features/security) and [enterprise features](/~features/enterprise).
+
+      ## Status
+
+      The code is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+  tr-TR:
+    status: published
+    slug: verileri-disa-aktarma
+    title: "Verileri dışa aktarma: teslim paketi ve kendi verinizin kopyası"
+    summary: "Şirketin bütün kayıtlarını ve eklerini tek pakette nasıl alacağını anlatır. Listeleri CSV olarak indirmeyi ve verinizin kopyasını istemeyi de anlatır."
+    body: |
+      Verileriniz size aittir. {{product}} verileri almanız için üç yol sunar. Birinci yol kurumun teslim paketidir. İkinci yol listeleri dışa aktarmaktır. Üçüncü yol kendi kişisel verinizin kopyasıdır.
+
+      ## Kurumun teslim paketi
+
+      Teslim paketi, kurumunuzun bütün kayıtlarını ve eklerini taşıyan tek bir arşiv dosyasıdır.
+
+      1. “System Manager” rolüyle giriş yapın.
+      2. Kendi kurumunuz için paketi isteyin.
+      3. Sistem her kaydı ve her dosyayı sizin haklarınızla okur.
+      4. Arşiv doğrudan size gelir. Ayrı bir indirme bağlantısı yoktur.
+
+      Paketin içi şöyledir:
+
+      - Kayıtlar JSON dosyalarındadır. Her kayıt türü için bir dosya vardır. JSON, veriler için açık bir metin biçimidir.
+      - Her ek dosya kendi klasöründe durur.
+      - Bir liste her dosyanın boyutunu ve denetim değerini gösterir. Denetim değerinin adı SHA-256'dır. Bu değerle her şeyin eksiksiz geldiğini denetlersiniz.
+
+      Paket ya eksiksiz gelir ya da hiç gelmez. Okuyamadığınız bir kayıt varsa sistem isteği reddeder. Ekler toplam 256 MiB'tan büyükse sistem yine reddeder. Bir kişi bir saatte en çok 5 paket isteyebilir. Sunucunun yedekleri pakete girmez.
+
+      ## Listeleri dışa aktarın
+
+      Bir listeyi CSV dosyası olarak indirebilirsiniz. CSV, basit bir tablo biçimidir. Bazı hücreler formül gibi başlar. Sistem bu hücreleri zararsız yapar. Böylece dosyayı bir tablo programında açınca yabancı bir formül çalışmaz.
+
+      ## Kendi verinizin kopyası
+
+      Giriş yapan her kişi kendi kişisel verisinin kopyasını isteyebilir. Bu hakkı KVKK verir. KVKK, Türkiye'nin kişisel verileri koruma kanunudur.
+
+      1. Paneldeki veri aktarma sayfasını açın.
+      2. Verinizin kopyasını isteyin.
+      3. Sistem dosyayı hazırlar.
+      4. Sistem kendi e-posta adresinize imzalı bir indirme bağlantısı gönderir.
+
+      Bir kişi bir saatte en çok 10 istek gönderebilir. Siz yalnız kendi isteklerinizi görürsünüz.
+
+      Ayrıntılar [güvenlik ve gizlilik](/~features/security) ile [kurumsal özellikler](/~features/enterprise) sayfalarındadır.
+
+      ## Bugünkü durum
+
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

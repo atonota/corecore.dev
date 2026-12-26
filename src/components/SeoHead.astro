@@ -106,6 +106,9 @@ const graph = jsonLdGraph({
 {robots && <meta name="googlebot" content={robots} />}
 {canonical && <link rel="canonical" href={canonical} />}
 {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.url} />)}
+{/* Language-only codes for the target markets outside the locale's own region (USA, Canada, Australia
+    read en-GB; Switzerland and Austria read de-DE): each language has exactly one version. */}
+{!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale.slice(0, 2)} href={a.url} />)}
 {!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.url} />}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content={site.themeColor.light} />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content={site.themeColor.dark} />

@@ -2,19 +2,30 @@ id: privacy
 type: page
 owner: site-team
 legal: true
+# Draft privacy notice awaiting legal review. The first sections describe what this website really does.
+# The service sections follow the owner's decisions of 26 December 2026: real company data (company
+# tokens), sub-processors and payment providers by name (the hosting provider's name is allowed on this
+# page only through scripts/white-label-hashes.json, allowIn), sign-in logs kept 2 years (Law No. 5651),
+# outside Türkiye the payment provider is the Merchant of Record. Open points (legal preparation file):
+# the KVKK transfer safeguard and the EU clauses are being prepared. No representative, DPO,
+# registration or certification is claimed. No Russian provider is named.
 sections:
   - { id: summary, type: prose }
   - { id: hosting, type: prose }
   - { id: storage, type: prose }
   - { id: cookies, type: prose }
   - { id: forms, type: prose }
-  - { id: controller, type: prose, demo: true }
+  - { id: controller, type: prose }
+  - { id: service, type: prose }
+  - { id: payments, type: prose }
+  - { id: recipients, type: prose }
+  - { id: transfers, type: prose }
   - { id: rights, type: prose }
 translations:
   de-DE:
     status: published
     title: Datenschutzhinweis
-    summary: Dieser Hinweis erklärt, welche Daten beim Besuch dieser Website anfallen und was mit ihnen geschieht.
+    summary: Dieser Hinweis erklärt, welche Daten beim Besuch dieser Website anfallen. Er nennt auch die Regeln und Dienstleister für den Dienst.
     texts:
       summary:
         title: Kurz gesagt
@@ -22,6 +33,7 @@ translations:
           - Diese Website erhebt selbst keine personenbezogenen Daten.
           - Sie setzt keine Cookies und keine Analysewerkzeuge ein.
           - Sie lädt keine Skripte, Schriften oder Bilder von anderen Anbietern.
+          - {{product}} ist noch nicht installiert. Für den Dienst gelten die Abschnitte ab „Der Dienst {{product}}“.
       hosting:
         title: Hosting durch GitHub Pages
         md: |
@@ -51,21 +63,62 @@ translations:
       controller:
         title: Verantwortliche Stelle
         md: |
-          Die Angaben zum Unternehmen fehlen noch. Die folgenden Zeilen sind Platzhalter.
+          Verantwortlich für diese Website und für die Daten unserer eigenen Kunden ist:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
+          {{company_name}}\
+          {{company_address}}
+      service:
+        title: Der Dienst {{product}}
+        md: |
+          {{product}} ist noch nicht installiert. Heute verarbeiten wir keine Kundendaten. Sobald der Dienst läuft, gilt Folgendes:
 
-          E-Mail: datenschutz@example.com, Telefon: +49 30 1234567
+          - **Daten der Kundenfirmen.** Jede Kundenfirma entscheidet über die Daten ihrer Beschäftigten und ihrer Kunden. Sie ist dafür verantwortlich. Wir verarbeiten diese Daten nur in ihrem Auftrag. Das regelt der [Auftragsverarbeitungsvertrag](/~page/data_processing).
+          - **Daten unserer eigenen Kunden.** Für Konten, Rechnungen, Vertrieb und Support unserer Kunden sind wir selbst verantwortlich.
+          - **Anmeldeprotokolle.** Bei jeder Anmeldung speichert das System die IP-Adresse und die Uhrzeit. Wir bewahren diese Protokolle 2 Jahre auf. Das türkische Gesetz Nr. 5651 erlaubt höchstens 2 Jahre.
+      payments:
+        title: Zahlungen und Rechnungen
+        md: |
+          Der Bezahlvorgang ist noch nicht angeschlossen. Sobald er läuft, gilt Folgendes:
+
+          - **In der Türkei** wickelt iyzico die Kartenzahlung ab. Wir stellen die Rechnung selbst aus, als e-Fatura oder e-Arşiv.
+          - **Außerhalb der Türkei** ist Paddle der Händler (Merchant of Record). Paddle verkauft den Dienst und stellt die Rechnung aus. Paddle erhält dafür die Angaben, die für Zahlung und Rechnung nötig sind.
+      recipients:
+        title: Dienstleister
+        md: |
+          Diese Dienstleister arbeiten für uns:
+
+          - **Hetzner**, ein Unternehmen mit Sitz in Deutschland, betreibt Server für {{product}} und für den Anmeldedienst {{idp}}.
+          - **Amazon Web Services (AWS)** betreibt weitere Server. Die Region dieser Server ist noch nicht festgelegt.
+          - **iyzico** wickelt Kartenzahlungen in der Türkei ab.
+          - **Paddle** verkauft den Dienst außerhalb der Türkei und stellt dort die Rechnung aus.
+          - **GitHub Pages** liefert unsere Websites aus.
+
+          Die vollständige Liste steht auf der Seite [Unterauftragsverarbeiter](/~page/subprocessors).
+      transfers:
+        title: Übermittlung in andere Länder
+        md: |
+          - **Daten aus der Türkei.** Für eine Übermittlung ins Ausland verlangt das türkische Datenschutzgesetz KVKK eine Schutzmaßnahme, etwa einen Standardvertrag. Diese Schutzmaßnahme bereiten wir vor. Bis sie besteht, gehen keine echten personenbezogenen Daten aus der Türkei auf Server im Ausland.
+          - **Daten aus der EU, dem EWR, dem Vereinigten Königreich und der Schweiz.** Wir sitzen in der Türkei. Für den Zugriff aus der Türkei bereiten wir die Standardvertragsklauseln der EU und ihre Zusätze für das Vereinigte Königreich und die Schweiz vor.
       rights:
         title: Ihre Rechte
         md: |
-          Nach der DSGVO und nach dem türkischen Datenschutzgesetz KVKK stehen Ihnen Rechte zu, darunter Auskunft, Berichtigung, Löschung und Widerspruch.
+          Welche Gesetze für Sie gelten, hängt von Ihrem Land ab. Für uns sind diese Gesetze maßgeblich:
+
+          - das türkische Datenschutzgesetz KVKK,
+          - die DSGVO in der EU und im EWR, zum Beispiel in Deutschland, Frankreich, Spanien, Schweden, Finnland und Norwegen,
+          - die UK GDPR im Vereinigten Königreich,
+          - das Schweizer Datenschutzgesetz (nDSG),
+          - CCPA und CPRA in Kalifornien, USA,
+          - PIPEDA in Kanada,
+          - der Privacy Act 1988 in Australien.
+
+          Diese Gesetze geben Ihnen Rechte, darunter Auskunft, Berichtigung, Löschung und Widerspruch. Sie können sich auch bei der Datenschutzbehörde Ihres Landes beschweren.
 
           Fragen zu diesem Hinweis können Sie öffentlich in den [Issues dieser Website]({{issues}}) stellen. Die Issues liegen bei GitHub. Für sie gilt die [Datenschutzerklärung von GitHub]({{github_privacy}}). Bitte teilen Sie dort keine persönlichen Angaben.
   en-GB:
     status: published
     title: Privacy notice
-    summary: This notice explains what data is generated when you visit this website and what happens to it.
+    summary: This notice explains what data is generated when you visit this website. It also sets out the rules and providers for the service.
     texts:
       summary:
         title: In short
@@ -73,6 +126,7 @@ translations:
           - This website collects no personal data itself.
           - It uses no cookies and no analytics tools.
           - It loads no scripts, fonts or images from other providers.
+          - {{product}} is not deployed yet. The sections from “The {{product}} service” onwards apply to the service.
       hosting:
         title: Hosting by GitHub Pages
         md: |
@@ -102,21 +156,62 @@ translations:
       controller:
         title: Controller
         md: |
-          The company details are not filled in yet. The following lines are placeholders.
+          The controller for this website and for the data of our own customers is:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
+          {{company_name}}\
+          {{company_address}}
+      service:
+        title: The {{product}} service
+        md: |
+          {{product}} is not deployed yet. We process no customer data today. Once the service runs, the following applies:
 
-          Email: datenschutz@example.com, telephone: +49 30 1234567
+          - **Data of customer companies.** Each customer company decides about the data of its staff and its customers. It is the controller of that data. We process this data only on its behalf. The [data processing agreement](/~page/data_processing) governs this.
+          - **Data of our own customers.** We are the controller for the accounts, invoices, sales and support records of our customers.
+          - **Sign-in logs.** At each sign-in, the system stores the IP address and the time. We keep these logs for 2 years. Turkish Law No. 5651 allows at most 2 years.
+      payments:
+        title: Payments and invoices
+        md: |
+          Checkout is not connected yet. Once it runs, the following applies:
+
+          - **In Türkiye**, iyzico processes the card payment. We issue the invoice ourselves, as an e-Fatura or e-Arşiv document.
+          - **Outside Türkiye**, Paddle is the Merchant of Record. Paddle sells the service and issues the invoice. For this, Paddle receives the details needed for payment and invoice.
+      recipients:
+        title: Providers
+        md: |
+          These providers work for us:
+
+          - **Hetzner**, a company based in Germany, runs servers for {{product}} and for the sign-in service {{idp}}.
+          - **Amazon Web Services (AWS)** runs further servers. The region of these servers is not decided yet.
+          - **iyzico** processes card payments in Türkiye.
+          - **Paddle** sells the service outside Türkiye and issues the invoice there.
+          - **GitHub Pages** serves our websites.
+
+          The full list is on the [sub-processors](/~page/subprocessors) page.
+      transfers:
+        title: Transfers to other countries
+        md: |
+          - **Data from Türkiye.** For a transfer abroad, KVKK, the Turkish data protection law, requires a safeguard, such as a standard contract. We are preparing this safeguard. Until it is in place, no real personal data from Türkiye goes to servers abroad.
+          - **Data from the EU, the EEA, the United Kingdom and Switzerland.** We are based in Türkiye. For access from Türkiye, we are preparing the EU standard contractual clauses and their addenda for the United Kingdom and Switzerland.
       rights:
         title: Your rights
         md: |
-          Under the GDPR and under KVKK, the Turkish data protection law, you have rights including access, rectification, erasure and objection.
+          Which laws apply to you depends on your country. These laws govern our work:
+
+          - KVKK, the Turkish data protection law,
+          - the GDPR in the EU and the EEA, for example in Germany, France, Spain, Sweden, Finland and Norway,
+          - the UK GDPR in the United Kingdom,
+          - the Swiss Federal Act on Data Protection (nFADP),
+          - the CCPA and the CPRA in California, USA,
+          - PIPEDA in Canada,
+          - the Privacy Act 1988 in Australia.
+
+          These laws give you rights including access, rectification, erasure and objection. You may also complain to the data protection authority of your country.
 
           You may ask questions about this notice publicly in [this website's issues]({{issues}}). The issues are hosted on GitHub. [GitHub's privacy statement]({{github_privacy}}) applies to them. Please do not share personal details there.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
-    summary: Bu bildirim, siteyi ziyaret edince hangi verilerin oluştuğunu anlatır. Bildirim bu verilere ne olduğunu da anlatır.
+    summary: Bu bildirim, siteyi ziyaret edince hangi verilerin oluştuğunu anlatır. Bildirim, hizmetin kurallarını ve hizmet aldığımız şirketleri de anlatır.
     texts:
       summary:
         title: Kısaca
@@ -124,6 +219,7 @@ translations:
           - Bu site kendi başına hiçbir kişisel veri toplamaz.
           - Bu site çerez ya da analiz aracı kullanmaz. Çerez, bir sitenin tarayıcınıza bıraktığı küçük bir dosyadır.
           - Bu site başka sağlayıcılardan betik, yazı tipi veya görsel yüklemez. Betik, sayfada çalışan küçük bir programdır.
+          - {{product}} henüz kurulmadı. “{{product}} hizmeti” bölümü ve sonraki bölümler hizmeti anlatır.
       hosting:
         title: GitHub Pages ile barındırma
         md: |
@@ -153,14 +249,57 @@ translations:
       controller:
         title: Veri sorumlusu
         md: |
-          Şirket bilgileri henüz girilmedi. Aşağıdaki satırlar yer tutucudur.
+          Veri sorumlusu, verilerin neden ve nasıl işleneceğine karar veren şirkettir. Bu sitenin veri sorumlusu şu şirkettir:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
+          {{company_name}}\
+          {{company_address}}
 
-          E-posta: datenschutz@example.com. Telefon: +49 30 1234567
+          Bu şirket kendi müşterilerinin verilerinin de veri sorumlusudur.
+      service:
+        title: "{{product}} hizmeti"
+        md: |
+          {{product}} henüz kurulmadı. Bugün hiçbir müşteri verisini işlemiyoruz. Hizmet çalışmaya başlayınca şu kurallar geçerli olur:
+
+          - **Müşteri şirketlerin verileri.** Her müşteri şirket, çalışanlarının ve müşterilerinin verileri hakkında karar verir. Bu verilerin veri sorumlusu o şirkettir. Biz bu verileri yalnız o şirket adına işleriz. [Veri işleme sözleşmesi](/~page/data_processing) bu işi düzenler.
+          - **Kendi müşterilerimizin verileri.** Müşterilerimizin hesap, fatura, satış ve destek kayıtlarının veri sorumlusu biziz.
+          - **Giriş kayıtları.** Kişi her giriş yaptığında sistem IP adresini ve saati kaydeder. Bu kayıtları 2 yıl saklarız. Türkiye'deki 5651 sayılı Kanun en çok 2 yıla izin verir.
+      payments:
+        title: Ödemeler ve faturalar
+        md: |
+          Ödemeyi başlatma adımı henüz bağlanmadı. Bu adım çalışınca şu kurallar geçerli olur:
+
+          - **Türkiye'de** kart ödemesini iyzico alır. Faturayı biz keseriz. Fatura e-Fatura ya da e-Arşiv olarak kesilir. e-Fatura ve e-Arşiv, elektronik fatura türleridir.
+          - **Türkiye dışında** satıcı Paddle olur. Paddle hizmeti satar ve faturayı keser. Bu iş için Paddle ödeme ve fatura bilgilerini alır.
+      recipients:
+        title: Hizmet aldığımız şirketler
+        md: |
+          Şu şirketler bizim için çalışır:
+
+          - **Hetzner** merkezi Almanya'da olan bir şirkettir. Hetzner, {{product}} ve giriş hizmeti {{idp}} için sunucu sağlar.
+          - **Amazon Web Services (AWS)** başka sunucular sağlar. Bu sunucuların bölgesi henüz seçilmedi.
+          - **iyzico** Türkiye'deki kart ödemelerini alır.
+          - **Paddle** hizmeti Türkiye dışında satar. Paddle bu satışların faturasını da keser.
+          - **GitHub Pages** sitelerimizi yayımlar.
+
+          Listenin tamamı [alt veri işleyenler](/~page/subprocessors) sayfasındadır.
+      transfers:
+        title: Verilerin başka ülkelere aktarılması
+        md: |
+          - **Türkiye'deki kişilerin verileri.** KVKK, verinin yurt dışına gitmesi için bir güvence ister. KVKK, Türkiye'deki kişisel veri kanunudur. Bu güvence örneğin standart bir sözleşme olabilir. Bu güvenceyi hazırlıyoruz. Güvence kurulmadan Türkiye'deki kişilerin gerçek verileri yurt dışındaki sunuculara gitmez.
+          - **Avrupa'daki kişilerin verileri.** Bu kural Avrupa Birliği, Birleşik Krallık ve İsviçre için geçerlidir. Biz Türkiye'deyiz. Bu yüzden Türkiye'den erişim için de bir güvence gerekir. Avrupa Birliği'nin standart sözleşmesini hazırlıyoruz. Birleşik Krallık ve İsviçre için bu sözleşmenin eklerini de hazırlıyoruz.
       rights:
         title: Haklarınız
         md: |
-          Avrupa Birliği Genel Veri Koruma Tüzüğü size bazı haklar tanır. Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK) da size haklar tanır. Bilgi alma, düzeltme, silme ve itiraz bu haklardandır.
+          Size hangi kanunun uygulanacağı ülkenize göre değişir. Biz şu kanunlara göre çalışırız:
+
+          - Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK),
+          - Avrupa Birliği'nin veri koruma tüzüğü (GDPR), örneğin Almanya, Fransa, İspanya, İsveç, Finlandiya ve Norveç'te,
+          - Birleşik Krallık'taki UK GDPR,
+          - İsviçre'deki veri koruma kanunu (nFADP),
+          - ABD'nin Kaliforniya eyaletindeki CCPA ve CPRA,
+          - Kanada'daki PIPEDA,
+          - Avustralya'daki Privacy Act 1988.
+
+          Bu kanunlar size bazı haklar tanır. Bilgi alma, düzeltme, silme ve itiraz bu haklardandır. Ülkenizdeki veri koruma kurumuna da şikâyette bulunabilirsiniz.
 
           Bu bildirimle ilgili sorularınızı [sitenin GitHub kayıtlarında]({{issues}}) sorabilirsiniz. Bu kayıtları herkes okuyabilir. Kayıtlar GitHub'da durur. Bu kayıtlar için [GitHub gizlilik bildirimi]({{github_privacy}}) geçerlidir. Lütfen orada kişisel bilgi paylaşmayın.

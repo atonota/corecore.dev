@@ -27,7 +27,7 @@ translations:
 
       - Ein Container-Image je Komponente und ein Edge-Proxy vor den Diensten.
       - Ein Übungsablauf für die Wiederherstellung auf einer lokalen Umgebung.
-      - Gestaffelte Upgrades von Sites und das Behalten der letzten guten Sicherung. [Mehr zur Skalierung](/~features/scale)
+      - Gestaffelte Upgrades von Sites und das Behalten der letzten guten Sicherung. [Mehr zur Stufe Scale](/~features/scale)
 
       Zusagen zu Verfügbarkeit oder Reaktionszeiten geben wir erst, wenn wir sie messen können. Umfang und Preis legen wir gemeinsam im Angebot fest.
   en-GB:
@@ -78,6 +78,6 @@ translations:
       - Her parçanın kendi kapsayıcı kalıbı var. Kapsayıcı, bir programı kendi kutusunda çalıştıran yapıdır.
       - Hizmetlerin önünde bir giriş sunucusu var.
       - Yerel bir ortamda geri yükleme denemesi yapılabilir.
-      - Siteler sırayla güncellenir. Sistem son sağlam yedeği saklar. [Artan kullanım sayfasını okuyun](/~features/scale)
+      - Siteler sırayla güncellenir. Sistem son sağlam yedeği saklar. [Scale sayfasını okuyun](/~features/scale)
 
       Ölçmeden çalışma süresi ya da yanıt süresi sözü vermiyoruz. Kapsamı ve fiyatı teklifte birlikte belirleriz.

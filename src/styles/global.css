@@ -1700,6 +1700,7 @@ pre {
   grid-template-columns: minmax(0, max-content);
   align-items: center;
   min-height: var(--hit);
+  min-width: var(--hit);
 }
 
 /* ---------- Tables ---------- */
