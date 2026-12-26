@@ -132,7 +132,7 @@ translations:
           - **Echte Daten erst nach Prüfung.** Echte personenbezogene Daten aus der Türkei bleiben gesperrt, bis eine Schutzmaßnahme für ihre Übermittlung besteht.
           - **Werkzeuge nach KVKK.** KVKK ist das türkische Datenschutzgesetz. Angemeldete Personen können eine Kopie ihrer Daten anfordern. Beim Löschen eines Kontos werden identifizierende Felder anonymisiert.
           - **Weniger Daten an die KI.** Geheimnis- und Passwortfelder erreichen nie ein KI-Modell. Personenbezogene Daten werden maskiert, bevor sie den Server verlassen.
-          - **Diese Website.** Sie setzt heute keine Cookies und lädt keine Analysedienste.
+          - **Diese Website.** Sie lädt Analysedienste nur nach Ihrer Einwilligung. Ohne Einwilligung setzt sie keine Cookies.
       legend:
         title: "Was die Statusangaben bedeuten"
       continuity:
@@ -268,7 +268,7 @@ translations:
           - **Real data only after review.** Real personal data from Turkey stays blocked until a safeguard for its transfer exists.
           - **KVKK tools.** KVKK is the Turkish data protection law. Signed-in people can request a copy of their data. When an account is deleted, its identifying fields are anonymised.
           - **Less data for the AI.** Secret and password fields never reach an AI model. Personal data is masked before it leaves the server.
-          - **This website.** It sets no cookies today and loads no analytics services.
+          - **This website.** It loads analytics services only after your consent. Without consent, it sets no cookies.
       legend:
         title: "What the status labels mean"
       continuity:
@@ -406,7 +406,7 @@ translations:
           - **Gerçek veri incelemeden sonra.** Türkiye'deki gerçek kişi verisi şimdilik kapalıdır. Yurt dışına aktarım için bir güvence gerekir. Bu güvence kurulunca veri açılabilir.
           - **KVKK araçları.** KVKK, Türkiye'nin kişisel verileri koruma kanunudur. Giriş yapan kişi kendi verisinin bir kopyasını isteyebilir. Bir hesap silinince kişiyi tanıtan alanlar anonim yapılır.
           - **Yapay zekâya az veri.** Gizli alanlar ve parola alanları yapay zekâ modeline hiç gitmez. Kişisel veriler sunucudan çıkmadan önce gizlenir.
-          - **Bu site.** Bu site bugün çerez kullanmaz. Ölçüm hizmeti de yüklemez.
+          - **Bu site.** Bu site ölçüm hizmetlerini yalnız onayınızdan sonra yükler. Onayınız yoksa site çerez bırakmaz.
       legend:
         title: "Durum etiketleri ne anlama gelir?"
       continuity:
