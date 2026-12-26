@@ -47,9 +47,11 @@ translations:
       - Eine Person mit dem passenden Recht importiert das amtliche tägliche Kursblatt von Hand. Das System lehnt ein Kursblatt ab, das älter als sieben Tage ist oder in der Zukunft liegt.
       - Das System legt türkische Umsatzsteuervorlagen für 20, 10 und 1 Prozent an. Es macht sie nicht zum Standard. Die Person wählt die passende Vorlage.
 
+      {{product}} bietet keine türkischen E-Rechnungen für Kunden an. Wir stellen nur unsere eigenen Rechnungen als e-Fatura oder e-Arşiv aus.
+
       ## Geplant
 
-      Regionsverwaltung, ein Übersetzungsablauf, Schrift von rechts nach links und Pluralregeln sind geplant. Die türkische E-Rechnung ist ebenfalls geplant.
+      Regionsverwaltung, ein Übersetzungsablauf, Schrift von rechts nach links und Pluralregeln sind geplant.
 
       ## Stand
 
@@ -102,9 +104,11 @@ translations:
       - A person with the right permission imports the official daily rate bulletin by hand. The system refuses a bulletin that is older than seven days or dated in the future.
       - The system adds Turkish VAT templates for 20, 10 and 1 per cent. It does not make them the default. The person picks the right template.
 
+      {{product}} does not offer Turkish e-invoicing for customers. We issue only our own invoices as e-Fatura or e-Arşiv.
+
       ## Planned
 
-      Region management, a translation workflow, right-to-left scripts and plural rules are planned. Turkish e-invoicing is also planned.
+      Region management, a translation workflow, right-to-left scripts and plural rules are planned.
 
       ## Status
 
@@ -157,9 +161,11 @@ translations:
       - Yetkisi olan kişi resmî günlük kur listesini elle aktarır. Liste yedi günden eskiyse sistem listeyi reddeder. Listenin tarihi gelecekteki bir günse sistem listeyi yine reddeder.
       - Sistem yüzde 20, yüzde 10 ve yüzde 1 için KDV şablonu ekler. KDV, katma değer vergisidir. Sistem bu şablonları varsayılan yapmaz. Kişi uygun şablonu kendisi seçer.
 
+      e-Fatura ve e-Arşiv, elektronik fatura türleridir. {{product}} müşterilere e-Fatura hizmeti sunmaz. Biz yalnız kendi faturalarımızı e-Fatura ya da e-Arşiv olarak keseriz.
+
       ## Planlanan işler
 
-      Bölge yönetimi planlandı. Çeviri iş akışı da planlandı. Sağdan sola yazılan diller ve çoğul kuralları da planlandı. Türkiye için e-fatura da planlandı.
+      Bölge yönetimi planlandı. Çeviri iş akışı da planlandı. Sağdan sola yazılan diller ve çoğul kuralları da planlandı.
 
       ## Bugünkü durum
 

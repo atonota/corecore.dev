@@ -10,9 +10,9 @@ translations:
     status: published
     slug: ueber-atonota
     title: "Über den Projektträger: AtonotA"
-    summary: "AtonotA ist die Holding hinter {{product}} und {{idp}}. Diese Meldung nennt nur, was wir heute belegen können, ohne Zahlen und ohne Prognosen."
+    summary: "Über den Projektträger: {{company_name}} aus Istanbul steht hinter {{product}} und {{idp}}. Ohne Zahlen und ohne Prognosen."
     body: |
-      AtonotA ist die Holding hinter {{product}} und dem Identitätsprodukt {{idp}}. Diese Meldung ersetzt einen früheren Beispieltext. Sie enthält nur Angaben, die wir belegen können.
+      AtonotA ({{company_name}}) ist das Unternehmen hinter {{product}} und dem Identitätsprodukt {{idp}}. Diese Meldung ersetzt einen früheren Beispieltext. Sie enthält nur Angaben, die wir belegen können.
 
       ## Zwei Produkte
 
@@ -34,9 +34,9 @@ translations:
     status: published
     slug: about-atonota
     title: "About the project owner: AtonotA"
-    summary: "AtonotA is the holding company behind {{product}} and {{idp}}. This item states only what we can prove today, with no figures and no forecasts."
+    summary: "About the project owner: {{company_name}} in Istanbul stands behind {{product}} and {{idp}}. No figures and no forecasts."
     body: |
-      AtonotA is the holding company behind {{product}} and the identity product {{idp}}. This item replaces an earlier sample text. It contains only statements we can prove.
+      AtonotA ({{company_name}}) is the company behind {{product}} and the identity product {{idp}}. This item replaces an earlier sample text. It contains only statements we can prove.
 
       ## Two products
 
@@ -58,9 +58,9 @@ translations:
     status: published
     slug: atonota-hakkinda
     title: "Projenin sahibi: AtonotA"
-    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki holdingdir. Bu haber yalnız bugün kanıtlayabildiğimiz bilgileri verir."
+    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki şirkettir. Bu haber yalnız bugün kanıtlayabildiğimiz bilgileri verir."
     body: |
-      AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki holdingdir. {{idp}} bir kimlik ürünüdür. Bu haber daha önceki örnek metnin yerini alır. Haberde yalnız kanıtlayabildiğimiz bilgiler var.
+      AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki şirkettir. {{idp}} bir kimlik ürünüdür. Bu haber daha önceki örnek metnin yerini alır. Haberde yalnız kanıtlayabildiğimiz bilgiler var.
 
       ## İki ürün
 

@@ -87,7 +87,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Product team (own screenshot)
 - Lisans: Own photo
 - İndirme tarihi: 26 Aralık 2026 Cumartesi
-- Kullanıldığı yerler: `src/content/pages/company.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/about)
+- Kullanıldığı yerler: `src/content/pages/company.yaml` (sayfa görseli ve kart görseli), `src/content/resources/kb-account-opening.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/about)
 - Durum: sahibin kendi fotoğrafı
 
 ## 9. head-careers
@@ -117,7 +117,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Product team (own screenshot)
 - Lisans: Own photo
 - İndirme tarihi: 26 Aralık 2026 Cumartesi
-- Kullanıldığı yerler: `src/content/pages/suppliers.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/suppliers.yaml` (sayfa görseli ve kart görseli), `src/content/resources/kb-data-export.yaml` (sayfa görseli ve kart görseli)
 - Durum: sahibin kendi fotoğrafı
 
 ## 12. head-responsibility
@@ -167,7 +167,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Product team (own screenshot)
 - Lisans: Own photo
 - İndirme tarihi: 26 Aralık 2026 Cumartesi
-- Kullanıldığı yerler: `src/content/pages/contact.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/talk), `src/data/photo-bands.yaml` (undefined, bands/support), `src/data/photo-bands.yaml` (undefined, cta/home), `src/data/photo-bands.yaml` (undefined, cta/services), `src/data/photo-bands.yaml` (undefined, cta/customers), `src/data/photo-bands.yaml` (undefined, cta/company), `src/data/photo-bands.yaml` (undefined, cta/suppliers), `src/data/photo-bands.yaml` (undefined, cta/investors)
+- Kullanıldığı yerler: `src/content/pages/contact.yaml` (sayfa görseli ve kart görseli), `src/content/resources/kb-sign-in.yaml` (sayfa görseli ve kart görseli), `src/data/photo-bands.yaml` (undefined, bands/talk), `src/data/photo-bands.yaml` (undefined, bands/support), `src/data/photo-bands.yaml` (undefined, cta/home), `src/data/photo-bands.yaml` (undefined, cta/services), `src/data/photo-bands.yaml` (undefined, cta/customers), `src/data/photo-bands.yaml` (undefined, cta/company), `src/data/photo-bands.yaml` (undefined, cta/suppliers), `src/data/photo-bands.yaml` (undefined, cta/investors)
 - Durum: sahibin kendi fotoğrafı
 
 ## 17. head-speak-up
@@ -327,7 +327,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Product team (own screenshot)
 - Lisans: Own photo
 - İndirme tarihi: 26 Aralık 2026 Cumartesi
-- Kullanıldığı yerler: `src/content/customer_stories/brightwell.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/customer_stories/brightwell.yaml` (sayfa görseli ve kart görseli), `src/content/resources/kb-account-deletion.yaml` (sayfa görseli ve kart görseli)
 - Durum: sahibin kendi fotoğrafı
 
 ## 33. office-berlin
@@ -507,5 +507,5 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Product team (own screenshot)
 - Lisans: Own photo
 - İndirme tarihi: 26 Aralık 2026 Cumartesi
-- Kullanıldığı yerler: `src/content/products/cloud.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/products/cloud.yaml` (sayfa görseli ve kart görseli), `src/content/resources/kb-subscription-invoice.yaml` (sayfa görseli ve kart görseli)
 - Durum: sahibin kendi fotoğrafı

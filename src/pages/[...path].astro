@@ -11,15 +11,15 @@ import { SITE_BASE } from '../site.config.mjs';
 export async function getStaticPaths() {
   const { records, routes } = await loadSite();
   const pages = routes.map((route) => ({ params: { path: route.path.slice(SITE_BASE.length + 1) }, props: { route, legacy: null } }));
-  // A renamed job keeps its old address as a small redirect page (old_slugs on the record).
+  // A renamed job or platform page keeps its old address as a small redirect page (old_slugs on the record).
   const taken = new Set(routes.map((r) => r.path));
   const legacy = [];
-  for (const record of records.jobs) {
+  for (const collection of ['jobs', 'features'] as const) for (const record of records[collection]) {
     for (const locale of LOCALE_CODES) {
       const old = record.old_slugs?.[locale];
-      const route = routes.find((r) => r.collection === 'jobs' && r.id === record.id && r.locale === locale);
+      const route = routes.find((r) => r.collection === collection && r.id === record.id && r.locale === locale);
       if (!old || !route) continue;
-      const path = localPath(locale, detailPath('jobs', old, locale));
+      const path = localPath(locale, detailPath(collection, old, locale));
       if (taken.has(path)) continue;
       taken.add(path);
       legacy.push({ params: { path: path.slice(SITE_BASE.length + 1) }, props: { route, legacy: { target: route.path } } });

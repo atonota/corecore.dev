@@ -1,0 +1,308 @@
+id: sla
+type: page
+owner: site-team
+# Sources (checked on 26 December 2026):
+# - idp pass targets: decision IP-S01 in the public idpass repository, docs/kararlar/ip-s01-yuk-ve-kurtarma-hedefi.md
+#   (main at 6b92552, 25 December 2026): monthly availability at least 99.5 % (not measured), data loss at most
+#   24 hours (not measured), recovery time at most 4 hours (restore trial: database 3.1 s, start 5.7 s; finding and
+#   moving the backup not measured). Measured in an isolated test environment, not in live operation.
+# - Decision IP-E11 (same folder): no availability promise before the IP-S01 measurement, outage notice by e-mail
+#   (to be rehearsed in IP-B63), no support response time promise.
+# - corecore: no written availability or recovery target; data loss at most 24 hours by backup rule G-37 (docs/contracts/backup-sla.md).
+sections:
+  - { id: live, type: notice }
+  - id: terms
+    type: features
+    items:
+      - { id: term-availability, icon: chart }
+      - { id: term-recovery, icon: clock }
+      - { id: term-dataloss, icon: server }
+  - { id: idp, type: table, band: true }
+  - { id: source, type: prose }
+  - { id: product, type: prose, band: true }
+  - id: not-covered
+    type: iconlist
+    items:
+      - { id: nc-response, icon: users }
+      - { id: nc-credits, icon: doc }
+      - { id: nc-status, icon: info }
+  - id: faq
+    type: faq
+    items:
+      - { id: sfaq-contract }
+      - { id: sfaq-outage }
+      - { id: sfaq-why }
+  - id: links
+    type: cards
+    band: true
+    items:
+      - { id: ln-trust, target: "/~page/trust" }
+      - { id: ln-questions, target: "/~page/security_questions" }
+      - { id: ln-identity, target: "/~features/identity-access" }
+      - { id: ln-scale, target: "/~features/scale" }
+      - { id: ln-support, target: "/~page/support" }
+translations:
+  de-DE:
+    status: published
+    title: "Service-Level"
+    summary: "Verfügbarkeit, Wiederherstellungszeit und Datenverlust: die Ziele für die Anmeldung mit {{idp}}, was bisher gemessen ist und warum {{product}} noch kein Ziel hat."
+    texts:
+      live:
+        title: "Noch nicht in Betrieb"
+        notice_title: "Die Dienste sind noch nicht in Betrieb"
+        md: |
+          {{product}} ist noch nicht in Betrieb. Heute nutzt kein Kunde das Produkt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+
+          Die Werte auf dieser Seite sind Ziele. Sie sind kein Vertrag.
+      terms:
+        title: "Was die Begriffe bedeuten"
+        text: "Drei Begriffe kommen in jedem Service-Level vor. So sind sie gemeint."
+      term-availability:
+        title: "Verfügbarkeit"
+        text: "Die Verfügbarkeit ist der Anteil der Zeit, in der ein Dienst funktioniert. 99,5 % im Monat erlauben in einem Monat mit 30 Tagen etwa 3,6 Stunden Ausfall."
+      term-recovery:
+        title: "Wiederherstellungszeit"
+        text: "Die Wiederherstellungszeit reicht vom Moment, in dem ein Ausfall bemerkt wird, bis der Dienst wieder funktioniert."
+      term-dataloss:
+        title: "Grenze für Datenverlust"
+        text: "Diese Grenze ist die längste Zeit zwischen der letzten Sicherung und einem Ausfall. Daten aus dieser Zeit können verloren gehen. Eine tägliche Sicherung hält eine Grenze von 24 Stunden ein."
+      idp:
+        title: "Ziele für die Anmeldung mit {{idp}}"
+        text: "{{product}} meldet Personen über {{idp}} an. Für {{idp}} legt die Entscheidung IP-S01 diese Ziele fest."
+        caption: "Ziele für {{idp}} nach der Entscheidung IP-S01 und der bisherige Stand der Messung"
+        columns: ["Messgröße", "Ziel", "Bisher gemessen"]
+        rows:
+          - ["Verfügbarkeit", "Mindestens 99,5 % je Kalendermonat", "Noch nicht gemessen. Gemessen wird im Betrieb, jeweils über einen Kalendermonat."]
+          - ["Wiederherstellungszeit", "Höchstens 4 Stunden", "Probe in einer Testumgebung: Die Datenbank war nach 3,1 Sekunden wiederhergestellt, der Anmeldedienst nach 5,7 Sekunden gestartet. Die Zeit, um die Sicherung zu finden und auf den Server zu bringen, wurde nicht gemessen."]
+          - ["Grenze für Datenverlust", "Höchstens 24 Stunden", "Noch nicht gemessen. Eine tägliche Sicherung hält diese Grenze ein."]
+      source:
+        title: "Woher die Ziele kommen"
+        md: |
+          Die Ziele stammen aus der Entscheidung IP-S01 vom Freitag, 25. Dezember 2026. Sie liegt im öffentlichen Repository idpass. Die Entscheidung ist auf Türkisch geschrieben.
+
+          [Entscheidung IP-S01 lesen]({{github}}/idpass/blob/main/docs/kararlar/ip-s01-yuk-ve-kurtarma-hedefi.md)
+
+          Dieselbe Entscheidung legt auch Ziele für die Zahl der Anmeldungen und für Antwortzeiten fest. Gemessen wurde in einer abgeschotteten Testumgebung, nicht im laufenden Betrieb.
+
+          Eine zweite Entscheidung, IP-E11, bindet jede Zusage zu Ausfällen an diese Messungen. Solange die Verfügbarkeit nicht gemessen ist, sagen wir keine Verfügbarkeit zu.
+      product:
+        title: "Ziele für {{product}}"
+        md: |
+          Für {{product}} gibt es noch kein schriftliches Ziel für Verfügbarkeit und Wiederherstellungszeit. Für den Datenverlust legt die Sicherungsregel G-37 im Produkt-Repository höchstens 24 Stunden fest. Dazu gehören ein monatlicher Bericht über eine Probe-Wiederherstellung und alle drei Monate eine vollständige Wiederherstellung. Auf einem Server ist das noch nicht nachgewiesen. Sobald Werte festgelegt und gemessen sind, veröffentlichen wir sie auf dieser Seite.
+
+          Was es für Sicherung und Wiederherstellung schon im Code gibt, zeigt das [Trust Center](/~page/trust). Wie die starke Nutzung einer Firma andere Firmen nicht ausbremsen soll, beschreibt die Seite [Scale](/~features/scale).
+      not-covered:
+        title: "Was diese Seite nicht zusagt"
+      nc-response:
+        title: "Keine garantierte Antwortzeit im Support"
+        text: "Für den Support gibt es keine feste Antwortzeit. Alle Wege zu uns stehen auf der Support-Seite."
+      nc-credits:
+        title: "Keine Gutschrift bei Ausfällen"
+        text: "Es gibt keinen Vertrag, der bei einem Ausfall Geld erstattet oder einen Rabatt gewährt."
+      nc-status:
+        title: "Noch keine Statusseite"
+        text: "Eine öffentliche Statusseite folgt, sobald die Dienste in Betrieb sind."
+      faq:
+        title: "Häufige Fragen zum Service-Level"
+      sfaq-contract:
+        title: "Gibt es eine Service-Level-Vereinbarung?"
+        text: "Noch nicht. Diese Seite zeigt Ziele und ist kein Vertrag. Solange die Verfügbarkeit nicht gemessen ist, sagen wir keine Verfügbarkeit zu."
+      sfaq-outage:
+        title: "Erfahren wir von einem Ausfall?"
+        text: "Für {{idp}} legt die Entscheidung IP-E11 fest: Bei einem Ausfall informiert das Unternehmen die Kunden per E-Mail. Dieser Weg wird noch in einer Probe getestet. {{product}} ist noch nicht in Betrieb. Deshalb gibt es für {{product}} noch keinen solchen Ablauf."
+      sfaq-why:
+        title: "Warum hat {{product}} noch kein Ziel?"
+        text: "Bisher hat niemand ein Ziel festgelegt und gemessen. Einen Wert, der nicht festgelegt ist, veröffentlichen wir nicht."
+      links:
+        title: "Passende Seiten"
+      ln-trust:
+        title: "Trust Center"
+        text: "Der heutige Stand bei Sicherheit, Datenschutz und Sicherungen."
+      ln-questions:
+        title: "Sicherheitsfragen"
+        text: "Antworten auf die Fragen aus Sicherheitsfragebögen, mit Belegen."
+      ln-identity:
+        title: "Identität und Zugriff"
+        text: "Wie die Anmeldung mit {{idp}} funktioniert."
+      ln-scale:
+        title: "Scale"
+        text: "Der Code dafür, dass die starke Nutzung einer Firma andere nicht ausbremst."
+      ln-support:
+        title: "Support"
+        text: "Alle Wege zu uns und was jeder Weg leistet."
+  en-GB:
+    status: published
+    title: "Service levels"
+    summary: "Availability, recovery time and data loss: the targets for signing in with {{idp}}, what has been measured so far and why {{product}} has no target yet."
+    texts:
+      live:
+        title: "Not in operation yet"
+        notice_title: "The services are not in operation yet"
+        md: |
+          {{product}} is not in operation yet. No customer uses the product today. The environments are not installed yet. Our DevOps lead carries out the installation.
+
+          The values on this page are targets. They are not a contract.
+      terms:
+        title: "What the terms mean"
+        text: "Three terms come up in every service level. This is what they mean."
+      term-availability:
+        title: "Availability"
+        text: "Availability is the share of time in which a service works. 99.5% a month allows about 3.6 hours of outage in a 30-day month."
+      term-recovery:
+        title: "Recovery time"
+        text: "Recovery time runs from the moment an outage is noticed until the service works again."
+      term-dataloss:
+        title: "Data loss limit"
+        text: "This limit is the longest time between the last backup and an outage. Data from this time can be lost. A daily backup meets a limit of 24 hours."
+      idp:
+        title: "Targets for signing in with {{idp}}"
+        text: "{{product}} signs people in through {{idp}}. For {{idp}}, decision IP-S01 sets these targets."
+        caption: "Targets for {{idp}} under decision IP-S01, and what has been measured so far"
+        columns: ["Measure", "Target", "Measured so far"]
+        rows:
+          - ["Availability", "At least 99.5% per calendar month", "Not measured yet. It is measured in operation, over each calendar month."]
+          - ["Recovery time", "At most 4 hours", "Trial in a test environment: the database was restored after 3.1 seconds and the sign-in service started after 5.7 seconds. The time to find the backup and move it to the server was not measured."]
+          - ["Data loss limit", "At most 24 hours", "Not measured yet. A daily backup meets this limit."]
+      source:
+        title: "Where the targets come from"
+        md: |
+          The targets come from decision IP-S01 of Friday 25 December 2026. It is in the public idpass repository. The decision is written in Turkish.
+
+          [Read decision IP-S01]({{github}}/idpass/blob/main/docs/kararlar/ip-s01-yuk-ve-kurtarma-hedefi.md)
+
+          The same decision also sets targets for the number of sign-ins and for response times. The measurements took place in an isolated test environment, not in live operation.
+
+          A second decision, IP-E11, ties every promise about outages to these measurements. Until availability has been measured, we make no promise about availability.
+      product:
+        title: "Targets for {{product}}"
+        md: |
+          There is no written availability or recovery time target for {{product}} yet. For data loss, backup rule G-37 in the product repository sets at most 24 hours. It adds a monthly report on a trial restore and a full restore every three months. This is not proven on a server yet. Once values are set and measured, we will publish them on this page.
+
+          The [trust centre](/~page/trust) shows what already exists in the code for backup and recovery. The [Scale](/~features/scale) page describes how heavy use by one company is meant not to slow down other companies.
+      not-covered:
+        title: "What this page does not promise"
+      nc-response:
+        title: "No guaranteed support response time"
+        text: "Support has no fixed response time. Every way to reach us is on the support page."
+      nc-credits:
+        title: "No credits for outages"
+        text: "There is no contract that refunds money or grants a discount after an outage."
+      nc-status:
+        title: "No status page yet"
+        text: "A public status page follows once the services are in operation."
+      faq:
+        title: "Frequently asked questions about service levels"
+      sfaq-contract:
+        title: "Is there a service level agreement?"
+        text: "Not yet. This page shows targets and is not a contract. Until availability has been measured, we make no promise about availability."
+      sfaq-outage:
+        title: "Will we hear about an outage?"
+        text: "For {{idp}}, decision IP-E11 sets this rule: in an outage, the company informs customers by email. This route is still to be tested in a rehearsal. {{product}} is not in operation yet, so there is no such process for {{product}} yet."
+      sfaq-why:
+        title: "Why does {{product}} have no target yet?"
+        text: "Nobody has set and measured a target yet. We do not publish a value that has not been set."
+      links:
+        title: "Related pages"
+      ln-trust:
+        title: "Trust centre"
+        text: "Where security, privacy and backups stand today."
+      ln-questions:
+        title: "Security questions"
+        text: "Answers to security questionnaire questions, with evidence."
+      ln-identity:
+        title: "Identity and access"
+        text: "How signing in with {{idp}} works."
+      ln-scale:
+        title: "Scale"
+        text: "The code that keeps heavy use by one company from slowing down others."
+      ln-support:
+        title: "Support"
+        text: "Every way to reach us, and what each one offers."
+  tr-TR:
+    status: published
+    title: "Hizmet düzeyi"
+    summary: "Bu sayfa {{idp}} ile giriş için hedefleri anlatır. Hedefler çalışma oranı, kurtarma süresi ve veri kaybı içindir. Sayfa, {{product}} için hedef olmadığını söyler."
+    texts:
+      live:
+        title: "Hizmetler henüz çalışmıyor"
+        notice_title: "Hizmetler henüz çalışmıyor"
+        md: |
+          {{product}} henüz çalışmıyor. Bugün hiçbir müşteri ürünü kullanmıyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+
+          Bu sayfadaki değerler hedeftir. Bu değerler bir sözleşme değildir.
+      terms:
+        title: "Terimler ne anlama gelir?"
+        text: "Hizmet düzeyinde üç terim sık geçer. Her terimi kısaca açıklıyoruz."
+      term-availability:
+        title: "Çalışma oranı"
+        text: "Çalışma oranı, bir hizmetin çalıştığı zamanın payıdır. Ayda %99,5 oranı, 30 günlük bir ayda yaklaşık 3,6 saat kesintiye izin verir."
+      term-recovery:
+        title: "Kurtarma süresi"
+        text: "Kurtarma süresi, arızanın fark edildiği andan hizmetin yeniden çalıştığı ana kadar geçen süredir."
+      term-dataloss:
+        title: "Veri kaybı sınırı"
+        text: "Yedek, verinin saklanan kopyasıdır. Veri kaybı sınırı, son yedekle arıza arasındaki en uzun süredir. Bu sürede yazılan veri kaybolabilir. Günlük bir yedek 24 saatlik sınırı karşılar."
+      idp:
+        title: "{{idp}} ile giriş için hedefler"
+        text: "{{product}} kullanıcıları {{idp}} ile içeri alır. IP-S01 kararı {{idp}} için şu hedefleri koyar."
+        caption: "IP-S01 kararına göre {{idp}} hedefleri ve bugüne kadar ölçülen değerler"
+        columns: ["Ölçü", "Hedef", "Bugüne kadar ölçülen"]
+        rows:
+          - ["Çalışma oranı", "Her takvim ayında en az %99,5", "Henüz ölçülmedi. Ölçüm, hizmet çalışınca her takvim ayında yapılacak."]
+          - ["Kurtarma süresi", "En çok 4 saat", "Deneme ortamında geri yükleme denendi. Veritabanı 3,1 saniyede geri geldi. Giriş hizmeti 5,7 saniyede açıldı. Yedeği bulma ve sunucuya taşıma süresi ölçülmedi."]
+          - ["Veri kaybı sınırı", "En çok 24 saat", "Henüz ölçülmedi. Günlük bir yedek bu sınırı karşılar."]
+      source:
+        title: "Hedefler nereden geliyor?"
+        md: |
+          Hedefler IP-S01 kararından gelir. Karar 25 Aralık 2026 Cuma günü yazıldı. Karar herkese açık idpass deposundadır. Depo, kodun ve belgelerin saklandığı yerdir.
+
+          [IP-S01 kararını okuyun]({{github}}/idpass/blob/main/docs/kararlar/ip-s01-yuk-ve-kurtarma-hedefi.md)
+
+          Karar, giriş sayısı ve yanıt süresi için de hedefler koyar. Ölçümler canlı hizmette yapılmadı. Ölçümler yalıtılmış bir deneme ortamında yapıldı. Deneme ortamı, gerçek kullanıcı olmadan sınama yapılan sunucudur.
+
+          İkinci bir karar daha vardır. Bu kararın adı IP-E11'dir. IP-E11 kararı, kesintiyle ilgili her sözü bu ölçümlere bağlar. Çalışma oranı ölçülmeden çalışma oranı için söz vermiyoruz.
+      product:
+        title: "{{product}} için hedefler"
+        md: |
+          {{product}} için çalışma oranı ve kurtarma süresi hedefi henüz yazılmadı. Veri kaybı için ürün deposundaki G-37 yedek kuralı vardır. Bu kurala göre en çok 24 saatlik veri kaybolabilir. DevOps sorumlusu her ay deneme geri yüklemesi yapar ve rapor yazar. Üç ayda bir tam geri yükleme yapılır. Bu kural henüz bir sunucuda kanıtlanmadı. Değerler belirlenip ölçülünce bu sayfada yayımlanacak.
+
+          Yedek ve geri yükleme için kodda bulunanları [güven merkezi](/~page/trust) anlatır. Bir şirketin yoğun kullanımı başka şirketleri yavaşlatmamalı. Bu konudaki kodu [Scale](/~features/scale) sayfası anlatır.
+      not-covered:
+        title: "Bu sayfada olmayan sözler"
+      nc-response:
+        title: "Garantili destek cevap süresi yok"
+        text: "Destek için sabit bir cevap süresi yoktur. Bize ulaşma yollarının hepsi destek sayfasındadır."
+      nc-credits:
+        title: "Kesinti için para iadesi yok"
+        text: "Kesinti olunca para iadesi ya da indirim veren bir sözleşme yoktur."
+      nc-status:
+        title: "Henüz durum sayfası yok"
+        text: "Hizmetler çalışmaya başlayınca herkese açık bir durum sayfası açılacak."
+      faq:
+        title: "Hizmet düzeyi hakkında sık sorulan sorular"
+      sfaq-contract:
+        title: "Bir hizmet düzeyi sözleşmesi var mı?"
+        text: "Henüz yok. Bu sayfa hedefleri gösterir. Bu sayfa bir sözleşme değildir. Çalışma oranı ölçülmeden çalışma oranı için söz vermiyoruz."
+      sfaq-outage:
+        title: "Bir kesinti olursa haber alır mıyız?"
+        text: "IP-E11 kararı {{idp}} için bir kural koyar. Kesinti olunca şirket müşterilere e-postayla haber verir. Bu yol henüz bir provayla denenecek. {{product}} henüz çalışmıyor. Bu yüzden {{product}} için böyle bir süreç henüz yoktur."
+      sfaq-why:
+        title: "{{product}} için neden hedef yok?"
+        text: "Henüz kimse bir hedef belirlemedi ve ölçmedi. Belirlenmemiş bir değeri yayımlamıyoruz."
+      links:
+        title: "İlgili sayfalar"
+      ln-trust:
+        title: "Güven merkezi"
+        text: "Güvenliğin, kişisel verilerin ve yedeklerin bugünkü durumunu anlatır."
+      ln-questions:
+        title: "Güvenlik soruları"
+        text: "Kurumların güvenlik sorularına kanıtlı cevaplar verir."
+      ln-identity:
+        title: "Kimlik ve erişim"
+        text: "{{idp}} ile girişin nasıl çalıştığını anlatır."
+      ln-scale:
+        title: "Scale"
+        text: "Bir şirketin yoğun kullanımı başkalarını yavaşlatmasın diye yazılan kodu anlatır."
+      ln-support:
+        title: "Destek"
+        text: "Bize ulaşma yollarını ve her yolun sunduğu desteği gösterir."
