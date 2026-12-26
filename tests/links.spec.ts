@@ -11,6 +11,10 @@ const ALLOWED_HOSTS = new Set([
   'github.com',
   'docs.github.com',
   new URL(site.appSiteUrl).host,
+  // Vendors' own public pages, the sources of the comparison page (read on 26 December 2026).
+  'www.odoo.com',
+  'www.odoo.sh',
+  'auth0.com',
   // The investor (investor relations, company and news pages).
   'atonota.com',
   // Vendors' own privacy and cookie pages, linked from the cookie policy (nothing is loaded from them).
