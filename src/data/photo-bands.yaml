@@ -37,15 +37,15 @@ bands:
     texts:
       de-DE:
         title: "Lassen Sie uns über Ihr Vorhaben sprechen"
-        text: "Erzählen Sie uns, was Sie bauen wollen. Ein Mensch aus unserem Team antwortet Ihnen innerhalb von zwei Werktagen."
+        text: "Erzählen Sie uns, was Sie bauen wollen. Ein Mensch aus unserem Team antwortet Ihnen."
         button: "Gespräch anfragen"
       en-GB:
         title: "Let's talk about your project"
-        text: "Tell us what you want to build. A person from our team replies within two working days."
+        text: "Tell us what you want to build. A person from our team replies to you."
         button: "Arrange a conversation"
       tr-TR:
         title: "Projenizi birlikte konuşalım"
-        text: "Ne kurmak istediğinizi bize anlatın. Ekibimizden biri size iki iş günü içinde yanıt verir."
+        text: "Ne kurmak istediğinizi bize anlatın. Ekibimizden bir kişi size yanıt verir."
         button: "Görüşme iste"
   products:
     photo: head-products
@@ -55,39 +55,38 @@ bands:
     texts:
       de-DE:
         title: "Ein Kern, vier Bausteine"
-        text: "Vom SDK bis zum Panel: Sehen Sie, was heute fertig ist und woran wir noch arbeiten."
+        text: "Vom SDK bis zum Panel: Sehen Sie, was im Code fertig ist und was noch geplant ist."
         button: "Produkte ansehen"
       en-GB:
         title: "One core, four building blocks"
-        text: "From the SDK to the panel: see what is ready today and what we are still building."
+        text: "From the SDK to the panel: see what is ready in code and what is still planned."
         button: "See the products"
       tr-TR:
         title: "Tek çekirdek, dört yapı taşı"
-        text: "SDK'dan panele kadar bütün ürünleri inceleyin. Bugün neyin hazır olduğunu ve neyi geliştirdiğimizi görün."
+        text: "SDK'dan panele kadar bütün ürünleri inceleyin. Kodda neyin hazır olduğunu ve neyin planlandığını görün."
         button: "Ürünleri incele"
   stories:
     photo: head-customers
     alt_photos: [office-london, head-partners]
     layout: split
-    demo: true
     action: { page: customers }
-    stat: { value: 46 }
+    stat: { value: 241 }
     texts:
       de-DE:
-        title: "Wie andere Teams damit arbeiten"
-        text: "Drei Organisationen erzählen, welches Problem sie hatten und was sich seitdem geändert hat."
-        button: "Kundengeschichten lesen"
-        stat: "Mandanten mit eigener Datenbank"
+        title: "So setzen Firmen {{product}} ein"
+        text: "Drei Anwendungsbeispiele zeigen Schritt für Schritt, welche Funktionen der Plattform eine Firma nutzt."
+        button: "Anwendungsbeispiele lesen"
+        stat: "API-Operationen in 27 OpenAPI-Verträgen"
       en-GB:
-        title: "How other teams work with it"
-        text: "Three organisations describe the problem they had and what has changed since."
-        button: "Read the customer stories"
-        stat: "tenants with their own database"
+        title: "How companies use {{product}}"
+        text: "Three use cases show step by step which platform features a company uses."
+        button: "Read the use cases"
+        stat: "API operations in 27 OpenAPI contracts"
       tr-TR:
-        title: "Başka ekipler bununla nasıl çalışıyor?"
-        text: "Üç kuruluş yaşadıkları sorunu anlatıyor. Neyin değiştiğini de paylaşıyor."
-        button: "Hikâyeleri oku"
-        stat: "kiracı kendi veri tabanıyla çalışıyor"
+        title: "Şirketler {{product}} ürününü nasıl kullanır?"
+        text: "Üç kullanım örneği bir şirketin hangi özellikleri kullandığını adım adım gösterir."
+        button: "Örnekleri oku"
+        stat: "API işlemi 27 OpenAPI sözleşmesinde tanımlı"
   resources:
     photo: head-resources
     alt_photos: [hero-team-laptop, office-istanbul]
@@ -128,25 +127,24 @@ bands:
     photo: office-istanbul
     alt_photos: [head-careers, office-berlin]
     layout: split
-    demo: true
     action: { page: careers }
-    stat: { value: 3 }
+    stat: { value: 831 }
     texts:
       de-DE:
         title: "Gestalten Sie {{product}} mit uns"
-        text: "Wir suchen Menschen, die offene Software ernst nehmen. Unsere Teams arbeiten in Berlin, Istanbul und London."
+        text: "Wir suchen Menschen, die offene Software ernst nehmen. Bei uns wird jede Änderung zuerst getestet und dann geprüft."
         button: "Offene Stellen ansehen"
-        stat: "Standorte in drei Ländern"
+        stat: "Python-Testdateien im Produkt-Repository"
       en-GB:
         title: "Build {{product}} with us"
-        text: "We are looking for people who take open software seriously. Our teams work in Berlin, Istanbul and London."
+        text: "We are looking for people who take open software seriously. Every change here is tested first and then reviewed."
         button: "See the open roles"
-        stat: "offices in three countries"
+        stat: "Python test files in the product repository"
       tr-TR:
         title: "{{product}} ürününü bizimle geliştirin"
-        text: "Açık yazılımı ciddiye alan insanlar arıyoruz. Ekiplerimiz Berlin, İstanbul ve Londra'da çalışıyor."
+        text: "Açık yazılımı ciddiye alan insanlar arıyoruz. Burada her değişiklik önce test edilir, sonra incelenir."
         button: "Açık pozisyonları gör"
-        stat: "ülkede ofislerimiz var"
+        stat: "Python test dosyası ürün deposunda"
   investors:
     photo: head-investors
     alt_photos: [head-governance, office-london]
@@ -155,15 +153,15 @@ bands:
     texts:
       de-DE:
         title: "Wer steht hinter {{product}}?"
-        text: "Hier lesen Sie, wer in uns investiert und wie wir finanziert sind. Sie finden auch Ihre Ansprechperson."
+        text: "Hier lesen Sie, welche Holding hinter dem Projekt steht und wie Entscheidungen fallen."
         button: "Zu Investor Relations"
       en-GB:
         title: "Who is behind {{product}}?"
-        text: "Find out who invests in us and how we are funded. You will also find the person to contact."
+        text: "Find out which holding company is behind the project and how decisions are made."
         button: "Go to investor relations"
       tr-TR:
         title: "{{product}} ürününün arkasında kim var?"
-        text: "Bize kimin yatırım yaptığını ve nasıl finanse edildiğimizi okuyun. Kime soracağınızı da bulursunuz."
+        text: "Projenin arkasındaki holdingi okuyun. Kararların nasıl alındığını da öğrenin."
         button: "Yatırımcı ilişkileri sayfasına git"
   partners:
     photo: head-partners
@@ -173,15 +171,15 @@ bands:
     texts:
       de-DE:
         title: "Werden Sie Partner"
-        text: "Sie setzen {{product}} bei Ihren Kunden ein? Wir unterstützen Sie mit Schulungen, technischer Hilfe und gemeinsamen Projekten."
+        text: "Sie betreuen mehrere Kundenfirmen? Das Wiederverkäufer-Modul zeigt Ihnen Ihre Kunden und ihren Site-Status."
         button: "Partner werden"
       en-GB:
         title: "Become a partner"
-        text: "Do you set up {{product}} for your clients? We support you with training, technical help and joint projects."
+        text: "Do you look after several customer companies? The reseller module shows you your customers and their site status."
         button: "Become a partner"
       tr-TR:
         title: "İş ortağımız olun"
-        text: "{{product}} ürününü müşterileriniz için mi kuruyorsunuz? Eğitimle, teknik yardımla ve ortak projelerle yanınızdayız."
+        text: "Birden çok müşteri şirketle mi çalışıyorsunuz? Bayi modülü müşterilerinizi ve sitelerinin durumunu gösterir."
         button: "İş ortağı ol"
   support:
     photo: head-support
@@ -191,15 +189,15 @@ bands:
     texts:
       de-DE:
         title: "Wo bekomme ich Hilfe?"
-        text: "Unser Support-Team hilft bei Fehlern, bei Fragen zur Anmeldung und bei allem dazwischen."
+        text: "Fehler und Fragen melden Sie öffentlich in den GitHub-Issues. Sicherheitslücken melden Sie vertraulich."
         button: "Zum Support"
       en-GB:
         title: "Where do I get help?"
-        text: "Our support team helps with errors, with sign-in questions and with everything in between."
+        text: "You report bugs and questions in the public GitHub issues. You report security issues privately."
         button: "Go to support"
       tr-TR:
         title: "Nereden yardım alırım?"
-        text: "Destek ekibimiz hatalarda, giriş sorularında ve ikisinin arasında kalan her konuda size yardım eder."
+        text: "Hataları ve soruları herkese açık GitHub kayıtlarına yazın. Güvenlik açıklarını gizli olarak bildirin."
         button: "Destek sayfasına git"
   about:
     photo: office-london
@@ -209,15 +207,15 @@ bands:
     texts:
       de-DE:
         title: "Die Menschen hinter {{product}}"
-        text: "Lernen Sie unser Team, unsere Standorte und unsere Arbeitsweise kennen."
+        text: "Lernen Sie unsere Rollen, unsere Arbeitsweise und unsere Entscheidungen kennen."
         button: "Mehr über uns"
       en-GB:
         title: "The people behind {{product}}"
-        text: "Meet our team, our offices and the way we work."
+        text: "Meet our roles, the way we work and how we decide."
         button: "Read about us"
       tr-TR:
         title: "{{product}} ürününün arkasındaki ekip"
-        text: "Ekibimizi, ofislerimizi ve çalışma biçimimizi tanıyın."
+        text: "Rollerimizi, çalışma biçimimizi ve kararlarımızı tanıyın."
         button: "Ekibi tanı"
 
 # The page's own call-to-action section becomes a photo band (texts stay in the page file).
@@ -237,7 +235,7 @@ cta:
 pages:
   home:
     - { band: demo, after: why }
-    - { band: trust, after: quotes }
+    - { band: trust, after: principles }
   products:
     - { band: stories, after: compare }
   services:
@@ -274,6 +272,7 @@ pages:
 # One band on every detail page, before the related records.
 details:
   products: { band: demo }
+  features: { band: demo, layout: start }
   services: { band: trust, layout: start }
   solutions: { band: stories, layout: start }
   customer_stories: { band: products, layout: end }

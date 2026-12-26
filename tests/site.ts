@@ -8,7 +8,7 @@ import { allRoutes } from '../src/lib/site-data.mjs';
 import { LOCALE_CODES } from '../src/lib/registry.mjs';
 import { SITE_BASE } from '../src/site.config.mjs';
 
-const COLLECTIONS = ['pages', 'products', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'] as const;
+const COLLECTIONS = ['pages', 'products', 'features', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'] as const;
 
 export function loadRecords() {
   const records: Record<string, any[]> = {};

@@ -59,5 +59,13 @@ export function imageReferences(root = '.') {
       }
     }
   }
+  // Photo bands (src/data/photo-bands.yaml): each band's photo and its alternatives, and the photos
+  // that pages use for their own call-to-action band.
+  const bands = parse(readFileSync(join(root, 'src/data/photo-bands.yaml'), 'utf8')) ?? {};
+  const bandsPath = 'src/data/photo-bands.yaml';
+  for (const [key, band] of Object.entries(bands.bands ?? {})) {
+    for (const id of [band.photo, ...(band.alt_photos ?? [])].filter(Boolean)) out.push({ path: bandsPath, id, where: `bands/${key}`, role: 'band' });
+  }
+  for (const [key, cta] of Object.entries(bands.cta ?? {})) if (cta?.photo) out.push({ path: bandsPath, id: cta.photo, where: `cta/${key}`, role: 'band' });
   return out;
 }

@@ -2,301 +2,193 @@ id: partners
 type: page
 owner: site-team
 image: head-partners
-demo: true
 sections:
-  - id: tiers
-    type: pricing
-    demo: true
-    hide_price: true
-    intent: partnership
-    items:
-      - { id: tier-registered, plan: Registered, price: null }
-      - { id: tier-silver, plan: Silver, price: null, featured: true }
-      - { id: tier-gold, plan: Gold, price: null }
-  - id: matrix
-    type: compare
-    demo: true
-    band: true
-    highlight: tier-silver
-    columns: [ tier-registered, tier-silver, tier-gold ]
-    rows:
-      - { id: m-portal, values: [ yes, yes, yes ] }
-      - { id: m-directory, values: [ yes, yes, yes ] }
-      - { id: m-training, values: [ { text: m-self }, { text: m-guided }, { text: m-onsite } ] }
-      - { id: m-discount, values: [ no, { text: m-15 }, { text: m-25 } ] }
-      - { id: m-demos, values: [ no, yes, yes ] }
-      - { id: m-contact, values: [ no, yes, yes ] }
-      - { id: m-leads, values: [ no, partial, yes ] }
-      - { id: m-marketing, values: [ no, no, yes ] }
-      - { id: m-early, values: [ no, no, yes ] }
   - id: types
     type: features
-    demo: true
     items:
       - { id: type-reseller, icon: chart }
       - { id: type-implementation, icon: layers }
       - { id: type-technology, icon: code }
+  - { id: matrix, type: table, band: true }
   - id: steps
     type: steps
-    demo: true
-    band: true
     items:
       - { id: p-step-apply }
-      - { id: p-step-onboard }
-      - { id: p-step-certify }
-  - id: partner-voice
-    type: quote
-    demo: true
-    person: Malte Ohlsen
-    company: Nordstern IT-Beratung GmbH
+      - { id: p-step-tenant }
+      - { id: p-step-request }
+      - { id: p-step-approve }
+      - { id: p-step-site }
+  - { id: terms, type: prose, band: true }
   - { id: cta, type: cta, target: contact, intent: partnership, band: true }
 translations:
   de-DE:
     status: published
-    title: "Partner werden: gemeinsam weiterbauen"
-    summary: "Ob Sie {{product}} verkaufen, bei Kunden einführen oder Ihr eigenes Produkt anbinden: Software wächst mit den Menschen, die sie weitertragen. Drei Partnerstufen zeigen klar, was Sie erwarten dürfen."
+    title: "Partner werden und mit uns bauen"
+    summary: "Verkaufen Sie {{product}}, bauen Sie Module darauf oder binden Sie Ihr Produkt per API an. Hier steht, was das Reseller-Modul im Code kann."
     texts:
-      tiers:
-        button: "Partnerschaft anfragen"
-        title: "Drei Stufen, ein Weg"
-        text: "Sie wachsen von Stufe zu Stufe, und jede Stufe behält alles, was die vorige bot."
-      tier-registered:
-        text: "Der erste Schritt: Sie lernen das Produkt kennen und werden sichtbar."
-        features: [ "Zugang zum Partnerportal", "Schulungsunterlagen zum Selbststudium", "Eintrag im Partnerverzeichnis" ]
-        title: "Registered"
-      tier-silver:
-        text: "Für Partner, deren erste Kundenprojekte bereits laufen."
-        features: [ "Alles aus Registered", "15 % Partnerrabatt", "Gemeinsame Kundenvorführungen", "Eine feste Ansprechperson" ]
-        title: "Silver"
-      tier-gold:
-        text: "Für Partner, die ein eigenes Team für {{product}} aufgebaut haben."
-        features: [ "Alles aus Silver", "25 % Partnerrabatt", "Gemeinsame Marketingaktionen", "Früher Zugang zu neuen Funktionen" ]
-        title: "Gold"
       types:
-        title: "Drei Wege zur Zusammenarbeit"
+        title: "Drei Wege der Zusammenarbeit"
+        text: "Jeder Weg stützt sich auf Funktionen, die im Code vorhanden sind."
       type-reseller:
-        title: "Vertriebspartner"
-        text: "Sie bringen {{product}} zu Ihren Kunden und bleiben deren erste Adresse, wenn im Alltag Fragen aufkommen."
+        title: "Reseller"
+        text: "Sie bringen {{product}} zu Ihren Kunden. Ihr Unternehmen erhält eine eigene Site mit Reseller-Rollen. Sie sehen den Status Ihrer Kunden, nie deren Geschäftsdaten."
       type-implementation:
         title: "Implementierungspartner"
-        text: "Sie führen {{product}} bei Kunden ein und bauen darauf Fachanwendungen, die zu deren Abläufen passen."
+        text: "Sie bauen Fachanwendungen als Module mit dem SDK. Ein Modul nennt seine Aktionen ausdrücklich. Die Plattform prüft Installation, Aktualisierung und Entfernen."
       type-technology:
         title: "Technologiepartner"
-        text: "Sie verbinden Ihr Produkt über die API mit {{product}}. Ihre Kunden erhalten zwei Werkzeuge, die einander verstehen."
+        text: "Sie binden Ihr Produkt über die API an. 27 OpenAPI-Verträge beschreiben die Schnittstellen. KI-Agenten sprechen über MCP (Model Context Protocol) mit dem System."
+      matrix:
+        title: "Was das Reseller-Modul erlaubt"
+        text: "So verteilt der Code die Rechte zwischen Reseller und Plattformbetrieb."
+        caption: "Rechte im Reseller-Modul"
+        columns: ["Aktion", "Wer darf das"]
+        rows:
+          - ["Verknüpfte Kunden auflisten", "Reseller Admin und Reseller-Assistenz. Höchstens 100 Kunden pro Seite."]
+          - ["Site-Status eines Kunden lesen", "Reseller Admin und Reseller-Assistenz. Nur die Verknüpfungsfelder: Mandant, Name und Status."]
+          - ["Geschäftsdaten eines Kunden lesen", "Niemand in einer Reseller-Rolle. Die Anfrage wird abgelehnt."]
+          - ["Neuen Kunden anfragen", "Nur Reseller Admin."]
+          - ["Anfrage genehmigen", "Nur der Plattformbetrieb. Die Genehmigung setzt den Status. Sie legt keine Site an."]
+          - ["Verknüpfung öffnen, ändern oder schließen", "Nur der Plattformbetrieb, sobald die Site des Kunden besteht."]
       steps:
-        title: "Vom ersten Gespräch zur eigenen Stufe"
+        title: "So arbeiten Sie als Reseller mit {{product}}"
+        text: "Der Code für diese Schritte ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert."
       p-step-apply:
         title: "Anfrage"
-        text: "Sie schreiben uns über das Kontaktformular, gern mit einem Satz zu Ihren Kunden."
-      p-step-onboard:
-        title: "Einführung"
-        text: "In zwei Workshops lernen Sie Produkt, Architektur und Vertrieb aus erster Hand kennen."
-      p-step-certify:
-        title: "Zertifizierung"
-        text: "Das erste gemeinsame Projekt ist Ihre Bewährungsprobe. Danach erhalten Sie Ihre Stufe."
+        text: "Sie schreiben uns über das Kontaktformular und wählen das Thema „Partnerschaft“."
+      p-step-tenant:
+        title: "Eigene Site"
+        text: "Ihr Unternehmen erhält eine eigene Site. Ihre Leute bekommen die Rollen Reseller Admin oder Reseller-Assistenz."
+      p-step-request:
+        title: "Kunde anfragen"
+        text: "Ihr Reseller Admin fragt im Produkt einen neuen Kunden an."
+      p-step-approve:
+        title: "Genehmigung"
+        text: "Der Plattformbetrieb prüft die Anfrage und genehmigt sie."
+      p-step-site:
+        title: "Site und Verknüpfung"
+        text: "Die Site des Kunden entsteht in einem eigenen Schritt. Danach verknüpft der Plattformbetrieb sie mit Ihrem Unternehmen. Ein Kunde gehört genau zu einem Reseller."
+      terms:
+        title: "Preise, Rabatte und Provision"
+        md: |
+          Der Code enthält keinen Preis, keinen Rabatt und keine Provision für Reseller. Diese Bedingungen legt der Projektträger fest. Deshalb veröffentlichen wir hier keine Partnerstufen.
+
+          Sichtbare Markenwerte kommen aus einer einzigen Einstellungsdatei. Der Produktcode enthält keine Markennamen (Entscheidungsnotiz 0024).
       cta:
-        title: "Am Anfang steht ein Gespräch"
-        md: "Erzählen Sie uns, wer Sie sind und welche Kunden Sie begleiten. Das erste Gespräch verpflichtet Sie zu nichts."
+        title: "Es beginnt mit einem Gespräch"
+        md: "Erzählen Sie uns, wer Sie sind und welche Kunden Sie betreuen. Das erste Gespräch verpflichtet Sie zu nichts."
         button: "Partnerschaft anfragen"
-      matrix:
-        title: "Die Stufen im direkten Vergleich"
-        text: "Was jede Stufe bietet, Zeile für Zeile. Der Aufstieg folgt Ihren Projekten, nicht einem Kaufvertrag."
-        caption: "Leistungen der Partnerstufen Registered, Silver und Gold"
-      m-portal:
-        title: "Zugang zum Partnerportal"
-      m-directory:
-        title: "Eintrag im Partnerverzeichnis"
-      m-training:
-        title: "Schulung"
-      m-self:
-        title: "Selbststudium"
-      m-guided:
-        title: "Begleitete Kurse"
-      m-onsite:
-        title: "Workshops vor Ort"
-      m-discount:
-        title: "Partnerrabatt"
-      m-15:
-        title: "15 %"
-      m-25:
-        title: "25 %"
-      m-demos:
-        title: "Gemeinsame Kundenvorführungen"
-      m-contact:
-        title: "Feste Ansprechperson"
-      m-leads:
-        title: "Weitergeleitete Kundenanfragen"
-      m-marketing:
-        title: "Gemeinsame Marketingaktionen"
-      m-early:
-        title: "Früher Zugang zu neuen Funktionen"
-      partner-voice:
-        title: "Aus der Sicht eines Partners"
-        quote: "Wir haben schon viele Partnerprogramme erlebt, die vor allem Logos sammeln. Hier sitzen wir mit am Tisch, wenn über die nächsten Schritte entschieden wird, und unsere Kunden spüren das."
-        role: "Geschäftsführer"
   en-GB:
     status: published
     title: "Become a partner and build with us"
-    summary: "You might sell {{product}}, roll it out for customers or connect your own product to it. Whichever you do, software grows through the people who carry it further. Three partner tiers set out exactly what you can expect."
+    summary: "Resell {{product}}, build modules on it or connect your product through the API. This page shows what the reseller module in the code can do."
     texts:
-      tiers:
-        button: "Ask about a partnership"
-        title: "Three tiers, one path"
-        text: "You grow from tier to tier, and each tier keeps everything the one before it offered."
-      tier-registered:
-        text: "The first step: you get to know the product and become visible."
-        features: [ "Access to the partner portal", "Self-study training material", "Listing in the partner directory" ]
-        title: "Registered"
-      tier-silver:
-        text: "For partners whose first customer projects are already under way."
-        features: [ "Everything in Registered", "15% partner discount", "Joint customer demonstrations", "A named contact" ]
-        title: "Silver"
-      tier-gold:
-        text: "For partners who have built their own {{product}} team."
-        features: [ "Everything in Silver", "25% partner discount", "Joint marketing campaigns", "Early access to new features" ]
-        title: "Gold"
       types:
         title: "Three ways to work together"
+        text: "Each way rests on features that exist in the code."
       type-reseller:
         title: "Reseller"
-        text: "You bring {{product}} to your customers and remain their first port of call when questions arise day to day."
+        text: "You bring {{product}} to your customers. Your company gets its own site with reseller roles. You see your customers' status, never their business data."
       type-implementation:
         title: "Implementation partner"
-        text: "You roll out {{product}} for customers and build business applications on it that fit the way they work."
+        text: "You build business applications as modules with the SDK. A module names its actions explicitly. The platform checks installation, upgrade and removal."
       type-technology:
         title: "Technology partner"
-        text: "You connect your product to {{product}} through the API. Your customers gain two tools that understand each other."
+        text: "You connect your product through the API. 27 OpenAPI contracts describe the interfaces. AI agents talk to the system over MCP (Model Context Protocol)."
+      matrix:
+        title: "What the reseller module allows"
+        text: "This is how the code shares the rights between the reseller and platform operations."
+        caption: "Rights in the reseller module"
+        columns: ["Action", "Who may do it"]
+        rows:
+          - ["List linked customers", "Reseller Admin and Reseller Assistant. At most 100 customers per page."]
+          - ["Read a customer's site status", "Reseller Admin and Reseller Assistant. Only the link fields: tenant, name and status."]
+          - ["Read a customer's business data", "Nobody in a reseller role. The request is refused."]
+          - ["Request a new customer", "Reseller Admin only."]
+          - ["Approve a request", "Platform operations only. Approval sets the status. It creates no site."]
+          - ["Open, change or close a link", "Platform operations only, once the customer's site exists."]
       steps:
-        title: "From first conversation to your own tier"
+        title: "How you work with {{product}} as a reseller"
+        text: "The code for these steps is merged and tested. The environments are not installed yet."
       p-step-apply:
         title: "Enquiry"
-        text: "You write to us through the contact form, ideally with a line about your customers."
-      p-step-onboard:
-        title: "Onboarding"
-        text: "In two workshops you learn the product, the architecture and the sales approach first-hand."
-      p-step-certify:
-        title: "Certification"
-        text: "Your first joint project is the proving ground. After it, you receive your tier."
+        text: "You write to us through the contact form and choose the topic “Partnership”."
+      p-step-tenant:
+        title: "Your own site"
+        text: "Your company gets a site of its own. Your people receive the Reseller Admin or Reseller Assistant role."
+      p-step-request:
+        title: "Request a customer"
+        text: "Your Reseller Admin requests a new customer in the product."
+      p-step-approve:
+        title: "Approval"
+        text: "Platform operations checks the request and approves it."
+      p-step-site:
+        title: "Site and link"
+        text: "The customer's site is set up in a separate step. Platform operations then links it to your company. Each customer belongs to exactly one reseller."
+      terms:
+        title: "Prices, discounts and commission"
+        md: |
+          The code holds no price, discount or commission for resellers. The project owner sets these terms. That is why we publish no partner tiers here.
+
+          Visible brand values come from a single settings file. The product code contains no brand names (decision record 0024).
       cta:
         title: "It starts with a conversation"
         md: "Tell us who you are and which customers you look after. The first conversation commits you to nothing."
         button: "Ask about a partnership"
-      matrix:
-        title: "The tiers side by side"
-        text: "What each tier offers, line by line. You move up as your projects grow, not because you signed a purchase order."
-        caption: "Benefits of the Registered, Silver and Gold partner tiers"
-      m-portal:
-        title: "Access to the partner portal"
-      m-directory:
-        title: "Listing in the partner directory"
-      m-training:
-        title: "Training"
-      m-self:
-        title: "Self-study"
-      m-guided:
-        title: "Guided courses"
-      m-onsite:
-        title: "On-site workshops"
-      m-discount:
-        title: "Partner discount"
-      m-15:
-        title: "15%"
-      m-25:
-        title: "25%"
-      m-demos:
-        title: "Joint customer demonstrations"
-      m-contact:
-        title: "A named contact"
-      m-leads:
-        title: "Referred customer enquiries"
-      m-marketing:
-        title: "Joint marketing campaigns"
-      m-early:
-        title: "Early access to new features"
-      partner-voice:
-        title: "Through a partner's eyes"
-        quote: "We have seen plenty of partner programmes that mainly collect logos. Here we sit at the table when the next steps are decided, and our customers can feel the difference."
-        role: "Managing Director"
   tr-TR:
     status: published
-    title: "İş ortağımız olun, birlikte inşa edelim"
-    summary: "{{product}} ürününün satışını üstlenebilir, müşterilerinizde kurulumunu yapabilir ya da kendi ürününüzü ona bağlayabilirsiniz. Yazılım, onu bir adım öteye taşıyan insanlarla büyür. Üç ortaklık düzeyi, sizi neyin beklediğini açıkça ortaya koyar."
+    title: "İş ortağımız olun, birlikte kuralım"
+    summary: "Bayi olabilir, modül yazabilir ya da ürününüzü API ile bağlayabilirsiniz. Bu sayfa koddaki bayi modülünün neler yaptığını anlatır."
     texts:
-      tiers:
-        button: "Ortaklık için başvur"
-        title: "Üç düzey, tek yol"
-        text: "Düzeyden düzeye ilerlersiniz ve her düzey, bir öncekinin sunduğu her şeyi yanında taşır."
-      tier-registered:
-        text: "İlk adım: ürünü yakından tanır, ortaklar arasında görünür olursunuz."
-        features: [ "Ortak portalına erişim", "Bireysel çalışma için eğitim belgeleri", "Ortaklar dizininde yer" ]
-        title: "Registered"
-      tier-silver:
-        text: "İlk müşteri projeleri yola çıkmış ortaklar için."
-        features: [ "Registered düzeyindeki her şey", "%15 ortak indirimi", "Müşterilere birlikte tanıtım", "Size ayrılmış bir irtibat kişisi" ]
-        title: "Silver"
-      tier-gold:
-        text: "{{product}} için kendi ekibini kurmuş ortaklar için."
-        features: [ "Silver düzeyindeki her şey", "%25 ortak indirimi", "Ortak pazarlama kampanyaları", "Yeni özelliklere erken erişim" ]
-        title: "Gold"
       types:
         title: "Birlikte çalışmanın üç yolu"
+        text: "Her yol kodda bulunan özelliklere dayanır."
       type-reseller:
-        title: "Satış ortağı"
-        text: "{{product}} ürününü müşterilerinize siz ulaştırırsınız. Günlük işte bir soru belirdiğinde de ilk başvuracakları adres siz olursunuz."
+        title: "Bayi"
+        text: "Bayi, {{product}} ürününü kendi müşterilerine sunar. Şirketiniz bayi rolleriyle kendi sitesini alır. Müşterilerinizin durumunu görürsünüz. İş verilerini hiçbir zaman görmezsiniz."
       type-implementation:
-        title: "Kurulum ortağı"
-        text: "{{product}} ürününü müşterilerinizde hayata geçirir, üzerine onların iş akışına tam oturan iş uygulamaları kurarsınız."
+        title: "Uygulama ortağı"
+        text: "SDK, yazılım geliştirme kitidir. Uygulama ortağı SDK ile iş uygulamalarını modül olarak yazar. Her modül yapabileceği işleri tek tek sayar. Platform kurulumu, güncellemeyi ve kaldırmayı denetler."
       type-technology:
         title: "Teknoloji ortağı"
-        text: "Kendi ürününüzü API üzerinden {{product}} ürününe bağlarsınız. Böylece müşterileriniz birbirinin dilinden anlayan iki araca kavuşur."
+        text: "API, programların birbiriyle konuştuğu kapıdır. Teknoloji ortağı ürününü API ile bağlar. OpenAPI, API'yi anlatan ortak bir yazım biçimidir. 27 OpenAPI sözleşmesi bu kapıları anlatır. Yapay zekâ ajanları sistemle MCP (Model Context Protocol) üzerinden konuşur. MCP, ajanların sistemle konuşma kuralıdır."
+      matrix:
+        title: "Bayi modülü neye izin verir?"
+        text: "Kiracı, ürünü kullanan şirkettir. Kod, yetkileri bayi ile platform işletmecisi arasında şöyle paylaştırır."
+        caption: "Bayi modülündeki yetkiler"
+        columns: ["İş", "Kim yapabilir?"]
+        rows:
+          - ["Bağlı müşterileri listelemek", "Bayi yöneticisi ve bayi yardımcısı. Bir sayfada en çok 100 müşteri görünür."]
+          - ["Müşterinin site durumunu okumak", "Bayi yöneticisi ve bayi yardımcısı. Yalnız kiracı, ad ve durum alanları görünür."]
+          - ["Müşterinin iş verisini okumak", "Bayi rolündeki hiç kimse. Sistem isteği reddeder."]
+          - ["Yeni müşteri istemek", "Yalnız bayi yöneticisi."]
+          - ["İsteği onaylamak", "Yalnız platform işletmecisi. Onay yalnız durumu değiştirir. Onay site açmaz."]
+          - ["Bağlantıyı açmak, değiştirmek ya da kapatmak", "Yalnız platform işletmecisi. Müşterinin sitesi açıldıktan sonra yapılır."]
       steps:
-        title: "İlk konuşmadan kendi düzeyinize"
+        title: "Bayi olarak {{product}} ile nasıl çalışırsınız?"
+        text: "Bu adımların kodu ana dalda ve testlerden geçiyor. Ortamlar henüz kurulmadı."
       p-step-apply:
         title: "Başvuru"
-        text: "İletişim formundan bize yazarsınız. Müşterilerinizi anlatan tek bir cümle bile çok şey söyler."
-      p-step-onboard:
-        title: "Tanışma eğitimi"
-        text: "İki çalıştayda ürünü, mimariyi ve satış yaklaşımını ilk elden öğrenirsiniz."
-      p-step-certify:
-        title: "Sertifika"
-        text: "Birlikte yürüttüğümüz ilk proje, neler yapabildiğinizi sahada gösterdiğiniz yerdir. Ardından düzeyiniz belirlenir."
+        text: "Bize iletişim formuyla yazın. Konu olarak “İş ortaklığı” seçin."
+      p-step-tenant:
+        title: "Kendi siteniz"
+        text: "Şirketiniz kendi sitesini alır. Çalışanlarınız bayi yöneticisi ya da bayi yardımcısı rolünü alır."
+      p-step-request:
+        title: "Müşteri isteği"
+        text: "Bayi yöneticiniz ürünün içinden yeni bir müşteri ister."
+      p-step-approve:
+        title: "Onay"
+        text: "Platform işletmecisi isteği inceler ve onaylar."
+      p-step-site:
+        title: "Site ve bağlantı"
+        text: "Müşterinin sitesi ayrı bir adımda açılır. Sonra platform işletmecisi bu siteyi şirketinize bağlar. Her müşteri yalnız bir bayiye bağlıdır."
+      terms:
+        title: "Fiyat, indirim ve komisyon"
+        md: |
+          Kodda bayi için fiyat, indirim ya da komisyon yoktur. Bu koşulları proje sahibi belirler. Bu yüzden burada iş ortaklığı seviyesi yayımlamıyoruz.
+
+          Ekranda görünen marka bilgileri tek bir ayar dosyasından gelir. 0024 numaralı karara göre ürün kodu marka adı taşımaz.
       cta:
-        title: "Her şey bir sohbetle başlar"
-        md: "Bize kim olduğunuzu ve hangi müşterilerin yanında durduğunuzu anlatın. İlk görüşme sizi hiçbir şeye bağlamaz."
-        button: "Ortaklık için başvur"
-      matrix:
-        title: "Düzeyler yan yana"
-        text: "Her düzeyin sunduklarını satır satır görürsünüz. Bir üst düzeye satın alma siparişiyle değil, projeleriniz büyüdükçe geçersiniz."
-        caption: "Registered, Silver ve Gold ortaklık düzeylerinin sundukları"
-      m-portal:
-        title: "Ortak portalına erişim"
-      m-directory:
-        title: "Ortaklar dizininde yer"
-      m-training:
-        title: "Eğitim"
-      m-self:
-        title: "Bireysel çalışma"
-      m-guided:
-        title: "Eğitmenli kurslar"
-      m-onsite:
-        title: "Yerinde çalıştaylar"
-      m-discount:
-        title: "Ortak indirimi"
-      m-15:
-        title: "%15"
-      m-25:
-        title: "%25"
-      m-demos:
-        title: "Müşterilere birlikte tanıtım"
-      m-contact:
-        title: "Size ayrılmış bir irtibat kişisi"
-      m-leads:
-        title: "Size yönlendirilen müşteri talepleri"
-      m-marketing:
-        title: "Ortak pazarlama kampanyaları"
-      m-early:
-        title: "Yeni özelliklere erken erişim"
-      partner-voice:
-        title: "Bir ortağın gözünden"
-        quote: "Daha önce çoğu yalnız logo toplayan pek çok ortaklık programı gördük. Burada sonraki adımlara karar verilirken biz de masadayız. Müşterilerimiz de bu farkı hissediyor."
-        role: "Genel müdür"
+        title: "Her şey bir görüşmeyle başlar"
+        md: "Bize kim olduğunuzu ve hangi müşterilerle çalıştığınızı anlatın. İlk görüşme sizi hiçbir şeye bağlamaz."
+        button: "İş ortaklığı için yazın"

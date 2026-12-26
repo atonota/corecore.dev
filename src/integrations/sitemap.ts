@@ -11,7 +11,7 @@ import type { AstroIntegration } from 'astro';
 import { fillTokens } from '../loaders/yaml-records.mjs';
 import { allRoutes } from '../lib/site-data.mjs';
 
-const COLLECTIONS = ['pages', 'products', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'];
+const COLLECTIONS = ['pages', 'products', 'features', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const attr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 

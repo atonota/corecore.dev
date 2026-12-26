@@ -1,0 +1,155 @@
+id: multi-tenancy
+type: feature
+owner: site-team
+order: 1
+readiness: ready
+related: [identity-access, enterprise, scale]
+product_ids: [sdk, cloud]
+translations:
+  de-DE:
+    status: published
+    slug: mandantenfaehigkeit
+    title: Mandantenfähigkeit
+    summary: Jede Firma erhält eine eigene Site mit eigener Datenbank. Domains, Anfragen und Sitzungen bleiben strikt bei ihrem Mandanten.
+    body: |
+      Ein Mandant ist eine Firma, die {{product}} nutzt. Jeder Mandant arbeitet auf einer eigenen Site. Jede Site hat eine eigene Datenbank. Die Daten zweier Firmen liegen also nie in derselben Tabelle.
+
+      ## Trennung bei jeder Anfrage
+
+      Der Server prüft bei jeder Anfrage, zu welcher Site sie gehört. Er lehnt Anfragen ab, die eine andere Site ansprechen wollen. Das gilt für den Host-Header, für einen eigenen Site-Header und für eine Sitzung, die an eine andere Site gebunden ist.
+
+      - Eine Domain öffnet nur die Site, für die sie registriert ist.
+      - Ein unbekannter Host erhält eine einfache 404-Antwort. Es gibt keine Standard-Site als Rückfall.
+      - Eine Sitzung öffnet sich nur, wenn die Person Mitglied dieser Firma ist.
+
+      ## Eine Site anlegen
+
+      Eine Firma beantragt ihre Site über die API. Die Anfrage durchläuft drei sichtbare Schritte: Anfrage gespeichert, Site bestellt, Einrichtung abgeschlossen. Ein Idempotenzschlüssel sorgt dafür, dass eine wiederholte Anfrage keine zweite Site anlegt.
+
+      - Die Testphase beginnt ohne Passwort. Das Konto entsteht über den Identitätsdienst, die E-Mail-Adresse wird bestätigt.
+      - Bei der Eröffnung erhält die Site den kostenlosen Tarif.
+      - Die Firma reserviert eine eigene Adresse (Subdomain). Namen der Plattform sind gesperrt.
+      - Das erste Administratorkonto lädt weitere Personen ein. Eine Einladung gilt nur einmal und lässt sich zurückziehen. Der letzte Administrator kann nicht entfernt werden.
+
+      ## Eigene Domain
+
+      Eine Firma kann eine eigene Domain verbinden. Sie beweist den Besitz mit einem DNS-TXT-Eintrag. Die Prüfaufgabe gilt 24 Stunden und nur einmal. Eine Domain, die schon zu einer anderen Site gehört, lehnt das System ab.
+
+      ## Status einer Firma
+
+      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen. Nur der Identitätsdienst darf den Status ändern.
+
+      ## Wiederverkäufer
+
+      Ein Wiederverkäufer betreut mehrere Kundenfirmen. Er sieht die Liste seiner Kunden und ihren Site-Status. Geschäftsdaten der Kunden sieht er nicht. Er kann eine neue Kundenfirma beantragen. Ein Betreiber der Plattform gibt den Antrag frei.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Teilen sich zwei Firmen eine Datenbank?
+        a: Nein. Jede Firma hat eine eigene Site mit eigener Datenbank.
+      - q: Kann eine Firma ihre eigene Domain nutzen?
+        a: Ja. Sie beweist den Besitz mit einem DNS-TXT-Eintrag. Danach öffnet die Domain nur ihre Site.
+      - q: Was sieht ein Wiederverkäufer?
+        a: Er sieht seine Kundenfirmen und deren Site-Status. Die Geschäftsdaten der Kunden sieht er nicht.
+  en-GB:
+    status: published
+    slug: multi-tenancy
+    title: Multi-tenancy
+    summary: Every company gets its own site with its own database. Domains, requests and sessions stay strictly with their tenant.
+    body: |
+      A tenant is a company that uses {{product}}. Each tenant works on its own site. Each site has its own database. The data of two companies never sits in the same table.
+
+      ## Separation on every request
+
+      On every request the server checks which site it belongs to. It refuses requests that try to reach another site. This covers the host header, a separate site header and a session that is bound to another site.
+
+      - A domain opens only the site it is registered for.
+      - An unknown host gets a plain 404 answer. There is no default site to fall back on.
+      - A session opens only when the person is a member of that company.
+
+      ## Creating a site
+
+      A company requests its site through the API. The request passes three visible steps: request saved, site ordered, set-up finished. An idempotency key makes sure that a repeated request does not create a second site.
+
+      - The trial starts without a password. The account is created through the identity service, and the email address is confirmed.
+      - When the site opens, it gets the free plan.
+      - The company reserves its own address (a subdomain). Platform names are blocked.
+      - The first administrator invites other people. An invitation works once and can be withdrawn. The last administrator cannot be removed.
+
+      ## Own domain
+
+      A company can connect its own domain. It proves ownership with a DNS TXT record. The challenge is valid for 24 hours and can be used once. The system refuses a domain that already belongs to another site.
+
+      ## Company status
+
+      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed. Only the identity service may change the status.
+
+      ## Resellers
+
+      A reseller looks after several customer companies. It sees the list of its customers and their site status. It does not see their business data. It can request a new customer company. A platform operator approves the request.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Do two companies share a database?
+        a: No. Every company has its own site with its own database.
+      - q: Can a company use its own domain?
+        a: Yes. It proves ownership with a DNS TXT record. After that the domain opens only its site.
+      - q: What does a reseller see?
+        a: It sees its customer companies and their site status. It does not see the customers' business data.
+  tr-TR:
+    status: published
+    slug: cok-kiracili-yapi
+    title: Çok kiracılı yapı
+    summary: Her şirketin kendi sitesi ve kendi veritabanı vardır. Alan adı, istek ve oturum yalnız kendi şirketinde çalışır.
+    body: |
+      Kiracı, {{product}} kullanan bir şirkettir. Her kiracı kendi sitesinde çalışır. Her sitenin kendi veritabanı vardır. Bu yüzden iki şirketin verisi aynı tabloda durmaz.
+
+      ## Her istekte ayrım
+
+      Sunucu her istekte isteğin hangi siteye ait olduğunu denetler. Başka bir siteye ulaşmak isteyen isteği reddeder. Bu denetim üç yere bakar: sunucu adına, site bilgisine ve oturuma.
+
+      - Bir alan adı yalnız kendi sitesini açar.
+      - Bilinmeyen bir adres boş bir 404 yanıtı alır. Sistem varsayılan bir siteye geçmez.
+      - Kişi o şirketin üyesi değilse oturum açılmaz.
+
+      ## Site açma
+
+      Şirket sitesini API ile ister. API, programların birbiriyle konuştuğu kapıdır. İstek üç adımda ilerler. Şirket her adımı görür:
+
+      1. İstek kaydedildi.
+      2. Site sipariş edildi.
+      3. Kurulum bitti.
+
+      Aynı istek iki kez gelebilir. Sistem bu durumda ikinci bir site açmaz.
+
+      - Deneme süresi parolasız başlar. Hesap kimlik hizmetinde açılır. Kişi e-posta adresini onaylar.
+      - Site açılınca ücretsiz plana geçer.
+      - Şirket kendi adresini ayırır. Platformun kendi adları bu iş için kullanılamaz.
+      - İlk yönetici diğer kişileri davet eder. Davet bir kez kullanılır. Yönetici daveti geri alabilir. Son yönetici silinemez.
+
+      ## Kendi alan adı
+
+      Şirket kendi alan adını bağlayabilir. Alan adının sahibi olduğunu bir DNS kaydıyla gösterir. Bu kaydın türü TXT'dir. Doğrulama kodu 24 saat geçerlidir. Kod yalnız bir kez kullanılır. Alan adı başka bir sitedeyse sistem bağlantıyı reddeder.
+
+      ## Şirketin durumu
+
+      Bir şirketin üç durumu vardır: etkin, askıda ve kapalı. Askıdaki şirket yeniden açılabilir. Kapalı şirket kapalı kalır. Durumu yalnız kimlik hizmeti değiştirir.
+
+      ## Bayiler
+
+      Bayi, birden çok müşteri şirketle çalışır. Bayi müşterilerinin listesini ve sitelerinin durumunu görür. Müşterilerin iş verisini görmez. Bayi yeni bir müşteri şirket için istek gönderir. Platformun işletmecisi isteği onaylar.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: İki şirket aynı veritabanını kullanır mı?
+        a: Hayır. Her şirketin kendi sitesi ve kendi veritabanı vardır.
+      - q: Şirket kendi alan adını kullanabilir mi?
+        a: Evet. Şirket alan adının sahibi olduğunu bir DNS kaydıyla gösterir. Sonra alan adı yalnız o şirketin sitesini açar.
+      - q: Bayi neleri görür?
+        a: Bayi müşteri şirketlerini ve sitelerinin durumunu görür. Müşterilerin iş verisini görmez.

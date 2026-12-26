@@ -4,33 +4,87 @@ kind: news
 owner: site-team
 image: news-partner-programme
 order: 21
-demo: true
-date: "2026-11-12"
+date: "2026-12-23"
+product_ids: [sdk, cloud]
 translations:
   de-DE:
     status: published
-    slug: partnerprogramm-startet
-    title: "Partnerprogramm startet mit drei Stufen"
-    summary: "Ab sofort können sich Vertriebs-, Implementierungs- und Technologiepartner bewerben."
+    slug: wiederverkaeufer-modul
+    title: "Neues Modul: Partner sehen ihre Kunden und deren Status"
+    summary: "Ein Wiederverkäufer sieht seine Kundenfirmen und deren Site-Status, aber nie ihre Geschäftsdaten. Neue Kunden gibt ein Plattformbetreiber frei."
     body: |
-      Wer {{product}} zu Kunden trägt, soll sich nicht allein auf den Weg machen. Das neue Partnerprogramm hat deshalb drei Stufen: Registered, Silver und Gold. Partner erhalten Schulungen, gemeinsame Vorführungen und eine feste Ansprechperson.
+      Am Mittwoch, 23. Dezember 2026, wurden die Pull Requests für die Kundenliste der Wiederverkäufer in den Hauptzweig von {{product}} zusammengeführt. Ein Wiederverkäufer ist eine Firma, die mehrere Kundenfirmen betreut.
 
-      Den Anfang machen Lindenberg Bau Software und Marmara Lojistik Teknoloji, das eine Haus aus dem Bau, das andere aus der Logistik. Die Runde ist eröffnet.
+      ## Was ein Wiederverkäufer sieht
+
+      - Die Liste seiner verknüpften Kundenfirmen. Der Server liefert sie seitenweise, mit höchstens 100 Einträgen je Seite.
+      - Den Site-Status jeder Kundenfirma.
+      - Nur die Felder der Verknüpfung: Firma, Name und Status. Die Geschäftsdaten der Kunden sieht er nie.
+
+      ## Eine neue Kundenfirma
+
+      1. Ein Administrator des Wiederverkäufers beantragt eine neue Kundenfirma.
+      2. Ein Betreiber der Plattform gibt den Antrag frei.
+      3. Die Freigabe setzt nur den Status. Sie legt keine Site an. Die Site entsteht in einem eigenen Schritt. Wie das abläuft, beschreibt der Leitfaden [Firmen-Site und Domain einrichten](/~resources/webinar-tenants).
+
+      ## Rollen
+
+      Für Wiederverkäufer gibt es zwei Rollen: „Reseller Admin“ und „Reseller Admin Assistant“. Diese Meldung beschreibt den Code. Geschäftliche Bedingungen für Partner beschreibt sie nicht. Fragen dazu stellen Sie über die Seite [Partner werden](/~page/partners).
+
+      ## Stand
+
+      Der Code ist im Hauptzweig zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung. Mehr zur Trennung der Firmen lesen Sie unter [Mandantenfähigkeit](/~features/multi-tenancy).
   en-GB:
     status: published
-    slug: partner-programme-launches
-    title: "Partner programme launches with three tiers"
-    summary: "Resellers, implementation partners and technology partners can apply from today."
+    slug: reseller-module
+    title: "Reseller module: customer list, status and customer requests"
+    summary: "A reseller sees its customer companies and their site status, but never their business data. A platform operator approves new customers."
     body: |
-      Nobody who brings {{product}} to customers should have to go it alone. The new partner programme has three tiers: Registered, Silver and Gold. Partners receive training, joint demonstrations and a named contact.
+      On Wednesday, 23 December 2026, the pull requests for the reseller customer list were merged into the main branch of {{product}}. A reseller is a company that looks after several customer companies.
 
-      The first to join are Lindenberg Bau Software and Marmara Lojistik Teknoloji, one from construction, the other from logistics. The circle is open.
+      ## What a reseller sees
+
+      - The list of its linked customer companies. The server returns it page by page, with at most 100 entries per page.
+      - The site status of each customer company.
+      - Only the fields of the link: company, name and status. It never sees the customers' business data.
+
+      ## A new customer company
+
+      1. An administrator of the reseller requests a new customer company.
+      2. A platform operator approves the request.
+      3. The approval only sets the status. It does not create a site. The site is created in a separate step. The guide [setting up a company site and domain](/~resources/webinar-tenants) describes how.
+
+      ## Roles
+
+      There are two reseller roles: “Reseller Admin” and “Reseller Admin Assistant”. This item describes the code. It does not describe commercial terms for partners. Ask about them through the [partner with us](/~page/partners) page.
+
+      ## Status
+
+      The code is merged into the main branch and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation. Read more about the separation of companies under [multi-tenancy](/~features/multi-tenancy).
   tr-TR:
     status: published
-    slug: ortaklik-programi-basladi
-    title: "Ortaklık programı üç düzeyle yola çıktı"
-    summary: "Satış, kurulum ve teknoloji ortakları bugünden itibaren başvurabilir."
+    slug: bayi-modulu
+    title: "Bayi modülü: müşteri listesi, durum ve müşteri isteği"
+    summary: "Bayi, müşteri şirketlerini ve sitelerinin durumunu görür. Müşterilerin iş verisini hiç görmez. Yeni müşteriyi platform işletmecisi onaylar."
     body: |
-      {{product}} ürününü müşterisine taşıyan hiç kimse bu yola tek başına çıkmamalı. Yeni ortaklık programı bu yüzden üç düzeyden oluşuyor: Registered, Silver ve Gold. Ortaklar eğitim alıyor, tanıtım gösterimlerini bizimle birlikte yapıyor ve adı belli bir muhatapla çalışıyor.
+      Ekibimiz 23 Aralık 2026 Çarşamba günü bayi müşteri listesini {{product}} ana dalına ekledi. Ana dal, ürün kodunun ortak ve onaylı hâlidir. Bayi, birden çok müşteri şirketle çalışan bir şirkettir.
 
-      İlk adımı Lindenberg Bau Software ile Marmara Lojistik Teknoloji attı. Biri inşaat dünyasından geliyor, öteki lojistikten. Masa kuruldu, yeni ortaklara da yer var.
+      ## Bayi neleri görür?
+
+      - Bayi kendisine bağlı müşteri şirketlerin listesini görür. Sunucu listeyi sayfa sayfa verir. Bir sayfada en çok 100 şirket olur.
+      - Bayi her müşteri şirketin site durumunu görür.
+      - Bayi yalnız bağlantı bilgilerini görür. Bu bilgiler şirket, ad ve durumdur. Bayi müşterilerin iş verisini hiç görmez.
+
+      ## Yeni müşteri şirket
+
+      1. Bayinin yöneticisi yeni bir müşteri şirket için istek gönderir.
+      2. Platformun işletmecisi isteği onaylar.
+      3. Onay yalnız durumu değiştirir. Onay site açmaz. Site ayrı bir adımda açılır. Bu adım [şirket sitesi ve alan adı kurulumu](/~resources/webinar-tenants) rehberinde anlatılır.
+
+      ## Roller
+
+      Bayiler için iki rol vardır: “Reseller Admin” ve “Reseller Admin Assistant”. Bu haber yalnız kodu anlatır. İş ortaklarının ticari koşullarını anlatmaz. Bu koşulları [iş ortaklığı](/~page/partners) sayfasından sorabilirsiniz.
+
+      ## Bugünkü durum
+
+      Bu kod ana dalda. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak. Şirketlerin ayrımını [çok kiracılı yapı](/~features/multi-tenancy) sayfası anlatır.

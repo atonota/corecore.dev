@@ -12,59 +12,65 @@ translations:
     status: published
     slug: branchen-saas-bauen
     title: Ihre Branchen-SaaS-Anwendung bauen
-    summary: "Sie wollen eine Fachanwendung an viele Unternehmen verkaufen. {{product}} liefert Mandanten, Anmeldung, Berechtigungen und das Panel, damit Sie Ihre Kraft in das stecken, was nur Sie bauen können."
-    outcome: "Erste Fachanwendung in zwölf statt vierzig Wochen am Markt"
+    summary: "Sie verkaufen eine Fachanwendung an viele Firmen. {{product}} liefert Mandanten, Anmeldung, Rechte, Abonnement und KI mit Freigabe. Sie bauen die Fachlogik."
+    outcome: "Mandanten, Anmeldung, Rechte und Abrechnung kommen von der Plattform"
     blocks:
       audience:
         md: |
-          Diese Lösung richtet sich an Teams, die eine Fachanwendung als Dienst anbieten wollen, etwa eine Personalanwendung für viele Firmen.
+          Diese Lösung richtet sich an Teams, die eine Fachanwendung als Dienst anbieten wollen. Ein Beispiel ist eine Personalanwendung für viele Firmen.
 
-          Die Idee ist schnell skizziert. Dann beginnt die Arbeit, die niemand ans Whiteboard gezeichnet hat: Mandanten, Anmeldung, Berechtigungen, Tarife und eine Oberfläche. Diese Teile sind schwer, und mit Ihrer eigentlichen Fachlogik haben sie wenig zu tun. Oft kosten sie mehr Mühe als die Idee selbst.
+          Die Idee ist schnell skizziert. Dann kommt die Arbeit, die mit der Fachlogik wenig zu tun hat: Mandanten, Anmeldung, Berechtigungen, Tarife, Bezahlung und eine Oberfläche. Diese Teile sind aufwendig. {{product}} bringt sie als gemeinsame Grundlage mit.
       approach:
         md: |
-          1. Sie schreiben Ihre Fachlogik als App. Dort steckt Ihr eigentliches Wissen.
-          2. Der Plattform-Kern bringt Identität, Berechtigungen und Menüdaten auf jede Mandanten-Site.
-          3. Das Headless Panel baut Listen und Formulare aus Ihren Datenmodell-Definitionen, und Sie müssen nicht jede Maske von Hand entwerfen.
-          4. Die Mandanten- und Instanzverwaltung legt für jeden Mandanten eine eigene Instanz an.
+          1. **Sie schreiben Ihre Fachlogik als Modul.** Das serverseitige Python-SDK bietet Modulregister, eine Modulklasse mit fester Aktionsliste, Feldschema, Hintergrundjobs und signierte Webhooks. [Mehr zu SDK und API](/~features/api-sdk)
+          2. **Das Modul beschreibt sich in einem Manifest.** {{product}} prüft die Installation, richtet das Modul wiederholbar ein und zeigt vor dem Entfernen eine Vorschau.
+          3. **Der Plattform-Kern trennt die Mandanten.** Jede Firma hat eine eigene Site mit eigener Datenbank. Rechte wirken auf Rolle, Datensatz und Feld. [Mehr zur Mandantenfähigkeit](/~features/multi-tenancy)
+          4. **Abonnement und Bezahlung sind dabei.** Testphase, Tarifwechsel, Verlängerung und Rechnungen sind im Code. Für den Start eines Bezahlvorgangs gibt es noch keinen API-Endpunkt. [Mehr zu Abonnement und Abrechnung](/~features/billing)
+          5. **KI hilft mit Freigabe.** Ihre App kann eigene KI-Werkzeuge anmelden. Jede schreibende Aktion der KI braucht die Freigabe eines Menschen. [Mehr zur KI mit Freigabe](/~features/ai-approval)
+          6. **Die API ist beschrieben.** 27 Verträge im Format OpenAPI 3.1 beschreiben die Schnittstellen. Heute sind alle Endpunkte experimentell.
 
-          {{app}} ist die erste Anwendung, die diesen Weg geht, und sie ist noch in Entwicklung. Als Erstes entsteht darin der Urlaubsantrag mit Freigabe.
+          {{app}} ist die erste Anwendung, die diesen Weg geht. Sie beginnt mit Urlaubsanträgen und deren Freigabe. Der Code der Plattform ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert.
   en-GB:
     status: published
     slug: build-a-vertical-saas-app
     title: Build your vertical SaaS app
-    summary: "You want to sell one business application to many companies. {{product}} provides tenants, sign-in, permissions and the panel, so you can put your energy into the part only you can build."
-    outcome: "Your first vertical app live in twelve weeks, not forty"
+    summary: "You sell one business application to many companies. {{product}} provides tenants, sign-in, rights, billing and AI with approval. You build the logic."
+    outcome: "Tenants, sign-in, rights and billing come from the platform"
     blocks:
       audience:
         md: |
-          This solution is for teams that want to offer a business application as a service, such as an HR application for many companies.
+          This solution is for teams that want to offer a business application as a service. An example is an HR application for many companies.
 
-          The idea is quickly sketched. Then comes the work nobody drew on the whiteboard: tenants, sign-in, permissions, plans and an interface. These parts are hard to build, and they have little to do with your actual business logic. They often take more effort than the idea itself.
+          The idea is quickly sketched. Then comes the work that has little to do with your business logic: tenants, sign-in, permissions, plans, payments and an interface. These parts take a lot of effort. {{product}} provides them as a shared foundation.
       approach:
         md: |
-          1. You write your business logic as an app. That is where your real expertise lives.
-          2. The platform core brings identity, permissions and menu data to every tenant site.
-          3. The headless panel builds lists and forms from your data model definitions, so you do not have to build every form by hand.
-          4. Tenant and site management creates a separate instance for each tenant.
+          1. **You write your business logic as a module.** The server-side Python SDK offers a module registry, a module class with a fixed action list, field schemas, background jobs and signed webhooks. [More on SDK and API](/~features/api-sdk)
+          2. **The module describes itself in a manifest.** {{product}} checks the installation, sets the module up repeatably and shows a preview before removal.
+          3. **The platform core keeps tenants apart.** Each company has its own site with its own database. Rights work on role, record and field. [More on multi-tenancy](/~features/multi-tenancy)
+          4. **Subscriptions and payments are included.** Trial, plan changes, renewal and invoices are in the code. Starting a checkout has no API endpoint yet. [More on subscriptions and billing](/~features/billing)
+          5. **AI helps, with approval.** Your app can register its own AI tools. Every write action by the AI needs a person's approval. [More on AI with approval](/~features/ai-approval)
+          6. **The API is described.** 27 contracts in OpenAPI 3.1 format describe the interfaces. Today every endpoint is experimental.
 
-          {{app}} is the first application to take this path. Its first slice is leave requests with approval. {{app}} is in development.
+          {{app}} is the first application to take this path. It starts with leave requests and their approval. The platform code is merged and tested. The environments are not installed yet.
   tr-TR:
     status: published
     slug: dikey-saas-uygulamasi-kurun
     title: "Dikey SaaS uygulamanızı kurun"
-    summary: "Tek bir iş uygulamasını birçok şirkete satmak istiyorsunuz. {{product}} kiracıları, girişi, yetkileri ve paneli hazır getirir, siz de gücünüzü yalnız sizin kurabileceğiniz kısma ayırırsınız."
-    outcome: "İlk dikey uygulama kırk değil, on iki haftada pazarda"
+    summary: "Tek bir iş uygulamasını birçok şirkete satıyorsunuz. {{product}} kiracıları, girişi, yetkiyi ve ödemeyi getirir. Siz iş kurallarını yazarsınız."
+    outcome: "Kiracılar, giriş, yetki ve ödeme platformdan gelir"
     blocks:
       audience:
         md: |
-          Bu çözüm, bir iş uygulamasını hizmet olarak sunmak isteyen ekipler içindir. Aynı anda birçok şirkete satılan bir insan kaynakları uygulaması buna iyi bir örnektir.
+          Bu çözüm, bir iş uygulamasını hizmet olarak sunmak isteyen ekipler içindir. Birçok şirkete satılan bir insan kaynakları uygulaması buna örnektir. Dikey SaaS, tek bir sektöre hizmet olarak sunulan yazılımdır.
 
-          Fikir kâğıda çabucak dökülür. Sonra kimsenin beyaz tahtaya çizmediği iş başlar: kiracılar, giriş, yetkiler, planlar ve bir arayüz. Bu parçaları kurmak zordur ve asıl iş kurallarınızla pek ilgileri yoktur. Çoğu zaman fikrin kendisinden daha fazla emek isterler.
+          Fikri kâğıda dökmek kolaydır. Sonra iş kurallarıyla ilgisi az olan işler başlar. Bu işler kiracılar, giriş, yetkiler, planlar, ödeme ve ekranlardır. Bu parçalar çok emek ister. {{product}} bu parçaları ortak bir temel olarak getirir.
       approach:
         md: |
-          1. İş kurallarınızı bir uygulama olarak yazarsınız. Asıl uzmanlığınız orada yaşar.
-          2. Platform çekirdeği kimliği, yetkileri ve menü verisini her kiracı sitesine taşır.
-          3. Yalnız API üzerinden konuşan headless panel, listeleri ve formları veri modeli tanımlarınızdan kendisi kurar. Her ekranı elle çizmeniz gerekmez.
-          4. Kiracı ve site yönetimi her kiracı için ayrı bir site açar.
+          1. **İş kurallarınızı bir modül olarak yazarsınız.** Sunucuda çalışan Python SDK hazır araçlar sunar. Örneğin modül kaydı, alan yapısı, arka plan işleri ve imzalı bildirimler hazırdır. [SDK ve API sayfasını okuyun](/~features/api-sdk)
+          2. **Modül kendini bir tanım dosyasıyla anlatır.** {{product}} kurulumu denetler. Kurulum tekrar edilse de sonuç değişmez. Sistem modülü kaldırmadan önce sonucu gösterir.
+          3. **Platform çekirdeği kiracıları ayırır.** Her şirketin kendi sitesi ve kendi veritabanı vardır. Yetkiler rol, kayıt ve alan düzeyinde çalışır. [Çok kiracılı yapı sayfasını okuyun](/~features/multi-tenancy)
+          4. **Abonelik ve ödeme hazırdır.** Deneme süresi, plan değişikliği, yenileme ve faturalar koddadır. Ödemeyi başlatan API ucu henüz yazılmadı. [Abonelik ve ödeme sayfasını okuyun](/~features/billing)
+          5. **Yapay zekâ onayla yardım eder.** Uygulamanız kendi yapay zekâ araçlarını ekleyebilir. Yapay zekânın her değişikliğini bir kişi onaylar. [Onaylı yapay zekâ sayfasını okuyun](/~features/ai-approval)
+          6. **API yazılı olarak tanımlanmıştır.** OpenAPI 3.1 biçimindeki 27 sözleşme API yapısını anlatır. API, programların birbiriyle konuştuğu kapıdır. Bugün bütün uçlar deneme düzeyindedir.
 
-          {{app}} bu yoldan giden ilk uygulamadır. İlk dilimi, onay akışıyla birlikte izin talepleridir. {{app}} geliştiriliyor.
+          {{app}} bu yoldan giden ilk uygulamadır. Uygulama izin talepleri ve onaylarıyla başlar. Platformun kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı.

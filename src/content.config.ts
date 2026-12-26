@@ -32,6 +32,8 @@ const make = (folder: string, extra = {}) =>
 export const collections = {
   pages: make('pages'),
   products: make('products'),
+  // Platform features: one page per capability area, checked against the product repository.
+  features: make('features'),
   services: make('services'),
   solutions: make('solutions', { kind: z.enum(['industry', 'use_case']) }),
   customer_stories: make('customer_stories'),

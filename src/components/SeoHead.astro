@@ -39,7 +39,7 @@ if (record?.image) {
   image = { url: `${SITE_URL}${og.src}`, alt: p.alt[locale], type: 'image/jpeg' };
 }
 
-const isArticle = route?.collection === 'resources' || route?.collection === 'customer_stories';
+const isArticle = route?.collection === 'resources' || route?.collection === 'customer_stories' || route?.collection === 'features';
 // Published: the record's own date. Modified: the last commit of the record's file (else the date
 // the site's statements were checked). The sitemap reads lastmod from DCTERMS.modified below.
 const published = record?.date && record.date <= site.asOf ? record.date : undefined;
@@ -66,6 +66,8 @@ const dc = dublinCore({
 let main: any = null;
 if (route?.kind === 'detail') {
   if (route.collection === 'products') main = { type: 'SoftwareApplication' };
+  // Platform feature pages: technical articles about the software, with the product as their subject.
+  else if (route.collection === 'features') main = { type: 'TechArticle', about: site.productName };
   else if (route.collection === 'services') main = { type: 'Service', serviceType: ctx.t('nav.offerings') };
   else if (route.collection === 'customer_stories') main = { type: 'Article' };
   else if (route.collection === 'resources' && record.kind === 'news') main = { type: 'NewsArticle', datePublished: published ?? site.asOf };
@@ -112,6 +114,8 @@ const graph = jsonLdGraph({
 <link rel="apple-touch-icon" href={`${SITE_BASE}/icons/apple-touch-icon.png`} />
 <link rel="manifest" href={`${SITE_BASE}/site.webmanifest`} />
 <link rel="author" href={`${SITE_BASE}/humans.txt`} />
+{/* The Atom feed of this language: guides, news and platform pages (src/pages/[lang]/feed.xml.ts). */}
+<link rel="alternate" type="application/atom+xml" href={`${siteUrl}${localeInfo(locale).prefix}/feed.xml`} title={`${site.productName} (${localeInfo(locale).name})`} />
 {/* Text and data mining rights are reserved (W3C TDMRep); see /.well-known/tdmrep.json and /ai.txt. */}
 <meta name="tdm-reservation" content="1" />
 <meta property="og:type" content={isArticle ? 'article' : 'website'} />

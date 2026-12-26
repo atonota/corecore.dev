@@ -1,4 +1,6 @@
-# Every photograph on the site, one entry per file under src/assets/images.
+# Every image on the site, one entry per file under src/assets/images. Since 26 December 2026 every image is
+# a real screenshot of the product panel (its own repository, sample data, owner's order: no stock photos).
+# The ids are the old photo ids, so the content files did not change.
 # Content refers to a photo by its id: `image:` on a record, `photo:` on team, quote and office items.
 # demo: true marks downloaded stock photos (demo content). npm run demo:report lists a photo while it
 # carries demo: true, and a stock photo also until it carries approved: true. To keep a stock photo, remove
@@ -7,769 +9,602 @@
 # After a change: npm run images:credits (writes GORSEL-KAYNAKLARI.md).
 images:
   - id: hero-team-laptop
-    file: scenes/hero-team-laptop.jpg
-    demo: true
-    crop: west
-    page: https://unsplash.com/photos/two-colleagues-collaborating-on-a-project-at-a-laptop-gjJGhXJZSxk
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-studio-approval-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /panel/ai (mode Take action, delivery date change) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Frau und ein Mann besprechen am Holztisch etwas auf einem Laptop, hinter ihnen eine beschriebene Kreidetafel."
-      en-GB: "A woman and a man discuss something on a laptop at a wooden table, a chalk-covered blackboard behind them."
-      tr-TR: "Bir kadın ve bir erkek masada dizüstü bilgisayara bakıyor. Arkalarında yazılı bir kara tahta var."
+      en-GB: "AI Studio proposal awaiting approval: a delivery date change with before and after values, risk level R1 Low and Approve or Cancel. Trial mode, no real record changes. Sample data."
+      de-DE: "Vorschlag in AI Studio wartet auf Freigabe: Änderung eines Liefertermins mit Vorher- und Nachher-Wert, Risikostufe R1 niedrig, Freigeben oder Abbrechen. Testmodus, kein echter Datensatz ändert sich. Beispieldaten."
+      tr-TR: Asistan bir değişiklik öneriyor. Ekranda eski ve yeni teslim tarihi var. Öneri sizin onayınızı bekliyor. Bu bir denemedir ve gerçek kayıt değişmez. Bilgiler örnek veridir.
   - id: head-products
-    file: scenes/head-products.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/woman-drinking-coffee-in-home-office-Nwj_ESx66Zk
-    author: "Hanna Lazar"
-    author_page: https://unsplash.com/@potokvarte
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-home-pending-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Frau sitzt mit einer Tasse am Fenster eines hellen Arbeitszimmers voller Pflanzen."
-      en-GB: "A woman sits with a mug by the window of a bright study full of plants."
-      tr-TR: "Bir kadın, bitkilerle dolu aydınlık bir odada pencerenin önünde oturuyor."
+      en-GB: "Panel home page 'Pending': one leave request awaiting approval, problem records, recent changes and summary counts. Sample data."
+      de-DE: "Startseite „Ausstehend“ des Panels: ein Urlaubsantrag wartet auf Freigabe, dazu Problemdatensätze, letzte Änderungen und Kennzahlen. Beispieldaten."
+      tr-TR: Panelin ana sayfası görünüyor. Bir izin talebi onay bekliyor. Sayfada sorunlu kayıtlar ve son değişiklikler de var. Bilgiler örnek veridir.
   - id: head-services
-    file: scenes/head-services.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/team-collaborating-around-a-whiteboard-during-a-meeting-rgKX4o2xSqI
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-settings-general-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /settings (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Mann erklärt einem kleinen Team am Flipchart einen Plan, hinter ihm eine Kreidetafel voller Skizzen."
-      en-GB: "A man walks a small team through a plan at a flip chart, a chalkboard full of sketches behind him."
-      tr-TR: "Bir adam küçük bir ekibe sunum tahtasındaki kâğıtta bir plan anlatıyor."
+      en-GB: "General settings form: language and region, time zone, date, time and number formats, and session. Sample data."
+      de-DE: "Formular für allgemeine Einstellungen: Sprache und Region, Zeitzone, Datums-, Zeit- und Zahlenformat sowie Sitzung. Beispieldaten."
+      tr-TR: Genel ayarlar formu görünüyor. Formda dil, saat dilimi ve tarih biçimi var. Bilgiler örnek veridir.
   - id: head-solutions
-    file: scenes/head-solutions.jpg
-    demo: true
-    crop: east
-    page: https://unsplash.com/photos/woman-analyzes-sticky-notes-on-glass-jfYazFxTqTQ
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-leave-requests-list-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /hr (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine junge Frau ordnet bunte Haftnotizen an einer Glaswand."
-      en-GB: "A young woman arranges colourful sticky notes on a glass wall."
-      tr-TR: "Genç bir kadın cam duvara renkli yapışkan notlar diziyor."
+      en-GB: Leave requests list with status filters and one pending request in a table. Sample data.
+      de-DE: Liste der Urlaubsanträge mit Statusfiltern und einem offenen Antrag in einer Tabelle. Beispieldaten.
+      tr-TR: İzin talepleri listesi görünüyor. Listede bekleyen bir talep var. Üstte durum düğmeleri var. Bilgiler örnek veridir.
   - id: head-customers
-    file: scenes/head-customers.jpg
-    demo: true
+    file: screens/panel-reseller-customers-desktop.jpg
     crop: north
-    page: https://unsplash.com/photos/man-with-magnifying-glasses-adjusts-headband-in-workshop-fPTWq6S1fjg
-    author: "Caden Norcott"
-    author_page: https://unsplash.com/@cadennorcott
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    page: "Screenshot of the product panel, screen /customers (scenario rol-reseller-admin) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein älterer Handwerker mit Lupenbrille steht in seiner Werkstatt zwischen Regalen und Kartons."
-      en-GB: "An older craftsman wearing magnifying headgear stands in his workshop among shelves and boxes."
-      tr-TR: "Büyüteçli gözlük takan yaşlı bir usta atölyesinde duruyor. Arkasında raflar ve kutular var."
+      en-GB: "Reseller view of the Customers page: two linked customer sites with their status (running, being set up) and a new customer request button. Sample data."
+      de-DE: "Wiederverkäuferansicht der Kundenseite: zwei verknüpfte Kundenwebsites mit Status (läuft, wird eingerichtet) und eine Schaltfläche für eine neue Kundenanfrage. Beispieldaten."
+      tr-TR: Bayi hesabıyla müşteriler sayfası görünüyor. Listede iki müşteri sitesi var. Bir site çalışıyor. Öteki site kuruluyor. Bilgiler örnek veridir.
   - id: head-resources
-    file: scenes/head-resources.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/an-open-notebook-with-a-pen-on-a-wooden-desk-6e7F96dBlAA
-    author: "Gabriel Cox"
-    author_page: https://unsplash.com/@pendulumphotographs
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-studio-start-tr-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /panel/ai (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein aufgeschlagenes Notizbuch mit handschriftlichen Notizen und ein Stift auf einem Holztisch."
-      en-GB: "An open notebook with handwritten notes and a pen on a wooden desk."
-      tr-TR: "Ahşap masada açık bir defter ve bir kalem duruyor. Defterde el yazısıyla notlar var."
+      en-GB: "AI Studio start screen: assistant greeting, suggested prompts, a mode switch (Ask, Search, Draft, Take action) and a side column for tool events and security. Sample data. Turkish interface."
+      de-DE: "Startansicht von AI Studio: Begrüßung des Assistenten, Vorschläge, Moduswahl (Fragen, Suchen, Entwurf, Handeln) und eine Seitenspalte für Werkzeugereignisse und Sicherheit. Beispieldaten. Türkische Oberfläche."
+      tr-TR: AI Studio açılış ekranı görünüyor. Asistan kendini tanıtıyor. Altta hazır soru önerileri var. Sağ sütunda araç olayları ve güvenlik bilgisi var. Bilgiler örnek veridir. Ekran Türkçedir.
   - id: head-news
-    file: scenes/head-news.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/diverse-group-at-professional-seminar-zt6OxRORM2g
-    author: "wes lewis"
-    author_page: https://unsplash.com/@westhmus
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-home-unread-notifications-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (scenario uc-okunmamis-bildirim) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein vollbesetzter Saal: Das Publikum lacht während eines Vortrags."
-      en-GB: "A packed room: the audience laughs during a talk."
-      tr-TR: "Kalabalık bir salon görünüyor. Dinleyiciler bir konuşma sırasında gülümsüyor."
+      en-GB: Home page with an unread notifications counter showing 3 in the top bar. Sample data.
+      de-DE: Startseite mit einem Zähler für ungelesene Benachrichtigungen in der oberen Leiste. Er zeigt 3. Beispieldaten.
+      tr-TR: Üst çubukta okunmamış bildirim sayacı var. Sayaçta 3 yazıyor. Bilgiler örnek veridir.
   - id: head-company
-    file: scenes/head-company.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/diverse-team-celebrating-success-at-office-desk-jPLvaZ06uy0
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-users-and-roles-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /administration (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Team drängt sich um einen Schreibtisch und jubelt gemeinsam über einen Erfolg."
-      en-GB: "A team crowds round a desk and cheers a success together."
-      tr-TR: "Bir ekip bir masanın başında toplanmış. Ekip bir başarıyı birlikte kutluyor."
+      en-GB: "Administration page: user list with active and disabled users, an Invite button and the roles section. Sample data."
+      de-DE: "Verwaltungsseite: Benutzerliste mit aktiven und deaktivierten Benutzern, eine Schaltfläche zum Einladen und der Bereich Rollen. Beispieldaten."
+      tr-TR: Yönetim sayfası görünüyor. Kullanıcı listesinde etkin ve kapalı kullanıcılar var. Üstte davet düğmesi var. Bilgiler örnek veridir.
   - id: head-careers
-    file: scenes/head-careers.jpg
-    demo: true
-    crop: east
-    page: https://unsplash.com/photos/two-women-are-working-together-on-a-project-Ap3-kHgmEG4
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-record-form-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /ornek/örnek-kayıt/ORNEK-0003 (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Zwei junge Kolleginnen arbeiten gemeinsam an einem Schreibtisch voller Notizen und Skizzen."
-      en-GB: "Two young colleagues work together at a desk covered in notes and sketches."
-      tr-TR: "İki genç iş arkadaşı notlarla dolu bir masada birlikte çalışıyor."
+      en-GB: "Record form for a sample record: title, description and linked record fields, draft status and a Save button. Sample data."
+      de-DE: "Datensatzformular eines Beispieldatensatzes: Titel, Beschreibung, verknüpfte Datensätze, Status Entwurf und Schaltfläche Speichern. Beispieldaten."
+      tr-TR: Bir kaydın formu açık. Formda başlık, açıklama ve bağlantılı kayıt alanları var. Bilgiler örnek veridir.
   - id: head-partners
-    file: scenes/head-partners.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/two-professionals-shaking-hands-across-a-table-jEpZNyFSQwQ
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-reseller-assistant-customers-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /customers (scenario rol-reseller-assistant) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Frau und ein Mann reichen sich über einen hellen Besprechungstisch die Hand."
-      en-GB: "A woman and a man shake hands across a bright meeting table."
-      tr-TR: "Bir kadın ve bir erkek toplantı masasında tokalaşıyor."
+      en-GB: "Customers page for the Reseller Assistant role: a read-only notice and the linked customers, without the request button. Sample data."
+      de-DE: "Kundenseite für die Rolle Reseller Assistant: Hinweis auf reinen Lesezugriff und die verknüpften Kunden, ohne Anfrage-Schaltfläche. Beispieldaten."
+      tr-TR: Bayi asistanı rolüyle müşteriler sayfası görünüyor. Bu rol sayfayı yalnız okuyabilir. Bilgiler örnek veridir.
   - id: head-suppliers
-    file: scenes/head-suppliers.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/woman-signing-on-white-printer-paper-beside-woman-about-to-touch-the-documents-HJckKnwCXxQ
-    author: "Gabrielle Henderson"
-    author_page: https://unsplash.com/@gabriellefaithhenderson
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-data-transfer-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /data-transfer (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Zwei Frauen gehen am Tisch Vertragsunterlagen durch, eine von ihnen unterschreibt."
-      en-GB: "Two women go through contract papers at a table while one of them signs."
-      tr-TR: "İki kadın masada sözleşme kâğıtlarını inceliyor. Biri kâğıdı imzalıyor."
+      en-GB: "Data transfer page: import records from a file, export a list, and request a copy of your personal data. Sample data."
+      de-DE: "Seite Datenübertragung: Datensätze aus einer Datei importieren, eine Liste exportieren und eine Kopie der eigenen Daten anfordern. Beispieldaten."
+      tr-TR: Veri aktarımı sayfası görünüyor. Dosyadan kayıt alabilirsiniz. Listeyi dosya olarak indirebilirsiniz. Kişisel verilerinizin kopyasını da isteyebilirsiniz. Bilgiler örnek veridir.
   - id: head-responsibility
-    file: scenes/head-responsibility.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/a-person-holding-a-plant-in-a-garden-Eg2LI9_3UMQ
-    author: "Blake Wisz"
-    author_page: https://unsplash.com/@blakewisz
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-settings-branding-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /settings/branding (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Zwei Paar Hände pflanzen gemeinsam einen Setzling in dunkle Erde."
-      en-GB: "Two pairs of hands plant a young seedling in dark soil together."
-      tr-TR: "İki kişi birlikte kara toprağa genç bir fidan dikiyor."
+      en-GB: "Branding settings: logo upload and primary and accent colours. Sample data."
+      de-DE: "Einstellungen zum Markenauftritt: Logo hochladen sowie Haupt- und Akzentfarbe. Beispieldaten."
+      tr-TR: Marka ayarları görünüyor. Burada logo ve renkler seçilir. Bilgiler örnek veridir.
   - id: head-governance
-    file: scenes/head-governance.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/brown-wooden-9-piece-office-table-and-chairs-1RT4txDDAbM
-    author: "S O C I A L . C U T"
-    author_page: https://unsplash.com/@socialcut
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-permissions-and-change-log-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /administration (scrolled) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein leerer Besprechungsraum mit ovalem Holztisch, cognacfarbenen Stühlen und einem blauen Gemälde."
-      en-GB: "An empty meeting room with an oval wooden table, cognac-coloured chairs and a blue painting."
-      tr-TR: "Boş bir toplantı odası görünüyor. Odada oval bir masa, kahverengi sandalyeler ve mavi bir tablo var."
+      en-GB: Administration page scrolled to user permissions, access rules and the change log. Sample data.
+      de-DE: Verwaltungsseite, gescrollt zu Benutzerberechtigungen, Zugriffsregeln und Änderungsprotokoll. Beispieldaten.
+      tr-TR: Yönetim sayfasında kullanıcı izinleri görünüyor. Altında değişiklik kaydı var. Bilgiler örnek veridir.
   - id: head-investors
-    file: scenes/head-investors.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/person-using-stylus-on-tablet-with-charts-ykgLX_CwtDw
-    author: "Jakub Żerdzicki"
-    author_page: https://unsplash.com/@jakubzerdzicki
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-home-no-pending-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (scenario ana-sayfa-bos) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Hand zeigt mit einem Stift auf Diagramme auf einem Tablet und auf ausgedruckten Berichten."
-      en-GB: "A hand points with a stylus at charts on a tablet and on printed reports."
-      tr-TR: "Bir el, kalemle tabletteki grafikleri gösteriyor. Masada basılı raporlar da var."
+      en-GB: "Home page with nothing awaiting approval: an empty-state message replaces the approval card. Sample data."
+      de-DE: "Startseite ohne offene Freigaben: Statt der Freigabekarte erscheint ein Hinweis auf den leeren Zustand. Beispieldaten."
+      tr-TR: Ana sayfada onay bekleyen iş yok. Onay kartının yerinde boş durum mesajı var. Bilgiler örnek veridir.
   - id: head-support
-    file: scenes/head-support.jpg
-    demo: true
-    crop: attention
-    page: https://unsplash.com/photos/a-woman-sitting-down-talking-on-a-cell-phone-EDwezQcjH8o
-    author: "Look Studio"
-    author_page: https://unsplash.com/@lookphoto
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-search-results-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (command field in Search mode) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Frau mit dunklen Locken lächelt freundlich und stützt den Kopf in die Hand."
-      en-GB: "A woman with dark curls smiles warmly, her head resting on her hand."
-      tr-TR: "Koyu saçlı bir kadın içtenlikle gülümsüyor."
+      en-GB: Command field in search mode with matching records for the query 'örnek veri' (sample data). Sample data.
+      de-DE: Befehlsfeld im Suchmodus mit gefundenen Datensätzen zur Suche „örnek veri“ (Beispieldaten). Beispieldaten.
+      tr-TR: Arama kutusuna “örnek veri” yazılmış. Altında bulunan kayıtlar listeleniyor. Bilgiler örnek veridir.
   - id: head-contact
-    file: scenes/head-contact.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/a-couple-of-women-sitting-at-a-wooden-table-tSyU-mWc010
-    author: "Brooke Cagle"
-    author_page: https://unsplash.com/@brookecagle
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-sign-in-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (scenario oturum-kapali) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Zwei Frauen unterhalten sich lachend an einem Holztisch in einem Café mit Backsteinwand."
-      en-GB: "Two women talk and laugh at a wooden table in a café with a brick wall."
-      tr-TR: "İki kadın bir kafede ahşap masada sohbet ediyor ve gülüyor."
+      en-GB: Sign-in screen with the main sign-in button and buttons for other sign-in platforms. Sample data.
+      de-DE: Anmeldebildschirm mit der Hauptschaltfläche zur Anmeldung und Schaltflächen für weitere Anmeldeplattformen. Beispieldaten.
+      tr-TR: Oturum açma ekranı görünüyor. Ekranda birkaç oturum açma düğmesi var. Bilgiler örnek veridir.
   - id: head-speak-up
-    file: scenes/head-speak-up.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/two-people-holding-gray-mugs-at-table-K8XYGbw4Ahg
-    author: "Priscilla Du Preez 🇨🇦"
-    author_page: https://unsplash.com/@priscilladupreez
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-add-user-permission-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /administration (Add permission) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Zwei Menschen sitzen sich mit Kaffeetassen an einem hellen Tisch gegenüber. Zu sehen sind nur ihre Hände."
-      en-GB: "Two people sit facing each other with coffee mugs at a pale table. Only their hands are in view."
-      tr-TR: "İki kişi açık renkli bir masada karşılıklı oturuyor. Ellerinde kahve fincanı var. Yalnız elleri görünüyor."
+      en-GB: "'Add permission' dialog with user, record type and value fields and three options. Sample data."
+      de-DE: Dialog „Berechtigung hinzufügen“ mit Feldern für Benutzer, Datensatztyp und Wert sowie drei Optionen. Beispieldaten.
+      tr-TR: İzin ekleme penceresi açık. Pencerede kullanıcı, kayıt türü ve değer alanları var. Bilgiler örnek veridir.
   - id: product-sdk
-    file: products/product-sdk.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/man-in-black-t-shirt-using-laptop-computer--ZZ7I31c0B8
-    author: "Anthony Riera"
-    author_page: https://unsplash.com/@frenchriera
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-record-list-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /ornek/örnek-kayıt (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Entwickler schreibt am Laptop Code, hinter ihm fällt warmes Licht durch die Fensterläden."
-      en-GB: "A developer writes code on a laptop as warm light falls through the shutters behind him."
-      tr-TR: "Bir yazılımcı dizüstü bilgisayarda kod yazıyor. Arkasındaki pencereden sıcak bir ışık geliyor."
+      en-GB: Generic record list for a sample record type, with saved view, search, sorting and linked record IDs. Sample data.
+      de-DE: Allgemeine Datensatzliste für einen Beispieltyp mit gespeicherter Ansicht, Suche, Sortierung und verlinkten Datensatz-IDs. Beispieldaten.
+      tr-TR: Örnek kayıtların listesi görünüyor. Üstte arama ve sıralama alanları var. Bilgiler örnek veridir.
   - id: product-panel
-    file: products/product-panel.jpg
-    demo: true
-    crop: attention
-    page: https://unsplash.com/photos/woman-working-on-a-laptop-in-a-modern-office-WrlIRaC9t-A
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-sidebar-rail-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /hr (narrow sidebar) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Frau mit Brille arbeitet konzentriert am Laptop, neben ihr liegen ausgedruckte Diagramme."
-      en-GB: "A woman in glasses works intently at her laptop, printed charts beside her."
-      tr-TR: "Gözlüklü bir kadın dizüstü bilgisayarda çalışıyor. Yanında basılı grafikler var."
+      en-GB: Leave requests page with the sidebar collapsed to a narrow icon rail. Sample data.
+      de-DE: Seite der Urlaubsanträge mit auf eine schmale Symbolleiste eingeklappter Seitenleiste. Beispieldaten.
+      tr-TR: Yan menü daraltılmış. Menüde yalnız simgeler görünüyor. Bilgiler örnek veridir.
   - id: product-ai-assistant
-    file: products/product-ai-assistant.jpg
-    demo: true
-    crop: west
-    page: https://unsplash.com/photos/a-woman-thinking-with-a-pen-at-her-desk-H2K8EFcIfWs
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-studio-start-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /panel/ai (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Frau sitzt nachdenklich vor ihrem Laptop und hält einen Stift ans Kinn."
-      en-GB: "A woman sits thoughtfully at her laptop, a pen held to her chin."
-      tr-TR: "Bir kadın dizüstü bilgisayarın önünde düşünüyor. Elinde bir kalem var."
+      en-GB: "AI Studio start screen: assistant greeting, suggested prompts, a mode switch (Ask, Search, Draft, Take action) and a side column for tool events and security. Sample data."
+      de-DE: "Startansicht von AI Studio: Begrüßung des Assistenten, Vorschläge, Moduswahl (Fragen, Suchen, Entwurf, Handeln) und eine Seitenspalte für Werkzeugereignisse und Sicherheit. Beispieldaten."
+      tr-TR: AI Studio açılış ekranı görünüyor. Asistan kendini tanıtıyor. Altta hazır soru önerileri var. Sağ sütunda araç olayları ve güvenlik bilgisi var. Bilgiler örnek veridir.
   - id: service-implementation
-    file: services/service-implementation.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/a-man-and-a-woman-standing-in-front-of-a-laptop-MNQ2p7DtzEo
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-settings-hr-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /settings/hr (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Mann im Hemd beugt sich über den Schreibtisch und bespricht mit einer Kollegin Unterlagen."
-      en-GB: "A man in a shirt leans over a desk to go through documents with a colleague."
-      tr-TR: "Gömlekli bir adam masaya eğiliyor. Bir iş arkadaşıyla belgeleri konuşuyor."
+      en-GB: HR settings with two leave notification options. Sample data.
+      de-DE: Personaleinstellungen mit zwei Optionen für Urlaubsbenachrichtigungen. Beispieldaten.
+      tr-TR: İnsan kaynakları ayarları görünüyor. İzinle ilgili iki seçenek var. Bilgiler örnek veridir.
   - id: service-app-development
-    file: services/service-app-development.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/two-colleagues-collaborating-on-a-project-at-a-desk-UUcgVSq2m3g
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-leave-request-form-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /hr/new (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Entwickler arbeitet am Laptop, eine Kollegin beugt sich zu ihm und bespricht mit ihm den nächsten Schritt."
-      en-GB: "A developer works at his laptop while a colleague leans in to talk through the next step."
-      tr-TR: "Bir yazılımcı dizüstü bilgisayarda çalışıyor. Bir iş arkadaşı ona doğru eğilmiş, sonraki adımı konuşuyorlar."
+      en-GB: "New leave request form: person, remaining leave, leave type, start and end date and a description. Sample data."
+      de-DE: "Formular für einen neuen Urlaubsantrag: Person, Resturlaub, Urlaubsart, Beginn, Ende und Beschreibung. Beispieldaten."
+      tr-TR: Yeni izin talebi formu görünüyor. Formda kalan izin, izin türü ve tarihler var. Bilgiler örnek veridir.
   - id: service-managed-operations
-    file: services/service-managed-operations.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/man-using-computer-inside-room-qYMkkREOHa4
-    author: "Oğuzhan Akdoğan"
-    author_page: https://unsplash.com/@jeffgry
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-provider-add-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /administration/ai-providers (Add API) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Mann sitzt spätabends im Schein einer Schreibtischlampe vor zwei Bildschirmen."
-      en-GB: "A man sits in front of two screens late in the evening, lit by a desk lamp."
-      tr-TR: "Bir adam gece geç saatte iki ekranın başında oturuyor. Masada bir lamba yanıyor."
+      en-GB: AI providers page with the new connection form open at the category step. Sample data.
+      de-DE: Seite der KI-Anbieter mit geöffnetem Formular für eine neue Verbindung beim Schritt Kategorie. Beispieldaten.
+      tr-TR: Yeni bağlantı formu açık. Önce kategori seçilir. Bilgiler örnek veridir.
   - id: service-training
-    file: services/service-training.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/teacher-lecturing-students-in-a-classroom-setting-vBg0dxwfIYM
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-assistant-side-panel-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (assistant button in the top bar) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Trainer erklärt einer aufmerksamen Gruppe in einem hellen Schulungsraum ein Thema."
-      en-GB: "A trainer explains a topic to an attentive group in a bright training room."
-      tr-TR: "Bir eğitmen aydınlık bir sınıfta bir gruba konu anlatıyor. Grup dikkatle dinliyor."
+      en-GB: Assistant side panel next to the home page, showing a six-step sample flow that starts with intent, plan and preview. Sample data.
+      de-DE: Seitenleiste des Assistenten neben der Startseite mit einem sechsstufigen Beispielablauf, der mit Absicht, Plan und Vorschau beginnt. Beispieldaten.
+      tr-TR: Asistan paneli sağda açık. Panelde altı adımlı örnek akış var. Akış niyet adımıyla başlıyor. Bilgiler örnek veridir.
   - id: solution-hr-software
-    file: solutions/solution-hr-software.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/woman-in-glasses-interviews-man-at-office-desk-pg2eJwNVpvY
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-leave-request-review-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /hr (Review button) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Personalerin mit Brille führt ein Gespräch und macht sich dabei Notizen."
-      en-GB: "An HR manager in glasses conducts an interview and takes notes."
-      tr-TR: "Gözlüklü bir insan kaynakları uzmanı bir görüşme yapıyor ve not alıyor."
+      en-GB: "Leave requests list with the review section open for one request: dates, leave type and an approval checkbox. Sample data."
+      de-DE: "Liste der Urlaubsanträge mit geöffneter Prüfung eines Antrags: Daten, Urlaubsart und ein Kontrollkästchen zur Freigabe. Beispieldaten."
+      tr-TR: Bir izin talebinin inceleme bölümü açık. Bölümde tarihler ve izin türü yazıyor. Onay için bir işaret kutusu var. Bilgiler örnek veridir.
   - id: solution-retail-ecommerce
-    file: solutions/solution-retail-ecommerce.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/a-person-holding-a-brown-paper-bag-on-top-of-a-table-mErtCMDgUEM
-    author: "Compagnons"
-    author_page: https://unsplash.com/@sigmund
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-studio-report-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /panel/ai (prompt: weekly sales summary) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Hände verschließen ein in Packpapier eingeschlagenes Paket mit Klebeband."
-      en-GB: "Hands seal a parcel wrapped in brown paper with tape."
-      tr-TR: "Eller, kahverengi kâğıda sarılmış bir paketi bantla kapatıyor."
+      en-GB: "AI Studio answer to a weekly sales summary request: tool steps, key figures and a daily revenue bar chart. The sample conversation is in Turkish. Sample data."
+      de-DE: "Antwort von AI Studio auf eine Anfrage nach der Wochenübersicht: Werkzeugschritte, Kennzahlen und ein Balkendiagramm zum Tagesumsatz. Das Beispielgespräch ist auf Türkisch. Beispieldaten."
+      tr-TR: Asistan haftalık satış özetini gösteriyor. Ekranda önemli sayılar ve günlük gelir grafiği var. Konuşma örnektir. Bilgiler örnek veridir.
   - id: solution-vertical-saas
-    file: solutions/solution-vertical-saas.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/man-in-gray-sweater-standing-beside-wall-QPRd_UC3nE4
-    author: "Álvaro Bernal"
-    author_page: https://unsplash.com/@abn
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-communication-list-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /crm/Communication (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Team heftet Skizzen von App-Bildschirmen an eine lange weiße Wand."
-      en-GB: "A team pins sketches of app screens along a long white wall."
-      tr-TR: "Bir ekip uygulama ekranlarının çizimlerini uzun beyaz bir duvara asıyor."
+      en-GB: Communication records list with a type filter and two sample entries, one email and one phone call. Sample data.
+      de-DE: Liste der Kommunikationsdatensätze mit Typfilter und zwei Beispieleinträgen, einer E-Mail und einem Anruf. Beispieldaten.
+      tr-TR: İletişim kayıtları listesi görünüyor. Listede bir e-posta ve bir telefon kaydı var. Bilgiler örnek veridir.
   - id: solution-multi-tenant-hosting
-    file: solutions/solution-multi-tenant-hosting.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/yellow-high-rise-building-t-4xEHYhr2g
-    author: "mike nguyen"
-    author_page: https://unsplash.com/@fckyeahmike
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-reseller-new-customer-request-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /customers (New customer request) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine ockerfarbene Hausfassade mit vielen gleichen Fenstern und Balkonen voller Pflanzen."
-      en-GB: "An ochre block of flats with rows of identical windows and balconies full of plants."
-      tr-TR: "Hardal renkli bir apartman görünüyor. Apartmanda birbirine benzeyen pencereler ve çiçekli balkonlar var."
+      en-GB: New customer request form with customer name and contact address. A platform operator approves the request. Sample data.
+      de-DE: Formular für eine neue Kundenanfrage mit Kundenname und Kontaktadresse. Ein Plattformbetreiber gibt die Anfrage frei. Beispieldaten.
+      tr-TR: Yeni müşteri isteği formu açık. Formda müşteri adı ve iletişim adresi var. İsteği platform yöneticisi onaylar. Bilgiler örnek veridir.
   - id: solution-oidc-sign-in
-    file: solutions/solution-oidc-sign-in.jpg
-    demo: true
-    crop: west
-    page: https://unsplash.com/photos/silver-round-ring-on-brown-wooden-surface-nAZUJFrDlaY
-    author: "Jorien Loman"
-    author_page: https://unsplash.com/@jorienloman
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-account-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /account (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein alter Schlüssel steckt im Schloss einer cremefarbenen Holztür."
-      en-GB: "An old key sits in the lock of a cream-coloured wooden door."
-      tr-TR: "Krem renkli ahşap bir kapının kilidinde eski bir anahtar duruyor."
+      en-GB: "Account page: profile, roles, linked sign-in accounts with link and unlink buttons, sessions and account deletion. Sample data."
+      de-DE: "Kontoseite: Profil, Rollen, verknüpfte Anmeldekonten mit Schaltflächen zum Verknüpfen und Trennen, Sitzungen und Kontolöschung. Beispieldaten."
+      tr-TR: Hesap sayfası görünüyor. Sayfada profil ve bağlı hesaplar var. Bağlantıyı kaldırma düğmeleri de var. Bilgiler örnek veridir.
   - id: story-nordlicht
-    file: stories/story-nordlicht.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/yellow-and-black-fork-lift-6tAIO3pxde4
-    author: "Pickawood"
-    author_page: https://unsplash.com/@pickawood
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-leave-type-dropdown-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /hr/new (leave type list open) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Lagerarbeiter geht an einem orangefarbenen Gabelstapler vor hohen Regalen mit Holzplatten vorbei."
-      en-GB: "A warehouse worker walks past an orange forklift in front of tall racks of wooden boards."
-      tr-TR: "Bir depo çalışanı turuncu bir forkliftin yanından geçiyor. Arkada tahtalarla dolu yüksek raflar var."
+      en-GB: New leave request form with the leave type list open. Sample data.
+      de-DE: Formular für einen neuen Urlaubsantrag mit geöffneter Liste der Urlaubsarten. Beispieldaten.
+      tr-TR: İzin talebi formunda izin türü listesi açık. Bilgiler örnek veridir.
   - id: story-atlas-olcum
-    file: stories/story-atlas-olcum.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/hands-using-a-digital-caliper-to-measure-metal-part-_luiFaaZU6k
-    author: "Hans Westbeek"
-    author_page: https://unsplash.com/@hanswestbeek
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-reseller-customers-tr-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /customers (scenario rol-reseller-admin) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Hände messen ein Werkstück mit einem digitalen Messschieber, daneben liegt ein Prüfprotokoll."
-      en-GB: "Hands measure a workpiece with a digital calliper, an inspection sheet beside it."
-      tr-TR: "Eller dijital bir kumpasla bir parçayı ölçüyor. Yanında bir ölçüm formu duruyor."
+      en-GB: "Reseller view of the Customers page: two linked customer sites with their status (running, being set up) and a new customer request button. Sample data. Turkish interface."
+      de-DE: "Wiederverkäuferansicht der Kundenseite: zwei verknüpfte Kundenwebsites mit Status (läuft, wird eingerichtet) und eine Schaltfläche für eine neue Kundenanfrage. Beispieldaten. Türkische Oberfläche."
+      tr-TR: Bayi hesabıyla müşteriler sayfası görünüyor. Listede iki müşteri sitesi var. Bir site çalışıyor. Öteki site kuruluyor. Bilgiler örnek veridir. Ekran Türkçedir.
   - id: story-brightwell
-    file: stories/story-brightwell.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/colleagues-reviewing-data-charts-in-workspace-FPXnt5DsW5s
-    author: "Vitaly Gariev"
-    author_page: https://unsplash.com/@silverkblack
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-account-tr-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /account (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Analyst zeigt zwei Kollegen ein Dashboard mit Diagrammen und einer Weltkarte."
-      en-GB: "An analyst shows two colleagues a dashboard with charts and a world map."
-      tr-TR: "Bir analist iki iş arkadaşına grafikli bir ekran gösteriyor."
+      en-GB: "Account page: profile, roles, linked sign-in accounts with link and unlink buttons, sessions and account deletion. Sample data. Turkish interface."
+      de-DE: "Kontoseite: Profil, Rollen, verknüpfte Anmeldekonten mit Schaltflächen zum Verknüpfen und Trennen, Sitzungen und Kontolöschung. Beispieldaten. Türkische Oberfläche."
+      tr-TR: Hesap sayfası görünüyor. Sayfada profil ve bağlı hesaplar var. Bağlantıyı kaldırma düğmeleri de var. Bilgiler örnek veridir. Ekran Türkçedir.
   - id: office-berlin
-    file: offices/office-berlin.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/fernsehturmbberlin-pN684G33h_M
-    author: "Claudio Schwarz"
-    author_page: https://unsplash.com/@purzlbaum
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-home-dark-theme-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (dark theme button) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Der Berliner Fernsehturm ragt im Abendlicht über die Dächer der Stadt."
-      en-GB: "Berlin's television tower rises above the city's rooftops in the evening light."
-      tr-TR: "Berlin'deki televizyon kulesi akşam ışığında şehrin üstünde yükseliyor."
+      en-GB: Panel home page in the dark theme. Sample data.
+      de-DE: Startseite des Panels im dunklen Design. Beispieldaten.
+      tr-TR: Ana sayfa koyu temayla görünüyor. Bilgiler örnek veridir.
   - id: office-istanbul
-    file: offices/office-istanbul.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/galata-tower-cityscape-in-istanbul-0n0AHB1fgTQ
-    author: "Anna Berdnik"
-    author_page: https://unsplash.com/@aberdni
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-assistant-role-home-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (scenario rol-tenant-admin-assistant) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Der Galataturm über den Dächern von Istanbul im warmen Abendlicht, darüber kreisen Möwen."
-      en-GB: "Galata Tower above the rooftops of Istanbul in warm evening light, gulls circling overhead."
-      tr-TR: "İstanbul'da Galata Kulesi akşam ışığında görünüyor. Kulenin üstünde martılar uçuyor."
+      en-GB: Home page for the Tenant Admin Assistant role. The sidebar shows fewer pages than for the admin. Sample data.
+      de-DE: Startseite für die Rolle Tenant Admin Assistant. Die Seitenleiste zeigt weniger Seiten als beim Administrator. Beispieldaten.
+      tr-TR: Yönetici asistanı rolüyle ana sayfa görünüyor. Yan menüde daha az sayfa var. Bilgiler örnek veridir.
   - id: office-london
-    file: offices/office-london.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/a-quiet-city-street-lined-with-buildings-trees-and-planters-kPFscth7fJU
-    author: "Marek Lumi"
-    author_page: https://unsplash.com/@mareklumi
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-studio-rule-form-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /panel/ai (prompt: stock alert automation) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine ruhige Londoner Straße mit Bäumen, Pflanzkübeln und Backsteinhäusern."
-      en-GB: "A quiet London street lined with trees, planters and brick buildings."
-      tr-TR: "Londra'da sakin bir sokak görünüyor. Sokakta ağaçlar, çiçek saksıları ve tuğla binalar var."
+      en-GB: AI Studio proposes a stock alert rule as an editable form (rule name, threshold, channel) that needs approval before saving. Sample data.
+      de-DE: AI Studio schlägt eine Regel für Bestandswarnungen als bearbeitbares Formular vor (Name, Schwelle, Kanal). Vor dem Speichern ist eine Freigabe nötig. Beispieldaten.
+      tr-TR: Asistan stok uyarısı için bir kural öneriyor. Kural bir form olarak görünüyor. Formu kaydetmeden önce sizin onayınız gerekir. Bilgiler örnek veridir.
   - id: news-conference
-    file: news/news-conference.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/silver-corded-microphone-in-shallow-focus-photography-LETdkk7wHQk
-    author: "Kane Reinholdtsen"
-    author_page: https://unsplash.com/@kanereinholdtsen
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-proposal-history-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /ai-operations (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Mikrofon steht vor einem unscharfen, gut gefüllten Veranstaltungssaal."
-      en-GB: "A microphone stands in front of a blurred, full event hall."
-      tr-TR: "Bir mikrofon kalabalık bir salonun önünde duruyor. Salon bulanık görünüyor."
+      en-GB: "AI operations page: the proposal history is empty ('No records were found'). Sample data."
+      de-DE: "Seite für KI-Vorgänge: Der Verlauf der Vorschläge ist leer („Keine Datensätze gefunden“). Beispieldaten."
+      tr-TR: Yapay zekâ işlemleri sayfası görünüyor. Öneri geçmişi boştur. Bilgiler örnek veridir.
   - id: news-hrms-pilot
-    file: news/news-hrms-pilot.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/man-in-white-dress-shirt-sitting-beside-woman-in-black-long-sleeve-shirt-376KN_ISplE
-    author: "krakenimages"
-    author_page: https://unsplash.com/@krakenimages
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-leave-requests-list-tr-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /hr (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Frau und ein Mann klatschen sich an einem Schreibtisch voller Unterlagen ab."
-      en-GB: "A woman and a man high-five across a desk covered in papers."
-      tr-TR: "Bir kadınla bir erkek beşlik çakıyor. Masada kâğıtlar ve bir dizüstü bilgisayar var."
+      en-GB: Leave requests list with status filters and one pending request in a table. Sample data. Turkish interface.
+      de-DE: Liste der Urlaubsanträge mit Statusfiltern und einem offenen Antrag in einer Tabelle. Beispieldaten. Türkische Oberfläche.
+      tr-TR: İzin talepleri listesi görünüyor. Listede bekleyen bir talep var. Üstte durum düğmeleri var. Bilgiler örnek veridir. Ekran Türkçedir.
   - id: news-partner-programme
-    file: news/news-partner-programme.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/two-women-sitting-on-chair-eF7HN40WbAQ
-    author: "Christina @ wocintechchat.com M"
-    author_page: https://unsplash.com/@wocintechchat
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-reseller-new-customer-request-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /customers (New customer request) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Zwei Frauen sitzen sich an einem runden Tisch am Fenster gegenüber und sprechen miteinander."
-      en-GB: "Two women sit facing each other at a round table by the window, deep in conversation."
-      tr-TR: "İki kadın pencere yanında yuvarlak bir masada oturuyor ve konuşuyor."
+      en-GB: New customer request form with customer name and contact address. A platform operator approves the request. Sample data.
+      de-DE: Formular für eine neue Kundenanfrage mit Kundenname und Kontaktadresse. Ein Plattformbetreiber gibt die Anfrage frei. Beispieldaten.
+      tr-TR: Yeni müşteri isteği formu açık. Formda müşteri adı ve iletişim adresi var. İsteği platform yöneticisi onaylar. Bilgiler örnek veridir.
   - id: news-trust-centre
-    file: news/news-trust-centre.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/shallow-focus-photography-of-padlocks-in-steel-cable-8_NI1WTqCGY
-    author: "marcos mayer"
-    author_page: https://unsplash.com/@mmayyer
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-permissions-and-change-log-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /administration (scrolled) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Viele alte Vorhängeschlösser hängen dicht nebeneinander an einem Stahlseil."
-      en-GB: "Dozens of old padlocks hang side by side on a steel cable."
-      tr-TR: "Çok sayıda eski asma kilit bir çelik halata yan yana takılmış."
+      en-GB: Administration page scrolled to user permissions, access rules and the change log. Sample data.
+      de-DE: Verwaltungsseite, gescrollt zu Benutzerberechtigungen, Zugriffsregeln und Änderungsprotokoll. Beispieldaten.
+      tr-TR: Yönetim sayfasında kullanıcı izinleri görünüyor. Altında değişiklik kaydı var. Bilgiler örnek veridir.
   - id: event-webinar-tenants
-    file: news/event-webinar-tenants.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/woman-in-black-long-sleeve-shirt-holding-white-ceramic-mug-_SzvRwdFo6o
-    author: "Helena Lopes"
-    author_page: https://unsplash.com/@helenalopesph
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-site-and-plan-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /site-plan (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Frau mit Tasse lacht und winkt während einer Videokonferenz in ihren Laptop."
-      en-GB: "A woman with a cup laughs and waves at her laptop during a video call."
-      tr-TR: "Bir kadın elinde fincanla görüntülü bir görüşmede gülüyor ve el sallıyor."
+      en-GB: Site and plan page. Site and plan details are marked as not connected yet. Sample data.
+      de-DE: Seite Website und Tarif. Website- und Tarifdetails sind als noch nicht angebunden markiert. Beispieldaten.
+      tr-TR: Site ve plan sayfası görünüyor. Site ve plan bilgileri henüz bağlı değil. Bilgiler örnek veridir.
   - id: guide-architecture-layers
-    file: guides/guide-architecture-layers.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/a-black-and-white-photo-of-a-curved-building-wGuw8HoJ1bE
-    author: "Pascal Meier"
-    author_page: https://unsplash.com/@zhpix
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-assistant-role-home-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (scenario rol-tenant-admin-assistant) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Geschwungene Betongeschosse liegen in klaren Schichten übereinander."
-      en-GB: "Curved concrete floors stacked in clean layers, one above the other."
-      tr-TR: "Kavisli beton katlar düzenli katmanlar hâlinde üst üste duruyor."
+      en-GB: Home page for the Tenant Admin Assistant role. The sidebar shows fewer pages than for the admin. Sample data.
+      de-DE: Startseite für die Rolle Tenant Admin Assistant. Die Seitenleiste zeigt weniger Seiten als beim Administrator. Beispieldaten.
+      tr-TR: Yönetici asistanı rolüyle ana sayfa görünüyor. Yan menüde daha az sayfa var. Bilgiler örnek veridir.
   - id: guide-tenant-model
-    file: guides/guide-tenant-model.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/six-black-wooden-frames-swd3FBSEA4Q
-    author: "Chris Blonk"
-    author_page: https://unsplash.com/@chriskristiansen
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-reseller-customers-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /customers (scenario rol-reseller-admin) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Sechs schwarze Briefkästen an einer terrakottafarbenen Wand, jeder mit eigenem Schloss."
-      en-GB: "Six black letterboxes on a terracotta wall, each with its own lock."
-      tr-TR: "Kiremit renkli bir duvarda altı siyah posta kutusu var. Her kutunun kendi kilidi var."
+      en-GB: "Reseller view of the Customers page: two linked customer sites with their status (running, being set up) and a new customer request button. Sample data."
+      de-DE: "Wiederverkäuferansicht der Kundenseite: zwei verknüpfte Kundenwebsites mit Status (läuft, wird eingerichtet) und eine Schaltfläche für eine neue Kundenanfrage. Beispieldaten."
+      tr-TR: Bayi hesabıyla müşteriler sayfası görünüyor. Listede iki müşteri sitesi var. Bir site çalışıyor. Öteki site kuruluyor. Bilgiler örnek veridir.
   - id: guide-oidc
-    file: guides/guide-oidc.jpg
-    demo: true
-    crop: east
-    page: https://unsplash.com/photos/black-skeleton-keys-C1P4wHhQbjM
-    author: "Silas Köhler"
-    author_page: https://unsplash.com/@silas_crioco
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-sign-in-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (scenario oturum-kapali) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Bund alter eiserner Schlüssel hängt an einem Ring an einer warmen Holzwand."
-      en-GB: "A bunch of old iron keys hangs from a ring on a warm wooden wall."
-      tr-TR: "Ahşap bir duvarda bir halkaya asılı eski demir anahtarlar var."
+      en-GB: Sign-in screen with the main sign-in button and buttons for other sign-in platforms. Sample data.
+      de-DE: Anmeldebildschirm mit der Hauptschaltfläche zur Anmeldung und Schaltflächen für weitere Anmeldeplattformen. Beispieldaten.
+      tr-TR: Oturum açma ekranı görünüyor. Ekranda birkaç oturum açma düğmesi var. Bilgiler örnek veridir.
   - id: guide-api-contracts
-    file: guides/guide-api-contracts.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/person-holding-black-and-white-plastic-cup-WE-BiNwgwXc
-    author: "ThisisEngineering"
-    author_page: https://unsplash.com/@thisisengineering
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-data-transfer-tr-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /data-transfer (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Eine Ingenieurin prüft eine technische Zeichnung mit der Lupe und markiert sie mit einem roten Stift."
-      en-GB: "An engineer checks a technical drawing through a loupe and marks it with a red pencil."
-      tr-TR: "Bir mühendis teknik bir çizimi büyüteçle inceliyor. Kırmızı kalemle çizime işaret koyuyor."
+      en-GB: "Data transfer page: import records from a file, export a list, and request a copy of your personal data. Sample data. Turkish interface."
+      de-DE: "Seite Datenübertragung: Datensätze aus einer Datei importieren, eine Liste exportieren und eine Kopie der eigenen Daten anfordern. Beispieldaten. Türkische Oberfläche."
+      tr-TR: Veri aktarımı sayfası görünüyor. Dosyadan kayıt alabilirsiniz. Listeyi dosya olarak indirebilirsiniz. Kişisel verilerinizin kopyasını da isteyebilirsiniz. Bilgiler örnek veridir. Ekran Türkçedir.
   - id: guide-getting-started
-    file: guides/guide-getting-started.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/turned-off-macbook-pro-beside-white-ceramic-mug-filled-with-coffee-aOC7TSLb1o8
-    author: "Lauren Mancke"
-    author_page: https://unsplash.com/@laurenmancke
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-home-pending-tr-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen / (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein aufgeklappter Laptop, eine Tasse Kaffee, Bleistifte und ein Notizzettel auf einem hellen Holztisch."
-      en-GB: "An open laptop, a cup of coffee, pencils and a sticky note on a pale wooden table."
-      tr-TR: "Açık renkli ahşap masada açık bir dizüstü bilgisayar, bir fincan kahve, kalemler ve bir not kâğıdı var."
+      en-GB: "Panel home page 'Pending': one leave request awaiting approval, problem records, recent changes and summary counts. Sample data. Turkish interface."
+      de-DE: "Startseite „Ausstehend“ des Panels: ein Urlaubsantrag wartet auf Freigabe, dazu Problemdatensätze, letzte Änderungen und Kennzahlen. Beispieldaten. Türkische Oberfläche."
+      tr-TR: Panelin ana sayfası görünüyor. Bir izin talebi onay bekliyor. Sayfada sorunlu kayıtlar ve son değişiklikler de var. Bilgiler örnek veridir. Ekran Türkçedir.
   - id: guide-licences
-    file: guides/guide-licences.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/open-book-with-pages-shaped-like-a-heart-Wt230q30TGk
-    author: "Sixteen Miles Out"
-    author_page: https://unsplash.com/@sixteenmilesout
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-settings-branding-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /settings/branding (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein aufgeschlagenes altes Buch vor einem hellen Fenster, die Seiten wie ein Fächer aufgerichtet."
-      en-GB: "An open old book in front of a bright window, its pages fanned upward."
-      tr-TR: "Aydınlık bir pencerenin önünde açık, eski bir kitap duruyor. Sayfaları yelpaze gibi açılmış."
+      en-GB: "Branding settings: logo upload and primary and accent colours. Sample data."
+      de-DE: "Einstellungen zum Markenauftritt: Logo hochladen sowie Haupt- und Akzentfarbe. Beispieldaten."
+      tr-TR: Marka ayarları görünüyor. Burada logo ve renkler seçilir. Bilgiler örnek veridir.
   - id: guide-roadmap
-    file: guides/guide-roadmap.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/silhouette-of-trees-during-sunset-4MDXq_aqHY4
-    author: "Jan Huber"
-    author_page: https://unsplash.com/@jan_huber
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-studio-approved-result-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /panel/ai (after Approve) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein Wegweiser mit mehreren Schildern zeichnet sich vor einem rosa und orange leuchtenden Abendhimmel ab."
-      en-GB: "A signpost with several arms stands silhouetted against a pink and orange evening sky."
-      tr-TR: "Birkaç kollu bir yol tabelası pembe ve turuncu akşam göğünün önünde duruyor."
+      en-GB: "AI Studio after approval: a note that the approval was sent and a result card. Trial mode, the record did not change. Sample data."
+      de-DE: "AI Studio nach der Freigabe: Hinweis, dass die Freigabe gesendet wurde, und eine Ergebniskarte. Testmodus, der Datensatz hat sich nicht geändert. Beispieldaten."
+      tr-TR: Onay verildi. Ekranda sonuç kartı görünüyor. Bu bir denemedir ve kayıt değişmedi. Bilgiler örnek veridir.
   - id: guide-glossary
-    file: guides/guide-glossary.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/brown-and-black-wooden-cross-4cwf-iW6I1Q
-    author: "Bruno Martins"
-    author_page: https://unsplash.com/@brunus
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-help-panel-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /hr/new (Help tab) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Alte hölzerne Drucklettern in vielen Größen und Schriften liegen dicht nebeneinander."
-      en-GB: "Old wooden printing letters in many sizes and typefaces lie packed side by side."
-      tr-TR: "Farklı boyutlarda eski ahşap baskı harfleri yan yana duruyor."
+      en-GB: Help panel open next to the new leave request form, with page help, frequent tasks and a self-help mode switch. Sample data.
+      de-DE: Hilfebereich neben dem Formular für einen neuen Urlaubsantrag mit Seitenhilfe, häufigen Aufgaben und einem Schalter für den Selbsthilfemodus. Beispieldaten.
+      tr-TR: Yardım paneli sağda açık. Panelde sayfa yardımı ve destek modu düğmesi var. Bilgiler örnek veridir.
   - id: head-trust
-    file: scenes/head-trust.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/white-and-red-concrete-building-near-body-of-water-during-sunset-P1-lGEQg23A
-    author: "Angelo Casto"
-    author_page: https://unsplash.com/@jddartphotographer
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    file: screens/panel-ai-studio-high-risk-approval-desktop.jpg
+    crop: north
+    page: "Screenshot of the product panel, screen /panel/ai (mode Take action, order cancellation) (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Ein weißer Leuchtturm mit rotem Dach steht im Abendrot am Wasser, Vögel kreisen über ihm."
-      en-GB: "A white lighthouse with a red roof stands by the water at sunset, birds wheeling above it."
-      tr-TR: "Kırmızı çatılı beyaz bir deniz feneri gün batımında suyun kıyısında duruyor. Üstünde kuşlar uçuyor."
+      en-GB: "High-risk proposal (R3 High) to cancel an order: the Approve button stays disabled until the order name is typed. Sample data."
+      de-DE: "Vorschlag mit hohem Risiko (R3 hoch) zur Stornierung eines Auftrags: Die Schaltfläche zum Freigeben bleibt gesperrt, bis der Auftragsname eingegeben ist. Beispieldaten."
+      tr-TR: Asistan bir siparişi iptal etmeyi öneriyor. Bu öneri yüksek risklidir. Onay düğmesi kapalıdır. Siparişin adını yazınca düğme açılır. Bilgiler örnek veridir.
   - id: product-cloud
-    file: products/product-cloud.jpg
-    demo: true
-    crop: south
-    page: https://unsplash.com/photos/brown-mountain-under-white-clouds-during-daytime-nLqha2mP4ig
-    author: "Luke Richardson"
-    author_page: https://unsplash.com/@lukerichardson413
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Ein Berggipfel ragt im Morgenlicht aus einem weiten Wolkenmeer."
-      en-GB: "A mountain peak rises out of a wide sea of clouds in the morning light."
-      tr-TR: "Bir dağ zirvesi sabah ışığında geniş bir bulut denizinin üstünde yükseliyor."
-  - id: portrait-johanna-brandt
-    file: people/portrait-johanna-brandt.jpg
-    demo: true
+    file: screens/panel-site-and-plan-desktop.jpg
     crop: north
-    page: https://unsplash.com/photos/woman-in-black-blazer-wearing-eyeglasses-LfHSHTnrS8E
-    author: "refargotohp"
-    author_page: https://unsplash.com/@refargotohp
-    licence: Unsplash License
-    downloaded: 2026-12-01
+    page: "Screenshot of the product panel, screen /site-plan (panel repository, sample data)"
+    author: Product team
+    author_page: own screenshot
+    licence: Own photo
+    downloaded: 2026-12-26
     alt:
-      de-DE: "Porträt einer Frau mit Brille und dunklem Blazer an einem Fenster."
-      en-GB: "Portrait of a woman in glasses and a dark blazer by a window."
-      tr-TR: "Gözlüklü ve koyu ceketli bir kadının portresi."
-  - id: portrait-imogen-ashford
-    file: people/portrait-imogen-ashford.jpg
-    demo: true
-    crop: north
-    page: https://unsplash.com/photos/a-woman-wearing-glasses-and-a-suit-by-a-window-S7zGh1ySaaI
-    author: "Michael Guertin"
-    author_page: https://unsplash.com/@imik
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Porträt einer Frau mit Brille im hellen Anzug, an ein Fenster gelehnt."
-      en-GB: "Portrait of a woman in glasses and a pale suit, leaning against a window."
-      tr-TR: "Açık renk takım giymiş gözlüklü bir kadının portresi."
-  - id: portrait-lena-hartmann
-    file: people/portrait-lena-hartmann.jpg
-    demo: true
-    crop: north
-    page: https://unsplash.com/photos/man-in-black-suit-jacket-j9fbF44mfsw
-    author: "Ana Itonishvili"
-    author_page: https://unsplash.com/@aniitonishvili
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Porträt einer Frau in Weste und Blazer, die nachdenklich aus dem Fenster blickt."
-      en-GB: "Portrait of a woman in a waistcoat and blazer looking thoughtfully out of a window."
-      tr-TR: "Yelek ve ceket giymiş bir kadın düşünceli düşünceli pencereden bakıyor."
-  - id: portrait-selin-aydin
-    file: people/portrait-selin-aydin.jpg
-    demo: true
-    crop: north
-    page: https://unsplash.com/photos/a-smiling-woman-poses-in-front-of-a-wall-xSEFkIAopxA
-    author: "Brooke Balentine"
-    author_page: https://unsplash.com/@brookebalentine
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Porträt einer lächelnden Frau mit dunklen Locken in einer cremefarbenen Bluse."
-      en-GB: "Portrait of a smiling woman with dark curls in a cream blouse."
-      tr-TR: "Krem renkli bluz giymiş, gülümseyen bir kadının portresi."
-  - id: portrait-charlotte-byrne
-    file: people/portrait-charlotte-byrne.jpg
-    demo: true
-    crop: north
-    page: https://unsplash.com/photos/woman-on-focus-photography-SJvDxw0azqw
-    author: "Christina @ wocintechchat.com M"
-    author_page: https://unsplash.com/@wocintechchat
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Porträt einer lächelnden Frau mit lockigem Haar in einer gestreiften Jacke."
-      en-GB: "Portrait of a smiling woman with curly hair in a striped jacket."
-      tr-TR: "Çizgili ceket giymiş, gülümseyen bir kadının portresi."
-  - id: portrait-kerem-aksoy
-    file: people/portrait-kerem-aksoy.jpg
-    demo: true
-    crop: attention
-    page: https://unsplash.com/photos/a-man-with-a-beard-and-glasses-posing-for-a-picture-h0_elok-uKI
-    author: "Christian Buehner"
-    author_page: https://unsplash.com/@christianbuehner
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Porträt eines Mannes mit Bart und runder Brille vor einer blauen Wand."
-      en-GB: "Portrait of a bearded man in round glasses against a blue wall."
-      tr-TR: "Sakallı ve yuvarlak gözlüklü bir adamın portresi."
-  - id: portrait-emre-yildiz
-    file: people/portrait-emre-yildiz.jpg
-    demo: true
-    crop: north
-    page: https://unsplash.com/photos/smiling-man-in-light-blue-shirt-RtKn1I85Nhw
-    author: "Ernest Flowers"
-    author_page: https://unsplash.com/@ernestflowerss
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Porträt eines lächelnden Mannes im hellblauen Hemd."
-      en-GB: "Portrait of a smiling man in a light blue shirt."
-      tr-TR: "Açık mavi gömlekli, gülümseyen bir adamın portresi."
-  - id: portrait-oliver-pemberton
-    file: people/portrait-oliver-pemberton.jpg
-    demo: true
-    crop: north
-    page: https://unsplash.com/photos/a-man-with-his-arms-crossed-standing-in-front-of-a-desk-bZo_L50z69E
-    author: "Francis Odeyemi"
-    author_page: https://unsplash.com/@cutinamoment
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Porträt eines lächelnden Mannes im grauen T-Shirt, die Arme verschränkt."
-      en-GB: "Portrait of a smiling man in a grey T-shirt, his arms folded."
-      tr-TR: "Gri tişörtlü, kollarını kavuşturmuş, gülümseyen bir adamın portresi."
-  - id: portrait-jonas-weidner
-    file: people/portrait-jonas-weidner.jpg
-    demo: true
-    crop: north
-    page: https://unsplash.com/photos/man-in-black-dress-shirt-wearing-black-framed-eyeglasses-7tbQ9i0iBeQ
-    author: "Fábio Lucas"
-    author_page: https://unsplash.com/@fabiooulucas
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Porträt eines lächelnden Mannes mit Brille im dunklen Hemd."
-      en-GB: "Portrait of a smiling man in glasses and a dark shirt."
-      tr-TR: "Gözlüklü ve koyu gömlekli, gülümseyen bir adamın portresi."
+      en-GB: Site and plan page. Site and plan details are marked as not connected yet. Sample data.
+      de-DE: Seite Website und Tarif. Website- und Tarifdetails sind als noch nicht angebunden markiert. Beispieldaten.
+      tr-TR: Site ve plan sayfası görünüyor. Site ve plan bilgileri henüz bağlı değil. Bilgiler örnek veridir.

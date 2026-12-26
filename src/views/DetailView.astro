@@ -36,7 +36,9 @@ const eyebrow =
     ? ctx.t(`collection.kind.${record.kind}`)
     : collection === 'customer_stories'
       ? record.company
-      : collection === 'resources' && record.kind !== 'news'
+      : collection === 'features'
+        ? ctx.t('feature.eyebrow')
+        : collection === 'resources' && record.kind !== 'news'
         ? ctx.t(`resource.kind.${record.kind}`)
         : collection === 'resources'
           ? ctx.t('resource.kind.news')
@@ -68,26 +70,30 @@ if (collection === 'customer_stories') {
   add('solutions', ctx.t('product.solutions'), 'solutions', forward(records, 'solutions', record.solution_ids, locale));
   add('services', ctx.t('product.services'), 'services', forward(records, 'services', record.service_ids, locale));
 }
+if (collection === 'features') {
+  add('features', ctx.t('feature.related'), 'features', forward(records, 'features', record.related, locale));
+  add('products', ctx.t('resource.products'), 'products', forward(records, 'products', record.product_ids, locale));
+}
 if (collection === 'resources') {
   add('products', ctx.t('resource.products'), 'products', forward(records, 'products', record.product_ids, locale));
   add('solutions', ctx.t('resource.solutions'), 'solutions', forward(records, 'solutions', record.solution_ids, locale));
 }
 const band = detailBand(ctx, collection, record, where);
 // Long reading pages: the photo and a table of contents stay in view next to the article (HAREKET.md 5).
-const reading = (collection === 'resources' || collection === 'jobs') && !!tr.body_html;
+const reading = (collection === 'resources' || collection === 'jobs' || collection === 'features') && !!tr.body_html;
 const toc = reading ? headingsOf(html(tr.body_html)) : [];
 const contextField = { products: 'product_id', services: 'service_id', solutions: 'solution_id' }[collection as string];
-const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]: record.id }) : null;
+const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]: record.id }) : collection === 'features' ? ctx.page('contact', { intent: 'demo' }) : null;
 ---
 {reading && <div class="reading-progress" aria-hidden="true" />}
 <PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={reading ? undefined : record.image} where={where}>
-  {(record.date || tr.location || tr.industry || record.readiness || collection === 'resources') && (
+  {(record.date || tr.location || tr.industry || record.readiness || collection === 'resources' || collection === 'features') && (
     <p class="detail-meta">
       {tr.industry && <span>{tr.industry}</span>}
       {record.date && <time datetime={record.date}>{ctx.date(record.date)}</time>}
       {/* Guides and news name their publisher and the date their statements were last checked. */}
-      {collection === 'resources' && <span>{ctx.t('detail.publishedBy', { org: site.productName })}</span>}
-      {collection === 'resources' && <span>{ctx.t('detail.updated')} <time datetime={recordDate(collection, record.id)}>{ctx.date(recordDate(collection, record.id))}</time></span>}
+      {(collection === 'resources' || collection === 'features') && <span>{ctx.t('detail.publishedBy', { org: site.productName })}</span>}
+      {(collection === 'resources' || collection === 'features') && <span>{ctx.t('detail.updated')} <time datetime={recordDate(collection, record.id)}>{ctx.date(recordDate(collection, record.id))}</time></span>}
       {tr.location && <span>{tr.location}</span>}
       {tr.employment && <span>{tr.employment}</span>}
       {record.readiness && <Badge ctx={ctx} status={record.readiness} />}
@@ -189,7 +195,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
 <Sections ctx={ctx} record={record} where={where} />
 
 {
-  collection === 'products' && (tr.faq ?? []).length > 0 && (
+  (collection === 'products' || collection === 'features') && (tr.faq ?? []).length > 0 && (
     <section class="section" aria-labelledby="faq">
       <div class="wrap">
         <div class="section-head"><h2 id="faq">{ctx.t('product.faq')}</h2></div>

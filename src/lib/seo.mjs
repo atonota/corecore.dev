@@ -10,8 +10,9 @@
  */
 export function robotsContent({ indexing, noindex }) {
   if (!indexing) return 'noindex, nofollow';
-  // Large image previews are allowed only once the pages may be indexed.
-  return noindex ? 'noindex' : 'max-image-preview:large';
+  // Indexable pages allow full text snippets, large image previews and full video previews, so
+  // search results and AI answers may quote them. System pages stay out but their links are followed.
+  return noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 }
 
 /**
@@ -45,7 +46,7 @@ export function plainText(html = '') {
 export function pageType(id) {
   if (id === 'company') return 'AboutPage';
   if (id === 'contact') return 'ContactPage';
-  if (['products', 'services', 'solutions', 'customers', 'resources', 'news', 'careers'].includes(id)) return 'CollectionPage';
+  if (['products', 'platform', 'services', 'solutions', 'customers', 'resources', 'news', 'careers'].includes(id)) return 'CollectionPage';
   return 'WebPage';
 }
 
@@ -132,6 +133,17 @@ export function jsonLdGraph(p) {
       graph.push({ '@type': 'SoftwareApplication', ...common, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', publisher: { '@id': orgId } });
     } else if (m.type === 'Service') {
       graph.push({ '@type': 'Service', ...common, provider: { '@id': orgId }, ...(m.serviceType ? { serviceType: m.serviceType } : {}) });
+    } else if (m.type === 'TechArticle') {
+      graph.push({
+        '@type': 'TechArticle',
+        headline: p.name,
+        ...common,
+        author: { '@id': orgId },
+        publisher: { '@id': orgId },
+        ...(p.modified ? { dateModified: p.modified } : {}),
+        about: { '@type': 'SoftwareApplication', name: m.about, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web' },
+        proficiencyLevel: 'Expert',
+      });
     } else if (m.type === 'Article' || m.type === 'NewsArticle') {
       graph.push({
         '@type': m.type,

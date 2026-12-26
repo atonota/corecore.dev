@@ -2,156 +2,165 @@ id: responsibility
 type: page
 owner: site-team
 image: head-responsibility
-demo: true
 sections:
   - id: areas
     type: iconlist
-    demo: true
     items:
       - { id: area-open, icon: code }
       - { id: area-access, icon: users }
-      - { id: area-climate, icon: leaf }
-      - { id: area-education, icon: book }
       - { id: area-privacy, icon: lock }
-      - { id: area-community, icon: handshake }
+      - { id: area-product-data, icon: shield }
+      - { id: area-ai, icon: spark }
+      - { id: area-proof, icon: check }
   - id: figures
     type: stats
-    demo: true
     band: true
     items:
-      - { id: fig-renewable, value: 100, unit: percent }
-      - { id: fig-hours, value: 640 }
-      - { id: fig-students, value: 85 }
-      - { id: fig-audits, value: 12 }
-  - { id: pledge, type: pullquote, demo: true }
-  - { id: report, type: prose, demo: true, band: true }
+      - { id: fig-width, value: 320, suffix: " px" }
+      - { id: fig-text, value: 14, suffix: " px" }
+      - { id: fig-cookies, value: 0 }
+      - { id: fig-languages, value: 3 }
+  - { id: pledge, type: pullquote }
+  - { id: report, type: prose, band: true }
 translations:
   de-DE:
     status: published
-    title: "Verantwortung, die man nachlesen kann"
-    summary: "Verantwortung zeigt sich nicht im Leitbild, sondern im Alltag: im Code, den alle lesen können, in Oberflächen, die niemanden ausschließen, und in Servern, die mit erneuerbarem Strom laufen."
+    title: "Verantwortung, die man nachprüfen kann"
+    summary: "Offener Code, barrierearme Seiten, wenig Daten und eine KI, die nur vorschlägt. Diese Seite nennt nur Zusagen, die Code und Website zeigen."
     texts:
       areas:
         title: "Wo wir Verantwortung tragen"
-        text: "Sechs Felder, in denen wir uns messen lassen. Für jedes gibt es ein Ziel und einen Menschen, der dafür geradesteht."
+        text: "Sechs Bereiche. Jeder stützt sich auf Code, auf Projektdokumente oder auf diese Website."
       area-open:
-        title: "Offenes Wissen"
-        text: "Unser Code und unsere Entscheidungen liegen offen. Wer möchte, baut darauf auf, statt bei null zu beginnen."
+        title: "Offener Code"
+        text: "Der Quellcode ist öffentlich. Der Kern steht unter MIT, eine Erweiterung für das Hosting-Kontrollpanel unter AGPL-3.0. Die Dokumentation des Kerns steht unter CC BY 4.0."
       area-access:
-        title: "Barrierefreiheit"
-        text: "Jede Oberfläche richtet sich nach WCAG 2.2 AA, auch unsere Websites. Tastatur und Screenreader sind für uns Ausgangspunkt, kein Nachtrag."
-      area-climate:
-        title: "Klima"
-        text: "Unsere Server laufen in Rechenzentren mit Strom aus erneuerbaren Quellen. Die sauberste Kilowattstunde bleibt trotzdem die, die schlanker Code gar nicht erst braucht."
-      area-education:
-        title: "Bildung"
-        text: "In kostenlosen Workshops zeigen wir Studierenden und Ausbildungsbetrieben, wie echte Software entsteht, mit allen Umwegen."
-      figures:
-        title: "Das vergangene Jahr in Zahlen"
-      fig-renewable:
-        title: "Erneuerbarer Strom im Hosting"
-      fig-hours:
-        title: "Stunden für Open-Source-Projekte anderer"
-      fig-students:
-        title: "Studierende in unseren Workshops"
-      report:
-        title: "Der jährliche Bericht"
-        md: "Einmal im Jahr legen wir Rechenschaft ab. Der Verantwortungsbericht nennt Ziele, Maßnahmen und Ergebnisse, auch dort, wo wir hinter unseren Vorsätzen zurückgeblieben sind."
+        title: "Barrierefreiheit dieser Website"
+        text: "Unser Ziel ist WCAG 2.2 auf Stufe AA. Die Seiten funktionieren ohne JavaScript, mit der Tastatur und ab 320 Pixeln Breite. Bewegungen werden reduziert, wenn Sie das im System einstellen."
       area-privacy:
-        title: "Datensparsamkeit"
-        text: "Was wir nicht erheben, kann niemand verlieren. Unsere Websites kommen heute ohne Cookies und Analysedienste aus, und die Plattform bringt Werkzeuge für Löschfristen gleich mit."
-      area-community:
-        title: "Gemeinschaft"
-        text: "Wir beantworten Fragen in den Foren der Open-Source-Projekte, melden Fehler, die wir finden, und schicken Korrekturen zurück an die Projekte, auf denen wir stehen."
-      fig-audits:
-        title: "Barrierefreiheitsprüfungen eigener Oberflächen"
+        title: "Wenig Daten auf dieser Website"
+        text: "Diese Website setzt heute keine Cookies und lädt keine Analysedienste. Sie speichert höchstens zwei Einträge in Ihrem Browser: Ihre Zustimmungsentscheidung und Ihr Farbschema."
+      area-product-data:
+        title: "Wenig Daten im Produkt"
+        text: "Geheimnis- und Passwortfelder erreichen nie ein KI-Modell. Ausweisnummern erscheinen nur gekürzt. Hochgeladene Bilder verlieren ihre Metadaten. Links nennen keine Personennamen."
+      area-ai:
+        title: "Menschen entscheiden"
+        text: "Jede schreibende KI-Aktion ist ein Vorschlag mit Vorschau. Ein Mensch gibt sie frei. Die höchste Risikostufe braucht eine zweite Person."
+      area-proof:
+        title: "Nur, was sich belegen lässt"
+        text: "Die Statusangaben dieser Website folgen dem Hauptzweig des Produkt-Repositorys. Verfügbarkeit, Kundenzahlen und Preise veröffentlichen wir nicht."
+      figures:
+        title: "Zusagen in Zahlen"
+        text: "Werte dieser Website, Stand 25. Dezember 2026."
+      fig-width:
+        title: "schmalste geprüfte Bildschirmbreite"
+      fig-text:
+        title: "kleinste Schriftgröße"
+      fig-cookies:
+        title: "Cookies, die diese Website heute setzt"
+      fig-languages:
+        title: "Sprachen dieser Website"
       pledge:
-        title: "Unser Versprechen"
-        quote: "Wir messen uns nicht an dem, was wir ankündigen, sondern an dem, was jeder im Code, im Bericht und auf dem Bildschirm selbst nachprüfen kann."
-        cite: "Aus dem Verantwortungsbericht des vergangenen Jahres"
+        title: "Eine Regel aus den Sicherheitsanforderungen"
+        quote: "Vor jeder Arbeit werden drei Fragen beantwortet: Wer darf das tun, wem gehören die Daten, und was sieht jemand ohne Anmeldung?"
+        cite: "Sicherheitsanforderungen von {{product}}, aus dem Türkischen übersetzt"
+      report:
+        title: "Kein Jahresbericht, sondern offene Quellen"
+        md: |
+          Einen Verantwortungsbericht veröffentlichen wir noch nicht. Was diese Seite sagt, können Sie im Code und auf dieser Website prüfen.
+
+          Haben Sie eine Barriere auf dieser Website gefunden? Beschreiben Sie das Problem in einem [Issue für diese Website]({{issues}}). Teilen Sie dort bitte keine persönlichen Daten. Mehr steht in der [Erklärung zur Barrierefreiheit](/~page/accessibility).
   en-GB:
     status: published
-    title: "Responsibility on the record"
-    summary: "Responsibility shows itself not in a mission statement but in daily work: in code that anyone can read, in interfaces that shut nobody out, and in servers that run on renewable electricity."
+    title: "Responsibility you can check"
+    summary: "Open code, accessible pages, little data and an AI that only proposes. This page lists only commitments that the code and this website show."
     texts:
       areas:
         title: "Where we carry responsibility"
-        text: "Six areas in which we ask to be measured. Each has a target and a person who answers for it."
+        text: "Six areas. Each rests on code, on project documents or on this website."
       area-open:
-        title: "Open knowledge"
-        text: "Our code and our decisions are out in the open. Anyone who wishes can build on them instead of starting from scratch."
+        title: "Open code"
+        text: "The source code is public. The core is under MIT, one extension for the hosting control panel under AGPL-3.0. The core's documentation is under CC BY 4.0."
       area-access:
-        title: "Accessibility"
-        text: "Every interface follows WCAG 2.2 AA, our websites included. For us, keyboard and screen reader are where design begins, not a late addition."
-      area-climate:
-        title: "Climate"
-        text: "Our servers run in data centres powered by renewable electricity. Still, the cleanest kilowatt-hour is the one that lean code never needs."
-      area-education:
-        title: "Education"
-        text: "In free workshops for students and for companies that train apprentices, we show how real software is made, detours included."
-      figures:
-        title: "The past year in figures"
-      fig-renewable:
-        title: "renewable electricity in hosting"
-      fig-hours:
-        title: "hours given to other people's open-source projects"
-      fig-students:
-        title: "students in our workshops"
-      report:
-        title: "The annual report"
-        md: "Once a year we give an account of ourselves. The responsibility report sets out goals, measures and results, including where we fell short of our own intentions."
+        title: "Accessibility of this website"
+        text: "Our goal is WCAG 2.2 at level AA. The pages work without JavaScript, with the keyboard and from a width of 320 pixels. Motion is reduced if you set this in your system."
       area-privacy:
-        title: "Data minimisation"
-        text: "What we never collect, nobody can lose. Our websites run without cookies or analytics tools, and the platform comes with tools for retention periods built in."
-      area-community:
-        title: "Community"
-        text: "We answer questions in the forums of open-source projects, report the bugs we find and send fixes back to the projects we build on."
-      fig-audits:
-        title: "accessibility audits of our own interfaces"
+        title: "Little data on this website"
+        text: "This website sets no cookies today and loads no analytics services. It keeps at most two entries in your browser: your consent decision and your theme."
+      area-product-data:
+        title: "Little data in the product"
+        text: "Secret and password fields never reach an AI model. Identity numbers appear only shortened. Uploaded images lose their metadata. Links carry no personal names."
+      area-ai:
+        title: "People decide"
+        text: "Every AI write action is a proposal with a preview. A person approves it. The highest risk level needs a second person."
+      area-proof:
+        title: "Only what we can prove"
+        text: "The status labels on this website follow the main branch of the product repository. We publish no uptime, customer counts or prices."
+      figures:
+        title: "Commitments in numbers"
+        text: "Values for this website, as at 25 December 2026."
+      fig-width:
+        title: "narrowest screen width we check"
+      fig-text:
+        title: "smallest text size"
+      fig-cookies:
+        title: "cookies this website sets today"
+      fig-languages:
+        title: "languages of this website"
       pledge:
-        title: "Our promise"
-        quote: "We do not measure ourselves by what we announce, but by what anyone can check for themselves, in the code, in the report and on the screen."
-        cite: "From last year's responsibility report"
+        title: "A rule from the security requirements"
+        quote: "Before any work starts, three questions are answered: who may do it, whose data is it, and what does an anonymous visitor see?"
+        cite: "Security requirements of {{product}}, translated from Turkish"
+      report:
+        title: "No annual report, but open sources"
+        md: |
+          We do not publish a responsibility report yet. What this page says, you can check in the code and on this website.
+
+          Have you found a barrier on this website? Describe the problem in an [issue for this website]({{issues}}). Please do not share personal details there. More is in the [accessibility statement](/~page/accessibility).
   tr-TR:
     status: published
-    title: "Okuyup denetleyebileceğiniz sorumluluk"
-    summary: "Sorumluluk bir ilke metninde değil, gündelik işte kendini gösterir: herkesin okuyabildiği kodda, kimseyi kapının dışında bırakmayan arayüzlerde ve yenilenebilir elektrikle çalışan sunucularda."
+    title: "Denetleyebileceğiniz sorumluluk"
+    summary: "Kodumuz açıktır. Sayfalarımızı herkes kullanabilir. Az veri toplarız. Bu sayfa yalnız kodda ve bu sitede görünen sözlerimizi anlatır."
     texts:
       areas:
-        title: "Sorumluluk taşıdığımız alanlar"
-        text: "Kendimizi ölçtürdüğümüz altı alan. Her birinin bir hedefi ve hesabını veren bir insanı var."
+        title: "Nerede sorumluluk taşıyoruz?"
+        text: "Altı alan seçtik. Her alan koda, proje belgelerine ya da bu siteye dayanır."
       area-open:
-        title: "Açık bilgi"
-        text: "Kodumuz da kararlarımız da herkesin gözü önünde duruyor. Dileyen, sıfırdan başlamak yerine bunların üzerine inşa eder."
+        title: "Açık kod"
+        text: "Kaynak kod herkese açıktır. Çekirdeğin lisansı MIT'dir. Sunucu yönetim panelinin bir eklentisi AGPL-3.0 kullanır. Çekirdeğin belgeleri CC BY 4.0 lisansıyla yayımlanır."
       area-access:
-        title: "Erişilebilirlik"
-        text: "Web sitelerimiz dâhil her arayüzümüz WCAG 2.2 AA yönergelerini izler. Klavye ve ekran okuyucu bizim için sonradan akla gelen bir ek değil, tasarımın başladığı yerdir."
-      area-climate:
-        title: "İklim"
-        text: "Sunucularımız, yenilenebilir kaynaklardan gelen elektrikle çalışan veri merkezlerinde duruyor. Yine de en temiz kilovatsaat, yalın kodun hiç ihtiyaç duymadığı kilovatsaattir."
-      area-education:
-        title: "Eğitim"
-        text: "Ücretsiz çalıştaylarda öğrencilere ve meslek eğitimi veren şirketlere gerçek yazılımın nasıl doğduğunu, bütün dolambaçlı yollarıyla birlikte gösteririz."
-      figures:
-        title: "Geride kalan yıl, rakamlarla"
-      fig-renewable:
-        title: "barındırmada yenilenebilir elektrik"
-      fig-hours:
-        title: "saat başkalarının açık kaynak projelerine ayrıldı"
-      fig-students:
-        title: "öğrenci çalıştaylarımızda bizimle buluştu"
-      report:
-        title: "Yıllık rapor"
-        md: "Yılda bir kez hesap veririz. Sorumluluk raporumuz hedefleri, önlemleri ve sonuçları ortaya koyar. Kendi niyetlerimizin gerisinde kaldığımız yerleri de saklamaz."
+        title: "Bu sitenin erişilebilirliği"
+        text: "Erişilebilirlik, herkesin sayfayı kullanabilmesidir. Hedefimiz WCAG 2.2 AA düzeyidir. Sayfalar JavaScript olmadan da çalışır. Sayfaları klavyeyle de kullanabilirsiniz. Sayfalar 320 piksel genişlikten başlayarak düzgün görünür."
       area-privacy:
-        title: "Veri tutumluluğu"
-        text: "Hiç toplamadığımız veriyi kimse kaybedemez. Sitelerimiz bugün çerez ve analiz aracı olmadan çalışır. Platform da saklama süreleri için gereken araçları baştan getirir."
-      area-community:
-        title: "Topluluk"
-        text: "Açık kaynak projelerin forumlarında soruları yanıtlar, bulduğumuz hataları bildirir ve üzerine kurduğumuz projelere düzeltmelerimizi geri göndeririz."
-      fig-audits:
-        title: "kendi arayüzlerimizde erişilebilirlik denetimi"
+        title: "Bu sitede az veri"
+        text: "Bu site bugün çerez kullanmaz. Ölçüm hizmeti de yüklemez. Site tarayıcınızda en çok iki kayıt tutar. Biri çerez kararınızdır. Öteki seçtiğiniz renk temasıdır."
+      area-product-data:
+        title: "Üründe az veri"
+        text: "Gizli alanlar ve parola alanları yapay zekâ modeline hiç gitmez. Kimlik numaraları yalnız kısaltılmış görünür. Yüklenen resimlerin ek bilgileri silinir. Bağlantılarda kişi adı yer almaz."
+      area-ai:
+        title: "Kararı insan verir"
+        text: "Yapay zekânın her yazma işi bir öneridir. Öneri bir önizlemeyle gelir. Öneriyi bir insan onaylar. En yüksek risk düzeyinde ikinci bir kişi de onay verir."
+      area-proof:
+        title: "Yalnız kanıtlanan bilgi"
+        text: "Bu sitedeki durum etiketleri ürünün kod deposuna dayanır. Çalışma süresi, müşteri sayısı ve fiyat yayımlamıyoruz."
+      figures:
+        title: "Rakamlarla sözlerimiz"
+        text: "Bu rakamlar bu siteye aittir. Rakamları 25 Aralık 2026 Cuma günü denetledik."
+      fig-width:
+        title: "denetlediğimiz en dar ekran genişliği"
+      fig-text:
+        title: "en küçük yazı boyutu"
+      fig-cookies:
+        title: "bu sitenin bugün kullandığı çerez"
+      fig-languages:
+        title: "bu sitenin dili"
       pledge:
-        title: "Sözümüz"
-        quote: "Kendimizi duyurduklarımızla değil, herkesin kodda, raporda ve ekranda kendi gözüyle doğrulayabildikleriyle ölçeriz."
-        cite: "Geçen yılın sorumluluk raporundan"
+        title: "Güvenlik gereksinimlerinden bir kural"
+        quote: "Her işe başlamadan üç soru cevaplanır: kim yapabilir, veri kimin, girişsiz biri ne görür."
+        cite: "{{product}} güvenlik gereksinimleri"
+      report:
+        title: "Yıllık rapor yok, açık kaynaklar var"
+        md: |
+          Henüz bir sorumluluk raporu yayımlamıyoruz. Bu sayfadaki bilgileri kodda ve bu sitede denetleyebilirsiniz.
+
+          Bu sitede bir engelle karşılaşırsanız sorunu bize yazın. Bunun için [bu sitenin kayıt sayfasını]({{issues}}) kullanın. Orada kişisel bilgilerinizi paylaşmayın. Ayrıntılar [erişilebilirlik bildiriminde](/~page/accessibility) yazılıdır.

@@ -2,118 +2,135 @@ id: governance
 type: page
 owner: site-team
 image: head-governance
-demo: true
 sections:
   - id: bodies
     type: features
-    demo: true
     items:
-      - { id: body-management, icon: users }
-      - { id: body-advisory, icon: building }
-      - { id: body-security, icon: shield }
-      - { id: body-ethics, icon: check }
-  - { id: policies, type: prose, demo: true, band: true }
-  - { id: shareholders, type: prose, demo: true }
+      - { id: body-owner, icon: compass }
+      - { id: body-devops, icon: server }
+      - { id: body-platform, icon: code }
+      - { id: body-legal, icon: scale }
+      - { id: body-release, icon: check }
+  - { id: policies, type: prose, band: true }
+  - { id: shareholders, type: prose }
 translations:
   de-DE:
     status: published
     title: "Unternehmensführung mit klaren Rollen"
-    summary: "Vertrauen entsteht, wenn Macht verteilt ist und jede Entscheidung eine zweite Stimme kennt. Hier sehen Sie, wer bei uns entscheidet, wer kontrolliert und nach welchen Regeln."
+    summary: "Wer im Projekt {{product}} was entscheidet: Rollen, schriftliche Entscheidungen und Regeln für Veröffentlichungen, aus den Projektdokumenten."
     texts:
       bodies:
-        title: "Gremien und ihre Aufgaben"
-      body-management:
-        title: "Geschäftsführung"
-        text: "Zwei Personen führen das Unternehmen gemeinsam und vertreten es nach außen. Wichtige Entscheidungen tragen beide."
-      body-advisory:
-        title: "Beirat"
-        text: "Drei unabhängige Mitglieder beraten die Geschäftsführung viermal im Jahr. Sie bringen den Blick von außen mit und stellen auch unbequeme Fragen."
-      body-security:
-        title: "Sicherheitsausschuss"
-        text: "Der Ausschuss tagt jeden Monat. Er bewertet Risiken, solange sie noch klein sind, und Sicherheitsvorfälle, sobald sie auftreten."
-      body-ethics:
-        title: "Compliance"
-        text: "Eine Compliance-Beauftragte achtet darauf, dass wir Gesetze und interne Regeln einhalten, im Großen wie im Kleinen."
+        title: "Rollen und Entscheidungsrechte"
+        text: "Die Projektdokumente nennen Rollen, keine Personen. So verteilen sich die Entscheidungen."
+      body-owner:
+        title: "Produktverantwortlicher"
+        text: "Entscheidet über Ziele und Plan. Gibt jede Veröffentlichung schriftlich frei. Muss zustimmen, bevor eine Wiederherstellung Daten kosten würde."
+      body-devops:
+        title: "DevOps-Verantwortlicher"
+        text: "Installiert die Umgebungen und spielt Versionen ein. Verwaltet Geheimnisse, Sicherungen und DNS-Prüfungen. Dokumentiert jede Entscheidung zu einer Sicherheitslücke."
+      body-platform:
+        title: "Entwicklungsteam"
+        text: "Schreibt den Code mit Tests. Bewertet, ob eine gemeldete Lücke das Produkt betrifft, und belegt diese Bewertung."
+      body-legal:
+        title: "Rechtsverantwortliche Person"
+        text: "Muss zustimmen, bevor echte personenbezogene Daten verarbeitet werden."
+      body-release:
+        title: "Freigabegruppe"
+        text: "Ein Mitglied dieser Gruppe bestätigt den Auftrag, der eine Version in die Produktionsumgebung bringt."
       policies:
-        title: "Unsere Richtlinien"
+        title: "Unsere Regeln"
         md: |
-          Vier Dokumente bilden den Rahmen, an dem wir uns messen lassen:
+          Diese Dokumente bilden den Rahmen des Projekts. Sie liegen im Produkt-Repository.
 
-          - Verhaltenskodex für Beschäftigte und Lieferanten
-          - Richtlinie zur Informationssicherheit
-          - Richtlinie zum Umgang mit Interessenkonflikten
-          - Richtlinie zum Hinweisgebersystem
+          - **Architektur-Entscheidungsnotizen.** Jede Architekturentscheidung hat eine nummerierte Notiz mit Begründung. Am 25. Dezember 2026 waren es 31.
+          - **Projektprotokoll.** Es enthält die Entscheidungen des Produktverantwortlichen und die eingesetzten Versionen. Offene Fragen hat der Produktverantwortliche dem Entwicklungsteam überlassen. Jede solche Entscheidung wird festgehalten, und der Produktverantwortliche kann sie ändern.
+          - **Sicherheitsanforderungen.** Eine Liste mit der Aufgabe, die jede Anforderung erfüllt.
+          - **Stabilitätsregel für die API.** Eine inkompatible Änderung braucht eine neue Hauptversion. Vor dem Entfernen steht ein Hinweis auf die Abkündigung. Heute ist jeder Endpunkt experimentell.
+          - **Umgang mit Sicherheitslücken.** Jede hohe oder kritische Lücke braucht eine dokumentierte Entscheidung: sofort umsetzen, einplanen oder nicht anwendbar. Die Fristen für Korrekturen hat der Produktverantwortliche noch nicht freigegeben. Deshalb versprechen wir keine Frist.
+          - **Markenunabhängigkeit.** Der Produktcode enthält keine Markennamen (Entscheidungsnotiz 0024).
       shareholders:
-        title: "Gesellschafterin und Investorin"
+        title: "Gesellschafterin und Projektträger"
         md: |
-          Gesellschafterin ist die Holding [AtonotA](https://atonota.com), die auch hinter {{idp}} steht. AtonotA hält einen Sitz im Gesellschafterausschuss, erhält jeden Monat die wichtigsten Kennzahlen und jedes Quartal einen ausführlichen Bericht. Über Fahrplan, Architektur und Neueinstellungen entscheidet die Geschäftsführung selbst. Der Beirat bleibt unabhängig, und die MIT-Lizenz des eigenen Codes ist im Gesellschaftsvertrag festgeschrieben.
+          Hinter {{product}} und {{idp}} steht die Holding [AtonotA](https://atonota.com). Beteiligungen, Gremiensitze oder Berichtspflichten nennen wir hier nicht, weil wir sie auf dieser Website nicht belegen können.
 
           [Mehr auf der Seite für Investor Relations](/~page/investors)
   en-GB:
     status: published
     title: "Governance with clear roles"
-    summary: "Trust grows when power is shared and every decision meets a second voice. Here you can see who decides, who oversees and by which rules."
+    summary: "Who decides what in the {{product}} project: roles, written decisions and the rules for releases, taken from the project documents."
     texts:
       bodies:
-        title: "Bodies and their duties"
-      body-management:
-        title: "Management board"
-        text: "Two people lead the company together and represent it externally. Important decisions rest on both their shoulders."
-      body-advisory:
-        title: "Advisory board"
-        text: "Three independent members advise the management four times a year. They bring an outside view and ask the uncomfortable questions too."
-      body-security:
-        title: "Security committee"
-        text: "The committee meets every month. It assesses risks while they are still small, and security incidents as soon as they occur."
-      body-ethics:
-        title: "Compliance"
-        text: "A compliance officer makes sure that we keep to the law and to our internal rules, in large matters and small."
+        title: "Roles and decision rights"
+        text: "The project documents name roles, not people. This is how the decisions are shared."
+      body-owner:
+        title: "Product owner"
+        text: "Decides on goals and the plan. Approves every release in writing. Must agree before a restore that would lose data."
+      body-devops:
+        title: "DevOps lead"
+        text: "Installs the environments and deploys versions. Looks after secrets, backups and DNS checks. Records every decision on a vulnerability."
+      body-platform:
+        title: "Development team"
+        text: "Writes the code with tests. Assesses whether a reported vulnerability affects the product and records the evidence."
+      body-legal:
+        title: "Legal officer"
+        text: "Must approve before real personal data is processed."
+      body-release:
+        title: "Release managers"
+        text: "A member of this group confirms the job that brings a version into the production environment."
       policies:
-        title: "Our policies"
+        title: "Our rules"
         md: |
-          Four documents form the framework against which we ask to be measured:
+          These documents form the framework of the project. They are in the product repository.
 
-          - Code of conduct for employees and suppliers
-          - Information security policy
-          - Conflict of interest policy
-          - Speak-up policy
+          - **Architecture decision records.** Every architecture decision has a numbered record with its reasons. On 25 December 2026 there were 31.
+          - **Project record.** It holds the product owner's decisions and the versions in use. The product owner has left open questions to the development team. Each such decision is written down, and the product owner can change it.
+          - **Security requirements.** A list that names the task meeting each requirement.
+          - **API stability rule.** A breaking change needs a new major version. Removal needs a deprecation notice first. Today every endpoint is experimental.
+          - **Handling vulnerabilities.** Every high or critical vulnerability needs a recorded decision: apply now, plan it or not applicable. The product owner has not yet approved the patch deadlines. So we promise no deadline.
+          - **Brand independence.** The product code contains no brand names (decision record 0024).
       shareholders:
-        title: "Shareholder and investor"
+        title: "Shareholder and project owner"
         md: |
-          The shareholder is the holding company [AtonotA](https://atonota.com), which also stands behind {{idp}}. AtonotA holds one seat on the shareholders' committee, receives the key figures every month and a full report every quarter. Roadmap, architecture and hiring remain decisions for the management board. The advisory board stays independent, and the MIT licence of our own code is written into the shareholders' agreement.
+          The holding company [AtonotA](https://atonota.com) stands behind {{product}} and {{idp}}. We name no shareholdings, board seats or reporting duties here, because we cannot prove them on this website.
 
           [More on the investor relations page](/~page/investors)
   tr-TR:
     status: published
-    title: "Rolleri açık, kuralları yazılı kurumsal yönetim"
-    summary: "Güç paylaşıldığında ve her karar ikinci bir sesle buluştuğunda güven kendiliğinden filizlenir. Bu sayfada kimin karar verdiğini, kimin denetlediğini ve hangi kurallara bağlı kaldığımızı görebilirsiniz."
+    title: "Açık rollerle kurumsal yönetim"
+    summary: "{{product}} projesinde kim neye karar verir? Rolleri, yazılı kararları ve yayın kurallarını proje belgelerine dayanarak anlatıyoruz."
     texts:
       bodies:
-        title: "Kurullar ve görevleri"
-      body-management:
-        title: "Yönetim"
-        text: "Şirketi iki kişi birlikte yönetir ve dışarıda temsil eder. Önemli kararların yükünü ikisi omuz omuza taşır."
-      body-advisory:
-        title: "Danışma kurulu"
-        text: "Üç bağımsız üye yılda dört kez yönetime danışmanlık yapar. Masaya dışarıdan bir bakış getirirler, rahatsız edici soruları sormaktan da çekinmezler."
-      body-security:
-        title: "Güvenlik kurulu"
-        text: "Kurul her ay toplanır. Riskleri henüz küçükken, güvenlik olaylarını ise ortaya çıktıkları anda değerlendirir."
-      body-ethics:
-        title: "Uyum"
-        text: "Bir uyum sorumlusu, büyük işlerde de küçük ayrıntılarda da yasalara ve iç kurallarımıza uyduğumuzdan emin olur."
+        title: "Roller ve karar yetkileri"
+        text: "Proje belgeleri kişi adı değil, rol adı verir. Kararlar bu rollere şöyle dağılır."
+      body-owner:
+        title: "Ürün sahibi"
+        text: "Ürün sahibi hedeflere ve plana karar verir. Her yayına yazılı onay verir. Yedekten dönüş veri kaybettirecekse ürün sahibi önce onay verir."
+      body-devops:
+        title: "DevOps sorumlusu"
+        text: "DevOps sorumlusu ortamları kurar ve sürümleri yayına alır. Gizli anahtarları, yedekleri ve DNS denetimlerini yönetir. Her güvenlik açığı kararını kayda geçirir."
+      body-platform:
+        title: "Geliştirme ekibi"
+        text: "Geliştirme ekibi kodu testlerle yazar. Bildirilen bir açığın ürünü etkileyip etkilemediğini inceler. Ekip bu incelemenin kanıtını da yazar."
+      body-legal:
+        title: "Hukuk sorumlusu"
+        text: "Hukuk sorumlusu, gerçek kişi verisinin kullanımına önce onay verir."
+      body-release:
+        title: "Yayın yöneticileri"
+        text: "Bu gruptan bir kişi, sürümü canlı ortama taşıyan işi onaylar."
       policies:
-        title: "Politikalarımız"
+        title: "Kurallarımız"
         md: |
-          Bizi ölçebileceğiniz çerçeveyi dört belge çizer:
+          Aşağıdaki belgeler projenin çerçevesini çizer. Belgeler ürünün kod deposundadır.
 
-          - Çalışanlar ve tedarikçiler için davranış kuralları
-          - Bilgi güvenliği politikası
-          - Çıkar çatışması politikası
-          - Etik bildirim politikası
+          - **Mimari karar kayıtları.** Mimari, yazılımın parçalarının nasıl kurulduğudur. Her mimari karar numaralı bir kayda yazılır. Kayıt kararın nedenini de anlatır. 25 Aralık 2026 Cuma günü 31 kayıt vardı.
+          - **Proje kaydı.** Bu kayıt ürün sahibinin kararlarını ve kullanılan sürümleri tutar. Ürün sahibi açık soruları geliştirme ekibine bıraktı. Ekip bu kararların her birini yazar. Ürün sahibi bu kararları değiştirebilir.
+          - **Güvenlik gereksinimleri.** Bu liste her gereksinimi karşılayan işi de gösterir.
+          - **API kararlılık kuralı.** API, programların birbiriyle konuştuğu kapıdır. Uç, API'nin tek bir adresidir. Uyumu bozan değişiklik yeni bir ana sürüm ister. Bir uç kaldırılmadan önce bir uyarı yayımlanır. Bugün bütün uçlar deneme aşamasındadır.
+          - **Güvenlik açıkları.** Her yüksek ya da kritik açık için bir karar yazılır. Karar üç seçenekten biridir: hemen uygula, planla ya da uygulanamaz. Ürün sahibi düzeltme sürelerini henüz onaylamadı. Bu yüzden bir süre sözü vermiyoruz.
+          - **Markadan bağımsızlık.** 0024 numaralı karara göre ürün kodu marka adı taşımaz.
       shareholders:
-        title: "Ortak ve yatırımcı"
+        title: "Ortak ve proje sahibi"
         md: |
-          Ortağımız, {{idp}} ürününün de arkasında duran holding [AtonotA](https://atonota.com). AtonotA'nın ortaklar komitesinde bir koltuğu var. Holding temel rakamları her ay, ayrıntılı raporu her çeyrekte alıyor. Yol haritasına, mimariye ve işe alımlara yönetim kendisi karar veriyor. Danışma kurulu bağımsız kalıyor. Kendi kodumuzun MIT lisansı da ortaklık sözleşmesine yazılmış durumda.
+          Holding, başka şirketlerin sahibi olan şirkettir. {{product}} ve {{idp}} ürünlerinin arkasında [AtonotA](https://atonota.com) holdingi vardır. Burada ortaklık payı, yönetim kurulu yeri ya da raporlama görevi yazmıyoruz. Bu bilgileri bu sitede kanıtlayamayız.
 
-          [Yatırımcı ilişkileri sayfasında daha fazlası](/~page/investors)
+          [Yatırımcı ilişkileri sayfasını açın](/~page/investors)

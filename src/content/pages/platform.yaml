@@ -1,0 +1,219 @@
+id: platform
+type: page
+owner: site-team
+image: guide-architecture-layers
+sections:
+  - { id: intro, type: prose }
+  - { id: list, type: collection, source: features, count: true }
+  - id: figures
+    type: stats
+    band: true
+    items:
+      - { id: fig-contracts, value: 27 }
+      - { id: fig-operations, value: 241 }
+      - { id: fig-decisions, value: 31 }
+      - { id: fig-tests, value: 831 }
+  - id: stages
+    type: steps
+    items:
+      - { id: stage-poc }
+      - { id: stage-mvp }
+      - { id: stage-post-mvp }
+      - { id: stage-scale }
+      - { id: stage-enterprise }
+  - { id: legend, type: legend, band: true }
+  - id: faq
+    type: faq
+    items:
+      - { id: faq-live }
+      - { id: faq-languages }
+      - { id: faq-licence }
+      - { id: faq-check }
+  - { id: cta, type: cta, target: contact, intent: demo, band: true }
+translations:
+  de-DE:
+    status: published
+    title: Plattform
+    summary: "Was {{product}} heute im Code mitbringt: Mandanten, Anmeldung, Abrechnung, KI mit Freigabe, API-Verträge, Sicherheit und Unternehmensfunktionen."
+    texts:
+      intro:
+        title: Die Plattform im Überblick
+        md: |
+          {{product}} ist die gemeinsame Grundlage für SaaS-Anwendungen mit vielen Mandanten. Jede Seite in diesem Bereich beschreibt eine Fähigkeit der Plattform. Jede Aussage haben wir am Hauptzweig des Produkt-Repositorys geprüft.
+
+          Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Den Weg in den Betrieb verantwortet unsere DevOps-Leitung.
+      list:
+        title: Bereiche der Plattform
+      figures:
+        title: Die Plattform in Zahlen
+        text: Gezählt am 25. Dezember 2026 im Hauptzweig des Produkt-Repositorys.
+      fig-contracts:
+        title: OpenAPI-Verträge
+      fig-operations:
+        title: API-Operationen in diesen Verträgen
+      fig-decisions:
+        title: festgehaltene Architekturentscheidungen
+      fig-tests:
+        title: Python-Testdateien
+      stages:
+        title: Fünf Ausbaustufen
+        text: Der Produktplan ordnet jede Aufgabe einer von fünf Stufen zu. Für jede Stufe gibt es zusammengeführten Code.
+      stage-poc:
+        title: Machbarkeitsnachweis (PoC)
+        text: Die Daten zweier Firmen bleiben getrennt. Die Anmeldung läuft über den Identitätsdienst.
+      stage-mvp:
+        title: Erste nutzbare Version (MVP)
+        text: Die erste Firma kann starten. Module, erlaubte Felder und KI-Vorschläge mit Freigabe sind dabei.
+      stage-post-mvp:
+        title: Nach dem MVP
+        text: Abonnement und Bezahlung kommen hinzu. Pakete, Links und die generative Oberfläche werden erweitert.
+      stage-scale:
+        title: Skalierung
+        text: Starke Nutzung durch eine Firma bremst die anderen Firmen nicht.
+      stage-enterprise:
+        title: Unternehmenseinsatz
+        text: Die Organisation steuert den Support-Zugang. Sie kann ihre Daten exportieren und den Dienst verlassen.
+      legend:
+        title: Was die Statusangaben bedeuten
+      faq:
+        title: Häufige Fragen zur Plattform
+      faq-live:
+        title: Ist die Plattform schon in Betrieb?
+        text: Noch nicht. Der Code ist im Hauptzweig zusammengeführt und getestet. Die Installation der Umgebungen übernimmt unsere DevOps-Leitung.
+      faq-languages:
+        title: In welchen Sprachen arbeitet die Oberfläche?
+        text: Die Produktoberfläche ist auf Englisch und Türkisch verfügbar. Diese Website gibt es zusätzlich auf Deutsch.
+      faq-licence:
+        title: Unter welcher Lizenz steht der Code?
+        text: Der Kern steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Panel steht unter der AGPL-3.0, weil das erweiterte Panel selbst unter dieser Lizenz steht.
+      faq-check:
+        title: Wie kann ich die Angaben prüfen?
+        text: Der Quellcode liegt offen in unserer GitHub-Organisation. Dort finden Sie auch die API-Verträge und die Architekturentscheidungen.
+      cta:
+        title: Die Plattform gemeinsam ansehen
+        md: Sie möchten einen Bereich genauer verstehen? Wir zeigen Ihnen Code, Verträge und Tests.
+        button: Gespräch vereinbaren
+  en-GB:
+    status: published
+    title: Platform
+    summary: "What {{product}} brings in code today: tenants, sign-in, billing, AI with approval, API contracts, security and enterprise features."
+    texts:
+      intro:
+        title: The platform at a glance
+        md: |
+          {{product}} is the shared groundwork for SaaS applications with many tenants. Each page in this section describes one capability of the platform. We checked every statement against the main branch of the product repository.
+
+          The code is merged and tested. The environments are not installed yet. Our DevOps lead is responsible for taking it into operation.
+      list:
+        title: Areas of the platform
+      figures:
+        title: The platform in numbers
+        text: Counted on 25 December 2026 in the main branch of the product repository.
+      fig-contracts:
+        title: OpenAPI contracts
+      fig-operations:
+        title: API operations in these contracts
+      fig-decisions:
+        title: recorded architecture decisions
+      fig-tests:
+        title: Python test files
+      stages:
+        title: Five delivery stages
+        text: The product plan places every task in one of five stages. Each stage has merged code.
+      stage-poc:
+        title: Proof of concept (PoC)
+        text: The data of two companies stays separate. Sign-in runs through the identity service.
+      stage-mvp:
+        title: First usable version (MVP)
+        text: The first company can start. Modules, permitted fields and AI suggestions with approval are included.
+      stage-post-mvp:
+        title: After the MVP
+        text: Subscriptions and payments are added. Packages, links and the generative interface are extended.
+      stage-scale:
+        title: Scale
+        text: Heavy use by one company does not slow down the others.
+      stage-enterprise:
+        title: Enterprise use
+        text: The organisation controls support access. It can export its data and leave the service.
+      legend:
+        title: What the statuses mean
+      faq:
+        title: Common questions about the platform
+      faq-live:
+        title: Is the platform in operation yet?
+        text: Not yet. The code is merged into the main branch and tested. Our DevOps lead installs the environments.
+      faq-languages:
+        title: Which languages does the interface speak?
+        text: The product interface is available in English and Turkish. This website is also available in German.
+      faq-licence:
+        title: Which licence covers the code?
+        text: The core is under the MIT licence. One extension for the hosting panel is under AGPL-3.0, because the panel it extends uses that licence.
+      faq-check:
+        title: How can I check these statements?
+        text: The source code is public in our GitHub organisation. The API contracts and the architecture decisions are there too.
+      cta:
+        title: Explore the platform with us
+        md: Would you like to understand one area in more depth? We will walk you through the code, the contracts and the tests.
+        button: Book a conversation
+  tr-TR:
+    status: published
+    title: Platform
+    summary: "{{product}} bugün kodda neler sunar? Kiracılar, oturum açma, ödeme, onaylı yapay zekâ, API sözleşmeleri, güvenlik ve kurumsal özellikler."
+    texts:
+      intro:
+        title: Platforma kısa bakış
+        md: |
+          {{product}}, çok kiracılı SaaS uygulamaları için ortak bir temeldir. Kiracı, platformu kullanan bir şirkettir. Bu bölümdeki her sayfa platformun bir yeteneğini anlatır. Her bilgiyi ürün deposunun ana dalında denetledik.
+
+          Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Canlıya geçişi DevOps sorumlumuz yürütecek.
+      list:
+        title: Platformun alanları
+      figures:
+        title: Rakamlarla platform
+        text: Rakamları 25 Aralık 2026 Cuma günü ürün deposunun ana dalında saydık.
+      fig-contracts:
+        title: OpenAPI sözleşmesi
+      fig-operations:
+        title: Bu sözleşmelerdeki API işlemi
+      fig-decisions:
+        title: Yazılı mimari karar
+      fig-tests:
+        title: Python test dosyası
+      stages:
+        title: Beş geliştirme aşaması
+        text: Ürün planı her görevi beş aşamadan birine bağlar. Her aşamanın birleşmiş kodu var.
+      stage-poc:
+        title: İlk deneme (PoC)
+        text: İki şirketin verisi ayrı kalır. Oturum açma kimlik hizmeti üzerinden çalışır.
+      stage-mvp:
+        title: İlk kullanılabilir sürüm (MVP)
+        text: İlk şirket çalışmaya başlayabilir. Modüller, izinli alanlar ve onaylı yapay zekâ önerileri bu sürümdedir.
+      stage-post-mvp:
+        title: İlk sürümden sonra
+        text: Abonelik ve ödeme eklenir. Paketler, bağlantılar ve üretken arayüz genişler.
+      stage-scale:
+        title: Artan kullanım
+        text: Bir şirket sistemi yoğun kullansa da diğer şirketler yavaşlamaz.
+      stage-enterprise:
+        title: Kurumsal kullanım
+        text: Kurum destek erişimini kendisi yönetir. Kurum verisini dışa aktarabilir ve hizmetten ayrılabilir.
+      legend:
+        title: Durum etiketleri ne anlama gelir?
+      faq:
+        title: Platform hakkında sık sorulan sorular
+      faq-live:
+        title: Platform canlıda çalışıyor mu?
+        text: Henüz çalışmıyor. Kod ana dalda birleşti ve testlerden geçti. Ortamları DevOps sorumlumuz kuracak.
+      faq-languages:
+        title: Arayüz hangi dilleri destekliyor?
+        text: Ürünün arayüzü İngilizce ve Türkçe çalışır. Bu internet sitesi ayrıca Almanca da yayımlanır.
+      faq-licence:
+        title: Kod hangi lisansla yayımlanır?
+        text: Çekirdek kod MIT lisanslıdır. Barındırma paneli için yazılan bir eklenti AGPL-3.0 lisanslıdır. Bunun nedeni panelin kendisinin de bu lisansı kullanmasıdır.
+      faq-check:
+        title: Bu bilgileri nasıl denetlerim?
+        text: Kaynak kod GitHub kuruluşumuzda herkese açıktır. API sözleşmeleri ve mimari kararlar da oradadır.
+      cta:
+        title: Platformu birlikte inceleyelim
+        md: Bir alanı daha yakından anlamak mı istiyorsunuz? Size kodu, sözleşmeleri ve testleri gösterelim.
+        button: Görüşme ayarlayın

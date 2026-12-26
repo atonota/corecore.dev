@@ -6,127 +6,322 @@ order: 3
 readiness: progress
 capabilities:
   - id: approval
-    readiness: progress
+    readiness: ready
     items:
       - { id: preview-approve, readiness: ready }
+      - { id: risk-levels, readiness: ready }
+      - { id: revert, readiness: ready }
+      - { id: ai-log, readiness: ready }
+  - id: models
+    readiness: ready
+    items:
       - { id: ai-provider, readiness: ready }
-      - { id: ai-log, readiness: progress }
+      - { id: routing-fallback, readiness: ready }
+      - { id: spend-limit, readiness: ready }
+  - id: safety
+    readiness: ready
+    items:
+      - { id: field-policy, readiness: ready }
+      - { id: injection-guard, readiness: ready }
+      - { id: kill-switch, readiness: ready }
+  - id: agents
+    readiness: ready
+    items:
+      - { id: mcp-endpoint, readiness: ready }
+      - { id: agent-token, readiness: ready }
+      - { id: external-agents, readiness: ready }
+  - id: assist
+    readiness: progress
+    items:
+      - { id: field-suggestions, readiness: ready }
       - { id: ai-area, readiness: progress }
+      - { id: one-click-flows, readiness: planned }
 translations:
   de-DE:
     status: published
     slug: ki-assistent
     title: KI-Assistent mit Freigabe
-    summary: Ein Assistent, der Aktionen vorschlägt und sie erst nach Ihrer Freigabe ausführt. Er handelt mit den Rechten der Person und hinterlässt ein vollständiges Protokoll.
+    summary: "Ein KI-Assistent, der Änderungen nur vorschlägt. Eine Person gibt jede frei, und der Server prüft die Freigabe erneut, bevor etwas gespeichert wird."
     blocks:
       problem:
         md: |
-          KI kann viel Routinearbeit vom Schreibtisch räumen. Ohne Aufsicht aber ändert sie womöglich Daten, bevor ein Mensch hingesehen hat, und am Montagmorgen rätselt das Team, wer da was getan hat.
+          KI kann viel Routinearbeit abnehmen. Ohne Kontrolle ändert sie aber vielleicht Daten, bevor ein Mensch hingesehen hat. Danach weiß niemand, wer was geändert hat.
 
-          Deshalb folgt der Assistent von {{product}} festen Regeln. Er sieht nur, was die Person sehen darf. Jede schreibende Aktion zeigt er zuerst als Vorschau. Erst nach der Freigabe läuft sie, und der Server prüft diese Freigabe.
+          Deshalb folgt der Assistent von {{product}} festen Regeln. Er sieht nur, was die Person sehen darf. Jede schreibende Aktion beginnt als Vorschlag mit Vorschau. Eine Person gibt ihn frei, und der Server prüft alles noch einmal. Jeder Schritt landet im Protokoll.
+
+          Details stehen auf den Seiten [KI mit Freigabe](/~features/ai-approval) und [Modell-Gateway](/~features/model-gateway).
       integrations:
         md: |
-          - **Austauschbare KI-Anbieter.** Die Administration hinterlegt den Anbieter in einem Formular.
-          - **Dieselben Berechtigungen wie im Panel.** Die Entscheidung fällt auf dem Server.
-          - **Protokoll aller Aktionen.** Festgehalten wird, wer wann was getan hat.
+          - **Fünf Anbietertypen.** Das Gateway kennt drei große Modellanbieter, jeden kompatiblen Dienst und selbst betriebene Modelle.
+          - **Keine Bibliotheken der Anbieter.** Das Gateway spricht über einfaches HTTP mit den Anbietern.
+          - **MCP (Model Context Protocol)** für KI-Agenten. Externe Agenten melden sich mit OAuth 2.0 und PKCE an. Dieser Weg ist zu Beginn ausgeschaltet.
+          - **Datenregion.** Das Gateway nutzt keinen Endpunkt ohne angegebene Region.
       pricing:
-        md: Der Assistent ist Teil von {{product}} und steht unter der MIT-Lizenz. Für den Betrieb als Dienst gelten die vorläufigen Preise von {{product}} Cloud. Die endgültige Preisliste ist noch nicht veröffentlicht.
+        md: |
+          Der Assistent gehört zum Kern von {{product}} und steht unter der MIT-Lizenz.
+
+          Im verwalteten Dienst legt jeder Tarif ein monatliches KI-Kontingent aus Nachrichten und Tokens fest. Die Preise der Tarife stehen bei {{product}} Cloud. Mehr dazu steht bei [{{product}} Cloud](/~products/cloud).
     texts:
       approval:
         title: "Vorschlagen und freigeben"
-        text: "Der Assistent schlägt vor, ein Mensch entscheidet. An dieser Reihenfolge wird nicht gerüttelt."
+        text: "Der Assistent schlägt vor, ein Mensch entscheidet. Der Server hält diese Reihenfolge bei jeder schreibenden Aktion ein."
       preview-approve:
         title: "Vorschau und Freigabe"
-        text: "Die KI zeigt zuerst eine Vorschau der Änderung. Erst nach der Freigabe läuft die Aktion."
-      ai-provider:
-        title: "Anbindung des KI-Anbieters"
-        text: "Die Administration hinterlegt den KI-Anbieter in einem Formular. Den Zugangsschlüssel speichert das System verschlüsselt."
+        text: "Jede schreibende KI-Aktion ist ein Vorschlag mit Vorschau. Bei der Freigabe baut der Server die Vorschau neu auf. Hat sich etwas geändert, lehnt er ab."
+      risk-levels:
+        title: "Risikostufen"
+        text: "Der Server setzt für jedes Werkzeug eine Risikostufe von R0 bis R3. Das Modell kann sie nicht wählen. R3 braucht eine zweite Person."
+      revert:
+        title: "Rücknahme"
+        text: "Eine Rücknahme ist ein neuer Vorschlag, der die alten Werte zurückschreibt. Sie braucht dieselbe Freigabe."
       ai-log:
         title: "Protokoll der KI-Aktionen"
-        text: "Jede KI-Aktion wird protokolliert: wer sie ausgelöst hat, wann und mit welchem Inhalt."
+        text: "Das System protokolliert jeden Aufruf, jede Ablehnung, jede Freigabe und jede Rücknahme. Das Protokoll bleibt mindestens 365 Tage, Vorschläge bleiben 30 Tage."
+      models:
+        title: "Modelle und Kosten"
+        text: "Ein Modell-Gateway steht zwischen {{product}} und den Modellanbietern. Es verwaltet Schlüssel, Grenzen und Ausweichziele je Firma."
+      ai-provider:
+        title: "Eigene Modellverbindung"
+        text: "Eine Firma kann ihr eigenes Modell anbinden und die Verbindung testen. Den Schlüssel speichert das System verschlüsselt und getrennt je Firma."
+      routing-fallback:
+        title: "Routing und Ausweichziele"
+        text: "Jede Aufgabe geht an ein gewähltes Modell, mit geordneten Ausweichzielen. Nach 3 Fehlern pausiert das Gateway ein Modell für 60 Sekunden."
+      spend-limit:
+        title: "Ausgabengrenze und Kontingent"
+        text: "Jede Firma hat eine monatliche Ausgabengrenze. Das Gateway reserviert die Kosten vor dem Aufruf. Der Tarif legt zusätzlich ein monatliches KI-Kontingent fest."
+      safety:
+        title: "Schutz der Daten"
+        text: "Die KI sieht nur Felder, die die Person lesen darf. Regeln je Feld bestimmen, was das Modell erreichen darf."
+      field-policy:
+        title: "Regeln je Feld"
+        text: "Jedes Feld gehört zu einer von 11 Kategorien. Geheimnis- und Passwortfelder erreichen das Modell nie. Personenbezogene Daten maskiert der Server, bevor sie ihn verlassen."
+      injection-guard:
+        title: "Schutz vor versteckten Anweisungen"
+        text: "Manche Texte versuchen, dem Modell versteckte Befehle zu geben. Das System sucht solche Muster in Englisch und Türkisch."
+      kill-switch:
+        title: "Abschalten je Site"
+        text: "Jede Site kann die KI vollständig abschalten. Dann zeigt das System das normale Formular ohne KI."
+      agents:
+        title: "Agenten und MCP"
+        text: "KI-Agenten sprechen über MCP mit {{product}}. Es gibt 19 eingebaute Werkzeuge. Anwendungen können eigene hinzufügen."
+      mcp-endpoint:
+        title: "MCP-Endpunkt"
+        text: "Agenten rufen {{product}} über einen MCP-Endpunkt auf. Jeder Aufruf hat nur die Rechte der Person, aus deren Sitzung der Agent kommt."
+      agent-token:
+        title: "Kurzlebiges Agenten-Token"
+        text: "Ein Agent erhält ein Token aus der Sitzung einer Person. Es gilt 300 Sekunden und für 20 Aufrufe. Gespeichert wird nur ein Hashwert."
+      external-agents:
+        title: "Externe Agenten"
+        text: "Externe Agenten melden sich mit OAuth 2.0 und PKCE an. Dieser Weg ist zu Beginn ausgeschaltet."
+      assist:
+        title: "Hilfe im Formular"
+        text: "Der Assistent schlägt Werte für Felder vor. Eine Person wählt, welche Werte sie übernimmt."
+      field-suggestions:
+        title: "Feldvorschläge"
+        text: "Die KI schlägt Text, Zahlen, Daten, Auswahlwerte und Verknüpfungen vor. Sie fasst zusammen, übersetzt und liest Daten aus Dateien. Zitierte Quellen müssen für die Person lesbar sein."
       ai-area:
         title: "KI-Bereich im Panel"
-        text: "Neben dem Panel öffnet sich ein Bereich für Fragen und Vorschläge."
+        text: "Das Panel soll Vorschläge neben dem Formular zeigen. Dieser Teil des Panels ist noch in Entwicklung."
+      one-click-flows:
+        title: "Abläufe mit einem Klick"
+        text: "Fünf fertige Abläufe für den Assistenten sind beschrieben. Einige der nötigen Werkzeuge gibt es noch nicht."
     faq:
       - q: Kann die KI ohne mich Daten ändern?
-        a: Nein. Jede schreibende Aktion braucht Ihre Freigabe, und der Server prüft sie.
+        a: Nein. Jede schreibende Aktion ist ein Vorschlag. Eine Person gibt ihn frei. Der Server baut die Vorschau bei der Freigabe neu auf und lehnt ab, wenn sich etwas geändert hat.
       - q: Welche KI-Anbieter werden unterstützt?
-        a: Der Anbieter ist austauschbar. Die Administration trägt ihn über ein Formular ein, den Schlüssel speichert das System verschlüsselt.
+        a: Das Gateway kennt fünf Anbietertypen. Dazu gehören drei große Modellanbieter, jeder kompatible Dienst und selbst betriebene Modelle. Eine Firma kann auch ihr eigenes Modell anbinden.
+      - q: Läuft der Assistent schon?
+        a: Nein. Der Code ist im Hauptzweig zusammengeführt und getestet. Noch läuft kein KI-Dienst. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
     status: published
     slug: ai-assistant
     title: AI assistant with approval
-    summary: An assistant that proposes actions and carries them out only after your approval. It acts with your own permissions and leaves a complete log.
+    summary: "An AI assistant that only proposes changes. A person approves each one, and the server checks the approval again before anything is saved."
     blocks:
       problem:
         md: |
-          AI can lift a good deal of routine work off your desk. Left unsupervised, though, it may change data before a human has looked, and on Monday morning the team is left wondering who did what.
+          AI can take a lot of routine work off your desk. Without control, though, it may change data before a person has looked. Afterwards, nobody knows who changed what.
 
-          That is why the {{product}} assistant follows fixed rules. It sees only what the person may see. Every write action appears first as a preview. It runs only after approval, and the server checks that approval.
+          That is why the {{product}} assistant follows fixed rules. It sees only what the person may see. Every write action starts as a proposal with a preview. A person approves it, and the server checks everything again. Every step goes into a log.
+
+          The details are on the pages [AI with approval](/~features/ai-approval) and [model gateway](/~features/model-gateway).
       integrations:
         md: |
-          - **Interchangeable AI providers.** An administrator registers the provider through a form.
-          - **The same permissions as in the panel.** The server decides what is allowed.
-          - **A log of every action.** Who did what, and when, is recorded.
+          - **Five provider types.** The gateway knows three major model vendors, any compatible service and self-hosted models.
+          - **No vendor libraries.** The gateway talks to providers over plain HTTP.
+          - **MCP (Model Context Protocol)** for AI agents. External agents sign in with OAuth 2.0 and PKCE. That route is off by default.
+          - **Data region.** The gateway never uses an endpoint without a stated region.
       pricing:
-        md: The assistant is part of {{product}} and is released under the MIT licence. If you run it as a service, the provisional prices of {{product}} Cloud apply. The final price list is not published yet.
+        md: |
+          The assistant is part of the {{product}} core and is under the MIT licence.
+
+          In the managed service, each plan sets a monthly AI quota of messages and tokens. The plan prices are on the {{product}} Cloud page. More is on the [{{product}} Cloud](/~products/cloud) page.
     texts:
       approval:
         title: "Propose and approve"
-        text: "The assistant proposes, a person decides. Nothing shakes that order."
+        text: "The assistant proposes, a person decides. The server keeps this order for every write action."
       preview-approve:
         title: "Preview and approve"
-        text: "The AI first shows a preview of the change. The action runs only after approval."
-      ai-provider:
-        title: "AI provider connection"
-        text: "An administrator registers the AI provider through a form. The access key is stored encrypted."
+        text: "Every AI write is a proposal with a preview. At approval, the server rebuilds the preview. If anything has changed, it refuses."
+      risk-levels:
+        title: "Risk levels"
+        text: "The server sets a risk level from R0 to R3 for every tool. The model cannot choose it. R3 needs a second person."
+      revert:
+        title: "Revert"
+        text: "A revert is a new proposal that writes the old values back. It needs the same approval."
       ai-log:
         title: "AI action log"
-        text: "Every AI action is logged: who triggered it, when, and what it did."
+        text: "The system logs every call, denial, approval and revert. The log is kept for at least 365 days, proposals for 30 days."
+      models:
+        title: "Models and costs"
+        text: "A model gateway sits between {{product}} and the model providers. It handles keys, limits and fallbacks for each company."
+      ai-provider:
+        title: "Own model connection"
+        text: "A company can connect its own model and test the connection. The system stores the key encrypted and separately for each company."
+      routing-fallback:
+        title: "Routing and fallback"
+        text: "Each task goes to a chosen model, with ordered fallbacks. After 3 failures, the gateway pauses a model for 60 seconds."
+      spend-limit:
+        title: "Spend limit and quota"
+        text: "Each company has a monthly spend limit. The gateway reserves the cost before the call. The plan also sets a monthly AI quota."
+      safety:
+        title: "Data protection"
+        text: "The AI sees only fields the person may read. Rules for each field decide what may reach the model."
+      field-policy:
+        title: "Rules per field"
+        text: "Every field belongs to one of 11 categories. Secret and password fields never reach the model. The server masks personal data before it leaves the server."
+      injection-guard:
+        title: "Guard against hidden instructions"
+        text: "Some texts try to give the model hidden orders. The system looks for such patterns in English and Turkish."
+      kill-switch:
+        title: "Switch off per site"
+        text: "Each site can switch the AI off completely. The system then shows the normal form without AI."
+      agents:
+        title: "Agents and MCP"
+        text: "AI agents talk to {{product}} over MCP. There are 19 built-in tools. Applications can add their own."
+      mcp-endpoint:
+        title: "MCP endpoint"
+        text: "Agents call {{product}} through one MCP endpoint. Each call has only the permissions of the person whose session the agent uses."
+      agent-token:
+        title: "Short-lived agent token"
+        text: "An agent gets a token from a person's session. It is valid for 300 seconds and 20 calls. Only a hash of it is stored."
+      external-agents:
+        title: "External agents"
+        text: "External agents sign in with OAuth 2.0 and PKCE. This route is off by default."
+      assist:
+        title: "Help in the form"
+        text: "The assistant suggests values for fields. A person picks which values to take."
+      field-suggestions:
+        title: "Field suggestions"
+        text: "The AI suggests text, numbers, dates, choices and links. It can summarise, translate and extract data from files. Cited sources must be records the person may read."
       ai-area:
         title: "AI area in the panel"
-        text: "An area for questions and suggestions opens beside the panel."
+        text: "The panel is to show suggestions beside the form. This part of the panel is still in development."
+      one-click-flows:
+        title: "One-click flows"
+        text: "Five ready-made assistant flows are described. Some of the tools they need do not exist yet."
     faq:
       - q: Can the AI change data without me?
-        a: No. Every write action needs your approval, and the server checks it.
+        a: No. Every write action is a proposal. A person approves it. At approval, the server rebuilds the preview and refuses if anything has changed.
       - q: Which AI providers are supported?
-        a: The provider is interchangeable. An administrator registers it through a form, and the key is stored encrypted.
+        a: The gateway knows five provider types. They are three major model vendors, any compatible service and self-hosted models. A company can also connect its own model.
+      - q: Is the assistant running already?
+        a: No. The code is merged into the main branch and tested. No AI service is running yet. The environments are not installed yet. Our DevOps lead does the installation.
   tr-TR:
     status: published
     slug: ai-asistani
-    title: Onaylı AI asistanı
-    summary: İşlemleri öneren, ama onları ancak sizin onayınızla yürüten bir asistan. Kişinin kendi yetkileriyle hareket eder ve ardında eksiksiz bir kayıt bırakır.
+    title: Onaylı yapay zekâ asistanı
+    summary: "Yapay zekâ asistanı değişiklikleri yalnız önerir. Bir kişi her öneriyi onaylar ve sunucu kayıttan önce onayı yeniden denetler."
     blocks:
       problem:
         md: |
-          AI, masanızdaki rutin işlerin hatırı sayılır bir kısmını üstlenebilir. Başıboş bırakıldığında ise bir insan bakmadan verileri değiştirebilir. Pazartesi sabahı da ekip, kimin neyi değiştirdiğini bulmaya çalışarak güne başlar.
+          Yapay zekâ rutin işlerin çoğunu üstlenebilir. Denetim olmazsa yapay zekâ veriyi bir kişi bakmadan değiştirebilir. Sonra kimse kimin neyi değiştirdiğini bilemez.
 
-          Bu yüzden {{product}} asistanı değişmez kurallara bağlıdır. Yalnızca kişinin görmeye yetkili olduğu verileri görür. Veri yazan her işlemi önce bir önizleme olarak gösterir. İşlem ancak onaydan sonra çalışır ve bu onayı sunucu denetler.
+          Bu yüzden {{product}} asistanı sabit kurallara uyar. Asistan yalnız kişinin görebildiği verileri görür. Veri yazan her işlem önce önizlemeli bir öneri olur. Önizleme, değişikliğin yapılmadan önce gösterilen hâlidir. Bir kişi öneriyi onaylar. Sunucu sonra her şeyi yeniden denetler. Sistem her adımı kayda yazar.
+
+          Ayrıntıları şu sayfalarda okuyabilirsiniz:
+
+          - [Onaylı yapay zekâ](/~features/ai-approval)
+          - [Model geçidi](/~features/model-gateway)
       integrations:
         md: |
-          - **Değiştirilebilir AI sağlayıcıları.** Yönetici sağlayıcıyı bir form üzerinden tanımlar.
-          - **Paneldekiyle aynı yetkiler.** Karar sunucuda verilir.
-          - **Her işlemin kaydı.** Kimin, ne zaman, ne yaptığı not edilir.
+          - **Beş sağlayıcı türü.** Model, metin üreten yapay zekâ programıdır. Geçit üç büyük model şirketini tanır. Geçit uyumlu her hizmeti ve şirketin kendi sunucusundaki modelleri de tanır.
+          - **Sağlayıcı kütüphanesi yok.** Geçit sağlayıcılarla düz HTTP üzerinden konuşur.
+          - **MCP (Model Context Protocol).** MCP, yapay zekâ ajanlarının araçlarla konuştuğu ortak bir dildir. Dış ajanlar OAuth 2.0 ve PKCE ile giriş yapar. Bu yol başta kapalıdır.
+          - **Veri bölgesi.** Geçit, bölgesi belirtilmemiş bir adresi hiç kullanmaz.
       pricing:
-        md: Asistan {{product}} ürününün bir parçasıdır ve MIT lisansı altında sunulur. Yönetilen hizmette {{product}} Cloud için geçici fiyatlar geçerlidir. Kesin fiyat listesi henüz yayımlanmadı.
+        md: |
+          Asistan {{product}} çekirdeğinin bir parçasıdır. Asistanın kodu MIT lisansıyla sunulur.
+
+          Yönetilen hizmette her plan aylık bir yapay zekâ kotası belirler. Kota, ileti ve token sayısıyla ölçülür. Token, modelin saydığı küçük metin parçasıdır. Planların fiyatlarını ve ayrıntılarını [{{product}} Cloud](/~products/cloud) sayfasında okuyabilirsiniz.
     texts:
       approval:
         title: "Öner ve onayla"
-        text: "Asistan önerir, kararı bir insan verir. Bu sırayı hiçbir şey bozamaz."
+        text: "Asistan önerir, kararı bir kişi verir. Sunucu veri yazan her işlemde bu sırayı korur."
       preview-approve:
         title: "Önizle ve onayla"
-        text: "AI önce değişikliğin bir önizlemesini gösterir. İşlem ancak onaydan sonra çalışır."
-      ai-provider:
-        title: "AI sağlayıcı bağlantısı"
-        text: "Yönetici AI sağlayıcısını bir form üzerinden tanımlar. Sistem erişim anahtarını şifreleyerek saklar."
+        text: "Yapay zekânın her yazma isteği önizlemeli bir öneridir. Sunucu onay anında önizlemeyi yeniden kurar. Bir şey değiştiyse sunucu öneriyi reddeder."
+      risk-levels:
+        title: "Risk düzeyleri"
+        text: "Sunucu her araç için R0 ile R3 arasında bir risk düzeyi belirler. Model bu düzeyi seçemez. R3 düzeyindeki öneriyi ikinci bir kişi de onaylar."
+      revert:
+        title: "Geri alma"
+        text: "Geri alma, eski değerleri geri yazan yeni bir öneridir. Bu öneri de aynı onaydan geçer."
       ai-log:
-        title: "AI işlem kaydı"
-        text: "Her AI işlemi kayda geçer. Kayıt, işlemi kimin başlattığını, ne zaman başlattığını ve içeriğini saklar."
+        title: "Yapay zekâ işlem kaydı"
+        text: "Sistem her çağrıyı, reddi, onayı ve geri almayı kayda yazar. Sistem bu kaydı en az 365 gün saklar. Sistem önerileri 30 gün saklar."
+      models:
+        title: "Modeller ve maliyet"
+        text: "Model geçidi, {{product}} ile model sağlayıcıları arasında durur. Geçit her şirket için anahtarları, sınırları ve yedek modelleri yönetir."
+      ai-provider:
+        title: "Şirketin kendi modeli"
+        text: "Şirket kendi modelini bağlayabilir ve bağlantıyı deneyebilir. Sistem anahtarı şifreli saklar. Her şirketin anahtarı ayrı durur."
+      routing-fallback:
+        title: "Yönlendirme ve yedek model"
+        text: "Geçit her işi seçilen modele gönderir. Model çalışmazsa geçit sıradaki yedek modeli dener. Bir model 3 kez hata verirse geçit o modeli 60 saniye durdurur."
+      spend-limit:
+        title: "Harcama sınırı ve kota"
+        text: "Her şirketin aylık bir harcama sınırı vardır. Geçit maliyeti çağrıdan önce ayırır. Plan ayrıca aylık bir yapay zekâ kotası belirler."
+      safety:
+        title: "Verinin korunması"
+        text: "Yapay zekâ yalnız kişinin okuyabildiği alanları görür. Her alanın kuralı, modele neyin gideceğini belirler."
+      field-policy:
+        title: "Her alan için kural"
+        text: "Her alan 11 türden birine girer. Parola ve gizli bilgi alanları modele hiç gitmez. Sunucu kişisel veriyi dışarı göndermeden önce gizler."
+      injection-guard:
+        title: "Gizli komutlara karşı koruma"
+        text: "Bazı metinler modele gizli komut vermeye çalışır. Sistem bu kalıpları İngilizce ve Türkçe metinlerde arar."
+      kill-switch:
+        title: "Site için kapatma"
+        text: "Her site yapay zekâyı tamamen kapatabilir. Sistem o zaman yapay zekâsız normal formu gösterir."
+      agents:
+        title: "Ajanlar ve MCP"
+        text: "Ajan, sizin adınıza iş yapan bir yapay zekâ programıdır. Ajanlar {{product}} ile MCP üzerinden konuşur. Sistemde 19 hazır araç vardır. Uygulamalar kendi araçlarını ekleyebilir."
+      mcp-endpoint:
+        title: "MCP adresi"
+        text: "Ajanlar {{product}} ürününe tek bir MCP adresinden ulaşır. Ajan yalnız oturumunu kullandığı kişinin yetkileriyle çalışır."
+      agent-token:
+        title: "Kısa ömürlü ajan jetonu"
+        text: "Jeton, kısa süre geçerli bir giriş anahtarıdır. Ajan jetonu bir kişinin oturumundan alır. Jeton 300 saniye ve 20 çağrı için geçerlidir. Sistem jetonun yalnız özetini saklar."
+      external-agents:
+        title: "Dış ajanlar"
+        text: "Dış ajanlar OAuth 2.0 ve PKCE ile giriş yapar. OAuth, bir programa sınırlı izin vermenin standart yoludur. Bu yol başta kapalıdır."
+      assist:
+        title: "Formda yardım"
+        text: "Asistan alanlar için değer önerir. Kişi hangi değerleri alacağını seçer."
+      field-suggestions:
+        title: "Alan önerileri"
+        text: "Yapay zekâ metin, sayı, tarih, seçim ve bağlantı değerleri önerir. Yapay zekâ metni özetler, çevirir ve dosyadan bilgi çıkarır. Gösterilen kaynakları kişi okuyabilmelidir."
       ai-area:
-        title: "Paneldeki AI alanı"
-        text: "Panelin yanında, sorularınıza ve önerilere ayrılmış bir alan açılır."
+        title: "Paneldeki yapay zekâ alanı"
+        text: "Panel önerileri formun yanında gösterecek. Panelin bu bölümü henüz geliştiriliyor."
+      one-click-flows:
+        title: "Tek tıkla akışlar"
+        text: "Asistan için beş hazır akış belgelerde tarif edildi. Bu akışların bazı araçları henüz yazılmadı."
     faq:
-      - q: AI benim onayım olmadan veri değiştirebilir mi?
-        a: Hayır. Veri yazan her işlem sizin onayınızı bekler ve sunucu bu onayı denetler.
-      - q: Hangi AI sağlayıcıları destekleniyor?
-        a: Sağlayıcı değiştirilebilir. Yönetici onu bir form üzerinden tanımlar, sistem de anahtarı şifreleyerek saklar.
+      - q: Yapay zekâ benim onayım olmadan veri değiştirebilir mi?
+        a: "Hayır. Veri yazan her işlem bir öneridir. Öneriyi bir kişi onaylar. Sunucu onay anında önizlemeyi yeniden kurar. Bir şey değiştiyse sunucu öneriyi reddeder."
+      - q: Hangi yapay zekâ sağlayıcıları destekleniyor?
+        a: "Geçit beş sağlayıcı türünü tanır. Bunlar üç büyük model şirketi, uyumlu her hizmet ve şirketin kendi sunucusundaki modellerdir. Şirket kendi modelini de bağlayabilir."
+      - q: Asistan şu anda çalışıyor mu?
+        a: "Hayır. Kod ana dalda. Kodu testler denetliyor. Henüz hiçbir yapay zekâ hizmeti çalışmıyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak."

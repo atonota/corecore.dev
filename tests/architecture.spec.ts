@@ -24,8 +24,9 @@ async function get(request: APIRequestContext, path: string) {
 }
 
 const attr = (tag: string, name: string) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? null;
+// Language versions only: the Atom feed link is also rel="alternate", but it has no hreflang.
 const alternates = (doc: string) =>
-  Array.from(doc.matchAll(/<link[^>]*rel="alternate"[^>]*>/g)).map((m) => ({ hreflang: attr(m[0], 'hreflang')!, href: attr(m[0], 'href')! }));
+  Array.from(doc.matchAll(/<link[^>]*rel="alternate"[^>]*>/g)).filter((m) => attr(m[0], 'hreflang')).map((m) => ({ hreflang: attr(m[0], 'hreflang')!, href: attr(m[0], 'href')! }));
 const hrefsIn = (doc: string, from: string, to: string) => {
   const start = doc.indexOf(from);
   const end = doc.indexOf(to, start);
@@ -170,7 +171,7 @@ test('an unpublished translation shows a disabled "not yet available" option', a
 test('every detail page links back to its listing page', async ({ request }) => {
   for (const r of ROUTES.filter((x) => x.kind === 'detail')) {
     const doc = await get(request, r.path);
-    const parent = { products: 'products', services: 'services', solutions: 'solutions', customer_stories: 'customers', resources: 'resources', news: 'news', jobs: 'careers' }[r.template as string]!;
+    const parent = { products: 'products', features: 'platform', services: 'services', solutions: 'solutions', customer_stories: 'customers', resources: 'resources', news: 'news', jobs: 'careers' }[r.template as string]!;
     const listing = localPath(r.locale, registryPath(parent, r.locale));
     const main = doc.slice(doc.indexOf('<main'), doc.indexOf('</main>'));
     expect(main.includes(`href="${listing}"`), `${r.path} links to ${listing}`).toBe(true);

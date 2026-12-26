@@ -12,104 +12,126 @@ translations:
     status: published
     slug: architektur-in-schichten
     title: "Die Architektur, Schicht für Schicht"
-    summary: "Von der Anmeldung bis zum Server: Jede Schicht von {{product}} hat genau eine Aufgabe. Ein Rundgang von der Haustür bis hinunter zum Fundament."
+    summary: "Von der Anmeldung bis zum Server: Dieser Leitfaden zeigt die Schichten von {{product}} und was jede Schicht im Code heute übernimmt."
     body: |
+      {{product}} besteht aus wenigen Schichten mit klaren Aufgaben. Das Backend ist in Python geschrieben. Es läuft auf einem Anwendungs-Framework mit einer ERP-App. Dieser Rundgang beginnt bei der Anmeldung und endet bei den Servern.
+
       ## Anmeldung mit {{idp}} und OIDC
 
-      Jeder Besuch beginnt an der Tür. {{product}} bezieht die Anmeldung standardmäßig von {{idp}}, dem Produkt des Projekts für Identitäts- und Zugriffsverwaltung. Beide verständigen sich über OIDC, den Standard, mit dem Anwendungen eine Anmeldung prüfen. Das Schloss ist genormt, deshalb bleibt der Anbieter austauschbar.
+      {{product}} bezieht die Anmeldung von {{idp}}, unserem Produkt für Identität und Zugriff. Dahinter steht ein eigenständiger Open-Source-Identitätsserver. Beide Seiten sprechen OIDC mit PKCE. Zweite Faktoren, Passkeys und Magic Links liegen bei {{idp}}. Ein Abgleichdienst überträgt signierte Identitätsereignisse auf die Sites. [Mehr zur Anmeldung](/~resources/oidc-guide)
 
-      ## Headless Panel
+      ## Panel
 
-      Hinter der Tür liegt das, was Menschen tatsächlich sehen: das Panel. Es ist eine eigene React-Anwendung, gebaut mit einem bewährten Designsystem, und es spricht mit dem Backend ausschließlich über die API. Einen Seiteneingang gibt es nicht. Listen und Formulare zeichnet das Panel nicht von Hand, es leitet sie aus den Datenmodell-Definitionen ab.
+      Das Panel ist die Oberfläche, die Menschen sehen. Es entsteht in einem eigenen Repository und spricht mit dem Backend nur über die API. Der Server liefert dafür den Start des Panels, das Schema der Datenmodelle, Formularprüfungen, Hilfetexte und gespeicherte Listen. Das Panel soll Listen und Formulare aus diesen Definitionen ableiten.
 
       ## KI-Schicht
 
-      Gleich neben dem Panel arbeitet der KI-Assistent. Er handelt mit den Rechten der Person, die ihn fragt, und schlägt Aktionen vor. Das letzte Wort hat er nicht: Ohne Freigabe durch einen Menschen läuft keine schreibende Aktion, und jede KI-Aktion hinterlässt einen Eintrag im Protokoll.
+      KI-Agenten sprechen mit {{product}} über MCP (Model Context Protocol). Es gibt 19 eingebaute Werkzeuge. Jede schreibende Aktion der KI ist ein Vorschlag mit Vorschau. Ein Mensch gibt ihn frei. Der Server setzt die Risikostufe von R0 bis R3. Für R3 braucht es eine zweite Person. Ein Modell-Gateway verbindet fünf Arten von Modellanbietern. [Mehr zur KI mit Freigabe](/~features/ai-approval)
 
       ## Plattform-Kern
 
-      Darunter verläuft das gemeinsame Rückgrat. Der Plattform-Kern ist eine App, die auf jeder Mandanten-Instanz installiert ist. Sie trägt Identität, Berechtigungen und Menüdaten auf jede Instanz, damit überall dieselben Regeln gelten.
+      Der Plattform-Kern ist eine App, die auf jeder Mandanten-Site läuft. Er prüft bei jeder Anfrage, zu welcher Site sie gehört. Er enthält die Zugriffsregeln in drei Ebenen: Rolle, Datensatz und Feld. Das serverseitige Python-SDK für eigene Module gehört ebenfalls dazu. [Mehr zu SDK und API](/~features/api-sdk)
 
       ## Mandanten-Sites
 
-      Ein Mandant ist eine Kundenorganisation, die das Produkt nutzt. Jeder Mandant wohnt für sich, in einer eigenen Instanz mit einer eigenen Datenbank. Auf den Instanzen laufen das Anwendungs-Framework und das ERP.
+      Ein Mandant ist eine Firma, die {{product}} nutzt. Jeder Mandant hat eine eigene Site mit eigener Datenbank. Auf jeder Site laufen das Anwendungs-Framework, die ERP-App und der Plattform-Kern. [Mehr zum Mandantenmodell](/~resources/tenant-model)
 
-      ## Mandanten- und Instanzverwaltung
+      ## Hosting-Panel
 
-      Die Mandanten- und Instanzverwaltung ist so etwas wie die Hausverwaltung. Sie legt die Mandanten-Instanzen an, verwaltet sie und kümmert sich auch um Tarife und Rechnungen.
+      Ein Hosting-Panel legt die Sites an und verwaltet sie. Unsere Erweiterung dafür bringt die Site-Einrichtung, die Testphase, die Tarife und die Bezahlung. Diese Erweiterung steht unter AGPL-3.0. [Mehr zu Abonnement und Abrechnung](/~features/billing)
 
       ## Server und Umgebungen
 
-      Ganz unten liegt das Fundament. Die Plattformdaten liegen in Rechenzentren in Deutschland (EU). Es gibt vier Umgebungen: alpha, beta, rc und production. rc steht für Release Candidate, production ist die Live-Umgebung für Kundinnen und Kunden.
+      - Geplant sind vier Umgebungen: alpha, beta, rc und prod. rc steht für Release Candidate.
+      - Jede Komponente hat ein eigenes Container-Image. Ein Edge-Proxy steht vor den Diensten.
+      - Gehostet wird bei einem europäischen Cloud-Anbieter.
+      - Die CI-Pipeline führt bei jedem Pull Request Tests und Prüfungen aus. Die Auslieferungsstrecke ist geschrieben, aber noch nicht mit Servern verbunden.
 
-      Damit schließt sich der Rundgang. Von der Tür bis zum Fundament erledigt jede Schicht genau eine Aufgabe, und keine pfuscht der anderen ins Handwerk.
+      ## Stand
+
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Keine der vier Umgebungen ist installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
     status: published
     slug: architecture-layers
     title: "The architecture, layer by layer"
-    summary: "From sign-in to the servers: each layer of {{product}} has exactly one job. A walk from the front door down to the foundations."
+    summary: "From sign-in to the servers: this guide shows the layers of {{product}} and what each layer already handles in the code today."
     body: |
+      {{product}} consists of a few layers with clear jobs. The back end is written in Python. It runs on an application framework with an ERP app. This walk starts at sign-in and ends at the servers.
+
       ## Sign-in with {{idp}} and OIDC
 
-      Every visit begins at the door. By default, {{product}} takes its sign-in from {{idp}}, the project's identity and access management product. The two speak OIDC, the standard that applications use to verify a sign-in. Because the lock follows a standard, the provider can be replaced.
+      {{product}} takes its sign-in from {{idp}}, our identity and access product. Behind it stands a separate open-source identity server. Both sides speak OIDC with PKCE. Second factors, passkeys and magic links are handled by {{idp}}. A sync service carries signed identity events to the sites. [More about sign-in](/~resources/oidc-guide)
 
-      ## Headless panel
+      ## Panel
 
-      Behind the door lies what people actually see: the panel. It is a separate React application built with a proven design system, and it talks to the back end only through the API. There is no side entrance. The panel does not draw lists and forms by hand. It derives them from the data model definitions.
+      The panel is the interface people see. It is built in its own repository and talks to the back end only through the API. For this, the server provides the panel start, the schema of the data models, form checks, help texts and saved lists. The panel is designed to derive lists and forms from these definitions.
 
       ## AI layer
 
-      The AI assistant works right beside the panel. It acts with the permissions of the person who asks it, and it proposes actions. It never has the last word: no write action runs without a person's approval, and every AI action leaves an entry in the log.
+      AI agents talk to {{product}} over MCP (Model Context Protocol). There are 19 built-in tools. Every write action by the AI is a proposal with a preview. A person approves it. The server sets the risk level from R0 to R3. R3 needs a second person. A model gateway connects five types of model provider. [More about AI with approval](/~features/ai-approval)
 
       ## Platform core
 
-      Beneath them runs the shared backbone. The platform core is an app installed on every tenant instance. It carries identity, permissions and menu data to every instance, so the same rules apply everywhere.
+      The platform core is an app that runs on every tenant site. It checks on every request which site the request belongs to. It holds the access rules in three layers: role, record and field. The server-side Python SDK for your own modules is part of it too. [More about SDK and API](/~features/api-sdk)
 
       ## Tenant sites
 
-      A tenant is a customer organisation that uses the product. Each tenant lives on its own, in an instance with its own database. The instances run the application framework and the ERP.
+      A tenant is a company that uses {{product}}. Each tenant has its own site with its own database. Every site runs the application framework, the ERP app and the platform core. [More about the tenant model](/~resources/tenant-model)
 
-      ## Tenant and site management
+      ## Hosting control panel
 
-      Tenant and site management is something like the building manager. It creates and manages the tenant instances, and it also looks after plans and invoices.
+      A hosting control panel creates and manages the sites. Our extension for it adds site set-up, trials, plans and payments. This extension is licensed under AGPL-3.0. [More about subscriptions and billing](/~features/billing)
 
       ## Servers and environments
 
-      At the very bottom lie the foundations. Platform data is hosted in data centres in Germany (EU). There are four environments: alpha, beta, rc and production. rc stands for release candidate, and production is the live environment for customers.
+      - Four environments are designed: alpha, beta, rc and prod. rc stands for release candidate.
+      - Every component has its own container image. An edge proxy stands in front of the services.
+      - Hosting is with a European cloud provider.
+      - The CI pipeline runs tests and checks on every pull request. The release pipeline is written but not yet connected to servers.
 
-      That completes the walk. From the door to the foundations, each layer does exactly one job, and none meddles in another's work.
+      ## Status
+
+      The code is merged into the main branch of the product repository and covered by tests. None of the four environments is installed. Our DevOps lead carries out the installation.
   tr-TR:
     status: published
     slug: katmanli-mimari
     title: "Katman katman mimari"
-    summary: "Girişten sunuculara kadar {{product}} içindeki her katmanın tek bir işi var. Sizi kapının eşiğinden temele kadar kısa bir gezintiye çıkarıyoruz."
+    summary: "Girişten sunuculara kadar {{product}} katmanlarını tanıyın. Bu rehber her katmanın bugün kodda hangi işi yaptığını anlatır."
     body: |
+      {{product}} birkaç katmandan oluşur. Her katmanın belli bir işi vardır. Arka uç Python diliyle yazıldı. Arka uç bir uygulama çatısı üzerinde çalışır. Çatı bir ERP uygulamasıyla gelir. ERP, şirketin işlerini tek yerde yöneten yazılımdır. Bu rehber girişten başlar ve sunucularda biter.
+
       ## {{idp}} ve OIDC ile giriş
 
-      Her ziyaret kapıda başlar. {{product}}, girişi varsayılan olarak projenin kimlik ve erişim yönetimi ürünü {{idp}} üzerinden alır. İkisi OIDC ile anlaşır. OIDC, uygulamaların bir girişi doğrularken başvurduğu ortak standarttır. Kilit standart ölçülerle yapıldığı için anahtarı veren sağlayıcı da değiştirilebilir.
+      {{product}} girişi {{idp}} ürününden alır. {{idp}}, kimlik ve erişim için geliştirdiğimiz üründür. Bu ürün açık kaynaklı ayrı bir kimlik sunucusu kullanır. İki taraf OIDC ile anlaşır. OIDC, kimin giriş yaptığını doğrulayan açık bir standarttır. İkinci doğrulama ve geçiş anahtarı işlerini {{idp}} yürütür. Bir eşitleme hizmeti imzalı kimlik olaylarını sitelere taşır. [Giriş rehberini okuyun](/~resources/oidc-guide)
 
-      ## Headless panel
+      ## Panel
 
-      Kapının ardında insanların gerçekten gördüğü yüz durur: panel. Panel, olgun bir tasarım sistemiyle yazılmış ayrı bir React uygulamasıdır ve arka uçla yalnızca API üzerinden konuşur. Yan kapı yoktur. Listeleri ve formları da elle çizmez, onları veri modeli tanımlarından türetir.
+      Panel, kullanıcıların gördüğü ekrandır. Panel ayrı bir depoda geliştiriliyor. Panel arka uçla yalnız API üzerinden konuşur. API, programların birbiriyle konuştuğu kapıdır. Sunucu panele gereken bilgileri verir. Örneğin veri yapısını, form denetimlerini ve yardım metinlerini verir. Panel listeleri ve formları bu bilgilerden kuracak.
 
-      ## AI katmanı
+      ## Yapay zekâ katmanı
 
-      Panelin hemen yanında AI asistanı çalışır. Asistan, kendisine soru soran kişinin yetkileriyle hareket eder ve işlem önerir. Ama son söz onun değildir: bir kişi onaylamadan hiçbir yazma işlemi çalışmaz ve her AI işlemi kayıtta iz bırakır.
+      Yapay zekâ ajanları {{product}} ile MCP (Model Context Protocol) üzerinden konuşur. MCP, yapay zekâ ajanlarının araçlara bağlandığı ortak kuraldır. Sistemde 19 hazır araç var. Yapay zekâ veriye kendi başına yazmaz. Her değişiklik önizlemeli bir öneridir. Öneriyi bir kişi onaylar. Sunucu her öneriye R0 ile R3 arasında bir risk düzeyi verir. R3 düzeyindeki öneriyi ikinci bir kişi de onaylar. Bir model geçidi beş tür model sağlayıcısına bağlanır. [Onaylı yapay zekâ sayfasını okuyun](/~features/ai-approval)
 
       ## Platform çekirdeği
 
-      Bu katmanların altından ortak omurga geçer. Platform çekirdeği, her kiracı sitesine kurulan bir uygulamadır. Kimliği, yetkileri ve menü verisini her siteye taşır, böylece her yerde aynı kurallar geçerli olur.
+      Platform çekirdeği her kiracı sitesinde çalışan bir uygulamadır. Çekirdek her isteğin hangi siteye ait olduğunu denetler. Çekirdekte erişim kuralları üç düzeyde çalışır. Bu düzeyler rol, kayıt ve alan düzeyleridir. Sunucuda çalışan Python SDK da çekirdeğin parçasıdır. SDK, uygulama yazmayı kolaylaştıran araçlar takımıdır. [SDK ve API sayfasını okuyun](/~features/api-sdk)
 
       ## Kiracı siteleri
 
-      Kiracı, ürünü kullanan müşteri kuruluştur. Her kiracı kendi evinde oturur: kendi sitesinde, kendi veri tabanıyla. Sitelerde uygulama çatısı ve ERP çalışır.
+      Kiracı, {{product}} kullanan bir şirkettir. Her kiracının kendi sitesi ve kendi veritabanı vardır. Her sitede uygulama çatısı, ERP uygulaması ve platform çekirdeği çalışır. [Kiracı modeli rehberini okuyun](/~resources/tenant-model)
 
-      ## Kiracı ve site yönetimi
+      ## Barındırma paneli
 
-      Kiracı ve site yönetimini bu binanın apartman yöneticisi gibi düşünebilirsiniz. Bu katman kiracı sitelerini açar ve yönetir, planların ve faturaların takibini de üstlenir.
+      Barındırma paneli siteleri açar ve yönetir. Biz bu panel için bir eklenti yazdık. Eklenti site kurulumunu, deneme süresini, planları ve ödemeyi getirir. Bu eklenti AGPL-3.0 lisanslıdır. [Abonelik ve ödeme sayfasını okuyun](/~features/billing)
 
       ## Sunucular ve ortamlar
 
-      En altta temel yatar. Platform verisi Almanya'daki veri merkezlerinde (AB) durur. Dört ortam vardır: alpha, beta, rc ve production. rc, sürüm adayı (release candidate) demektir. production ise müşterilerin kullanacağı canlı ortamdır.
+      - Dört ortam tasarlandı. Ortamların adı alpha, beta, rc ve prod olur. Adı rc olan ortam, yayına hazırlanan sürümü taşır.
+      - Her parçanın kendi kapsayıcı kalıbı vardır. Kapsayıcı, bir programı kendi kutusunda çalıştıran yapıdır.
+      - Hizmetlerin önünde bir giriş sunucusu durur.
+      - Sunucular Avrupalı bir bulut sağlayıcısında çalışacak.
+      - Otomatik denetim hattı her değişiklikte testleri çalıştırır. Yayın hattı yazıldı. Yayın hattı sunuculara henüz bağlanmadı.
 
-      Gezinti burada tamamlanıyor. Kapıdan temele kadar her katman tek bir işi üstlenir ve hiçbiri ötekinin işine burnunu sokmaz.
+      ## Bugünkü durum
+
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Dört ortamın hiçbiri henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

@@ -3,51 +3,68 @@ type: service
 owner: site-team
 image: service-training
 order: 3
-demo: true
 product_ids: [sdk, panel, ai-assistant]
 translations:
   de-DE:
     status: published
     slug: schulungen
     title: "Schulungen und Workshops"
-    summary: "Praxisnahe Schulungen für Entwicklung, Administration und Fachbereiche. Vor Ort oder online, mit Übungen am System statt Folienschlachten."
+    summary: "Schulungen für Entwicklung, Administration und Fachbereiche. Wir üben am System mit Testdaten und richten Inhalt und Dauer nach Ihrem Team aus."
     body: |
       ## Formate
 
-      - **Entwicklung:** zwei Tage rund um das Anwendungs-Framework, den Plattform-Kern und API-Verträge.
-      - **Administration:** ein Tag zu Mandanten, Rollen und Sicherungen.
-      - **Fachbereiche:** ein halber Tag für die tägliche Arbeit mit Panel und KI-Assistent.
+      - **Entwicklung.** Python-SDK, Module und Manifeste, API-Verträge im Format OpenAPI und testgetriebene Arbeit. Wir starten gemeinsam die lokale Testumgebung. [Einstieg für Entwickler](/~resources/getting-started)
+      - **Administration.** Mandanten, Einladungen, Rollen und Rechte auf drei Ebenen, Tarife und der Austritt einer Firma. [Mehr zum Mandantenmodell](/~resources/tenant-model)
+      - **Fachbereiche.** Die tägliche Arbeit mit dem Panel. Dazu gehört, wie man KI-Vorschläge prüft, freigibt oder ablehnt. [Mehr zur KI mit Freigabe](/~features/ai-approval)
 
-      ## Sprachen
+      ## Wie wir schulen
 
-      Alle Schulungen gibt es auf Deutsch, Englisch und Türkisch.
+      - Wir üben am System, nur mit Testdaten.
+      - Inhalt, Dauer und Ort legen wir gemeinsam fest.
+      - Die Sprache der Schulung legen wir mit Ihnen fest. Die Oberfläche des Produkts gibt es auf Englisch und Türkisch.
+
+      ## Stand
+
+      Der Code von {{product}} ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Bis dahin schulen wir auf lokalen Test-Sites.
   en-GB:
     status: published
     slug: training
     title: "Training and workshops"
-    summary: "Hands-on training for developers, administrators and business teams. On site or online, with exercises on the system rather than endless slides."
+    summary: "Training for developers, administrators and business teams. We practise on the system with test data and shape content and length to your team."
     body: |
       ## Formats
 
-      - **Developers:** two days on the application framework, the platform core and API contracts.
-      - **Administrators:** one day on tenants, roles and backups.
-      - **Business teams:** half a day on everyday work with the panel and the AI assistant.
+      - **Developers.** The Python SDK, modules and manifests, API contracts in OpenAPI format and test-first work. We start the local test environment together. [Getting started for developers](/~resources/getting-started)
+      - **Administrators.** Tenants, invitations, roles and rights on three layers, plans and how a company leaves. [More on the tenant model](/~resources/tenant-model)
+      - **Business teams.** Everyday work with the panel. This includes how to check, approve or reject AI proposals. [More on AI with approval](/~features/ai-approval)
 
-      ## Languages
+      ## How we train
 
-      Every course is available in German, English and Turkish.
+      - We practise on the system, with test data only.
+      - We agree content, length and place together.
+      - We agree the language of the training with you. The product interface is available in English and Turkish.
+
+      ## Status
+
+      The {{product}} code is merged and tested. The environments are not installed yet. Until then, we train on local test sites.
   tr-TR:
     status: published
     slug: egitimler
     title: "Eğitimler ve çalıştaylar"
-    summary: "Yazılımcılar, yöneticiler ve iş ekipleri için uygulamaya dayalı eğitimler. Yerinde ya da çevrim içi, slayt yığınları yerine sistemin başında yapılan alıştırmalarla."
+    summary: "Yazılımcılar, yöneticiler ve iş ekipleri için eğitim veririz. Sistem başında deneme verisiyle çalışırız. İçeriği ekibinize göre belirleriz."
     body: |
       ## Eğitim türleri
 
-      - **Yazılımcılar için** iki gün: uygulama çatısı, platform çekirdeği ve API sözleşmeleri.
-      - **Yöneticiler için** bir gün: kiracılar, roller ve yedekler.
-      - **İş ekipleri için** yarım gün: panel ve AI asistanıyla gündelik çalışma.
+      - **Yazılımcılar için.** Python SDK, modüller, API sözleşmeleri ve önce test yazarak çalışma. Yerel deneme ortamını birlikte açarız. [Geliştiriciler için ilk adımlar](/~resources/getting-started)
+      - **Yöneticiler için.** Kiracılar, davetler, roller ve üç düzeyli yetkiler. Planlar ve bir şirketin hizmetten ayrılması da bu eğitimdedir. [Kiracı modeli rehberini okuyun](/~resources/tenant-model)
+      - **İş ekipleri için.** Panelle günlük çalışma. Yapay zekâ önerisini incelemeyi, onaylamayı ve reddetmeyi de öğretiriz. [Onaylı yapay zekâ sayfasını okuyun](/~features/ai-approval)
 
-      ## Diller
+      ## Nasıl eğitim veririz?
 
-      Bütün eğitimleri Almanca, İngilizce ve Türkçe olarak veriyoruz.
+      - Sistem başında çalışırız. Yalnız deneme verisi kullanırız.
+      - İçeriği, süreyi ve yeri birlikte belirleriz.
+      - Eğitimin dilini sizinle birlikte seçeriz. Ürünün ekranları İngilizce ve Türkçe çalışır.
+
+      ## Bugünkü durum
+
+      {{product}} kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. O zamana kadar yerel deneme sitelerinde eğitim veririz.

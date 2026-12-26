@@ -3,54 +3,81 @@ type: service
 owner: site-team
 image: service-managed-operations
 order: 4
-demo: true
 product_ids: [cloud]
 translations:
   de-DE:
     status: published
     slug: betrieb-und-wartung
     title: "Betrieb und Wartung"
-    summary: "Wir betreiben Ihre Plattform, spielen Updates ein und reagieren auf Störungen. Mit Zusagen, die schwarz auf weiß stehen."
+    summary: "Wir bieten den Betrieb Ihrer {{product}}-Umgebungen an: Updates, Sicherungen und Überwachung. Die Umgebungen sind noch nicht installiert."
     body: |
-      ## Was wir übernehmen
+      ## Wichtig vorab
 
-      - Updates für Anwendungs-Framework, ERP und {{product}} nach festem Kalender.
-      - Überwachung, Sicherungen und Wiederherstellungstests.
-      - Die Bearbeitung von Sicherheitsmeldungen.
-      - Ein monatlicher Bericht über Verfügbarkeit und Vorfälle.
+      Die Umgebungen von {{product}} sind noch nicht installiert. Der Code ist zusammengeführt und getestet. Die Installation übernimmt unsere DevOps-Leitung. Erst danach können wir den Betrieb übernehmen.
 
-      ## Zusagen
+      ## Was wir übernehmen wollen
 
-      99,9 % Verfügbarkeit pro Monat. Auf kritische Störungen reagieren wir innerhalb einer Stunde.
+      - **Umgebungen.** Geplant sind alpha, beta, rc und prod bei einem europäischen Cloud-Anbieter. Eine neue Version gelangt nur nach einer Freigabe von Hand in die nächste Umgebung.
+      - **Updates.** Wir spielen Updates für Anwendungs-Framework, ERP-App und {{product}} ein. Sites lassen sich in Stufen aktualisieren.
+      - **Sicherungen.** Vor jeder Auslieferung entsteht eine Sicherung mit Prüfsummen. Auf rc und prod ist eine Kopie an einem zweiten Ort vorgesehen. Wiederherstellungen üben wir regelmäßig.
+      - **Überwachung.** Regeln für Warnungen, Kapazität und Erreichbarkeit sind vorbereitet. Eine eigene Fehlererfassung ist vorgesehen.
+      - **Sicherheitsmeldungen.** Wir bearbeiten Meldungen, die über das [Trust Center](/~page/trust) eingehen.
+
+      ## Was schon im Code steht
+
+      - Ein Container-Image je Komponente und ein Edge-Proxy vor den Diensten.
+      - Ein Übungsablauf für die Wiederherstellung auf einer lokalen Umgebung.
+      - Gestaffelte Upgrades von Sites und das Behalten der letzten guten Sicherung. [Mehr zur Skalierung](/~features/scale)
+
+      Zusagen zu Verfügbarkeit oder Reaktionszeiten geben wir erst, wenn wir sie messen können. Umfang und Preis legen wir gemeinsam im Angebot fest.
   en-GB:
     status: published
     slug: managed-operations
     title: "Managed operations"
-    summary: "We run your platform, apply updates and respond to incidents, with commitments set down in black and white."
+    summary: "We offer to run your {{product}} environments: updates, backups and monitoring. The environments are not installed yet."
     body: |
-      ## What we take on
+      ## Please note first
 
-      - Updates for the application framework, ERP and {{product}} on a fixed calendar.
-      - Monitoring, backups and restore tests.
-      - Handling security advisories.
-      - A monthly report on availability and incidents.
+      The {{product}} environments are not installed yet. The code is merged and tested. Our DevOps lead carries out the installation. Only after that can we take over operations.
 
-      ## Commitments
+      ## What we intend to take on
 
-      99.9% availability per month. Critical incidents receive a response within one hour.
+      - **Environments.** Alpha, beta, rc and prod are designed with a European cloud provider. A new version moves to the next environment only after a manual approval.
+      - **Updates.** We apply updates for the application framework, the ERP app and {{product}}. Sites can be upgraded in stages.
+      - **Backups.** A backup with checksums is made before every release. An off-site copy is planned for rc and prod. We rehearse restores regularly.
+      - **Monitoring.** Rules for alerts, capacity and availability are prepared. Self-hosted error tracking is planned.
+      - **Security reports.** We handle reports that come in through the [trust centre](/~page/trust).
+
+      ## What is already in the code
+
+      - One container image per component and an edge proxy in front of the services.
+      - A restore drill on a local environment.
+      - Staged site upgrades and keeping the last good backup. [More on scale](/~features/scale)
+
+      We make commitments on availability or response times only once we can measure them. We agree scope and price together in the offer.
   tr-TR:
     status: published
     slug: isletim-ve-bakim
     title: "İşletim ve bakım"
-    summary: "Platformunuzu biz işletir, güncellemeleri biz yapar, arızalara biz yanıt veririz. Verdiğimiz sözler yazılıdır ve açık seçiktir."
+    summary: "{{product}} ortamlarınızı işletmeyi teklif ediyoruz. Güncelleme, yedekleme ve izleme bu işe dahildir. Ortamlar henüz kurulmadı."
     body: |
-      ## Neleri üstleniriz?
+      ## Önce bunu bilin
 
-      - Uygulama çatısı, ERP ve {{product}} güncellemelerini belli bir takvime göre yaparız.
-      - İzlemeyi, yedeklemeyi ve geri yükleme denemelerini üstleniriz.
-      - Güvenlik bildirimlerini ele alırız.
-      - Her ay çalışma süresi ve olaylar üzerine bir rapor sunarız.
+      {{product}} ortamları henüz kurulmadı. Kod birleşti ve testlerden geçti. Kurulumu DevOps sorumlumuz yapacak. Ortamlar kurulduktan sonra işletmeyi üstlenebiliriz.
 
-      ## Sözlerimiz
+      ## Neleri üstlenmek istiyoruz?
 
-      Platformun her ay yüzde 99,9 oranında ayakta kalacağına söz veririz. Kritik bir arıza olduğunda bir saat içinde müdahaleye başlarız.
+      - **Ortamlar.** Dört ortam tasarlandı. Adları alpha, beta, rc ve prod olur. Ortamlar Avrupalı bir bulut sağlayıcısında çalışacak. Yeni sürüm bir sonraki ortama ancak elle verilen onayla geçer.
+      - **Güncellemeler.** Uygulama çatısını, ERP uygulamasını ve {{product}} ürününü güncelleriz. Siteler sırayla güncellenebilir.
+      - **Yedekler.** Her yayından önce bir yedek alınır. Yedeğin doğruluğu bir denetim koduyla kontrol edilir. Yedeğin bir kopyası rc ve prod ortamlarında başka bir yerde saklanacak. Geri yüklemeyi düzenli olarak deneriz.
+      - **İzleme.** Uyarı, kapasite ve erişilebilirlik kuralları hazırlandı. Kendi hata kayıt sistemimiz planlandı.
+      - **Güvenlik bildirimleri.** [Güven merkezi](/~page/trust) üzerinden gelen bildirimleri ele alırız.
+
+      ## Kodda neler hazır?
+
+      - Her parçanın kendi kapsayıcı kalıbı var. Kapsayıcı, bir programı kendi kutusunda çalıştıran yapıdır.
+      - Hizmetlerin önünde bir giriş sunucusu var.
+      - Yerel bir ortamda geri yükleme denemesi yapılabilir.
+      - Siteler sırayla güncellenir. Sistem son sağlam yedeği saklar. [Artan kullanım sayfasını okuyun](/~features/scale)
+
+      Ölçmeden çalışma süresi ya da yanıt süresi sözü vermiyoruz. Kapsamı ve fiyatı teklifte birlikte belirleriz.

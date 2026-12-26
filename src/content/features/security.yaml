@@ -1,0 +1,182 @@
+id: security
+type: feature
+owner: site-team
+order: 9
+readiness: ready
+related: [identity-access, multi-tenancy, enterprise]
+product_ids: [sdk, panel, cloud]
+translations:
+  de-DE:
+    status: published
+    slug: sicherheit-und-datenschutz
+    title: Sicherheit und Datenschutz
+    summary: Getrennte Datenbanken, ein Prüfverlauf ohne nachträgliche Änderung, geprüfte Uploads und eine Kopie der eigenen Daten auf Anfrage.
+    body: |
+      Sicherheit beginnt in {{product}} mit Trennung. Jede Firma hat eine eigene Datenbank. Darauf bauen die folgenden Schutzmaßnahmen im Code auf.
+
+      ## Prüfverlauf
+
+      Der Prüfverlauf zeigt, wer im System was geändert hat.
+
+      - Das System fügt Einträge nur hinzu. Niemand kann einen Eintrag bearbeiten, umbenennen, stornieren oder löschen.
+      - Auch Änderungen an Berechtigungen und Rollen landen im Prüfverlauf.
+      - Die Einträge sind nicht kryptografisch verkettet.
+
+      ## Personenbezogene Daten
+
+      - Das türkische Datenschutzgesetz heißt KVKK. Eine angemeldete Person kann eine Kopie ihrer personenbezogenen Daten anfordern. Das System erlaubt bis zu 10 Anfragen pro Stunde.
+      - Das Lesen eines Feldes lässt sich an einen Zweck binden. Ein Feld kann zum Beispiel am Bildschirm sichtbar sein, im Export aber fehlen.
+      - Löscht eine Person ihr Konto, anonymisiert das System die identifizierenden Felder.
+
+      ## Uploads und Exporte
+
+      - Das System erkennt den Dateityp am Inhalt der Datei. Der Dateiname allein reicht nicht.
+      - Eine Datei darf höchstens 25 MB groß sein.
+      - Das System entfernt EXIF-Daten aus Bildern. EXIF-Daten können Ort und Gerät verraten.
+      - Dateitypen, die Code ausführen können, lehnt das System ab.
+      - Beim Export als CSV verhindert das System Formel-Injektion. Eine Zelle, die wie eine Formel beginnt, wird nicht als Formel ausgeführt.
+
+      ## Netzwerk und Antworten
+
+      - Für eine Site lässt sich eine Liste erlaubter Netzwerke festlegen. Die Liste nutzt die CIDR-Schreibweise.
+      - Kann das System die Prüfung nicht durchführen, sperrt es den Zugriff.
+      - Weiterleitungs-Header, die der Client selbst schreibt, ignoriert das System.
+      - Antworten verraten die darunterliegende Software nicht. Das System entfernt Cookies, die sie preisgeben würden. Gäste sehen nur allgemeine Fehlermeldungen.
+
+      ## Sicherheitsprüfungen
+
+      Das Team startet die Sicherheitsscanner von Hand. Die Scanner prüfen vier Dinge:
+
+      - statische Analyse des Codes,
+      - Suche nach Geheimnissen wie Passwörtern und Schlüsseln im Code,
+      - Prüfung der Abhängigkeiten,
+      - passive Laufzeitprüfung nur gegen lokale Testziele.
+
+      Geplante, automatische Scans gibt es nicht. Der Code für eine Verschlüsselung der Backups pro Site ist geschrieben. Diese Verschlüsselung ist noch nicht eingeschaltet.
+
+      ## Stand
+
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+    faq:
+      - q: Lässt sich ein Eintrag im Prüfverlauf ändern?
+        a: Nein. Niemand kann einen Eintrag bearbeiten, umbenennen, stornieren oder löschen.
+      - q: Wie erhält eine Person eine Kopie ihrer Daten?
+        a: Die Person meldet sich an und fordert die Kopie an. Das System erlaubt bis zu 10 Anfragen pro Stunde.
+      - q: Laufen die Sicherheitsscans automatisch?
+        a: Nein. Das Team startet die Scanner von Hand. Geplante Scans gibt es nicht.
+  en-GB:
+    status: published
+    slug: security-and-privacy
+    title: Security and privacy
+    summary: Separate databases, an audit history that cannot be changed later, checked uploads and a copy of your own personal data on request.
+    body: |
+      Security in {{product}} starts with separation. Each company has its own database. The code base adds the following protections on top.
+
+      ## Audit history
+
+      The audit history shows who changed what in the system.
+
+      - The system only adds entries. Nobody can edit, rename, cancel or delete an entry.
+      - Changes to permissions and roles also go into the audit history.
+      - The entries are not chained with cryptography.
+
+      ## Personal data
+
+      - KVKK is the Turkish personal data protection law. A signed-in person can request a copy of their personal data. The system allows up to 10 requests per hour.
+      - Reading a field can be tied to a purpose. For example, a field can be visible on screen but missing from an export.
+      - When a person deletes their account, the system anonymises the identifying fields.
+
+      ## Uploads and exports
+
+      - The system recognises the file type from the content of the file. The file name alone is not enough.
+      - A file may be at most 25 MB.
+      - The system removes EXIF data from images. EXIF data can reveal place and device.
+      - The system refuses file types that can run code.
+      - The system prevents formula injection in CSV exports. A cell that starts like a formula does not run as a formula.
+
+      ## Network and responses
+
+      - A list of allowed networks can be set for a site. The list uses CIDR notation.
+      - If the system cannot carry out the check, it blocks access.
+      - The system ignores forwarding headers that the client writes itself.
+      - Responses do not reveal the underlying software. The system removes cookies that would reveal it. Guests see only general error messages.
+
+      ## Security checks
+
+      The team runs the security scanners by hand. The scanners check four things:
+
+      - static analysis of the code,
+      - a search for secrets such as passwords and keys in the code,
+      - a check of the dependencies,
+      - a passive runtime check against local test targets only.
+
+      There are no scheduled scans. The code for encrypting backups per site is written. This encryption is not switched on yet.
+
+      ## Status
+
+      The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+    faq:
+      - q: Can an entry in the audit history be changed?
+        a: No. Nobody can edit, rename, cancel or delete an entry.
+      - q: How does a person get a copy of their data?
+        a: The person signs in and requests the copy. The system allows up to 10 requests per hour.
+      - q: Do the security scans run automatically?
+        a: No. The team runs the scanners by hand. There are no scheduled scans.
+  tr-TR:
+    status: published
+    slug: guvenlik-ve-gizlilik
+    title: Güvenlik ve gizlilik
+    summary: Her şirketin ayrı bir veritabanı vardır. İşlem geçmişi sonradan değişmez. Sistem dosyaları denetler. Kişi verisinin kopyasını isteyebilir.
+    body: |
+      {{product}} içinde güvenlik ayrımla başlar. Her şirketin kendi veritabanı vardır. Kod bu ayrımın üstüne aşağıdaki korumaları ekler.
+
+      ## İşlem geçmişi
+
+      İşlem geçmişi, sistemde kimin neyi değiştirdiğini gösterir.
+
+      - Sistem geçmişe yalnız yeni kayıt ekler. Kimse bir kaydı düzeltemez, yeniden adlandıramaz, iptal edemez ya da silemez.
+      - İzin ve rol değişiklikleri de bu geçmişe yazılır.
+      - Kayıtlar şifreleme yöntemiyle birbirine bağlanmaz.
+
+      ## Kişisel veriler
+
+      - KVKK, Türkiye'nin kişisel verileri koruma yasasıdır. Giriş yapmış kişi kendi kişisel verilerinin bir kopyasını isteyebilir. Sistem saatte en çok 10 isteğe izin verir.
+      - Bir alanın okunması bir amaca bağlanabilir. Örneğin bir alan ekranda görünür. Aynı alan dışa aktarılan dosyada yer almaz.
+      - Kişi hesabını silerse sistem kişiyi tanıtan alanları anonim yapar. Anonim bilgi hiçbir kişiye bağlanamaz.
+
+      ## Dosya yükleme ve dışa aktarma
+
+      - Sistem yüklenen dosyanın türünü içeriğine bakarak belirler. Dosya adı bu karar için yeterli değildir.
+      - Bir dosya en çok 25 MB olabilir.
+      - Sistem fotoğraflardaki EXIF bilgisini siler. EXIF, fotoğrafın içindeki konum ve cihaz bilgisidir.
+      - Sistem kod çalıştırabilen dosya türlerini reddeder.
+      - CSV, tablo verisini taşıyan düz metin dosyasıdır. Bir hücre formül gibi başlarsa tablo programı onu çalıştırabilir. Sistem CSV dışa aktarırken bu hücreleri çalışmayacak biçimde yazar.
+
+      ## Ağ ve yanıtlar
+
+      - Bir site için izinli ağların listesi tanımlanabilir. Liste CIDR biçiminde yazılır. CIDR, bir IP adres aralığını yazma biçimidir.
+      - Sistem denetimi yapamazsa erişimi kapatır.
+      - Kişinin tarayıcısı kendi adres bilgisini yazabilir. Bu bilgi sahte olabilir. Sistem bu bilgiyi dikkate almaz.
+      - Sistem yanıtlarda alttaki yazılımı göstermez. Sistem bu yazılımı ele veren çerezleri siler. Giriş yapmamış kişi yalnız genel hata mesajları görür.
+
+      ## Güvenlik taramaları
+
+      Ekip güvenlik tarayıcılarını elle çalıştırır. Tarayıcılar dört işi yapar:
+
+      1. Kodu çalıştırmadan inceler.
+      2. Kodda parola ve anahtar gibi gizli bilgi arar.
+      3. Kodun kullandığı dış paketleri denetler.
+      4. Yalnız yerel test sürümünü dışarıdan gözler. Bu gözlem saldırı yapmaz.
+
+      Zamanlanmış tarama yoktur. Yedekleri site başına şifreleyen kod yazıldı. Bu şifreleme henüz açılmadı.
+
+      ## Bugünkü durum
+
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+    faq:
+      - q: İşlem geçmişindeki bir kayıt değiştirilebilir mi?
+        a: Hayır. Kimse bir kaydı düzeltemez, yeniden adlandıramaz, iptal edemez ya da silemez.
+      - q: Kişi kendi verisinin kopyasını nasıl alır?
+        a: Kişi giriş yapar ve kopya ister. Sistem saatte en çok 10 isteğe izin verir.
+      - q: Güvenlik taramaları kendiliğinden çalışır mı?
+        a: Hayır. Ekip tarayıcıları elle çalıştırır. Zamanlanmış tarama yoktur.

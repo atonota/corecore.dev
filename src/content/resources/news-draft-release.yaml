@@ -3,27 +3,93 @@ type: resource
 kind: news
 owner: site-team
 order: 30
-demo: true
-date: "2026-12-15"
+date: "2026-12-25"
+product_ids: [sdk, cloud]
 translations:
   de-DE:
-    status: draft
-    slug: erste-version
-    title: "Entwurf: Erste Version veröffentlicht"
-    summary: "Beispieltext. Bitte ersetzen."
+    status: published
+    slug: alle-fuenf-stufen-im-hauptzweig
+    title: "Code für alle fünf Lieferstufen im Hauptzweig"
+    summary: "Am 25. Dezember 2026 wurden die offenen Pull Requests in den Hauptzweig zusammengeführt. Der Code ist getestet, die Umgebungen sind noch nicht installiert."
     body: |
-      Beispieltext. Bitte ersetzen.
+      Am Freitag, 25. Dezember 2026, wurden 134 Pull Requests in den Hauptzweig des Produkt-Repositorys von {{product}} zusammengeführt. Damit hat jede der fünf Lieferstufen Code im Hauptzweig.
+
+      ## Die fünf Stufen
+
+      - **PoC:** Die Daten zweier Firmen sind getrennt. Die Anmeldung läuft über den Identitätsdienst.
+      - **MVP:** Die erste Firma arbeitet mit Modulen, erlaubten Feldern und freigegebenen Vorschlägen.
+      - **Post-MVP:** Abonnement und Zahlung kommen hinzu. Pakete, Verknüpfungen und generative Oberflächen werden erweitert.
+      - **Skalierung:** Starke Nutzung durch eine Firma bremst die anderen Firmen nicht aus.
+      - **Unternehmenseinsatz:** Die Organisation steuert den Support-Zugang. Sie kann ihre Daten exportieren und den Dienst verlassen.
+
+      Mehr dazu lesen Sie unter [Skalierung](/~features/scale) und [Unternehmensfunktionen](/~features/enterprise).
+
+      ## Was fertig ist und was nicht
+
+      Nicht jede geplante Aufgabe ist erledigt. Von 235 Planaufgaben haben 148 einen zusammengeführten Pull Request. Die übrigen Aufgaben sind noch offen. Gezählt am 25. Dezember 2026.
+
+      ## Tests
+
+      Der Code ist durch Unit-Tests abgedeckt. Im Repository liegen 831 Python-Testdateien mit rund 9.970 Testfällen. Die Tests laufen gegen lokale Sites, nicht gegen einen Live-Server.
+
+      ## Nächster Schritt
+
+      Die Umgebungen sind noch nicht installiert. Geplant sind vier Umgebungen: alpha, beta, rc und prod. Die Installation übernimmt unsere DevOps-Leitung. Einen Überblick über alle Funktionen gibt die Seite [Plattform](/~page/platform).
   en-GB:
-    status: draft
-    slug: first-release
-    title: "Draft: first release published"
-    summary: "Sample text. Please replace."
+    status: published
+    slug: all-five-stages-in-main-branch
+    title: "Code for all five delivery stages is in the main branch"
+    summary: "On 25 December 2026 the open pull requests were merged into the main branch. The code is tested. The environments are not installed yet."
     body: |
-      Sample text. Please replace.
+      On Friday, 25 December 2026, 134 pull requests were merged into the main branch of the {{product}} product repository. With this merge, each of the five delivery stages has code in the main branch.
+
+      ## The five stages
+
+      - **PoC:** the data of two companies is kept apart. Sign-in runs through the identity service.
+      - **MVP:** the first company works with modules, permitted fields and approved suggestions.
+      - **Post-MVP:** subscription and payment are added. Packages, links and generative UI are extended.
+      - **Scale:** heavy use by one company does not slow down the other companies.
+      - **Enterprise:** the organisation controls support access. It can export its data and leave the service.
+
+      Read more under [scale](/~features/scale) and [enterprise features](/~features/enterprise).
+
+      ## What is finished and what is not
+
+      Not every planned task is done. Of 235 plan tasks, 148 have a merged pull request. The other tasks are still open. Counted on 25 December 2026.
+
+      ## Tests
+
+      The code is covered by unit tests. The repository holds 831 Python test files with about 9,970 test cases. The tests run against local sites, not against a live server.
+
+      ## Next step
+
+      The environments are not installed yet. Four environments are planned: alpha, beta, rc and prod. Our DevOps lead carries out the installation. The [platform](/~page/platform) page gives an overview of all features.
   tr-TR:
-    status: draft
-    slug: ilk-surum
-    title: "Taslak: ilk sürüm yayımlandı"
-    summary: "Örnek metin. Lütfen değiştirin."
+    status: published
+    slug: bes-asamanin-kodu-ana-dalda
+    title: "Beş teslim aşamasının kodu ana dalda"
+    summary: "25 Aralık 2026 Cuma günü bekleyen değişiklikler ana dala eklendi. Kod testlerden geçti. Ortamlar henüz kurulmadı."
     body: |
-      Örnek metin. Lütfen değiştirin.
+      Ekibimiz 25 Aralık 2026 Cuma günü 134 değişiklik isteğini ana dala ekledi. Değişiklik isteği, koda eklenmeyi bekleyen bir iş paketidir. Ana dal, ürün kodunun ortak ve onaylı hâlidir. Artık beş teslim aşamasının her birinin kodu ana dalda.
+
+      ## Beş aşama
+
+      - **PoC** aşamasında iki şirketin verisi ayrı durur. Giriş kimlik hizmetiyle yapılır.
+      - **MVP** aşamasında ilk şirket modüllerle, izinli alanlarla ve onaylı önerilerle çalışır.
+      - **Post-MVP** aşamasında abonelik ve ödeme eklenir. Paketler, bağlantılar ve üretilen ekranlar genişler.
+      - **Artan kullanım** aşamasında bir şirketin yoğun kullanımı diğer şirketleri yavaşlatmaz.
+      - **Kurumsal kullanım** aşamasında kuruluş destek erişimini kendisi yönetir. Kuruluş verisini dışa aktarabilir ve hizmetten ayrılabilir.
+
+      Ayrıntılar [artan kullanım](/~features/scale) ve [kurumsal özellikler](/~features/enterprise) sayfalarındadır.
+
+      ## Neler bitti, neler bitmedi?
+
+      Planlanan her iş bitmedi. Planda 235 iş var. Bunların 148 tanesinin değişikliği ana dala eklendi. Diğer işler hâlâ açık. Bu sayıları 25 Aralık 2026 Cuma günü saydık.
+
+      ## Testler
+
+      Kodu birim testleri denetliyor. Birim testi, kodun küçük bir parçasını tek başına sınar. Depoda 831 Python test dosyası var. Bu dosyalarda yaklaşık 9.970 test bulunuyor. Testler yerel sitelerde çalışıyor. Canlı bir sunucuda çalışmıyor.
+
+      ## Sıradaki adım
+
+      Ortamlar henüz kurulmadı. Dört ortam planlandı: alpha, beta, rc ve prod. Kurulumu DevOps sorumlumuz yapacak. Bütün özellikleri [platform](/~page/platform) sayfasında bulabilirsiniz.

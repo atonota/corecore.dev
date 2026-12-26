@@ -14,7 +14,7 @@ const { ctx } = Astro.props;
 const policy = ctx.page('cookies');
 const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
 ---
-<section class="consent" id="consent-banner" aria-labelledby="consent-banner-title" data-consent hidden>
+<section class="consent" id="consent-banner" aria-labelledby="consent-banner-title" data-consent data-nosnippet hidden>
   <div class="consent-scroll">
     <div class="wrap consent-inner">
       <div class="consent-body">

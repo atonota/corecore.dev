@@ -2,59 +2,73 @@ id: subprocessors
 type: page
 owner: site-team
 legal: true
-demo: true
+# Real state on 26 December 2026: the websites run on GitHub Pages. The product is not deployed,
+# so no sub-processor processes customer data yet. The list follows before the first customer data.
 sections:
-  - { id: list, type: table, demo: true }
-  - { id: changes, type: prose, demo: true }
+  - { id: list, type: table }
+  - { id: product, type: prose }
+  - { id: changes, type: prose }
 translations:
   de-DE:
     status: published
     title: Unterauftragsverarbeiter
-    summary: Diese Dienstleister verarbeiten personenbezogene Daten in unserem Auftrag, wenn Sie den Dienst nutzen.
+    summary: Die Website läuft über GitHub Pages. Das Produkt ist noch nicht installiert, daher verarbeitet heute kein Dienstleister Kundendaten.
     texts:
       list:
-        title: Aktuelle Liste
-        caption: Unterauftragsverarbeiter mit Zweck und Standort der Daten
-        columns: [Dienstleister, Zweck, Standort der Daten]
+        title: Dienst dieser Website
+        text: Diese Website nutzt heute genau einen Dienst eines anderen Anbieters. Die IP-Adresse ist die Adresse Ihres Geräts im Internet.
+        caption: Dienst, den diese Website nutzt, mit Zweck und betroffenen Daten
+        columns: [Dienst, Zweck, Daten]
         rows:
-          - ["Hosting-Anbieter in Deutschland (Name auf Anfrage)", Hosting der Plattform und der Mandantendatenbanken, Deutschland und Finnland]
-          - [Brightmail Relay Ltd. (Demo), Versand von System-E-Mails, Irland]
-          - [Nordwatch Monitoring GmbH (Demo), Überwachung der Verfügbarkeit, Deutschland]
-          - [Kalkan Destek A.Ş. (Demo), Support in türkischer Sprache, Türkei]
+          - [GitHub Pages (GitHub), Liefert diese Website aus, "IP-Adresse beim Seitenaufruf, die GitHub aus Sicherheitsgründen speichern kann"]
+      product:
+        title: Das Produkt
+        md: |
+          {{product}} ist noch nicht installiert. Heute verarbeitet kein Unterauftragsverarbeiter Kundendaten.
+
+          Ein Unterauftragsverarbeiter ist ein anderes Unternehmen, das Daten in unserem Auftrag verarbeitet.
       changes:
-        title: Änderungen
-        md: Neue Unterauftragsverarbeiter kündigen wir mindestens 30 Tage im Voraus an. Kunden können der Änderung widersprechen.
+        title: Wann die Liste erscheint
+        md: Wir veröffentlichen die Liste der Unterauftragsverarbeiter auf dieser Seite. Das geschieht, bevor die ersten Kundendaten verarbeitet werden.
   en-GB:
     status: published
     title: Sub-processors
-    summary: These providers process personal data on our behalf when you use the service.
+    summary: The website runs on GitHub Pages. The product is not deployed yet, so no provider processes customer data today.
     texts:
       list:
-        title: Current list
-        caption: Sub-processors with their purpose and data location
-        columns: [Provider, Purpose, Data location]
+        title: The service this website uses
+        text: Today this website uses exactly one service from another provider. An IP address is your device's address on the internet.
+        caption: The service this website uses, with its purpose and the data involved
+        columns: [Service, Purpose, Data]
         rows:
-          - ["Hosting provider in Germany (name on request)", Hosting of the platform and the tenant databases, Germany and Finland]
-          - [Brightmail Relay Ltd. (Demo), Sending system emails, Ireland]
-          - [Nordwatch Monitoring GmbH (Demo), Availability monitoring, Germany]
-          - [Kalkan Destek A.Ş. (Demo), Support in Turkish, Turkey]
+          - [GitHub Pages (GitHub), Serves this website, "IP address when a page is opened, which GitHub may store for security reasons"]
+      product:
+        title: The product
+        md: |
+          {{product}} is not deployed yet. No sub-processor processes customer data today.
+
+          A sub-processor is another company that processes data on our behalf.
       changes:
-        title: Changes
-        md: We announce new sub-processors at least 30 days in advance. Customers may object to such a change.
+        title: When the list appears
+        md: We will publish the list of sub-processors on this page. We will do so before the first customer data is processed.
   tr-TR:
     status: published
     title: Alt veri işleyenler
-    summary: Hizmeti kullandığınızda aşağıdaki hizmet sağlayıcılar kişisel verileri bizim adımıza işler.
+    summary: Bu site GitHub Pages üzerinde çalışır. Ürün henüz kurulmadı. Bu yüzden bugün hiçbir şirket müşteri verisi işlemez.
     texts:
       list:
-        title: Güncel liste
-        caption: Alt veri işleyenler, işleme amaçları ve verilerin bulunduğu yer
-        columns: [Hizmet sağlayıcı, Amaç, Verinin bulunduğu yer]
+        title: Bu sitenin kullandığı hizmet
+        text: Bu site bugün başka bir sağlayıcının yalnız bir hizmetini kullanır. IP adresi, cihazınızın internetteki adresidir.
+        caption: Bu sitenin kullandığı hizmet, amacı ve ilgili veriler
+        columns: [Hizmet, Amaç, Veri]
         rows:
-          - ["Almanya'da bir barındırma sağlayıcısı (adı istek üzerine)", Platformun ve kiracı veri tabanlarının barındırılması, Almanya ve Finlandiya]
-          - [Brightmail Relay Ltd. (Demo), Sistem e-postalarının gönderilmesi, İrlanda]
-          - [Nordwatch Monitoring GmbH (Demo), Hizmet sürekliliğinin izlenmesi, Almanya]
-          - [Kalkan Destek A.Ş. (Demo), Türkçe destek, Türkiye]
+          - [GitHub Pages (GitHub), Bu siteyi yayımlar., "Sayfa açılınca IP adresi. GitHub bu adresi güvenlik için kaydedebilir."]
+      product:
+        title: Ürün
+        md: |
+          {{product}} henüz kurulmadı. Bugün hiçbir alt veri işleyen müşteri verisi işlemez.
+
+          Alt veri işleyen, verileri bizim adımıza işleyen başka bir şirkettir.
       changes:
-        title: Değişiklikler
-        md: Yeni bir alt veri işleyeni en az 30 gün önceden duyururuz. Müşteriler bu değişikliğe itiraz edebilir.
+        title: Liste ne zaman yayımlanır?
+        md: Alt veri işleyenlerin listesini bu sayfada yayımlayacağız. İlk müşteri verisi işlenmeden önce listeyi yayımlayacağız.

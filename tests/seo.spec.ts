@@ -85,6 +85,7 @@ const TYPE: Record<string, (r: any) => string | null> = {
   jobs: (r) => (r.record.demo ? null : 'JobPosting'),
   resources: (r) => (r.record.kind === 'news' ? 'NewsArticle' : r.record.kind === 'event' ? 'Event' : 'Article'),
   solutions: () => null,
+  features: () => 'TechArticle',
 };
 
 test('schema.org: every published page has a valid graph with the type of what it shows', () => {
@@ -129,8 +130,9 @@ test('schema.org: every published page has a valid graph with the type of what i
     // Invented testimonials never become ratings or reviews.
     if (/"@type":"(AggregateRating|Review|Rating)"/.test(html)) problems.push(`${r.path}: rating or review markup`);
     if (types.length < 3) problems.push(`${r.path}: graph too small`);
-    // AI answers and snippets may quote the pages: no snippet limits.
-    if (/nosnippet|max-snippet/.test(html)) problems.push(`${r.path}: snippet limit`);
+    // AI answers and snippets may quote the pages: no snippet limit on the page. Only the consent
+    // banner, the table sheet and the footer notes carry data-nosnippet (tests/seo-framework.spec.ts).
+    if (/max-snippet:(?!-1)|<meta[^>]+content="[^"]*\bnosnippet/.test(html)) problems.push(`${r.path}: snippet limit`);
   }
   expect(problems.slice(0, 30)).toEqual([]);
 });
@@ -163,8 +165,8 @@ test('noindex stays on every page while the indexing switch is off', () => {
   for (const r of ROUTES) expect(readFileSync(pageFile(r.path), 'utf8')).toContain('<meta name="robots" content="noindex, nofollow">');
 });
 
-test('guides and news show their publisher and the update date, as the structured data says', () => {
-  for (const r of ROUTES.filter((x) => x.collection === 'resources')) {
+test('guides, news and platform pages show their publisher and the update date, as the structured data says', () => {
+  for (const r of ROUTES.filter((x) => x.collection === 'resources' || x.collection === 'features')) {
     const html = readFileSync(pageFile(r.path), 'utf8');
     const metaBlock = html.match(/<p class="detail-meta">([\s\S]*?)<\/p>/)?.[1] ?? '';
     expect(metaBlock, r.path).toMatch(/<time datetime="\d{4}-\d{2}-\d{2}">/);

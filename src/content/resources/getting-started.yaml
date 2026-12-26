@@ -13,24 +13,49 @@ translations:
     status: published
     slug: einstieg-fuer-entwickler
     title: "Einstieg für Entwicklerinnen und Entwickler"
-    summary: "Ein installierbares Paket gibt es noch nicht. Anfangen können Sie trotzdem schon heute: mit der Dokumentation, den Repositories, den API-Verträgen und dem Weg zu Ihrem ersten Beitrag."
+    summary: "Der Code von {{product}} ist öffentlich. So lesen Sie Code und API-Verträge, starten die lokale Testumgebung und reichen Ihren ersten Beitrag ein."
     body: |
-      ## Wie Sie heute beginnen
+      {{product}} ist eine gemeinsame Grundlage für SaaS-Anwendungen mit vielen Mandanten. Der Code liegt öffentlich im Repository [{{backend_repo_name}}]({{backend_repo}}). Das Backend ist in Python geschrieben und läuft auf einem Anwendungs-Framework.
 
-      1. **Dokumentation lesen.** Beginnen Sie mit unseren [Anleitungen](/~page/resources) und dem [Fahrplan](/~resources/roadmap). Die technische Dokumentation mit Anforderungen und Entscheidungen senden wir Ihnen auf Anfrage.
-      2. **Repositories ansehen.** Der Code liegt in der GitHub-Organisation. Die Liste finden Sie weiter unten.
-      3. **API-Verträge lesen.** Die Verträge sind OpenAPI-Dateien und beschreiben, wie Panel und Backend miteinander sprechen. [Mehr über API-Verträge](/~resources/api-contracts)
-      4. **Fragen stellen.** Öffnen Sie ein Issue im passenden Repository. Auch kleine Fragen sind willkommen.
+      ## Was Sie im Repository finden
 
-      Wie das SDK verpackt und verteilt wird, ist noch offen. Heute können Sie es nicht als Paket installieren.
+      - Den Plattform-Kern mit Mandantentrennung, Berechtigungen, KI-Schicht und Modell-Gateway.
+      - Das serverseitige Python-SDK. Es bietet Modulregister, Feldschema, generative Oberfläche, Hintergrundjobs, Speicher und signierte Webhooks. Mehr dazu unter [SDK und API](/~features/api-sdk).
+      - Die Erweiterung für das Hosting-Panel mit Site-Einrichtung, Tarifen und Bezahlung.
+      - Die Dienste für Identität und Kontoabgleich.
+      - 27 API-Verträge im Format OpenAPI 3.1. [Mehr über die API-Verträge](/~resources/api-contracts)
+      - 31 festgehaltene Architekturentscheidungen.
+
+      Die Zahlen haben wir am 25. Dezember 2026 im Hauptzweig gezählt.
+
+      ## So starten Sie die lokale Testumgebung
+
+      Die README im Repository beschreibt jeden Schritt genau. Die Umgebung läuft in Containern auf Ihrem Rechner. Verwenden Sie nur Testdaten.
+
+      1. Wählen Sie zehn freie, aufeinanderfolgende Ports. Die README nennt die Variable dafür.
+      2. Starten Sie die Umgebung mit `dev/bin/start`.
+      3. Öffnen Sie die Adresse, die der Befehl ausgibt. Jede Test-Site hat ihre eigene Adresse unter `localhost`.
+      4. Führen Sie die Tests mit `dev/bin/test` und dem Namen des Moduls aus. Die Tests laufen auf einer eigenen Site.
+      5. Beenden Sie die Umgebung mit `dev/bin/stop`. Die Datenbank bleibt dabei erhalten.
+
+      Lokale Passwörter stehen in einer eigenen Datei, die nie in Git gehört.
+
+      ## Was es noch nicht gibt
+
+      - Das SDK ist eine serverseitige Python-Bibliothek. Ein Client-SDK für andere Sprachen gibt es nicht.
+      - Die Oberfläche des Panels entsteht in einem eigenen Repository.
+      - Keine Umgebung ist installiert. Den Weg in den Betrieb übernimmt unsere DevOps-Leitung.
+      - Alle Endpunkte sind heute experimentell. Ein stabiler Endpunkt ist noch nicht eingefroren.
 
       ## So tragen Sie bei
 
-      1. **Zuerst den Test schreiben.** Er beschreibt das gewünschte Verhalten und schlägt zunächst fehl, wie eine Latte, die noch niemand übersprungen hat.
-      2. **Dann den Code schreiben.** Der neue und alle bestehenden Tests müssen durchlaufen.
-      3. **Pull Request öffnen.** Das Team prüft die Änderung und lässt die Tests laufen.
+      1. **Zuerst den Test schreiben.** Er beschreibt das gewünschte Verhalten und schlägt zunächst fehl. Viele Planaufgaben haben eine eigene Testdatei.
+      2. **Dann den Code schreiben.** Der neue Test und alle bestehenden Tests müssen durchlaufen.
+      3. **Pull Request öffnen.** Die CI-Pipeline führt Unit-Tests und Prüfungen aus. Das Team prüft die Änderung.
 
-      Ihr Beitrag erscheint unter der MIT-Lizenz. Passwörter, Schlüssel und personenbezogene Daten gehören nie in ein Repository. Sicherheitslücken melden Sie vertraulich über das [Trust Center](/~page/trust).
+      Ihr Beitrag steht unter der Lizenz des Moduls, das Sie ändern. Der Kern steht unter MIT. Die Erweiterung für das Hosting-Panel steht unter AGPL-3.0. Details finden Sie unter [Lizenzen](/~resources/licences).
+
+      Passwörter, Schlüssel und personenbezogene Daten gehören nie in ein Repository. Sicherheitslücken melden Sie vertraulich über das [Trust Center](/~page/trust).
     texts:
       repos:
         title: "Repositories"
@@ -38,24 +63,49 @@ translations:
     status: published
     slug: getting-started-for-developers
     title: "Getting started for developers"
-    summary: "There is no installable package yet. You can still start today: with the documentation, the repositories, the API contracts and the path to your first contribution."
+    summary: "The {{product}} code is public. Here is how to read the code and API contracts, start the local test environment and send your first contribution."
     body: |
-      ## How to start today
+      {{product}} is a shared foundation for SaaS applications with many tenants. The code is public in the [{{backend_repo_name}}]({{backend_repo}}) repository. The back end is written in Python and runs on an application framework.
 
-      1. **Read the documentation.** Start with our [guides](/~page/resources) and the [roadmap](/~resources/roadmap). We send you the technical documentation with requirements and decisions on request.
-      2. **Look at the repositories.** The code lives in the GitHub organisation. You will find the list further down.
-      3. **Read the API contracts.** The contracts are OpenAPI files that describe how the panel and the back end talk to each other. [More about API contracts](/~resources/api-contracts)
-      4. **Ask questions.** Open an issue in the relevant repository. Small questions are welcome too.
+      ## What you find in the repository
 
-      How the SDK will be packaged and distributed is still open. Today you cannot install it as a package.
+      - The platform core with tenant separation, permissions, the AI layer and the model gateway.
+      - The server-side Python SDK. It offers a module registry, field schemas, a generative interface, background jobs, storage and signed webhooks. More under [SDK and API](/~features/api-sdk).
+      - The hosting panel extension with site set-up, plans and payments.
+      - The identity and account sync services.
+      - 27 API contracts in OpenAPI 3.1 format. [More about the API contracts](/~resources/api-contracts)
+      - 31 recorded architecture decisions.
+
+      We counted these numbers on 25 December 2026 in the main branch.
+
+      ## How to start the local test environment
+
+      The README in the repository describes every step in detail. The environment runs in containers on your machine. Use test data only.
+
+      1. Choose ten free ports in a row. The README names the variable for this.
+      2. Start the environment with `dev/bin/start`.
+      3. Open the address the command prints. Each test site has its own address under `localhost`.
+      4. Run the tests with `dev/bin/test` and the module name. The tests run on a separate site.
+      5. Stop the environment with `dev/bin/stop`. The database is kept.
+
+      Local passwords live in a separate file that never belongs in Git.
+
+      ## What does not exist yet
+
+      - The SDK is a server-side Python library. There is no client SDK for other languages.
+      - The panel interface is built in its own repository.
+      - No environment is installed. Our DevOps lead takes the platform into operation.
+      - Every endpoint is experimental today. No endpoint has been frozen as stable yet.
 
       ## How to contribute
 
-      1. **Write the test first.** It describes the behaviour you want and fails at first, like a bar that nobody has cleared yet.
+      1. **Write the test first.** It describes the behaviour you want and fails at first. Many plan tasks have their own test file.
       2. **Then write the code.** The new test and every existing test must pass.
-      3. **Open a pull request.** The team reviews the change and runs the tests.
+      3. **Open a pull request.** The CI pipeline runs unit tests and checks. The team reviews the change.
 
-      Your contribution is released under the MIT licence. Passwords, keys and personal data never belong in a repository. Report vulnerabilities privately through the [trust centre](/~page/trust).
+      Your contribution falls under the licence of the module you change. The core is under MIT. The hosting panel extension is under AGPL-3.0. Details are on the [licences](/~resources/licences) page.
+
+      Passwords, keys and personal data never belong in a repository. Report vulnerabilities privately through the [trust centre](/~page/trust).
     texts:
       repos:
         title: "Repositories"
@@ -63,24 +113,51 @@ translations:
     status: published
     slug: gelistiriciler-icin-baslangic
     title: "Geliştiriciler için ilk adımlar"
-    summary: "Kurulabilir bir paket henüz yok. Yine de bugün başlayabilirsiniz: belgelerle, depolarla, API sözleşmeleriyle ve ilk katkınıza uzanan yolla."
+    summary: "{{product}} kodu herkese açıktır. Bu rehber kodu okumayı, yerel deneme ortamını açmayı ve ilk katkınızı göndermeyi anlatır."
     body: |
-      ## Bugün nereden başlarım?
+      {{product}}, çok kiracılı SaaS uygulamaları için ortak bir temeldir. Kiracı, platformu kullanan bir şirkettir. SaaS, internetten hizmet olarak sunulan yazılımdır. Kod [{{backend_repo_name}}]({{backend_repo}}) deposunda herkese açıktır. Depo, kodun saklandığı yerdir. Arka uç Python diliyle yazıldı. Arka uç bir uygulama çatısı üzerinde çalışır.
 
-      1. **Belgeleri okuyun.** Önce [rehberlerimizi](/~page/resources) ve [yol haritasını](/~resources/roadmap) okuyun. Gereksinimleri ve kararları içeren teknik belgeleri istek üzerine size göndeririz.
-      2. **Depolara göz atın.** Kod GitHub kuruluşumuzda duruyor. Depoların listesini sayfanın aşağısında bulacaksınız.
-      3. **API sözleşmelerini okuyun.** Sözleşmeler, panelle arka ucun birbiriyle nasıl konuştuğunu anlatan OpenAPI dosyalarıdır. [API sözleşmeleri rehberini oku](/~resources/api-contracts)
-      4. **Soru sorun.** İlgili depoda bir kayıt (issue) açın. Küçük sorulara da kapımız açık.
+      ## Depoda neler var?
 
-      SDK'nın nasıl paketlenip dağıtılacağı henüz karara bağlanmadı. Bu yüzden SDK'yı bugün bir paket olarak kuramazsınız.
+      Depoda şu parçalar bulunur:
+
+      - Platform çekirdeği. Bu parça kiracıları ayırır, izinleri denetler ve yapay zekâ katmanını taşır.
+      - Sunucuda çalışan Python SDK. SDK, uygulama yazmayı kolaylaştıran hazır araçlar takımıdır. Ayrıntılar [SDK ve API](/~features/api-sdk) sayfasındadır.
+      - Barındırma paneli için yazılan eklenti. Bu eklenti site kurulumunu, planları ve ödemeyi yönetir.
+      - Kimlik ve hesap eşitleme hizmetleri.
+      - OpenAPI 3.1 biçiminde 27 API sözleşmesi. API, programların birbiriyle konuştuğu kapıdır. Ayrıntılar [API sözleşmeleri](/~resources/api-contracts) sayfasındadır.
+      - Yazılı 31 mimari karar.
+
+      Bu sayıları 25 Aralık 2026 Cuma günü ana dalda saydık.
+
+      ## Yerel deneme ortamını nasıl açarım?
+
+      Depodaki README dosyası her adımı ayrıntılı anlatır. Ortam bilgisayarınızda kapsayıcılar içinde çalışır. Kapsayıcı, bir programı kendi kutusunda çalıştıran yapıdır. Yalnız deneme verisi kullanın.
+
+      1. Art arda gelen 10 boş bağlantı noktası seçin. README bunun için gereken ayarı anlatır.
+      2. Ortamı `dev/bin/start` komutuyla açın.
+      3. Komutun yazdığı adresi tarayıcıda açın. Her deneme sitesinin kendi adresi vardır.
+      4. Testleri `dev/bin/test` komutuyla çalıştırın. Komutun sonuna modülün adını yazın. Testler ayrı bir sitede çalışır.
+      5. İşiniz bitince `dev/bin/stop` komutunu çalıştırın. Bu komut veritabanını korur.
+
+      Yerel parolalar ayrı bir dosyada durur. Bu dosyayı Git'e eklemeyin.
+
+      ## Henüz neler yok?
+
+      - SDK yalnız sunucuda çalışır. Başka diller için SDK yoktur.
+      - Panelin ekranları ayrı bir depoda geliştiriliyor.
+      - Hiçbir ortam kurulmadı. Ortamları DevOps sorumlumuz kuracak.
+      - Bugün bütün API uçları deneme düzeyindedir. Hiçbir uç henüz kararlı düzeye geçmedi.
 
       ## Nasıl katkı sağlarım?
 
-      1. **Önce testi yazın.** Test, istediğiniz davranışı tarif eder ve başta başarısız olur, tıpkı henüz kimsenin aşamadığı bir çıta gibi.
-      2. **Sonra kodu yazın.** Yeni test de var olan bütün testler de geçmeli.
-      3. **Bir PR açın.** PR (pull request), bir değişikliği incelemeye sunan istektir. Ekip değişikliğinizi inceler ve testleri çalıştırır.
+      1. **Önce testi yazın.** Test, istediğiniz davranışı anlatır. Test ilk çalıştığında başarısız olur. Plandaki birçok görevin kendi test dosyası vardır.
+      2. **Sonra kodu yazın.** Yeni test geçmeli. Eski testlerin hepsi de geçmeli.
+      3. **Bir PR açın.** PR, bir değişikliği incelemeye sunan istektir. Otomatik denetim hattı testleri çalıştırır. Sonra ekip değişikliğinizi inceler.
 
-      Katkınız MIT lisansıyla yayımlanır. Parolalar, anahtarlar ve kişisel veriler hiçbir zaman bir depoya girmez. Güvenlik açıklarını [güven merkezi](/~page/trust) üzerinden gizlilik içinde bildirin.
+      Katkınız, değiştirdiğiniz modülün lisansını alır. Çekirdek MIT lisanslıdır. Barındırma paneli eklentisi AGPL-3.0 lisanslıdır. Ayrıntılar [lisanslar](/~resources/licences) sayfasındadır.
+
+      Parolaları, anahtarları ve kişisel verileri depoya koymayın. Güvenlik açığı bulursanız [güven merkezi](/~page/trust) üzerinden gizlice bildirin.
     texts:
       repos:
         title: "Depolar"

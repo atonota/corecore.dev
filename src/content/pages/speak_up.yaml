@@ -2,11 +2,12 @@ id: speak_up
 type: page
 owner: site-team
 image: head-speak-up
+# The reporting office (who receives and reviews reports) is not set up yet, and the legal company
+# details are owner work. The process text stays; the page stays flagged until the owner sets both up.
 demo: true
 sections:
   - id: process
     type: steps
-    demo: true
     items:
       - { id: su-report }
       - { id: su-confirm }
@@ -14,7 +15,6 @@ sections:
       - { id: su-feedback }
   - id: reportable
     type: iconlist
-    demo: true
     band: true
     items:
       - { id: rep-law, icon: scale }
@@ -25,7 +25,6 @@ sections:
       - { id: rep-environment, icon: leaf }
   - id: protection
     type: features
-    demo: true
     items:
       - { id: prot-anonymous, icon: lock }
       - { id: prot-retaliation, icon: shield }
@@ -33,7 +32,6 @@ sections:
   - { id: form, type: form, form: speakup, band: true }
   - id: speakup-faq
     type: faq
-    demo: true
     items:
       - { id: sufaq-anonymous }
       - { id: sufaq-who }
@@ -44,7 +42,7 @@ translations:
   de-DE:
     status: published
     title: "Hinweisgebersystem"
-    summary: "Wer einen Missstand bemerkt, soll ihn ohne Sorge ansprechen können. Hier melden Sie Verstöße gegen Gesetze oder unsere Regeln, vertraulich und auf Wunsch anonym."
+    summary: "Wer einen Missstand bemerkt, soll ihn ohne Sorge ansprechen können. Hier melden Sie Verstöße gegen Gesetze oder Regeln, auf Wunsch anonym."
     texts:
       process:
         title: "Der Weg Ihrer Meldung"
@@ -56,24 +54,10 @@ translations:
         text: "Innerhalb von sieben Tagen bestätigen wir, dass Ihr Hinweis bei uns angekommen ist."
       su-review:
         title: "Prüfung"
-        text: "Eine unabhängige Stelle prüft Ihren Hinweis gründlich und klärt den Sachverhalt."
+        text: "Eine Person, die mit dem Vorfall nichts zu tun hat, prüft Ihren Hinweis und klärt den Sachverhalt."
       su-feedback:
         title: "Rückmeldung"
         text: "Spätestens nach drei Monaten erfahren Sie, welche Maßnahmen wir ergriffen haben oder planen."
-      protection:
-        title: "Wie wir Sie schützen"
-      prot-anonymous:
-        title: "Anonym möglich"
-        text: "Sie müssen Ihren Namen nicht nennen. Ihr Hinweis zählt auch ohne Absender."
-      prot-retaliation:
-        title: "Keine Nachteile"
-        text: "Wer in gutem Glauben meldet, hat keine Nachteile zu befürchten. Darauf können Sie sich verlassen."
-      prot-independent:
-        title: "Unabhängige Prüfung"
-        text: "Hinweise prüft eine externe Ombudsperson, nicht die betroffene Abteilung. Niemand urteilt in eigener Sache."
-      form:
-        title: "Hinweis abgeben"
-        text: "Nehmen Sie sich Zeit. Bitte machen Sie nur Angaben, die für den Vorfall wichtig sind."
       reportable:
         title: "Was Sie melden können"
         text: "Im Zweifel melden Sie lieber einmal zu viel. Wir prüfen jeden Hinweis und sagen Ihnen, wenn er nicht hierher gehört."
@@ -82,19 +66,33 @@ translations:
         text: "Verstöße gegen Strafrecht, Wettbewerbsrecht, Exportkontrolle oder andere Vorschriften, die das Hinweisgeberschutzgesetz nennt."
       rep-fraud:
         title: "Betrug und Korruption"
-        text: "Bestechung, geschönte Abrechnungen, Interessenkonflikte, die verschwiegen werden, oder Geld, das nicht dorthin fließt, wo es hingehört."
+        text: "Bestechung, geschönte Abrechnungen, verschwiegene Interessenkonflikte oder Geld, das nicht dorthin fließt, wo es hingehört."
       rep-privacy:
         title: "Datenschutz und Sicherheit"
         text: "Unbefugter Zugriff auf Kundendaten, verschwiegene Sicherheitsvorfälle oder Daten, die länger aufbewahrt werden als erlaubt."
       rep-safety:
         title: "Gesundheit und Arbeitsschutz"
-        text: "Gefahren am Arbeitsplatz, im Büro wie im Homeoffice, die jemand kennt und trotzdem nicht behebt."
+        text: "Gefahren bei der Arbeit, die jemand kennt und trotzdem nicht behebt."
       rep-conduct:
         title: "Diskriminierung und Belästigung"
-        text: "Benachteiligung, Mobbing oder Belästigung, gleich ob sie von Kolleginnen und Kollegen, Vorgesetzten oder Geschäftspartnerinnen und -partnern ausgeht."
+        text: "Benachteiligung, Mobbing oder Belästigung, gleich ob sie von Kolleginnen und Kollegen, Vorgesetzten oder Geschäftspartnern ausgeht."
       rep-environment:
         title: "Umwelt"
         text: "Verstöße gegen Umweltauflagen bei uns oder in unserer Lieferkette."
+      protection:
+        title: "Wie wir Sie schützen"
+      prot-anonymous:
+        title: "Anonym möglich"
+        text: "Sie müssen Ihren Namen nicht nennen. Ihr Hinweis zählt auch ohne Absender."
+      prot-retaliation:
+        title: "Keine Nachteile"
+        text: "Wer in gutem Glauben meldet, soll keine Nachteile erleiden. Das Gesetz schützt Sie dabei."
+      prot-independent:
+        title: "Keine Prüfung in eigener Sache"
+        text: "Niemand prüft einen Hinweis, der ihn selbst betrifft."
+      form:
+        title: "Hinweis abgeben"
+        text: "Die Meldestelle ist noch nicht eingerichtet. Solange kein Empfänger eingerichtet ist, verschickt das Formular nichts. Bis dahin können Sie sich an eine externe Meldestelle der Behörden wenden."
       speakup-faq:
         title: "Fragen zum Hinweisgebersystem"
         text: "Was Hinweisgeberinnen und Hinweisgeber wissen sollten, bevor sie schreiben."
@@ -103,7 +101,7 @@ translations:
         text: "Ja. Lassen Sie das Feld für die Antwortadresse leer, dann kennen wir Sie nicht. Mit einer anonymen Adresse, etwa einem eigens angelegten Postfach, können wir trotzdem Rückfragen stellen."
       sufaq-who:
         title: "Wer liest meinen Hinweis?"
-        text: "Eine externe Ombudsperson, die zur Verschwiegenheit verpflichtet und keinem unserer Bereiche unterstellt ist. Sie gibt nur weiter, was für die Klärung nötig ist."
+        text: "Die Meldestelle ist noch nicht eingerichtet. Sobald sie besteht, nennen wir hier, wer Hinweise liest. Diese Person ist zur Verschwiegenheit verpflichtet und gibt nur weiter, was für die Klärung nötig ist."
       sufaq-time:
         title: "Wann höre ich etwas?"
         text: "Den Eingang bestätigen wir innerhalb von sieben Tagen. Innerhalb von drei Monaten erfahren Sie, welche Maßnahmen ergriffen wurden, so wie es das Gesetz vorsieht."
@@ -116,7 +114,7 @@ translations:
   en-GB:
     status: published
     title: "Speak up"
-    summary: "Anyone who notices wrongdoing should be able to raise it without fear. Here you can report breaches of the law or of our rules, confidentially and, if you wish, anonymously."
+    summary: "Anyone who notices wrongdoing should be able to raise it without fear. Here you can report breaches of the law or of rules, anonymously if you wish."
     texts:
       process:
         title: "What happens to your report"
@@ -128,24 +126,10 @@ translations:
         text: "Within seven days we confirm that your report has reached us."
       su-review:
         title: "Review"
-        text: "An independent function reviews your report thoroughly and establishes the facts."
+        text: "A person who is not involved in the incident reviews your report and establishes the facts."
       su-feedback:
         title: "Feedback"
         text: "Within three months at the latest, we will tell you what action we have taken or are planning."
-      protection:
-        title: "How we protect you"
-      prot-anonymous:
-        title: "Anonymous if you wish"
-        text: "You do not have to give your name. Your report counts just as much without one."
-      prot-retaliation:
-        title: "No retaliation"
-        text: "Anyone who reports in good faith has nothing to fear. You can rely on that."
-      prot-independent:
-        title: "Independent review"
-        text: "An external ombudsperson reviews reports, never the department concerned. Nobody judges their own case."
-      form:
-        title: "Submit a report"
-        text: "Take your time. Please include only the details that matter for the incident."
       reportable:
         title: "What you can report"
         text: "If in doubt, report it. We would rather hear from you once too often than not at all. We review every report and tell you if it belongs somewhere else."
@@ -160,13 +144,27 @@ translations:
         text: "Unauthorised access to customer data, security incidents that were kept quiet, or data kept longer than allowed."
       rep-safety:
         title: "Health and safety"
-        text: "Hazards at work, in the office or at home, that someone knows about and still does not fix."
+        text: "Hazards at work that someone knows about and still does not fix."
       rep-conduct:
         title: "Discrimination and harassment"
         text: "Unfair treatment, bullying or harassment, whether it comes from colleagues, managers or business partners."
       rep-environment:
         title: "Environment"
         text: "Breaches of environmental rules within our company or in our supply chain."
+      protection:
+        title: "How we protect you"
+      prot-anonymous:
+        title: "Anonymous if you wish"
+        text: "You do not have to give your name. Your report counts just as much without one."
+      prot-retaliation:
+        title: "No retaliation"
+        text: "Anyone who reports in good faith must not suffer for it. The law protects you."
+      prot-independent:
+        title: "Nobody judges their own case"
+        text: "Nobody reviews a report that concerns themselves."
+      form:
+        title: "Submit a report"
+        text: "The reporting office is not set up yet. As long as no recipient is set up, the form sends nothing. Until then, you can turn to an external reporting office run by the authorities."
       speakup-faq:
         title: "Questions about speaking up"
         text: "What anyone who wants to raise a concern should know before writing."
@@ -175,7 +173,7 @@ translations:
         text: "Yes. Leave the reply address empty and we will not know who you are. With an anonymous address, such as a mailbox created just for this, we can still ask follow-up questions."
       sufaq-who:
         title: "Who reads my report?"
-        text: "An external ombudsperson bound by confidentiality and not reporting to any part of the company. They pass on only what is needed to resolve the matter."
+        text: "The reporting office is not set up yet. Once it exists, we will name here who reads reports. That person is bound by confidentiality and passes on only what is needed to resolve the matter."
       sufaq-time:
         title: "When will I hear back?"
         text: "We confirm receipt within seven days. Within three months we tell you what action has been taken, as the law requires."
@@ -187,73 +185,73 @@ translations:
         text: "Anyone who reports in good faith is protected, even if the suspicion is not confirmed. The only exception is a report you know to be false."
   tr-TR:
     status: published
-    title: "Etik bildirim: gördüğünüzü güvenle anlatın"
-    summary: "Bir usulsüzlüğü fark eden herkes, bunu kaygı duymadan dile getirebilmeli. Yasalara ya da kurallarımıza aykırı durumları burada gizlilik içinde, dilerseniz adınızı hiç vermeden bildirebilirsiniz."
+    title: "Etik bildirim"
+    summary: "Bir usulsüzlük gören kişi bunu korkmadan söyleyebilmelidir. Yasaya ya da kurallara aykırı durumları burada bildirebilirsiniz. Adınızı yazmak zorunda değilsiniz."
     texts:
       process:
-        title: "Bildiriminizin izlediği yol"
+        title: "Bildiriminize ne olur?"
       su-report:
-        title: "Bildiriminiz"
-        text: "Olayı formda kendi sözcüklerinizle anlatırsınız. E-posta adresi yazmak tamamen isteğe bağlıdır."
+        title: "Bildirimi gönderin"
+        text: "Olayı formda kendi sözlerinizle anlatın. E-posta adresi yazmak zorunda değilsiniz."
       su-confirm:
-        title: "Alındı bildirimi"
-        text: "Bildiriminizin bize ulaştığını yedi gün içinde doğrularız."
+        title: "Alındı bilgisi"
+        text: "Bildiriminizin bize ulaştığını yedi gün içinde size bildiririz."
       su-review:
         title: "İnceleme"
-        text: "Bağımsız bir birim bildiriminizi titizlikle inceler ve olayın aslını açıklığa kavuşturur."
+        text: "Olayla ilgisi olmayan bir kişi bildiriminizi inceler. Bu kişi olayın nasıl geliştiğini araştırır."
       su-feedback:
         title: "Geri bildirim"
-        text: "En geç üç ay içinde hangi önlemleri aldığımızı ya da almayı planladığımızı öğrenirsiniz."
+        text: "En geç üç ay içinde size bir bilgi veririz. Bu bilgide aldığımız ya da planladığımız önlemler yer alır."
+      reportable:
+        title: "Neleri bildirebilirsiniz?"
+        text: "Emin değilseniz yine de bildirin. Bildirimin fazlası, hiç bildirim gelmemesinden iyidir. Her bildirimi inceleriz. Bildirim başka bir yere aitse bunu size söyleriz."
+      rep-law:
+        title: "Yasaya aykırı durumlar"
+        text: "Ceza hukukuna, rekabet hukukuna ve ihracat kurallarına aykırı durumları bildirebilirsiniz. Bildirimde bulunanları koruyan yasanın saydığı diğer kurallar da bu kapsamdadır."
+      rep-fraud:
+        title: "Dolandırıcılık ve yolsuzluk"
+        text: "Rüşvet, sahte fatura ve gizlenen çıkar çatışması bu kapsamdadır. Yanlış yere giden para da bu kapsamdadır."
+      rep-privacy:
+        title: "Kişisel veriler ve güvenlik"
+        text: "Müşteri verisine izinsiz erişim bu kapsamdadır. Gizlenen güvenlik olayları da bu kapsamdadır. İzin verilen süreden uzun saklanan veri de bu kapsamdadır."
+      rep-safety:
+        title: "Sağlık ve iş güvenliği"
+        text: "Bir kişi işteki bir tehlikeyi bilip gidermiyorsa bunu bildirebilirsiniz."
+      rep-conduct:
+        title: "Ayrımcılık ve taciz"
+        text: "Haksız davranış, yıldırma ve taciz bu kapsamdadır. Bu davranış iş arkadaşından, yöneticiden ya da iş ortağından gelebilir."
+      rep-environment:
+        title: "Çevre"
+        text: "Şirketimizde ya da tedarik zincirimizde çevre kurallarına aykırı durumları bildirebilirsiniz."
       protection:
         title: "Sizi nasıl koruyoruz?"
       prot-anonymous:
-        title: "Anonim bildirim"
-        text: "Adınızı vermek zorunda değilsiniz. Altında bir ad olmasa da bildiriminiz aynı ciddiyetle ele alınır."
+        title: "İsterseniz adsız"
+        text: "Adınızı yazmak zorunda değilsiniz. Adsız bildirim de aynı değeri taşır."
       prot-retaliation:
-        title: "Zarar görmezsiniz"
-        text: "İyi niyetle bildirimde bulunan kimse bu yüzden hiçbir olumsuzlukla karşılaşmaz. Buna güvenebilirsiniz."
+        title: "Misilleme yok"
+        text: "İyi niyetle bildirimde bulunan kişi zarar görmemelidir. Yasa sizi bu konuda korur."
       prot-independent:
-        title: "Bağımsız inceleme"
-        text: "Bildirimleri ilgili birim değil, şirket dışından bir etik sorumlusu inceler. Kimse kendi davasında yargıç olmaz."
+        title: "Kimse kendi işine karar vermez"
+        text: "Hiç kimse kendisiyle ilgili bir bildirimi incelemez."
       form:
-        title: "Bildirim yapın"
-        text: "Acele etmeyin. Lütfen yalnız olayla ilgili önemli bilgileri yazın."
-      reportable:
-        title: "Neleri bildirebilirim?"
-        text: "Emin değilseniz bildirmekten çekinmeyin. Her bildirimi inceleriz. Bildirim başka bir yere aitse bunu size söyleriz."
-      rep-law:
-        title: "Yasalara aykırılık"
-        text: "Ceza hukuku, rekabet hukuku, ihracat denetimi ya da bildirimde bulunanları koruyan mevzuatın saydığı diğer kurallara aykırı davranışlar."
-      rep-fraud:
-        title: "Dolandırıcılık ve yolsuzluk"
-        text: "Rüşvet, makyajlanmış faturalar, gizlenen çıkar çatışmaları ya da olması gereken yere gitmeyen para."
-      rep-privacy:
-        title: "Veri koruma ve güvenlik"
-        text: "Müşteri verilerine yetkisiz erişim, örtbas edilen güvenlik olayları ya da izin verilen süreden uzun saklanan veriler."
-      rep-safety:
-        title: "İş sağlığı ve güvenliği"
-        text: "Ofiste ya da evden çalışırken ortaya çıkan, bilinen ama yine de giderilmeyen tehlikeler."
-      rep-conduct:
-        title: "Ayrımcılık ve taciz"
-        text: "Haksız muamele, yıldırma (mobbing) ya da taciz. Bu davranışlar iş arkadaşlarından, yöneticilerden ya da iş ortaklarından gelebilir."
-      rep-environment:
-        title: "Çevre"
-        text: "Şirketimizde ya da tedarik zincirimizde çevre kurallarına aykırı davranışlar."
+        title: "Bildirimi gönderin"
+        text: "Bildirim birimi henüz kurulmadı. Formun alıcısı kurulmadıysa form hiçbir şey göndermez. O zamana kadar resmî kurumların bildirim birimlerine başvurabilirsiniz."
       speakup-faq:
         title: "Etik bildirim hakkında sorular"
-        text: "Bir endişeyi dile getirmek isteyen herkesin yazmadan önce bilmesi gerekenler."
+        text: "Bir sorunu bildirmek isteyen kişi yazmadan önce bunları bilmelidir."
       sufaq-anonymous:
-        title: "Gerçekten adımı vermeden bildirebilir miyim?"
-        text: "Evet. Yanıt adresi alanını boş bırakırsanız kim olduğunuzu bilmeyiz. Yalnız bu iş için açtığınız bir e-posta kutusu gibi anonim bir adres verirseniz, size yine de soru sorabiliriz."
+        title: "Gerçekten adsız kalabilir miyim?"
+        text: "Evet. Cevap adresi alanını boş bırakırsanız kim olduğunuzu bilmeyiz. Bu iş için ayrı bir e-posta adresi de açabilirsiniz. Bu durumda size yine soru sorabiliriz."
       sufaq-who:
-        title: "Bildirimimi kim okuyor?"
-        text: "Sır saklama yükümlülüğü olan ve şirketin hiçbir birimine bağlı olmayan, dışarıdan bir etik sorumlusu okur. Bu kişi yalnız konunun çözümü için gereken bilgiyi aktarır."
+        title: "Bildirimimi kim okur?"
+        text: "Bildirim birimi henüz kurulmadı. Birim kurulunca bildirimleri kimin okuduğunu burada yazacağız. Bu kişi sır saklamakla yükümlüdür. Kişi yalnız sorunu çözmek için gereken bilgiyi başkasına verir."
       sufaq-time:
         title: "Ne zaman haber alırım?"
-        text: "Bildiriminizin ulaştığını yedi gün içinde onaylarız. Hangi önlemlerin alındığını, yasanın öngördüğü gibi üç ay içinde öğrenirsiniz."
+        text: "Bildirimin bize ulaştığını yedi gün içinde size bildiririz. Üç ay içinde de alınan önlemleri size anlatırız. Yasa bunu böyle ister."
       sufaq-external:
-        title: "Doğrudan resmî bir makama başvurabilir miyim?"
-        text: "Elbette. Örneğin Almanya'da Federal Adalet Dairesinin dış bildirim birimine başvurabilirsiniz. Önce bize yazmak zorunda değilsiniz."
+        title: "Doğrudan resmî bir kuruma başvurabilir miyim?"
+        text: "Elbette başvurabilirsiniz. Örneğin Almanya'da bu kurum Federal Adalet Dairesinin dış bildirim birimidir. Önce bize başvurmanız gerekmez."
       sufaq-wrong:
         title: "Şüphem yanlış çıkarsa ne olur?"
-        text: "Şüphe doğrulanmasa bile iyi niyetle bildirimde bulunan herkes korunur. Yalnız bile bile yapılan yanlış bildirimler bu korumanın dışında kalır."
+        text: "İyi niyetle bildirimde bulunan kişi korunur. Şüphe doğrulanmasa da bu koruma sürer. Yalnız bile bile yapılan yanlış bildirim korunmaz."

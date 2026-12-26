@@ -5,12 +5,11 @@ image: head-solutions
 sections:
   - id: outcomes
     type: stats
-    demo: true
     items:
-      - { id: out-approvals, value: 85, unit: percent }
-      - { id: out-tenant, value: 15 }
-      - { id: out-launch, value: 12 }
-      - { id: out-regions, value: 3 }
+      - { id: out-languages, value: 2 }
+      - { id: out-tools, value: 19 }
+      - { id: out-risk, value: 4 }
+      - { id: out-tasks, value: 148 }
   - { id: industries, type: collection, source: solutions, kind: industry, band: true }
   - { id: usecases, type: collection, source: solutions, kind: use_case }
   - id: bundle
@@ -26,120 +25,120 @@ translations:
   de-DE:
     status: published
     title: Lösungen
-    summary: "Jede Lösung beginnt bei einer Aufgabe, die im Alltag Zeit und Nerven kostet. Sie bündelt passende Produkte und Dienstleistungen zu einem Weg, den Sie Schritt für Schritt gehen können."
+    summary: "Jede Lösung zeigt, wie {{product}} eine konkrete Aufgabe löst, nach Branche oder Anwendungsfall. Sie nennt Produkte, Leistungen und den heutigen Stand."
     texts:
       outcomes:
-        title: Was sich messbar verändert
-        text: Zahlen aus den Pilotprojekten, gemessen vor und nach der Umstellung.
-      out-approvals:
-        title: kürzere Wartezeit auf eine Freigabe
-      out-tenant:
-        title: Minuten, bis ein neuer Mandant bereitsteht
-      out-launch:
-        title: Wochen bis zur ersten Fachanwendung
-      out-regions:
-        title: "Rechtsräume mit einem Fundament: DSGVO, KVKK und UK GDPR"
+        title: Die Grundlage in Zahlen
+        text: "Gezählt am 25. Dezember 2026 im Hauptzweig des Produkt-Repositorys. Die Zahlen stammen aus dem Code, nicht aus dem Betrieb. Die Oberfläche gibt es auf Englisch und Türkisch. Jede Änderung durch die KI gibt ein Mensch frei. Die Risikostufe legt der Server fest. Der Produktplan umfasst 235 Aufgaben."
+      out-languages:
+        title: Sprachen der Produktoberfläche
+      out-tools:
+        title: Eingebaute KI-Werkzeuge
+      out-risk:
+        title: Risikostufen für KI-Aktionen
+      out-tasks:
+        title: Planaufgaben mit zusammengeführtem Code
       industries:
         title: Nach Branche
-        text: "Für Branchen, in denen Vorschriften, Freigaben und vertrauliche Daten den Takt vorgeben."
+        text: "Für Branchen, in denen Vorschriften, Freigaben und vertrauliche Daten wichtig sind."
       usecases:
         title: Nach Anwendungsfall
         text: "Für Aufgaben, vor denen jedes SaaS-Produkt früher oder später steht."
       bundle:
         title: Was in jeder Lösung steckt
-        text: Eine Lösung ist kein Prospekt, sondern ein Weg. Auf jeder Lösungsseite finden Sie vier Dinge.
+        text: Auf jeder Lösungsseite finden Sie vier Dinge.
       bun-products:
         title: Die passenden Produkte
-        text: Welche Bausteine von {{product}} die Aufgabe tragen und welche Sie weglassen können.
+        text: Sie sehen, welche Bausteine von {{product}} die Aufgabe tragen.
       bun-services:
         title: Die passenden Dienstleistungen
-        text: Wo unser Team mit anpacken kann, von der Einführung bis zum Betrieb.
+        text: Sie sehen, wo unser Team helfen kann, von der Einführung bis zum Betrieb.
       bun-proof:
-        title: Ein Beleg aus der Praxis
-        text: Eine Kundengeschichte, die zeigt, wie die Lösung im Alltag aussieht.
+        title: Anwendungsbeispiele
+        text: Ein Anwendungsbeispiel zeigt Schritt für Schritt, wie die Lösung arbeitet. Die Beispiele beschreiben keine echten Kunden.
       bun-status:
         title: Ein ehrlicher Stand
-        text: Jede Fähigkeit trägt ihren Status. Sie wissen, was heute steht und was noch gebaut wird.
+        text: Jede Lösung trägt eine Statusangabe. Sie zeigt, was im Code fertig ist und was noch geplant ist.
       cta:
         title: "Ihr Vorhaben passt in keine Schublade?"
-        md: "Erzählen Sie uns, was Sie bauen wollen. Wir lesen genau, fragen nach, wo es nötig ist, und melden uns mit einem konkreten Vorschlag."
+        md: "Erzählen Sie uns, was Sie bauen wollen. Wir lesen genau und fragen nach, wo es nötig ist. Danach erhalten Sie einen konkreten Vorschlag."
   en-GB:
     status: published
     title: Solutions
-    summary: "Every solution starts with a task that eats into the working day. It then brings the right products and services together on a path you can walk one step at a time."
+    summary: "Each solution shows how {{product}} handles a real task, by industry or by use case. It names the products, the services and today's status."
     texts:
       outcomes:
-        title: What changes, measurably
-        text: Figures from the pilot projects, measured before and after the switch.
-      out-approvals:
-        title: shorter wait for an approval
-      out-tenant:
-        title: minutes until a new tenant is ready
-      out-launch:
-        title: weeks to the first business application
-      out-regions:
-        title: "legal regimes on one foundation: GDPR, KVKK and UK GDPR"
+        title: The foundation in numbers
+        text: "Counted on 25 December 2026 in the main branch of the product repository. The numbers come from the code, not from operation. The interface is available in English and Turkish. A person approves every change made by the AI. The server sets the risk level. The product plan has 235 tasks."
+      out-languages:
+        title: Product interface languages
+      out-tools:
+        title: Built-in AI tools
+      out-risk:
+        title: Risk levels for AI actions
+      out-tasks:
+        title: Plan tasks with merged code
       industries:
         title: By industry
-        text: "For industries where regulation, approvals and confidential data set the pace."
+        text: "For industries where regulation, approvals and confidential data matter."
       usecases:
         title: By use case
         text: "For tasks that every SaaS product faces sooner or later."
       bundle:
         title: What every solution contains
-        text: A solution is not a brochure but a path. Every solution page gives you four things.
+        text: Every solution page gives you four things.
       bun-products:
         title: The right products
-        text: Which building blocks of {{product}} carry the task, and which you can leave out.
+        text: You see which building blocks of {{product}} carry the task.
       bun-services:
         title: The right services
-        text: Where our team can lend a hand, from roll-out to day-to-day operation.
+        text: You see where our team can help, from implementation to operation.
       bun-proof:
-        title: Proof from practice
-        text: A customer story that shows what the solution looks like on an ordinary working day.
+        title: Use cases
+        text: A use case shows step by step how the solution works. The use cases do not describe real customers.
       bun-status:
         title: An honest status
-        text: Every capability carries its status. You know what is in place today and what is still being built.
+        text: Every solution carries a status label. It shows what is ready in the code and what is still planned.
       cta:
         title: "None of these quite fits?"
-        md: "Tell us what you want to build. We read carefully, ask where we need to, and come back with a concrete proposal."
+        md: "Tell us what you want to build. We read carefully and ask where we need to. You then receive a concrete proposal."
   tr-TR:
     status: published
     title: Çözümler
-    summary: "Her çözüm, iş gününüzü sessizce kemiren bir görevle başlar. Doğru ürünleri ve hizmetleri, adım adım yürüyebileceğiniz tek bir yolda buluşturur."
+    summary: "Her çözüm, {{product}} ürününün gerçek bir işi nasıl çözdüğünü anlatır. Sayfada ilgili ürünleri, hizmetleri ve bugünkü durumu görürsünüz."
     texts:
       outcomes:
-        title: Ölçülebilir biçimde neler değişiyor?
-        text: Pilot projelerden, geçişten önce ve sonra ölçülmüş rakamlar.
-      out-approvals:
-        title: onay için daha kısa bekleme
-      out-tenant:
-        title: dakikada yeni bir kiracı hazır
-      out-launch:
-        title: haftada ilk iş uygulaması
-      out-regions:
-        title: "hukuk düzeni tek temelde: GDPR, KVKK ve UK GDPR"
+        title: Rakamlarla temel yapı
+        text: "Bu rakamları 25 Aralık 2026 Cuma günü ürünün ana kodunda saydık. Rakamlar koddan gelir. Çalışan bir sistemde ölçülmediler. Ürünün ekranları İngilizce ve Türkçe çalışır. Yapay zekânın her değişikliğini bir kişi onaylar. Risk düzeyini sunucu belirler. Ürün planında toplam 235 görev var."
+      out-languages:
+        title: Ekran dili
+      out-tools:
+        title: Hazır yapay zekâ aracı
+      out-risk:
+        title: Yapay zekâ risk düzeyi
+      out-tasks:
+        title: Kodu birleşmiş plan görevi
       industries:
         title: Sektöre göre
-        text: "Mevzuatın, onay zincirlerinin ve gizli verilerin işin temposunu belirlediği sektörler için."
+        text: "Bu sektörlerde kurallar, onaylar ve gizli veriler önemlidir."
       usecases:
         title: Kullanım alanına göre
-        text: "Her SaaS ürününün er ya da geç karşısına çıkan işler için."
+        text: "SaaS, internet üzerinden kiralanan yazılımdır. Her SaaS ürünü er ya da geç bu işlerle karşılaşır."
       bundle:
-        title: Her çözümün içinde neler var?
-        text: Bir çözüm broşür değil, yürünecek bir yoldur. Her çözüm sayfasında dört şey bulursunuz.
+        title: Her çözümde neler var?
+        text: Her çözüm sayfasında dört şey bulursunuz.
       bun-products:
-        title: Doğru ürünler
-        text: "{{product}} ürününün hangi yapı taşlarının işi taşıdığını, hangilerini dışarıda bırakabileceğinizi görürsünüz."
+        title: Uygun ürünler
+        text: "İşi {{product}} ürününün hangi parçalarının taşıdığını görürsünüz."
       bun-services:
-        title: Doğru hizmetler
-        text: Kurulumdan günlük işletime kadar ekibimizin nerede elini taşın altına koyabileceğini görürsünüz.
+        title: Uygun hizmetler
+        text: Ekibimizin hangi işlerde yardım edebileceğini görürsünüz. Bu yardım kurulumdan işletime kadar sürebilir.
       bun-proof:
-        title: Sahadan bir kanıt
-        text: Çözümün sıradan bir iş gününde nasıl göründüğünü anlatan bir müşteri hikâyesi okursunuz.
+        title: Kullanım örnekleri
+        text: Kullanım örneği, çözümün nasıl çalıştığını adım adım anlatır. Örnekler gerçek müşterileri anlatmaz.
       bun-status:
-        title: Dürüst bir durum bilgisi
-        text: Her yetenek kendi durumunu taşır. Bugün neyin ayakta olduğunu ve neyin hâlâ yapıldığını bilirsiniz.
+        title: Dürüst durum bilgisi
+        text: Her çözüm bir durum etiketi taşır. Etiket, kodda neyin hazır olduğunu gösterir. Neyin planlandığını da gösterir.
       cta:
         title: "Planınız hiçbir kalıba sığmıyor mu?"
-        md: "Ne kurmak istediğinizi bize anlatın. Dikkatle okur, gereken yerde soru sorar ve size somut bir öneriyle döneriz."
+        md: "Ne kurmak istediğinizi bize yazın. Yazınızı dikkatle okuruz. Gerekirse size soru sorarız. Sonra size somut bir öneri göndeririz."

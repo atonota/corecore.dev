@@ -4,8 +4,7 @@ kind: industry
 owner: site-team
 image: solution-retail-ecommerce
 order: 5
-demo: true
-readiness: planned
+readiness: progress
 product_ids: [sdk, cloud]
 service_ids: [implementation, managed-operations]
 translations:
@@ -13,53 +12,71 @@ translations:
     status: published
     slug: handel-und-e-commerce
     title: "Handel und E-Commerce"
-    summary: "Kundenbeziehungen und Onlineshop auf einem gemeinsamen Fundament. CRM und Webshop sind für Phase P5 geplant."
-    outcome: "Neue Filiale an einem Tag angebunden statt in zwei Wochen"
+    summary: "Für Händler mit mehreren Marken oder Partnern: eine eigene Site je Marke, eigene Domains, türkische Formate und Apps nach Maß auf dem SDK."
+    outcome: "Eine eigene Site mit eigener Domain für jede Marke"
     blocks:
       audience:
         md: |
-          Eine Kundin bestellt online und reklamiert in der Filiale. Zwei Systeme kennen je eine Hälfte ihrer Geschichte, keines das Ganze. Kundendaten, Bestellungen und Rechnungen leben getrennt, und jede Schnittstelle dazwischen will gepflegt werden.
+          Diese Lösung richtet sich an Händler mit mehreren Marken, Filialen oder Vertriebspartnern.
 
-          Diese Lösung richtet sich an Handelsunternehmen mit mehreren Marken oder Filialen.
+          Jede Marke braucht eigene Daten, eine eigene Adresse und eigene Rechte. Partner sollen ihre Kunden betreuen, aber deren Geschäftsdaten nicht sehen. In der Türkei kommen Lira, Mehrwertsteuer und türkische Adressen hinzu.
       approach:
         md: |
-          - **CRM und Webshop** als Anwendungen auf {{product}}. Beide durchlaufen dieselbe Prüfliste wie {{app}}.
-          - **Ein Mandant je Marke**, jeder mit eigener Datenbank. So bleiben die Daten jeder Marke unter sich.
-          - **Bezahlung, Abonnements und E-Belege** aus der kaufmännischen Schicht.
-          - **Betrieb in der Cloud** über vier Umgebungen, von alpha bis production.
+          {{product}} bringt dafür diese Bausteine im Code mit:
+
+          - **Eine Site je Marke.** Jede Site hat eine eigene Datenbank. Die Daten einer Marke erreichen keine andere Site. [Mehr zur Mandantenfähigkeit](/~features/multi-tenancy)
+          - **Eigene Domain je Marke.** Die Marke beweist den Besitz mit einem DNS-TXT-Eintrag. Danach öffnet die Domain nur ihre Site.
+          - **Vertriebspartner.** Ein Wiederverkäufer sieht seine Kundenfirmen und deren Status. Geschäftsdaten der Kunden sieht er nicht.
+          - **Türkische Formate.** Zahlen, Datum und Lira erscheinen im türkischen Format. Mehrwertsteuervorlagen und eine Auswahl von Provinz und Bezirk sind vorhanden. Die vollständige amtliche Liste fehlt noch. [Mehr zur Lokalisierung](/~features/localisation)
+          - **Listen und Daten.** Gespeicherte Listenansichten, ein sicherer CSV-Export und eine Prüfung vor dem Tabellenimport stehen bereit.
+          - **Mobil offline.** Installierte Apps gleichen Daten offline ab. Der Test gegen einen laufenden Server steht noch aus.
+
+          Fertige Apps für Kundenbeziehungen oder einen Onlineshop gehören heute nicht zu {{product}}. Unser Team kann solche Apps mit dem SDK bauen. Die Umgebungen sind noch nicht installiert.
   en-GB:
     status: published
     slug: retail-and-e-commerce
     title: "Retail and e-commerce"
-    summary: "Customer relationships and an online shop on one shared foundation. CRM and Webshop are planned for phase P5."
-    outcome: "A new branch connected in a day, not a fortnight"
+    summary: "For retailers with several brands or partners: a site per brand, own domains, Turkish formats and custom apps built on the {{product}} SDK."
+    outcome: "A site with its own domain for every brand"
     blocks:
       audience:
         md: |
-          A customer orders online and brings her complaint to a branch. Two systems each know half of her story, and neither knows the whole. Customer data, orders and invoices live apart, and every interface in between needs looking after.
+          This solution is for retailers with several brands, branches or sales partners.
 
-          This solution is for retailers with several brands or branches.
+          Each brand needs its own data, its own address and its own rights. Partners should look after their customers without seeing their business data. In Türkiye, lira, VAT and Turkish addresses come on top.
       approach:
         md: |
-          - **CRM and Webshop** as applications on {{product}}. Both go through the same checklist as {{app}}.
-          - **One tenant per brand**, each with its own database, so every brand keeps its data to itself.
-          - **Payments, subscriptions and e-documents** from the commercial layer.
-          - **Operation in the cloud** across four environments, from alpha to production.
+          {{product}} provides these building blocks in code:
+
+          - **One site per brand.** Each site has its own database. The data of one brand never reaches another site. [More on multi-tenancy](/~features/multi-tenancy)
+          - **Own domain per brand.** The brand proves ownership with a DNS TXT record. After that, the domain opens only its own site.
+          - **Sales partners.** A reseller sees its customer companies and their status. It never sees their business data.
+          - **Turkish formats.** Numbers, dates and lira appear in Turkish format. VAT templates and a province and district selection are included. The full official list is not included yet. [More on localisation](/~features/localisation)
+          - **Lists and data.** Saved list views, a safe CSV export and a check before table import are ready.
+          - **Mobile offline.** Installed apps sync data offline. The test against a running server is still open.
+
+          Ready-made apps for customer relationships or an online shop are not part of {{product}} today. Our team can build such apps with the SDK. The environments are not installed yet.
   tr-TR:
     status: published
     slug: perakende-ve-e-ticaret
     title: "Perakende ve e-ticaret"
-    summary: "Müşteri ilişkileri ve çevrim içi mağaza, ortak tek bir temel üzerinde. CRM ve Webshop, P5 fazı için planlandı."
-    outcome: "Yeni mağaza iki haftada değil, tek günde bağlanır"
+    summary: "Bu çözüm birden çok markası olan perakendeciler içindir. Her marka ayrı bir site ve ayrı bir alan adı alır. Biçimler Türkiye'ye uygundur."
+    outcome: "Her markaya kendi alan adıyla ayrı bir site"
     blocks:
       audience:
         md: |
-          Bir müşteri siparişini internetten veriyor, şikâyetini ise şubeye getiriyor. İki sistemin her biri hikâyenin yarısını biliyor, hiçbiri tamamını. Müşteri verisi, siparişler ve faturalar ayrı adalarda yaşıyor ve aradaki her bağlantı ayrı bir bakım istiyor.
+          Bu çözüm birden çok markası, şubesi ya da satış ortağı olan perakendeciler içindir.
 
-          Bu çözüm, birden çok markası ya da şubesi olan perakendeciler içindir.
+          Her markanın kendi verisi, kendi adresi ve kendi yetkileri olmalıdır. İş ortakları kendi müşterileriyle ilgilenir. Ama iş ortakları müşterinin iş verisini görmemelidir. Türkiye'de lira, KDV ve Türkçe adres biçimleri de gerekir.
       approach:
         md: |
-          - **CRM ve Webshop**, {{product}} üzerinde çalışacak uygulamalar olarak planlandı. İkisi de {{app}} uygulamasıyla aynı kontrol listesinden geçecek.
-          - **Her markaya bir kiracı** ve her kiracıya kendi veri tabanı. Böylece her markanın verisi kendi içinde kalır.
-          - **Ödeme, abonelik ve e-belgeler** ticari katmandan gelir.
-          - **Bulutta işletim**, alpha'dan production'a uzanan dört ortamda yürür.
+          {{product}} bu iş için şu parçaları kodda getirir:
+
+          - **Her markaya bir site.** Her sitenin kendi veritabanı vardır. Bir markanın verisi başka siteye geçmez. [Çok kiracılı yapı sayfasını okuyun](/~features/multi-tenancy)
+          - **Her markaya kendi alan adı.** Marka alan adının sahibi olduğunu bir DNS kaydıyla gösterir. Sonra alan adı yalnız o markanın sitesini açar.
+          - **Satış ortakları.** Bayi kendi müşteri şirketlerini ve bu şirketlerin durumunu görür. Bayi müşterinin iş verisini görmez.
+          - **Türkiye'ye uygun biçimler.** Sayılar, tarihler ve lira Türkçe biçimde görünür. KDV şablonları ve il ilçe seçimi de vardır. Resmî il ilçe listesinin tamamı henüz eklenmedi. [Türkiye yerelleştirmesi sayfasını okuyun](/~features/localisation)
+          - **Listeler ve veri.** Kullanıcı liste görünümlerini kaydedebilir. CSV dışa aktarma güvenlidir. Sistem bir tabloyu içe almadan önce denetler.
+          - **Çevrim dışı mobil kullanım.** Kurulu uygulamalar veriyi internet olmadan da eşitler. Çalışan bir sunucuyla deneme henüz yapılmadı.
+
+          Bugün {{product}} içinde hazır bir müşteri ilişkileri uygulaması yok. Hazır bir internet mağazası uygulaması da yok. Ekibimiz bu uygulamaları SDK ile geliştirebilir. Ortamlar henüz kurulmadı.

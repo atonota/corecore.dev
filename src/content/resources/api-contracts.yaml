@@ -6,67 +6,188 @@ image: guide-api-contracts
 order: 4
 product_ids: [panel, sdk]
 solution_ids: [vertical-saas]
+sections:
+  - { id: areas, type: table, band: true }
 translations:
   de-DE:
     status: published
     slug: api-vertraege-mit-openapi
     title: API-Verträge mit OpenAPI
-    summary: "Backend und Panel reichen einander nie direkt die Hand. Zwischen ihnen steht ein Vertrag, festgehalten in OpenAPI-Dateien."
+    summary: "{{product}} beschreibt seine API in 27 Verträgen im Format OpenAPI 3.1. Hier steht, was sie abdecken und welche Regeln für jeden Aufruf gelten."
     body: |
-      ## Was ist ein API-Vertrag?
+      Ein API-Vertrag beschreibt, welche Endpunkte es gibt und welche Daten sie annehmen und liefern. OpenAPI ist ein offener Standard für solche Beschreibungen. Panel, Apps und externe Programme verlassen sich auf den Vertrag, nicht auf den Code dahinter.
 
-      Ein API-Vertrag beschreibt, welche Endpunkte es gibt und welche Daten sie annehmen und liefern. Man kann ihn sich wie die Norm für Stecker und Steckdose vorstellen: Was sich daran hält, passt zusammen. OpenAPI ist ein verbreitetes Dateiformat für solche Beschreibungen.
+      ## Die Verträge in Zahlen
 
-      ## Warum Verträge?
+      - 27 Vertragsdateien im Format OpenAPI 3.1. Eine davon beschreibt nur ein gemeinsames Schema für Preis und Steuer.
+      - 241 API-Operationen auf 230 Pfaden.
+      - 210 Server-Endpunkte stehen in einem Eigentümerregister. Ein Prüfskript vergleicht das Register mit dem Code.
 
-      Das Headless Panel kennt nur den Vertrag, nicht das, was dahinter geschieht. Ändert sich das Backend hinter dem Vertrag, arbeitet das Panel weiter, als wäre nichts gewesen. Ändert sich der Vertrag selbst, sehen beide Seiten die Änderung in derselben Datei, schwarz auf weiß.
+      Gezählt am 25. Dezember 2026 im Hauptzweig des Produkt-Repositorys. Die Tabelle unten zeigt die Bereiche.
+
+      ## Stabilitätsstufen
+
+      Jeder Endpunkt hat eine Stufe: `stable` oder `experimental`.
+
+      - Eine inkompatible Änderung an einem stabilen Endpunkt braucht eine neue Hauptversion.
+      - Vor dem Entfernen steht eine Abkündigung. Die Antwort trägt dann die Header `Deprecation` und `X-API-Deprecation`.
+      - Heute sind alle Endpunkte experimentell. Noch kein Endpunkt ist als stabil eingefroren.
+
+      ## Regeln für jeden Aufruf
+
+      - Schreibende Operationen nehmen einen Idempotenzschlüssel an. Ein wiederholter Aufruf wirkt dann nur einmal.
+      - Fehler kommen in einem gemeinsamen Format zurück.
+      - Ein Dienstkonto darf nur die Operationen aufrufen, die für es freigegeben sind. Ein widerrufener Schlüssel funktioniert nicht mehr.
+      - Modulaktionen können eine Version ihres Handlers nennen.
+      - Die Berechtigung entscheidet immer der Server. Ein Vertrag regelt die Form eines Aufrufs, nicht das Recht dazu. Mehr dazu unter [Identität und Zugriff](/~features/identity-access).
 
       ## Wo liegen die Verträge?
 
-      Die OpenAPI-Dateien erscheinen zusammen mit dem Backend-Code im Repository [{{backend_repo_name}}]({{backend_repo}}). Das Repository ist angelegt, doch Code liegt dort noch nicht.
-
-      ## Berechtigungen bleiben auf dem Server
-
-      Ein Vertrag regelt die Form eines Aufrufs, nicht das Recht dazu. Jeder Aufruf über die API folgt denselben Berechtigungen wie das Panel, Berichte, Exporte und die KI. Die Entscheidung fällt immer auf dem Server, ganz gleich, durch welche Tür eine Anfrage kommt.
+      Die Verträge liegen im Ordner `contracts` des öffentlichen Repositorys [{{backend_repo_name}}]({{backend_repo}}). Vertragstests prüfen die Dateien bei jeder Änderung. Wie Sie mit SDK und API arbeiten, beschreibt die Seite [SDK und API](/~features/api-sdk).
+    texts:
+      areas:
+        title: "Bereiche der API-Verträge"
+        caption: "Bereiche der API-Verträge mit der Zahl ihrer Operationen"
+        columns: ["Bereich", "Inhalt", "Operationen"]
+        rows:
+          - ["Identität", "Anmeldung, Abmeldung, Kontoverknüpfung, Firmenstatus, Rollen, Einladungen, Datenauskunft", "55"]
+          - ["Sites und Tarife", "Site-Einrichtung, Testphase, Teams, Preise in Lira, Verlängerung, Aufbewahrung, Löschhistorie", "33"]
+          - ["Zugriff", "Zugriffsregeln, Berechtigungen, Protokolle, Datensatz-Links, fortsetzbarer Upload", "24"]
+          - ["Mobil", "Offline-Abgleich für installierte Apps", "16"]
+          - ["Identitätsabgleich", "Identitätsereignisse, Abgleich, Fehlerwarteschlange, Einladungen, Löschung", "15"]
+          - ["Modell-Gateway", "Modellaufrufe, Verbrauch, Kontingent, Verbindungen, große Dateijobs", "15"]
+          - ["KI", "Agenten-Endpunkt, Agenten-Token, Vorschläge, Freigaben, Löschen von Protokollen", "11"]
+          - ["App-Module", "Manifest, Ein- und Ausschalten, Einrichtung, Upgrade, Vorschau vor dem Entfernen", "11"]
+          - ["Panel", "Start des Panels, Schema, Formularprüfungen, Berechnungen ohne Schreiben", "11"]
+          - ["Support-Zugang", "Support-Zugang mit Zustimmung der Firma", "7"]
+          - ["Listen", "Listenseiten, Gruppenzahlen, CSV-Export, versioniertes Speichern, Datenpaket", "6"]
+          - ["Anpassung", "Feldbezeichnungen, ausgeblendete Felder, Arbeitsbereich", "6"]
+          - ["Abonnement", "Verlängerung, Funktionsfreigabe, Tarifwechsel, Zahlungshinweis", "4"]
+          - ["Hilfe", "Hilfe zu Feld, Komponente und Seite", "4"]
+          - ["Wiederverkauf", "Kundenliste, Status, Anträge", "4"]
+          - ["Nächste Schritte", "Vorschläge für die nächste Aufgabe", "3"]
+          - ["Sechs kleine Bereiche", "Eigene Sitzungen, Domains, gespeicherte Listen, Benachrichtigungen, Antwortzeiten, Touren", "12"]
+          - ["Vier kleine Bereiche", "Rechnung, Datensatz-Kennungen, Importprüfung, Wechselkurse", "4"]
+          - ["Preis und Steuer", "Gemeinsames Schema ohne eigene Pfade", "0"]
   en-GB:
     status: published
     slug: api-contracts-with-openapi
     title: API contracts with OpenAPI
-    summary: "The back end and the panel never shake hands directly. Between them stands a contract, set down in OpenAPI files."
+    summary: "{{product}} describes its API in 27 OpenAPI 3.1 contracts. Here is what they cover and which rules apply to every call."
     body: |
-      ## What is an API contract?
+      An API contract describes which endpoints exist and which data they accept and return. OpenAPI is an open standard for such descriptions. The panel, apps and external programs rely on the contract, not on the code behind it.
 
-      An API contract describes which endpoints exist and which data they accept and return. Think of it as the standard for plug and socket: whatever follows it fits together. OpenAPI is a widely used file format for such descriptions.
+      ## The contracts in numbers
 
-      ## Why contracts?
+      - 27 contract files in OpenAPI 3.1 format. One of them only describes a shared schema for price and tax.
+      - 241 API operations on 230 paths.
+      - 210 server endpoints are listed in an ownership registry. A check script compares the registry with the code.
 
-      The headless panel knows only the contract, not what happens behind it. If the back end changes behind the contract, the panel carries on as if nothing had happened. If the contract itself changes, both sides see the change in the same file, in black and white.
+      Counted on 25 December 2026 in the main branch of the product repository. The table below shows the areas.
+
+      ## Stability levels
+
+      Every endpoint has a level: `stable` or `experimental`.
+
+      - A breaking change to a stable endpoint needs a new major version.
+      - Removal is announced first. The response then carries the `Deprecation` and `X-API-Deprecation` headers.
+      - Today every endpoint is experimental. No endpoint has been frozen as stable yet.
+
+      ## Rules for every call
+
+      - Write operations accept an idempotency key. A repeated call then takes effect only once.
+      - Errors come back in one shared format.
+      - A service account may call only the operations granted to it. A revoked key stops working.
+      - Module actions can name a version of their handler.
+      - The server always decides on permissions. A contract governs the shape of a call, not the right to make it. More under [identity and access](/~features/identity-access).
 
       ## Where are the contracts?
 
-      The OpenAPI files will be published with the back-end code in the [{{backend_repo_name}}]({{backend_repo}}) repository. The repository exists, but it holds no code yet.
-
-      ## Permissions stay on the server
-
-      A contract governs the shape of a call, not the right to make it. Every call through the API follows the same permission rules as the panel, reports, exports and AI. The decision is always made on the server, whichever door a request comes through.
+      The contracts are in the `contracts` folder of the public [{{backend_repo_name}}]({{backend_repo}}) repository. Contract tests check the files on every change. The [SDK and API](/~features/api-sdk) page describes how to work with both.
+    texts:
+      areas:
+        title: "Areas of the API contracts"
+        caption: "Areas of the API contracts with their number of operations"
+        columns: ["Area", "What it covers", "Operations"]
+        rows:
+          - ["Identity", "Sign-in, sign-out, account linking, company status, roles, invitations, personal data requests", "55"]
+          - ["Sites and plans", "Site set-up, trials, teams, lira prices, renewal, retention, deletion history", "33"]
+          - ["Access", "Access rules, permissions, logs, record links, resumable upload", "24"]
+          - ["Mobile", "Offline sync for installed apps", "16"]
+          - ["Identity sync", "Identity events, reconcile, dead-letter queue, invitations, deletion", "15"]
+          - ["Model gateway", "Model calls, usage, quota, connections, large file jobs", "15"]
+          - ["AI", "Agent endpoint, agent token, proposals, approvals, log purge", "11"]
+          - ["App modules", "Manifest, enable and disable, set-up, upgrade, removal preview", "11"]
+          - ["Panel", "Panel start, schema, form checks, read-only calculations", "11"]
+          - ["Support access", "Support access with the company's consent", "7"]
+          - ["Lists", "List pages, group counts, CSV export, versioned save, data package", "6"]
+          - ["Customisation", "Field labels, hidden fields, workspace", "6"]
+          - ["Subscription", "Renewal, feature decision, plan change, payment notice", "4"]
+          - ["Help", "Help for fields, components and pages", "4"]
+          - ["Reselling", "Customer list, status, requests", "4"]
+          - ["Next steps", "Suggestions for the next task", "3"]
+          - ["Six small areas", "Own sessions, domains, saved lists, notifications, response times, tours", "12"]
+          - ["Four small areas", "Invoice, record identifiers, import check, exchange rates", "4"]
+          - ["Price and tax", "Shared schema without paths of its own", "0"]
   tr-TR:
     status: published
     slug: openapi-ile-api-sozlesmeleri
     title: "OpenAPI ile API sözleşmeleri"
-    summary: "Arka uç ile panel hiçbir zaman doğrudan el sıkışmaz. Aralarında, OpenAPI dosyalarına yazılmış bir sözleşme durur."
+    summary: "{{product}} kendi API yapısını OpenAPI 3.1 biçimindeki 27 sözleşmeyle anlatır. Bu rehber sözleşmelerin kapsamını ve kurallarını açıklar."
     body: |
-      ## API sözleşmesi nedir?
+      API, programların birbiriyle konuştuğu kapıdır. Bu kapının her girişine uç denir. API sözleşmesi hangi uçların bulunduğunu anlatır. Sözleşme her ucun hangi bilgiyi alıp verdiğini de anlatır. OpenAPI, bu tür sözleşmeler için açık bir standarttır. Panel, uygulamalar ve dış programlar sözleşmeye güvenir.
 
-      API sözleşmesi, hangi uç noktaların bulunduğunu ve her uç noktanın hangi veriyi alıp hangi veriyi döndürdüğünü tarif eder. Onu fişle prizin ölçülerini belirleyen bir standart gibi düşünebilirsiniz: bu ölçülere uyan her parça ötekine oturur. OpenAPI, bu tür tanımlar için yaygın kullanılan bir dosya biçimidir.
+      ## Rakamlarla sözleşmeler
 
-      ## Neden sözleşme?
+      Ürün deposunda şunlar bulunur:
 
-      Headless panel yalnızca sözleşmeyi tanır, ardında olup biteni bilmez. Arka uç sözleşmenin gerisinde değişirse panel hiçbir şey olmamış gibi çalışmayı sürdürür. Sözleşmenin kendisi değişirse iki taraf da bu değişikliği aynı dosyada, satır satır görür.
+      - OpenAPI 3.1 biçiminde 27 sözleşme dosyası. Bu dosyalardan biri yalnız fiyat ve vergi biçimini tanımlar.
+      - 230 adreste toplam 241 API işlemi.
+      - Bir kayıt listesinde 210 sunucu ucu. Bir denetim betiği bu listeyi kodla karşılaştırır.
+
+      Bu sayıları 25 Aralık 2026 Cuma günü ana dalda saydık. Aşağıdaki tablo sözleşmelerin alanlarını gösterir.
+
+      ## Kararlılık düzeyleri
+
+      Her ucun bir düzeyi vardır. Düzeyin adı `stable` ya da `experimental` olur. Birincisi kararlı, ikincisi deneme düzeyidir.
+
+      - Kararlı bir uç uyumsuz biçimde değişecekse yeni bir ana sürüm gerekir.
+      - Bir uç kaldırılmadan önce duyurulur. Yanıtta `Deprecation` ve `X-API-Deprecation` başlıkları görünür.
+      - Bugün bütün uçlar deneme düzeyindedir. Hiçbir uç henüz kararlı düzeye geçmedi.
+
+      ## Her çağrı için geçerli kurallar
+
+      - Yazma işlemi bir tekrar anahtarı alabilir. Aynı istek iki kez gelirse sistem onu yalnız bir kez işler.
+      - Hatalar ortak bir biçimle döner.
+      - Hizmet hesabı yalnız kendisine izin verilen işlemleri çağırır. İptal edilen anahtar artık çalışmaz.
+      - Modül işlemleri kendi sürümlerini belirtebilir.
+      - İzin kararını her zaman sunucu verir. Sözleşme yalnız çağrının biçimini belirler. Ayrıntılar [kimlik ve erişim](/~features/identity-access) sayfasındadır.
 
       ## Sözleşmeler nerede?
 
-      OpenAPI dosyaları arka uç koduyla birlikte [{{backend_repo_name}}]({{backend_repo}}) deposunda yayımlanacak. Depo açıldı, ama içinde henüz kod yok.
-
-      ## Yetki sunucuda kalır
-
-      Sözleşme bir çağrının biçimini belirler, o çağrıyı yapma hakkını değil. API üzerinden gelen her çağrı, panel, raporlar, dışa aktarımlar ve AI ile aynı yetki kurallarına uyar. Bir istek hangi kapıdan gelirse gelsin, karar her zaman sunucuda verilir.
+      Sözleşmeler [{{backend_repo_name}}]({{backend_repo}}) deposunun `contracts` klasöründedir. Bu depo herkese açıktır. Sözleşme testleri her değişiklikte dosyaları denetler. SDK ve API ile çalışmayı [SDK ve API](/~features/api-sdk) sayfası anlatır.
+    texts:
+      areas:
+        title: "API sözleşmelerinin alanları"
+        caption: "API sözleşmelerinin alanları ve işlem sayıları"
+        columns: ["Alan", "Kapsam", "İşlem sayısı"]
+        rows:
+          - ["Kimlik", "Oturum açma, oturum kapatma, hesap bağlama, şirket durumu, roller, davetler, kişisel veri isteği", "55"]
+          - ["Siteler ve planlar", "Site kurulumu, deneme süresi, ekipler, lira fiyatı, yenileme, saklama, silme geçmişi", "33"]
+          - ["Erişim", "Erişim kuralları, izinler, kayıt geçmişi, kayıt bağlantıları, kaldığı yerden süren yükleme", "24"]
+          - ["Mobil", "Kurulu uygulamalar için çevrim dışı eşitleme", "16"]
+          - ["Kimlik eşitleme", "Kimlik olayları, eşitleme, hatalı olay kuyruğu, davetler, silme", "15"]
+          - ["Model geçidi", "Model çağrıları, kullanım, kota, bağlantılar, büyük dosya işleri", "15"]
+          - ["Yapay zekâ", "Ajan ucu, ajan anahtarı, öneriler, onaylar, kayıt temizliği", "11"]
+          - ["Uygulama modülleri", "Tanım dosyası, açma ve kapatma, kurulum, güncelleme, kaldırma önizlemesi", "11"]
+          - ["Panel", "Panelin açılışı, şema, form denetimi, yazmadan hesaplama", "11"]
+          - ["Destek erişimi", "Şirket onayıyla destek erişimi", "7"]
+          - ["Listeler", "Liste sayfaları, grup sayıları, CSV dışa aktarma, sürümlü kayıt, veri paketi", "6"]
+          - ["Özelleştirme", "Alan adları, gizli alanlar, çalışma alanı", "6"]
+          - ["Abonelik", "Yenileme, özellik kararı, plan değişikliği, ödeme bildirimi", "4"]
+          - ["Yardım", "Alan, bileşen ve sayfa yardımı", "4"]
+          - ["Bayilik", "Müşteri listesi, durum, başvurular", "4"]
+          - ["Sonraki adım", "Sıradaki iş için öneriler", "3"]
+          - ["Altı küçük alan", "Kişinin kendi oturumları, alan adları, kayıtlı listeler, bildirimler, yanıt süreleri, tanıtım turları", "12"]
+          - ["Dört küçük alan", "Fatura, kayıt kimlikleri, içe aktarma denetimi, döviz kurları", "4"]
+          - ["Fiyat ve vergi", "Kendi adresi olmayan ortak şema", "0"]

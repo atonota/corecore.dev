@@ -1,3 +1,4 @@
+# No approved open position (owner's decision of 26 December 2026: no invented job ads). Draft until a real role opens.
 id: technical-writer
 type: job
 owner: site-team
@@ -7,7 +8,7 @@ level: mid
 old_slugs: { de-DE: technische-redaktion, en-GB: technical-writer, tr-TR: teknik-yazar }
 translations:
   de-DE:
-    status: published
+    status: draft
     slug: mid-level-technical-writer
     title: "Mid-Level Technical Writer (m/w/d)"
     summary: "Sie finden die Worte, mit denen Menschen unsere Software verstehen, auf Deutsch und auf Englisch. Mal ist es ein Leitfaden über mehrere Seiten, mal die Beschriftung eines einzigen Knopfes."
@@ -30,7 +31,7 @@ translations:
       - Gehalt zwischen 40.000 € und 48.000 € im Jahr bei 30 Wochenstunden.
       - Freie Einteilung der Arbeitszeit, so wie es zu Ihrer Woche passt.
   en-GB:
-    status: published
+    status: draft
     slug: mid-level-technical-writer
     title: "Mid-level Technical Writer"
     summary: "You find the words that help people understand our software, in German and in English. Sometimes that means a guide several pages long, sometimes the label on a single button."
@@ -53,7 +54,7 @@ translations:
       - A salary between €40,000 and €48,000 a year for 30 hours.
       - Flexible working hours, arranged to suit your week.
   tr-TR:
-    status: published
+    status: draft
     slug: mid-level-teknik-yazar
     title: "Mid-Level Teknik Yazar"
     summary: "Yazılımımızı insanlara anlatan kelimeleri Almanca ve İngilizce olarak siz bulursunuz. Bu bazen sayfalarca süren bir rehber olur, bazen de tek bir düğmenin üzerindeki birkaç harf."

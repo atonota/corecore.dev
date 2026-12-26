@@ -2,79 +2,170 @@ id: data_processing
 type: page
 owner: site-team
 legal: true
-demo: true
+# Draft agreement page, awaiting legal review. Measures: product code on the main branch (see
+# urun-gercekleri.md, sections 7 and 8, and the deploy notes). Retention values: product code and the
+# owner's decision of 26 December 2026 (sign-in logs 25 months). The request section stays demo:
+# no agreement text is ready for signature and the contact form sends nothing yet.
 sections:
-  - { id: subject, type: prose, demo: true }
-  - { id: duties, type: prose, demo: true }
-  - { id: measures, type: prose, demo: true }
+  - { id: status, type: prose }
+  - { id: subject, type: prose }
+  - { id: duties, type: prose }
+  - { id: measures, type: prose }
+  - { id: retention, type: prose }
   - { id: request, type: cta, target: contact, intent: sales, demo: true }
 translations:
   de-DE:
     status: published
     title: Auftragsverarbeitungsvertrag
-    summary: Der Auftragsverarbeitungsvertrag regelt, wie wir personenbezogene Daten in Ihrem Auftrag verarbeiten.
+    summary: So verarbeiten wir personenbezogene Daten in Ihrem Auftrag. Die Seite nennt die Schutzmaßnahmen im Code und die Speicherfristen.
     texts:
+      status:
+        title: Der Stand heute
+        md: |
+          {{product}} ist noch nicht installiert. Heute verarbeiten wir keine Kundendaten.
+
+          Diese Seite beschreibt den Entwurf des Vertrags. Sie nennt außerdem die Schutzmaßnahmen, die es im Code des Produkts schon gibt.
       subject:
         title: Gegenstand und Dauer
-        md: Wir verarbeiten personenbezogene Daten ausschließlich, um den vereinbarten Dienst zu erbringen. Der Vertrag gilt für die Laufzeit des Hauptvertrags.
+        md: Wir verarbeiten personenbezogene Daten nur, um den vereinbarten Dienst zu erbringen. Der Vertrag gilt für die Laufzeit des Hauptvertrags.
       duties:
         title: Pflichten des Auftragsverarbeiters
         md: |
-          - Verarbeitung ausschließlich auf dokumentierte Weisung des Kunden.
-          - Verpflichtung aller Personen mit Zugriff auf die Daten zur Vertraulichkeit.
-          - Unterstützung bei Anfragen betroffener Personen.
-          - Unverzügliche Meldung von Datenschutzverletzungen.
-          - Löschung oder Rückgabe aller Daten nach Vertragsende.
+          Art. 28 DSGVO schreibt diese Pflichten vor. Der Vertrag enthält sie:
+
+          - Wir verarbeiten Daten nur auf dokumentierte Weisung des Kunden.
+          - Alle Personen mit Zugriff auf die Daten sind zur Vertraulichkeit verpflichtet.
+          - Wir unterstützen den Kunden bei Anfragen betroffener Personen.
+          - Wir melden Datenschutzverletzungen unverzüglich.
+          - Nach Vertragsende löschen wir alle Daten oder geben sie zurück.
       measures:
         title: Technische und organisatorische Maßnahmen
-        md: Getrennte Datenbanken je Mandant, verschlüsselte Übertragung, rollenbasierte Zugriffsrechte, protokollierte Verwaltungsaktionen und regelmäßige Sicherungen.
+        md: |
+          Diese Maßnahmen gibt es im Code des Produkts. Sie wirken, sobald die Umgebungen installiert sind.
+
+          - **Eigene Datenbank je Unternehmen.** Jedes Unternehmen hat eine eigene Website mit eigener Datenbank.
+          - **Zugriffsregeln auf drei Ebenen.** Eine Rollenberechtigung öffnet eine Aktion. Eine Zugriffsregel begrenzt die Datensätze, die eine Person sieht. Feldberechtigungen sperren einzelne Felder.
+          - **Unveränderliche Prüfhistorie.** Die Anwendung lässt niemanden einen Eintrag in der Prüfhistorie ändern oder löschen.
+          - **Erneute Anmeldung für heikle Vorgänge.** Liegt die letzte Anmeldung mehr als fünf Minuten zurück, muss sich die Person erneut anmelden.
+          - **Prüfung hochgeladener Dateien.** Das System prüft jede Datei anhand ihres Inhalts. Es lehnt Dateien über 25 MB ab. Es lehnt auch Programme und aktive Webinhalte ab. Es entfernt Metadaten aus Bildern, zum Beispiel den Aufnahmeort.
+          - **Netzwerkfreigabe für Unternehmen.** Ein Unternehmen kann den Zugang auf seine eigenen Netzwerke begrenzen. Kann das System diese Einstellung nicht lesen, sperrt es den Zugang.
+          - **Feldregeln für die KI.** Geheimnisse und Passwörter erreichen das KI-Modell nie. Personenbezogene Daten werden maskiert, bevor sie den Server verlassen.
+          - **Sicherung vor jeder Auslieferung.** Vor jeder Auslieferung legt das System eine Sicherung an und prüft sie mit Prüfsummen. Zeitgesteuerte Sicherungen sind noch nicht eingerichtet.
+      retention:
+        title: Speicherfristen
+        md: |
+          - **Anmeldeprotokolle:** 25 Monate.
+          - **Sitzung in der Anwendung:** Sie endet nach 1 Stunde ohne Aktivität, spätestens nach 24 Stunden.
+          - **Protokoll der KI-Aktionen:** mindestens 365 Tage.
+          - **KI-Vorschläge:** 30 Tage nach der Entscheidung oder nach ihrem Ablauf.
+          - **Verlauf der KI-Gespräche:** 90 Tage.
+          - **Sicherungen archivierter Websites:** mindestens 6 Monate.
+          - **Gelöschte Konten:** Das System anonymisiert die Angaben, die eine Person erkennbar machen. Geschäftsunterlagen bleiben erhalten.
       request:
-        title: Vertrag anfordern
-        md: Den unterschriftsreifen Vertrag erhalten Sie von unserem Vertriebsteam.
-        button: Vertrag anfordern
+        title: Fragen zum Vertrag
+        md: Der Vertrag ist heute ein Entwurf. Fragen dazu können Sie über die Kontaktseite stellen.
+        button: Frage stellen
   en-GB:
     status: published
     title: Data processing agreement
-    summary: The data processing agreement sets out how we process personal data on your behalf.
+    summary: How we process personal data on your behalf. This page lists the protective measures in the code and the retention periods.
     texts:
+      status:
+        title: Where things stand today
+        md: |
+          {{product}} is not deployed yet. We process no customer data today.
+
+          This page describes the draft agreement. It also lists the protective measures that already exist in the product code.
       subject:
         title: Subject and duration
-        md: We process personal data solely to provide the agreed service. The agreement runs for the term of the main contract.
+        md: We process personal data only to provide the agreed service. The agreement runs for the term of the main contract.
       duties:
         title: Duties of the processor
         md: |
-          - Processing solely on documented instructions from the customer.
-          - A duty of confidentiality for everyone with access to the data.
-          - Assistance with requests from data subjects.
-          - Notification of personal data breaches without undue delay.
-          - Deletion or return of all data when the contract ends.
+          Article 28 GDPR requires these duties. The agreement contains them:
+
+          - We process data only on documented instructions from the customer.
+          - Everyone with access to the data is bound by confidentiality.
+          - We help the customer with requests from data subjects.
+          - We report personal data breaches without undue delay.
+          - When the contract ends, we delete or return all data.
       measures:
         title: Technical and organisational measures
-        md: Separate databases per tenant, encryption in transit, role-based access rights, logged administrative actions and regular backups.
+        md: |
+          These measures exist in the product code. They take effect once the environments are installed.
+
+          - **A separate database per company.** Each company has its own site with its own database.
+          - **Access rules on three levels.** A role permission opens an action. An access rule limits the records a person sees. Field permissions close single fields.
+          - **Append-only audit history.** The application lets nobody edit or delete an entry in the audit history.
+          - **Fresh sign-in for sensitive operations.** If the last sign-in is more than five minutes old, the person must sign in again.
+          - **Checks on uploaded files.** The system checks each file by its content. It refuses files over 25 MB. It also refuses programs and active web content. It removes metadata from images, for example the place a photo was taken.
+          - **Network allow-list for companies.** A company can limit access to its own networks. If the system cannot read this setting, it blocks access.
+          - **Field rules for the AI.** Secrets and passwords never reach the AI model. Personal data is masked before it leaves the server.
+          - **A backup before each deploy.** Before each deploy, the system makes a backup and verifies it with checksums. Scheduled backups are not set up yet.
+      retention:
+        title: Retention periods
+        md: |
+          - **Sign-in logs:** 25 months.
+          - **Session in the application:** it ends after 1 hour without activity and after 24 hours at the latest.
+          - **Log of AI actions:** at least 365 days.
+          - **AI proposals:** 30 days after the decision or after they expire.
+          - **History of AI conversations:** 90 days.
+          - **Backups of archived sites:** at least 6 months.
+          - **Deleted accounts:** the system anonymises the details that identify a person. Business records are kept.
       request:
-        title: Request the agreement
-        md: Our sales team will send you the agreement ready for signature.
-        button: Request the agreement
+        title: Questions about the agreement
+        md: The agreement is a draft today. You can ask about it through the contact page.
+        button: Ask a question
   tr-TR:
     status: published
     title: Veri işleme sözleşmesi
-    summary: Veri işleme sözleşmesi, kişisel verileri sizin adınıza nasıl işlediğimizi düzenler.
+    summary: Kişisel verileri sizin adınıza nasıl işlediğimizi anlatır. Sayfa koddaki koruma önlemlerini ve saklama sürelerini gösterir.
     texts:
+      status:
+        title: Bugünkü durum
+        md: |
+          {{product}} henüz kurulmadı. Bugün hiçbir müşteri verisini işlemiyoruz.
+
+          Bu sayfa sözleşmenin taslağını anlatır. Sayfa, ürünün kodunda bugün bulunan koruma önlemlerini de gösterir.
       subject:
         title: Konu ve süre
-        md: Kişisel verileri yalnızca kararlaştırılan hizmeti sunmak için işleriz. Bu sözleşme, ana sözleşme yürürlükte kaldığı sürece geçerlidir.
+        md: Kişisel verileri yalnız kararlaştırılan hizmeti sunmak için işleriz. Bu sözleşme, ana sözleşme sürdükçe geçerlidir.
       duties:
         title: Veri işleyenin yükümlülükleri
         md: |
-          - Veriler yalnızca müşterinin belgelenmiş talimatıyla işlenir.
-          - Verilere erişen herkes gizlilik yükümlülüğü altındadır.
-          - İlgili kişilerin başvurularında müşteriye destek olunur.
-          - Kişisel veri ihlalleri gereksiz bir gecikme olmadan bildirilir.
-          - Sözleşme sona erdiğinde bütün veriler silinir ya da iade edilir.
+          GDPR'ın 28. maddesi bu yükümlülükleri ister. GDPR, Avrupa Birliği'nin veri koruma tüzüğüdür. Sözleşme bu yükümlülükleri içerir:
+
+          - Verileri yalnız müşterinin yazılı talimatıyla işleriz.
+          - Verilere erişen herkes bilgileri gizli tutmak zorundadır.
+          - Kişiler verileri için başvurursa müşteriye yardım ederiz.
+          - Bir veri ihlali olursa bunu hemen bildiririz.
+          - Sözleşme bitince bütün verileri sileriz ya da geri veririz.
       measures:
-        title: Teknik ve idari tedbirler
-        md: Her kiracı için ayrı veri tabanı, şifreli veri aktarımı, rollere dayalı erişim hakları, kayda geçen yönetim işlemleri ve düzenli yedekleme.
+        title: Teknik ve idari önlemler
+        md: |
+          Bu önlemler ürünün kodunda vardır. Ortamlar kurulunca önlemler çalışmaya başlar.
+
+          - **Her şirkete ayrı veri tabanı.** Her şirketin kendi sitesi ve kendi veri tabanı vardır.
+          - **Üç düzeyde erişim kuralı.** Rol izni bir işlemi açar. Erişim kuralı, kişinin gördüğü kayıtları sınırlar. Alan izni tek tek alanları kapatır.
+          - **Değiştirilemeyen işlem geçmişi.** Uygulama, işlem geçmişindeki kayıtların değiştirilmesine izin vermez. Uygulama bu kayıtların silinmesine de izin vermez.
+          - **Önemli işlemlerde yeniden giriş.** Son giriş beş dakikadan eskiyse kişi yeniden giriş yapmalıdır.
+          - **Yüklenen dosyaların denetimi.** Sistem her dosyayı içeriğine bakarak denetler. Sistem 25 MB üstündeki dosyaları reddeder. Sistem programları ve sayfada çalışabilen içerikleri de reddeder. Sistem resimlerdeki ek bilgileri siler. Örneğin fotoğrafın çekildiği yer bu bilgilerdendir.
+          - **Kurumsal ağ izni.** Bir şirket, erişimi kendi ağlarıyla sınırlayabilir. Sistem bu ayarı okuyamazsa erişimi kapatır.
+          - **Yapay zekâ için alan kuralları.** Gizli bilgiler ve parolalar yapay zekâ modeline hiç ulaşmaz. Sistem kişisel verileri sunucudan çıkmadan önce gizler.
+          - **Her yeni sürümden önce yedek.** Sistem yeni sürümü kurmadan önce bir yedek alır. Sistem yedeği sağlama değerleriyle denetler. Sağlama değeri, dosyanın bozulmadığını gösteren kısa bir sayıdır. Belirli saatlerde kendiliğinden alınan yedekler henüz kurulmadı.
+      retention:
+        title: Saklama süreleri
+        md: |
+          Sistem verileri şu sürelerle saklar:
+
+          - Giriş kayıtlarını 25 ay saklar.
+          - Uygulamadaki oturumu 1 saat işlem yapılmazsa kapatır. Oturum en geç 24 saat sonra kapanır.
+          - Yapay zekâ işlemlerinin kaydını en az 365 gün saklar.
+          - Yapay zekâ önerilerini karardan ya da sürelerinin dolmasından sonra 30 gün saklar.
+          - Yapay zekâ konuşmalarının geçmişini 90 gün saklar.
+          - Arşivlenen sitelerin yedeklerini en az 6 ay saklar.
+          - Bir hesap silinince kişiyi tanıtan bilgileri anonim yapar. Anonim, bilginin artık kimseyi göstermemesidir. Sistem iş kayıtlarını korur.
       request:
-        title: Sözleşmeyi isteyin
-        md: İmzaya hazır sözleşmeyi satış ekibimiz size gönderir.
-        button: Sözleşmeyi iste
+        title: Sözleşme hakkında sorular
+        md: Sözleşme bugün bir taslaktır. Sorularınızı iletişim sayfasından sorabilirsiniz.
+        button: Soru sor

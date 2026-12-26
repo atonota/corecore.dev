@@ -9,7 +9,6 @@ sections:
   - id: intents
     type: features
     band: true
-    demo: true
     items:
       - { id: intent-sales, icon: chart }
       - { id: intent-demo, icon: spark }
@@ -23,15 +22,15 @@ sections:
       - { id: channel-support, target: "/~page/support" }
       - { id: channel-security, target: "/~page/trust" }
       - { id: channel-github, target: "{{github}}" }
+  # Legal company details are owner work: the name and address below are placeholders.
   - id: details
     type: offices
     demo: true
     items:
       - id: office-berlin
-        address: [ "Musterfirma GmbH", "Musterstraße 1, 12345 Musterstadt", "+49 30 1234567", "info@example.com" ]
+        address: [ "Musterfirma GmbH", "Musterstraße 1, 12345 Musterstadt" ]
   - id: contact-faq
     type: faq
-    demo: true
     band: true
     items:
       - { id: cfaq-response }
@@ -42,36 +41,36 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Kontakt
-    summary: "Jede Zusammenarbeit beginnt mit einer ersten Nachricht. Ob Vertrieb, Vorführung, Partnerschaft, Lieferanten, Presse oder eine allgemeine Frage: Wählen Sie Ihr Anliegen, und wir melden uns bei Ihnen."
+    title: "Kontakt"
+    summary: "Vertrieb, Vorführung, Partnerschaft, Lieferanten, Presse oder eine allgemeine Frage: Wählen Sie Ihr Thema und schreiben Sie uns."
     texts:
       form:
-        title: Schreiben Sie uns
-        text: "Felder mit dem Hinweis „Pflichtfeld“ müssen ausgefüllt sein. Je nach Anliegen kommen passende Felder hinzu, damit Ihre Nachricht gleich vollständig bei uns ankommt."
+        title: "Schreiben Sie uns"
+        text: "Felder mit dem Vermerk „Pflicht“ müssen ausgefüllt sein. Je nach Thema erscheinen weitere Felder, damit Ihre Nachricht vollständig bei uns ankommt."
       intents:
-        title: Wobei können wir helfen?
-        text: "So gehen wir mit den einzelnen Anliegen um."
+        title: "Wobei können wir helfen?"
+        text: "Was zu jedem Thema in Ihre Nachricht gehört."
       intent-sales:
         title: "Vertrieb"
-        text: "Fragen zu Tarifen, Angeboten und Verträgen. Eine Antwort erhalten Sie innerhalb eines Werktags."
+        text: "Fragen zu Tarifen und Verträgen. Nennen Sie kurz Ihr Unternehmen und Ihr Vorhaben. Die Preise der Cloud-Tarife stehen auf der Seite {{product}} Cloud."
       intent-demo:
         title: "Vorführung"
-        text: "Eine Vorführung von 45 Minuten, zugeschnitten auf Ihren Anwendungsfall. Termine gibt es von Montag bis Freitag."
+        text: "Wir zeigen, was die Codebasis heute kann, und sagen klar, was noch geplant ist. Nennen Sie uns Ihren Anwendungsfall."
       intent-partnership:
         title: "Partnerschaft"
-        text: "Ob Vertrieb, Implementierung oder Technologie: Wir stellen Ihnen das Partnerprogramm vor."
+        text: "Ob Sie weiterverkaufen, Module bauen oder ein eigenes Produkt anbinden: Wir erklären Ihnen das Reseller-Modul und die Schnittstellen."
       intent-supplier:
         title: "Lieferanten"
-        text: "Angebote für Leistungen und Produkte. Wir prüfen sie sorgfältig nach unserem Lieferantenprozess."
+        text: "Angebote für Dienstleistungen und Produkte. Wir prüfen sie nach unserem Ablauf für Lieferanten."
       intent-media:
         title: "Presse und Medien"
-        text: "Interviews, Hintergrundgespräche und Bildmaterial für Redaktionen."
+        text: "Anfragen von Redaktionen zu Produkt und Projekt."
       intent-general:
         title: "Allgemeine Frage"
-        text: "Alles, was sonst nirgends hineinpasst. Wir leiten Ihre Nachricht an die richtige Stelle weiter."
+        text: "Alles, was nirgendwo sonst hineinpasst. Wir leiten Ihre Nachricht an die richtige Stelle weiter."
       channels:
-        title: Weitere Wege zu uns
-        text: "Support und Sicherheit haben eigene Kanäle. So landet nichts im falschen Postfach."
+        title: "Weitere Wege zu uns"
+        text: "Support und Sicherheit haben eigene Wege, damit nichts im falschen Postfach landet."
       channel-support:
         title: "Support"
         text: "Hilfe bei der Nutzung und bei Fehlermeldungen."
@@ -80,62 +79,63 @@ translations:
         text: "Sicherheitslücken vertraulich melden."
       channel-github:
         title: "GitHub"
-        text: "Technische Fragen öffentlich in den Issues stellen."
+        text: "Technische Fragen in öffentlichen Issues stellen."
       details:
-        title: Kontaktdaten
+        title: "Angaben zum Unternehmen"
+        text: "Die rechtlichen Angaben zum Unternehmen werden noch geprüft. Schreiben Sie uns bis dahin über das Formular."
       office-berlin:
-        title: "Hauptsitz"
-        text: "Erreichbar montags bis freitags von 9 bis 17 Uhr."
+        title: "Sitz des Unternehmens"
+        text: "Telefon und E-Mail veröffentlichen wir erst, wenn sie eingerichtet sind."
       contact-faq:
         title: "Bevor Sie schreiben"
-        text: "Die Fragen, die uns vor einer ersten Nachricht am häufigsten erreichen."
+        text: "Die Fragen, die wir vor einer ersten Nachricht am häufigsten hören."
       cfaq-response:
         title: "Wie schnell antworten Sie?"
-        text: "Innerhalb von zwei Werktagen, meist deutlich früher. Anfragen zu Sicherheitslücken gehören nicht in dieses Formular, sondern in den vertraulichen Meldeweg im Trust Center."
+        text: "So bald wie möglich. Eine garantierte Antwortzeit gibt es nicht. Sicherheitslücken melden Sie bitte über den vertraulichen Meldeweg im Trust Center, nicht über dieses Formular."
       cfaq-demo:
-        title: "Wie läuft eine Vorführung ab?"
-        text: "45 Minuten per Video, mit einer Person aus dem Produktteam statt aus dem Vertrieb. Wir zeigen das, was es heute gibt, und sagen ehrlich, was noch in Arbeit ist."
+        title: "Wie sieht eine Vorführung aus?"
+        text: "Wir zeigen, was im Code heute vorhanden ist, und sagen offen, was noch geplant ist. Die Umgebungen sind noch nicht installiert."
       cfaq-partner:
-        title: "Wir möchten Partner werden. Wo beginnen wir?"
-        text: "Wählen Sie im Formular das Anliegen „Partnerschaft“ und nennen Sie die Partnerart. Innerhalb einer Woche melden wir uns mit einem Termin für ein erstes Gespräch."
+        title: "Wir möchten Partner werden. Wie fangen wir an?"
+        text: "Wählen Sie im Formular das Thema „Partnerschaft“ und nennen Sie die Art der Zusammenarbeit. Wir melden uns für ein erstes Gespräch."
       cfaq-data:
-        title: "Was geschieht mit meinen Angaben?"
-        text: "Solange kein Empfänger eingerichtet ist, bleiben Ihre Angaben in Ihrem Browser. Später nutzen wir sie nur, um Ihre Anfrage zu beantworten, und löschen sie, wenn der Zweck erfüllt ist."
+        title: "Was passiert mit meinen Angaben?"
+        text: "Solange kein Empfänger eingerichtet ist, verlässt nichts, was Sie eingeben, Ihren Browser. Später nutzen wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, sobald dieser Zweck erfüllt ist."
       cfaq-language:
         title: "In welcher Sprache darf ich schreiben?"
-        text: "Auf Deutsch, Englisch oder Türkisch. Wir antworten in der Sprache, in der Sie uns schreiben."
+        text: "Schreiben Sie auf Deutsch, Englisch oder Türkisch."
   en-GB:
     status: published
-    title: Contact us
-    summary: "Every collaboration begins with a first message. Sales, a demonstration, a partnership, a supplier enquiry, press or a general question: choose your topic and we will get back to you."
+    title: "Contact us"
+    summary: "Sales, a demonstration, a partnership, a supplier enquiry, press or a general question: choose your topic and write to us."
     texts:
       form:
-        title: Write to us
+        title: "Write to us"
         text: "Fields marked “required” must be filled in. Depending on your topic, further fields appear so that your message reaches us complete."
       intents:
-        title: How can we help?
-        text: "This is how we handle each topic."
+        title: "How can we help?"
+        text: "What belongs in your message for each topic."
       intent-sales:
         title: "Sales"
-        text: "Questions about plans, quotes and contracts. You will receive a reply within one working day."
+        text: "Questions about plans and contracts. Tell us briefly about your company and your project. The prices of the cloud plans are on the {{product}} Cloud page."
       intent-demo:
         title: "Demonstration"
-        text: "A 45-minute demonstration tailored to your use case. Slots are available from Monday to Friday."
+        text: "We show what the code base can do today and say clearly what is still planned. Tell us about your use case."
       intent-partnership:
         title: "Partnership"
-        text: "Whether you resell, carry out implementations or connect a product of your own, we will introduce you to the partner programme."
+        text: "Whether you resell, build modules or connect a product of your own, we explain the reseller module and the interfaces."
       intent-supplier:
         title: "Suppliers"
-        text: "Proposals for services and products. We review them carefully through our supplier process."
+        text: "Proposals for services and products. We review them through our supplier process."
       intent-media:
         title: "Press and media"
-        text: "Interviews, background briefings and images for editorial teams."
+        text: "Enquiries from editorial teams about the product and the project."
       intent-general:
         title: "General question"
         text: "Anything that fits nowhere else. We pass your message on to the right person."
       channels:
-        title: Other ways to reach us
-        text: "Support and security have channels of their own, so nothing lands in the wrong inbox."
+        title: "Other ways to reach us"
+        text: "Support and security have routes of their own, so nothing lands in the wrong inbox."
       channel-support:
         title: "Support"
         text: "Help with using the product and with bug reports."
@@ -146,89 +146,91 @@ translations:
         title: "GitHub"
         text: "Ask technical questions in public issues."
       details:
-        title: Contact details
+        title: "Company details"
+        text: "The legal details of the company are still being checked. Until then, please write to us through the form."
       office-berlin:
-        title: "Head office"
-        text: "Available Monday to Friday, 9:00 to 17:00."
+        title: "Registered office"
+        text: "We will publish a telephone number and an email address once they are set up."
       contact-faq:
         title: "Before you write"
         text: "The questions we hear most often before a first message."
       cfaq-response:
         title: "How quickly do you reply?"
-        text: "Within two working days, usually much sooner. Please report security vulnerabilities through the confidential reporting channel in the trust centre, not through this form."
+        text: "As soon as we can. There is no guaranteed response time. Please report security vulnerabilities through the confidential reporting route in the trust centre, not through this form."
       cfaq-demo:
         title: "What does a demonstration look like?"
-        text: "45 minutes by video, with someone from the product team rather than from sales. We show what exists today and say honestly what is still in progress."
+        text: "We show what exists in the code today and say openly what is still planned. The environments are not installed yet."
       cfaq-partner:
         title: "We would like to become a partner. Where do we start?"
-        text: "Choose the enquiry type “Partnership” in the form and name the kind of partner you are. We will get back to you within a week with a date for a first conversation."
+        text: "Choose the topic “Partnership” in the form and name the kind of collaboration. We will get back to you for a first conversation."
       cfaq-data:
         title: "What happens to my details?"
         text: "As long as no recipient is set up, nothing you enter leaves your browser. Later we will use your details only to answer your enquiry and delete them once that purpose is fulfilled."
       cfaq-language:
         title: "Which language may I write in?"
-        text: "German, English or Turkish. We reply in the language you write to us in."
+        text: "Write in German, English or Turkish."
   tr-TR:
     status: published
-    title: İletişim
-    summary: "Her iş birliği ilk bir mesajla başlar. Satış, tanıtım gösterimi, iş ortaklığı, tedarik, basın ya da genel bir soru: konunuzu seçin, biz de size dönelim."
+    title: "İletişim"
+    summary: "Bize her konuda yazabilirsiniz. Satış, tanıtım, iş ortaklığı, tedarik ve basın bu konulardandır. Önce konuyu seçin. Sonra mesajınızı yazın."
     texts:
       form:
-        title: Bize yazın
-        text: "Yanında “zorunlu” yazan alanları doldurun. Konunuza göre yeni alanlar açılır. Böylece mesajınız bize ilk seferde eksiksiz ulaşır."
+        title: "Bize yazın"
+        text: "“Zorunlu” yazan alanları doldurun. Seçtiğiniz konuya göre başka alanlar da açılır. Böylece mesajınız bize eksiksiz ulaşır."
       intents:
-        title: Size nasıl yardım edebiliriz?
-        text: "Her konuyu nasıl ele aldığımızı aşağıda bulursunuz."
+        title: "Size nasıl yardım edebiliriz?"
+        text: "Her konuda mesajınıza neleri yazmanız gerektiğini burada bulursunuz."
       intent-sales:
         title: "Satış"
-        text: "Planlar, teklifler ve sözleşmelerle ilgili sorular. Yanıtımız bir iş günü içinde elinizde olur."
+        text: "Planlar ve sözleşmeler hakkında sorular için seçin. Şirketinizi ve işinizi kısaca anlatın. Bulut planlarının fiyatları {{product}} Cloud sayfasındadır."
       intent-demo:
-        title: "Tanıtım gösterimi"
-        text: "Kendi kullanım senaryonuza göre hazırlanan, 45 dakikalık bir gösterim. Pazartesiden cumaya randevu alabilirsiniz."
+        title: "Tanıtım"
+        text: "Kodun bugün neler yaptığını gösteririz. Henüz planlanan işleri de açıkça söyleriz. Bize kendi kullanım örneğinizi anlatın."
       intent-partnership:
         title: "İş ortaklığı"
-        text: "Satış, kurulum ya da teknoloji ortaklığı. Hangisini düşünüyorsanız ortaklık programımızı size tanıtalım."
+        text: "Ürünü satmak, modül yazmak ya da kendi ürününüzü bağlamak isteyebilirsiniz. Bu durumda size bayi modülünü ve API'yi anlatırız. API, programların birbiriyle konuştuğu kapıdır."
       intent-supplier:
         title: "Tedarikçiler"
-        text: "Hizmet ve ürün teklifleri. Her teklifi tedarikçi sürecimize göre özenle inceleriz."
+        text: "Hizmet ve ürün teklifleri için seçin. Teklifinizi tedarikçi sürecimize göre inceleriz."
       intent-media:
         title: "Basın ve medya"
-        text: "Yayın kuruluşları için röportaj, arka plan görüşmesi ve görsel malzeme."
+        text: "Gazetecilerin ürün ve proje hakkındaki soruları için seçin."
       intent-general:
         title: "Genel soru"
-        text: "Başka hiçbir başlığa sığmayan her şey. Mesajınızı doğru kişiye biz ulaştırırız."
+        text: "Başka bir konuya uymayan her şey için seçin. Mesajınızı doğru kişiye iletiriz."
       channels:
-        title: Bize ulaşmanın başka yolları
-        text: "Destek ve güvenliğin kendi kanalları var. Böylece hiçbir mesaj yanlış kutuya düşmez."
+        title: "Bize ulaşmanın diğer yolları"
+        text: "Destek ve güvenlik konularının kendi yolları vardır. Böylece hiçbir mesaj yanlış yere gitmez."
       channel-support:
         title: "Destek"
-        text: "Kullanımla ilgili yardım ve hata bildirimleri."
+        text: "Ürünü kullanırken yardım alın. Hataları da buradan bildirin."
       channel-security:
         title: "Güven merkezi"
-        text: "Güvenlik açıklarını gizlilik içinde bildirin."
+        text: "Güvenlik açıklarını gizli olarak bildirin."
       channel-github:
         title: "GitHub"
         text: "Teknik sorularınızı herkese açık kayıtlarda sorun."
       details:
-        title: İletişim bilgileri
+        title: "Şirket bilgileri"
+        text: "Şirketin yasal bilgileri henüz denetleniyor. O zamana kadar bize formla yazın."
       office-berlin:
-        title: "Merkez ofis"
-        text: "Pazartesiden cumaya, 09.00 ile 17.00 arasında bize ulaşabilirsiniz."
+        title: "Şirket merkezi"
+        text: "Telefon numarası ve e-posta adresi kurulunca bunları burada yayımlayacağız."
       contact-faq:
         title: "Yazmadan önce"
-        text: "İlk mesajdan önce bize en sık sorulan sorular."
+        text: "İlk mesajdan önce en sık bu soruları duyuyoruz."
       cfaq-response:
-        title: "Ne kadar sürede yanıt veriyorsunuz?"
-        text: "İki iş günü içinde, çoğu zaman çok daha erken. Güvenlik açıklarını bu formla değil, güven merkezindeki gizli bildirim kanalından iletin."
+        title: "Ne kadar sürede cevap veriyorsunuz?"
+        text: "Olabildiğince çabuk cevap veririz. Garantili bir cevap süresi yoktur. Güvenlik açıklarını bu formla bildirmeyin. Bunun için güven merkezindeki gizli bildirim yolunu kullanın."
       cfaq-demo:
-        title: "Bir tanıtım nasıl geçer?"
-        text: "Satış ekibinden değil, ürün ekibinden biriyle 45 dakikalık bir görüntülü görüşme yaparız. Bugün var olanı gösterir, hâlâ üzerinde çalıştıklarımızı dürüstçe söyleriz."
+        title: "Tanıtım nasıl yapılıyor?"
+        text: "Kodda bugün neler olduğunu gösteririz. Henüz planlanan işleri de açıkça söyleriz. Ortamlar henüz kurulmadı."
       cfaq-partner:
-        title: "İş ortağı olmak için nereden başlarım?"
-        text: "Formda “İş ortaklığı” konusunu seçin ve ortaklık türünüzü belirtin. Bir hafta içinde ilk görüşme için bir tarih önererek size döneriz."
+        title: "İş ortağınız olmak istiyoruz. Nereden başlarız?"
+        text: "Formda konu olarak “İş ortaklığı” seçin. Nasıl bir iş birliği istediğinizi yazın. İlk görüşme için size döneriz."
       cfaq-data:
         title: "Bilgilerime ne olur?"
-        text: "Bir alıcı adresi tanımlanmadığı sürece form tarayıcınızdan dışarı çıkmaz. İleride bilgilerinizi yalnızca talebinizi yanıtlamak için kullanırız ve amaç yerine gelince sileriz."
+        text: "Formun alıcısı kurulmadıysa yazdığınız bilgiler tarayıcınızdan çıkmaz. Alıcı kurulursa bilgilerinizi yalnız sorunuzu cevaplamak için kullanırız. Bu iş bitince bilgilerinizi sileriz."
       cfaq-language:
         title: "Hangi dilde yazabilirim?"
-        text: "Almanca, İngilizce ya da Türkçe. Size, bize yazdığınız dilde yanıt veririz."
+        text: "Bize Almanca, İngilizce ya da Türkçe yazabilirsiniz."

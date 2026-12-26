@@ -6,9 +6,9 @@ import { open } from './helpers';
 
 const PAGES_WITH_BANDS = [
   'de', 'en-gb', 'tr',
-  'de/produkte', 'en-gb/services', 'tr/cozumler', 'en-gb/customer-stories', 'de/ressourcen', 'en-gb/news',
+  'de/produkte', 'en-gb/services', 'tr/cozumler', 'en-gb/use-cases', 'de/ressourcen', 'en-gb/news',
   'de/unternehmen', 'en-gb/company/careers', 'tr/sirket/is-ortakligi', 'en-gb/trust-centre', 'de/support', 'en-gb/company/investors',
-  'de/produkte/sdk', 'en-gb/solutions/human-resources', 'tr/musteri-hikayeleri/atlas-olcum', 'en-gb/resources/roadmap',
+  'de/produkte/sdk', 'en-gb/solutions/human-resources', 'tr/kullanim-ornekleri/bir-bayi-cok-kiraci', 'en-gb/resources/roadmap',
 ];
 
 /** File stem of every photo in the main area, for example "head-contact" from /_astro/head-contact.AbC123_Z1x.webp. */

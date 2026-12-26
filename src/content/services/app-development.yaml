@@ -3,54 +3,71 @@ type: service
 owner: site-team
 image: service-app-development
 order: 2
-demo: true
 product_ids: [sdk, panel]
 translations:
   de-DE:
     status: published
     slug: anwendungsentwicklung
     title: "Entwicklung von Fachanwendungen"
-    summary: "Wir bauen Ihre Fachanwendung als App auf {{product}}. Mit Tests vom ersten Tag an."
+    summary: "Wir bauen Ihre Fachanwendung als Modul auf {{product}}: mit Datenmodell, Rechten, Freigaben, API-Verträgen und Tests, die vor dem Code entstehen."
     body: |
       ## Was wir übernehmen
 
-      - Das fachliche Modell, gegossen in Datenmodell-Definitionen.
-      - Abläufe mit Freigaben und Berechtigungen.
-      - Oberflächen im Headless Panel.
-      - Automatische Tests für jede Funktion.
+      - **Datenmodell.** Wir übertragen Ihr Fachmodell in Definitionen für Datensätze und Felder.
+      - **Modul.** Wir schreiben Ihre Fachlogik mit dem serverseitigen Python-SDK. Das Modul nennt seine Aktionen in einer festen Liste. [Mehr zu SDK und API](/~features/api-sdk)
+      - **Rechte.** Wir legen fest, welche Rolle welche Aktion, welche Datensätze und welche Felder sieht.
+      - **KI mit Freigabe.** Auf Wunsch melden wir eigene KI-Werkzeuge für Ihr Modul an. Jede schreibende Aktion der KI braucht die Freigabe eines Menschen. [Mehr zur KI mit Freigabe](/~features/ai-approval)
+      - **Schnittstellen.** Wir beschreiben neue Endpunkte in einem OpenAPI-Vertrag.
+      - **Tests.** Wir schreiben zuerst den Test, dann den Code.
 
       ## Ergebnis
 
-      Eine Anwendung, die auf jeder Mandanten-Site läuft und dieselbe Prüfliste besteht wie {{app}}. Ohne Sonderweg und ohne Ausnahme.
+      Sie erhalten ein Modul, das auf jeder Mandanten-Site läuft. {{product}} prüft beim Installieren die Version und richtet das Modul wiederholbar ein. Vor dem Entfernen zeigt es eine Vorschau.
+
+      ## Stand
+
+      Der Code von {{product}} ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Bis dahin entwickeln und testen wir auf lokalen Test-Sites. Umfang, Dauer und Preis legen wir gemeinsam im Angebot fest.
   en-GB:
     status: published
     slug: application-development
     title: "Business application development"
-    summary: "We build your business application as an app on {{product}}, with tests from day one."
+    summary: "We build your business application as a module on {{product}}: with a data model, rights, approvals, API contracts and tests written before the code."
     body: |
       ## What we take on
 
-      - Your domain model, cast in data model definitions.
-      - Processes with approvals and permissions.
-      - Screens in the headless panel.
-      - Automated tests for every feature.
+      - **Data model.** We turn your business model into definitions for records and fields.
+      - **Module.** We write your business logic with the server-side Python SDK. The module names its actions in a fixed list. [More on SDK and API](/~features/api-sdk)
+      - **Rights.** We define which role sees which action, which records and which fields.
+      - **AI with approval.** On request, we register AI tools of your own for your module. Every write action by the AI needs a person's approval. [More on AI with approval](/~features/ai-approval)
+      - **Interfaces.** We describe new endpoints in an OpenAPI contract.
+      - **Tests.** We write the test first, then the code.
 
       ## Outcome
 
-      An application that runs on every tenant site and passes the same checklist as {{app}}. No special route, no exceptions.
+      You receive a module that runs on every tenant site. On installation, {{product}} checks the version and sets the module up repeatably. Before removal, it shows a preview.
+
+      ## Status
+
+      The {{product}} code is merged and tested. The environments are not installed yet. Until then, we develop and test on local test sites. We agree scope, duration and price together in the offer.
   tr-TR:
     status: published
     slug: uygulama-gelistirme
     title: "İş uygulaması geliştirme"
-    summary: "İş uygulamanızı {{product}} üzerinde geliştiririz. Testler ilk günden işin içindedir."
+    summary: "İş uygulamanızı {{product}} üzerinde bir modül olarak geliştiririz. Veri yapısını, yetkileri, onayları ve testleri biz yazarız."
     body: |
       ## Neleri üstleniriz?
 
-      - İş modelinizi veri modeli tanımlarına dökeriz.
-      - Onaylarla ve yetkilerle işleyen iş akışları kurarız.
-      - Headless panelde ekranları hazırlarız.
-      - Her işlev için otomatik testler yazarız.
+      - **Veri yapısı.** İş modelinizi kayıt ve alan tanımlarına dökeriz.
+      - **Modül.** İş kurallarınızı sunucuda çalışan Python SDK ile yazarız. SDK, uygulama yazmayı kolaylaştıran araçlar takımıdır. Modül yapabileceği işleri sabit bir listede yazar. [SDK ve API sayfasını okuyun](/~features/api-sdk)
+      - **Yetkiler.** Hangi rolün hangi işi, hangi kayıtları ve hangi alanları göreceğini belirleriz.
+      - **Onaylı yapay zekâ.** İsterseniz modülünüze kendi yapay zekâ araçlarını ekleriz. Yapay zekânın her değişikliğini bir kişi onaylar. [Onaylı yapay zekâ sayfasını okuyun](/~features/ai-approval)
+      - **Bağlantı noktaları.** Yeni API uçlarını bir OpenAPI sözleşmesinde tanımlarız. API, programların birbiriyle konuştuğu kapıdır.
+      - **Testler.** Önce testi, sonra kodu yazarız.
 
       ## Sonuç
 
-      Elinize, her kiracı sitesinde çalışan ve {{app}} ile aynı kontrol listesinden geçen bir uygulama geçer. Ne özel bir yol var ne de bir istisna.
+      Her kiracı sitesinde çalışan bir modül alırsınız. {{product}} kurulumda modülün sürümünü denetler. Kurulum tekrar edilse de sonuç değişmez. Sistem modülü kaldırmadan önce sonucu gösterir.
+
+      ## Bugünkü durum
+
+      {{product}} kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. O zamana kadar yerel deneme sitelerinde geliştirir ve deneriz. Kapsamı, süreyi ve fiyatı teklifte birlikte belirleriz.

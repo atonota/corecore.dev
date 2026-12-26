@@ -4,78 +4,77 @@ kind: news
 owner: site-team
 image: head-investors
 order: 19
-demo: true
-date: "2026-11-30"
+date: "2026-12-25"
 translations:
   de-DE:
     status: published
-    slug: atonota-beteiligung
-    title: "AtonotA investiert in {{product}} und {{idp}}"
-    summary: "Die Holding AtonotA steht hinter beiden Produkten. Das Kapital fließt in das Fundament, in das Team und in drei Märkte."
+    slug: ueber-atonota
+    title: "Über den Projektträger: AtonotA"
+    summary: "AtonotA ist die Holding hinter {{product}} und {{idp}}. Diese Meldung nennt nur, was wir heute belegen können, ohne Zahlen und ohne Prognosen."
     body: |
-      Manche Partnerschaften beginnen mit einem großen Auftritt. Diese begann an einem Küchentisch, mit einer Skizze aus zwei Kästen und einem Pfeil dazwischen. Der eine Kasten hieß Fundament, der andere Tür. AtonotA hat in beide investiert.
+      AtonotA ist die Holding hinter {{product}} und dem Identitätsprodukt {{idp}}. Diese Meldung ersetzt einen früheren Beispieltext. Sie enthält nur Angaben, die wir belegen können.
 
-      ## Wer AtonotA ist
+      ## Zwei Produkte
 
-      AtonotA ist eine Holding, die sich an wenigen Softwareunternehmen beteiligt und sie über Jahre begleitet. Sie stellt Kapital, eine gemeinsame Rechts- und Finanzabteilung und Geduld. Die Produktteams behalten das Steuer. Mehr erfahren Sie auf [atonota.com](https://atonota.com).
+      - {{product}} ist die Plattform für Geschäftsanwendungen. Jede Firma erhält eine eigene Site mit eigener Datenbank. Mehr dazu unter [Mandantenfähigkeit](/~features/multi-tenancy).
+      - {{idp}} ist das Identitätsprodukt. {{product}} nutzt es standardmäßig für die Anmeldung über OIDC. Mehr dazu unter [Identität und Zugriff](/~features/identity-access).
 
-      ## Wohin das Geld fließt
+      ## Offener Quellcode
 
-      - **Produkt:** Das Fundament von {{product}} wird fertig gebaut, mit Mandanten, Berechtigungen, dem Headless Panel und dem KI-Assistenten mit Freigabe.
-      - **Team:** Neue Stellen in Entwicklung, Betrieb und technischer Redaktion.
-      - **Märkte:** Deutschland, die Türkei und Großbritannien, in drei Sprachen und mit einer Währung.
-      - **Vertrauen:** Unabhängige Sicherheitsprüfungen und ein Trust Center mit offenen Dokumenten.
+      Der Quellcode liegt in öffentlichen [Repositorys der Organisation]({{github}}). Der Kern steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Kontrollpanel steht unter AGPL-3.0.
 
-      ## Zwei Produkte, ein Kreislauf
+      ## Was diese Meldung nicht enthält
 
-      {{product}} bezieht die Anmeldung von {{idp}}, und die Anwendungsschicht von {{idp}} ist mit {{product}} gebaut. Wer an einem Produkt arbeitet, verbessert das andere gleich mit. Der Anmeldedienst bleibt trotzdem austauschbar, und der eigene Code von {{product}} bleibt unter der MIT-Lizenz.
+      Diese Meldung nennt keine Beträge, keine Beteiligungen und keine Prognosen. Solche Angaben können wir hier nicht belegen. Grundsätze der Unternehmensführung finden Sie unter [Unternehmensführung](/~page/governance) und [Investor Relations](/~page/investors).
 
-      Die Kennzahlen und die Regeln der Zusammenarbeit finden Sie auf unserer Seite für [Investor Relations](/~page/investors).
+      ## Stand des Produkts
+
+      Der Code von {{product}} ist im Hauptzweig zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
     status: published
-    slug: atonota-investment
-    title: "AtonotA invests in {{product}} and {{idp}}"
-    summary: "The holding company AtonotA stands behind both products. The capital goes into the foundation, the team and three markets."
+    slug: about-atonota
+    title: "About the project owner: AtonotA"
+    summary: "AtonotA is the holding company behind {{product}} and {{idp}}. This item states only what we can prove today, with no figures and no forecasts."
     body: |
-      Some partnerships begin with a grand entrance. This one began at a kitchen table, with a sketch of two boxes and an arrow between them. One box said foundation, the other said door. AtonotA has invested in both.
+      AtonotA is the holding company behind {{product}} and the identity product {{idp}}. This item replaces an earlier sample text. It contains only statements we can prove.
 
-      ## Who AtonotA is
+      ## Two products
 
-      AtonotA is a holding company that takes stakes in a handful of software businesses and stays with them for years. It brings capital, a shared legal and finance team, and patience. The product teams keep their hands on the wheel. You can find out more at [atonota.com](https://atonota.com).
+      - {{product}} is the platform for business applications. Every company gets its own site with its own database. Read more under [multi-tenancy](/~features/multi-tenancy).
+      - {{idp}} is the identity product. By default, {{product}} uses it for sign-in over OIDC. Read more under [identity and access](/~features/identity-access).
 
-      ## Where the money goes
+      ## Open source code
 
-      - **Product:** finishing the {{product}} foundation, with tenants, permissions, the headless panel and the AI assistant with approval.
-      - **Team:** new roles in engineering, operations and technical writing.
-      - **Markets:** Germany, Turkey and the United Kingdom, in three languages and one currency.
-      - **Trust:** independent security audits and a trust centre with open documents.
+      The source code is in public [repositories of the organisation]({{github}}). The core is under the MIT licence. One extension for the hosting control panel is under AGPL-3.0.
 
-      ## Two products, one cycle
+      ## What this item does not contain
 
-      {{product}} takes its sign-in from {{idp}}, and the application layer of {{idp}} is built with {{product}}. Work on one product improves the other along the way. The sign-in service nonetheless stays replaceable, and the code of {{product}} itself remains under the MIT licence.
+      This item names no amounts, no shareholdings and no forecasts. We cannot prove such details here. Governance principles are on the [corporate governance](/~page/governance) and [investor relations](/~page/investors) pages.
 
-      Key figures and the rules of the partnership are on our [investor relations page](/~page/investors).
+      ## Product status
+
+      The code of {{product}} is merged into the main branch and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
   tr-TR:
     status: published
-    slug: atonota-yatirimi
-    title: "AtonotA, {{product}} ve {{idp}} ürünlerine yatırım yaptı"
-    summary: "AtonotA holdingi iki ürünün de arkasında duruyor. Sermaye temele, ekibe ve üç pazara akıyor."
+    slug: atonota-hakkinda
+    title: "Projenin sahibi: AtonotA"
+    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki holdingdir. Bu haber yalnız bugün kanıtlayabildiğimiz bilgileri verir."
     body: |
-      Bazı ortaklıklar görkemli bir sahneyle başlar. Bu ortaklık ise bir mutfak masasında, iki kutu ve aralarında bir oktan oluşan bir çizimle başladı. Kutulardan birinin adı temeldi, ötekinin adı kapı. AtonotA ikisine de yatırım yaptı.
+      AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki holdingdir. {{idp}} bir kimlik ürünüdür. Bu haber daha önceki örnek metnin yerini alır. Haberde yalnız kanıtlayabildiğimiz bilgiler var.
 
-      ## AtonotA kimdir?
+      ## İki ürün
 
-      AtonotA, az sayıda yazılım şirketine ortak olan ve onlara yıllarca eşlik eden bir holding. Sermaye, ortak bir hukuk ve finans ekibi ve sabır getiriyor. Dümen ise ürün ekiplerinde kalıyor. Daha fazlasını [atonota.com](https://atonota.com) adresinde bulabilirsiniz.
+      - {{product}}, iş uygulamaları için bir platformdur. Her şirketin kendi sitesi ve kendi veritabanı olur. Ayrıntılar [çok kiracılı yapı](/~features/multi-tenancy) sayfasındadır.
+      - {{idp}} kimlik ürünüdür. {{product}} girişi varsayılan olarak {{idp}} ile yapar. Giriş OIDC ile çalışır. OIDC, güvenli giriş için ortak bir kuraldır. Ayrıntılar [kimlik ve erişim](/~features/identity-access) sayfasındadır.
 
-      ## Para nereye gidiyor?
+      ## Açık kaynak kod
 
-      - **Ürün:** {{product}} temeli tamamlanıyor. Kiracılar, yetkiler, headless panel ve insan onayıyla çalışan AI asistanı bu işin parçası.
-      - **Ekip:** Geliştirme, işletim ve teknik yazım alanlarında yeni kadrolar açılıyor.
-      - **Pazarlar:** Almanya, Türkiye ve Birleşik Krallık. Üç dil ve tek para birimi.
-      - **Güven:** Bağımsız güvenlik denetimleri ve belgelerini herkese açan bir güven merkezi.
+      Kaynak kod kuruluşun herkese açık [kod depolarında]({{github}}) durur. Ana kod MIT lisansını kullanır. Barındırma yönetim panelinin bir eki AGPL-3.0 lisansını kullanır.
 
-      ## İki ürün, tek döngü
+      ## Bu haberde neler yok?
 
-      {{product}} girişi {{idp}} üzerinden alıyor. {{idp}} ürününün uygulama katmanı da {{product}} ile kuruluyor. Ürünlerden birinde çalışan, ötekini de iyileştirmiş oluyor. Giriş hizmeti yine de değiştirilebilir kalıyor. {{product}} ürününün kendi kodu da MIT lisansıyla yayımlanmayı sürdürüyor.
+      Bu haberde para tutarı yok. Ortaklık payı ve tahmin de yok. Bu bilgileri burada kanıtlayamayız. Yönetim ilkeleri [kurumsal yönetim](/~page/governance) sayfasındadır. [Yatırımcı ilişkileri](/~page/investors) sayfasını da okuyabilirsiniz.
 
-      Temel rakamları ve ortaklığın kurallarını [yatırımcı ilişkileri sayfamızda](/~page/investors) bulabilirsiniz.
+      ## Ürünün bugünkü durumu
+
+      {{product}} kodu ana dalda. Ana dal, ürün kodunun ortak ve onaylı hâlidir. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

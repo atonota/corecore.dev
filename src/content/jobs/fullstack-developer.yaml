@@ -1,3 +1,4 @@
+# No approved open position (owner's decision of 26 December 2026: no invented job ads). Draft until a real role opens.
 id: fullstack-developer
 type: job
 owner: site-team
@@ -6,7 +7,7 @@ demo: true
 level: mid
 translations:
   de-DE:
-    status: published
+    status: draft
     slug: mid-level-full-stack-entwickler
     title: "Mid-Level Full-Stack-Entwickler (m/w/d)"
     summary: "Sie bauen eine Funktion vom Datenmodell bis zum letzten Knopf: im Python-Backend und im React-Panel. Wer beide Seiten kennt, sieht die Fuge, bevor sie knirscht."
@@ -30,7 +31,7 @@ translations:
       - Gehalt zwischen 58.000 € und 72.000 € im Jahr.
       - Lernbudget von 1.500 € im Jahr.
   en-GB:
-    status: published
+    status: draft
     slug: mid-level-full-stack-developer
     title: "Mid-level Full-stack Developer"
     summary: "You build a feature from the data model to the very last button: in the Python back end and in the React panel. If you know both sides, you spot the seam before it creaks."
@@ -54,7 +55,7 @@ translations:
       - A salary between €58,000 and €72,000 a year.
       - A learning budget of €1,500 a year.
   tr-TR:
-    status: published
+    status: draft
     slug: mid-level-full-stack-gelistirici
     title: "Mid-Level Full-stack Geliştirici"
     summary: "Bir özelliği veri modelinden son düğmeye kadar siz kurarsınız: Python ile yazılan arka uçta da React panelinde de. İki tarafı da bilen kişi, ek yeri gıcırdamadan önce onu fark eder."
