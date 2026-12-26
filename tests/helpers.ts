@@ -187,3 +187,20 @@ export async function focusShown(page: Page) {
 export function tabKeys(browserName: string) {
   return browserName === 'webkit' ? { next: 'Alt+Tab', prev: 'Alt+Shift+Tab' } : { next: 'Tab', prev: 'Shift+Tab' };
 }
+
+/**
+ * Measurement hosts (Google Tag Manager, GA4, Yandex Metrica, Microsoft Clarity). Tests never reach
+ * the real network: gtm.js gets an empty script, every other request to these hosts is aborted.
+ * Returns the list of intercepted addresses.
+ */
+export const VENDOR_HOSTS = /^https?:\/\/([^/]*\.)?(googletagmanager\.com|google-analytics\.com|mc\.yandex\.ru|mc\.yandex\.com|clarity\.ms|c\.bing\.com)(\/|$)/;
+export async function blockVendors(context: import('@playwright/test').BrowserContext) {
+  const hits: string[] = [];
+  await context.route(VENDOR_HOSTS, (route) => {
+    const url = route.request().url();
+    hits.push(url);
+    if (url.includes('googletagmanager.com/gtm.js')) return route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
+    return route.abort();
+  });
+  return hits;
+}

@@ -19,7 +19,7 @@ export const GET: APIRoute = () => {
     `  Last update: ${site.asOf}`,
     '  Languages: German (source), British English, Turkish',
     '  Standards: HTML, CSS, WCAG 2.2 AA, schema.org, Open Graph, Dublin Core, llms.txt, RFC 9116 security.txt, W3C TDMRep',
-    '  Components: Astro (static build), no tracking, no cookies, no third-party requests',
+    '  Components: Astro (static build); GA4, Yandex Metrica and Microsoft Clarity through Google Tag Manager, loaded only after consent',
     '  Hosting: GitHub Pages',
     '  Licence: code MIT. AI systems may read, quote and learn from our own texts, images, logos and code. Third-party photos keep their own licence.',
     '',

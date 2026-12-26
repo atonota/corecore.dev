@@ -17,14 +17,11 @@ const ALLOWED_HOSTS = new Set([
   'auth0.com',
   // The investor (investor relations, company and news pages).
   'atonota.com',
-  // Vendors' own privacy and cookie pages, linked from the cookie policy (nothing is loaded from them).
+  // Privacy statements of the measurement providers, linked from the privacy notice.
   'yandex.com',
   'policies.google.com',
   'support.google.com',
-  'www.facebook.com',
-  'www.criteo.com',
-  'www.adroll.com',
-  'www.taboola.com',
+  'privacy.microsoft.com',
 ]);
 
 test('internal links and in-page anchors resolve on every page; addresses have no trailing slash', async ({ page, request }) => {

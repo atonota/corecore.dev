@@ -247,15 +247,19 @@ test('legal pages: real company data, no register or representative lines; priva
   }
 });
 
-// The cookie policy describes what the site really does (owner's order, 26 December 2026): no cookies,
-// no tracking tool, two local storage entries. No tracking vendor is described as if it were in use.
-test('the cookie policy names the two local storage entries and no tracking vendor, in all three languages', async ({ page }) => {
+// The cookie policy describes what the site really does. Owner's decision, 26 December 2026: GA4, Yandex
+// Metrica and Microsoft Clarity through Google Tag Manager, only after analytics consent. The policy lists
+// their real cookies and no vendor the site does not use.
+const MEASUREMENT_COOKIES = ['_ga', '_ga_', '_ym_uid', '_ym_d', '_ym_isad', '_ym_visorc', '_clck', '_clsk'];
+test('the cookie policy lists the real entries and cookies and no unused vendor, in all three languages', async ({ page }) => {
   for (const path of ['de/rechtliches/cookies', 'en-gb/legal/cookies', 'tr/yasal/cerezler']) {
     await open(page, path);
     const text = await page.locator('main').innerText();
-    for (const key of ['corecore-consent', 'corecore-theme', 'KVKK']) expect(text, `${path}: ${key}`).toContain(key);
-    for (const vendor of ['Yandex', 'Google Analytics', 'Criteo', 'AdRoll', 'Taboola']) expect(text, `${path}: ${vendor}`).not.toContain(vendor);
-    expect(text).not.toMatch(/_ga\b|_fbp|_ym_uid/);
+    for (const key of ['corecore-consent', 'corecore-theme', 'KVKK', 'Google Analytics', 'Yandex Metrica', 'Microsoft Clarity', 'Google Tag Manager']) expect(text, `${path}: ${key}`).toContain(key);
+    const cells = await page.locator('main table tbody tr').evaluateAll((rows) => rows.map((r) => (r.querySelector('th, td')?.textContent || '').trim()));
+    for (const name of MEASUREMENT_COOKIES) expect(cells.some((c) => c.startsWith(name)), `${path}: row ${name}`).toBe(true);
+    for (const vendor of ['Criteo', 'AdRoll', 'Taboola', 'Meta', 'Facebook', 'Hotjar']) expect(text, `${path}: ${vendor}`).not.toContain(vendor);
+    expect(text).not.toMatch(/_fbp|_gcl_au|_uetsid|IDE\b/);
   }
 });
 

@@ -1,12 +1,17 @@
 // Cookie consent banner: shown to a first-time visitor, bottom, 30 to 45 % of the viewport, inverse
 // theme, equal "accept all" and "reject all", settings with categories, the choice kept on the
-// device, reopened from the footer, no tracker and no cookie at any time.
+// device, reopened from the footer. Measurement loads only after consent (tests/measurement.spec.ts).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { focusIndicatorProblem, open, pageOverflow, tabKeys } from './helpers';
+import { GTM_ID } from '../src/site.config.mjs';
+import { blockVendors, focusIndicatorProblem, open, pageOverflow, tabKeys } from './helpers';
 
 // A first-time visitor: nothing stored yet.
 test.use({ storageState: { cookies: [], origins: [] } });
+// No test reaches a measurement provider: requests to their hosts are answered locally.
+test.beforeEach(async ({ context }) => {
+  await blockVendors(context);
+});
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const LABELS = {
@@ -113,9 +118,9 @@ test('reject all is stored, exposed and remembered; the footer link reopens the 
   await expect(link).toBeFocused();
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem('corecore-consent')))!)).toMatchObject({ analytics: true, marketing: false });
 
-  // Nothing ever leaves the site: no cookie and no request to another host.
+  // Before consent nothing left the site. Analytics consent loads the tag manager once, nothing else.
   expect(await context.cookies()).toEqual([]);
-  expect(requests.filter((u) => !u.startsWith('http://127.0.0.1')).length).toBe(0);
+  await expect.poll(() => requests.filter((u) => !u.startsWith('http://127.0.0.1'))).toEqual([`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`]);
 });
 
 test('accept all can be withdrawn through window.consent', async ({ page }) => {
