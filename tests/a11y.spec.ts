@@ -65,6 +65,9 @@ test('form errors pass axe', async ({ page }) => {
 });
 
 test('landmarks, skip link and named SVGs on every page', async ({ page }) => {
+  // One test visits every page (over 220 since the platform pages came, 25 December 2026): the time
+  // limit grows with the page count, so a slower CI runner does not cut it off.
+  test.setTimeout(Math.max(90_000, PAGES.length * 1_000));
   for (const path of PAGES) {
     await open(page, path);
     await expect(page.locator('header.site-header')).toHaveCount(1);
