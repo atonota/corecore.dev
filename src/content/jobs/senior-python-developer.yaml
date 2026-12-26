@@ -1,3 +1,4 @@
+# No approved open position (owner's decision of 26 December 2026: no invented job ads). Draft until a real role opens.
 id: senior-python-developer
 type: job
 owner: site-team
@@ -6,7 +7,7 @@ demo: true
 level: senior
 translations:
   de-DE:
-    status: published
+    status: draft
     slug: senior-python-backend-entwickler
     title: "Senior Python-Backend-Entwickler (m/w/d)"
     summary: "Sie arbeiten am Herzstück: am Python-Backend des Plattformkerns und der Fachanwendungen. Was Sie hier schreiben, läuft später auf jeder Mandanten-Site, und entsprechend sorgfältig gehen Sie damit um."
@@ -30,7 +31,7 @@ translations:
       - Gehalt zwischen 70.000 € und 85.000 € im Jahr.
       - Lernbudget von 1.500 € im Jahr.
   en-GB:
-    status: published
+    status: draft
     slug: senior-python-backend-developer
     title: "Senior Python Backend Developer"
     summary: "You work at the heart of it all: the Python back end of the platform core and the business applications. What you write here will run on every tenant site, and you treat it with matching care."
@@ -54,7 +55,7 @@ translations:
       - A salary between €70,000 and €85,000 a year.
       - A learning budget of €1,500 a year.
   tr-TR:
-    status: published
+    status: draft
     slug: kidemli-python-backend-gelistirici
     title: "Kıdemli Python Backend Geliştirici"
     summary: "İşin tam kalbinde çalışırsınız: platform çekirdeğinin ve iş uygulamalarının Python ile yazılan arka ucunda. Burada yazdığınız kod yarın her kiracı sitesinde çalışacak, siz de ona bu özenle yaklaşırsınız."

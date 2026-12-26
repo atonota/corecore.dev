@@ -41,7 +41,7 @@ Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve r
 
 ## Fotoğraflar nasıl değiştirilir?
 
-Sitedeki fotoğraflar ücretsiz fotoğraf sitelerinden indirildi. Hepsi örnek içeriktir. Örnek içerik listesi her fotoğrafı gösterir.
+Sitedeki görseller ürün panelinin gerçek ekran görüntüleridir. Stok fotoğraf kullanılmaz. Bu, sahibin 26 Aralık 2026 Cumartesi günkü kararıdır. Ekran görüntüleri panelin örnek veriyle çalışan kipinde alındı. Panel bu yüzden üstte "Örnek veri" uyarısını gösterir.
 
 Fotoğraf dosyaları `src/assets/images` klasöründedir. Her fotoğrafın bilgisi `src/data/images.yaml` dosyasındadır. Bu dosyada her fotoğrafın bir kimliği vardır. Örneğin ana sayfanın fotoğrafının kimliği `hero-team-laptop` olur.
 
@@ -156,9 +156,13 @@ Bandın metinleri `src/i18n` klasöründeki dosyalarda `consent` başlığı alt
 
 ## Çerez politikası
 
-Çerez politikası `src/content/pages/cookies.yaml` dosyasındadır. Metin altı hizmeti anlatır: Yandex Metrica, Google Analytics, Meta Pixel, Criteo, AdRoll ve Taboola. Metin GDPR ve KVKK kurallarına göre yazıldı.
+Çerez politikası `src/content/pages/cookies.yaml` dosyasındadır. Metin sitenin gerçek davranışını anlatır. Bu, sahibin 26 Aralık 2026 Cumartesi günkü kararıdır.
 
-Bu metin bir taslaktır. Bir hukukçu metni okumadan yayımlamayın. Çerez adları ve süreleri hizmetlerin Aralık 2026 belgelerinden alındı. Hizmetler bu bilgileri değiştirebilir. Siteye bir hizmet eklemeden önce tabloyu yeniden kontrol edin.
+- Site çerez kullanmaz.
+- Site izleme aracı yüklemez.
+- Tarayıcı iki kaydı yalnız ziyaretçinin cihazında tutar: `corecore-consent` ve `corecore-theme`.
+
+Siteye bir izleme aracı eklenirse önce bu sayfayı güncelleyin. Araç yalnız ziyaretçi onay verince yüklenir. Metin bir taslaktır. Bir hukukçu metni okumadan son hâli sayılmaz.
 
 Gizlilik bildirimi çerez politikasına bağlantı verir.
 

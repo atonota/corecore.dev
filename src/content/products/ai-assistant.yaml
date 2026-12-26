@@ -60,7 +60,7 @@ translations:
         md: |
           Der Assistent gehört zum Kern von {{product}} und steht unter der MIT-Lizenz.
 
-          Im verwalteten Dienst legt jeder Tarif ein monatliches KI-Kontingent aus Nachrichten und Tokens fest. Preise sind noch nicht veröffentlicht. Mehr dazu steht bei [{{product}} Cloud](/~products/cloud).
+          Im verwalteten Dienst legt jeder Tarif ein monatliches KI-Kontingent aus Nachrichten und Tokens fest. Die Preise der Tarife stehen bei {{product}} Cloud. Mehr dazu steht bei [{{product}} Cloud](/~products/cloud).
     texts:
       approval:
         title: "Vorschlagen und freigeben"
@@ -155,7 +155,7 @@ translations:
         md: |
           The assistant is part of the {{product}} core and is under the MIT licence.
 
-          In the managed service, each plan sets a monthly AI quota of messages and tokens. Prices are not published yet. More is on the [{{product}} Cloud](/~products/cloud) page.
+          In the managed service, each plan sets a monthly AI quota of messages and tokens. The plan prices are on the {{product}} Cloud page. More is on the [{{product}} Cloud](/~products/cloud) page.
     texts:
       approval:
         title: "Propose and approve"
@@ -253,7 +253,7 @@ translations:
         md: |
           Asistan {{product}} çekirdeğinin bir parçasıdır. Asistanın kodu MIT lisansıyla sunulur.
 
-          Yönetilen hizmette her plan aylık bir yapay zekâ kotası belirler. Kota, ileti ve token sayısıyla ölçülür. Token, modelin saydığı küçük metin parçasıdır. Fiyatlar henüz yayımlanmadı. Ayrıntıları [{{product}} Cloud](/~products/cloud) sayfasında okuyabilirsiniz.
+          Yönetilen hizmette her plan aylık bir yapay zekâ kotası belirler. Kota, ileti ve token sayısıyla ölçülür. Token, modelin saydığı küçük metin parçasıdır. Planların fiyatlarını ve ayrıntılarını [{{product}} Cloud](/~products/cloud) sayfasında okuyabilirsiniz.
     texts:
       approval:
         title: "Öner ve onayla"

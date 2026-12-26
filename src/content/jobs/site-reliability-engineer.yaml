@@ -1,3 +1,4 @@
+# No approved open position (owner's decision of 26 December 2026: no invented job ads). Draft until a real role opens.
 id: site-reliability-engineer
 type: job
 owner: site-team
@@ -7,7 +8,7 @@ level: mid
 old_slugs: { de-DE: site-reliability-engineer, en-GB: site-reliability-engineer, tr-TR: site-guvenilirlik-muhendisi }
 translations:
   de-DE:
-    status: published
+    status: draft
     slug: mid-level-site-reliability-engineer
     title: "Mid-Level Site Reliability Engineer (m/w/d)"
     summary: "Sie halten die Plattform bei unserem europäischen Cloud-Anbieter am Laufen und machen sie Woche für Woche ein Stück robuster. Ihr bester Tag ist einer, an dem niemand bemerkt, wie viel Sie gearbeitet haben."
@@ -30,7 +31,7 @@ translations:
       - Gehalt zwischen 65.000 € und 80.000 € im Jahr.
       - Bezahlte Rufbereitschaft nach festem Plan, lange im Voraus bekannt.
   en-GB:
-    status: published
+    status: draft
     slug: mid-level-site-reliability-engineer
     title: "Mid-level Site Reliability Engineer"
     summary: "You keep the platform running at our European cloud provider and make it a little more robust week by week. Your best day is one on which nobody notices how much you did."
@@ -53,7 +54,7 @@ translations:
       - A salary between €65,000 and €80,000 a year.
       - Paid on-call duty on a fixed rota, published well in advance.
   tr-TR:
-    status: published
+    status: draft
     slug: mid-level-site-reliability-muhendisi
     title: "Mid-Level Site Reliability Mühendisi"
     summary: "Avrupalı bulut sağlayıcımızda çalışan platformu ayakta tutar ve onu hafta hafta biraz daha dayanıklı hâle getirirsiniz. En iyi gününüz, ne kadar çok çalıştığınızı kimsenin fark etmediği gündür."

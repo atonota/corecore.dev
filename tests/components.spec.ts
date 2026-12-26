@@ -175,7 +175,7 @@ test('page characters: story metric, solution outcome, news timeline, open roles
   await expect(page.locator('.featured-news')).toHaveCount(1);
   expect(await page.locator('.news-timeline > li').count()).toBeGreaterThan(1);
   await open(page, 'en-gb/company/careers');
-  await expect(page.locator('table.roles tbody tr')).toHaveCount(5);
+  await expect(page.locator('.roles-none')).toBeVisible();
   await open(page, 'tr/guven-merkezi');
   expect(await page.locator('.status-row').count()).toBeGreaterThan(3);
 });
@@ -240,12 +240,15 @@ test('legal pages: no register, tax or representative sections; privacy links to
   }
 });
 
-test('the cookie policy covers every named vendor in all three languages and says nothing is loaded today', async ({ page }) => {
+// The cookie policy describes what the site really does (owner's order, 26 December 2026): no cookies,
+// no tracking tool, two local storage entries. No tracking vendor is described as if it were in use.
+test('the cookie policy names the two local storage entries and no tracking vendor, in all three languages', async ({ page }) => {
   for (const path of ['de/rechtliches/cookies', 'en-gb/legal/cookies', 'tr/yasal/cerezler']) {
     await open(page, path);
     const text = await page.locator('main').innerText();
-    for (const vendor of ['Yandex', 'Google Analytics', 'Meta', 'Criteo', 'AdRoll', 'Taboola', 'KVKK']) expect(text, `${path}: ${vendor}`).toContain(vendor);
-    expect(text).toMatch(/_ga|_fbp|_ym_uid/);
+    for (const key of ['corecore-consent', 'corecore-theme', 'KVKK']) expect(text, `${path}: ${key}`).toContain(key);
+    for (const vendor of ['Yandex', 'Google Analytics', 'Criteo', 'AdRoll', 'Taboola']) expect(text, `${path}: ${vendor}`).not.toContain(vendor);
+    expect(text).not.toMatch(/_ga\b|_fbp|_ym_uid/);
   }
 });
 

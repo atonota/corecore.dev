@@ -308,7 +308,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                   {item.featured && <p class="plan-flag">{ctx.t('pricing.popular')}</p>}
                   {!s.hide_price && (
                     <p class="plan-price">
-                      {item.price == null ? ctx.t('pricing.onRequest') : <><data value={String(item.price)}>{ctx.money(item.price)}</data> <span class="muted">{ctx.t('pricing.perMonth')}</span></>}
+                      {item.price == null ? ctx.t('pricing.onRequest') : item.price === 0 ? ctx.t('pricing.free') : <><data value={String(item.price)}>{ctx.money(item.price, s.currency)}</data> <span class="muted">{ctx.t('pricing.perMonth')}</span></>}
                     </p>
                   )}
                   <p>{text(item.id).text}</p>

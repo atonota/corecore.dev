@@ -110,8 +110,9 @@ test('every demo photo is on the demo list (DEMO-ICERIK-LISTESI.md)', () => {
   assert.equal(items.length, locked.length);
   const report = readFileSync('DEMO-ICERIK-LISTESI.md', 'utf8');
   for (const e of locked) assert.ok(report.includes(`src/assets/images/${e.file}`), `the demo list names ${e.file}`);
-  // Today every photo is a downloaded stock photo marked demo.
-  assert.equal(locked.length, registry.length);
+  // Since 26 December 2026 every image is a real screenshot of the product panel (owner's order: no stock photos).
+  assert.equal(locked.length, 0);
+  for (const e of registry) assert.equal(e.licence, 'Own photo', `${e.id}: own screenshot`);
   const raw = parse(readFileSync('src/data/images.yaml', 'utf8'));
   assert.ok(Array.isArray(raw.images));
 });

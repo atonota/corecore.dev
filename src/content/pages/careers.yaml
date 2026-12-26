@@ -57,7 +57,7 @@ translations:
         text: "Ein Test zeigt zuerst das fehlende Verhalten und scheitert. Erst danach entsteht der Code."
       list:
         title: "Offene Stellen"
-        text: "Jede Stelle mit Stufe und Aufgabenbereich. Ein Klick führt zur Ausschreibung und zum Bewerbungsformular."
+        text: "Hier stehen die offenen Stellen mit Stufe und Aufgabenbereich, sobald es welche gibt."
       benefits:
         title: "Wie die Arbeit aussieht"
         text: "Leistungen und Vergütung nennen wir hier nicht. Wir beschreiben nur, wie die Arbeit abläuft."
@@ -119,7 +119,7 @@ translations:
         text: "A test first shows the missing behaviour and fails. Only then is the code written."
       list:
         title: "Open positions"
-        text: "Each role with its level and scope. One click takes you to the full job advert and the application form."
+        text: "Open roles appear here with their level and scope as soon as there are any."
       benefits:
         title: "What the work looks like"
         text: "We do not list benefits or pay here. We only describe how the work is done."
@@ -181,7 +181,7 @@ translations:
         text: "Ekip önce eksik davranışı gösteren testi yazar. Bu test başarısız olur. Kod ancak bundan sonra yazılır."
       list:
         title: "Açık pozisyonlar"
-        text: "Her pozisyonun seviyesi ve görev alanı tabloda yazılıdır. Bir tıklamayla ilanı ve başvuru formunu açabilirsiniz."
+        text: "Açık pozisyon olunca seviyesi ve görev alanı burada yazılır."
       benefits:
         title: "İş nasıl yürür?"
         text: "Bu sayfada yan hak ve ücret yazmıyoruz. Yalnız işin nasıl yürüdüğünü anlatıyoruz."

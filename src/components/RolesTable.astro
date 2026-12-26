@@ -12,6 +12,10 @@ const LEVELS = ['junior', 'mid', 'senior', 'lead'];
 const jobs = collectionRecords(ctx.records, 'jobs', ctx.locale, {});
 const present = LEVELS.filter((l) => jobs.some((r: any) => r.level === l));
 ---
+{jobs.length === 0 ? (
+  // No open position (25 December 2026): the page says so instead of showing an empty table.
+  <p class="roles-none">{ctx.t('roles.none')}</p>
+) : (
 <div class="roles-block">
   <p class="count muted">{ctx.tp('listing.count', jobs.length)}</p>
   {present.length > 1 && (
@@ -45,3 +49,4 @@ const present = LEVELS.filter((l) => jobs.some((r: any) => r.level === l));
     </table>
   </div>
 </div>
+)}

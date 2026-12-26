@@ -2,6 +2,7 @@ id: impressum
 type: page
 owner: site-team
 legal: true
+# The provider data is placeholder (demo): the company's legal details are not known yet (owner's list).
 demo: true
 sections:
   - { id: provider, type: prose, demo: true }
@@ -14,6 +15,8 @@ translations:
       provider:
         title: Anbieter
         md: |
+          Die Angaben zum Anbieter fehlen noch. Die folgenden Zeilen sind Platzhalter.
+
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
 
           Telefon: +49 30 1234567. E-Mail: info@example.com
@@ -25,17 +28,21 @@ translations:
       provider:
         title: Provider
         md: |
+          The provider's details are not filled in yet. The following lines are placeholders.
+
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
 
           Telephone: +49 30 1234567. Email: info@example.com
   tr-TR:
     status: published
     title: Künye
-    summary: Almanya Dijital Hizmetler Kanunu'nun (DDG) 5. maddesi uyarınca bu sitenin sağlayıcısına ilişkin bilgiler.
+    summary: Bu sayfa, bu sitenin sağlayıcısını tanıtır. Sayfa, Almanya'daki Dijital Hizmetler Kanunu'nun (DDG) 5. maddesine dayanır.
     texts:
       provider:
         title: Sağlayıcı
         md: |
+          Sağlayıcının bilgileri henüz girilmedi. Aşağıdaki satırlar yer tutucudur.
+
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
 
           Telefon: +49 30 1234567. E-posta: info@example.com

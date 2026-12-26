@@ -34,7 +34,12 @@ translations:
           Für die Inhalte verlinkter Websites sind deren Betreiber verantwortlich.
       service:
         title: Vertragspartner für den Dienst
-        md: Für den Dienst gelten eigene Vertragsbedingungen. Vertragspartner ist die Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt. Alle Preise verstehen sich in Euro.
+        md: |
+          Für den Dienst gelten eigene Vertragsbedingungen. Die Preise gelten pro Monat und in US-Dollar.
+
+          Die Angaben zum Vertragspartner fehlen noch. Die folgende Zeile ist ein Platzhalter.
+
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt
   en-GB:
     status: published
     title: Terms of use
@@ -60,30 +65,40 @@ translations:
           The operators of linked websites are responsible for their content.
       service:
         title: Contracting party for the service
-        md: The service is governed by its own contract terms. The contracting party is Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt. All prices are in euros.
+        md: |
+          The service is governed by its own contract terms. Prices are per month and in US dollars.
+
+          The details of the contracting party are not filled in yet. The following line is a placeholder.
+
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt
   tr-TR:
     status: published
     title: Kullanım koşulları
-    summary: Bu koşullar bu sitenin kullanımı için geçerlidir. Koşullar sitenin sunduklarını, güncelliğini, lisansını ve güvencesini anlatır.
+    summary: Bu koşullar bu sitenin kullanımı için geçerlidir. Koşullar sitenin ne sunduğunu, güncelliğini, lisansını ve garantisini anlatır.
     texts:
       scope:
         title: Bu site ne sunar?
-        md: Bu site {{product}} hakkında bilgi verir. Site üzerinden ne sözleşme yapılır ne de hesap açılır.
+        md: Bu site {{product}} hakkında bilgi verir. Bu sitede kimse sözleşme yapamaz. Bu sitede kimse hesap da açamaz.
       currency:
         title: Bilgilerin güncelliği
         md: |
-          Bilgiler, belirtilen kontrol tarihindeki durumu yansıtır. Ürün geliştikçe bu bilgiler değişebilir.
+          Bilgiler, belirtilen kontrol tarihindeki durumu anlatır. Ürün geliştikçe bu bilgiler değişebilir.
 
-          Durum bilgileri bir taahhüt değildir. Planlanan bir yetenek değişebilir ya da kaldırılabilir.
+          Durum bilgileri bir söz değildir. Planlanan bir özellik değişebilir. Planlanan bir özellik hiç gelmeyebilir de.
       licence:
         title: Lisans
         md: Bu sitenin kaynak kodu ve metinleri MIT lisansıyla yayımlanır. Ayrıntıları [lisans rehberinde](/~resources/licences) bulabilirsiniz.
       warranty:
         title: Garanti
         md: |
-          Site ve kod, olduğu gibi ve herhangi bir garanti verilmeden sunulur. Bilgilerin eksiksiz ve doğru olduğunu garanti etmeyiz.
+          Siteyi ve kodu olduğu gibi sunarız. Site ve kod için garanti vermeyiz. Bilgilerin eksiksiz ve doğru olduğunu da garanti etmeyiz.
 
-          Bağlantı verilen sitelerin içeriğinden o siteleri işletenler sorumludur.
+          Bu site başka sitelere bağlantı verir. O sitelerin içeriğinden o siteleri işletenler sorumludur.
       service:
         title: Hizmetin sözleşme tarafı
-        md: Hizmet için ayrı sözleşme koşulları geçerlidir. Sözleşme tarafı, Musterstraße 1, 12345 Musterstadt adresindeki Musterfirma GmbH şirketidir. Bütün fiyatlar avro cinsindendir.
+        md: |
+          Hizmet için ayrı sözleşme koşulları geçerlidir. Fiyatlar aylıktır ve ABD doları ile gösterilir.
+
+          Sözleşme tarafının bilgileri henüz girilmedi. Aşağıdaki satır yer tutucudur.
+
+          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt

@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
     '',
     'Status (checked on 25 December 2026 against the main branch of the product repository): the code of all five delivery stages (PoC, MVP, post-MVP, Scale, Enterprise) is merged and tested. The environments are not installed yet. The DevOps lead carries out the installation. Nothing on this site is a live service yet.',
     '',
-    'Facts you may rely on: every company (tenant) has its own site and database; sign-in uses OIDC with PKCE; AI writes are proposals that a person approves; 27 OpenAPI 3.1 contracts with 241 operations describe the API; the product interface speaks English and Turkish. Licence: the core is MIT, and one hosting panel extension is AGPL-3.0. No prices are published yet.',
+    'Facts you may rely on: every company (tenant) has its own site and database; sign-in uses OIDC with PKCE; AI writes are proposals that a person approves; 27 OpenAPI 3.1 contracts with 241 operations describe the API; the product interface speaks English and Turkish. Licence: the core is MIT, and one hosting panel extension is AGPL-3.0. Hosting plans (monthly, US dollars): Trial free for 14 days, Starter 400, Growth 750, Enterprise by offer. Sign-up and payment open once the environments run.',
     '',
     `This site is published in German (the source language), British English and Turkish. Each capability page shows a status (available, in development, planned). The use cases describe kinds of companies, not named customers. The texts and photographs of this website may be read and quoted by search and answer engines, but they are not licensed for AI model training (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
     '',

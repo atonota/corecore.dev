@@ -129,7 +129,7 @@ test('one shape and clear-space scale: controls share a radius, cards share radi
   expect(await padding('.sitemap-group')).toBe(pad);
 });
 
-test('job titles name level and stack; the roles table shows the level and filters by it without JavaScript', async ({ browser }) => {
+test('job titles name level and stack; with no open role the careers page says so, with and without JavaScript', async ({ browser }) => {
   const jobs = RECORDS.jobs;
   for (const r of jobs) {
     expect(['junior', 'mid', 'senior', 'lead'], r.id).toContain(r.level);
@@ -141,23 +141,22 @@ test('job titles name level and stack; the roles table shows the level and filte
   const titles = jobs.map((r: any) => r.translations['tr-TR'].title);
   expect(titles).toContain('Kıdemli Python Backend Geliştirici');
 
+  // No approved open position (owner's decision, 26 December 2026): every job record is a draft, and
+  // the careers page says so with and without JavaScript instead of showing an empty table.
+  for (const r of jobs) for (const l of ['de-DE', 'en-GB', 'tr-TR']) expect(r.translations[l].status, `${r.id} ${l}`).toBe('draft');
   for (const js of [true, false]) {
     const context = await browser.newContext({ javaScriptEnabled: js });
     const page = await context.newPage();
     await open(page, 'en-gb/company/careers');
-    const rows = page.locator('table.roles tbody tr');
-    await expect(rows).toHaveCount(jobs.length);
-    await expect(page.locator('table.roles thead th').nth(1)).toHaveText('Level');
-    await page.locator('.roles-block .chip-choice', { hasText: 'Junior' }).click();
-    await expect(page.locator('table.roles tbody tr:visible')).toHaveCount(jobs.filter((r: any) => r.level === 'junior').length);
-    await page.locator('.roles-block .chip-choice', { hasText: 'All' }).click();
-    await expect(page.locator('table.roles tbody tr:visible')).toHaveCount(jobs.length);
+    await expect(page.locator('table.roles')).toHaveCount(0);
+    await expect(page.locator('.roles-none')).toHaveText('There is no open position at the moment. We publish new positions on this page.');
     await context.close();
   }
 });
 
 test('old job addresses lead to the new ones with a canonical link and noindex', async ({ request }) => {
-  for (const r of RECORDS.jobs.filter((x: any) => x.old_slugs)) {
+  // Only published job ads have pages (and old addresses); today every job record is a draft.
+  for (const r of RECORDS.jobs.filter((x: any) => x.old_slugs && x.translations['en-GB'].status === 'published')) {
     for (const [locale, prefix, folder] of [['de-DE', 'de', 'unternehmen/karriere'], ['en-GB', 'en-gb', 'company/careers'], ['tr-TR', 'tr', 'sirket/kariyer']] as const) {
       const old = r.old_slugs[locale];
       const next = r.translations[locale].slug;

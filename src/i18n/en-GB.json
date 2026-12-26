@@ -50,7 +50,7 @@
   },
   "notice": {
     "notLiveTitle": "Code ready, installation next",
-    "notLiveText": "The {product} code is merged and tested. The environments are not installed yet. We open sign-up and payment once they run. We will publish prices then.",
+    "notLiveText": "The {product} code is merged and tested. The environments are not installed yet. We open sign-up and payment once they run.",
     "draftLegalTitle": "Draft, awaiting legal review",
     "draftLegalText": "This text is a draft. No lawyer has reviewed it yet. It describes the situation on {date}."
   },
@@ -255,7 +255,8 @@
     "perMonth": "per month",
     "onRequest": "Price on request",
     "choose": "Ask about this plan",
-    "popular": "Recommended"
+    "popular": "Recommended",
+    "free": "Free"
   },
   "job": {
     "apply": "Apply now",
@@ -362,7 +363,8 @@
       "mid": "Mid-level",
       "senior": "Senior",
       "lead": "Lead"
-    }
+    },
+    "none": "There is no open position at the moment. We publish new positions on this page."
   },
   "consent": {
     "eyebrow": "Privacy",

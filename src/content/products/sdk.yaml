@@ -73,7 +73,7 @@ translations:
         md: |
           Der Quellcode ist offen. Der Kern steht unter der MIT-Lizenz. Eine Erweiterung des Hosting-Kontrollpanels steht unter AGPL-3.0. {{app}} ist eine eigene Anwendung unter GPL-3.0.
 
-          Für den verwalteten Dienst gibt es vier Tarife: Deneme (Test, 14 Tage), Başlangıç (Starter), Büyüme (Wachstum) und Kurumsal (Unternehmen). Preise sind noch nicht veröffentlicht. Die Grenzen der Tarife stehen bei [{{product}} Cloud](/~products/cloud).
+          Für den verwalteten Dienst gibt es vier Tarife: Deneme (Test, 14 Tage), Başlangıç (Starter), Büyüme (Wachstum) und Kurumsal (Unternehmen). Starter kostet 400 US-Dollar, Growth 750 US-Dollar im Monat. Die Grenzen der Tarife stehen bei [{{product}} Cloud](/~products/cloud).
     texts:
       tenants:
         title: "Mandanten und Tarife"
@@ -195,7 +195,7 @@ translations:
         md: |
           The source code is open. The core is under the MIT licence. One extension of the hosting control panel is under AGPL-3.0. {{app}} is a separate application under GPL-3.0.
 
-          The managed service has four plans: Deneme (Trial, 14 days), Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise). Prices are not published yet. The plan limits are on the [{{product}} Cloud](/~products/cloud) page.
+          The managed service has four plans: Deneme (Trial, 14 days), Başlangıç (Starter), Büyüme (Growth) and Kurumsal (Enterprise). Starter costs 400 US dollars and Growth 750 US dollars a month. The plan limits are on the [{{product}} Cloud](/~products/cloud) page.
     texts:
       tenants:
         title: "Tenants and plans"
@@ -317,7 +317,7 @@ translations:
         md: |
           Kaynak kod açıktır. Çekirdek MIT lisansıyla sunulur. Barındırma panelinin bir eklentisi AGPL-3.0 lisanslıdır. {{app}} ayrı bir uygulamadır. {{app}} GPL-3.0 lisanslıdır.
 
-          Yönetilen hizmetin dört planı vardır. Planların adları Deneme, Başlangıç, Büyüme ve Kurumsal'dır. Deneme planı 14 gün sürer. Fiyatlar henüz yayımlanmadı. Planların sınırlarını [{{product}} Cloud](/~products/cloud) sayfasında okuyabilirsiniz.
+          Yönetilen hizmetin dört planı vardır. Planların adları Deneme, Başlangıç, Büyüme ve Kurumsal'dır. Deneme planı 14 gün sürer. Başlangıç planı ayda 400 ABD dolarıdır. Büyüme planı ayda 750 ABD dolarıdır. Planların sınırlarını [{{product}} Cloud](/~products/cloud) sayfasında okuyabilirsiniz.
     texts:
       tenants:
         title: "Kiracılar ve planlar"

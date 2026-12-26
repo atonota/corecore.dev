@@ -52,7 +52,7 @@ translations:
         text: "Was zu jedem Thema in Ihre Nachricht gehört."
       intent-sales:
         title: "Vertrieb"
-        text: "Fragen zu Tarifen und Verträgen. Nennen Sie kurz Ihr Unternehmen und Ihr Vorhaben. Preise veröffentlichen wir auf dieser Website nicht."
+        text: "Fragen zu Tarifen und Verträgen. Nennen Sie kurz Ihr Unternehmen und Ihr Vorhaben. Die Preise der Cloud-Tarife stehen auf der Seite {{product}} Cloud."
       intent-demo:
         title: "Vorführung"
         text: "Wir zeigen, was die Codebasis heute kann, und sagen klar, was noch geplant ist. Nennen Sie uns Ihren Anwendungsfall."
@@ -117,7 +117,7 @@ translations:
         text: "What belongs in your message for each topic."
       intent-sales:
         title: "Sales"
-        text: "Questions about plans and contracts. Tell us briefly about your company and your project. We publish no prices on this website."
+        text: "Questions about plans and contracts. Tell us briefly about your company and your project. The prices of the cloud plans are on the {{product}} Cloud page."
       intent-demo:
         title: "Demonstration"
         text: "We show what the code base can do today and say clearly what is still planned. Tell us about your use case."
@@ -182,7 +182,7 @@ translations:
         text: "Her konuda mesajınıza neleri yazmanız gerektiğini burada bulursunuz."
       intent-sales:
         title: "Satış"
-        text: "Planlar ve sözleşmeler hakkında sorular için seçin. Şirketinizi ve işinizi kısaca anlatın. Bu sitede fiyat yayımlamıyoruz."
+        text: "Planlar ve sözleşmeler hakkında sorular için seçin. Şirketinizi ve işinizi kısaca anlatın. Bulut planlarının fiyatları {{product}} Cloud sayfasındadır."
       intent-demo:
         title: "Tanıtım"
         text: "Kodun bugün neler yaptığını gösteririz. Henüz planlanan işleri de açıkça söyleriz. Bize kendi kullanım örneğinizi anlatın."

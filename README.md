@@ -36,7 +36,7 @@ Sayfa metinleri üç dilde zengin ve edebi bir dille yazıldı. Bu, site sahibin
 
 ## Fotoğraflar
 
-Sitede ücretsiz fotoğraf sitelerinden indirilen fotoğraflar var. Fotoğraflar `src/assets/images` klasöründedir. Her fotoğrafın kaynağı `src/data/images.yaml` dosyasındadır. Kaynak listesi `GORSEL-KAYNAKLARI.md` dosyasındadır.
+Sitedeki görseller ürün panelinin gerçek ekran görüntüleridir. Stok fotoğraf kullanılmaz. Bu, sahibin 26 Aralık 2026 Cumartesi günkü kararıdır. Ekran görüntüleri örnek veriyle alındı. Panel bu yüzden üstte bir uyarı gösterir. Görseller `src/assets/images` klasöründedir. Her fotoğrafın kaynağı `src/data/images.yaml` dosyasındadır. Kaynak listesi `GORSEL-KAYNAKLARI.md` dosyasındadır.
 
 Astro her fotoğrafı derlemede AVIF, WebP ve JPEG biçimlerine çevirir. Her biçimden birkaç genişlik üretir. Tarayıcı ekrana uyan dosyayı seçer. Site başka bir sunucudan fotoğraf istemez.
 

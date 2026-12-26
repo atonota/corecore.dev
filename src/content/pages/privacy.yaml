@@ -31,7 +31,7 @@ translations:
       storage:
         title: Gespeicherte Einstellung im Browser
         md: |
-          Wenn Sie über die Schaltfläche ein helles oder dunkles Design wählen, speichert Ihr Browser diese Wahl lokal. Die Angabe verlässt Ihr Gerät nicht. Nutzen Sie die Schaltfläche nicht, wird nichts gespeichert.
+          Wenn Sie über die Schaltfläche das helle oder das dunkle Design wählen, speichert Ihr Browser diese Wahl im lokalen Speicher. Der Eintrag heißt `corecore-theme`. Er verlässt Ihr Gerät nicht. Wählen Sie wieder die Systemeinstellung, löscht die Website den Eintrag. Nutzen Sie die Schaltfläche nicht, wird nichts gespeichert.
 
           Die Schriften liefert diese Website selbst aus. Eine Anfrage an einen Schriftendienst findet nicht statt.
       cookies:
@@ -39,13 +39,20 @@ translations:
         md: |
           Wie wir mit Cookies und ähnlichen Techniken umgehen, beschreibt unsere [Cookie-Richtlinie](/~page/cookies) ausführlich.
 
-          Beim ersten Besuch fragt Sie ein Hinweis am unteren Bildschirmrand nach Ihrer Einwilligung. Ihre Wahl speichert der Browser ausschließlich im lokalen Speicher Ihres Geräts, unter dem Schlüssel `corecore-consent`. Sie wird an keinen Server gesendet. Ändern oder widerrufen können Sie sie jederzeit über den Link „Cookie-Einstellungen“ im Fußbereich jeder Seite.
+          Beim ersten Besuch fragt Sie ein Hinweis am unteren Bildschirmrand nach Ihrer Einwilligung. Die Kategorien „Statistik“ und „Marketing“ sind für Werkzeuge vorgesehen, die vielleicht später hinzukommen. Heute nutzt die Website keines.
+
+          Ihre Wahl speichert der Browser nur im lokalen Speicher Ihres Geräts, unter dem Namen `corecore-consent`. Der Eintrag hält die Kategorien sowie Datum und Uhrzeit Ihrer Wahl fest. Er hat kein Ablaufdatum und wird an keinen Server gesendet. Ändern können Sie Ihre Wahl jederzeit über den Link „Cookie-Einstellungen“ im Fußbereich jeder Seite.
       forms:
         title: Formulare
-        md: Die Formulare dieser Website senden derzeit keine Daten. Nach dem Absenden sehen Sie lediglich eine Dankeseite.
+        md: |
+          Die Formulare dieser Website senden derzeit keine Daten. Für sie ist keine Empfangsadresse eingerichtet. Ihre Eingaben werden weder übertragen noch gespeichert.
+
+          Nach dem Absenden sehen Sie nur eine Dankeseite.
       controller:
         title: Verantwortliche Stelle
         md: |
+          Die Angaben zum Unternehmen fehlen noch. Die folgenden Zeilen sind Platzhalter.
+
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
 
           E-Mail: datenschutz@example.com, Telefon: +49 30 1234567
@@ -54,7 +61,7 @@ translations:
         md: |
           Nach der DSGVO und nach dem türkischen Datenschutzgesetz KVKK stehen Ihnen Rechte zu, darunter Auskunft, Berichtigung, Löschung und Widerspruch.
 
-          Fragen zu diesem Hinweis können Sie öffentlich in den [Issues dieser Website]({{issues}}) stellen. Bitte teilen Sie dort keine persönlichen Angaben.
+          Fragen zu diesem Hinweis können Sie öffentlich in den [Issues dieser Website]({{issues}}) stellen. Die Issues liegen bei GitHub. Für sie gilt die [Datenschutzerklärung von GitHub]({{github_privacy}}). Bitte teilen Sie dort keine persönlichen Angaben.
   en-GB:
     status: published
     title: Privacy notice
@@ -75,7 +82,7 @@ translations:
       storage:
         title: A setting stored in your browser
         md: |
-          If you choose a light or dark theme with the button, your browser stores that choice locally. The setting never leaves your device. If you do not use the button, nothing is stored.
+          If you choose the light or the dark theme with the button, your browser stores that choice in its local storage. The entry is called `corecore-theme`. It never leaves your device. If you choose the system theme again, the website deletes the entry. If you do not use the button, nothing is stored.
 
           The fonts are served by this website itself. No request is made to a font service.
       cookies:
@@ -83,13 +90,20 @@ translations:
         md: |
           Our [cookie policy](/~page/cookies) sets out in detail how we handle cookies and similar technologies.
 
-          On your first visit, a notice at the bottom of the screen asks for your consent. Your browser stores that choice only in your device's local storage, under the key `corecore-consent`. It is never sent to a server. You can change or withdraw it at any time through the “Cookie settings” link in the footer of every page.
+          On your first visit, a notice at the bottom of the screen asks for your consent. The “Analytics” and “Marketing” categories are kept for tools that might be added later. The website uses none of them today.
+
+          Your browser stores your choice only in your device's local storage, under the name `corecore-consent`. The entry records the categories and the date and time of your choice. It has no expiry date and is never sent to a server. You can change your choice at any time through the “Cookie settings” link in the footer of every page.
       forms:
         title: Forms
-        md: The forms on this website do not currently send any data. After you submit one, you simply see a thank-you page.
+        md: |
+          The forms on this website do not currently send any data. No receiving address is set up for them. Your entries are neither transmitted nor stored.
+
+          After you submit a form, you only see a thank-you page.
       controller:
         title: Controller
         md: |
+          The company details are not filled in yet. The following lines are placeholders.
+
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
 
           Email: datenschutz@example.com, telephone: +49 30 1234567
@@ -98,48 +112,55 @@ translations:
         md: |
           Under the GDPR and under KVKK, the Turkish data protection law, you have rights including access, rectification, erasure and objection.
 
-          You may ask questions about this notice publicly in [this website's issues]({{issues}}). Please do not share personal details there.
+          You may ask questions about this notice publicly in [this website's issues]({{issues}}). The issues are hosted on GitHub. [GitHub's privacy statement]({{github_privacy}}) applies to them. Please do not share personal details there.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
-    summary: Bu bildirim, siteyi ziyaret ettiğinizde hangi verilerin oluştuğunu ve bu verilere ne olduğunu açıklar.
+    summary: Bu bildirim, siteyi ziyaret edince hangi verilerin oluştuğunu anlatır. Bildirim bu verilere ne olduğunu da anlatır.
     texts:
       summary:
         title: Kısaca
         md: |
           - Bu site kendi başına hiçbir kişisel veri toplamaz.
-          - Bu site çerez ya da analiz aracı kullanmaz.
-          - Bu site başka sağlayıcılardan betik, yazı tipi veya görsel yüklemez.
+          - Bu site çerez ya da analiz aracı kullanmaz. Çerez, bir sitenin tarayıcınıza bıraktığı küçük bir dosyadır.
+          - Bu site başka sağlayıcılardan betik, yazı tipi veya görsel yüklemez. Betik, sayfada çalışan küçük bir programdır.
       hosting:
         title: GitHub Pages ile barındırma
         md: |
-          Bu site, GitHub'ın web sitesi barındırma hizmeti olan GitHub Pages üzerinden sunulur.
+          Bu site GitHub Pages üzerinden yayımlanır. GitHub Pages, GitHub'ın web sitesi yayımlama hizmetidir.
 
-          Bir sayfayı açtığınızda GitHub, güvenlik amacıyla IP adresinizi kaydedebilir. IP adresi, cihazınızın internetteki adresidir. Bu kaydı biz değil, GitHub tutar. Ayrıntıları [GitHub gizlilik bildiriminde]({{github_privacy}}) bulabilirsiniz.
+          Bir sayfayı açtığınızda GitHub, güvenlik için IP adresinizi kaydedebilir. IP adresi, cihazınızın internetteki adresidir. Bu kaydı GitHub tutar. Biz bu kaydı tutmayız. Ayrıntıları [GitHub gizlilik bildiriminde]({{github_privacy}}) bulabilirsiniz.
       storage:
         title: Tarayıcınızda saklanan tercih
         md: |
-          Düğmeyle açık ya da koyu temayı seçerseniz tarayıcınız bu seçimi yerel olarak saklar. Bu bilgi cihazınızdan dışarı çıkmaz. Düğmeyi kullanmazsanız hiçbir şey saklanmaz.
+          Düğmeyle açık ya da koyu temayı seçerseniz tarayıcınız bu seçimi saklar. Tarayıcı seçimi yerel depolama alanına yazar. Yerel depolama, tarayıcınızın içindeki bir saklama alanıdır. Kaydın adı `corecore-theme` olur. Bu kayıt cihazınızdan dışarı çıkmaz. Sistem temasını yeniden seçerseniz site kaydı siler. Düğmeyi kullanmazsanız tarayıcı hiçbir şey saklamaz.
 
-          Yazı tiplerini bu site kendisi sunar. Herhangi bir yazı tipi hizmetine istek gönderilmez.
+          Bu site yazı tiplerini kendisi sunar. Site hiçbir yazı tipi hizmetine bağlanmaz.
       cookies:
         title: Çerezler ve onayınız
         md: |
-          Çerezleri ve benzer teknikleri nasıl ele aldığımızı [çerez politikamız](/~page/cookies) ayrıntısıyla anlatır.
+          [Çerez politikamız](/~page/cookies) çerezleri ve benzer teknikleri ayrıntısıyla anlatır.
 
-          İlk ziyaretinizde ekranın altındaki bir bildirim onayınızı sorar. Tarayıcınız bu seçimi yalnızca cihazınızın yerel depolama alanında, `corecore-consent` anahtarıyla saklar. Seçiminiz hiçbir sunucuya gönderilmez. Seçiminizi her sayfanın alt bilgisindeki “Çerez ayarları” bağlantısıyla dilediğiniz an değiştirebilir ya da geri alabilirsiniz.
+          İlk ziyaretinizde ekranın altındaki bir bildirim onayınızı sorar. Bildirimde “İstatistik” ve “Pazarlama” kategorileri vardır. Bu kategoriler ileride gelebilecek araçlar içindir. Site bugün bu araçların hiçbirini kullanmaz.
+
+          Tarayıcınız seçiminizi yalnız yerel depolama alanında saklar. Kaydın adı `corecore-consent` olur. Kayıt, kategorileri ve seçiminizin tarihini saklar. Kaydın bitiş tarihi yoktur. Site bu kaydı hiçbir sunucuya göndermez. Seçiminizi istediğiniz an değiştirebilirsiniz. Bunun için alt bilgideki “Çerez ayarları” bağlantısını kullanın.
       forms:
         title: Formlar
-        md: Bu sitedeki formlar şu anda hiçbir veri göndermez. Formu gönderdiğinizde yalnızca bir teşekkür sayfası görürsünüz.
+        md: |
+          Bu sitedeki formlar şu anda hiçbir veri göndermez. Formlar için bir alıcı adresi kurulmadı. Site yazdıklarınızı hiçbir yere göndermez ve saklamaz.
+
+          Formu gönderdiğinizde yalnız bir teşekkür sayfası görürsünüz.
       controller:
         title: Veri sorumlusu
         md: |
+          Şirket bilgileri henüz girilmedi. Aşağıdaki satırlar yer tutucudur.
+
           Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
 
           E-posta: datenschutz@example.com. Telefon: +49 30 1234567
       rights:
         title: Haklarınız
         md: |
-          Avrupa Birliği Genel Veri Koruma Tüzüğü ve Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK) size çeşitli haklar tanır. Bunlar arasında bilgi alma, düzeltme, silme ve itiraz hakları bulunur.
+          Avrupa Birliği Genel Veri Koruma Tüzüğü size bazı haklar tanır. Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK) da size haklar tanır. Bilgi alma, düzeltme, silme ve itiraz bu haklardandır.
 
-          Bu bildirimle ilgili sorularınızı [sitenin GitHub kayıtlarında]({{issues}}) herkese açık olarak sorabilirsiniz. Lütfen orada kişisel bilgi paylaşmayın.
+          Bu bildirimle ilgili sorularınızı [sitenin GitHub kayıtlarında]({{issues}}) sorabilirsiniz. Bu kayıtları herkes okuyabilir. Kayıtlar GitHub'da durur. Bu kayıtlar için [GitHub gizlilik bildirimi]({{github_privacy}}) geçerlidir. Lütfen orada kişisel bilgi paylaşmayın.

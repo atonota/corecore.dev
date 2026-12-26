@@ -5,8 +5,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { open, pageOverflow } from './helpers';
 
-// One page per table kind: a plain table, the licence table, the comparison matrix and the job table.
-const TABLE_PAGES = ['de/rechtliches/unterauftragsverarbeiter', 'en-gb/resources/licences', 'tr/urunler', 'de/unternehmen/karriere'];
+// One page per table kind: a plain table, the licence table, the comparison matrix and a guide table.
+// (The job table appears only while a position is open; today there is none.)
+const TABLE_PAGES = ['de/rechtliches/unterauftragsverarbeiter', 'en-gb/resources/licences', 'tr/urunler', 'de/ressourcen/api-vertraege-mit-openapi'];
 
 async function settle(page: Page) {
   // Scroll-driven animations never finish; only time-based ones are awaited.

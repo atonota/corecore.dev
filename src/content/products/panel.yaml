@@ -57,7 +57,7 @@ translations:
         md: |
           Der Code des Panels steht unter der MIT-Lizenz. Er liegt im eigenen Repository {{panel_repo_name}}.
 
-          Im verwalteten Dienst gehört das Panel zu [{{product}} Cloud](/~products/cloud). Preise sind noch nicht veröffentlicht.
+          Im verwalteten Dienst gehört das Panel zu [{{product}} Cloud](/~products/cloud). Die Preise der Tarife stehen dort.
     texts:
       shell:
         title: Rahmen und Grundfunktionen
@@ -145,7 +145,7 @@ translations:
         md: |
           The panel's code is under the MIT licence. It lives in its own repository, {{panel_repo_name}}.
 
-          In the managed service, the panel is part of [{{product}} Cloud](/~products/cloud). Prices are not published yet.
+          In the managed service, the panel is part of [{{product}} Cloud](/~products/cloud). The plan prices are listed there.
     texts:
       shell:
         title: Shell and core features
@@ -233,7 +233,7 @@ translations:
         md: |
           Panelin kodu MIT lisansıyla sunulur. Kod {{panel_repo_name}} adlı ayrı depoda durur.
 
-          Yönetilen hizmette panel [{{product}} Cloud](/~products/cloud) hizmetinin bir parçasıdır. Fiyatlar henüz yayımlanmadı.
+          Yönetilen hizmette panel [{{product}} Cloud](/~products/cloud) hizmetinin bir parçasıdır. Planların fiyatları o sayfadadır.
     texts:
       shell:
         title: Panelin temel işlevleri

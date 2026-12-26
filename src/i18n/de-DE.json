@@ -50,7 +50,7 @@
   },
   "notice": {
     "notLiveTitle": "Code fertig, Installation steht an",
-    "notLiveText": "Der Code von {product} ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Registrierung und Bezahlung öffnen wir, sobald sie laufen. Preise veröffentlichen wir dann.",
+    "notLiveText": "Der Code von {product} ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Registrierung und Bezahlung öffnen wir, sobald sie laufen.",
     "draftLegalTitle": "Entwurf: rechtliche Prüfung ausstehend",
     "draftLegalText": "Dieser Text ist ein Entwurf. Eine juristische Prüfung steht noch aus. Er beschreibt den Stand vom {date}."
   },
@@ -255,7 +255,8 @@
     "perMonth": "pro Monat",
     "onRequest": "Preis auf Anfrage",
     "choose": "Tarif anfragen",
-    "popular": "Empfohlen"
+    "popular": "Empfohlen",
+    "free": "Kostenlos"
   },
   "job": {
     "apply": "Jetzt bewerben",
@@ -362,7 +363,8 @@
       "mid": "Mid-Level",
       "senior": "Senior",
       "lead": "Lead"
-    }
+    },
+    "none": "Im Moment ist keine Stelle offen. Neue Stellen veröffentlichen wir auf dieser Seite."
   },
   "consent": {
     "eyebrow": "Datenschutz",

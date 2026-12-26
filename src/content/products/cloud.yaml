@@ -17,12 +17,14 @@ capabilities:
 sections:
   - id: plans
     type: pricing
-    hide_price: true
+    # Prices: corecore repo apps/press_tr/press_tr/plans.py and docs/handoff/press-plans.md (given by the
+    # owner on 24 November 2026); published by the owner's decision of 26 December 2026. Monthly, US dollars.
+    currency: USD
     product: cloud
     items:
-      - { id: plan-trial, plan: Deneme, price: null }
-      - { id: plan-start, plan: Başlangıç, price: null }
-      - { id: plan-growth, plan: Büyüme, price: null }
+      - { id: plan-trial, plan: Deneme, price: 0 }
+      - { id: plan-start, plan: Başlangıç, price: 400 }
+      - { id: plan-growth, plan: Büyüme, price: 750 }
       - { id: plan-enterprise, plan: Kurumsal, price: null }
 translations:
   de-DE:
@@ -46,7 +48,7 @@ translations:
           Mehr dazu steht auf den Seiten [Skalierung](/~features/scale), [Unternehmensfunktionen](/~features/enterprise) und [Abonnement und Abrechnung](/~features/billing).
       pricing:
         md: |
-          Die Namen und Grenzen der Tarife sind im Code festgelegt. Preise sind noch nicht veröffentlicht. Fragen Sie uns nach einem Angebot.
+          Die Namen und Grenzen der Tarife sind im Code festgelegt. Starter kostet 400 US-Dollar im Monat, Growth 750 US-Dollar im Monat. Den Unternehmenstarif bieten wir nach Angebot an.
 
           Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar. Käufe lassen sich heute nur in der Türkei abschließen.
     texts:
@@ -73,7 +75,7 @@ translations:
         text: "Anfrage- und Massengrenzen gelten je Firma. Starke Last bei einer Firma soll die anderen nicht bremsen."
       plans:
         title: "Tarife"
-        text: "Die Tarife unterscheiden sich in Speicher und E-Mail-Menge. Preise sind noch nicht veröffentlicht."
+        text: "Die Tarife unterscheiden sich in Speicher, E-Mail-Menge und Preis. Die Preise gelten pro Monat in US-Dollar."
       plan-trial:
         text: "Der Testtarif. Sie testen {{product}} 14 Tage kostenlos. Danach ist die Anwendung nur noch lesbar."
         features: [14 Tage, 1 GB Dateispeicher, 1 GB Datenbank, Kein E-Mail-Versand]
@@ -114,7 +116,7 @@ translations:
           More is on the pages [scale](/~features/scale), [enterprise features](/~features/enterprise) and [subscriptions and billing](/~features/billing).
       pricing:
         md: |
-          The plan names and limits are set in the code. Prices are not published yet. Ask us for an offer.
+          The plan names and limits are set in the code. Starter costs 400 US dollars a month and Growth 750 US dollars a month. The enterprise plan is offered on request.
 
           The trial lasts 14 days. After that, the application is read-only. Today, purchases can be completed only in Türkiye.
     texts:
@@ -141,7 +143,7 @@ translations:
         text: "Request and bulk limits apply per company. Heavy use by one company should not slow the others."
       plans:
         title: "Plans"
-        text: "The plans differ in storage and in the amount of email. Prices are not published yet."
+        text: "The plans differ in storage, amount of email and price. Prices are per month, in US dollars."
       plan-trial:
         text: "The trial plan. You try {{product}} free of charge for 14 days. After that, the application is read-only."
         features: [14 days, 1 GB file storage, 1 GB database, No email sending]
@@ -186,7 +188,7 @@ translations:
           - [Abonelik ve ödeme](/~features/billing)
       pricing:
         md: |
-          Planların adları ve sınırları kodda yazılıdır. Fiyatlar henüz yayımlanmadı. Teklif için bize yazabilirsiniz.
+          Planların adları ve sınırları kodda yazılıdır. Başlangıç planı ayda 400 ABD dolarıdır. Büyüme planı ayda 750 ABD dolarıdır. Kurumsal planın fiyatını teklifle bildiririz.
 
           Deneme süresi 14 gündür. Süre bitince uygulamada yalnız okuma yapılır. Satın alma bugün yalnız Türkiye'de tamamlanır.
     texts:
@@ -213,7 +215,7 @@ translations:
         text: "İstek ve toplu işlem sınırları her şirket için ayrı çalışır. Bir şirketin yoğun kullanımı diğer şirketleri yavaşlatmamalıdır."
       plans:
         title: "Planlar"
-        text: "Planlar dosya alanı ve e-posta sayısıyla ayrılır. Fiyatlar henüz yayımlanmadı."
+        text: "Planlar dosya alanı, e-posta sayısı ve fiyatla ayrılır. Fiyatlar aylıktır ve ABD doları ile verilir."
       plan-trial:
         text: "Deneme planı. {{product}} ürününü 14 gün ücretsiz denersiniz. Süre bitince uygulamada yalnız okuma yapılır."
         features: [14 gün, 1 GB dosya alanı, 1 GB veritabanı, E-posta gönderimi yok]

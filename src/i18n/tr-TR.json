@@ -50,7 +50,7 @@
   },
   "notice": {
     "notLiveTitle": "Kod hazır, sırada kurulum var",
-    "notLiveText": "{product} kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Ortamlar çalışınca kayıt ve ödemeyi açacağız. Fiyatları da o zaman yayımlayacağız.",
+    "notLiveText": "{product} kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Ortamlar çalışınca kayıt ve ödemeyi açacağız.",
     "draftLegalTitle": "Taslak: hukukçu onayı bekliyor",
     "draftLegalText": "Bu metin bir taslaktır. Bir hukukçu metni henüz incelemedi. Metin {date} günkü durumu anlatır."
   },
@@ -255,7 +255,8 @@
     "perMonth": "aylık",
     "onRequest": "Fiyat için bize yazın",
     "choose": "Bu plan hakkında bilgi al",
-    "popular": "Önerilen"
+    "popular": "Önerilen",
+    "free": "Ücretsiz"
   },
   "job": {
     "apply": "Başvur",
@@ -362,7 +363,8 @@
       "mid": "Mid-Level",
       "senior": "Kıdemli",
       "lead": "Ekip Lideri"
-    }
+    },
+    "none": "Şu an açık pozisyon yok. Yeni pozisyonları bu sayfada yayımlarız."
   },
   "consent": {
     "eyebrow": "Gizlilik",

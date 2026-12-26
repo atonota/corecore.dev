@@ -14,8 +14,9 @@ export function makeContext({ locale, records, routes, route }) {
     date: (iso) => formatDate(locale, iso),
     number: (value, options) => formatNumber(locale, value, options),
     list: (items) => formatList(locale, items),
-    money: (amount) =>
-      new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: amount % 1 ? 2 : 0 }).format(amount),
+    // Amounts in euros unless a currency is named (the hosting plans are priced in US dollars).
+    money: (amount, currency = 'EUR') =>
+      new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: amount % 1 ? 2 : 0 }).format(amount),
     /** Translation block of a record in this locale. */
     tr: (record) => record.translations[locale],
     /** Published page link, optionally with query parameters (never indexable). */

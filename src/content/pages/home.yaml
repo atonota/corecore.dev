@@ -47,13 +47,15 @@ sections:
   - id: pricing
     type: pricing
     product: cloud
-    hide_price: true
+    # Prices: corecore repo apps/press_tr/press_tr/plans.py and docs/handoff/press-plans.md (given by the
+    # owner on 24 November 2026); published by the owner's decision of 26 December 2026. Monthly, US dollars.
+    currency: USD
     band: true
     items:
-      - { id: home-plan-trial, plan: Deneme }
-      - { id: home-plan-start, plan: Başlangıç }
-      - { id: home-plan-growth, plan: Büyüme, featured: true }
-      - { id: home-plan-enterprise, plan: Kurumsal }
+      - { id: home-plan-trial, plan: Deneme, price: 0 }
+      - { id: home-plan-start, plan: Başlangıç, price: 400 }
+      - { id: home-plan-growth, plan: Büyüme, price: 750, featured: true }
+      - { id: home-plan-enterprise, plan: Kurumsal, price: null }
   - { id: highlight, type: pullquote }
   - { id: stories, type: collection, source: customer_stories, limit: 3, band: true }
   - id: principles
@@ -196,7 +198,7 @@ translations:
           [Die Architektur im Detail lesen](/~resources/architecture-layers)
       pricing:
         title: Tarife für den Betrieb als Dienst
-        text: Der Code ist offen. Für den Betrieb als Dienst sind vier Tarife angelegt. Die Preise veröffentlichen wir, wenn die Umgebungen laufen.
+        text: Der Code ist offen. Für den Betrieb als Dienst sind vier Tarife angelegt. Starter kostet 400 US-Dollar, Growth 750 US-Dollar im Monat. Registrierung und Bezahlung öffnen wir, sobald die Umgebungen laufen.
         button: Tarif anfragen
       home-plan-trial:
         text: Vierzehn Tage alles ausprobieren. Danach ist die Anwendung nur noch lesbar.
@@ -252,7 +254,7 @@ translations:
         text: Fragen und Fehler melden Sie öffentlich in den GitHub-Issues. Für Einführung und Betrieb bieten wir Dienstleistungen an.
       faq-price:
         title: Was kostet {{product}}?
-        text: Der Code kostet nichts. Für {{product}} Cloud sind vier Tarife angelegt. Die Preise veröffentlichen wir, wenn die Umgebungen laufen.
+        text: Der Code kostet nichts. Für {{product}} Cloud sind vier Tarife angelegt. Starter kostet 400 US-Dollar, Growth 750 US-Dollar im Monat. Registrierung und Bezahlung öffnen wir, sobald die Umgebungen laufen.
       links:
         title: Tiefer einsteigen
         text: "Für alle, die es genau wissen wollen: Plattform, Leitfäden, Quellcode und unsere Website für Kunden."
@@ -386,7 +388,7 @@ translations:
           [Read the architecture in detail](/~resources/architecture-layers)
       pricing:
         title: Plans for running as a service
-        text: The code is open. Four plans are set up for running as a service. We will publish the prices once the environments run.
+        text: The code is open. Four plans are set up for running as a service. Starter costs 400 US dollars and Growth 750 US dollars a month. We open sign-up and payment once the environments run.
         button: Ask about a plan
       home-plan-trial:
         text: Try everything for fourteen days. After that the application becomes read-only.
@@ -442,7 +444,7 @@ translations:
         text: You report questions and bugs in the public GitHub issues. For introduction and operations we offer services.
       faq-price:
         title: What does {{product}} cost?
-        text: The code costs nothing. Four plans are set up for {{product}} Cloud. We will publish the prices once the environments run.
+        text: The code costs nothing. Four plans are set up for {{product}} Cloud. Starter costs 400 US dollars and Growth 750 US dollars a month. We open sign-up and payment once the environments run.
       links:
         title: Go deeper
         text: "For everyone who wants the details: the platform, guides, the source code and our website for customers."
@@ -576,7 +578,7 @@ translations:
           [Mimarinin ayrıntılarını okuyun](/~resources/architecture-layers)
       pricing:
         title: Hizmet olarak kullanım için planlar
-        text: Kod açıktır. Hizmet olarak kullanım için dört plan hazır. Ortamlar çalışınca fiyatları yayımlayacağız.
+        text: Kod açıktır. Hizmet olarak kullanım için dört plan hazır. Başlangıç planı ayda 400 ABD dolarıdır. Büyüme planı ayda 750 ABD dolarıdır. Ortamlar çalışınca kayıt ve ödemeyi açacağız.
         button: Plan hakkında sorun
       home-plan-trial:
         text: Her şeyi on dört gün deneyin. Süre bitince uygulama yalnız okunur.
@@ -632,7 +634,7 @@ translations:
         text: Soruları ve hataları herkese açık GitHub kayıtlarına yazabilirsiniz. Kurulum ve işletim için hizmet de veriyoruz.
       faq-price:
         title: "{{product}} ne kadar tutar?"
-        text: Kod ücretsizdir. {{product}} Cloud için dört plan hazırdır. Ortamlar çalışınca fiyatları yayımlayacağız.
+        text: Kod ücretsizdir. {{product}} Cloud için dört plan hazırdır. Başlangıç planı ayda 400 ABD dolarıdır. Büyüme planı ayda 750 ABD dolarıdır. Ortamlar çalışınca kayıt ve ödemeyi açacağız.
       links:
         title: Daha derine inin
         text: Platform, rehberler, kaynak kod ve müşteri sitemiz burada.

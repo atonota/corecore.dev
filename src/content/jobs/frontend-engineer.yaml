@@ -1,3 +1,4 @@
+# No approved open position (owner's decision of 26 December 2026: no invented job ads). Draft until a real role opens.
 id: frontend-engineer
 type: job
 owner: site-team
@@ -7,7 +8,7 @@ level: junior
 old_slugs: { de-DE: frontend-engineer-react, en-GB: frontend-engineer-react, tr-TR: react-on-yuz-muhendisi }
 translations:
   de-DE:
-    status: published
+    status: draft
     slug: junior-frontend-entwickler-react-typescript
     title: "Junior Frontend-Entwickler (m/w/d)"
     summary: "Sie geben dem Headless Panel sein Gesicht, mit React, TypeScript und unserem Designsystem, und eine erfahrene Kollegin begleitet Sie dabei vom ersten Tag an. Ein typischer Morgen beginnt mit einer Datenmodell-Definition und endet mit einem Formular, das auf Deutsch, Englisch und Türkisch gleich gut sitzt."
@@ -32,7 +33,7 @@ translations:
       - Eine feste Mentorin aus dem Panel-Team und ein Lernplan für Ihr erstes Jahr.
       - Ein eigener Arbeitsplatz im Büro in Istanbul, wann immer Sie Gesellschaft suchen.
   en-GB:
-    status: published
+    status: draft
     slug: junior-frontend-developer-react-typescript
     title: "Junior Frontend Developer"
     summary: "You give the headless panel its face, using React, TypeScript and our design system, with an experienced colleague at your side from day one. A typical morning starts with a data model definition and ends with a form that works equally well in German, English and Turkish."
@@ -57,7 +58,7 @@ translations:
       - A dedicated mentor from the panel team and a learning plan for your first year.
       - Your own desk in the Istanbul office, whenever you fancy some company.
   tr-TR:
-    status: published
+    status: draft
     slug: junior-frontend-gelistirici-react-typescript
     title: "Junior Frontend Geliştirici"
     summary: "Headless panelin yüzünü React, TypeScript ve tasarım sistemimizle siz çizersiniz. İlk günden itibaren deneyimli bir çalışma arkadaşınız yanınızdadır. Tipik bir sabah bir veri modeli tanımıyla başlar ve Almancada, İngilizcede ve Türkçede aynı rahatlıkla yerine oturan bir formla biter."
