@@ -235,5 +235,5 @@ test('the banner comes after the main content; while it is shown a skip link lea
 test('without a stored choice the HTML still names the banner and hides the skip link until a script shows it', async ({ request }) => {
   const html = await (await request.get('de')).text();
   expect(html.indexOf('data-consent ')).toBeGreaterThan(html.indexOf('</main>'));
-  expect(html).toMatch(/<a class="skip-link" href="#consent-banner-title" data-consent-skip hidden>/);
+  expect(html).toMatch(/<a class="skip-link-consent" href="#consent-banner-title" data-consent-skip hidden>/);
 });
