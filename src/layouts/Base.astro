@@ -87,7 +87,9 @@ const theme = {
   </head>
   <body>
     <a class="skip-link" href="#main">{ctx.t('meta.skip')}</a>
-    <ConsentBanner ctx={ctx} />
+    {/* The consent banner sits at the end of <body>, after the main content, so crawlers and screen
+        readers meet the page first. While the banner is shown, this second skip link leads to it. */}
+    <a class="skip-link-consent" href="#consent-banner-title" data-consent-skip hidden>{ctx.t('consent.skip')}</a>
     {minimal ? <slot name="header" /> : <Header ctx={ctx} versions={versions} />}
     <div class="scrim" aria-hidden="true" data-scrim></div>
     <main id="main" tabindex="-1">
@@ -95,6 +97,7 @@ const theme = {
     </main>
     {minimal ? <slot name="footer" /> : <Footer ctx={ctx} />}
     <TableSheet ctx={ctx} />
+    <ConsentBanner ctx={ctx} />
     <script is:inline define:vars={{ themeNames: theme }}>
       // Progressive enhancement: theme button, menu disclosure, dropdowns and the wide-header check.
       (function () {

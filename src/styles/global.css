@@ -408,7 +408,10 @@ textarea {
 
 /* ---------- Skip link ---------- */
 
-.skip-link {
+/* .skip-link-consent: the second skip link, to the cookie banner at the end of <body>. Same look,
+   its own class, so "the skip link" stays one element. */
+.skip-link,
+.skip-link-consent {
   position: absolute;
   inset-inline-start: var(--sp-2);
   inset-block-start: var(--sp-2);
@@ -426,7 +429,9 @@ textarea {
 }
 
 .skip-link:focus,
-.skip-link:focus-visible {
+.skip-link:focus-visible,
+.skip-link-consent:focus,
+.skip-link-consent:focus-visible {
   transform: none;
   color: var(--c-bg);
 }

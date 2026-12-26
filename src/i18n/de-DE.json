@@ -367,6 +367,7 @@
     "none": "Im Moment ist keine Stelle offen. Neue Stellen veröffentlichen wir auf dieser Seite."
   },
   "consent": {
+    "skip": "Zu den Cookie-Einstellungen",
     "eyebrow": "Datenschutz",
     "title": "Ihre Daten, Ihre Entscheidung",
     "text": "Diese Website misst Besuche mit Google Analytics, Yandex Metrica und Microsoft Clarity. Diese Werkzeuge laden erst, wenn Sie „Statistik“ zustimmen. Ohne Ihre Einwilligung lädt kein Werkzeug und kein Cookie wird gesetzt. Sie können Ihre Wahl jederzeit in den Cookie-Einstellungen in der Fußzeile ändern.",

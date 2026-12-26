@@ -367,6 +367,7 @@
     "none": "There is no open position at the moment. We publish new positions on this page."
   },
   "consent": {
+    "skip": "Skip to cookie settings",
     "eyebrow": "Privacy",
     "title": "Your data, your decision",
     "text": "This website measures visits with Google Analytics, Yandex Metrica and Microsoft Clarity. These tools load only after you consent to “Analytics”. Without your consent, no tool loads and no cookie is set. You can change your choice at any time under “Cookie settings” in the footer.",

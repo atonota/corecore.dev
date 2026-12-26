@@ -367,6 +367,7 @@
     "none": "Şu an açık pozisyon yok. Yeni pozisyonları bu sayfada yayımlarız."
   },
   "consent": {
+    "skip": "Çerez ayarlarına geç",
     "eyebrow": "Gizlilik",
     "title": "Verileriniz, kararınız",
     "text": "Bu site ziyaretleri Google Analytics, Yandex Metrica ve Microsoft Clarity ile ölçer. Bu araçlar yalnız siz “İstatistik” kategorisine onay verince yüklenir. Onay vermezseniz site hiçbir araç yüklemez ve çerez bırakmaz. Seçiminizi alt bilgideki “Çerez ayarları” bağlantısıyla istediğiniz an değiştirebilirsiniz.",
