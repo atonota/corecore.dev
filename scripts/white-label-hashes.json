@@ -56,7 +56,16 @@
         "de/rechtliches/auftragsverarbeitungsvertrag.html",
         "en-gb/legal/data-processing-agreement.html",
         "tr/yasal/veri-isleme-sozlesmesi.html",
-        "llms-full.txt"
+        "llms-full.txt",
+        "de/rechtliches/unterauftragsverarbeiter.md",
+        "en-gb/legal/sub-processors.md",
+        "tr/yasal/alt-veri-isleyenler.md",
+        "de/rechtliches/datenschutz.md",
+        "en-gb/legal/privacy.md",
+        "tr/yasal/gizlilik.md",
+        "de/rechtliches/auftragsverarbeitungsvertrag.md",
+        "en-gb/legal/data-processing-agreement.md",
+        "tr/yasal/veri-isleme-sozlesmesi.md"
       ]
     },
     "F5 IAM product": {
@@ -90,10 +99,7 @@
       ],
       "allowIn": [
         "robots.txt",
-        "ai.txt",
-        "src/pages/robots.txt.ts",
-        "src/pages/ai.txt.ts",
-        "src/lib/crawlers.mjs"
+        "ai.txt"
       ]
     },
     "F6 library": {

@@ -367,6 +367,7 @@
     "none": "There is no open position at the moment. We publish new positions on this page."
   },
   "consent": {
+    "skip": "Skip to cookie settings",
     "eyebrow": "Privacy",
     "title": "Your data, your decision",
     "text": "Today this website sets no cookies and loads no analytics or advertising services. We ask anyway, so that if we ever add such services, your choice is already in place. You can change it at any time under “Cookie settings” in the footer.",

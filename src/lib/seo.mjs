@@ -1,6 +1,7 @@
 // Search engine and metadata helpers shared by the layout (src/components/SeoHead.astro), the
 // machine-readable endpoints and the tests. Pure functions: every value comes from the same records
 // and messages as the visible page. No ratings or reviews are ever produced.
+import { breadcrumbList, faqPage, graph, jsonLdJson, organization, softwareApplication, techArticle, webPage, website } from 'bulunabilirlik/jsonld';
 
 /**
  * Robots meta value for a page. While the site-wide switch (SEARCH_INDEXING in site.config.mjs) is
@@ -74,14 +75,17 @@ export function dublinCore(page) {
 }
 
 /**
- * The schema.org graph of one page.
+ * The schema.org graph of one page, built with the shared JSON-LD helpers of the bulunabilirlik
+ * package (organisation with sameAs to GitHub, website, page, breadcrumbs, software, technical
+ * article and questions). Types the package has no helper for (Service, Event, JobPosting, Article)
+ * are written here.
  * @param {object} p
  * @param {string} p.siteUrl     origin and base, no trailing slash ("https://corecore.dev")
  * @param {string} p.url         absolute address of this page
  * @param {string} p.locale      "de-DE" ...
  * @param {string} p.name        page title
  * @param {string} p.description page summary
- * @param {{ name: string, legalName?: string, logo: string, sameAs: string[] }} p.org
+ * @param {{ name: string, legalName?: string, logo: string, github: string, sameAs: string[] }} p.org
  * @param {string} p.siteName
  * @param {string} p.pageType    WebPage, AboutPage, ContactPage or CollectionPage
  * @param {{ name: string, url: string }[]} p.breadcrumbs  home first, this page last
@@ -94,58 +98,46 @@ export function jsonLdGraph(p) {
   const orgId = `${p.siteUrl}/#organization`;
   const siteId = `${p.siteUrl}/#website`;
   const pageId = `${p.url}#webpage`;
-  const graph = [
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: p.org.name,
-      ...(p.org.legalName ? { legalName: p.org.legalName } : {}),
-      url: `${p.siteUrl}/`,
-      logo: { '@type': 'ImageObject', url: p.org.logo, width: 512, height: 512 },
-      ...(p.org.sameAs.length ? { sameAs: p.org.sameAs } : {}),
-    },
-    { '@type': 'WebSite', '@id': siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: { '@id': orgId }, inLanguage: ['de-DE', 'en-GB', 'tr-TR'] },
-    {
-      '@type': p.pageType,
-      '@id': pageId,
+  const crumbs = p.breadcrumbs.length > 1;
+  const nodes = [
+    organization({ id: orgId, name: p.org.name, legalName: p.org.legalName, url: `${p.siteUrl}/`, logo: { url: p.org.logo, width: 512, height: 512 }, github: p.org.github, sameAs: p.org.sameAs }),
+    website({ id: siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: orgId, inLanguage: p.languages ?? ['de-DE', 'en-GB', 'tr-TR'] }),
+    webPage({
+      type: p.pageType,
+      id: pageId,
       url: p.url,
       name: p.name,
       description: p.description,
       inLanguage: p.locale,
-      isPartOf: { '@id': siteId },
+      isPartOf: siteId,
       publisher: { '@id': orgId },
-      ...(p.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: p.image } } : {}),
-      ...(p.modified ? { dateModified: p.modified } : {}),
-      ...(p.breadcrumbs.length > 1 ? { breadcrumb: { '@id': `${p.url}#breadcrumb` } } : {}),
-    },
+      primaryImageOfPage: p.image ? { '@type': 'ImageObject', url: p.image } : undefined,
+      dateModified: p.modified,
+      breadcrumb: crumbs ? `${p.url}#breadcrumb` : undefined,
+    }),
   ];
-  if (p.breadcrumbs.length > 1) {
-    graph.push({
-      '@type': 'BreadcrumbList',
-      '@id': `${p.url}#breadcrumb`,
-      itemListElement: p.breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: b.url })),
-    });
-  }
+  if (crumbs) nodes.push(breadcrumbList(p.breadcrumbs, { id: `${p.url}#breadcrumb` }));
   const m = p.main;
   if (m) {
     const common = { name: p.name, description: p.description, url: p.url, inLanguage: p.locale, mainEntityOfPage: { '@id': pageId }, ...(p.image ? { image: p.image } : {}) };
     if (m.type === 'SoftwareApplication') {
-      graph.push({ '@type': 'SoftwareApplication', ...common, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', publisher: { '@id': orgId } });
+      nodes.push(softwareApplication({ ...common, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', publisher: orgId }));
     } else if (m.type === 'Service') {
-      graph.push({ '@type': 'Service', ...common, provider: { '@id': orgId }, ...(m.serviceType ? { serviceType: m.serviceType } : {}) });
+      nodes.push({ '@type': 'Service', ...common, provider: { '@id': orgId }, ...(m.serviceType ? { serviceType: m.serviceType } : {}) });
     } else if (m.type === 'TechArticle') {
-      graph.push({
-        '@type': 'TechArticle',
-        headline: p.name,
-        ...common,
-        author: { '@id': orgId },
-        publisher: { '@id': orgId },
-        ...(p.modified ? { dateModified: p.modified } : {}),
-        about: { '@type': 'SoftwareApplication', name: m.about, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web' },
-        proficiencyLevel: 'Expert',
-      });
+      nodes.push(
+        techArticle({
+          headline: p.name,
+          ...common,
+          author: orgId,
+          publisher: orgId,
+          dateModified: p.modified,
+          about: { '@type': 'SoftwareApplication', name: m.about, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web' },
+          proficiencyLevel: 'Expert',
+        }),
+      );
     } else if (m.type === 'Article' || m.type === 'NewsArticle') {
-      graph.push({
+      nodes.push({
         '@type': m.type,
         headline: p.name,
         ...common,
@@ -155,7 +147,7 @@ export function jsonLdGraph(p) {
         ...(p.modified ? { dateModified: p.modified } : {}),
       });
     } else if (m.type === 'Event') {
-      graph.push({
+      nodes.push({
         '@type': 'Event',
         ...common,
         startDate: m.startDate,
@@ -165,7 +157,7 @@ export function jsonLdGraph(p) {
         organizer: { '@id': orgId },
       });
     } else if (m.type === 'JobPosting') {
-      graph.push({
+      nodes.push({
         '@type': 'JobPosting',
         title: p.name,
         description: m.descriptionHtml || p.description,
@@ -180,18 +172,10 @@ export function jsonLdGraph(p) {
     }
   }
   if (p.faq && p.faq.length) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${p.url}#faq`,
-      url: p.url,
-      inLanguage: p.locale,
-      mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    });
+    nodes.push({ ...faqPage(p.faq.map((f) => ({ question: f.q, answer: f.a })), { id: `${p.url}#faq`, url: p.url }), inLanguage: p.locale });
   }
-  return { '@context': 'https://schema.org', '@graph': graph };
+  return graph(nodes);
 }
 
 /** JSON for a <script type="application/ld+json"> block: "<" is escaped so no tag can close early. */
-export function jsonLdScript(data) {
-  return JSON.stringify(data).replace(/</g, '\\u003c');
-}
+export const jsonLdScript = jsonLdJson;

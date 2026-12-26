@@ -53,6 +53,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
   (function () {
     var KEY = 'corecore-consent';
     var banner = document.getElementById('consent-banner');
+    var skip = document.querySelector('[data-consent-skip]');
     if (!banner) return;
     var d = document.documentElement;
     var read = function () {
@@ -84,6 +85,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
     var show = function (focus) {
       boxes.forEach(function (b) { if (b.getAttribute('data-category') !== 'necessary') b.checked = !!(state && state[b.getAttribute('data-category')]); });
       banner.hidden = false;
+      if (skip) skip.hidden = false;
       d.setAttribute('data-consent-open', '');
       // The next frame starts the slide-in; the region is in the page at once.
       requestAnimationFrame(function () { requestAnimationFrame(function () { banner.setAttribute('data-shown', ''); }); });
@@ -93,6 +95,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       banner.removeAttribute('data-shown');
       d.removeAttribute('data-consent-open');
       banner.hidden = true;
+      if (skip) skip.hidden = true;
       settings.hidden = true;
       saveBtn.hidden = true;
       more.setAttribute('aria-expanded', 'false');
