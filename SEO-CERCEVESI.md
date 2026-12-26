@@ -35,6 +35,7 @@ Her sayfa şu bilgileri taşır:
 - Sayfanın kendi açıklaması vardır. Açıklama 70 ile 160 karakter arasındadır. Açıklama aynı dilde başka sayfada geçmez.
 - Sayfa kendi asıl adresini gösterir. Bu bilginin adı `canonical` olur.
 - Sayfa öteki dillerdeki kopyalarını gösterir. Bu bilginin adı `hreflang` olur. Her kopya ötekilere geri bağlantı verir.
+- Her kopya bir de yalnız dil kodunu taşır. Örneğin İngilizce sayfa `en-GB` yanında `en` kodunu da taşır. Böylece ABD, Kanada ve Avustralya'daki aramalar İngilizce sayfayı bulur. İsviçre'deki aramalar da Almanca sayfayı bulur.
 - Paylaşım kartı bilgileri vardır. Kartın adresi asıl adresle aynıdır.
 - Yapısal veri vardır. Yapısal veri kurumu, siteyi, sayfayı ve sayfa yolunu tanımlar. Kurum her sayfada aynı kimlikle geçer.
 - Ürün sayfası bir yazılım ürününü tanımlar.

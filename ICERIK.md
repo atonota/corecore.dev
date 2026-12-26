@@ -89,7 +89,7 @@ Arama ve yapay zekâ aramalarına uyumun bütün kuralları `SEO-CERCEVESI.md` d
 Yayından önce şu bilgileri de tamamlayın:
 
 1. Örnek içerikleri değiştirin ve `demo: true` satırlarını silin. `npm run demo:report` komutu kalan örnek içeriği listeler.
-2. `src/site.config.mjs` dosyasında `legal_company_name` ve `registered_address` alanlarına gerçek bilgileri yazın. Bugün bu alanlarda "Muster" ile başlayan örnek değerler var. Sonra aynı bölümdeki `demo: true` satırını silin. Alt bilgideki telif satırı şirket adından ve yıldan oluşur. Sicil numarası (`registration_number`) sitede gösterilmez. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
+2. Şirket bilgileri `src/site.config.mjs` dosyasındadır. Şirketin unvanını, adresini, vergi dairesini ve vergi numarasını 26 Aralık 2026 Cumartesi günü siz verdiniz. Eksik bilgileri aynı dosyaya ekleyin. Eksik bilgiler e-posta, telefon, MERSİS numarası, ticaret sicil numarası, şirketi temsil eden kişiler ve içerikten sorumlu kişidir. Alt bilgi yalnız unvanı ve adresi gösterir. Vergi ve sicil bilgileri alt bilgide görünmez. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
 3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
 4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
 5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.

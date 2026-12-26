@@ -42,6 +42,9 @@ export const PAGE_REGISTRY = {
   speak_up: { 'de-DE': ['Hinweisgebersystem', '/unternehmen/hinweisgebersystem'], 'en-GB': ['Speak up', '/company/speak-up'], 'tr-TR': ['Etik bildirim', '/sirket/etik-bildirim'] },
   data_processing: { 'de-DE': ['Auftragsverarbeitungsvertrag', '/rechtliches/auftragsverarbeitungsvertrag'], 'en-GB': ['Data processing agreement', '/legal/data-processing-agreement'], 'tr-TR': ['Veri işleme sözleşmesi', '/yasal/veri-isleme-sozlesmesi'] },
   subprocessors: { 'de-DE': ['Unterauftragsverarbeiter', '/rechtliches/unterauftragsverarbeiter'], 'en-GB': ['Sub-processors', '/legal/sub-processors'], 'tr-TR': ['Alt veri işleyenler', '/yasal/alt-veri-isleyenler'] },
+  // Trust centre pages (owner's brief of 26 December 2026): service level targets and the security question library.
+  sla: { 'de-DE': ['Service-Level', '/trust-center/service-level'], 'en-GB': ['Service levels', '/trust-centre/service-levels'], 'tr-TR': ['Hizmet düzeyi', '/guven-merkezi/hizmet-duzeyi'] },
+  security_questions: { 'de-DE': ['Sicherheitsfragen', '/trust-center/sicherheitsfragen'], 'en-GB': ['Security questions', '/trust-centre/security-questions'], 'tr-TR': ['Güvenlik soruları', '/guven-merkezi/guvenlik-sorulari'] },
   thank_you: { 'de-DE': ['Danke', '/danke'], 'en-GB': ['Thank you', '/thank-you'], 'tr-TR': ['Teşekkürler', '/tesekkurler'] },
   // A German-facing site needs a legal notice before launch. Draft only: no company data yet.
   impressum: { 'de-DE': ['Impressum', '/impressum'], 'en-GB': ['Legal notice', '/legal-notice'], 'tr-TR': ['Künye', '/kunye'] },
@@ -73,6 +76,8 @@ export const PAGE_PARENT = {
   speak_up: 'company',
   data_processing: 'trust',
   subprocessors: 'trust',
+  sla: 'trust',
+  security_questions: 'trust',
 };
 
 /** Header navigation (maximum depth two). Labels for dropdowns live in the message files. */

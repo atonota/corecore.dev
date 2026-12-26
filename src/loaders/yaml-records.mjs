@@ -4,7 +4,7 @@
 // Markdown fields are rendered at build time: `body`, `blocks.<key>.md`, `texts.<id>.md` and `faq[].a`.
 import { readFile, readdir } from 'node:fs/promises';
 import { parse } from 'yaml';
-import { site, SITE_BASE, repositories } from '../site.config.mjs';
+import { site, company, SITE_BASE, repositories } from '../site.config.mjs';
 
 export const TOKENS = {
   product: site.productName,
@@ -20,6 +20,11 @@ export const TOKENS = {
   security_txt: `${SITE_BASE}/.well-known/security.txt`,
   backend_repo_name: repositories.find((r) => r.id === 'backend').name,
   panel_repo_name: repositories.find((r) => r.id === 'panel').name,
+  // Company data for the legal pages (site.config.mjs), so no content file repeats it.
+  company_name: company.legal_company_name,
+  company_address: company.registered_address,
+  company_tax_office: company.tax_office,
+  company_tax_number: company.tax_number,
 };
 
 /** Replaces {{token}} in every string of a parsed record. Unknown tokens stop the build. */

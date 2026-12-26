@@ -5,12 +5,16 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { demoItems } from '../scripts/demo-items.mjs';
 import { robotsContent } from '../src/lib/seo.mjs';
-import { SEARCH_INDEXING } from '../src/site.config.mjs';
+import { SEARCH_INDEXING, company } from '../src/site.config.mjs';
 
 test('demo items are found in records and sections', () => {
   const items = demoItems();
-  // Company facts that only the owner can supply (team, offices) are still sample content.
-  assert.ok(items.some((i) => i.collection === 'pages' && i.id === 'contact' && i.section === 'details'));
+  // The application process on the careers page is still sample content.
+  assert.ok(items.some((i) => i.collection === 'pages' && i.id === 'careers' && i.section === 'process'));
+  // The company details are real since 26 December 2026 (owner's data): the contact page and the
+  // legal pages carry no demo flag for them any more.
+  assert.ok(!items.some((i) => i.collection === 'pages' && i.id === 'contact' && i.section === 'details'), 'the company details are real');
+  for (const id of ['impressum', 'privacy', 'cookies', 'terms']) assert.ok(!items.some((i) => i.collection === 'pages' && i.id === id), `${id} carries no demo flag`);
   // Real content carries no demo flag (owner's order, 25 December 2026): products, platform pages,
   // use cases and the home page were rewritten from the product repository.
   for (const collection of ['customer_stories', 'features']) assert.ok(!items.some((i) => i.collection === collection), `${collection} carry no demo flag`);
@@ -23,7 +27,7 @@ test('demo:report writes a Turkish list with file paths', () => {
   assert.equal(run.status, 0);
   const text = readFileSync('DEMO-ICERIK-LISTESI.md', 'utf8');
   assert.match(text, /# Örnek içerik listesi/);
-  assert.match(text, /src\/content\/pages\/contact\.yaml/);
+  assert.match(text, /src\/content\/pages\/careers\.yaml/);
   assert.match(text, /## Almanca \(de-DE\)/);
 });
 
@@ -39,11 +43,20 @@ test('the report lists every demo item with the right count; the former draft ne
   assert.equal(reported, items.length);
 });
 
-test('invented company settings are demo items and appear in the report', () => {
+// The owner supplied the real company data on 26 December 2026: the settings are no demo item.
+test('the company settings hold the real company data and are no demo item', () => {
   const items = demoItems();
-  assert.ok(items.some((i) => i.collection === 'settings' && i.id === 'company'));
-  const text = readFileSync('DEMO-ICERIK-LISTESI.md', 'utf8');
-  assert.match(text, /src\/site\.config\.mjs/);
+  assert.ok(!items.some((i) => i.collection === 'settings' && i.id === 'company'));
+  assert.equal(company.demo, undefined);
+  assert.equal(company.legal_company_name, 'AtonotA Arge Teknolojileri A.Ş.');
+  assert.match(company.registered_address, /34490 Başakşehir, İstanbul, Türkiye$/);
+  assert.equal(company.tax_office, 'Halkalı Vergi Dairesi');
+  assert.equal(company.tax_number, '5050332467');
+  // Data the owner has not given stays out; nothing is invented.
+  for (const key of ['registration_number', 'mersis_number', 'representatives']) assert.equal(company[key], undefined, key);
+  assert.equal(company.contact_channels.email, '');
+  assert.equal(company.contact_channels.phone, '');
+  assert.doesNotMatch(JSON.stringify(company), /Muster|example\.com/);
 });
 
 // The publish lock was removed on the owner's decision (YAYIN.md, 1 December 2026).
