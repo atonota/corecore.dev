@@ -45,7 +45,7 @@ for (const [key, b] of Object.entries(data.bands)) {
   if (!LAYOUTS.includes(b.layout)) throw new Error(`${where}: unknown layout "${b.layout}"`);
   if (!PAGE_REGISTRY[b.action?.page]) throw new Error(`${where}: unknown action page "${b.action?.page}"`);
   for (const id of [b.photo, ...(b.alt_photos ?? [])]) photo(id, where);
-  for (const locale of ['de-DE', 'en-GB', 'tr-TR']) {
+  for (const locale of ['de-DE', 'en-GB', 'tr-TR', 'ru-RU']) {
     const t = b.texts?.[locale];
     if (!t?.title || !t.text || !t.button) throw new Error(`${where}: ${locale} needs title, text and button`);
     if (b.stat && !t.stat) throw new Error(`${where}: ${locale} needs a stat label`);

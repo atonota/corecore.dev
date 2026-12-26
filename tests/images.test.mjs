@@ -64,7 +64,7 @@ test('every file really is a JPEG, PNG or WebP image and at most 2400 px on its 
 
 test('every entry names its source page, author, licence, download date and alt text in three languages', () => {
   for (const e of registry) {
-    for (const l of ['de-DE', 'en-GB', 'tr-TR']) assert.ok(e.alt?.[l]?.trim(), `${e.id}: alt text ${l}`);
+    for (const l of ['de-DE', 'en-GB', 'tr-TR', 'ru-RU']) assert.ok(e.alt?.[l]?.trim(), `${e.id}: alt text ${l}`);
     assert.match(String(e.downloaded), /^\d{4}-\d{2}-\d{2}$/, `${e.id}: date`);
     assert.ok(e.author && e.page && e.licence, `${e.id}: author, page and licence`);
     // Stock photos (demo content) come only from the allowed free sources, with their licence.

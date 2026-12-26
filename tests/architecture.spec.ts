@@ -37,9 +37,25 @@ test('message files have the same keys and no empty value', () => {
   const keys = (node: any, prefix = ''): string[] =>
     Object.entries(node).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
   const files = Object.fromEntries(LOCALE_CODES.map((l) => [l, JSON.parse(readFileSync(join('src/i18n', `${l}.json`), 'utf8'))]));
-  const reference = keys(files['de-DE']).sort();
+  // Plural objects follow each language's Intl.PluralRules categories (Russian needs one, few, many
+  // and other; German and English need one and other), so the category part is compared as "plural".
+  const PLURAL = /\.(zero|one|two|few|many|other)$/;
+  const pluralBase = (file: any, k: string) => {
+    const base = k.replace(PLURAL, '');
+    const node = base.split('.').reduce((n: any, p) => n?.[p], file);
+    return node && typeof node === 'object' && Object.keys(node).every((c) => /^(zero|one|two|few|many|other)$/.test(c));
+  };
+  const shapeOf = (file: any) => [...new Set(keys(file).map((k) => (PLURAL.test(k) && pluralBase(file, k) ? k.replace(PLURAL, '.<plural>') : k)))].sort();
+  const reference = shapeOf(files['de-DE']);
   for (const locale of LOCALE_CODES) {
-    expect(keys(files[locale]).sort(), `keys of ${locale}`).toEqual(reference);
+    expect(shapeOf(files[locale]), `keys of ${locale}`).toEqual(reference);
+    // Every plural object has its "other" form, and all forms Intl.PluralRules needs for the language.
+    const needed = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
+    // A plural object is one whose children are all plural categories (form options named "other" are not).
+    const at = (path: string) => path.split('.').reduce((n: any, p) => n?.[p], files[locale]);
+    const plurals = [...new Set(keys(files[locale]).filter((k) => PLURAL.test(k)).map((k) => k.replace(PLURAL, '')))].filter((base) =>
+      Object.keys(at(base)).every((c) => /^(zero|one|two|few|many|other)$/.test(c)));
+    for (const base of plurals) for (const c of needed) expect(keys(files[locale]), `${locale} ${base}.${c}`).toContain(`${base}.${c}`);
     const empty = keys(files[locale]).filter((k) => !String(k.split('.').reduce((n: any, p) => n[p], files[locale])).trim());
     expect(empty, `empty messages in ${locale}`).toEqual([]);
   }

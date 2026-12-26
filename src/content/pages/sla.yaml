@@ -8,7 +8,7 @@ owner: site-team
 #   moving the backup not measured). Measured in an isolated test environment, not in live operation.
 # - Decision IP-E11 (same folder): no availability promise before the IP-S01 measurement, outage notice by e-mail
 #   (to be rehearsed in IP-B63), no support response time promise.
-# - corecore: no written availability, recovery or data loss target in the product repository (owner's brief).
+# - corecore: no written availability or recovery target; data loss at most 24 hours by backup rule G-37 (docs/contracts/backup-sla.md).
 sections:
   - { id: live, type: notice }
   - id: terms
@@ -88,7 +88,7 @@ translations:
       product:
         title: "Ziele für {{product}}"
         md: |
-          Für {{product}} gibt es noch kein schriftliches Ziel. Für Verfügbarkeit, Wiederherstellungszeit und Datenverlust ist kein Wert festgelegt. Sobald Werte festgelegt und gemessen sind, veröffentlichen wir sie auf dieser Seite.
+          Für {{product}} gibt es noch kein schriftliches Ziel für Verfügbarkeit und Wiederherstellungszeit. Für den Datenverlust legt die Sicherungsregel G-37 im Produkt-Repository höchstens 24 Stunden fest. Dazu gehören ein monatlicher Bericht über eine Probe-Wiederherstellung und alle drei Monate eine vollständige Wiederherstellung. Auf einem Server ist das noch nicht nachgewiesen. Sobald Werte festgelegt und gemessen sind, veröffentlichen wir sie auf dieser Seite.
 
           Was es für Sicherung und Wiederherstellung schon im Code gibt, zeigt das [Trust Center](/~page/trust). Wie die starke Nutzung einer Firma andere Firmen nicht ausbremsen soll, beschreibt die Seite [Scale](/~features/scale).
       not-covered:
@@ -176,7 +176,7 @@ translations:
       product:
         title: "Targets for {{product}}"
         md: |
-          There is no written target for {{product}} yet. No value is set for availability, recovery time or data loss. Once values are set and measured, we will publish them on this page.
+          There is no written availability or recovery time target for {{product}} yet. For data loss, backup rule G-37 in the product repository sets at most 24 hours. It adds a monthly report on a trial restore and a full restore every three months. This is not proven on a server yet. Once values are set and measured, we will publish them on this page.
 
           The [trust centre](/~page/trust) shows what already exists in the code for backup and recovery. The [Scale](/~features/scale) page describes how heavy use by one company is meant not to slow down other companies.
       not-covered:
@@ -264,7 +264,7 @@ translations:
       product:
         title: "{{product}} için hedefler"
         md: |
-          {{product}} için yazılı bir hedef henüz yoktur. Çalışma oranı, kurtarma süresi ve veri kaybı için bir değer belirlenmedi. Değerler belirlenip ölçülünce bu sayfada yayımlanacak.
+          {{product}} için çalışma oranı ve kurtarma süresi hedefi henüz yazılmadı. Veri kaybı için ürün deposundaki G-37 yedek kuralı vardır. Bu kurala göre en çok 24 saatlik veri kaybolabilir. DevOps sorumlusu her ay deneme geri yüklemesi yapar ve rapor yazar. Üç ayda bir tam geri yükleme yapılır. Bu kural henüz bir sunucuda kanıtlanmadı. Değerler belirlenip ölçülünce bu sayfada yayımlanacak.
 
           Yedek ve geri yükleme için kodda bulunanları [güven merkezi](/~page/trust) anlatır. Bir şirketin yoğun kullanımı başka şirketleri yavaşlatmamalı. Bu konudaki kodu [Scale](/~features/scale) sayfası anlatır.
       not-covered:
@@ -306,3 +306,91 @@ translations:
       ln-support:
         title: "Destek"
         text: "Bize ulaşma yollarını ve her yolun sunduğu desteği gösterir."
+  ru-RU:
+    status: published
+    title: "Уровни обслуживания"
+    summary: "Доступность, время восстановления и потеря данных. Здесь цели для входа через {{idp}}, измеренные значения и причина, почему у {{product}} целей нет."
+    texts:
+      live:
+        title: "Пока не работает"
+        notice_title: "Сервисы ещё не работают"
+        md: |
+          {{product}} ещё не работает. Сегодня продуктом не пользуется ни один клиент. Среды ещё не установлены. Установкой занимается наш руководитель DevOps.
+
+          Значения на этой странице являются целями. Это не договор.
+      terms:
+        title: "Что означают термины"
+        text: "Три термина встречаются в любом уровне обслуживания. Вот что они означают."
+      term-availability:
+        title: "Доступность"
+        text: "Доступность показывает долю времени, в течение которой сервис работает. 99,5 % в месяц допускают около 3,6 часа простоя за месяц из 30 дней."
+      term-recovery:
+        title: "Время восстановления"
+        text: "Время восстановления отсчитывается с момента, когда сбой замечен, до момента, когда сервис снова работает."
+      term-dataloss:
+        title: "Предел потери данных"
+        text: "Этот предел означает самое долгое время между последней резервной копией и сбоем. Данные за это время могут быть потеряны. Ежедневная копия соответствует пределу в 24 часа."
+      idp:
+        title: "Цели для входа через {{idp}}"
+        text: "{{product}} выполняет вход пользователей через {{idp}}. Для {{idp}} эти цели задаёт решение IP-S01."
+        caption: "Цели для {{idp}} по решению IP-S01 и то, что уже измерено"
+        columns: ["Показатель", "Цель", "Что уже измерено"]
+        rows:
+          - ["Доступность", "Не менее 99,5 % за календарный месяц", "Пока не измерялась. Её измеряют в работе, за каждый календарный месяц."]
+          - ["Время восстановления", "Не более 4 часов", "Проверка в тестовой среде: база данных восстановлена за 3,1 секунды, сервис входа запущен за 5,7 секунды. Время на поиск копии и её перенос на сервер не измерялось."]
+          - ["Предел потери данных", "Не более 24 часов", "Пока не измерялся. Ежедневная копия соответствует этому пределу."]
+      source:
+        title: "Откуда взяты цели"
+        md: |
+          Цели взяты из решения IP-S01 от пятницы, 25 декабря 2026 г. Решение находится в открытом репозитории idpass. Оно написано на турецком языке.
+
+          [Прочитать решение IP-S01]({{github}}/idpass/blob/main/docs/kararlar/ip-s01-yuk-ve-kurtarma-hedefi.md)
+
+          Это же решение задаёт цели по числу входов и по времени ответа. Измерения проходили в изолированной тестовой среде, а не в реальной работе.
+
+          Второе решение, IP-E11, связывает любое обещание о сбоях с этими измерениями. Пока доступность не измерена, мы ничего не обещаем о доступности.
+      product:
+        title: "Цели для {{product}}"
+        md: |
+          Письменной цели для {{product}} по доступности и времени восстановления пока нет. Для потери данных правило резервного копирования G-37 в репозитории продукта задаёт не более 24 часов. К нему относятся ежемесячный отчёт о пробном восстановлении и полное восстановление раз в три месяца. На сервере это пока не подтверждено. Когда значения будут заданы и измерены, мы опубликуем их на этой странице.
+
+          В [центре доверия](/~page/trust) показано, что уже есть в коде для резервного копирования и восстановления. На странице [Scale](/~features/scale) описано, как высокая нагрузка от одной компании не должна замедлять работу других компаний.
+      not-covered:
+        title: "Чего эта страница не обещает"
+      nc-response:
+        title: "Нет гарантированного времени ответа поддержки"
+        text: "У поддержки нет фиксированного времени ответа. Все способы связи указаны на странице поддержки."
+      nc-credits:
+        title: "Нет компенсаций за сбои"
+        text: "Нет договора, по которому после сбоя возвращаются деньги или даётся скидка."
+      nc-status:
+        title: "Страницы статуса пока нет"
+        text: "Публичная страница статуса появится, когда сервисы заработают."
+      faq:
+        title: "Частые вопросы об уровнях обслуживания"
+      sfaq-contract:
+        title: "Есть ли соглашение об уровне обслуживания?"
+        text: "Пока нет. На этой странице показаны цели, это не договор. Пока доступность не измерена, мы ничего не обещаем о доступности."
+      sfaq-outage:
+        title: "Мы узнаем о сбое?"
+        text: "Для {{idp}} решение IP-E11 задаёт такое правило: при сбое компания сообщает клиентам по электронной почте. Этот путь ещё нужно проверить на учениях. {{product}} пока не работает, поэтому для {{product}} такого процесса ещё нет."
+      sfaq-why:
+        title: "Почему у {{product}} пока нет цели?"
+        text: "Цель ещё никто не задал и не измерил. Мы не публикуем значение, которое не задано."
+      links:
+        title: "Связанные страницы"
+      ln-trust:
+        title: "Центр доверия"
+        text: "Текущее положение с безопасностью, защитой данных и резервными копиями."
+      ln-questions:
+        title: "Вопросы о безопасности"
+        text: "Ответы на вопросы из анкет по безопасности, с подтверждениями."
+      ln-identity:
+        title: "Идентификация и доступ"
+        text: "Как работает вход через {{idp}}."
+      ln-scale:
+        title: "Scale"
+        text: "Код, который не даёт высокой нагрузке от одной компании замедлять другие."
+      ln-support:
+        title: "Поддержка"
+        text: "Все способы связи и то, что даёт каждый из них."

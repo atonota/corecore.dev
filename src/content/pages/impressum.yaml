@@ -63,3 +63,20 @@ translations:
 
           - Şirketin vergi dairesi {{company_tax_office}} olur.
           - Şirketin vergi kimlik numarası {{company_tax_number}} olur. Bu numaranın kısa adı VKN'dir.
+  ru-RU:
+    status: published
+    title: Сведения о компании
+    summary: Сведения о владельце сайта по § 5 Закона Германии о цифровых услугах (DDG). Здесь указаны название, правовая форма, адрес и налоговые данные.
+    texts:
+      provider:
+        title: Владелец сайта
+        md: |
+          {{company_name}}\
+          {{company_address}}
+
+          Компания является акционерным обществом по праву Турции (Anonim Şirket, A.Ş.).
+      tax:
+        title: Налоговые данные
+        md: |
+          - Налоговая инспекция: {{company_tax_office}}
+          - Налоговый номер в Турции (Vergi Kimlik Numarası, VKN): {{company_tax_number}}

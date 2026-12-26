@@ -13,7 +13,7 @@ translations:
     title: "Glossar"
     summary: "Die vereinbarten Begriffe von {{product}} auf Deutsch, Englisch und Türkisch, mit einer kurzen Erklärung, was jeder Begriff im Produkt bedeutet."
     body: |
-      Dieses Glossar hält fest, welche Wörter wir in allen drei Sprachen verwenden. Die Tabelle unten zeigt die Begriffe nebeneinander. Hier steht zuerst, was sie im Produkt bedeuten.
+      Dieses Glossar hält fest, welche Wörter wir in allen vier Sprachen verwenden. Die Tabelle unten zeigt die Begriffe nebeneinander. Hier steht zuerst, was sie im Produkt bedeuten.
 
       ## Begriffe kurz erklärt
 
@@ -47,7 +47,7 @@ translations:
     title: "Glossary"
     summary: "The agreed terms of {{product}} in German, English and Turkish, with a short explanation of what each term means in the product."
     body: |
-      This glossary records the words we use in all three languages. The table below shows the terms side by side. First, here is what they mean in the product.
+      This glossary records the words we use in all four languages. The table below shows the terms side by side. First, here is what they mean in the product.
 
       ## The terms in brief
 
@@ -81,7 +81,7 @@ translations:
     title: "Sözlük"
     summary: "{{product}} için seçtiğimiz terimler Almanca, İngilizce ve Türkçe olarak burada durur. Her terimin üründeki anlamı kısaca açıklanır."
     body: |
-      Bu sözlük üç dilde kullandığımız kelimeleri gösterir. Aşağıdaki tablo terimleri yan yana verir. Önce her terimin üründeki anlamını okuyun.
+      Bu sözlük dört dilde kullandığımız kelimeleri gösterir. Aşağıdaki tablo terimleri yan yana verir. Önce her terimin üründeki anlamını okuyun.
 
       ## Terimlerin kısa açıklaması
 
@@ -109,3 +109,37 @@ translations:
     texts:
       terms:
         title: "Terimler"
+  ru-RU:
+    status: published
+    slug: glossarij
+    title: "Глоссарий"
+    summary: "Согласованные термины {{product}} на языках сайта с короткими пояснениями. Здесь сказано, что каждый термин означает в продукте."
+    body: |
+      Этот глоссарий фиксирует слова, которые мы используем на всех языках сайта. Таблица ниже показывает термины рядом. Сначала здесь сказано, что они означают в продукте.
+
+      ## Коротко о терминах
+
+      - **SaaS:** программа, которую предлагают как услугу через интернет.
+      - **SDK:** инструменты для создания собственных модулей. В {{product}} SDK является серверной библиотекой на Python.
+      - **Арендатор:** компания, которая пользуется {{product}}. У каждого арендатора свой сайт и своя база данных.
+      - **Сайт арендатора:** сайт одного арендатора. Домен, сеансы и данные принадлежат только этому сайту.
+      - **Рабочая область:** раздел, в котором работают сотрудники компании. Администраторы могут менять названия полей и макет.
+      - **Вход:** выполняется через {{idp}} по открытому стандарту OIDC.
+      - **Право доступа:** право на действие. Оно работает на трёх уровнях: роль, запись и поле. Решение принимает сервер.
+      - **Подтверждение:** решение человека по предложению ИИ. На самом высоком уровне риска нужен второй человек.
+      - **Тариф:** пакет панели хостинга. Есть Trial, Starter, Growth и Enterprise. Пробный период длится 14 дней.
+      - **Headless-панель:** интерфейс, который обращается к серверной части только через API. Его разрабатывают в отдельном репозитории.
+      - **Метаданные и модель данных:** описание записей и полей. Из него получается общая схема.
+      - **API-контракт:** файл OpenAPI, который описывает эндпоинты и данные. У {{product}} таких файлов 27.
+      - **Пул-реквест:** предлагаемое изменение. Конвейер CI проверяет его, а команда его просматривает.
+      - **Уязвимость:** ошибка, которая угрожает данным или доступу. Сообщайте о ней конфиденциально через центр доверия.
+      - **Персональные данные:** сведения о человеке. Прежде чем данные уйдут с сервера к модели ИИ, эти сведения маскируются.
+      - **Черновик:** текст или перевод, который ещё не опубликован.
+      - **Этап:** в плане развития этапы называются этапами поставки. Их пять: PoC, MVP, после MVP, Scale и корпоративное использование.
+      - **Среда:** установка для одной цели. Спроектированы alpha, beta, rc и prod. Ни одна из них пока не установлена.
+      - **Доступно:** код влит в основную ветку и протестирован.
+      - **В разработке:** часть кода влита, часть ещё отсутствует.
+      - **Запланировано:** описано или предусмотрено, но кода пока нет.
+    texts:
+      terms:
+        title: "Термины"

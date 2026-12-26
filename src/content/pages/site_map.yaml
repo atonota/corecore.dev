@@ -14,3 +14,7 @@ translations:
     status: published
     title: Site haritası
     summary: Bu dilde yayımlanan bütün sayfalar, bölümlere göre düzenlenmiş olarak bir bakışta.
+  ru-RU:
+    status: published
+    title: Карта сайта
+    summary: Здесь собраны все опубликованные страницы сайта на этом языке. Страницы сгруппированы по разделам, чтобы нужную было легко найти.

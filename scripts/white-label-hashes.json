@@ -56,7 +56,10 @@
         "de/rechtliches/auftragsverarbeitungsvertrag.html",
         "en-gb/legal/data-processing-agreement.html",
         "tr/yasal/veri-isleme-sozlesmesi.html",
-        "llms-full.txt"
+        "llms-full.txt",
+        "ru/pravovaya-informaciya/konfidencialnost.html",
+        "ru/pravovaya-informaciya/soglashenie-ob-obrabotke-dannyh.html",
+        "ru/pravovaya-informaciya/subobrabotchiki.html"
       ]
     },
     "F5 IAM product": {

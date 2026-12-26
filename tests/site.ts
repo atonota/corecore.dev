@@ -58,4 +58,4 @@ export const SAMPLE_PAGES: string[] = (() => {
 })();
 
 export const localeOfPath = (path: string) =>
-  path.startsWith('en-gb') ? 'en-GB' : path.startsWith('tr') ? 'tr-TR' : 'de-DE';
+  path.startsWith('en-gb') ? 'en-GB' : path.startsWith('tr') ? 'tr-TR' : path.startsWith('ru') ? 'ru-RU' : 'de-DE';

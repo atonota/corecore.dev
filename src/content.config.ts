@@ -23,7 +23,7 @@ const record = {
   product_ids: z.array(z.string()).optional(),
   service_ids: z.array(z.string()).optional(),
   solution_ids: z.array(z.string()).optional(),
-  translations: z.object({ 'de-DE': translation, 'en-GB': translation, 'tr-TR': translation }),
+  translations: z.object({ 'de-DE': translation, 'en-GB': translation, 'tr-TR': translation, 'ru-RU': translation }),
 };
 
 const make = (folder: string, extra = {}) =>

@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
     '/* SITE */',
     `  Address: ${SITE_URL}${SITE_BASE}/`,
     `  Last update: ${site.asOf}`,
-    '  Languages: German (source), British English, Turkish',
+    '  Languages: German (source), British English, Turkish, Russian (prepared for the coming Russia region)',
     '  Standards: HTML, CSS, WCAG 2.2 AA, schema.org, Open Graph, Dublin Core, llms.txt, RFC 9116 security.txt, W3C TDMRep',
     '  Components: Astro (static build), no tracking, no cookies, no third-party requests',
     '  Hosting: GitHub Pages',

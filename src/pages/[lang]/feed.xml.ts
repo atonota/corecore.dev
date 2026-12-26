@@ -4,7 +4,7 @@ import { site, SITE_URL, SITE_BASE } from '../../site.config.mjs';
 import { LOCALES, absolute } from '../../lib/registry.mjs';
 import { recordDate } from '../../lib/record-date.mjs';
 
-// One Atom feed per language (/de/feed.xml, /en-gb/feed.xml, /tr/feed.xml): guides, news and the
+// One Atom feed per language (/de/feed.xml, /en-gb/feed.xml, /tr/feed.xml, /ru/feed.xml): guides, news and the
 // platform pages, newest change first. Feed readers and AI news collectors find new and changed
 // pages here without crawling the whole site. Every head links to its language's feed.
 export function getStaticPaths() {

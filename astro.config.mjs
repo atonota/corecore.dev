@@ -44,6 +44,7 @@ export default defineConfig({
       alias: {
         // Font files are referenced from CSS with these aliases; Vite fingerprints them.
         '@font-outfit': fileURLToPath(new URL('./node_modules/@fontsource-variable/outfit/files', import.meta.url)),
+        '@font-onest': fileURLToPath(new URL('./node_modules/@fontsource-variable/onest/files', import.meta.url)),
         '@font-mono': fileURLToPath(new URL('./node_modules/@fontsource/jetbrains-mono/files', import.meta.url)),
       },
     },

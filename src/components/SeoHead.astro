@@ -4,7 +4,7 @@
 // a schema.org graph. Every value comes from the same records and messages as the visible page.
 import { getImage } from 'astro:assets';
 import { photo } from '../lib/images';
-import { site, company, SITE_URL, SITE_BASE, SEARCH_INDEXING } from '../site.config.mjs';
+import { site, company, SITE_URL, SITE_BASE, SEARCH_INDEXING, YANDEX_VERIFICATION } from '../site.config.mjs';
 import { DEFAULT_LOCALE, absolute, localeInfo } from '../lib/registry.mjs';
 import { recordDate } from '../lib/record-date.mjs';
 import { dublinCore, jsonLdGraph, jsonLdScript, metaDescription, pageType, plainText, robotsContent } from '../lib/seo.mjs';
@@ -102,6 +102,7 @@ const graph = jsonLdGraph({
 });
 ---
 <meta name="description" content={description} />
+{YANDEX_VERIFICATION && <meta name="yandex-verification" content={YANDEX_VERIFICATION} />}
 {robots && <meta name="robots" content={robots} />}
 {robots && <meta name="googlebot" content={robots} />}
 {canonical && <link rel="canonical" href={canonical} />}

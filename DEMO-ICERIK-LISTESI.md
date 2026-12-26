@@ -44,6 +44,18 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Etik bildirim: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
 - Tedarikçilerle çalışma: kaydın tamamı. Dosya: `src/content/pages/suppliers.yaml`
 
+## undefined (ru-RU)
+
+- Junior Frontend-разработчик (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/jobs/frontend-engineer.yaml`
+- Middle Full-stack-разработчик (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/jobs/fullstack-developer.yaml`
+- Senior Python Backend-разработчик (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/jobs/senior-python-developer.yaml`
+- Middle-инженер по надёжности (SRE) (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/jobs/site-reliability-engineer.yaml`
+- Middle технический писатель (taslak, sitede görünmez): kaydın tamamı. Dosya: `src/content/jobs/technical-writer.yaml`
+- Как проходит отклик на вакансию: bölüm `process`. Dosya: `src/content/pages/careers.yaml`
+- Вопросы о соглашении: bölüm `request`. Dosya: `src/content/pages/data_processing.yaml`
+- Сообщить о нарушении: kaydın tamamı. Dosya: `src/content/pages/speak_up.yaml`
+- Работа с поставщиками: kaydın tamamı. Dosya: `src/content/pages/suppliers.yaml`
+
 ## Fotoğraflar (bütün diller)
 
 Sitede 0 örnek fotoğraf var. Kaynakları `GORSEL-KAYNAKLARI.md` dosyasında yazılı.

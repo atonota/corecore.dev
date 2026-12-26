@@ -18,6 +18,12 @@ export function normalizeBase(value) {
 export const SEARCH_INDEXING = true;
 
 /**
+ * Yandex.Webmaster site verification code (Russian version). It needs the owner's Yandex account; while
+ * it is empty, no verification tag is written. Paste only the code (the content value), not the whole tag.
+ */
+export const YANDEX_VERIFICATION = '';
+
+/**
  * IndexNow key (Bing, Yandex and others): public/<key>.txt holds the same value. It is not a secret;
  * it only proves that pings come from this site. The deploy workflow pings only while
  * SEARCH_INDEXING is true (scripts/indexnow.mjs).
