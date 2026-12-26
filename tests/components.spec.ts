@@ -2,6 +2,7 @@
 // table, sitemap groups, legal clean-up, the AtonotA investor story and the new colour.
 import { expect, test } from '@playwright/test';
 import { focusIndicatorProblem, open, tabKeys } from './helpers';
+import { company } from '../src/site.config.mjs';
 
 let KEYS = tabKeys('chromium');
 test.beforeEach(({ browserName }) => {
@@ -226,7 +227,10 @@ test('the sitemap has described groups with counts, jump links and several colum
   await expect(page.locator('.sitemap-total')).toHaveText(/\d+ Seiten auf dieser Website/);
 });
 
-test('legal pages: no register, tax or representative sections; privacy links to the cookie policy', async ({ page }) => {
+// The legal notice shows the real company data the owner gave on 26 December 2026: name, address,
+// tax office and tax number. Register entry and representatives are not given, so no line shows them
+// and no placeholder stands in for them.
+test('legal pages: real company data, no register or representative lines; privacy links to the cookie policy', async ({ page }) => {
   for (const [imprint, privacy, cookies] of [
     ['de/impressum', 'de/rechtliches/datenschutz', '/de/rechtliches/cookies'],
     ['en-gb/legal-notice', 'en-gb/legal/privacy', '/en-gb/legal/cookies'],
@@ -234,7 +238,9 @@ test('legal pages: no register, tax or representative sections; privacy links to
   ]) {
     await open(page, imprint);
     const text = await page.locator('main').innerText();
-    expect(text).not.toMatch(/Register und Steuern|Vertreten durch|Registration and VAT|Represented by|Sicil ve vergi|Şirketi temsil eden|HRB|DE123456789/);
+    for (const fact of [company.legal_company_name, 'Başakşehir', company.tax_office, company.tax_number]) expect(text, `${imprint}: ${fact}`).toContain(fact);
+    expect(text).not.toMatch(/Muster|example\.com|Platzhalter|placeholder|yer tutucu/i);
+    expect(text).not.toMatch(/Vertreten durch|Represented by|Şirketi temsil eden|HRB|Handelsregister|MERSİS|DE123456789/);
     await open(page, privacy);
     await expect(page.locator(`main a[href="${cookies}"]`).first()).toBeVisible();
   }

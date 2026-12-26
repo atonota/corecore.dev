@@ -204,6 +204,21 @@ test('sample records (demo: true) are published but say noindex and stay out of 
   }
 });
 
+// Target markets (26 December 2026): the USA, Canada and Australia read English, Switzerland and
+// Austria German. A language-only hreflang ("en", "de", "tr") next to the regional one lets search
+// engines serve the right version there too.
+test('every language version also carries a language-only hreflang to the same address', () => {
+  const problems: string[] = [];
+  for (const r of INDEXABLE) {
+    const links = [...html(r.path).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]);
+    for (const [lang, href] of links.filter(([l]) => /^[a-z]{2}-[A-Z]{2}$/.test(l))) {
+      const short = lang.slice(0, 2);
+      if (!links.some(([l, h]) => l === short && h === href)) problems.push(`${r.path}: no hreflang ${short} for ${href}`);
+    }
+  }
+  expect(problems).toEqual([]);
+});
+
 test('records used by the framework exist', () => {
   expect(RECORDS.pages.find((p: any) => p.id === 'platform')).toBeTruthy();
 });

@@ -2,17 +2,25 @@ id: terms
 type: page
 owner: site-team
 legal: true
+# Draft terms awaiting legal review. Owner's decisions of 26 December 2026: real company data (company
+# tokens); outside Türkiye the payment provider is the Merchant of Record and issues the invoice; the
+# company issues only its own invoices as e-Fatura or e-Arşiv; prices only in US dollars, another
+# currency is converted with the ECB reference rate; Türkiye is the main market; the target markets and
+# the data protection laws listed below. Not given, so not written: governing law and place of
+# jurisdiction. Russia is handled in a separate change.
 sections:
   - { id: scope, type: prose }
   - { id: currency, type: prose }
   - { id: licence, type: prose }
   - { id: warranty, type: prose }
-  - { id: service, type: prose, demo: true }
+  - { id: service, type: prose }
+  - { id: prices, type: prose }
+  - { id: markets, type: prose }
 translations:
   de-DE:
     status: published
     title: Nutzungsbedingungen
-    summary: Diese Bedingungen gelten für die Nutzung dieser Website. Sie nennen Angebot, Aktualität, Lizenz und Gewährleistung.
+    summary: Diese Bedingungen gelten für diese Website und nennen den Vertragspartner für den Dienst. Sie regeln Lizenz, Preise, Märkte und Datenschutz.
     texts:
       scope:
         title: Was diese Website bietet
@@ -35,15 +43,38 @@ translations:
       service:
         title: Vertragspartner für den Dienst
         md: |
-          Für den Dienst gelten eigene Vertragsbedingungen. Die Preise gelten pro Monat und in US-Dollar.
+          Für den Dienst {{product}} gelten eigene Vertragsbedingungen. Anmeldung und Bezahlung öffnen erst, wenn die Umgebungen laufen.
 
-          Die Angaben zum Vertragspartner fehlen noch. Die folgende Zeile ist ein Platzhalter.
+          - **In der Türkei** ist unser Vertragspartner {{company_name}}, {{company_address}}. Die Kartenzahlung wickelt iyzico ab. Wir stellen unsere eigenen Rechnungen als e-Fatura oder e-Arşiv aus.
+          - **Außerhalb der Türkei** ist Paddle der Händler (Merchant of Record). Bei diesen Verkäufen ist Paddle der Verkäufer. Paddle stellt auch die Rechnung aus.
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt
+          {{product}} bietet keinen Dienst für türkische E-Rechnungen an.
+      prices:
+        title: Preise und Währung
+        md: |
+          Die Preise gelten pro Monat und in US-Dollar. Heute zeigen wir Preise nur in US-Dollar.
+
+          Zeigt eine Seite einen Betrag in einer anderen Währung, rechnen wir mit dem Referenzkurs der Europäischen Zentralbank (EZB) um.
+      markets:
+        title: Märkte und Datenschutzgesetze
+        md: |
+          Unser Hauptmarkt ist die Türkei. Weitere Zielmärkte sind das Vereinigte Königreich, die USA, Kanada, die Schweiz, Schweden, Norwegen, Finnland, Frankreich, Deutschland, Spanien und Australien.
+
+          Für den Dienst beachten wir diese Datenschutzgesetze:
+
+          - das türkische Datenschutzgesetz KVKK,
+          - die DSGVO in der EU und im EWR,
+          - die UK GDPR im Vereinigten Königreich,
+          - das Schweizer Datenschutzgesetz (nDSG),
+          - CCPA und CPRA in Kalifornien, USA,
+          - PIPEDA in Kanada,
+          - den Privacy Act 1988 in Australien.
+
+          Für die Daten, die eine Kundenfirma in {{product}} speichert, ist die Kundenfirma verantwortlich. Wir verarbeiten sie nur in ihrem Auftrag. Rollen, Rechte, Übermittlungen und Meldungen von Datenschutzverletzungen beschreibt der [Auftragsverarbeitungsvertrag](/~page/data_processing). Für die Daten unserer eigenen Kunden gilt der [Datenschutzhinweis](/~page/privacy).
   en-GB:
     status: published
     title: Terms of use
-    summary: These terms apply to your use of this website. They cover its offer, how current it is, its licence and warranty.
+    summary: These terms apply to this website and name the contracting party for the service. They cover licence, prices, markets and data protection.
     texts:
       scope:
         title: What this website offers
@@ -66,15 +97,38 @@ translations:
       service:
         title: Contracting party for the service
         md: |
-          The service is governed by its own contract terms. Prices are per month and in US dollars.
+          The {{product}} service is governed by its own contract terms. Sign-up and payment open only once the environments run.
 
-          The details of the contracting party are not filled in yet. The following line is a placeholder.
+          - **In Türkiye**, the contracting party is {{company_name}}, {{company_address}}. iyzico processes the card payment. We issue our own invoices as e-Fatura or e-Arşiv documents.
+          - **Outside Türkiye**, Paddle is the Merchant of Record. For these sales, Paddle is the seller of record. Paddle also issues the invoice.
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt
+          {{product}} offers no Turkish e-invoicing service.
+      prices:
+        title: Prices and currency
+        md: |
+          Prices are per month and in US dollars. Today we show prices only in US dollars.
+
+          If a page shows an amount in another currency, we convert it with the reference rate of the European Central Bank (ECB).
+      markets:
+        title: Markets and data protection laws
+        md: |
+          Our main market is Türkiye. Further target markets are the United Kingdom, the USA, Canada, Switzerland, Sweden, Norway, Finland, France, Germany, Spain and Australia.
+
+          For the service, we follow these data protection laws:
+
+          - KVKK, the Turkish data protection law,
+          - the GDPR in the EU and the EEA,
+          - the UK GDPR in the United Kingdom,
+          - the Swiss Federal Act on Data Protection (nFADP),
+          - the CCPA and the CPRA in California, USA,
+          - PIPEDA in Canada,
+          - the Privacy Act 1988 in Australia.
+
+          A customer company is responsible for the data it stores in {{product}}. We process that data only on its behalf. The [data processing agreement](/~page/data_processing) describes roles, rights, transfers and breach notification. The [privacy notice](/~page/privacy) applies to the data of our own customers.
   tr-TR:
     status: published
     title: Kullanım koşulları
-    summary: Bu koşullar bu sitenin kullanımı için geçerlidir. Koşullar sitenin ne sunduğunu, güncelliğini, lisansını ve garantisini anlatır.
+    summary: Bu koşullar bu site için geçerlidir. Koşullar hizmetin sözleşme tarafını da gösterir. Lisans, fiyat, pazar ve veri koruma kuralları da buradadır.
     texts:
       scope:
         title: Bu site ne sunar?
@@ -97,8 +151,31 @@ translations:
       service:
         title: Hizmetin sözleşme tarafı
         md: |
-          Hizmet için ayrı sözleşme koşulları geçerlidir. Fiyatlar aylıktır ve ABD doları ile gösterilir.
+          {{product}} hizmeti için ayrı sözleşme koşulları geçerlidir. Ortamlar çalışınca kayıt ve ödeme açılır.
 
-          Sözleşme tarafının bilgileri henüz girilmedi. Aşağıdaki satır yer tutucudur.
+          - **Türkiye'de** sözleşme tarafı {{company_name}} olur. Şirketin adresi şudur: {{company_address}}. Kart ödemesini iyzico alır. Biz kendi faturalarımızı e-Fatura ya da e-Arşiv olarak keseriz. e-Fatura ve e-Arşiv, elektronik fatura türleridir.
+          - **Türkiye dışında** satıcı Paddle olur. Bu satışlarda faturayı da Paddle keser.
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt
+          {{product}} müşteriler için e-Fatura kesmez.
+      prices:
+        title: Fiyat ve para birimi
+        md: |
+          Fiyatlar aylıktır. Fiyatlar ABD doları ile gösterilir. Bugün fiyatları yalnız ABD doları ile gösteriyoruz.
+
+          Bir sayfa başka bir para birimi gösterebilir. Bu durumda tutarı Avrupa Merkez Bankasının kuruyla çeviririz. Bu kurun adı referans kurdur.
+      markets:
+        title: Pazarlar ve veri koruma kanunları
+        md: |
+          Ana pazarımız Türkiye'dir. Başka hedef pazarlarımız da vardır. Bu pazarlar Birleşik Krallık, ABD, Kanada, İsviçre, İsveç, Norveç, Finlandiya, Fransa, Almanya, İspanya ve Avustralya'dır.
+
+          Hizmet için şu veri koruma kanunlarına uyarız:
+
+          - Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK),
+          - Avrupa Birliği'nin veri koruma tüzüğü (GDPR),
+          - Birleşik Krallık'taki UK GDPR,
+          - İsviçre'deki veri koruma kanunu (nFADP),
+          - ABD'nin Kaliforniya eyaletindeki CCPA ve CPRA,
+          - Kanada'daki PIPEDA,
+          - Avustralya'daki Privacy Act 1988.
+
+          Müşteri şirket {{product}} içine veri kaydeder. Bu verilerden müşteri şirket sorumludur. Biz bu verileri yalnız o şirket adına işleriz. [Veri işleme sözleşmesi](/~page/data_processing) rolleri, hakları, aktarımları ve veri ihlali bildirimini anlatır. Kendi müşterilerimizin verileri için [gizlilik bildirimi](/~page/privacy) geçerlidir.

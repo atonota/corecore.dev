@@ -51,7 +51,7 @@ translations:
       shareholders:
         title: "Gesellschafterin und Projektträger"
         md: |
-          Hinter {{product}} und {{idp}} steht die Holding [AtonotA](https://atonota.com). Beteiligungen, Gremiensitze oder Berichtspflichten nennen wir hier nicht, weil wir sie auf dieser Website nicht belegen können.
+          Hinter {{product}} und {{idp}} steht das Unternehmen [AtonotA](https://atonota.com). Beteiligungen, Gremiensitze oder Berichtspflichten nennen wir hier nicht, weil wir sie auf dieser Website nicht belegen können.
 
           [Mehr auf der Seite für Investor Relations](/~page/investors)
   en-GB:
@@ -91,7 +91,7 @@ translations:
       shareholders:
         title: "Shareholder and project owner"
         md: |
-          The holding company [AtonotA](https://atonota.com) stands behind {{product}} and {{idp}}. We name no shareholdings, board seats or reporting duties here, because we cannot prove them on this website.
+          The company [AtonotA](https://atonota.com) stands behind {{product}} and {{idp}}. We name no shareholdings, board seats or reporting duties here, because we cannot prove them on this website.
 
           [More on the investor relations page](/~page/investors)
   tr-TR:
@@ -131,6 +131,6 @@ translations:
       shareholders:
         title: "Ortak ve proje sahibi"
         md: |
-          Holding, başka şirketlerin sahibi olan şirkettir. {{product}} ve {{idp}} ürünlerinin arkasında [AtonotA](https://atonota.com) holdingi vardır. Burada ortaklık payı, yönetim kurulu yeri ya da raporlama görevi yazmıyoruz. Bu bilgileri bu sitede kanıtlayamayız.
+          Şirketin yasal unvanı {{company_name}} olarak yazılır. {{product}} ve {{idp}} ürünlerinin arkasında [AtonotA](https://atonota.com) şirketi vardır. Burada ortaklık payı, yönetim kurulu yeri ya da raporlama görevi yazmıyoruz. Bu bilgileri bu sitede kanıtlayamayız.
 
           [Yatırımcı ilişkileri sayfasını açın](/~page/investors)

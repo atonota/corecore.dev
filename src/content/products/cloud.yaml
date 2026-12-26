@@ -45,7 +45,7 @@ translations:
           - **Container je Komponente:** Mandanten-Site, Identitätsserver, Identitätsabgleich und Hosting-Kontrollpanel. Davor steht ein Edge-Proxy.
           - **Anmeldung über OIDC** mit {{idp}}.
 
-          Mehr dazu steht auf den Seiten [Skalierung](/~features/scale), [Unternehmensfunktionen](/~features/enterprise) und [Abonnement und Abrechnung](/~features/billing).
+          Mehr dazu steht auf den Seiten [Scale](/~features/scale), [Unternehmensfunktionen](/~features/enterprise) und [Abonnement und Abrechnung](/~features/billing).
       pricing:
         md: |
           Die Namen und Grenzen der Tarife sind im Code festgelegt. Starter kostet 400 US-Dollar im Monat, Growth 750 US-Dollar im Monat. Den Unternehmenstarif bieten wir nach Angebot an.
@@ -183,7 +183,7 @@ translations:
 
           Ayrıntıları şu sayfalarda okuyabilirsiniz:
 
-          - [Artan kullanım](/~features/scale)
+          - [Scale](/~features/scale)
           - [Kurumsal özellikler](/~features/enterprise)
           - [Abonelik ve ödeme](/~features/billing)
       pricing:
