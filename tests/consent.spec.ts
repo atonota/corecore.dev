@@ -205,3 +205,35 @@ test('@touch iPhone: every banner button is inside the view and can be pressed',
   await page.locator('[data-consent-more]').tap();
   for (const b of await fullyClickable(page)) expect(b, `${b.name} with settings open`).toEqual({ name: b.name, inside: true, hit: true });
 });
+
+// Findability (bulunabilirlik package): the banner comes after the main content in the HTML, so
+// crawlers and screen readers meet the page first. A second skip link leads keyboard users to it.
+test('the banner comes after the main content; while it is shown a skip link leads to it', async ({ page, browserName }) => {
+  const keys = tabKeys(browserName);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, 'de');
+  const order = await page.evaluate(() => {
+    const main = document.querySelector('main')!;
+    const banner = document.querySelector('[data-consent]')!;
+    return main.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING;
+  });
+  expect(order).toBeTruthy();
+  await expect(page.getByRole('region', { name: 'Ihre Daten, Ihre Entscheidung' })).toBeVisible();
+  const skip = page.locator('[data-consent-skip]');
+  await expect(skip).toHaveText('Zu den Cookie-Einstellungen');
+  // The second skip link follows the skip-to-content link in the tab order.
+  await page.keyboard.press(keys.next);
+  await page.keyboard.press(keys.next);
+  await expect(skip).toBeFocused();
+  expect(await focusIndicatorProblem(page)).toBe('');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#consent-banner-title')).toBeFocused();
+  await page.getByRole('button', { name: 'Alle ablehnen' }).click();
+  await expect(skip).toBeHidden();
+});
+
+test('without a stored choice the HTML still names the banner and hides the skip link until a script shows it', async ({ request }) => {
+  const html = await (await request.get('de')).text();
+  expect(html.indexOf('data-consent ')).toBeGreaterThan(html.indexOf('</main>'));
+  expect(html).toMatch(/<a class="skip-link" href="#consent-banner-title" data-consent-skip hidden>/);
+});

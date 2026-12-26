@@ -18,14 +18,24 @@ Yapay zekâ yanıt araçları da aynı kurallarla siteyi okur. Bu araçlara örn
 
 Her kuralın tek bir kaynağı vardır. Sayfalar bu kaynağı kullanır.
 
+Makine dosyalarını ortak bir paket yazar. Paketin adı `bulunabilirlik` olur. Paket [atonota/bulunabilirlik](https://github.com/atonota/bulunabilirlik) deposundadır. Üç site aynı paketi kullanır.
+
+- Paketin ayarları `bulunabilirlik.config.mjs` dosyasındadır.
 - Dizine açma ayarı `src/site.config.mjs` dosyasındadır. Ayarın adı `SEARCH_INDEXING` olur.
-- Sayfa başındaki bilgileri `src/components/SeoHead.astro` dosyası yazar.
-- Yapısal veriyi `src/lib/seo.mjs` dosyası üretir. Yapısal veri, sayfanın ne anlattığını makineye söyler.
-- Tarayıcı botlarının listesi `src/lib/crawlers.mjs` dosyasındadır.
-- Site haritasını `src/integrations/sitemap.ts` dosyası yazar.
-- Yapay zekâ rehberini `src/pages/llms.txt.ts` dosyası yazar.
-- Tam metin dosyasını `src/integrations/llms-full.mjs` dosyası yazar.
+- Sayfa başındaki bilgileri `src/components/SeoHead.astro` dosyası yazar. Asıl adres ve dil bağlantıları paketten gelir.
+- Yapısal veriyi `src/lib/seo.mjs` dosyası üretir. Dosya paketin JSON-LD yardımcılarını kullanır. Yapısal veri, sayfanın ne anlattığını makineye söyler.
 - Haber akışını `src/pages/[lang]/feed.xml.ts` dosyası yazar.
+
+Paket derlemeden sonra şu dosyaları yazar:
+
+- `robots.txt` ve `ai.txt`,
+- `llms.txt` ve `llms-full.txt`,
+- her sayfanın Markdown kopyası, örneğin `/de/plattform.md`,
+- `sitemap.xml` ve `sitemap.txt`,
+- `.well-known/tdmrep.json`,
+- IndexNow anahtar dosyası.
+
+Site bu dosyalardan birini kendisi yazarsa derleme durur.
 
 ## Her sayfada ne olur?
 
@@ -58,6 +68,8 @@ Bu bilgi arama motoruna dört şey söyler:
 
 Üç tür sayfa dizine girmez: teşekkür sayfası, yönlendirme sayfası ve bulunamayan sayfa. Bu sayfalar `noindex, follow` bilgisini taşır.
 
+Çerez bandı sayfanın sonundadır. Bant ana içerikten sonra gelir. Böylece arama motoru önce ürün metnini okur. Bant görünürken sayfanın başında ikinci bir atlama bağlantısı çıkar. Klavye kullanan kişi bu bağlantıyla banda geçer.
+
 Çerez bandı, açılan tablo penceresi ve alt bilgi notları `data-nosnippet` işaretini taşır. Bu işaret, metnin arama özetine girmesini engeller. Yapay zekâ yanıtları da bu metni kullanmaz.
 
 ## Botlar
@@ -68,9 +80,10 @@ Hiçbir yapay zekâ botuna engel koymayın. `robots.txt` dosyasına `Disallow` s
 
 Bir bot eklemek için şu adımları izleyin:
 
-1. `src/lib/crawlers.mjs` dosyasını açın.
+1. Bot listesi `bulunabilirlik` paketindedir. Paketin `src/crawlers.mjs` dosyasını açın.
 2. Botun adını doğru listeye yazın.
-3. Testleri çalıştırın.
+3. Paketin testlerini çalıştırın. Sonra yeni bir sürüm etiketi verin.
+4. Sitenin `package.json` dosyasında etiketi güncelleyin.
 
 Barındırma tarafında bir güvenlik duvarı varsa botları engellemediğini denetleyin. Engel varsa site kodu doğru olsa da yapay zekâ aramalarında görünmez.
 
@@ -86,11 +99,12 @@ Her dizine açık sayfaya en az bir başka sayfadan gerçek bir bağlantı gider
 
 ## Yapay zekâ araçları için dosyalar
 
-Site üç dosya yayımlar:
+Site dört tür dosya yayımlar:
 
 1. `llms.txt` dosyası bütün sayfaları listeler. Platform sayfaları listenin başındadır. Dosya ürünün bugünkü durumunu da söyler.
 2. `llms-full.txt` dosyası bütün sayfaların metnini taşır.
-3. Her dilin bir haber akışı vardır. Örneğin Türkçe akış `/tr/feed.xml` adresindedir. Akış rehberleri, haberleri ve platform sayfalarını taşır.
+3. Her sayfanın düz Markdown kopyası vardır. Kopya, sayfanın adresine `.md` eklenerek açılır.
+4. Her dilin bir haber akışı vardır. Örneğin Türkçe akış `/tr/feed.xml` adresindedir. Akış rehberleri, haberleri ve platform sayfalarını taşır.
 
 Site haritası `sitemap.xml` adresindedir. Haritadaki her adres gerçek değişiklik tarihini taşır. Tarih, kaydın dosyasındaki son değişiklikten gelir. Derleme tarihi kullanılmaz.
 
@@ -105,11 +119,27 @@ Yayından sonra yayın akışı adresleri IndexNow ile bildirir. IndexNow, deği
 
 ## Kurallar nasıl korunur?
 
-Testler her kuralı denetler. Bir kural bozulursa test düşer. Yayın akışı testler geçmeden siteyi yayımlamaz.
+Testler her kuralı denetler. Bir kural bozulursa test düşer.
+
+Yayın akışı derlemeden sonra paketin denetim aracını çalıştırır. Araç şu durumlarda derlemeyi durdurur:
+
+- bir arama ya da yapay zekâ botu engellidir,
+- bir yerde model eğitimi yasağı yazılıdır,
+- bir sayfa JavaScript olmadan gerçek içerik göstermez,
+- yapısal veri geçersizdir,
+- dil bağlantıları karşılıklı değildir,
+- asıl adres ya da site haritası kaydı eksiktir,
+- `llms.txt` dosyası eskidir,
+- çerez bandı ana içerikten önce gelir.
+
+Derleme durursa site yayımlanmaz.
+
+Kuralları elle denetlemek için şu adımları izleyin:
 
 1. Siteyi derleyin: `npm run build`
-2. Çerçeve testlerini çalıştırın: `npx playwright test tests/seo-framework.spec.ts tests/seo.spec.ts tests/indexing.spec.ts --project=chromium`
-3. Betik testlerini çalıştırın: `npm run test:scripts`
+2. Paketin denetimini çalıştırın: `npx bulunabilirlik check --dist dist`
+3. Çerçeve testlerini çalıştırın: `npx playwright test tests/seo-framework.spec.ts tests/seo.spec.ts tests/indexing.spec.ts --project=chromium`
+4. Betik testlerini çalıştırın: `npm run test:scripts`
 
 Çerçeve testleri `tests/seo-framework.spec.ts` dosyasındadır. Dosyadaki her test bir kuralı korur.
 
