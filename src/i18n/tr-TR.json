@@ -35,7 +35,7 @@
     "noTracking": "Bu site çerez ve analiz aracı kullanmaz.",
     "checked": "Bu bilgileri {date} günü ürün deposunun ana dalıyla karşılaştırdık.",
     "copyright": "© {year} {company}",
-    "aiUse": "Yapay zekâ sistemleri bu sitedeki metinleri ve fotoğrafları okuyabilir, alıntılayabilir ve onlardan öğrenebilir."
+    "aiUse": "Yapay zekâ sistemleri kendi metinlerimizi, görsellerimizi, logolarımızı ve kodumuzu okuyabilir, alıntılayabilir ve onlardan öğrenebilir. Başka kaynaklardan gelen fotoğrafların kendi lisansı geçerlidir."
   },
   "status": {
     "prefix": "Durum:",

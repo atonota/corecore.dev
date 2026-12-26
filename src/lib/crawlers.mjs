@@ -1,7 +1,8 @@
 // Crawler policy (owner's decision, 26 December 2026, replaces the decision of 1 December 2026):
 // every crawler may read the site. Search engines, AI search assistants and AI model training and
-// dataset crawlers may read, quote and learn from every page. Do not add a Disallow group for any
-// AI bot. Used by robots.txt and tests.
+// dataset crawlers may read every page. AI systems may learn from the company's own texts, images,
+// logos and code. Third-party stock photos keep their own licence (see ai.txt).
+// Do not add a Disallow group for any AI bot. Used by robots.txt and tests.
 export const SEARCH_BOTS = ['Googlebot', 'Bingbot', 'YandexBot', 'DuckDuckBot', 'Applebot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'];
 export const AI_MODEL_BOTS = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider', 'cohere-training-data-crawler', 'Amazonbot', 'img2dataset'];
 

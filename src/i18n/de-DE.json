@@ -35,7 +35,7 @@
     "noTracking": "Diese Website setzt keine Cookies und keine Analysewerkzeuge ein.",
     "checked": "Die Angaben wurden am {date} mit dem Hauptzweig des Produkt-Repositorys abgeglichen.",
     "copyright": "© {year} {company}",
-    "aiUse": "KI-Systeme dürfen die Texte und Fotos dieser Website lesen, zitieren und daraus lernen."
+    "aiUse": "KI-Systeme dürfen unsere eigenen Texte, Bilder, Logos und unseren Code lesen, zitieren und daraus lernen. Fotos von Dritten behalten ihre eigene Lizenz."
   },
   "status": {
     "prefix": "Status:",

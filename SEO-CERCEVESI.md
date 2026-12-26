@@ -62,7 +62,7 @@ Bu bilgi arama motoruna dört şey söyler:
 
 ## Botlar
 
-Bütün botlar siteyi okur. Arama motorları ve yapay zekâ arama botları siteyi okur. Model eğitimi yapan botlar da siteyi okur. Yapay zekâ sistemleri metinleri alıntılayabilir ve onlardan öğrenebilir. Bu, sahibin 26 Aralık 2026 Cumartesi günkü kararıdır. Bu karar 1 Aralık 2026 Salı günkü eski kararın yerine geçer.
+Bütün botlar siteyi okur. Arama motorları ve yapay zekâ arama botları siteyi okur. Model eğitimi yapan botlar da siteyi okur. Yapay zekâ sistemleri şirketin kendi metinlerini, görsellerini, logolarını ve kodunu kullanabilir. Başka kaynaklardan gelen fotoğrafların kendi lisansı geçerlidir. Örneğin Unsplash fotoğrafları böyledir. Bu, sahibin 26 Aralık 2026 Cumartesi günkü kararıdır. Bu karar 1 Aralık 2026 Salı günkü eski kararın yerine geçer.
 
 Hiçbir yapay zekâ botuna engel koymayın. `robots.txt` dosyasına `Disallow` satırı eklemeyin. `ai.txt` dosyası izin verir. `tdmrep.json` dosyasında hak saklaması yoktur. Sayfalarda `noai` ve `tdm-reservation` etiketi yoktur. Testler bu kuralları denetler.
 

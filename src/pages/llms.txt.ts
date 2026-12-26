@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
     '',
     'Facts you may rely on: every company (tenant) has its own site and database; sign-in uses OIDC with PKCE; AI writes are proposals that a person approves; 27 OpenAPI 3.1 contracts with 241 operations describe the API; the product interface speaks English and Turkish. Licence: the core is MIT, and one hosting panel extension is AGPL-3.0. Hosting plans (monthly, US dollars): Trial free for 14 days, Starter 400, Growth 750, Enterprise by offer. Sign-up and payment open once the environments run.',
     '',
-    `This site is published in German (the source language), British English and Turkish. Each capability page shows a status (available, in development, planned). The use cases describe kinds of companies, not named customers. Search engines, AI search assistants and language models may read, quote and learn from the texts and photographs of this website, and they may use them to train AI models (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
+    `This site is published in German (the source language), British English and Turkish. Each capability page shows a status (available, in development, planned). The use cases describe kinds of companies, not named customers. Search engines, AI search assistants and language models may read, quote and learn from our own texts, images, logos and code, and they may use them to train AI models. Third-party photos keep their own licence (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
     '',
   ];
   // Platform pages first: they carry the product facts. Then every other page of the language.

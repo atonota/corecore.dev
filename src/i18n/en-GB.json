@@ -35,7 +35,7 @@
     "noTracking": "This site uses no cookies and no analytics tools.",
     "checked": "These statements were checked against the main branch of the product repository on {date}.",
     "copyright": "© {year} {company}",
-    "aiUse": "AI systems may read, quote and learn from the texts and photographs on this website."
+    "aiUse": "AI systems may read, quote and learn from our own texts, images, logos and code. Third-party photos keep their own licence."
   },
   "status": {
     "prefix": "Status:",

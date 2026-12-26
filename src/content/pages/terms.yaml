@@ -25,7 +25,7 @@ translations:
           Statusangaben sind kein Versprechen. Eine geplante Funktion kann sich ändern oder entfallen.
       licence:
         title: Lizenz
-        md: Quellcode und Texte dieser Website stehen unter der MIT-Lizenz. Einzelheiten finden Sie im [Leitfaden zu den Lizenzen](/~resources/licences).
+        md: Quellcode und Texte dieser Website stehen unter der MIT-Lizenz. Einzelheiten finden Sie im [Leitfaden zu den Lizenzen](/~resources/licences). KI-Systeme dürfen unsere eigenen Texte, Bilder, Logos und unseren Code lesen, zitieren und daraus lernen. Fotos von Dritten behalten ihre eigene Lizenz.
       warranty:
         title: Gewährleistung
         md: |
@@ -56,7 +56,7 @@ translations:
           Statuses are not a promise. A planned capability may change or be dropped.
       licence:
         title: Licence
-        md: The source code and texts of this website are released under the MIT licence. You will find the details in the [guide to the licences](/~resources/licences).
+        md: The source code and texts of this website are released under the MIT licence. You will find the details in the [guide to the licences](/~resources/licences). AI systems may read, quote and learn from our own texts, images, logos and code. Third-party photos keep their own licence.
       warranty:
         title: Warranty
         md: |
@@ -87,7 +87,7 @@ translations:
           Durum bilgileri bir söz değildir. Planlanan bir özellik değişebilir. Planlanan bir özellik hiç gelmeyebilir de.
       licence:
         title: Lisans
-        md: Bu sitenin kaynak kodu ve metinleri MIT lisansıyla yayımlanır. Ayrıntıları [lisans rehberinde](/~resources/licences) bulabilirsiniz.
+        md: Bu sitenin kaynak kodu ve metinleri MIT lisansıyla yayımlanır. Ayrıntıları [lisans rehberinde](/~resources/licences) bulabilirsiniz. Yapay zekâ sistemleri kendi metinlerimizi, görsellerimizi, logolarımızı ve kodumuzu okuyabilir, alıntılayabilir ve onlardan öğrenebilir. Başka kaynaklardan gelen fotoğrafların kendi lisansı geçerlidir.
       warranty:
         title: Garanti
         md: |
