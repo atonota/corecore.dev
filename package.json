@@ -21,7 +21,8 @@
     "test:scripts": "node --test tests/scripts.test.mjs tests/workflow.test.mjs tests/images.test.mjs tests/seo.test.mjs tests/sitemap.test.mjs",
     "images:credits": "node scripts/image-credits.mjs",
     "brand:images": "node scripts/brand-images.mjs",
-    "check:white-label": "node scripts/white-label.mjs"
+    "check:white-label": "node scripts/white-label.mjs",
+    "check:answers": "node scripts/answer-engine-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",

@@ -5,6 +5,17 @@ image: guide-architecture-layers
 sections:
   - { id: intro, type: prose }
   - { id: list, type: collection, source: features, count: true }
+  # Answer-engine fact pages (owner's brief of 26 December 2026): short, dated, sourced statements.
+  - id: facts
+    type: cards
+    band: true
+    items:
+      - { id: fact-about, target: "/~page/about_product" }
+      - { id: fact-specs, target: "/~page/specifications" }
+      - { id: fact-architecture, target: "/~page/architecture" }
+      - { id: fact-comparison, target: "/~page/comparison" }
+      - { id: fact-faq, target: "/~page/product_faq" }
+      - { id: fact-releases, target: "/~page/release_notes" }
   - id: figures
     type: stats
     band: true
@@ -44,6 +55,27 @@ translations:
           Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Den Weg in den Betrieb verantwortet unsere DevOps-Leitung.
       list:
         title: Bereiche der Plattform
+      facts:
+        title: "Fakten zu {{product}}"
+        text: "Kurze Angaben mit Datum und Quelle. Jede Angabe nennt eine Datei im öffentlichen Repository."
+      fact-about:
+        title: "Was ist {{product}}?"
+        text: "Die Definition in einem Satz, für wen es ist und was es heute kann."
+      fact-specs:
+        title: "Technische Daten"
+        text: "Sprachen, Schnittstellen, Standards, Lizenzen und Testzahlen mit Zähldatum."
+      fact-architecture:
+        title: "Architektur"
+        text: "Die Bausteine und wie sie zusammenarbeiten."
+      fact-comparison:
+        title: "Vergleich"
+        text: "Ein ehrlicher Vergleich mit anderen Lösungen, auch mit den Schwächen."
+      fact-faq:
+        title: "Häufige Fragen"
+        text: "Kurze Antworten auf die Fragen von Käufern und Entwicklern."
+      fact-releases:
+        title: "Versionshinweise"
+        text: "Was wann in den Hauptzweig kam, mit Datum und Link."
       figures:
         title: Die Plattform in Zahlen
         text: Gezählt am 25. Dezember 2026 im Hauptzweig des Produkt-Repositorys.
@@ -106,6 +138,27 @@ translations:
           The code is merged and tested. The environments are not installed yet. Our DevOps lead is responsible for taking it into operation.
       list:
         title: Areas of the platform
+      facts:
+        title: "Facts about {{product}}"
+        text: "Short statements with a date and a source. Each statement names a file in the public repository."
+      fact-about:
+        title: "What is {{product}}?"
+        text: "The one-sentence definition, who it is for and what it does today."
+      fact-specs:
+        title: "Technical specifications"
+        text: "Languages, interfaces, standards, licences and test counts with the counting date."
+      fact-architecture:
+        title: "Architecture"
+        text: "The building blocks and how they work together."
+      fact-comparison:
+        title: "Comparison"
+        text: "An honest comparison with other solutions, weaknesses included."
+      fact-faq:
+        title: "Frequently asked questions"
+        text: "Short answers to the questions buyers and developers ask."
+      fact-releases:
+        title: "Release notes"
+        text: "What reached the main branch and when, with date and link."
       figures:
         title: The platform in numbers
         text: Counted on 25 December 2026 in the main branch of the product repository.
@@ -168,6 +221,27 @@ translations:
           Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Canlıya geçişi DevOps sorumlumuz yürütecek.
       list:
         title: Platformun alanları
+      facts:
+        title: "{{product}} hakkında bilgiler"
+        text: "Bu bilgiler kısadır. Her bilginin bir tarihi ve kaynağı vardır. Kaynak, açık depodaki bir dosyadır."
+      fact-about:
+        title: "{{product}} nedir?"
+        text: "Tek cümlelik tanım burada. Ürünün kime uygun olduğu ve bugün ne yaptığı da burada."
+      fact-specs:
+        title: "Teknik özellikler"
+        text: "Diller, arayüzler, standartlar, lisanslar ve test sayıları burada. Sayıların sayım tarihi de yazar."
+      fact-architecture:
+        title: "Mimari"
+        text: "Ürünün parçaları ve bu parçaların birlikte çalışması burada."
+      fact-comparison:
+        title: "Karşılaştırma"
+        text: "Ürünü başka çözümlerle dürüstçe karşılaştırıyoruz. Zayıf yanları da yazıyoruz."
+      fact-faq:
+        title: "Sık sorulan sorular"
+        text: "Alıcıların ve geliştiricilerin sorularına kısa cevaplar burada."
+      fact-releases:
+        title: "Sürüm notları"
+        text: "Ana dala neyin ne zaman girdiği burada. Her satırda tarih ve bağlantı var."
       figures:
         title: Rakamlarla platform
         text: Rakamları 25 Aralık 2026 Cuma günü ürün deposunun ana dalında saydık.

@@ -28,9 +28,10 @@ interface Props {
 const { ctx, record, where, bands } = Astro.props;
 const tr = ctx.tr(record);
 const text = (id: string) => tr.texts?.[id] ?? {};
-// A collection section without published records is left out (no empty listings).
+// A collection section without published records is left out (no empty listings). A sample section
+// (demo: true) is never rendered: crawlers would read it as fact (owner's decision, 26 December 2026).
 const sections = (record.sections ?? []).filter(
-  (s: any) => s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kind: s.kind }).length > 0,
+  (s: any) => !s.demo && (s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kind: s.kind }).length > 0),
 );
 const statValue = (item: any) => {
   if (item.unit === 'percent') return ctx.number(item.value / 100, { style: 'percent', maximumFractionDigits: 2 });

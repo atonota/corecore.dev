@@ -39,6 +39,10 @@ jobs:
       # The deploy needs this job, so a failing check stops the deploy.
       - name: Findability check
         run: npx bulunabilirlik check --dist dist
+      # Answer-engine check (owner's brief, 26 December 2026): no sample content is built, dates agree,
+      # JSON-LD carries its required properties and real prices only, and the fact pages are complete.
+      - name: Answer-engine check
+        run: node scripts/answer-engine-check.mjs dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
