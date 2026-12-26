@@ -4,7 +4,7 @@
 // a schema.org graph. Every value comes from the same records and messages as the visible page.
 import { getImage } from 'astro:assets';
 import { photo } from '../lib/images';
-import { site, company, SITE_URL, SITE_BASE, SEARCH_INDEXING } from '../site.config.mjs';
+import { site, company, SITE_URL, SITE_BASE, SEARCH_INDEXING, YANDEX_VERIFICATION } from '../site.config.mjs';
 import { DEFAULT_LOCALE, absolute, localeInfo } from '../lib/registry.mjs';
 import { recordDate } from '../lib/record-date.mjs';
 import { dublinCore, jsonLdGraph, jsonLdScript, metaDescription, pageType, plainText, robotsContent } from '../lib/seo.mjs';
@@ -102,10 +102,14 @@ const graph = jsonLdGraph({
 });
 ---
 <meta name="description" content={description} />
+{YANDEX_VERIFICATION && <meta name="yandex-verification" content={YANDEX_VERIFICATION} />}
 {robots && <meta name="robots" content={robots} />}
 {robots && <meta name="googlebot" content={robots} />}
 {canonical && <link rel="canonical" href={canonical} />}
 {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.url} />)}
+{/* Language-only codes for the target markets outside the locale's own region (USA, Canada, Australia
+    read en-GB; Switzerland and Austria read de-DE): each language has exactly one version. */}
+{!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale.slice(0, 2)} href={a.url} />)}
 {!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.url} />}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content={site.themeColor.light} />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content={site.themeColor.dark} />

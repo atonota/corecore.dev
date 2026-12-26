@@ -51,7 +51,7 @@ translations:
       shareholders:
         title: "Gesellschafterin und Projektträger"
         md: |
-          Hinter {{product}} und {{idp}} steht die Holding [AtonotA](https://atonota.com). Beteiligungen, Gremiensitze oder Berichtspflichten nennen wir hier nicht, weil wir sie auf dieser Website nicht belegen können.
+          Hinter {{product}} und {{idp}} steht das Unternehmen [AtonotA](https://atonota.com). Beteiligungen, Gremiensitze oder Berichtspflichten nennen wir hier nicht, weil wir sie auf dieser Website nicht belegen können.
 
           [Mehr auf der Seite für Investor Relations](/~page/investors)
   en-GB:
@@ -91,7 +91,7 @@ translations:
       shareholders:
         title: "Shareholder and project owner"
         md: |
-          The holding company [AtonotA](https://atonota.com) stands behind {{product}} and {{idp}}. We name no shareholdings, board seats or reporting duties here, because we cannot prove them on this website.
+          The company [AtonotA](https://atonota.com) stands behind {{product}} and {{idp}}. We name no shareholdings, board seats or reporting duties here, because we cannot prove them on this website.
 
           [More on the investor relations page](/~page/investors)
   tr-TR:
@@ -131,6 +131,46 @@ translations:
       shareholders:
         title: "Ortak ve proje sahibi"
         md: |
-          Holding, başka şirketlerin sahibi olan şirkettir. {{product}} ve {{idp}} ürünlerinin arkasında [AtonotA](https://atonota.com) holdingi vardır. Burada ortaklık payı, yönetim kurulu yeri ya da raporlama görevi yazmıyoruz. Bu bilgileri bu sitede kanıtlayamayız.
+          Şirketin yasal unvanı {{company_name}} olarak yazılır. {{product}} ve {{idp}} ürünlerinin arkasında [AtonotA](https://atonota.com) şirketi vardır. Burada ortaklık payı, yönetim kurulu yeri ya da raporlama görevi yazmıyoruz. Bu bilgileri bu sitede kanıtlayamayız.
 
           [Yatırımcı ilişkileri sayfasını açın](/~page/investors)
+  ru-RU:
+    status: published
+    title: "Управление с ясными ролями"
+    summary: "Кто и что решает в проекте {{product}}: роли, письменные решения и правила выпуска версий. Всё взято из документов проекта."
+    texts:
+      bodies:
+        title: "Роли и права на решения"
+        text: "Документы проекта называют роли, а не людей. Так распределены решения."
+      body-owner:
+        title: "Владелец продукта"
+        text: "Решает, какими будут цели и план. Письменно одобряет каждый выпуск. Должен дать согласие перед восстановлением, при котором будут потеряны данные."
+      body-devops:
+        title: "Руководитель DevOps"
+        text: "Устанавливает среды и выкатывает версии. Отвечает за секреты, резервные копии и проверки DNS. Записывает каждое решение по уязвимости."
+      body-platform:
+        title: "Команда разработки"
+        text: "Пишет код с тестами. Оценивает, затрагивает ли продукт сообщённая уязвимость, и записывает доказательства."
+      body-legal:
+        title: "Юрист"
+        text: "Должен дать одобрение, прежде чем начнётся обработка реальных персональных данных."
+      body-release:
+        title: "Менеджеры выпусков"
+        text: "Участник этой группы подтверждает задание, которое переносит версию в рабочую среду."
+      policies:
+        title: "Наши правила"
+        md: |
+          Эти документы задают рамки проекта. Они лежат в репозитории продукта.
+
+          - **Записи архитектурных решений.** У каждого архитектурного решения есть пронумерованная запись с обоснованием. На 25 декабря 2026 г. таких записей был 31.
+          - **Журнал проекта.** В нём хранятся решения владельца продукта и используемые версии. Часть открытых вопросов владелец продукта передал команде разработки. Каждое такое решение записывается, и владелец продукта может его изменить.
+          - **Требования безопасности.** Список, в котором для каждого требования указана задача, выполняющая его.
+          - **Правило стабильности API.** Несовместимое изменение требует новой мажорной версии. Перед удалением нужно сначала объявить об устаревании. Сегодня каждый эндпоинт имеет экспериментальный статус.
+          - **Работа с уязвимостями.** Для каждой высокой или критической уязвимости нужно записанное решение. Варианты такие: исправить сейчас, запланировать или признать неприменимой. Владелец продукта ещё не утвердил сроки исправлений. Поэтому мы не обещаем никаких сроков.
+          - **Независимость от бренда.** В коде продукта нет названий брендов (запись решения 0024).
+      shareholders:
+        title: "Акционер и владелец проекта"
+        md: |
+          За {{product}} и {{idp}} стоит компания [AtonotA](https://atonota.com). Здесь мы не называем доли участия, места в совете директоров или обязанности по отчётности, потому что не можем подтвердить их на этом сайте.
+
+          [Подробнее на странице для инвесторов](/~page/investors)

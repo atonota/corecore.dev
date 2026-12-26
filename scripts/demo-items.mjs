@@ -7,7 +7,7 @@ import { parse } from 'yaml';
 import { company } from '../src/site.config.mjs';
 import { IMAGE_DIR, REGISTRY_FILE, loadRegistry, photoIsDemo } from '../src/lib/image-registry.mjs';
 
-export const LOCALES = ['de-DE', 'en-GB', 'tr-TR'];
+export const LOCALES = ['de-DE', 'en-GB', 'tr-TR', 'ru-RU'];
 
 export function demoItems(root = 'src/content') {
   const items = [];

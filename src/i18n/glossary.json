@@ -1,5 +1,5 @@
 {
-  "about": "Agreed terms for the three locales. German is the source. Brand and product names come from src/site.config.mjs and are never translated.",
+  "about": "Agreed terms for the four locales. German is the source. Brand and product names come from src/site.config.mjs and are never translated.",
   "keepAsIs": [
     "HRMS TR",
     "OIDC",
@@ -13,133 +13,155 @@
       "id": "saas",
       "de-DE": "SaaS",
       "en-GB": "SaaS",
-      "tr-TR": "SaaS"
+      "tr-TR": "SaaS",
+      "ru-RU": "SaaS"
     },
     {
       "id": "sdk",
       "de-DE": "SDK",
       "en-GB": "SDK",
-      "tr-TR": "SDK"
+      "tr-TR": "SDK",
+      "ru-RU": "SDK"
     },
     {
       "id": "tenant",
       "de-DE": "Mandant",
       "en-GB": "tenant",
-      "tr-TR": "kiracı"
+      "tr-TR": "kiracı",
+      "ru-RU": "арендатор"
     },
     {
       "id": "tenant-site",
       "de-DE": "Mandanten-Site",
       "en-GB": "tenant site",
-      "tr-TR": "kiracı sitesi"
+      "tr-TR": "kiracı sitesi",
+      "ru-RU": "сайт арендатора"
     },
     {
       "id": "workspace",
       "de-DE": "Arbeitsbereich",
       "en-GB": "workspace",
-      "tr-TR": "çalışma alanı"
+      "tr-TR": "çalışma alanı",
+      "ru-RU": "рабочее пространство"
     },
     {
       "id": "sign-in",
       "de-DE": "Anmeldung",
       "en-GB": "sign-in",
-      "tr-TR": "giriş"
+      "tr-TR": "giriş",
+      "ru-RU": "вход"
     },
     {
       "id": "permission",
       "de-DE": "Berechtigung",
       "en-GB": "permission",
-      "tr-TR": "yetki"
+      "tr-TR": "yetki",
+      "ru-RU": "право доступа"
     },
     {
       "id": "approval",
       "de-DE": "Freigabe",
       "en-GB": "approval",
-      "tr-TR": "onay"
+      "tr-TR": "onay",
+      "ru-RU": "подтверждение"
     },
     {
       "id": "plan",
       "de-DE": "Tarif",
       "en-GB": "plan",
-      "tr-TR": "plan"
+      "tr-TR": "plan",
+      "ru-RU": "тариф"
     },
     {
       "id": "headless-panel",
       "de-DE": "Headless Panel",
       "en-GB": "headless panel",
-      "tr-TR": "headless panel"
+      "tr-TR": "headless panel",
+      "ru-RU": "headless-панель"
     },
     {
       "id": "metadata",
       "de-DE": "Metadaten",
       "en-GB": "metadata",
-      "tr-TR": "meta veri"
+      "tr-TR": "meta veri",
+      "ru-RU": "метаданные"
     },
     {
       "id": "data-model",
       "de-DE": "Datenmodell",
       "en-GB": "data model",
-      "tr-TR": "veri modeli"
+      "tr-TR": "veri modeli",
+      "ru-RU": "модель данных"
     },
     {
       "id": "contract",
       "de-DE": "API-Vertrag",
       "en-GB": "API contract",
-      "tr-TR": "API sözleşmesi"
+      "tr-TR": "API sözleşmesi",
+      "ru-RU": "API-контракт"
     },
     {
       "id": "pull-request",
       "de-DE": "Pull Request",
       "en-GB": "pull request",
-      "tr-TR": "PR"
+      "tr-TR": "PR",
+      "ru-RU": "pull request"
     },
     {
       "id": "vulnerability",
       "de-DE": "Sicherheitslücke",
       "en-GB": "vulnerability",
-      "tr-TR": "güvenlik açığı"
+      "tr-TR": "güvenlik açığı",
+      "ru-RU": "уязвимость"
     },
     {
       "id": "personal-data",
       "de-DE": "personenbezogene Daten",
       "en-GB": "personal data",
-      "tr-TR": "kişisel veri"
+      "tr-TR": "kişisel veri",
+      "ru-RU": "персональные данные"
     },
     {
       "id": "draft",
       "de-DE": "Entwurf",
       "en-GB": "draft",
-      "tr-TR": "taslak"
+      "tr-TR": "taslak",
+      "ru-RU": "черновик"
     },
     {
       "id": "phase",
       "de-DE": "Phase",
       "en-GB": "phase",
-      "tr-TR": "faz"
+      "tr-TR": "faz",
+      "ru-RU": "этап"
     },
     {
       "id": "environment",
       "de-DE": "Umgebung",
       "en-GB": "environment",
-      "tr-TR": "ortam"
+      "tr-TR": "ortam",
+      "ru-RU": "среда"
     },
     {
       "id": "ready",
       "de-DE": "Verfügbar",
       "en-GB": "Available",
-      "tr-TR": "Hazır"
+      "tr-TR": "Hazır",
+      "ru-RU": "Доступно"
     },
     {
       "id": "in-progress",
       "de-DE": "In Entwicklung",
       "en-GB": "In development",
-      "tr-TR": "Geliştiriliyor"
+      "tr-TR": "Geliştiriliyor",
+      "ru-RU": "В разработке"
     },
     {
       "id": "planned",
       "de-DE": "Geplant",
       "en-GB": "Planned",
-      "tr-TR": "Planlandı"
+      "tr-TR": "Planlandı",
+      "ru-RU": "Запланировано"
     }
   ]
 }

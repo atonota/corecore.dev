@@ -1,0 +1,484 @@
+id: security_questions
+type: page
+owner: site-team
+# Security question library (owner's brief of 26 December 2026). Every answer comes from the product repository
+# (main at d5ca077, fact sheet urun-gercekleri.md), the idpass decisions IP-S01 and IP-E11, or the owner's decisions
+# of 26 December 2026 (hosting in Germany plus a second cloud provider without a decided region, sign-in records
+# kept 2 years). Edge TLS: the edge proxy configuration in deploy/compose (automatic certificates, HSTS max-age 31536000),
+# written but not running. Provider names stay on the sub-processors page (white-label rule).
+sections:
+  - { id: intro, type: notice }
+  - id: q-data
+    type: faq
+    items:
+      - { id: q-location }
+      - { id: q-separation }
+      - { id: q-subprocessors }
+      - { id: q-transfer }
+      - { id: q-ai }
+  - id: q-protect
+    type: faq
+    band: true
+    items:
+      - { id: q-transit }
+      - { id: q-rest }
+      - { id: q-backups }
+      - { id: q-recovery }
+  - id: q-access
+    type: faq
+    items:
+      - { id: q-signin }
+      - { id: q-sessions }
+      - { id: q-rights }
+      - { id: q-staff }
+      - { id: q-network }
+      - { id: q-logs }
+  - id: q-incidents
+    type: faq
+    band: true
+    items:
+      - { id: q-incident }
+      - { id: q-report }
+      - { id: q-scans }
+      - { id: q-pentest }
+  - id: q-proof
+    type: faq
+    items:
+      - { id: q-certs }
+      - { id: q-dpa }
+  - id: links
+    type: cards
+    band: true
+    items:
+      - { id: ln-trust, target: "/~page/trust" }
+      - { id: ln-sla, target: "/~page/sla" }
+      - { id: ln-sub, target: "/~page/subprocessors" }
+      - { id: ln-dpa, target: "/~page/data_processing" }
+      - { id: ln-security, target: "/~features/security" }
+      - { id: ln-identity, target: "/~features/identity-access" }
+      - { id: ln-enterprise, target: "/~features/enterprise" }
+translations:
+  de-DE:
+    status: published
+    title: "Sicherheitsfragen"
+    summary: "Antworten auf typische Fragen aus Sicherheitsfragebögen: Verschlüsselung, Sicherungen, Zugriff, Protokolle, Datenort, Vorfälle und Zertifikate."
+    texts:
+      intro:
+        title: "So lesen Sie die Antworten"
+        notice_title: "Jede Antwort nennt den Stand vom 26. Dezember 2026"
+        md: |
+          Jede Antwort sagt, was es im Code oder in einer schriftlichen Entscheidung gibt. {{product}} ist noch nicht in Betrieb. Wo etwas fehlt, sagt die Antwort das offen.
+      q-data:
+        title: "Daten und Datenort"
+      q-location:
+        title: "Wo liegen unsere Daten?"
+        text: "Auf Servern eines Hosting-Anbieters mit Sitz in Deutschland. Einige Server laufen bei einem zweiten Cloud-Anbieter. Die Region dieser Server ist noch nicht entschieden. Beide Anbieter stehen auf der Seite der Unterauftragsverarbeiter."
+      q-separation:
+        title: "Sind unsere Daten von denen anderer Kunden getrennt?"
+        text: "Ja. Jede Firma hat eine eigene Site mit eigener Datenbank. Der Server lehnt Anfragen an die Site einer anderen Firma ab. Eine Sitzung öffnet sich nur, wenn die Person Mitglied dieser Firma ist."
+      q-subprocessors:
+        title: "Welche Unterauftragsverarbeiter setzen Sie ein?"
+        text: "Die Seite der Unterauftragsverarbeiter im Trust Center nennt jeden Anbieter mit seinem Zweck. Dazu gehören Hosting, Zahlung und diese Website."
+      q-transfer:
+        title: "Werden personenbezogene Daten ins Ausland übermittelt?"
+        text: "Daten auf Servern in Deutschland verlassen die Türkei. Echte personenbezogene Daten aus der Türkei bleiben gesperrt, bis eine Schutzmaßnahme für diese Übermittlung besteht. Diese Schutzmaßnahme wird vorbereitet."
+      q-ai:
+        title: "Gelangen unsere Daten an KI-Modelle?"
+        text: "Nur was die Regeln für jedes Feld erlauben. Geheimnis- und Passwortfelder erreichen nie ein Modell. Personenbezogene Daten werden maskiert, bevor sie den Server verlassen. Die Modellschlüssel jeder Firma sind getrennt. Ein Modellendpunkt ohne Datenregion wird nie genutzt."
+      q-protect:
+        title: "Verschlüsselung und Sicherungen"
+      q-transit:
+        title: "Werden Daten bei der Übertragung verschlüsselt?"
+        text: "Der Edge-Proxy ist so eingerichtet, dass er das Produkt über HTTPS mit automatisch ausgestellten Zertifikaten ausliefert. Er weist Browser an, ein Jahr lang nur HTTPS zu nutzen (HSTS). Diese Konfiguration ist geschrieben, läuft aber noch nicht."
+      q-rest:
+        title: "Werden gespeicherte Daten verschlüsselt?"
+        text: "Eine Verschlüsselung im Ruhezustand nennen wir heute nicht. Der Code für verschlüsselte Sicherungen pro Site ist vorhanden, aber noch nicht eingeschaltet. Wir nennen sie erst, wenn unser DevOps-Verantwortlicher sie eingerichtet und geprüft hat."
+      q-backups:
+        title: "Wie werden Sicherungen erstellt?"
+        text: "Vor jedem Einspielen entsteht eine Sicherung mit Prüfsummen. In den Umgebungen rc und prod ist eine Kopie außerhalb des Servers Pflicht. Zeitgesteuerte Sicherungen sind noch nicht eingerichtet. Eine Wiederherstellungsprobe läuft auf einer lokalen Umgebung."
+      q-recovery:
+        title: "Welche Ziele gelten für die Wiederherstellung?"
+        text: "Für die Anmeldung mit {{idp}}: Wiederherstellung in höchstens 4 Stunden und höchstens 24 Stunden Datenverlust. Für {{product}} ist noch kein Ziel festgelegt. Die Seite Service-Level erklärt beides."
+      q-access:
+        title: "Zugriff und Protokolle"
+      q-signin:
+        title: "Wie melden sich Personen an?"
+        text: "Über {{idp}} mit OIDC und PKCE. Möglich sind Passkeys, ein sechsstelliger TOTP-Code und ein einmaliger Link per E-Mail. Plattform-Administratoren müssen bei jeder Anmeldung einen Passkey oder Hardwareschlüssel nutzen. Heikle Aktionen verlangen eine Anmeldung, die höchstens 300 Sekunden alt ist."
+      q-sessions:
+        title: "Wie lange gelten Sitzungen?"
+        text: "Eine Sitzung endet nach 1 Stunde ohne Aktivität und spätestens nach 24 Stunden. Jede Person sieht ihre eigenen Sitzungen und kann sie beenden."
+      q-rights:
+        title: "Wer sieht welche Daten?"
+        text: "Der Zugriff hat drei Ebenen. Die Rolle öffnet eine Aktion. Eine Zugriffsregel grenzt die Datensätze ein. Feldregeln schließen einzelne Felder. Jede Entscheidung fällt auf dem Server. Administratoren können nur Rechte vergeben, die sie selbst haben."
+      q-staff:
+        title: "Kann Ihr Team unsere Daten sehen?"
+        text: "Nur mit Ihrer Zustimmung. Ein Support-Zugang braucht die Freigabe Ihrer Organisation. Sie wählen ein Zeitfenster von 3, 6, 12 oder 24 Stunden. Die Zustimmung wird bei jeder Anfrage neu geprüft. Sie können die Sitzung sofort beenden."
+      q-network:
+        title: "Können wir den Zugriff auf unsere Netze begrenzen?"
+        text: "Ja. Eine Site kann nur freigegebene Netze zulassen (CIDR-Bereiche). Kann die Prüfung nicht entscheiden, wird der Zugriff abgelehnt."
+      q-logs:
+        title: "Wie lange werden Protokolle aufbewahrt?"
+        text: "Wir bewahren Anmeldeprotokolle 2 Jahre auf. Das türkische Gesetz Nr. 5651 erlaubt höchstens 2 Jahre. Das Protokoll der KI-Aktionen bleibt mindestens 365 Tage erhalten. Der Prüfverlauf lässt sich weder ändern noch löschen."
+      q-incidents:
+        title: "Vorfälle und Tests"
+      q-incident:
+        title: "Haben Sie einen Ablauf für Sicherheitsvorfälle?"
+        text: "Noch keinen schriftlichen. Ein schriftlicher Ablauf für Datenpannen wird vorbereitet. Noch ist nichts in Betrieb. Jede hohe oder kritische Lücke bekommt eine dokumentierte Entscheidung."
+      q-report:
+        title: "Wie melden wir eine Sicherheitslücke?"
+        text: "Über die private Meldefunktion von GitHub im Repository {{product}}. Die Meldung sehen nur Sie und die Verantwortlichen des Repositorys. Die Datei security.txt nennt denselben Weg."
+      q-scans:
+        title: "Prüfen Sie den Code auf Lücken?"
+        text: "Ja. Jeder Pull Request durchläuft eine statische Analyse, eine Suche nach Geheimnissen und eine Prüfung der Abhängigkeiten. Eine passive Prüfung lokaler Test-Sites starten wir von Hand. Zeitgesteuerte Prüfungen gibt es nicht."
+      q-pentest:
+        title: "Gab es einen Penetrationstest?"
+        text: "Nein. Bisher hat kein Penetrationstest stattgefunden. Bei einem Penetrationstest versuchen Fachleute gezielt, in ein System einzudringen."
+      q-proof:
+        title: "Zertifikate und Dokumente"
+      q-certs:
+        title: "Haben Sie ein ISO-27001-Zertifikat oder einen SOC-2-Bericht?"
+        text: "Nein. {{product}} hat kein Zertifikat und keinen unabhängigen Prüfbericht. Ein Zertifikat nennen wir erst, wenn eine unabhängige Stelle es ausgestellt hat."
+      q-dpa:
+        title: "Schließen Sie einen Auftragsverarbeitungsvertrag?"
+        text: "Der Auftragsverarbeitungsvertrag steht im Trust Center. Er beschreibt die Rollen und Pflichten beider Seiten. Der Text ist ein Entwurf. Eine Anwältin oder ein Anwalt hat ihn noch nicht geprüft."
+      links:
+        title: "Belege und passende Seiten"
+      ln-trust:
+        title: "Trust Center"
+        text: "Der heutige Stand bei Sicherheit, Datenschutz und Sicherungen."
+      ln-sla:
+        title: "Service-Level"
+        text: "Ziele für Verfügbarkeit, Wiederherstellung und Datenverlust."
+      ln-sub:
+        title: "Unterauftragsverarbeiter"
+        text: "Alle Anbieter, die Daten in unserem Auftrag verarbeiten."
+      ln-dpa:
+        title: "Auftragsverarbeitungsvertrag"
+        text: "Wie wir Daten in Ihrem Auftrag verarbeiten."
+      ln-security:
+        title: "Sicherheit und Datenschutz"
+        text: "Die Schutzmaßnahmen im Code von {{product}}."
+      ln-identity:
+        title: "Identität und Zugriff"
+        text: "Anmeldung, zweite Faktoren, Rollen und Rechte."
+      ln-enterprise:
+        title: "Unternehmensfunktionen"
+        text: "Support-Zugang mit Freigabe, Netzfreigaben und unveränderlicher Prüfverlauf."
+  en-GB:
+    status: published
+    title: "Security questions"
+    summary: "Answers to typical security questionnaire questions: encryption, backups, access, logs, data location, incidents and certificates."
+    texts:
+      intro:
+        title: "How to read the answers"
+        notice_title: "Every answer gives the state of 26 December 2026"
+        md: |
+          Every answer says what exists in the code or in a written decision. {{product}} is not in operation yet. Where something is missing, the answer says so plainly.
+      q-data:
+        title: "Data and data location"
+      q-location:
+        title: "Where is our data stored?"
+        text: "On servers at a hosting provider based in Germany. Some servers run at a second cloud provider. The region of those servers has not been decided yet. The sub-processors page names both providers."
+      q-separation:
+        title: "Is our data kept apart from other customers' data?"
+        text: "Yes. Every company has its own site with its own database. The server refuses requests to another company's site. A session opens only if the person is a member of that company."
+      q-subprocessors:
+        title: "Which sub-processors do you use?"
+        text: "The sub-processors page in the trust centre names every provider with its purpose. This covers hosting, payment and this website."
+      q-transfer:
+        title: "Is personal data transferred abroad?"
+        text: "Data on servers in Germany leaves Türkiye. Real personal data from Türkiye stays blocked until a safeguard for this transfer exists. This safeguard is being prepared."
+      q-ai:
+        title: "Does our data reach AI models?"
+        text: "Only what the rules for each field allow. Secret and password fields never reach a model. Personal data is masked before it leaves the server. The model keys of each company are kept apart. A model endpoint without a data region is never used."
+      q-protect:
+        title: "Encryption and backups"
+      q-transit:
+        title: "Is data encrypted in transit?"
+        text: "The edge proxy is configured to serve the product over HTTPS with automatically issued certificates. It tells browsers to use only HTTPS for one year (HSTS). This configuration is written but not running yet."
+      q-rest:
+        title: "Is stored data encrypted?"
+        text: "We do not state encryption at rest today. The code for encrypted backups per site exists but is not switched on yet. We will state it only once our DevOps lead has set it up and verified it."
+      q-backups:
+        title: "How are backups made?"
+        text: "A backup with checksums is taken before every deployment. In the rc and prod environments a copy away from the server is mandatory. Scheduled backups are not set up yet. A restore drill runs on a local environment."
+      q-recovery:
+        title: "What are your recovery targets?"
+        text: "For signing in with {{idp}}: recovery within 4 hours and at most 24 hours of data loss. For {{product}}, no target has been set yet. The service levels page explains both."
+      q-access:
+        title: "Access and logs"
+      q-signin:
+        title: "How do people sign in?"
+        text: "Through {{idp}} with OIDC and PKCE. People can use passkeys, a 6-digit TOTP code or a one-time link by email. Platform administrators must use a passkey or hardware key at every sign-in. Sensitive actions need a sign-in that is at most 300 seconds old."
+      q-sessions:
+        title: "How long do sessions last?"
+        text: "A session ends after 1 hour without activity and after 24 hours at the latest. Every person sees their own sessions and can end them."
+      q-rights:
+        title: "Who can see which data?"
+        text: "Access has three layers. The role opens an action. An access rule narrows the records. Field rules close single fields. The server makes every decision. Administrators can grant only rights they hold themselves."
+      q-staff:
+        title: "Can your team see our data?"
+        text: "Only with your consent. Support access needs your organisation's approval. You choose a window of 3, 6, 12 or 24 hours. Consent is checked again on every request. You can end the session at once."
+      q-network:
+        title: "Can we limit access to our own networks?"
+        text: "Yes. A site can allow only approved networks (CIDR ranges). If the check cannot decide, access is refused."
+      q-logs:
+        title: "How long are logs kept?"
+        text: "We keep sign-in records for 2 years. Turkish Law No. 5651 allows at most 2 years. The log of AI actions is kept for at least 365 days. The audit history can be neither changed nor deleted."
+      q-incidents:
+        title: "Incidents and testing"
+      q-incident:
+        title: "Do you have an incident response process?"
+        text: "Not a written one yet. A written process for data breaches is being prepared. Nothing is in operation yet. Every high or critical vulnerability gets a recorded decision."
+      q-report:
+        title: "How do we report a vulnerability?"
+        text: "Through GitHub's private vulnerability reporting in the {{product}} repository. Only you and the repository maintainers see the report. The security.txt file names the same route."
+      q-scans:
+        title: "Do you scan the code for vulnerabilities?"
+        text: "Yes. Every pull request runs static analysis, a secret scan and a dependency scan. We start a passive scan of local test sites by hand. There are no scheduled scans."
+      q-pentest:
+        title: "Has there been a penetration test?"
+        text: "No. No penetration test has taken place yet. In a penetration test, specialists deliberately try to break into a system."
+      q-proof:
+        title: "Certificates and documents"
+      q-certs:
+        title: "Do you hold an ISO 27001 certificate or a SOC 2 report?"
+        text: "No. {{product}} has no certificate and no independent audit report. We will name a certificate only once an independent body has issued it."
+      q-dpa:
+        title: "Do you sign a data processing agreement?"
+        text: "The data processing agreement is in the trust centre. It describes the roles and duties of both sides. The text is a draft. No lawyer has reviewed it yet."
+      links:
+        title: "Evidence and related pages"
+      ln-trust:
+        title: "Trust centre"
+        text: "Where security, privacy and backups stand today."
+      ln-sla:
+        title: "Service levels"
+        text: "Targets for availability, recovery and data loss."
+      ln-sub:
+        title: "Sub-processors"
+        text: "Every provider that processes data on our behalf."
+      ln-dpa:
+        title: "Data processing agreement"
+        text: "How we process data on your behalf."
+      ln-security:
+        title: "Security and privacy"
+        text: "The safeguards in the {{product}} code."
+      ln-identity:
+        title: "Identity and access"
+        text: "Sign-in, second factors, roles and rights."
+      ln-enterprise:
+        title: "Enterprise features"
+        text: "Approved support access, network allow-lists and an audit history that cannot be changed."
+  tr-TR:
+    status: published
+    title: "Güvenlik soruları"
+    summary: "Bu sayfa kurumların güvenlik sorularını cevaplar. Konular şifreleme, yedek, erişim, kayıtlar, verinin yeri, güvenlik olayları ve sertifikalardır."
+    texts:
+      intro:
+        title: "Cevapları nasıl okursunuz?"
+        notice_title: "Her cevap 26 Aralık 2026 Cumartesi günkü durumu anlatır"
+        md: |
+          Her cevap, kodda ya da yazılı bir kararda bulunanı anlatır. {{product}} henüz çalışmıyor. Bir şey eksikse cevap bunu açıkça söyler.
+      q-data:
+        title: "Veriler ve verinin yeri"
+      q-location:
+        title: "Verilerimiz nerede saklanır?"
+        text: "Veriler, Almanya merkezli bir barındırma şirketinin sunucularında saklanır. Bazı sunucular ikinci bir bulut şirketinde çalışır. Bu sunucuların bölgesi henüz seçilmedi. İki şirketin adı da alt veri işleyenler sayfasındadır."
+      q-separation:
+        title: "Verilerimiz başka müşterilerin verilerinden ayrı mı?"
+        text: "Evet. Her şirketin kendi sitesi ve kendi veritabanı vardır. Sunucu başka bir şirketin sitesine giden isteği reddeder. Kişi o şirketin üyesiyse oturum açılır."
+      q-subprocessors:
+        title: "Hangi alt veri işleyenleri kullanıyorsunuz?"
+        text: "Alt veri işleyen, bizim adımıza veri işleyen başka bir şirkettir. Güven merkezindeki alt veri işleyenler sayfası her şirketi ve görevini sayar. Barındırma, ödeme ve bu site de bu listededir."
+      q-transfer:
+        title: "Kişisel veriler yurt dışına aktarılıyor mu?"
+        text: "Almanya'daki sunuculara giden veri Türkiye'den çıkar. Türkiye'deki gerçek kişi verisi şimdilik kapalıdır. Bu aktarım için bir güvence gerekir. Bu güvence hazırlanıyor. Güvence kurulunca veri açılabilir."
+      q-ai:
+        title: "Verilerimiz yapay zekâ modellerine gider mi?"
+        text: "Yalnız alan kurallarının izin verdiği veri gider. Gizli alanlar ve parola alanları modele hiç gitmez. Kişisel veriler sunucudan çıkmadan önce gizlenir. Her şirketin model anahtarları ayrı tutulur. Veri bölgesi belli olmayan bir model adresi hiç kullanılmaz."
+      q-protect:
+        title: "Şifreleme ve yedek"
+      q-transit:
+        title: "Veriler gönderilirken şifreleniyor mu?"
+        text: "Sistemin girişindeki sunucu ürünü HTTPS ile sunacak şekilde ayarlandı. HTTPS, verinin yolda şifreli gitmesini sağlar. Bu sunucu tarayıcıya bir yıl boyunca yalnız HTTPS kullanmasını söyler. Bu ayar yazıldı ama henüz çalışmıyor."
+      q-rest:
+        title: "Saklanan veriler şifreleniyor mu?"
+        text: "Bugün saklanan verinin şifrelendiğini söylemiyoruz. Her site için şifreli yedek kodu var. Bu kod henüz açık değil. DevOps sorumlumuz şifrelemeyi kurup denetleyecek. Ancak bundan sonra şifrelemeyi yazacağız."
+      q-backups:
+        title: "Yedekler nasıl alınır?"
+        text: "Sistem her kurulumdan önce bir yedek alır. Yedeğin doğruluğu bir denetim değeriyle sınanır. Müşterilerin kullanacağı ortamın adı prod'dur. Prod öncesindeki son deneme ortamının adı rc'dir. Bu iki ortamda sunucu dışında bir kopya zorunludur. Düzenli aralıklarla alınan yedek henüz kurulmadı. Geri yükleme denemesi yerel bir ortamda çalışır."
+      q-recovery:
+        title: "Kurtarma için hedefleriniz neler?"
+        text: "{{idp}} ile giriş en çok 4 saatte geri gelmeli. En çok 24 saatlik veri kaybolabilir. {{product}} için henüz bir hedef belirlenmedi. Hizmet düzeyi sayfası iki konuyu da anlatır."
+      q-access:
+        title: "Erişim ve kayıtlar"
+      q-signin:
+        title: "Kullanıcılar nasıl giriş yapar?"
+        text: "Kullanıcılar {{idp}} ile giriş yapar. Giriş OIDC ve PKCE ile çalışır. Bunlar güvenli giriş için ortak kurallardır. Kullanıcı geçiş anahtarı, 6 haneli TOTP kodu ya da e-postayla gelen tek kullanımlık bağlantıyı seçebilir. Geçiş anahtarı (passkey), parola yerine cihazınızın kullandığı giriş anahtarıdır. Platform yöneticileri her girişte geçiş anahtarı ya da donanım anahtarı kullanmak zorundadır. Hassas işler son 300 saniyede yapılmış bir giriş ister."
+      q-sessions:
+        title: "Oturumlar ne kadar sürer?"
+        text: "Oturum bir saat hareketsiz kalırsa kapanır. Her oturum en geç 24 saat sonra kapanır. Her kişi kendi oturumlarını görür ve kapatabilir."
+      q-rights:
+        title: "Hangi veriyi kim görür?"
+        text: "Erişim üç katmanlıdır. Rol bir işi açar. Erişim kuralı kayıtları daraltır. Alan kuralı tek tek alanları kapatır. Her kararı sunucu verir. Yöneticiler yalnız kendi sahip oldukları hakları başkasına verebilir."
+      q-staff:
+        title: "Ekibiniz verilerimizi görebilir mi?"
+        text: "Yalnız sizin izninizle görebilir. Destek erişimi için kurumunuzun onayı gerekir. Erişim süresini siz seçersiniz. Süre 3, 6, 12 ya da 24 saattir. Sistem izni her istekte yeniden denetler. Siz oturumu hemen kapatabilirsiniz."
+      q-network:
+        title: "Erişimi kendi ağlarımızla sınırlayabilir miyiz?"
+        text: "Evet. Bir site yalnız izin verilen ağlardan girişe açılabilir. Ağlar CIDR aralığı olarak yazılır. Denetim karar veremezse sistem erişimi reddeder."
+      q-logs:
+        title: "Kayıtlar ne kadar saklanır?"
+        text: "Giriş kayıtlarını 2 yıl saklıyoruz. Türkiye'deki 5651 sayılı Kanun en çok 2 yıla izin verir. Yapay zekâ işlerinin kaydı en az 365 gün saklanır. Denetim geçmişi değiştirilemez ve silinemez."
+      q-incidents:
+        title: "Güvenlik olayları ve testler"
+      q-incident:
+        title: "Güvenlik olayları için bir süreciniz var mı?"
+        text: "Yazılı bir süreç henüz yok. Veri ihlali için yazılı bir süreç hazırlanıyor. Ürün henüz çalışmıyor. Her yüksek ya da kritik açık için bir karar yazılır."
+      q-report:
+        title: "Bir güvenlik açığını nasıl bildiririz?"
+        text: "Açığı {{product}} deposunda GitHub'ın gizli bildirim özelliğiyle bildirin. Bildirimi yalnız siz ve deponun sorumluları görür. security.txt dosyası da aynı yolu gösterir."
+      q-scans:
+        title: "Kodu açıklara karşı tarıyor musunuz?"
+        text: "Evet. Her değişiklik isteğinde üç tarama çalışır. Bu taramalar kodu, gizli anahtarları ve kullanılan paketleri denetler. Yerel deneme sitelerini elle başlatılan bir taramayla da inceleriz. Belli aralıklarla kendiliğinden çalışan bir tarama yoktur."
+      q-pentest:
+        title: "Sızma testi yapıldı mı?"
+        text: "Hayır. Henüz hiç sızma testi yapılmadı. Sızma testinde uzmanlar bir sisteme bilerek girmeyi dener."
+      q-proof:
+        title: "Sertifikalar ve belgeler"
+      q-certs:
+        title: "ISO 27001 sertifikanız ya da SOC 2 raporunuz var mı?"
+        text: "Hayır. {{product}} ürününün bir sertifikası yoktur. Bağımsız bir denetim raporu da yoktur. Bağımsız bir kurum sertifika verirse sertifikayı yazarız."
+      q-dpa:
+        title: "Veri işleme sözleşmesi imzalıyor musunuz?"
+        text: "Veri işleme sözleşmesi güven merkezindedir. Sözleşme iki tarafın rollerini ve görevlerini anlatır. Metin bir taslaktır. Metni henüz bir avukat incelemedi."
+      links:
+        title: "Kanıtlar ve ilgili sayfalar"
+      ln-trust:
+        title: "Güven merkezi"
+        text: "Güvenliğin, kişisel verilerin ve yedeklerin bugünkü durumunu anlatır."
+      ln-sla:
+        title: "Hizmet düzeyi"
+        text: "Çalışma oranı, kurtarma süresi ve veri kaybı hedeflerini gösterir."
+      ln-sub:
+        title: "Alt veri işleyenler"
+        text: "Bizim adımıza veri işleyen bütün şirketleri sayar."
+      ln-dpa:
+        title: "Veri işleme sözleşmesi"
+        text: "Verileri sizin adınıza nasıl işlediğimizi anlatır."
+      ln-security:
+        title: "Güvenlik ve gizlilik"
+        text: "{{product}} kodundaki koruma önlemlerini anlatır."
+      ln-identity:
+        title: "Kimlik ve erişim"
+        text: "Girişi, ikinci doğrulamayı, rolleri ve hakları anlatır."
+      ln-enterprise:
+        title: "Kurumsal özellikler"
+        text: "Onaylı destek erişimini, ağ izinlerini ve değiştirilemeyen denetim geçmişini anlatır."
+  ru-RU:
+    status: published
+    title: "Вопросы о безопасности"
+    summary: "Ответы на типичные вопросы анкет по безопасности: шифрование, резервные копии, доступ, журналы, место хранения данных, инциденты и сертификаты."
+    texts:
+      intro:
+        title: "Как читать ответы"
+        notice_title: "Все ответы описывают положение на 26 декабря 2026 г."
+        md: |
+          Каждый ответ говорит о том, что есть в коде или в письменном решении. {{product}} ещё не работает. Если чего-то нет, ответ прямо об этом говорит.
+      q-data:
+        title: "Данные и место их хранения"
+      q-location:
+        title: "Где хранятся наши данные?"
+        text: "На серверах хостинг-провайдера из Германии. Часть серверов работает у второго облачного провайдера. Регион этих серверов ещё не выбран. Оба провайдера названы на странице субобработчиков."
+      q-separation:
+        title: "Отделены ли наши данные от данных других клиентов?"
+        text: "Да. У каждой компании свой сайт со своей базой данных. Сервер отклоняет запросы к сайту другой компании. Сеанс открывается, только если человек состоит в этой компании."
+      q-subprocessors:
+        title: "Каких субобработчиков вы используете?"
+        text: "На странице субобработчиков в центре доверия названы все поставщики и их задачи. Это размещение, оплата и этот сайт."
+      q-transfer:
+        title: "Передаются ли персональные данные за границу?"
+        text: "Данные на серверах в Германии покидают Турцию. Реальные персональные данные из Турции заблокированы, пока не появится гарантия для такой передачи. Эта гарантия готовится. Регион для России пока не работает."
+      q-ai:
+        title: "Попадают ли наши данные в модели ИИ?"
+        text: "Только то, что разрешают правила каждого поля. Поля с секретами и паролями никогда не попадают в модель. Персональные данные маскируются, прежде чем покинуть сервер. Ключи моделей каждой компании хранятся отдельно. Адрес модели без указанного региона данных никогда не используется."
+      q-protect:
+        title: "Шифрование и резервные копии"
+      q-transit:
+        title: "Шифруются ли данные при передаче?"
+        text: "Пограничный прокси настроен отдавать продукт по HTTPS с автоматически выданными сертификатами. Он предписывает браузерам год использовать только HTTPS (HSTS). Эта конфигурация написана, но пока не работает."
+      q-rest:
+        title: "Шифруются ли хранимые данные?"
+        text: "Сегодня мы не заявляем о шифровании хранимых данных. Код для зашифрованных копий каждого сайта есть, но пока не включён. Мы заявим об этом только после того, как наш руководитель DevOps всё настроит и проверит."
+      q-backups:
+        title: "Как создаются резервные копии?"
+        text: "Перед каждым развёртыванием создаётся копия с контрольными суммами. В средах rc и prod копия вне сервера обязательна. Копирование по расписанию ещё не настроено. Учебное восстановление проходит в локальной среде."
+      q-recovery:
+        title: "Каковы ваши цели по восстановлению?"
+        text: "Для входа через {{idp}}: восстановление за 4 часа и потеря данных не более чем за 24 часа. Для {{product}} цель пока не задана. Оба случая описаны на странице уровней обслуживания."
+      q-access:
+        title: "Доступ и журналы"
+      q-signin:
+        title: "Как пользователи входят в систему?"
+        text: "Через {{idp}} по OIDC и PKCE. Можно использовать ключи доступа (passkey), 6-значный код TOTP или одноразовую ссылку по электронной почте. Администраторы платформы при каждом входе обязаны использовать ключ доступа или аппаратный ключ. Для важных действий нужен вход не старше 300 секунд."
+      q-sessions:
+        title: "Сколько длятся сеансы?"
+        text: "Сеанс заканчивается после 1 часа без активности и не позже чем через 24 часа. Каждый человек видит свои сеансы и может их завершить."
+      q-rights:
+        title: "Кто видит какие данные?"
+        text: "Доступ устроен в три уровня. Роль открывает действие. Правило доступа сужает круг записей. Правила полей закрывают отдельные поля. Все решения принимает сервер. Администраторы могут выдавать только те права, которые есть у них самих."
+      q-staff:
+        title: "Видит ли ваша команда наши данные?"
+        text: "Только с вашего согласия. Доступ поддержки требует одобрения вашей организации. Вы выбираете окно в 3, 6, 12 или 24 часа. Согласие проверяется заново при каждом запросе. Вы можете сразу завершить сеанс."
+      q-network:
+        title: "Можно ли ограничить доступ нашими сетями?"
+        text: "Да. Сайт может разрешать доступ только из одобренных сетей (диапазонов CIDR). Если проверка не может принять решение, доступ запрещается."
+      q-logs:
+        title: "Сколько хранятся журналы?"
+        text: "Записи о входах мы храним 2 года. Закон Турции № 5651 допускает не более 2 лет. Журнал действий ИИ хранится не менее 365 дней. Историю аудита нельзя ни изменить, ни удалить."
+      q-incidents:
+        title: "Инциденты и проверки"
+      q-incident:
+        title: "Есть ли у вас процесс реагирования на инциденты?"
+        text: "Письменного процесса пока нет. Письменный процесс для утечек данных готовится. Пока ничего не работает. По каждой уязвимости высокого или критического уровня записывается решение."
+      q-report:
+        title: "Как сообщить об уязвимости?"
+        text: "Через закрытые сообщения об уязвимостях на GitHub в репозитории {{product}}. Сообщение видите только вы и сопровождающие репозитория. Файл security.txt указывает тот же путь."
+      q-scans:
+        title: "Проверяете ли вы код на уязвимости?"
+        text: "Да. Каждый пул-реквест проходит статический анализ, поиск секретов и проверку зависимостей. Пассивную проверку локальных тестовых сайтов мы запускаем вручную. Проверок по расписанию нет."
+      q-pentest:
+        title: "Проводился ли тест на проникновение?"
+        text: "Нет. Тест на проникновение ещё не проводился. При таком тесте специалисты намеренно пытаются взломать систему."
+      q-proof:
+        title: "Сертификаты и документы"
+      q-certs:
+        title: "Есть ли у вас сертификат ISO 27001 или отчёт SOC 2?"
+        text: "Нет. У {{product}} нет сертификата и нет независимого отчёта об аудите. Мы назовём сертификат только после того, как его выдаст независимый орган."
+      q-dpa:
+        title: "Подписываете ли вы соглашение об обработке данных?"
+        text: "Соглашение об обработке данных находится в центре доверия. Оно описывает роли и обязанности обеих сторон. Текст является черновиком. Юрист его ещё не проверял."
+      links:
+        title: "Подтверждения и связанные страницы"
+      ln-trust:
+        title: "Центр доверия"
+        text: "Текущее положение с безопасностью, защитой данных и резервными копиями."
+      ln-sla:
+        title: "Уровни обслуживания"
+        text: "Цели по доступности, восстановлению и потере данных."
+      ln-sub:
+        title: "Субобработчики"
+        text: "Все поставщики, которые обрабатывают данные по нашему поручению."
+      ln-dpa:
+        title: "Соглашение об обработке данных"
+        text: "Как мы обрабатываем данные по вашему поручению."
+      ln-security:
+        title: "Безопасность и защита данных"
+        text: "Механизмы защиты в коде {{product}}."
+      ln-identity:
+        title: "Идентификация и доступ"
+        text: "Вход, второй фактор, роли и права."
+      ln-enterprise:
+        title: "Функции для крупных компаний"
+        text: "Одобренный доступ поддержки, списки разрешённых сетей и неизменяемая история аудита."

@@ -2,47 +2,81 @@ id: impressum
 type: page
 owner: site-team
 legal: true
-# The provider data is placeholder (demo): the company's legal details are not known yet (owner's list).
-demo: true
+# Real company data from the owner (26 December 2026). The values come from site.config.mjs through
+# the company tokens. Email, telephone, the trade register entry, the MERSIS number, the representatives
+# and the person responsible for content are not given yet: those lines are left out on purpose and
+# no placeholder stands in for them (owner's decision).
 sections:
-  - { id: provider, type: prose, demo: true }
+  - { id: provider, type: prose }
+  - { id: tax, type: prose }
 translations:
   de-DE:
     status: published
     title: Impressum
-    summary: Angaben zum Anbieter dieser Website gemäß § 5 Digitale-Dienste-Gesetz (DDG), mit Anschrift und Kontaktmöglichkeit.
+    summary: Angaben zum Anbieter dieser Website gemäß § 5 Digitale-Dienste-Gesetz (DDG). Die Seite nennt Name, Rechtsform, Anschrift und Steuerangaben.
     texts:
       provider:
         title: Anbieter
         md: |
-          Die Angaben zum Anbieter fehlen noch. Die folgenden Zeilen sind Platzhalter.
+          {{company_name}}\
+          {{company_address}}
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
-
-          Telefon: +49 30 1234567. E-Mail: info@example.com
+          Das Unternehmen ist eine Aktiengesellschaft nach türkischem Recht (Anonim Şirket, A.Ş.).
+      tax:
+        title: Steuerangaben
+        md: |
+          - Finanzamt: {{company_tax_office}}
+          - Türkische Steuernummer (Vergi Kimlik Numarası, VKN): {{company_tax_number}}
   en-GB:
     status: published
     title: Legal notice
-    summary: Information about the provider of this website, as required by section 5 of the German Digital Services Act (Digitale-Dienste-Gesetz, DDG).
+    summary: Information about the provider of this website under section 5 of the German Digital Services Act (DDG). It gives name, legal form, address and tax details.
     texts:
       provider:
         title: Provider
         md: |
-          The provider's details are not filled in yet. The following lines are placeholders.
+          {{company_name}}\
+          {{company_address}}
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
-
-          Telephone: +49 30 1234567. Email: info@example.com
+          The company is a joint-stock company under Turkish law (Anonim Şirket, A.Ş.).
+      tax:
+        title: Tax details
+        md: |
+          - Tax office: {{company_tax_office}}
+          - Turkish tax number (Vergi Kimlik Numarası, VKN): {{company_tax_number}}
   tr-TR:
     status: published
     title: Künye
-    summary: Bu sayfa, bu sitenin sağlayıcısını tanıtır. Sayfa, Almanya'daki Dijital Hizmetler Kanunu'nun (DDG) 5. maddesine dayanır.
+    summary: Bu sayfa bu sitenin sağlayıcısını tanıtır. Sayfada şirketin unvanı, adresi ve vergi bilgileri yazar. Sayfa Almanya'daki bir kanuna dayanır.
     texts:
       provider:
         title: Sağlayıcı
         md: |
-          Sağlayıcının bilgileri henüz girilmedi. Aşağıdaki satırlar yer tutucudur.
+          {{company_name}}\
+          {{company_address}}
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
+          Şirket, Türk hukukuna göre kurulmuş bir anonim şirkettir. Almanya'daki Dijital Hizmetler Kanunu (DDG) bu bilgileri ister. Kanunun 5. maddesi bu sayfanın dayanağıdır.
+      tax:
+        title: Vergi bilgileri
+        md: |
+          Şirketin vergi bilgileri şunlardır:
 
-          Telefon: +49 30 1234567. E-posta: info@example.com
+          - Şirketin vergi dairesi {{company_tax_office}} olur.
+          - Şirketin vergi kimlik numarası {{company_tax_number}} olur. Bu numaranın kısa adı VKN'dir.
+  ru-RU:
+    status: published
+    title: Сведения о компании
+    summary: Сведения о владельце сайта по § 5 Закона Германии о цифровых услугах (DDG). Здесь указаны название, правовая форма, адрес и налоговые данные.
+    texts:
+      provider:
+        title: Владелец сайта
+        md: |
+          {{company_name}}\
+          {{company_address}}
+
+          Компания является акционерным обществом по праву Турции (Anonim Şirket, A.Ş.).
+      tax:
+        title: Налоговые данные
+        md: |
+          - Налоговая инспекция: {{company_tax_office}}
+          - Налоговый номер в Турции (Vergi Kimlik Numarası, VKN): {{company_tax_number}}

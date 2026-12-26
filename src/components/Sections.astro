@@ -467,10 +467,10 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
             <div class="table-wrap" role="region" aria-label={ctx.t('glossary.caption')} tabindex="0">
               <table>
                 <caption class="sr-only">{ctx.t('glossary.caption')}</caption>
-                <thead><tr>{['de-DE', 'en-GB', 'tr-TR'].map((l) => <th scope="col" lang={l}>{({ 'de-DE': 'Deutsch', 'en-GB': 'English (UK)', 'tr-TR': 'Türkçe' } as any)[l]}</th>)}</tr></thead>
+                <thead><tr>{['de-DE', 'en-GB', 'tr-TR', 'ru-RU'].map((l) => <th scope="col" lang={l}>{({ 'de-DE': 'Deutsch', 'en-GB': 'English (UK)', 'tr-TR': 'Türkçe', 'ru-RU': 'Русский' } as any)[l]}</th>)}</tr></thead>
                 <tbody>
                   {glossary.terms.map((term: any) => (
-                    <tr>{['de-DE', 'en-GB', 'tr-TR'].map((l, i) => (i === 0 ? <th scope="row" lang={l}>{term[l]}</th> : <td lang={l}>{term[l]}</td>))}</tr>
+                    <tr>{['de-DE', 'en-GB', 'tr-TR', 'ru-RU'].map((l, i) => (i === 0 ? <th scope="row" lang={l}>{term[l]}</th> : <td lang={l}>{term[l]}</td>))}</tr>
                   ))}
                 </tbody>
               </table>

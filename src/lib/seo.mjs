@@ -104,7 +104,7 @@ export function jsonLdGraph(p) {
       logo: { '@type': 'ImageObject', url: p.org.logo, width: 512, height: 512 },
       ...(p.org.sameAs.length ? { sameAs: p.org.sameAs } : {}),
     },
-    { '@type': 'WebSite', '@id': siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: { '@id': orgId }, inLanguage: ['de-DE', 'en-GB', 'tr-TR'] },
+    { '@type': 'WebSite', '@id': siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: { '@id': orgId }, inLanguage: ['de-DE', 'en-GB', 'tr-TR', 'ru-RU'] },
     {
       '@type': p.pageType,
       '@id': pageId,

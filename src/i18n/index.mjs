@@ -5,12 +5,13 @@
 import deDE from './de-DE.json';
 import enGB from './en-GB.json';
 import trTR from './tr-TR.json';
+import ruRU from './ru-RU.json';
 import { site } from '../site.config.mjs';
 import { DATE_OPTIONS } from './format.mjs';
 
 export { DATE_OPTIONS };
 
-const MESSAGES = { 'de-DE': deDE, 'en-GB': enGB, 'tr-TR': trTR };
+const MESSAGES = { 'de-DE': deDE, 'en-GB': enGB, 'tr-TR': trTR, 'ru-RU': ruRU };
 const PSEUDO = typeof process !== 'undefined' && process.env && process.env.PSEUDO === '1';
 
 const ACCENTS = { a: 'á', e: 'é', i: 'í', o: 'ö', u: 'ü', c: 'ç', n: 'ñ', s: 'š', y: 'ý', z: 'ž', A: 'Å', E: 'É', I: 'Î', O: 'Ö', U: 'Ü', C: 'Ç', N: 'Ñ', S: 'Š' };

@@ -20,6 +20,7 @@ images:
       en-GB: "AI Studio proposal awaiting approval: a delivery date change with before and after values, risk level R1 Low and Approve or Cancel. Trial mode, no real record changes. Sample data."
       de-DE: "Vorschlag in AI Studio wartet auf Freigabe: Änderung eines Liefertermins mit Vorher- und Nachher-Wert, Risikostufe R1 niedrig, Freigeben oder Abbrechen. Testmodus, kein echter Datensatz ändert sich. Beispieldaten."
       tr-TR: Asistan bir değişiklik öneriyor. Ekranda eski ve yeni teslim tarihi var. Öneri sizin onayınızı bekliyor. Bu bir denemedir ve gerçek kayıt değişmez. Bilgiler örnek veridir.
+      ru-RU: "AI Studio: смена даты поставки ждёт подтверждения. Видны старое и новое значение, риск R1. Пробный режим. Данные условные."
   - id: head-products
     file: screens/panel-home-pending-desktop.jpg
     crop: north
@@ -32,6 +33,7 @@ images:
       en-GB: "Panel home page 'Pending': one leave request awaiting approval, problem records, recent changes and summary counts. Sample data."
       de-DE: "Startseite „Ausstehend“ des Panels: ein Urlaubsantrag wartet auf Freigabe, dazu Problemdatensätze, letzte Änderungen und Kennzahlen. Beispieldaten."
       tr-TR: Panelin ana sayfası görünüyor. Bir izin talebi onay bekliyor. Sayfada sorunlu kayıtlar ve son değişiklikler de var. Bilgiler örnek veridir.
+      ru-RU: "Главная панели «Pending»: заявка на отпуск ждёт подтверждения, проблемные записи, последние изменения. Данные условные."
   - id: head-services
     file: screens/panel-settings-general-desktop.jpg
     crop: north
@@ -44,6 +46,7 @@ images:
       en-GB: "General settings form: language and region, time zone, date, time and number formats, and session. Sample data."
       de-DE: "Formular für allgemeine Einstellungen: Sprache und Region, Zeitzone, Datums-, Zeit- und Zahlenformat sowie Sitzung. Beispieldaten."
       tr-TR: Genel ayarlar formu görünüyor. Formda dil, saat dilimi ve tarih biçimi var. Bilgiler örnek veridir.
+      ru-RU: "Форма общих настроек: язык и регион, часовой пояс, форматы даты, времени и чисел, сеанс. Данные условные."
   - id: head-solutions
     file: screens/panel-leave-requests-list-desktop.jpg
     crop: north
@@ -56,6 +59,7 @@ images:
       en-GB: Leave requests list with status filters and one pending request in a table. Sample data.
       de-DE: Liste der Urlaubsanträge mit Statusfiltern und einem offenen Antrag in einer Tabelle. Beispieldaten.
       tr-TR: İzin talepleri listesi görünüyor. Listede bekleyen bir talep var. Üstte durum düğmeleri var. Bilgiler örnek veridir.
+      ru-RU: "Список заявок на отпуск с фильтрами по статусу. В таблице одна заявка ждёт решения. Данные условные."
   - id: head-customers
     file: screens/panel-reseller-customers-desktop.jpg
     crop: north
@@ -68,6 +72,7 @@ images:
       en-GB: "Reseller view of the Customers page: two linked customer sites with their status (running, being set up) and a new customer request button. Sample data."
       de-DE: "Wiederverkäuferansicht der Kundenseite: zwei verknüpfte Kundenwebsites mit Status (läuft, wird eingerichtet) und eine Schaltfläche für eine neue Kundenanfrage. Beispieldaten."
       tr-TR: Bayi hesabıyla müşteriler sayfası görünüyor. Listede iki müşteri sitesi var. Bir site çalışıyor. Öteki site kuruluyor. Bilgiler örnek veridir.
+      ru-RU: "Страница клиентов для реселлера: два сайта клиентов со статусом и кнопка заявки на нового клиента. Данные условные."
   - id: head-resources
     file: screens/panel-ai-studio-start-tr-desktop.jpg
     crop: north
@@ -80,6 +85,7 @@ images:
       en-GB: "AI Studio start screen: assistant greeting, suggested prompts, a mode switch (Ask, Search, Draft, Take action) and a side column for tool events and security. Sample data. Turkish interface."
       de-DE: "Startansicht von AI Studio: Begrüßung des Assistenten, Vorschläge, Moduswahl (Fragen, Suchen, Entwurf, Handeln) und eine Seitenspalte für Werkzeugereignisse und Sicherheit. Beispieldaten. Türkische Oberfläche."
       tr-TR: AI Studio açılış ekranı görünüyor. Asistan kendini tanıtıyor. Altta hazır soru önerileri var. Sağ sütunda araç olayları ve güvenlik bilgisi var. Bilgiler örnek veridir. Ekran Türkçedir.
+      ru-RU: "Старт AI Studio: приветствие, подсказки, выбор режима, колонка событий. Данные условные. Интерфейс на турецком."
   - id: head-news
     file: screens/panel-home-unread-notifications-desktop.jpg
     crop: north
@@ -92,6 +98,7 @@ images:
       en-GB: Home page with an unread notifications counter showing 3 in the top bar. Sample data.
       de-DE: Startseite mit einem Zähler für ungelesene Benachrichtigungen in der oberen Leiste. Er zeigt 3. Beispieldaten.
       tr-TR: Üst çubukta okunmamış bildirim sayacı var. Sayaçta 3 yazıyor. Bilgiler örnek veridir.
+      ru-RU: "Главная страница. В верхней панели счётчик показывает 3 непрочитанных уведомления. Данные условные."
   - id: head-company
     file: screens/panel-users-and-roles-desktop.jpg
     crop: north
@@ -104,6 +111,7 @@ images:
       en-GB: "Administration page: user list with active and disabled users, an Invite button and the roles section. Sample data."
       de-DE: "Verwaltungsseite: Benutzerliste mit aktiven und deaktivierten Benutzern, eine Schaltfläche zum Einladen und der Bereich Rollen. Beispieldaten."
       tr-TR: Yönetim sayfası görünüyor. Kullanıcı listesinde etkin ve kapalı kullanıcılar var. Üstte davet düğmesi var. Bilgiler örnek veridir.
+      ru-RU: "Страница администрирования: список активных и отключённых пользователей, кнопка приглашения и роли. Данные условные."
   - id: head-careers
     file: screens/panel-record-form-desktop.jpg
     crop: north
@@ -116,6 +124,7 @@ images:
       en-GB: "Record form for a sample record: title, description and linked record fields, draft status and a Save button. Sample data."
       de-DE: "Datensatzformular eines Beispieldatensatzes: Titel, Beschreibung, verknüpfte Datensätze, Status Entwurf und Schaltfläche Speichern. Beispieldaten."
       tr-TR: Bir kaydın formu açık. Formda başlık, açıklama ve bağlantılı kayıt alanları var. Bilgiler örnek veridir.
+      ru-RU: "Форма записи: название, описание, связанные поля, статус черновика и кнопка сохранения. Данные условные."
   - id: head-partners
     file: screens/panel-reseller-assistant-customers-desktop.jpg
     crop: north
@@ -128,6 +137,7 @@ images:
       en-GB: "Customers page for the Reseller Assistant role: a read-only notice and the linked customers, without the request button. Sample data."
       de-DE: "Kundenseite für die Rolle Reseller Assistant: Hinweis auf reinen Lesezugriff und die verknüpften Kunden, ohne Anfrage-Schaltfläche. Beispieldaten."
       tr-TR: Bayi asistanı rolüyle müşteriler sayfası görünüyor. Bu rol sayfayı yalnız okuyabilir. Bilgiler örnek veridir.
+      ru-RU: "Страница клиентов для роли помощника реселлера: только просмотр, без кнопки заявки. Данные условные."
   - id: head-suppliers
     file: screens/panel-data-transfer-desktop.jpg
     crop: north
@@ -140,6 +150,7 @@ images:
       en-GB: "Data transfer page: import records from a file, export a list, and request a copy of your personal data. Sample data."
       de-DE: "Seite Datenübertragung: Datensätze aus einer Datei importieren, eine Liste exportieren und eine Kopie der eigenen Daten anfordern. Beispieldaten."
       tr-TR: Veri aktarımı sayfası görünüyor. Dosyadan kayıt alabilirsiniz. Listeyi dosya olarak indirebilirsiniz. Kişisel verilerinizin kopyasını da isteyebilirsiniz. Bilgiler örnek veridir.
+      ru-RU: "Страница переноса данных: импорт из файла, экспорт списка и запрос копии персональных данных. Данные условные."
   - id: head-responsibility
     file: screens/panel-settings-branding-desktop.jpg
     crop: north
@@ -152,6 +163,7 @@ images:
       en-GB: "Branding settings: logo upload and primary and accent colours. Sample data."
       de-DE: "Einstellungen zum Markenauftritt: Logo hochladen sowie Haupt- und Akzentfarbe. Beispieldaten."
       tr-TR: Marka ayarları görünüyor. Burada logo ve renkler seçilir. Bilgiler örnek veridir.
+      ru-RU: "Настройки фирменного стиля: загрузка логотипа, основной и акцентный цвета. Данные условные."
   - id: head-governance
     file: screens/panel-permissions-and-change-log-desktop.jpg
     crop: north
@@ -164,6 +176,7 @@ images:
       en-GB: Administration page scrolled to user permissions, access rules and the change log. Sample data.
       de-DE: Verwaltungsseite, gescrollt zu Benutzerberechtigungen, Zugriffsregeln und Änderungsprotokoll. Beispieldaten.
       tr-TR: Yönetim sayfasında kullanıcı izinleri görünüyor. Altında değişiklik kaydı var. Bilgiler örnek veridir.
+      ru-RU: "Страница администрирования: права пользователей, правила доступа и журнал изменений. Данные условные."
   - id: head-investors
     file: screens/panel-home-no-pending-desktop.jpg
     crop: north
@@ -176,6 +189,7 @@ images:
       en-GB: "Home page with nothing awaiting approval: an empty-state message replaces the approval card. Sample data."
       de-DE: "Startseite ohne offene Freigaben: Statt der Freigabekarte erscheint ein Hinweis auf den leeren Zustand. Beispieldaten."
       tr-TR: Ana sayfada onay bekleyen iş yok. Onay kartının yerinde boş durum mesajı var. Bilgiler örnek veridir.
+      ru-RU: "Главная страница без заявок на подтверждение: вместо карточки подтверждения показано сообщение. Данные условные."
   - id: head-support
     file: screens/panel-search-results-desktop.jpg
     crop: north
@@ -188,6 +202,7 @@ images:
       en-GB: Command field in search mode with matching records for the query 'örnek veri' (sample data). Sample data.
       de-DE: Befehlsfeld im Suchmodus mit gefundenen Datensätzen zur Suche „örnek veri“ (Beispieldaten). Beispieldaten.
       tr-TR: Arama kutusuna “örnek veri” yazılmış. Altında bulunan kayıtlar listeleniyor. Bilgiler örnek veridir.
+      ru-RU: "Командная строка в режиме поиска: найденные записи по запросу «örnek veri». Данные условные."
   - id: head-contact
     file: screens/panel-sign-in-desktop.jpg
     crop: north
@@ -200,6 +215,7 @@ images:
       en-GB: Sign-in screen with the main sign-in button and buttons for other sign-in platforms. Sample data.
       de-DE: Anmeldebildschirm mit der Hauptschaltfläche zur Anmeldung und Schaltflächen für weitere Anmeldeplattformen. Beispieldaten.
       tr-TR: Oturum açma ekranı görünüyor. Ekranda birkaç oturum açma düğmesi var. Bilgiler örnek veridir.
+      ru-RU: "Экран входа: основная кнопка входа и кнопки других способов входа. Данные условные."
   - id: head-speak-up
     file: screens/panel-add-user-permission-desktop.jpg
     crop: north
@@ -212,6 +228,7 @@ images:
       en-GB: "'Add permission' dialog with user, record type and value fields and three options. Sample data."
       de-DE: Dialog „Berechtigung hinzufügen“ mit Feldern für Benutzer, Datensatztyp und Wert sowie drei Optionen. Beispieldaten.
       tr-TR: İzin ekleme penceresi açık. Pencerede kullanıcı, kayıt türü ve değer alanları var. Bilgiler örnek veridir.
+      ru-RU: "Окно «Add permission»: поля пользователя, типа записи и значения, три параметра. Данные условные."
   - id: product-sdk
     file: screens/panel-record-list-desktop.jpg
     crop: north
@@ -224,6 +241,7 @@ images:
       en-GB: Generic record list for a sample record type, with saved view, search, sorting and linked record IDs. Sample data.
       de-DE: Allgemeine Datensatzliste für einen Beispieltyp mit gespeicherter Ansicht, Suche, Sortierung und verlinkten Datensatz-IDs. Beispieldaten.
       tr-TR: Örnek kayıtların listesi görünüyor. Üstte arama ve sıralama alanları var. Bilgiler örnek veridir.
+      ru-RU: "Общий список записей: сохранённое представление, поиск, сортировка и ID связанных записей. Данные условные."
   - id: product-panel
     file: screens/panel-sidebar-rail-desktop.jpg
     crop: north
@@ -236,6 +254,7 @@ images:
       en-GB: Leave requests page with the sidebar collapsed to a narrow icon rail. Sample data.
       de-DE: Seite der Urlaubsanträge mit auf eine schmale Symbolleiste eingeklappter Seitenleiste. Beispieldaten.
       tr-TR: Yan menü daraltılmış. Menüde yalnız simgeler görünüyor. Bilgiler örnek veridir.
+      ru-RU: "Страница заявок на отпуск. Боковое меню свёрнуто в узкую полосу значков. Данные условные."
   - id: product-ai-assistant
     file: screens/panel-ai-studio-start-desktop.jpg
     crop: north
@@ -248,6 +267,7 @@ images:
       en-GB: "AI Studio start screen: assistant greeting, suggested prompts, a mode switch (Ask, Search, Draft, Take action) and a side column for tool events and security. Sample data."
       de-DE: "Startansicht von AI Studio: Begrüßung des Assistenten, Vorschläge, Moduswahl (Fragen, Suchen, Entwurf, Handeln) und eine Seitenspalte für Werkzeugereignisse und Sicherheit. Beispieldaten."
       tr-TR: AI Studio açılış ekranı görünüyor. Asistan kendini tanıtıyor. Altta hazır soru önerileri var. Sağ sütunda araç olayları ve güvenlik bilgisi var. Bilgiler örnek veridir.
+      ru-RU: "Стартовый экран AI Studio: приветствие, подсказки, выбор режима и боковая колонка с событиями. Данные условные."
   - id: service-implementation
     file: screens/panel-settings-hr-desktop.jpg
     crop: north
@@ -260,6 +280,7 @@ images:
       en-GB: HR settings with two leave notification options. Sample data.
       de-DE: Personaleinstellungen mit zwei Optionen für Urlaubsbenachrichtigungen. Beispieldaten.
       tr-TR: İnsan kaynakları ayarları görünüyor. İzinle ilgili iki seçenek var. Bilgiler örnek veridir.
+      ru-RU: "Настройки HR с двумя параметрами уведомлений об отпуске. Данные условные."
   - id: service-app-development
     file: screens/panel-leave-request-form-desktop.jpg
     crop: north
@@ -272,6 +293,7 @@ images:
       en-GB: "New leave request form: person, remaining leave, leave type, start and end date and a description. Sample data."
       de-DE: "Formular für einen neuen Urlaubsantrag: Person, Resturlaub, Urlaubsart, Beginn, Ende und Beschreibung. Beispieldaten."
       tr-TR: Yeni izin talebi formu görünüyor. Formda kalan izin, izin türü ve tarihler var. Bilgiler örnek veridir.
+      ru-RU: "Форма новой заявки на отпуск: сотрудник, остаток отпуска, вид, даты начала и конца, описание. Данные условные."
   - id: service-managed-operations
     file: screens/panel-ai-provider-add-desktop.jpg
     crop: north
@@ -284,6 +306,7 @@ images:
       en-GB: AI providers page with the new connection form open at the category step. Sample data.
       de-DE: Seite der KI-Anbieter mit geöffnetem Formular für eine neue Verbindung beim Schritt Kategorie. Beispieldaten.
       tr-TR: Yeni bağlantı formu açık. Önce kategori seçilir. Bilgiler örnek veridir.
+      ru-RU: "Страница провайдеров ИИ. Открыта форма нового подключения на шаге выбора категории. Данные условные."
   - id: service-training
     file: screens/panel-assistant-side-panel-desktop.jpg
     crop: north
@@ -296,6 +319,7 @@ images:
       en-GB: Assistant side panel next to the home page, showing a six-step sample flow that starts with intent, plan and preview. Sample data.
       de-DE: Seitenleiste des Assistenten neben der Startseite mit einem sechsstufigen Beispielablauf, der mit Absicht, Plan und Vorschau beginnt. Beispieldaten.
       tr-TR: Asistan paneli sağda açık. Panelde altı adımlı örnek akış var. Akış niyet adımıyla başlıyor. Bilgiler örnek veridir.
+      ru-RU: "Боковая панель ассистента рядом с главной страницей: пример процесса из шести шагов. Данные условные."
   - id: solution-hr-software
     file: screens/panel-leave-request-review-desktop.jpg
     crop: north
@@ -308,6 +332,7 @@ images:
       en-GB: "Leave requests list with the review section open for one request: dates, leave type and an approval checkbox. Sample data."
       de-DE: "Liste der Urlaubsanträge mit geöffneter Prüfung eines Antrags: Daten, Urlaubsart und ein Kontrollkästchen zur Freigabe. Beispieldaten."
       tr-TR: Bir izin talebinin inceleme bölümü açık. Bölümde tarihler ve izin türü yazıyor. Onay için bir işaret kutusu var. Bilgiler örnek veridir.
+      ru-RU: "Список заявок на отпуск. У одной заявки открыт раздел проверки: даты, вид отпуска, отметка подтверждения. Данные условные."
   - id: solution-retail-ecommerce
     file: screens/panel-ai-studio-report-desktop.jpg
     crop: north
@@ -320,6 +345,7 @@ images:
       en-GB: "AI Studio answer to a weekly sales summary request: tool steps, key figures and a daily revenue bar chart. The sample conversation is in Turkish. Sample data."
       de-DE: "Antwort von AI Studio auf eine Anfrage nach der Wochenübersicht: Werkzeugschritte, Kennzahlen und ein Balkendiagramm zum Tagesumsatz. Das Beispielgespräch ist auf Türkisch. Beispieldaten."
       tr-TR: Asistan haftalık satış özetini gösteriyor. Ekranda önemli sayılar ve günlük gelir grafiği var. Konuşma örnektir. Bilgiler örnek veridir.
+      ru-RU: "AI Studio отвечает на запрос о продажах за неделю: шаги, цифры, график выручки. Данные условные. Диалог на турецком."
   - id: solution-vertical-saas
     file: screens/panel-communication-list-desktop.jpg
     crop: north
@@ -332,6 +358,7 @@ images:
       en-GB: Communication records list with a type filter and two sample entries, one email and one phone call. Sample data.
       de-DE: Liste der Kommunikationsdatensätze mit Typfilter und zwei Beispieleinträgen, einer E-Mail und einem Anruf. Beispieldaten.
       tr-TR: İletişim kayıtları listesi görünüyor. Listede bir e-posta ve bir telefon kaydı var. Bilgiler örnek veridir.
+      ru-RU: "Список записей о коммуникациях с фильтром по типу: одно письмо и один звонок. Данные условные."
   - id: solution-multi-tenant-hosting
     file: screens/panel-reseller-new-customer-request-desktop.jpg
     crop: north
@@ -344,6 +371,7 @@ images:
       en-GB: New customer request form with customer name and contact address. A platform operator approves the request. Sample data.
       de-DE: Formular für eine neue Kundenanfrage mit Kundenname und Kontaktadresse. Ein Plattformbetreiber gibt die Anfrage frei. Beispieldaten.
       tr-TR: Yeni müşteri isteği formu açık. Formda müşteri adı ve iletişim adresi var. İsteği platform yöneticisi onaylar. Bilgiler örnek veridir.
+      ru-RU: "Форма заявки на нового клиента: название и контактный адрес. Заявку подтверждает оператор платформы. Данные условные."
   - id: solution-oidc-sign-in
     file: screens/panel-account-desktop.jpg
     crop: north
@@ -356,6 +384,7 @@ images:
       en-GB: "Account page: profile, roles, linked sign-in accounts with link and unlink buttons, sessions and account deletion. Sample data."
       de-DE: "Kontoseite: Profil, Rollen, verknüpfte Anmeldekonten mit Schaltflächen zum Verknüpfen und Trennen, Sitzungen und Kontolöschung. Beispieldaten."
       tr-TR: Hesap sayfası görünüyor. Sayfada profil ve bağlı hesaplar var. Bağlantıyı kaldırma düğmeleri de var. Bilgiler örnek veridir.
+      ru-RU: "Страница учётной записи: профиль, роли, связанные аккаунты для входа, сеансы и удаление. Данные условные."
   - id: story-nordlicht
     file: screens/panel-leave-type-dropdown-desktop.jpg
     crop: north
@@ -368,6 +397,7 @@ images:
       en-GB: New leave request form with the leave type list open. Sample data.
       de-DE: Formular für einen neuen Urlaubsantrag mit geöffneter Liste der Urlaubsarten. Beispieldaten.
       tr-TR: İzin talebi formunda izin türü listesi açık. Bilgiler örnek veridir.
+      ru-RU: "Форма новой заявки на отпуск с открытым списком видов отпуска. Данные условные."
   - id: story-atlas-olcum
     file: screens/panel-reseller-customers-tr-desktop.jpg
     crop: north
@@ -380,6 +410,7 @@ images:
       en-GB: "Reseller view of the Customers page: two linked customer sites with their status (running, being set up) and a new customer request button. Sample data. Turkish interface."
       de-DE: "Wiederverkäuferansicht der Kundenseite: zwei verknüpfte Kundenwebsites mit Status (läuft, wird eingerichtet) und eine Schaltfläche für eine neue Kundenanfrage. Beispieldaten. Türkische Oberfläche."
       tr-TR: Bayi hesabıyla müşteriler sayfası görünüyor. Listede iki müşteri sitesi var. Bir site çalışıyor. Öteki site kuruluyor. Bilgiler örnek veridir. Ekran Türkçedir.
+      ru-RU: "Страница клиентов у реселлера: два сайта клиентов со статусом и кнопка заявки. Данные условные. Интерфейс на турецком."
   - id: story-brightwell
     file: screens/panel-account-tr-desktop.jpg
     crop: north
@@ -392,6 +423,7 @@ images:
       en-GB: "Account page: profile, roles, linked sign-in accounts with link and unlink buttons, sessions and account deletion. Sample data. Turkish interface."
       de-DE: "Kontoseite: Profil, Rollen, verknüpfte Anmeldekonten mit Schaltflächen zum Verknüpfen und Trennen, Sitzungen und Kontolöschung. Beispieldaten. Türkische Oberfläche."
       tr-TR: Hesap sayfası görünüyor. Sayfada profil ve bağlı hesaplar var. Bağlantıyı kaldırma düğmeleri de var. Bilgiler örnek veridir. Ekran Türkçedir.
+      ru-RU: "Учётная запись: профиль, роли, связанные аккаунты, сеансы и удаление. Данные условные. Интерфейс на турецком."
   - id: office-berlin
     file: screens/panel-home-dark-theme-desktop.jpg
     crop: north
@@ -404,6 +436,7 @@ images:
       en-GB: Panel home page in the dark theme. Sample data.
       de-DE: Startseite des Panels im dunklen Design. Beispieldaten.
       tr-TR: Ana sayfa koyu temayla görünüyor. Bilgiler örnek veridir.
+      ru-RU: "Главная страница панели в тёмной теме. Данные условные."
   - id: office-istanbul
     file: screens/panel-assistant-role-home-desktop.jpg
     crop: north
@@ -416,6 +449,7 @@ images:
       en-GB: Home page for the Tenant Admin Assistant role. The sidebar shows fewer pages than for the admin. Sample data.
       de-DE: Startseite für die Rolle Tenant Admin Assistant. Die Seitenleiste zeigt weniger Seiten als beim Administrator. Beispieldaten.
       tr-TR: Yönetici asistanı rolüyle ana sayfa görünüyor. Yan menüde daha az sayfa var. Bilgiler örnek veridir.
+      ru-RU: "Главная страница для роли помощника администратора арендатора. В меню меньше страниц. Данные условные."
   - id: office-london
     file: screens/panel-ai-studio-rule-form-desktop.jpg
     crop: north
@@ -428,6 +462,7 @@ images:
       en-GB: AI Studio proposes a stock alert rule as an editable form (rule name, threshold, channel) that needs approval before saving. Sample data.
       de-DE: AI Studio schlägt eine Regel für Bestandswarnungen als bearbeitbares Formular vor (Name, Schwelle, Kanal). Vor dem Speichern ist eine Freigabe nötig. Beispieldaten.
       tr-TR: Asistan stok uyarısı için bir kural öneriyor. Kural bir form olarak görünüyor. Formu kaydetmeden önce sizin onayınız gerekir. Bilgiler örnek veridir.
+      ru-RU: "AI Studio предлагает правило оповещения об остатках в виде формы. Перед сохранением нужно подтверждение. Данные условные."
   - id: news-conference
     file: screens/panel-ai-proposal-history-desktop.jpg
     crop: north
@@ -440,6 +475,7 @@ images:
       en-GB: "AI operations page: the proposal history is empty ('No records were found'). Sample data."
       de-DE: "Seite für KI-Vorgänge: Der Verlauf der Vorschläge ist leer („Keine Datensätze gefunden“). Beispieldaten."
       tr-TR: Yapay zekâ işlemleri sayfası görünüyor. Öneri geçmişi boştur. Bilgiler örnek veridir.
+      ru-RU: "Страница операций ИИ: история предложений пуста («No records were found»). Данные условные."
   - id: news-hrms-pilot
     file: screens/panel-leave-requests-list-tr-desktop.jpg
     crop: north
@@ -452,6 +488,7 @@ images:
       en-GB: Leave requests list with status filters and one pending request in a table. Sample data. Turkish interface.
       de-DE: Liste der Urlaubsanträge mit Statusfiltern und einem offenen Antrag in einer Tabelle. Beispieldaten. Türkische Oberfläche.
       tr-TR: İzin talepleri listesi görünüyor. Listede bekleyen bir talep var. Üstte durum düğmeleri var. Bilgiler örnek veridir. Ekran Türkçedir.
+      ru-RU: "Список заявок на отпуск с фильтрами и одной заявкой в таблице. Данные условные. Интерфейс на турецком."
   - id: news-partner-programme
     file: screens/panel-reseller-new-customer-request-desktop.jpg
     crop: north
@@ -464,6 +501,7 @@ images:
       en-GB: New customer request form with customer name and contact address. A platform operator approves the request. Sample data.
       de-DE: Formular für eine neue Kundenanfrage mit Kundenname und Kontaktadresse. Ein Plattformbetreiber gibt die Anfrage frei. Beispieldaten.
       tr-TR: Yeni müşteri isteği formu açık. Formda müşteri adı ve iletişim adresi var. İsteği platform yöneticisi onaylar. Bilgiler örnek veridir.
+      ru-RU: "Форма заявки на нового клиента: название и контактный адрес. Заявку подтверждает оператор. Данные условные."
   - id: news-trust-centre
     file: screens/panel-permissions-and-change-log-desktop.jpg
     crop: north
@@ -476,6 +514,7 @@ images:
       en-GB: Administration page scrolled to user permissions, access rules and the change log. Sample data.
       de-DE: Verwaltungsseite, gescrollt zu Benutzerberechtigungen, Zugriffsregeln und Änderungsprotokoll. Beispieldaten.
       tr-TR: Yönetim sayfasında kullanıcı izinleri görünüyor. Altında değişiklik kaydı var. Bilgiler örnek veridir.
+      ru-RU: "Администрирование: права пользователей, правила доступа и журнал изменений. Данные условные."
   - id: event-webinar-tenants
     file: screens/panel-site-and-plan-desktop.jpg
     crop: north
@@ -488,6 +527,7 @@ images:
       en-GB: Site and plan page. Site and plan details are marked as not connected yet. Sample data.
       de-DE: Seite Website und Tarif. Website- und Tarifdetails sind als noch nicht angebunden markiert. Beispieldaten.
       tr-TR: Site ve plan sayfası görünüyor. Site ve plan bilgileri henüz bağlı değil. Bilgiler örnek veridir.
+      ru-RU: "Страница сайта и тарифа. Сведения о сайте и тарифе помечены как ещё не подключённые. Данные условные."
   - id: guide-architecture-layers
     file: screens/panel-assistant-role-home-desktop.jpg
     crop: north
@@ -500,6 +540,7 @@ images:
       en-GB: Home page for the Tenant Admin Assistant role. The sidebar shows fewer pages than for the admin. Sample data.
       de-DE: Startseite für die Rolle Tenant Admin Assistant. Die Seitenleiste zeigt weniger Seiten als beim Administrator. Beispieldaten.
       tr-TR: Yönetici asistanı rolüyle ana sayfa görünüyor. Yan menüde daha az sayfa var. Bilgiler örnek veridir.
+      ru-RU: "Главная страница для роли помощника администратора арендатора. В боковом меню меньше страниц. Данные условные."
   - id: guide-tenant-model
     file: screens/panel-reseller-customers-desktop.jpg
     crop: north
@@ -512,6 +553,7 @@ images:
       en-GB: "Reseller view of the Customers page: two linked customer sites with their status (running, being set up) and a new customer request button. Sample data."
       de-DE: "Wiederverkäuferansicht der Kundenseite: zwei verknüpfte Kundenwebsites mit Status (läuft, wird eingerichtet) und eine Schaltfläche für eine neue Kundenanfrage. Beispieldaten."
       tr-TR: Bayi hesabıyla müşteriler sayfası görünüyor. Listede iki müşteri sitesi var. Bir site çalışıyor. Öteki site kuruluyor. Bilgiler örnek veridir.
+      ru-RU: "Страница клиентов у реселлера: два связанных сайта клиентов со статусом и кнопка заявки. Данные условные."
   - id: guide-oidc
     file: screens/panel-sign-in-desktop.jpg
     crop: north
@@ -524,6 +566,7 @@ images:
       en-GB: Sign-in screen with the main sign-in button and buttons for other sign-in platforms. Sample data.
       de-DE: Anmeldebildschirm mit der Hauptschaltfläche zur Anmeldung und Schaltflächen für weitere Anmeldeplattformen. Beispieldaten.
       tr-TR: Oturum açma ekranı görünüyor. Ekranda birkaç oturum açma düğmesi var. Bilgiler örnek veridir.
+      ru-RU: "Экран входа с основной кнопкой и кнопками других платформ входа. Данные условные."
   - id: guide-api-contracts
     file: screens/panel-data-transfer-tr-desktop.jpg
     crop: north
@@ -536,6 +579,7 @@ images:
       en-GB: "Data transfer page: import records from a file, export a list, and request a copy of your personal data. Sample data. Turkish interface."
       de-DE: "Seite Datenübertragung: Datensätze aus einer Datei importieren, eine Liste exportieren und eine Kopie der eigenen Daten anfordern. Beispieldaten. Türkische Oberfläche."
       tr-TR: Veri aktarımı sayfası görünüyor. Dosyadan kayıt alabilirsiniz. Listeyi dosya olarak indirebilirsiniz. Kişisel verilerinizin kopyasını da isteyebilirsiniz. Bilgiler örnek veridir. Ekran Türkçedir.
+      ru-RU: "Перенос данных: импорт из файла, экспорт списка, запрос копии своих данных. Данные условные. Интерфейс на турецком."
   - id: guide-getting-started
     file: screens/panel-home-pending-tr-desktop.jpg
     crop: north
@@ -548,6 +592,7 @@ images:
       en-GB: "Panel home page 'Pending': one leave request awaiting approval, problem records, recent changes and summary counts. Sample data. Turkish interface."
       de-DE: "Startseite „Ausstehend“ des Panels: ein Urlaubsantrag wartet auf Freigabe, dazu Problemdatensätze, letzte Änderungen und Kennzahlen. Beispieldaten. Türkische Oberfläche."
       tr-TR: Panelin ana sayfası görünüyor. Bir izin talebi onay bekliyor. Sayfada sorunlu kayıtlar ve son değişiklikler de var. Bilgiler örnek veridir. Ekran Türkçedir.
+      ru-RU: "Главная панели «Pending»: заявка на отпуск ждёт подтверждения, проблемные записи. Данные условные. Интерфейс на турецком."
   - id: guide-licences
     file: screens/panel-settings-branding-desktop.jpg
     crop: north
@@ -560,6 +605,7 @@ images:
       en-GB: "Branding settings: logo upload and primary and accent colours. Sample data."
       de-DE: "Einstellungen zum Markenauftritt: Logo hochladen sowie Haupt- und Akzentfarbe. Beispieldaten."
       tr-TR: Marka ayarları görünüyor. Burada logo ve renkler seçilir. Bilgiler örnek veridir.
+      ru-RU: "Настройки фирменного стиля: загрузка логотипа, основной и акцентный цвета. Данные условные."
   - id: guide-roadmap
     file: screens/panel-ai-studio-approved-result-desktop.jpg
     crop: north
@@ -572,6 +618,7 @@ images:
       en-GB: "AI Studio after approval: a note that the approval was sent and a result card. Trial mode, the record did not change. Sample data."
       de-DE: "AI Studio nach der Freigabe: Hinweis, dass die Freigabe gesendet wurde, und eine Ergebniskarte. Testmodus, der Datensatz hat sich nicht geändert. Beispieldaten."
       tr-TR: Onay verildi. Ekranda sonuç kartı görünüyor. Bu bir denemedir ve kayıt değişmedi. Bilgiler örnek veridir.
+      ru-RU: "AI Studio после подтверждения: заявка отправлена, карточка результата. Пробный режим, запись не изменилась. Данные условные."
   - id: guide-glossary
     file: screens/panel-help-panel-desktop.jpg
     crop: north
@@ -584,6 +631,7 @@ images:
       en-GB: Help panel open next to the new leave request form, with page help, frequent tasks and a self-help mode switch. Sample data.
       de-DE: Hilfebereich neben dem Formular für einen neuen Urlaubsantrag mit Seitenhilfe, häufigen Aufgaben und einem Schalter für den Selbsthilfemodus. Beispieldaten.
       tr-TR: Yardım paneli sağda açık. Panelde sayfa yardımı ve destek modu düğmesi var. Bilgiler örnek veridir.
+      ru-RU: "Панель справки рядом с формой заявки на отпуск: справка по странице и частые задачи. Данные условные."
   - id: head-trust
     file: screens/panel-ai-studio-high-risk-approval-desktop.jpg
     crop: north
@@ -596,6 +644,7 @@ images:
       en-GB: "High-risk proposal (R3 High) to cancel an order: the Approve button stays disabled until the order name is typed. Sample data."
       de-DE: "Vorschlag mit hohem Risiko (R3 hoch) zur Stornierung eines Auftrags: Die Schaltfläche zum Freigeben bleibt gesperrt, bis der Auftragsname eingegeben ist. Beispieldaten."
       tr-TR: Asistan bir siparişi iptal etmeyi öneriyor. Bu öneri yüksek risklidir. Onay düğmesi kapalıdır. Siparişin adını yazınca düğme açılır. Bilgiler örnek veridir.
+      ru-RU: "Предложение высокого риска R3 отменить заказ. Кнопка подтверждения активна после ввода названия заказа. Данные условные."
   - id: product-cloud
     file: screens/panel-site-and-plan-desktop.jpg
     crop: north
@@ -608,3 +657,4 @@ images:
       en-GB: Site and plan page. Site and plan details are marked as not connected yet. Sample data.
       de-DE: Seite Website und Tarif. Website- und Tarifdetails sind als noch nicht angebunden markiert. Beispieldaten.
       tr-TR: Site ve plan sayfası görünüyor. Site ve plan bilgileri henüz bağlı değil. Bilgiler örnek veridir.
+      ru-RU: "Страница сайта и тарифа. Сведения о сайте и тарифе помечены как ещё не подключённые. Данные условные."

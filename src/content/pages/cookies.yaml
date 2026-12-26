@@ -5,7 +5,7 @@ legal: true
 # Draft cookie policy awaiting legal review. It describes what the site really does (26 December 2026):
 # no cookies, no analytics or marketing tool, two local storage entries. Sources: src/components/ConsentBanner.astro
 # (key "corecore-consent", no expiry) and src/layouts/Base.astro (key "corecore-theme").
-# Only the controller section holds placeholder company data.
+# The controller section shows the real company data (owner, 26 December 2026) through the company tokens.
 sections:
   - { id: status, type: prose }
   - { id: what, type: prose }
@@ -15,7 +15,7 @@ sections:
   - { id: retention, type: prose }
   - { id: basis, type: prose }
   - { id: rights, type: prose }
-  - { id: controller, type: prose, demo: true }
+  - { id: controller, type: prose }
   - { id: hosting, type: prose }
 translations:
   de-DE:
@@ -91,11 +91,10 @@ translations:
       controller:
         title: Verantwortliche Stelle
         md: |
-          Die Angaben zum Unternehmen fehlen noch. Die folgenden Zeilen sind Platzhalter.
+          Verantwortlich für diese Website ist:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Deutschland
-
-          E-Mail: info@example.com
+          {{company_name}}\
+          {{company_address}}
       hosting:
         title: Hosting
         md: Die Website wird über GitHub Pages ausgeliefert, den Website-Dienst von GitHub. Wie GitHub mit Daten umgeht, beschreibt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
@@ -172,11 +171,10 @@ translations:
       controller:
         title: Controller
         md: |
-          The company details are not filled in yet. The following lines are placeholders.
+          The controller for this website is:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Germany
-
-          Email: info@example.com
+          {{company_name}}\
+          {{company_address}}
       hosting:
         title: Hosting
         md: The website is served through GitHub Pages, GitHub's website hosting service. [GitHub's privacy statement]({{github_privacy}}) describes how GitHub handles data.
@@ -255,11 +253,90 @@ translations:
       controller:
         title: Veri sorumlusu
         md: |
-          Şirket bilgileri henüz girilmedi. Aşağıdaki satırlar yer tutucudur.
+          Veri sorumlusu, verilerin neden ve nasıl işleneceğine karar veren şirkettir. Bu sitenin veri sorumlusu şu şirkettir:
 
-          Musterfirma GmbH, Musterstraße 1, 12345 Musterstadt, Almanya
-
-          E-posta: info@example.com
+          {{company_name}}\
+          {{company_address}}
       hosting:
         title: Barındırma
         md: Bu site GitHub Pages üzerinden yayımlanır. GitHub Pages, GitHub'ın web sitesi yayımlama hizmetidir. GitHub'ın verilerle ne yaptığını [GitHub gizlilik bildirimi]({{github_privacy}}) anlatır.
+  ru-RU:
+    status: published
+    title: Политика cookie
+    summary: Этот сайт не устанавливает cookie и не загружает инструменты отслеживания. Здесь описаны две записи в вашем браузере и то, как управлять своим выбором.
+    texts:
+      status:
+        title: Текущее положение
+        md: |
+          Этот сайт не устанавливает cookie. Он не загружает инструменты аналитики или маркетинга.
+
+          Сайт также не загружает скрипты, пиксели или шрифты других поставщиков. Скрипт представляет собой небольшую программу, которая работает на странице. Пиксель представляет собой невидимое изображение, которое сообщает о вашем посещении другому поставщику.
+
+          Для этого сайта ваш браузер хранит в локальном хранилище не больше двух записей. Обе записи указаны в таблице ниже.
+      what:
+        title: Cookie и локальное хранилище
+        md: |
+          Cookie представляет собой небольшой текстовый файл, который сайт сохраняет в вашем браузере. Браузер отправляет cookie обратно сайту при каждом открытии страницы.
+
+          Локальное хранилище представляет собой область памяти в вашем браузере. Его записи остаются на вашем устройстве. Браузер не отправляет их сайту.
+
+          Этот сайт использует только локальное хранилище.
+      table:
+        title: Две записи в вашем браузере
+        text: Обе записи остаются на вашем устройстве. Сайт никогда не отправляет их на сервер.
+        caption: Записи, которые этот сайт хранит в локальном хранилище вашего браузера
+        columns: [Название, Назначение, Содержание, Срок, Категория]
+        rows:
+          - [corecore-consent, Хранит ваше решение о согласии., "Номер версии, три категории, дата и время вашего выбора", Без срока действия, Необходимые]
+          - [corecore-theme, Хранит выбранную вами тему., Светлая или тёмная, Пока вы снова не выберете системную тему, Необходимые]
+      categories:
+        title: Категории в уведомлении о согласии
+        md: |
+          Уведомление о согласии показывает три категории:
+
+          - **Необходимые.** К этой категории относятся две записи выше. Она всегда включена, и согласие для неё не нужно.
+          - **Аналитика.** Сегодня сайт не использует инструменты аналитики.
+          - **Маркетинг.** Сегодня сайт не использует инструменты маркетинга.
+
+          Категории «Аналитика» и «Маркетинг» оставлены для инструментов, которые могут появиться позже. Такой инструмент загрузится только после вашего согласия на его категорию. Без вашего согласия ни один инструмент не запустится.
+      consent:
+        title: Как дать, изменить и отозвать согласие
+        md: |
+          При первом посещении уведомление о согласии появляется внизу экрана. В нём три кнопки: «Принять все», «Отклонить все» и «Настройки».
+
+          Кнопка «Настройки» открывает категории. Там вы по отдельности включаете или выключаете «Аналитику» и «Маркетинг». Кнопка «Сохранить мой выбор» сохраняет ваш выбор.
+
+          Отказаться так же просто, как согласиться. Сайт работает одинаково в обоих случаях.
+
+          Вы можете изменить выбор в любое время. Для этого есть ссылка «Настройки cookie» в подвале каждой страницы. Чтобы отозвать согласие, выберите там «Отклонить все».
+
+          Если вы удалите данные этого сайта в браузере, обе записи исчезнут. Тогда при следующем посещении уведомление появится снова.
+
+          Если в браузере выключен JavaScript, сайт ничего не сохраняет и не показывает уведомление. JavaScript является языком, на котором пишут скрипты.
+      retention:
+        title: Как долго хранятся записи
+        md: |
+          Обе записи существуют только в вашем браузере. Ни один сервер их не хранит.
+
+          У записи `corecore-consent` нет срока действия. Она хранится, пока вы не измените выбор или не удалите данные браузера. Новый выбор заменяет старую запись.
+
+          Запись `corecore-theme` создаётся, только если вы выберете кнопкой светлую или тёмную тему. Если вы снова выберете системную тему, сайт удалит эту запись.
+      basis:
+        title: Правовое основание
+        md: |
+          Две записи только запоминают ваш собственный выбор. Они строго необходимы для услуги, которую вы запрашиваете. Поэтому согласие для них не нужно. Правовым основанием служит п. 2 ч. 2 § 25 закона Германии TDDDG.
+
+          Если позже появится инструмент аналитики или маркетинга, для него понадобится ваше согласие. Тогда правовым основанием будут ч. 1 § 25 TDDDG и п. «a» ч. 1 ст. 6 GDPR. Посетителям из Турции нужно будет дать явное согласие по ч. 1 ст. 5 KVKK.
+      rights:
+        title: Ваши права
+        md: Наша [политика обработки персональных данных](/~page/privacy) описывает ваши права по GDPR и по KVKK, закону Турции о защите данных.
+      controller:
+        title: Ответственный за обработку данных
+        md: |
+          Ответственным за обработку данных на этом сайте является:
+
+          {{company_name}}\
+          {{company_address}}
+      hosting:
+        title: Размещение
+        md: Сайт размещён на GitHub Pages, сервисе GitHub для размещения сайтов. [Заявление GitHub о конфиденциальности]({{github_privacy}}) описывает, как GitHub обращается с данными.

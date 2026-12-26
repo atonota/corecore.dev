@@ -44,5 +44,9 @@ test('robots.txt: search bots read, training bots do not, everything parses as g
   for (const b of TRAINING_BOTS) assert.ok(groupOf(b).includes('Disallow: /'), b);
   assert.ok(groupOf('*').includes('Allow: /'));
   assert.match(txt, /^Sitemap: https:\/\/corecore\.dev\/sitemap\.xml$/m);
-  assert.ok(!/msvalidate|google-site-verification|yandex-verification/.test(readFileSync('src/components/SeoHead.astro', 'utf8')), 'no verification tags');
+  // Search console verification: Google and Bing are verified outside the page; the Yandex tag is written
+  // only once the owner pastes the code into YANDEX_VERIFICATION (Russian version, 26 December 2026).
+  const head = readFileSync('src/components/SeoHead.astro', 'utf8');
+  assert.ok(!/msvalidate|google-site-verification/.test(head), 'no Google or Bing verification tags');
+  assert.match(head, /\{YANDEX_VERIFICATION && <meta name="yandex-verification" content=\{YANDEX_VERIFICATION\} \/>\}/, 'the Yandex tag depends on the setting');
 });

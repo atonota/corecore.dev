@@ -1,0 +1,225 @@
+id: kb-account-opening
+type: resource
+kind: guide
+owner: site-team
+image: head-company
+order: 10
+product_ids: [cloud, panel]
+solution_ids: [multi-tenant-hosting]
+# Knowledge base (owner's brief of 26 December 2026). Sources in the product repository (main at d5ca077):
+# the trial endpoint (email, product, consent; disposable addresses refused; 5 requests per hour; closed while
+# no privacy notice address is set), the trial sign-up module (3 links per address per hour, 200
+# requests a day, link lives 1 hour), the identity sync contract requestTrialSignup (account without a
+# password, link asks to verify the email and to set a password, same answer for every address),
+# the site setup module (steps Request Saved, Site Ordered, Setup Finished; one site per request number),
+# the plans module (14-day trial; plan hooks not wired), fact sheet section 1.
+translations:
+  de-DE:
+    status: published
+    slug: konto-eroeffnen
+    title: "Ein Konto eröffnen und die Site einrichten"
+    summary: "So läuft die Testanmeldung ohne Passwort: E-Mail bestätigen, die Testphase starten und die eigene Site in drei Schritten einrichten lassen."
+    body: |
+      Ein neues Unternehmen beginnt mit einer Testphase. Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar. Die Selbstregistrierung auf der Anmeldeseite ist geschlossen. Der Weg über die Testanmeldung ist der einzige Weg zu einem eigenen Konto.
+
+      ## Die Testphase anfragen
+
+      1. Sie geben Ihre E-Mail-Adresse ein und wählen das Produkt.
+      2. Sie stimmen dem Datenschutzhinweis zu. Ohne diese Zustimmung geht es nicht weiter.
+      3. Das System antwortet auf jede Adresse gleich. So erfährt niemand, ob es ein Konto zu einer Adresse schon gibt.
+      4. Im Hintergrund legt der Identitätsdienst ein Konto ohne Passwort an.
+
+      Wegwerfadressen lehnt das System ab. Eine Adresse erhält höchstens 3 Links pro Stunde. Von einer IP-Adresse kommen höchstens 5 Anfragen pro Stunde an. Die IP-Adresse ist die Adresse eines Geräts im Internet.
+
+      ## Die E-Mail-Adresse bestätigen
+
+      1. Sie erhalten eine E-Mail mit einem Link. Der Link gilt eine Stunde.
+      2. Der Link bestätigt Ihre Adresse.
+      3. Danach wählen Sie ein Passwort.
+
+      Ein bestehendes Konto ändert das System nie. Hat eine Person schon ein Konto mit bestätigter Adresse, erhält sie keinen neuen Link.
+
+      ## Die Site einrichten
+
+      Jedes Unternehmen erhält eine eigene Site mit eigener Datenbank. Nach der Anmeldung starten Sie die Testphase für das Produkt. Dann richtet das System die Site in drei Schritten ein:
+
+      1. Die Anfrage ist gespeichert.
+      2. Die Site ist bestellt.
+      3. Die Einrichtung ist abgeschlossen.
+
+      Inhaber und Administratoren sehen, bei welchem Schritt die Einrichtung steht. Jede Anfrage trägt eine eigene Nummer. Mit derselben Nummer entsteht nie eine zweite Site.
+
+      ## Nach der Einrichtung
+
+      - Ihr Unternehmen reserviert eine Adresse für seine Site. Namen der Plattform sind gesperrt.
+      - Die erste Person wird Administrator. Sie lädt weitere Personen ein.
+      - Eine Einladung gilt nur einmal und lässt sich zurückziehen.
+      - Der letzte Administrator eines Unternehmens lässt sich nicht entfernen.
+
+      Mehr dazu unter [Mandantenfähigkeit](/~features/multi-tenancy) und [Abonnement und Abrechnung](/~features/billing).
+
+      ## Was noch nicht angeschlossen ist
+
+      - Die Testanmeldung bleibt geschlossen, solange die Adresse des Datenschutzhinweises nicht eingetragen ist.
+      - Das Enddatum der Testphase setzt noch kein automatischer Schritt. Der Code dafür ist geschrieben, aber nicht angeschlossen.
+
+      ## Stand
+
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+  en-GB:
+    status: published
+    slug: opening-an-account
+    title: "Opening an account and setting up the site"
+    summary: "How the trial sign-up without a password works: confirm the email address, start the trial and have your own site set up in three steps."
+    body: |
+      A new company starts with a trial. The trial lasts 14 days. After that, the application is read-only. Self-registration on the sign-in page is closed. The trial sign-up is the only way to an account of your own.
+
+      ## Asking for the trial
+
+      1. You enter your email address and choose the product.
+      2. You accept the privacy notice. Without this consent you cannot go on.
+      3. The system gives the same answer for every address. So nobody learns whether an account already exists for an address.
+      4. In the background, the identity service creates an account without a password.
+
+      The system refuses disposable addresses. One address receives at most 3 links per hour. At most 5 requests per hour are accepted from one IP address. An IP address is a device's address on the internet.
+
+      ## Confirming the email address
+
+      1. You receive an email with a link. The link is valid for one hour.
+      2. The link confirms your address.
+      3. Then you choose a password.
+
+      The system never changes an existing account. If a person already has an account with a confirmed address, they receive no new link.
+
+      ## Setting up the site
+
+      Every company gets its own site with its own database. After signing in, you start the trial for the product. The system then sets up the site in three steps:
+
+      1. The request is saved.
+      2. The site is ordered.
+      3. The set-up is finished.
+
+      Owners and administrators can see which step the set-up has reached. Every request carries its own number. The same number never opens a second site.
+
+      ## After the set-up
+
+      - Your company reserves an address for its site. Names used by the platform are blocked.
+      - The first person becomes the administrator and invites further people.
+      - An invitation works only once and can be withdrawn.
+      - The last administrator of a company cannot be removed.
+
+      More on [multi-tenancy](/~features/multi-tenancy) and [subscriptions and billing](/~features/billing).
+
+      ## What is not connected yet
+
+      - The trial sign-up stays closed while the address of the privacy notice is not configured.
+      - No automatic step sets the end date of the trial yet. The code for it is written but not connected.
+
+      ## Status
+
+      The code is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+  tr-TR:
+    status: published
+    slug: hesap-acma
+    title: "Hesap açma ve siteyi kurma"
+    summary: "Bu rehber parolasız deneme kaydını anlatır. E-posta adresinizi doğrularsınız ve denemeyi başlatırsınız. Sistem sitenizi üç adımda kurar."
+    body: |
+      Yeni bir şirket önce deneme süresiyle başlar. Deneme süresi 14 gündür. Süre bitince uygulamada yalnız okuma yapılır. Giriş sayfasında kendi kendine kayıt kapalıdır. Kendi hesabınızı yalnız deneme kaydıyla açarsınız.
+
+      ## Denemeyi isteyin
+
+      1. E-posta adresinizi yazın.
+      2. Ürünü seçin.
+      3. Gizlilik bildirimini onaylayın. Onay vermezseniz kayıt ilerlemez.
+
+      Sistem her adrese aynı cevabı verir. Böylece kimse bir adresin hesabı olup olmadığını öğrenemez. Kimlik hizmeti arka planda parolasız bir hesap açar.
+
+      Sistem geçici e-posta adreslerini reddeder. Bir adres bir saatte en çok 3 bağlantı alır. Sistem bir IP adresinden bir saatte en çok 5 istek kabul eder. IP adresi, bir cihazın internetteki adresidir.
+
+      ## E-posta adresinizi doğrulayın
+
+      1. E-postadaki bağlantıyı açın. Bağlantı bir saat geçerlidir.
+      2. Bağlantı adresinizi doğrular.
+      3. Sonra bir parola seçin.
+
+      Sistem var olan bir hesabı hiç değiştirmez. Kişinin doğrulanmış bir hesabı varsa kişi yeni bağlantı almaz.
+
+      ## Siteniz kurulur
+
+      Her şirketin kendi sitesi ve kendi veritabanı olur. Giriş yaptıktan sonra ürün için denemeyi başlatın. Sistem siteyi üç adımda kurar:
+
+      1. Sistem isteği kaydeder.
+      2. Sistem siteyi sipariş eder.
+      3. Sistem kurulumu bitirir.
+
+      Şirketin sahibi ve yöneticileri kurulumun hangi adımda olduğunu görür. Her isteğin kendi numarası vardır. Aynı numara hiçbir zaman ikinci bir site açmaz.
+
+      ## Kurulumdan sonra
+
+      - Şirketiniz sitesi için bir adres ayırır. Platformun kullandığı adlar bu adres için kullanılamaz.
+      - İlk kişi yönetici olur. Yönetici başka kişileri davet eder.
+      - Bir davet yalnız bir kez kullanılır. Yönetici daveti geri alabilir.
+      - Şirketin son yöneticisi silinemez.
+
+      Ayrıntılar [çok kiracılı yapı](/~features/multi-tenancy) ile [abonelik ve ödeme](/~features/billing) sayfalarındadır.
+
+      ## Henüz bağlanmayanlar
+
+      - Gizlilik bildiriminin adresi girilmezse deneme kaydı kapalı kalır.
+      - Deneme süresinin bitiş tarihini henüz hiçbir adım kendiliğinden yazmaz. Bunun kodu yazıldı ama bağlanmadı.
+
+      ## Bugünkü durum
+
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+  ru-RU:
+    status: published
+    slug: otkrytie-uchetnoj-zapisi
+    title: "Открытие учётной записи и настройка сайта"
+    summary: "Как работает регистрация на пробный период без пароля: подтвердите адрес почты, начните пробный период и получите свой сайт за три шага."
+    body: |
+      Новая компания начинает с пробного периода. Пробный период длится 14 дней. После этого приложение доступно только для чтения. Самостоятельная регистрация на странице входа закрыта. Регистрация на пробный период остаётся единственным способом получить свою учётную запись.
+
+      ## Запрос пробного периода
+
+      1. Вы вводите адрес электронной почты и выбираете продукт.
+      2. Вы принимаете политику обработки персональных данных. Без этого согласия продолжить нельзя.
+      3. Система даёт один и тот же ответ для любого адреса. Поэтому никто не узнает, есть ли уже учётная запись для этого адреса.
+      4. В фоновом режиме сервис идентификации создаёт учётную запись без пароля.
+
+      Система отклоняет одноразовые адреса. На один адрес приходит не более 3 ссылок в час. С одного IP-адреса принимается не более 5 запросов в час. IP-адресом называют адрес устройства в интернете.
+
+      ## Подтверждение адреса почты
+
+      1. Вы получаете письмо со ссылкой. Ссылка действует один час.
+      2. Ссылка подтверждает ваш адрес.
+      3. Затем вы задаёте пароль.
+
+      Система никогда не изменяет существующую учётную запись. Если у человека уже есть учётная запись с подтверждённым адресом, новую ссылку он не получит.
+
+      ## Настройка сайта
+
+      Каждая компания получает свой сайт со своей базой данных. После входа вы запускаете пробный период для продукта. Затем система настраивает сайт за три шага:
+
+      1. Запрос сохраняется.
+      2. Сайт заказывается.
+      3. Настройка завершается.
+
+      Владельцы и администраторы видят, на каком шаге находится настройка. У каждого запроса свой номер. Один и тот же номер никогда не открывает второй сайт.
+
+      ## После настройки
+
+      - Ваша компания резервирует адрес для своего сайта. Имена, которые использует платформа, заблокированы.
+      - Первый человек становится администратором и приглашает других людей.
+      - Приглашение срабатывает только один раз, и его можно отозвать.
+      - Последнего администратора компании удалить нельзя.
+
+      Подробнее в разделах [многоарендность](/~features/multi-tenancy) и [подписки и расчёты](/~features/billing).
+
+      ## Что ещё не подключено
+
+      - Регистрация на пробный период закрыта, пока не настроен адрес политики обработки персональных данных.
+      - Автоматического шага, который задаёт дату окончания пробного периода, пока нет. Код для него написан, но не подключён.
+
+      ## Состояние
+
+      Код влит в основную ветку репозитория продукта и покрыт тестами. Среды пока не установлены. Установку выполняет наш руководитель по DevOps.

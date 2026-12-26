@@ -4,12 +4,20 @@ owner: site-team
 legal: true
 # Draft agreement page, awaiting legal review. Measures: product code on the main branch (see
 # urun-gercekleri.md, sections 7 and 8, and the deploy notes). Retention values: product code and the
-# owner's decision of 26 December 2026 (sign-in logs 25 months). The request section stays demo:
-# no agreement text is ready for signature and the contact form sends nothing yet.
+# owner's decision of 26 December 2026 (sign-in logs 2 years, the upper limit of Law No. 5651).
+# Laws, roles and open points follow the owner's decisions of 26 December 2026 and the legal preparation
+# file: transfer safeguards and the written breach process are being prepared; no representative, DPO,
+# registration or certification is claimed. The hosting provider's name is allowed on this page only
+# (scripts/white-label-hashes.json, allowIn). No Russian provider is named.
+# The request section stays demo: no agreement text is ready for signature and the contact form sends
+# nothing yet.
 sections:
   - { id: status, type: prose }
+  - { id: roles, type: prose }
   - { id: subject, type: prose }
   - { id: duties, type: prose }
+  - { id: laws, type: prose }
+  - { id: providers, type: prose }
   - { id: measures, type: prose }
   - { id: retention, type: prose }
   - { id: request, type: cta, target: contact, intent: sales, demo: true }
@@ -17,7 +25,7 @@ translations:
   de-DE:
     status: published
     title: Auftragsverarbeitungsvertrag
-    summary: So verarbeiten wir personenbezogene Daten in Ihrem Auftrag. Die Seite nennt die Schutzmaßnahmen im Code und die Speicherfristen.
+    summary: So verarbeiten wir personenbezogene Daten in Ihrem Auftrag. Die Seite nennt Rollen, Gesetze, Dienstleister, Schutzmaßnahmen und Speicherfristen.
     texts:
       status:
         title: Der Stand heute
@@ -25,6 +33,12 @@ translations:
           {{product}} ist noch nicht installiert. Heute verarbeiten wir keine Kundendaten.
 
           Diese Seite beschreibt den Entwurf des Vertrags. Sie nennt außerdem die Schutzmaßnahmen, die es im Code des Produkts schon gibt.
+      roles:
+        title: Wer wofür verantwortlich ist
+        md: |
+          - **Die Kundenfirma ist Verantwortliche.** Sie entscheidet, welche Daten ihrer Beschäftigten und Kunden sie in {{product}} speichert.
+          - **Wir sind Auftragsverarbeiter.** {{company_name}} verarbeitet diese Daten nur im Auftrag der Kundenfirma.
+          - **Für unsere eigenen Kunden sind wir Verantwortliche.** Das gilt für Konten, Rechnungen, Vertrieb und Support. Dafür gilt der [Datenschutzhinweis](/~page/privacy).
       subject:
         title: Gegenstand und Dauer
         md: Wir verarbeiten personenbezogene Daten nur, um den vereinbarten Dienst zu erbringen. Der Vertrag gilt für die Laufzeit des Hauptvertrags.
@@ -35,9 +49,33 @@ translations:
 
           - Wir verarbeiten Daten nur auf dokumentierte Weisung des Kunden.
           - Alle Personen mit Zugriff auf die Daten sind zur Vertraulichkeit verpflichtet.
-          - Wir unterstützen den Kunden bei Anfragen betroffener Personen.
-          - Wir melden Datenschutzverletzungen unverzüglich.
+          - Wir unterstützen den Kunden bei Anfragen betroffener Personen, zum Beispiel bei Auskunft, Berichtigung und Löschung.
+          - Eine Datenschutzverletzung melden wir dem Kunden unverzüglich. Den schriftlichen Ablauf dafür bereiten wir vor.
           - Nach Vertragsende löschen wir alle Daten oder geben sie zurück.
+      laws:
+        title: Gesetze in unseren Märkten
+        md: |
+          Unser Hauptmarkt ist die Türkei. Für jeden Markt gilt dieselbe Rollenverteilung. Das tun wir unter den einzelnen Gesetzen:
+
+          - **KVKK (Türkei).** Die Kundenfirma ist Verantwortliche (veri sorumlusu), wir sind Auftragsverarbeiter (veri işleyen). Für Übermittlungen ins Ausland bereiten wir den Standardvertrag nach KVKK vor. Bis er besteht, gehen keine echten personenbezogenen Daten aus der Türkei auf Server im Ausland.
+          - **DSGVO (EU und EWR).** Das gilt etwa für Deutschland, Frankreich, Spanien, Schweden, Finnland und Norwegen. Dieser Vertrag folgt Art. 28 DSGVO. Für den Zugriff aus der Türkei bereiten wir die Standardvertragsklauseln der EU vor.
+          - **UK GDPR (Vereinigtes Königreich).** Die Rollen sind dieselben. Den britischen Zusatz zu den Standardvertragsklauseln bereiten wir vor.
+          - **nDSG (Schweiz).** Die Rollen sind dieselben. Den Schweizer Zusatz zu den Standardvertragsklauseln bereiten wir vor.
+          - **CCPA und CPRA (Kalifornien, USA).** Wir handeln als Dienstleister (service provider) der Kundenfirma. Die Vertragsbedingungen dafür bereiten wir vor.
+          - **PIPEDA (Kanada).** Die Kundenfirma bleibt für die Daten verantwortlich. Wir verarbeiten sie nur in ihrem Auftrag. Den kanadischen Zusatz bereiten wir vor.
+          - **Privacy Act 1988 (Australien).** Wir verarbeiten Daten nur im Auftrag der Kundenfirma. Den australischen Zusatz bereiten wir vor.
+      providers:
+        title: Unterauftragsverarbeiter
+        md: |
+          Diese Dienstleister setzen wir ein, sobald der Dienst läuft:
+
+          - **Hetzner**, ein Unternehmen mit Sitz in Deutschland: Server für {{product}} und für den Anmeldedienst {{idp}}.
+          - **Amazon Web Services (AWS):** weitere Server. Die Region ist noch nicht festgelegt.
+          - **iyzico:** Kartenzahlungen in der Türkei.
+          - **Paddle:** Verkauf außerhalb der Türkei. Paddle ist dort der Händler (Merchant of Record) und stellt die Rechnung aus.
+          - **GitHub Pages:** liefert unsere Websites aus. Kundendaten liegen dort nicht.
+
+          Die Liste mit den betroffenen Daten steht auf der Seite [Unterauftragsverarbeiter](/~page/subprocessors). Bevor ein neuer Dienstleister Daten verarbeitet, nehmen wir ihn in diese Liste auf.
       measures:
         title: Technische und organisatorische Maßnahmen
         md: |
@@ -54,7 +92,7 @@ translations:
       retention:
         title: Speicherfristen
         md: |
-          - **Anmeldeprotokolle:** 25 Monate.
+          - **Anmeldeprotokolle:** 2 Jahre. Das türkische Gesetz Nr. 5651 erlaubt höchstens 2 Jahre.
           - **Sitzung in der Anwendung:** Sie endet nach 1 Stunde ohne Aktivität, spätestens nach 24 Stunden.
           - **Protokoll der KI-Aktionen:** mindestens 365 Tage.
           - **KI-Vorschläge:** 30 Tage nach der Entscheidung oder nach ihrem Ablauf.
@@ -68,7 +106,7 @@ translations:
   en-GB:
     status: published
     title: Data processing agreement
-    summary: How we process personal data on your behalf. This page lists the protective measures in the code and the retention periods.
+    summary: How we process personal data on your behalf. This page lists roles, laws, providers, the protective measures in the code and the retention periods.
     texts:
       status:
         title: Where things stand today
@@ -76,6 +114,12 @@ translations:
           {{product}} is not deployed yet. We process no customer data today.
 
           This page describes the draft agreement. It also lists the protective measures that already exist in the product code.
+      roles:
+        title: Who is responsible for what
+        md: |
+          - **The customer company is the controller.** It decides which data about its staff and customers it stores in {{product}}.
+          - **We are the processor.** {{company_name}} processes this data only on behalf of the customer company.
+          - **We are the controller for our own customers.** This covers accounts, invoices, sales and support. The [privacy notice](/~page/privacy) applies to it.
       subject:
         title: Subject and duration
         md: We process personal data only to provide the agreed service. The agreement runs for the term of the main contract.
@@ -86,9 +130,33 @@ translations:
 
           - We process data only on documented instructions from the customer.
           - Everyone with access to the data is bound by confidentiality.
-          - We help the customer with requests from data subjects.
-          - We report personal data breaches without undue delay.
+          - We help the customer with requests from data subjects, for example for access, rectification and erasure.
+          - We report a personal data breach to the customer without undue delay. We are preparing the written process for this.
           - When the contract ends, we delete or return all data.
+      laws:
+        title: Laws in our markets
+        md: |
+          Our main market is Türkiye. The same split of roles applies in every market. This is what we do under each law:
+
+          - **KVKK (Türkiye).** The customer company is the controller (veri sorumlusu), we are the processor (veri işleyen). For transfers abroad, we are preparing the KVKK standard contract. Until it is in place, no real personal data from Türkiye goes to servers abroad.
+          - **GDPR (EU and EEA).** This covers, for example, Germany, France, Spain, Sweden, Finland and Norway. This agreement follows Article 28 GDPR. For access from Türkiye, we are preparing the EU standard contractual clauses.
+          - **UK GDPR (United Kingdom).** The roles are the same. We are preparing the UK addendum to the standard contractual clauses.
+          - **nFADP (Switzerland).** The roles are the same. We are preparing the Swiss addendum to the standard contractual clauses.
+          - **CCPA and CPRA (California, USA).** We act as the customer company's service provider. We are preparing the contract terms for this.
+          - **PIPEDA (Canada).** The customer company stays responsible for the data. We process it only on its behalf. We are preparing the Canadian addendum.
+          - **Privacy Act 1988 (Australia).** We process data only on behalf of the customer company. We are preparing the Australian addendum.
+      providers:
+        title: Sub-processors
+        md: |
+          We use these providers once the service runs:
+
+          - **Hetzner**, a company based in Germany: servers for {{product}} and for the sign-in service {{idp}}.
+          - **Amazon Web Services (AWS):** further servers. The region is not decided yet.
+          - **iyzico:** card payments in Türkiye.
+          - **Paddle:** sales outside Türkiye. There Paddle is the Merchant of Record and issues the invoice.
+          - **GitHub Pages:** serves our websites. No customer data is stored there.
+
+          The list with the data involved is on the [sub-processors](/~page/subprocessors) page. Before a new provider processes data, we add it to that list.
       measures:
         title: Technical and organisational measures
         md: |
@@ -105,7 +173,7 @@ translations:
       retention:
         title: Retention periods
         md: |
-          - **Sign-in logs:** 25 months.
+          - **Sign-in logs:** 2 years. Turkish Law No. 5651 allows at most 2 years.
           - **Session in the application:** it ends after 1 hour without activity and after 24 hours at the latest.
           - **Log of AI actions:** at least 365 days.
           - **AI proposals:** 30 days after the decision or after they expire.
@@ -119,7 +187,7 @@ translations:
   tr-TR:
     status: published
     title: Veri işleme sözleşmesi
-    summary: Kişisel verileri sizin adınıza nasıl işlediğimizi anlatır. Sayfa koddaki koruma önlemlerini ve saklama sürelerini gösterir.
+    summary: Kişisel verileri sizin adınıza nasıl işlediğimizi anlatır. Sayfa rolleri, kanunları, hizmet aldığımız şirketleri ve saklama sürelerini gösterir.
     texts:
       status:
         title: Bugünkü durum
@@ -127,6 +195,12 @@ translations:
           {{product}} henüz kurulmadı. Bugün hiçbir müşteri verisini işlemiyoruz.
 
           Bu sayfa sözleşmenin taslağını anlatır. Sayfa, ürünün kodunda bugün bulunan koruma önlemlerini de gösterir.
+      roles:
+        title: Kim neden sorumlu?
+        md: |
+          - **Müşteri şirket veri sorumlusudur.** Veri sorumlusu, verilerin neden ve nasıl işleneceğine karar verir. Müşteri şirket, {{product}} içine hangi verileri kaydedeceğine kendisi karar verir.
+          - **Biz veri işleyeniz.** Veri işleyen, verileri başkası adına işler. {{company_name}} bu verileri yalnız müşteri şirket adına işler.
+          - **Kendi müşterilerimizin verilerinden biz sorumluyuz.** Hesap, fatura, satış ve destek kayıtları bu verilerdendir. Bu veriler için [gizlilik bildirimi](/~page/privacy) geçerlidir.
       subject:
         title: Konu ve süre
         md: Kişisel verileri yalnız kararlaştırılan hizmeti sunmak için işleriz. Bu sözleşme, ana sözleşme sürdükçe geçerlidir.
@@ -137,9 +211,33 @@ translations:
 
           - Verileri yalnız müşterinin yazılı talimatıyla işleriz.
           - Verilere erişen herkes bilgileri gizli tutmak zorundadır.
-          - Kişiler verileri için başvurursa müşteriye yardım ederiz.
-          - Bir veri ihlali olursa bunu hemen bildiririz.
+          - Kişiler verileri için başvurursa müşteriye yardım ederiz. Örneğin kişi bilgi almak, düzeltmek ya da silmek isteyebilir.
+          - Bir veri ihlali olursa bunu müşteriye hemen bildiririz. Veri ihlali, verilerin izinsiz kişilere ulaşmasıdır. Bu bildirimin yazılı sürecini hazırlıyoruz.
           - Sözleşme bitince bütün verileri sileriz ya da geri veririz.
+      laws:
+        title: Pazarlarımızdaki kanunlar
+        md: |
+          Ana pazarımız Türkiye'dir. Her pazarda roller aynıdır. Her kanunda şunları yaparız:
+
+          - **KVKK (Türkiye).** KVKK, Türkiye'deki kişisel veri kanunudur. Müşteri şirket veri sorumlusudur. Biz veri işleyeniz. KVKK, verinin yurt dışına gitmesi için bir güvence ister. Bunun için KVKK'nın standart sözleşmesini hazırlıyoruz. Bu sözleşme yapılmadan Türkiye'deki kişilerin gerçek verileri yurt dışına gitmez.
+          - **GDPR (Avrupa Birliği).** Bu kural örneğin Almanya, Fransa, İspanya, İsveç, Finlandiya ve Norveç için geçerlidir. Bu sözleşme GDPR'ın 28. maddesine uyar. Türkiye'den erişim için Avrupa Birliği'nin standart sözleşmesini hazırlıyoruz.
+          - **UK GDPR (Birleşik Krallık).** Roller aynıdır. Standart sözleşmenin Birleşik Krallık ekini hazırlıyoruz.
+          - **nFADP (İsviçre).** Roller aynıdır. Standart sözleşmenin İsviçre ekini hazırlıyoruz.
+          - **CCPA ve CPRA (ABD, Kaliforniya).** Biz müşteri şirket için hizmet sağlayıcı oluruz. Bu kanun bu role “service provider” der. Bu rolün sözleşme koşullarını hazırlıyoruz.
+          - **PIPEDA (Kanada).** Veriden müşteri şirket sorumlu kalır. Biz verileri yalnız o şirket adına işleriz. Kanada ekini hazırlıyoruz.
+          - **Privacy Act 1988 (Avustralya).** Biz verileri yalnız müşteri şirket adına işleriz. Avustralya ekini hazırlıyoruz.
+      providers:
+        title: Alt veri işleyenler
+        md: |
+          Alt veri işleyen, verileri bizim adımıza işleyen başka bir şirkettir. Hizmet çalışınca şu şirketlerle çalışırız:
+
+          - **Hetzner** merkezi Almanya'da olan bir şirkettir. Hetzner, {{product}} ve giriş hizmeti {{idp}} için sunucu sağlar.
+          - **Amazon Web Services (AWS)** başka sunucular sağlar. Bu sunucuların bölgesi henüz seçilmedi.
+          - **iyzico** Türkiye'deki kart ödemelerini alır.
+          - **Paddle** hizmeti Türkiye dışında satar. Bu satışlarda satıcı Paddle olur. Faturayı da Paddle keser.
+          - **GitHub Pages** sitelerimizi yayımlar. Orada müşteri verisi durmaz.
+
+          İlgili verilerin listesi [alt veri işleyenler](/~page/subprocessors) sayfasındadır. Yeni bir şirket veri işlemeden önce o şirketi bu listeye ekleriz.
       measures:
         title: Teknik ve idari önlemler
         md: |
@@ -158,7 +256,7 @@ translations:
         md: |
           Sistem verileri şu sürelerle saklar:
 
-          - Giriş kayıtlarını 25 ay saklar.
+          - Giriş kayıtlarını 2 yıl saklar. Türkiye'deki 5651 sayılı Kanun en çok 2 yıla izin verir.
           - Uygulamadaki oturumu 1 saat işlem yapılmazsa kapatır. Oturum en geç 24 saat sonra kapanır.
           - Yapay zekâ işlemlerinin kaydını en az 365 gün saklar.
           - Yapay zekâ önerilerini karardan ya da sürelerinin dolmasından sonra 30 gün saklar.
@@ -169,3 +267,85 @@ translations:
         title: Sözleşme hakkında sorular
         md: Sözleşme bugün bir taslaktır. Sorularınızı iletişim sayfasından sorabilirsiniz.
         button: Soru sor
+  ru-RU:
+    status: published
+    title: Соглашение об обработке данных
+    summary: Как мы обрабатываем персональные данные по вашему поручению. Здесь указаны роли, законы, поставщики, меры защиты в коде и сроки хранения.
+    texts:
+      status:
+        title: Текущее положение
+        md: |
+          {{product}} ещё не развёрнут. Сегодня мы не обрабатываем данные клиентов.
+
+          На этой странице описан проект соглашения. Здесь также перечислены меры защиты, которые уже есть в коде продукта.
+      roles:
+        title: Кто за что отвечает
+        md: |
+          - **Компания-клиент является ответственным за обработку данных.** Она решает, какие данные о своих сотрудниках и клиентах хранить в {{product}}.
+          - **Мы являемся обработчиком.** {{company_name}} обрабатывает эти данные только по поручению компании-клиента.
+          - **Для наших собственных клиентов ответственными являемся мы.** Это касается аккаунтов, счетов, продаж и поддержки. Для этих данных действует [политика обработки персональных данных](/~page/privacy).
+      subject:
+        title: Предмет и срок
+        md: Мы обрабатываем персональные данные только для оказания согласованной услуги. Соглашение действует в течение срока основного договора.
+      duties:
+        title: Обязанности обработчика
+        md: |
+          Статья 28 GDPR требует следующих обязанностей. Соглашение их содержит:
+
+          - Мы обрабатываем данные только по документированным указаниям клиента.
+          - Все, у кого есть доступ к данным, обязаны соблюдать конфиденциальность.
+          - Мы помогаем клиенту с запросами субъектов данных, например о доступе, исправлении и удалении.
+          - Об утечке персональных данных мы сообщаем клиенту без неоправданной задержки. Письменный порядок для этого мы готовим.
+          - После окончания договора мы удаляем или возвращаем все данные.
+      laws:
+        title: Законы на наших рынках
+        md: |
+          Наш основной рынок находится в Турции. На каждом рынке роли распределены одинаково. Вот что мы делаем по каждому закону:
+
+          - **KVKK (Турция).** Компания-клиент является ответственным за обработку (veri sorumlusu), мы являемся обработчиком (veri işleyen). Для передачи за границу мы готовим стандартный договор KVKK. Пока его нет, реальные персональные данные из Турции не попадают на зарубежные серверы.
+          - **GDPR (ЕС и ЕЭЗ).** Сюда относятся, например, Германия, Франция, Испания, Швеция, Финляндия и Норвегия. Это соглашение следует статье 28 GDPR. Для доступа из Турции мы готовим стандартные договорные положения ЕС.
+          - **UK GDPR (Великобритания).** Роли те же. Мы готовим британское дополнение к стандартным договорным положениям.
+          - **nFADP (Швейцария).** Роли те же. Мы готовим швейцарское дополнение к стандартным договорным положениям.
+          - **CCPA и CPRA (Калифорния, США).** Мы действуем как поставщик услуг компании-клиента. Мы готовим условия договора для этого.
+          - **PIPEDA (Канада).** Компания-клиент по-прежнему отвечает за данные. Мы обрабатываем их только по её поручению. Мы готовим канадское дополнение.
+          - **Privacy Act 1988 (Австралия).** Мы обрабатываем данные только по поручению компании-клиента. Мы готовим австралийское дополнение.
+          - **152-ФЗ (Россия).** Регион для России пока не работает. Условия обработки по поручению для России мы опишем до запуска, после юридической проверки.
+      providers:
+        title: Субобработчики
+        md: |
+          Когда сервис заработает, мы будем использовать этих поставщиков:
+
+          - **Hetzner**, компания из Германии: серверы для {{product}} и для сервиса входа {{idp}}.
+          - **Amazon Web Services (AWS):** дополнительные серверы. Регион ещё не выбран.
+          - **iyzico:** оплата картой в Турции.
+          - **Paddle:** продажи за пределами Турции. Там Paddle выступает как Merchant of Record и выставляет счёт.
+          - **GitHub Pages:** размещает наши сайты. Данные клиентов там не хранятся.
+
+          Список с затрагиваемыми данными находится на странице [субобработчиков](/~page/subprocessors). Прежде чем новый поставщик начнёт обрабатывать данные, мы добавим его в этот список. Список поставщиков для России мы опубликуем до запуска.
+      measures:
+        title: Технические и организационные меры
+        md: |
+          Эти меры есть в коде продукта. Они начнут действовать после установки сред.
+
+          - **Отдельная база данных для каждой компании.** У каждой компании свой сайт со своей базой данных.
+          - **Правила доступа на трёх уровнях.** Право роли открывает действие. Правило доступа ограничивает записи, которые видит человек. Права на поля закрывают отдельные поля.
+          - **История аудита только для добавления.** Приложение никому не позволяет изменить или удалить запись в истории аудита.
+          - **Повторный вход для важных операций.** Если последний вход был больше пяти минут назад, человек должен войти снова.
+          - **Проверка загружаемых файлов.** Система проверяет каждый файл по его содержимому. Она отклоняет файлы больше 25 МБ. Она также отклоняет программы и активное веб-содержимое. Из изображений она удаляет метаданные, например место съёмки фотографии.
+          - **Список разрешённых сетей для компаний.** Компания может ограничить доступ своими сетями. Если система не может прочитать эту настройку, она блокирует доступ.
+          - **Правила полей для ИИ.** Секреты и пароли никогда не попадают в модель ИИ. Персональные данные маскируются, прежде чем покинуть сервер.
+          - **Резервная копия перед каждым развёртыванием.** Перед каждым развёртыванием система создаёт резервную копию и проверяет её контрольными суммами. Копирование по расписанию ещё не настроено.
+      retention:
+        title: Сроки хранения
+        md: |
+          - **Журналы входа:** 2 года. Закон Турции № 5651 допускает не более 2 лет.
+          - **Сеанс в приложении:** заканчивается после 1 часа без активности и не позже чем через 24 часа.
+          - **Журнал действий ИИ:** не менее 365 дней.
+          - **Предложения ИИ:** 30 дней после решения или после истечения срока.
+          - **История разговоров с ИИ:** 90 дней.
+          - **Резервные копии архивных сайтов:** не менее 6 месяцев.
+          - **Удалённые аккаунты:** система обезличивает данные, по которым можно узнать человека. Деловые записи сохраняются.
+      request:
+        title: Вопросы о соглашении
+        md: Сегодня соглашение является черновиком. Задать вопрос о нём можно через страницу контактов.
+        button: Задать вопрос

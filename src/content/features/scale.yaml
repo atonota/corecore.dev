@@ -4,12 +4,15 @@ owner: site-team
 order: 11
 readiness: ready
 related: [multi-tenancy, model-gateway, enterprise]
+# The stage was renamed "Scale" in all three languages (owner's decision, 26 December 2026).
+# The old addresses stay as small redirect pages.
+old_slugs: { de-DE: skalierung, tr-TR: artan-kullanim }
 product_ids: [sdk, cloud]
 translations:
   de-DE:
     status: published
-    slug: skalierung
-    title: Skalierung
+    slug: scale
+    title: Scale
     summary: "Starke Nutzung durch eine Firma darf die anderen nicht bremsen. Grenzen, Warteschlangen, Caches und Upgrades wirken je Firma."
     body: |
       Wenn eine Firma {{product}} stark nutzt, dürfen andere Firmen nicht warten müssen. Der Produktplan nennt diese Stufe „Scale“. Deshalb wirken Grenzen, Warteschlangen, Caches und Upgrades je Firma.
@@ -110,11 +113,11 @@ translations:
         a: No. In each period it runs on one runner only.
   tr-TR:
     status: published
-    slug: artan-kullanim
-    title: Artan kullanım
+    slug: scale
+    title: Scale
     summary: "Bir şirketin yoğun kullanımı diğer şirketleri yavaşlatmamalı. Sınırlar, kuyruklar ve önbellekler her şirket için ayrı çalışır."
     body: |
-      Bir şirket {{product}} ürününü yoğun kullanabilir. Bu durumda diğer şirketler beklememelidir. Ürün planında bu aşamanın adı “Artan kullanım” olur. Bu yüzden sınırlar, kuyruklar ve önbellekler her şirket için ayrı çalışır. Kuyruk, sırasını bekleyen işlerin listesidir. Önbellek, sık kullanılan verinin hazır tutulduğu yerdir.
+      Ürün planında bu aşamanın adı “Scale” olur. Scale, artan kullanım demektir. Bir şirket {{product}} ürününü yoğun kullanabilir. Bu durumda diğer şirketler beklememelidir. Bu yüzden sınırlar, kuyruklar ve önbellekler her şirket için ayrı çalışır. Kuyruk, sırasını bekleyen işlerin listesidir. Önbellek, sık kullanılan verinin hazır tutulduğu yerdir.
 
       ## Her şirkete adil sınır
 
@@ -163,3 +166,54 @@ translations:
         a: Sistem yalnız eksik parçaları yeniden ister. Gelen parçalar korunur.
       - q: Zamanlanmış bir iş iki kez çalışabilir mi?
         a: Hayır. Zamanlanmış iş her dönemde yalnız bir çalıştırıcıda çalışır.
+  ru-RU:
+    status: published
+    slug: scale
+    title: Scale
+    summary: "Высокая нагрузка от одной компании не должна замедлять другие. Пределы, очереди, кеши и обновления работают отдельно для каждой компании."
+    body: |
+      Когда одна компания активно пользуется {{product}}, другим компаниям не нужно ждать. В плане продукта этот этап называется «Scale». Поэтому пределы, очереди, кеши и обновления работают для каждой компании отдельно.
+
+      ## Справедливые пределы для каждой компании
+
+      - Массовые задачи делят между собой рабочие слоты сервера. У каждой компании свой предел задач, которые работают одновременно. Задача сверх этого предела ждёт. Другая компания при этом всё равно запускается в свободном слоте.
+      - Частые запросы ограничиваются для каждой компании. Запрос сверх предела получает ответ, в котором сказано, когда попробовать снова. Другой компании из-за этого не отказывают.
+      - У каждого вызова модуля свой бюджет времени. Запоздавший ответ отбрасывается. Другие модули сохраняют своё время.
+      - Система резервирует место в хранилище до записи файла. Квота соблюдается даже при одновременных загрузках. Неудачная передача освобождает зарезервированное место.
+
+      Система измеряет время ответа каждой компании отдельно. Задержка одной компании никогда не попадает в измерения другой. Нагрузочный тест проверяет вторую компанию, пока первая находится под нагрузкой. Время восстановления после сбоя измеряется на отдельном тестовом сайте.
+
+      ## Работа, которая продолжается
+
+      - Импорт файла, остановленный на полпути, продолжается с места остановки. Если тот же файл приходит снова, система не создаёт записи дважды.
+      - Прерванная большая загрузка заново отправляет только недостающие части. Часть от другой компании не добавляется.
+      - Если запись резервной копии не удалась, последняя целая копия остаётся. Неполный архив остаётся скрытым.
+
+      ## Фоновые задачи
+
+      - Фоновая задача знает сайт того запроса, который поставил её в очередь. Задача без сайта никогда не использует предыдущую компанию.
+      - Задача по расписанию выполняется одним исполнителем за период. Блокировка остановленного исполнителя не остаётся навсегда.
+      - Исходящие сообщения о событиях для других систем получают не более трёх попыток. Если все три не удались, сообщение один раз уходит на проверку.
+
+      ## Кеши и ИИ
+
+      - Изменённая настройка очищает кеш только своей компании.
+      - Кеш ответов моделей разделён по компаниям и состоянию доступа. По умолчанию он выключен. После смены роли он никогда не выдаёт старый ответ.
+      - Три сбоя подряд останавливают модель на 60 секунд. Ответ сообщает, когда попробовать снова.
+      - Подсказки для полей запрашиваются, только когда человек перестаёт печатать.
+
+      ## Осторожные изменения
+
+      - Обновления сайтов идут небольшими группами, по одной группе за раз. Если первая группа не обновилась, другие сайты не меняются. Если после обновления сайт работает неправильно, система восстанавливает его группу и задерживает следующую группу.
+      - Новая функция может открываться только для выбранных компаний. Если настройка неясна, остаётся старое поведение.
+
+      ## Состояние
+
+      Код этих функций влит в основную ветку репозитория продукта и покрыт тестами. Запланированы ещё шесть задач этого этапа. Среды ещё не установлены. Установку выполняет наш руководитель DevOps.
+    faq:
+      - q: Замедляет ли загруженная компания остальных?
+        a: Пределы, очереди и кеши работают для каждой компании отдельно. Нагрузочный тест проверяет вторую компанию, пока первая находится под нагрузкой.
+      - q: Что происходит, если большая загрузка прервалась?
+        a: Система заново запрашивает только недостающие части. Уже полученные части остаются.
+      - q: Может ли задача по расписанию выполниться дважды?
+        a: Нет. В каждом периоде она выполняется только одним исполнителем.

@@ -5,6 +5,14 @@ image: head-support
 sections:
   - { id: issues, type: issues }
   - { id: form, type: form, form: support, band: true }
+  - id: kb
+    type: cards
+    items:
+      - { id: kb-open, target: "/~resources/kb-account-opening" }
+      - { id: kb-signin, target: "/~resources/kb-sign-in" }
+      - { id: kb-billing, target: "/~resources/kb-subscription-invoice" }
+      - { id: kb-export, target: "/~resources/kb-data-export" }
+      - { id: kb-delete, target: "/~resources/kb-account-deletion" }
   - id: levels
     type: compare
     columns: [ ch-issues, ch-advisory, ch-forms ]
@@ -35,6 +43,24 @@ translations:
       form:
         title: "Support-Anfrage"
         text: "Für Fragen, die nicht öffentlich sein sollen. Solange kein Empfänger eingerichtet ist, verschickt das Formular nichts. Senden Sie bitte niemals Passwörter oder Zugangsdaten mit."
+      kb:
+        title: "Wissensdatenbank"
+        text: "Kurze Leitfäden zu den Abläufen im Produkt. Jeder sagt, was der Code heute tut und was noch fehlt."
+      kb-open:
+        title: "Ein Konto eröffnen"
+        text: "Testanmeldung ohne Passwort, E-Mail bestätigen und die Site einrichten."
+      kb-signin:
+        title: "Anmelden"
+        text: "Passkey, TOTP, Link per E-Mail, erneute Anmeldung und eigene Sitzungen."
+      kb-billing:
+        title: "Abonnement und Rechnung"
+        text: "Tarife, Testphase, Nachfrist, Kündigung und Rechnungen zum Herunterladen."
+      kb-export:
+        title: "Daten exportieren"
+        text: "Das Lieferpaket der Organisation und die Kopie der eigenen Daten."
+      kb-delete:
+        title: "Konto löschen"
+        text: "Anonymisieren, Organisation schließen und abgelaufene Datensätze bereinigen."
       levels:
         title: "Support-Wege im Vergleich"
         text: "Es gibt keine Vereinbarung über garantierte Antwortzeiten (SLA). Heute antwortet niemand nach einer festen Frist."
@@ -96,7 +122,7 @@ translations:
         text: "Bitte nicht über ein öffentliches Issue. Nutzen Sie den vertraulichen Meldeweg im Trust Center."
       faq-sla:
         title: "Gibt es garantierte Antwortzeiten?"
-        text: "Nein. Es gibt keine Support-Stufen und keine SLA. Wir antworten so bald wie möglich."
+        text: "Nein. Es gibt keine Support-Stufen und keine SLA. Wir antworten so bald wie möglich. Die Seite Service-Level im Trust Center zeigt die Ziele für die Verfügbarkeit der Anmeldung."
       faq-language:
         title: "In welchen Sprachen ist das Produkt verfügbar?"
         text: "Die Oberfläche des Produkts spricht Englisch und Türkisch. Diese Website gibt es auf Deutsch, Englisch und Türkisch."
@@ -111,6 +137,24 @@ translations:
       form:
         title: "Support request"
         text: "For questions that should not be public. As long as no recipient is set up, the form sends nothing. Please never include passwords or access details."
+      kb:
+        title: "Knowledge base"
+        text: "Short guides to the flows in the product. Each one says what the code does today and what is still missing."
+      kb-open:
+        title: "Opening an account"
+        text: "Trial sign-up without a password, confirming the email address and setting up the site."
+      kb-signin:
+        title: "Signing in"
+        text: "Passkey, TOTP, email link, signing in again and your own sessions."
+      kb-billing:
+        title: "Subscription and invoice"
+        text: "Plans, the trial, the grace period, stopping renewal and downloading invoices."
+      kb-export:
+        title: "Exporting data"
+        text: "The organisation's delivery package and a copy of your own data."
+      kb-delete:
+        title: "Deleting an account"
+        text: "Anonymisation, closing an organisation and purging expired records."
       levels:
         title: "Support routes compared"
         text: "There is no service level agreement (SLA) with guaranteed response times. Today nobody replies within a fixed time."
@@ -172,7 +216,7 @@ translations:
         text: "Please do not use a public issue for this. Use the confidential reporting route in the trust centre."
       faq-sla:
         title: "Are there guaranteed response times?"
-        text: "No. There are no support levels and no SLA. We reply as soon as we can."
+        text: "No. There are no support levels and no SLA. We reply as soon as we can. The service levels page in the trust centre shows the availability targets for sign-in."
       faq-language:
         title: "In which languages is the product available?"
         text: "The product interface speaks English and Turkish. This website is available in German, English and Turkish."
@@ -187,6 +231,24 @@ translations:
       form:
         title: "Destek isteği"
         text: "Bu form herkese açık olmaması gereken sorular içindir. Formun alıcısı kurulmadıysa form hiçbir şey göndermez. Forma hiçbir zaman parola ya da erişim bilgisi yazmayın."
+      kb:
+        title: "Bilgi bankası"
+        text: "Bu rehberler üründeki işleri kısaca anlatır. Her rehber kodun bugün ne yaptığını söyler. Eksik olan işleri de söyler."
+      kb-open:
+        title: "Hesap açma"
+        text: "Parolasız deneme kaydını, e-posta doğrulamayı ve site kurulumunu anlatır."
+      kb-signin:
+        title: "Giriş yapma"
+        text: "Geçiş anahtarını, TOTP kodunu, e-posta bağlantısını ve oturumlarınızı anlatır."
+      kb-billing:
+        title: "Abonelik ve fatura"
+        text: "Planları, deneme süresini, ek süreyi, yenilemeyi durdurmayı ve fatura indirmeyi anlatır."
+      kb-export:
+        title: "Verileri dışa aktarma"
+        text: "Kurumun teslim paketini ve kendi verinizin kopyasını anlatır."
+      kb-delete:
+        title: "Hesabı silme"
+        text: "Anonim yapmayı, kurumu kapatmayı ve süresi biten kayıtların temizliğini anlatır."
       levels:
         title: "Destek yolları yan yana"
         text: "SLA, cevap süresini garanti eden sözleşmedir. Bugün bir SLA yoktur. Bu yüzden kimse belli bir süre içinde cevap vermeyi garanti etmez."
@@ -248,7 +310,101 @@ translations:
         text: "Bunun için herkese açık bir kayıt açmayın. Güven merkezindeki gizli bildirim yolunu kullanın."
       faq-sla:
         title: "Garantili bir cevap süresi var mı?"
-        text: "Hayır. Destek düzeyi ve SLA yoktur. Size olabildiğince çabuk cevap veririz."
+        text: "Hayır. Destek düzeyi ve SLA yoktur. Size olabildiğince çabuk cevap veririz. Güven merkezindeki hizmet düzeyi sayfası giriş için çalışma oranı hedeflerini gösterir."
       faq-language:
         title: "Ürün hangi dillerde kullanılır?"
         text: "Ürünün arayüzü İngilizce ve Türkçedir. Bu site Almanca, İngilizce ve Türkçe yayımlanır."
+  ru-RU:
+    status: published
+    title: "Поддержка"
+    summary: "Вопросы и ошибки направляйте в открытые обращения, уязвимости в закрытое сообщение. Здесь описаны все каналы и то, что даёт каждый из них."
+    texts:
+      issues:
+        title: "Обращения на GitHub"
+        text: "Обращения на GitHub являются открытыми записями. В них собраны вопросы и ошибки репозитория. Выберите подходящий репозиторий. Тогда вопрос попадёт туда, где пишут код."
+      form:
+        title: "Запрос в поддержку"
+        text: "Для вопросов, которые не стоит обсуждать открыто. Пока получатель не настроен, форма ничего не отправляет. Никогда не указывайте пароли и данные доступа."
+      kb:
+        title: "База знаний"
+        text: "Короткие руководства по сценариям в продукте. В каждом сказано, что код делает сегодня и чего ещё не хватает."
+      kb-open:
+        title: "Создание аккаунта"
+        text: "Пробная регистрация без пароля, подтверждение адреса электронной почты и настройка сайта."
+      kb-signin:
+        title: "Вход"
+        text: "Ключ доступа (passkey), TOTP, ссылка по электронной почте, повторный вход и ваши сеансы."
+      kb-billing:
+        title: "Подписка и счёт"
+        text: "Тарифы, пробный период, льготный период, отказ от продления и загрузка счетов."
+      kb-export:
+        title: "Выгрузка данных"
+        text: "Пакет данных организации и копия ваших собственных данных."
+      kb-delete:
+        title: "Удаление аккаунта"
+        text: "Обезличивание, закрытие организации и удаление просроченных записей."
+      levels:
+        title: "Сравнение каналов поддержки"
+        text: "Соглашения об уровне обслуживания (SLA) с гарантированным временем ответа нет. Сегодня никто не отвечает в фиксированный срок."
+        caption: "Сравнение каналов поддержки: открытые обращения, закрытое сообщение о безопасности и формы на этом сайте"
+      ch-issues:
+        title: "Открытые обращения"
+      ch-advisory:
+        title: "Закрытое сообщение о безопасности"
+      ch-forms:
+        title: "Формы на этом сайте"
+      l-for:
+        title: "Подходит для"
+      l-for-issues:
+        title: "Ошибок и открытых вопросов"
+      l-for-advisory:
+        title: "Уязвимостей"
+      l-for-forms:
+        title: "Всего остального, например продаж или партнёрства"
+      l-visible:
+        title: "Кто видит содержание"
+      l-visible-all:
+        title: "Все"
+      l-visible-maintainers:
+        title: "Только вы и сопровождающие репозитория"
+      l-visible-team:
+        title: "Только наша команда"
+      l-account:
+        title: "Нужен аккаунт GitHub"
+      l-yes:
+        title: "Да"
+      l-no:
+        title: "Нет"
+      l-works:
+        title: "Работает сегодня"
+      l-not-yet:
+        title: "Пока нет, получатель не настроен"
+      l-sla:
+        title: "Гарантированное время ответа"
+      l-none:
+        title: "Нет"
+      signin:
+        title: "Как пользователи входят в систему"
+        md: |
+          У каждой компании есть своё рабочее пространство по собственному адресу. Пользователи всегда входят только там.
+
+          По умолчанию вход выполняет {{idp}}, продукт проекта для управления учётными записями. На этом сайте нет формы входа, и он никогда не запрашивает пароль.
+
+          Если страница всё же просит ввести пароль, остановитесь и проверьте адресную строку.
+      faq:
+        title: "Частые вопросы"
+      faq-live:
+        title: "{{product}} уже работает?"
+        text: "Нет. Код влит в основную ветку и протестирован. Среды ещё не установлены. Установкой занимается наш руководитель DevOps."
+      faq-signin:
+        title: "Где мне входить?"
+        text: "Всегда по адресу вашего рабочего пространства. Этот сайт не является порталом входа."
+      faq-security:
+        title: "Как сообщить об уязвимости?"
+        text: "Пожалуйста, не используйте для этого открытое обращение. Воспользуйтесь конфиденциальным каналом в центре доверия."
+      faq-sla:
+        title: "Есть ли гарантированное время ответа?"
+        text: "Нет. Уровней поддержки и SLA нет. Мы отвечаем так быстро, как можем. Цели доступности входа указаны на странице уровней обслуживания в центре доверия."
+      faq-language:
+        title: "На каких языках доступен продукт?"
+        text: "Интерфейс продукта доступен на английском и турецком языках. Русского интерфейса пока нет. Этот сайт доступен на немецком, английском, турецком и русском языках."

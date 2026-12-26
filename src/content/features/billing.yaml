@@ -57,7 +57,7 @@ translations:
       - Eine Firma lädt ihre eigene Rechnung herunter.
       - Firmen, die ihre Buchhaltung in {{product}} führen, erhalten Vorlagen für die türkische Umsatzsteuer mit 20, 10 und 1 Prozent.
       - Das System speichert jede Annahme der Nutzungsbedingungen mit Version und angezeigter Sprache. Diese Einträge lassen sich nicht ändern.
-      - Die türkische E-Rechnung (e-Fatura, e-Arşiv) ist geplant.
+      - Wir stellen nur unsere eigenen Rechnungen als türkische E-Rechnung (e-Fatura, e-Arşiv) aus. {{product}} bietet keine E-Rechnungen für Kunden an.
 
       ## Stand
 
@@ -68,7 +68,7 @@ translations:
       - q: Was passiert, wenn eine Zahlung scheitert?
         a: Die Firma startet einen neuen Versuch von Hand. Automatische Mahnungen gibt es nicht. Bei verspäteter Zahlung gilt eine Nachfrist je nach Tarif.
       - q: Können wir türkische E-Rechnungen ausstellen?
-        a: Noch nicht. Die Unterstützung für e-Fatura und e-Arşiv ist geplant.
+        a: Nein. {{product}} bietet keinen Dienst für türkische E-Rechnungen an. Wir stellen nur unsere eigenen Rechnungen als e-Fatura oder e-Arşiv aus.
   en-GB:
     status: published
     slug: subscriptions-and-billing
@@ -120,7 +120,7 @@ translations:
       - A company downloads its own invoice.
       - Companies that keep their books in {{product}} get Turkish VAT templates with 20, 10 and 1 per cent.
       - The system records every acceptance of the terms with the terms version and the language shown. These records cannot be changed.
-      - Turkish e-invoicing (e-Fatura, e-Arşiv) is planned.
+      - We issue only our own invoices as Turkish e-invoices (e-Fatura, e-Arşiv). {{product}} does not offer e-invoicing for customers.
 
       ## Status
 
@@ -131,7 +131,7 @@ translations:
       - q: What happens when a payment fails?
         a: The company starts a new attempt by hand. There are no automatic payment reminders. A grace period per plan applies to late payments.
       - q: Can we issue Turkish e-invoices?
-        a: Not yet. Support for e-Fatura and e-Arşiv is planned.
+        a: No. {{product}} offers no Turkish e-invoicing service. We issue only our own invoices as e-Fatura or e-Arşiv.
   tr-TR:
     status: published
     slug: abonelik-ve-odeme
@@ -186,7 +186,7 @@ translations:
       - Şirket kendi faturasını indirebilir.
       - Şirket muhasebesini {{product}} içinde tutabilir. Bu şirketler için KDV şablonları hazırdır. Şablonlarda yüzde 20, yüzde 10 ve yüzde 1 oranları vardır.
       - Kişi kullanım şartlarını kabul edince sistem bunu kaydeder. Kayıtta şartların sürümü ve gösterilen dil yer alır. Bu kayıtlar sonradan değiştirilemez.
-      - e-Fatura ve e-Arşiv desteği planlandı.
+      - e-Fatura ve e-Arşiv, elektronik fatura türleridir. Biz yalnız kendi faturalarımızı e-Fatura ya da e-Arşiv olarak keseriz. {{product}} müşterilere e-Fatura hizmeti sunmaz.
 
       ## Bugünkü durum
 
@@ -197,4 +197,67 @@ translations:
       - q: Ödeme başarısız olursa ne olur?
         a: Şirket ödemeyi elle yeniden dener. Sistem otomatik hatırlatma göndermez. Ödeme gecikirse şirket plana göre ek süre alır.
       - q: e-Fatura kesebilir miyiz?
-        a: Henüz kesemezsiniz. e-Fatura ve e-Arşiv desteği planlandı.
+        a: Hayır, kesemezsiniz. {{product}} e-Fatura hizmeti sunmaz. Biz yalnız kendi faturalarımızı e-Fatura ya da e-Arşiv olarak keseriz.
+  ru-RU:
+    status: published
+    slug: podpiski-i-oplata
+    title: Подписки и оплата
+    summary: Тарифы, пробный период на 14 дней, оплата картой и счета в одном месте. Система учитывает каждый платёж в подписке ровно один раз.
+    body: |
+      {{product}} управляет подпиской каждой компании. Сюда входят пробный период, тариф, продление, оплата и счёт. Тарифы хранятся в панели управления. Платежи проходят через турецкого провайдера оплаты картами.
+
+      ## Тарифы и пробный период
+
+      - Пробный период длится 14 дней. После этого приложение доступно только для чтения.
+      - В панели управления четыре тарифа:
+        - Пробный: 1 ГБ для файлов и 1 ГБ базы данных.
+        - Стартовый: 5 ГБ для файлов, 5 ГБ базы данных и 500 писем в день.
+        - Рост: 10 ГБ для файлов, 10 ГБ базы данных и 2000 писем в день.
+        - Корпоративный: 20 ГБ для файлов и 20 ГБ базы данных. Предел писем задаётся в коммерческом предложении.
+      - Тариф определяет, какими функциями может пользоваться компания. Квоты считаются за расчётный период.
+      - После перехода на более высокий тариф новые права действуют сразу.
+      - Система отказывает в переходе на более низкий тариф, если активных участников больше, чем позволяет новый тариф.
+
+      ## Платежи
+
+      Провайдер оплаты сообщает системе о каждом платеже. Система проверяет сообщение в четыре шага:
+
+      1. Она проверяет подпись сообщения HMAC-SHA256.
+      2. Она хранит ровно одну строку журнала на каждый код ссылки.
+      3. Она ещё раз запрашивает состояние платежа у провайдера.
+      4. Она проводит платёж, только если совпадают сумма, валюта и тариф.
+
+      - Платёж учитывается в подписке ровно один раз.
+      - Уведомление о платеже от платформы система ещё раз сверяет с панелью управления. Телу запроса она не доверяет.
+      - Вызовы записи содержат ключ идемпотентности (UUIDv4). Повторный запрос выполняется только один раз.
+      - Покупки возможны только на открытых рынках. Сегодня это Турция.
+      - Запуск оформления оплаты через API запланирован.
+
+      ## Продление и просрочка оплаты
+
+      - Продление привязано к расчётному периоду.
+      - Компания может остановить продление в конце периода.
+      - Для просроченных платежей действует льготный период. Его длина зависит от тарифа.
+      - Если платёж не прошёл, компания вручную запускает новую попытку. Каждая попытка использует новый ключ. Автоматических напоминаний об оплате нет.
+
+      ## Цены, налоги и счета
+
+      - Система рассчитывает цену в турецких лирах по ежедневному официальному курсу. Если этого курса нет, она использует резервный источник.
+      - Налог определяет страна, указанная для выставления счёта. Система округляет каждую строку банковским округлением. Точная половина округляется до ближайшего чётного числа.
+      - Если налог неизвестен, система останавливает покупку.
+      - Формат адреса следует стране, указанной для выставления счёта. Проверка налогового номера возвращает один из ответов: верный, неверный или недоступно.
+      - Компания сама скачивает свой счёт.
+      - Компании, которые ведут учёт в {{product}}, получают турецкие шаблоны НДС на 20, 10 и 1 процент.
+      - Система записывает каждое принятие условий вместе с версией условий и языком, на котором они были показаны. Эти записи нельзя изменить.
+      - Турецкими электронными счетами (e-Fatura, e-Arşiv) мы оформляем только свои собственные счета. {{product}} не предлагает клиентам электронное выставление счетов.
+
+      ## Состояние
+
+      Код этих функций влит в основную ветку репозитория продукта и покрыт тестами. Среды ещё не установлены. Установку выполняет наш руководитель DevOps.
+    faq:
+      - q: Сколько длится пробный период?
+        a: Пробный период длится 14 дней. После этого приложение доступно только для чтения.
+      - q: Что происходит, если платёж не прошёл?
+        a: Компания вручную запускает новую попытку. Автоматических напоминаний об оплате нет. Для просроченных платежей действует льготный период, свой для каждого тарифа.
+      - q: Можем ли мы выставлять турецкие электронные счета?
+        a: Нет. {{product}} не предлагает сервис турецких электронных счетов. Мы оформляем как e-Fatura или e-Arşiv только свои собственные счета.

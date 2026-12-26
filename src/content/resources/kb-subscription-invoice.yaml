@@ -1,0 +1,223 @@
+id: kb-subscription-invoice
+type: resource
+kind: guide
+owner: site-team
+image: product-cloud
+order: 12
+# Knowledge base (owner's brief of 26 December 2026). Sources: fact sheet section 3 (product repository main at
+# d5ca077): 14-day trial then read-only, grace period per plan (grace_period_seconds, no fixed length), manual retry
+# without dunning, stopRenewal (team owner or administrator, end of the current invoice period), downgrade refused
+# above the member limit, downloadCompanyInvoice (Tenant Admin or System Manager, csv, csv_semicolon, xlsx, 60 per
+# minute), checkout start not connected (the idempotency contract section 10), purchases only in open markets (TR).
+# Owner's decisions of 26 December 2026: prices only in US dollars; a payment provider in Türkiye; outside Türkiye a
+# Merchant of Record is the seller and issues the invoice (not built in the code); the company issues only its own
+# e-Fatura and e-Arşiv invoices. Provider names stay on the sub-processors page (white-label rule).
+translations:
+  de-DE:
+    status: published
+    slug: abonnement-und-rechnung
+    title: "Abonnement und Rechnung"
+    summary: "Tarife, Testphase, Nachfrist, Kündigung zum Periodenende und Rechnungen zum Herunterladen. Dazu, wer in welchem Land verkauft und abrechnet."
+    body: |
+      Jede Firma hat ein Abonnement für ihre Site. Das Abonnement umfasst den Tarif, die Verlängerung, die Zahlung und die Rechnung. Die Preise zeigen wir nur in US-Dollar.
+
+      ## Tarife und Testphase
+
+      - Es gibt vier Tarife: den Testtarif, Starter, Growth und Enterprise. Preise und Grenzen stehen auf der Seite [{{product}} Cloud](/~products/cloud).
+      - Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar.
+      - Der Tarif bestimmt, welche Funktionen eine Firma nutzt. Die Mengen zählt das System je Abrechnungsperiode.
+      - Ein Wechsel in einen größeren Tarif öffnet die neuen Rechte sofort.
+      - Einen Wechsel in einen kleineren Tarif lehnt das System ab, wenn die Firma mehr aktive Mitglieder hat, als der neue Tarif erlaubt.
+
+      ## Zahlung
+
+      - In der Türkei läuft die Zahlung mit Karte über einen türkischen Zahlungsdienst.
+      - Außerhalb der Türkei verkauft ein Händler im eigenen Namen (Merchant of Record). Er ist der Verkäufer und stellt die Rechnung aus. Diesen Weg gibt es im Code noch nicht.
+      - Beide Anbieter stehen auf der Seite der [Unterauftragsverarbeiter](/~page/subprocessors).
+      - Heute schließt das System einen Kauf nur in der Türkei ab.
+
+      ## Verlängerung, Verzug und Kündigung
+
+      - Das Abonnement verlängert sich am Ende jeder Periode.
+      - Kommt eine Zahlung zu spät, erhält die Firma eine Nachfrist. Ihre Länge legt jeder Tarif fest.
+      - Schlägt eine Zahlung fehl, startet die Firma sie von Hand neu. Das System schickt keine automatischen Mahnungen.
+      - Inhaber und Administratoren können die Verlängerung stoppen. Das Abonnement endet dann nach dem letzten Tag der laufenden Rechnungsperiode.
+
+      ## Rechnung herunterladen
+
+      1. Melden Sie sich mit der Rolle „Tenant Admin“ oder „System Manager“ an.
+      2. Wählen Sie die Rechnung Ihrer Firma.
+      3. Wählen Sie das Format: CSV, CSV mit Semikolon oder Excel.
+
+      Die Datei enthält Firma, Abrechnungsperiode, Rechnungsnummer, Datum, Positionen, Summen und Währung. Eine Rechnung einer anderen Firma lehnt das System ab.
+
+      ## E-Rechnung in der Türkei
+
+      Unser Unternehmen stellt seine eigenen Rechnungen als e-Fatura oder e-Arşiv aus. Das sind die elektronischen Rechnungsformen der türkischen Steuerverwaltung. {{product}} stellt keine E-Rechnungen im Namen Ihrer Firma aus.
+
+      Mehr dazu unter [Abonnement und Abrechnung](/~features/billing).
+
+      ## Was noch nicht angeschlossen ist
+
+      - Der Start des Bezahlvorgangs hat noch keinen Endpunkt in der API.
+      - Den Verkauf außerhalb der Türkei gibt es im Code noch nicht.
+
+      ## Stand
+
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+  en-GB:
+    status: published
+    slug: subscription-and-invoice
+    title: "Subscription and invoice"
+    summary: "Plans, the trial, the grace period, stopping renewal at period end and downloading invoices. Also who sells and invoices in which country."
+    body: |
+      Every company has a subscription for its site. The subscription covers the plan, renewal, payment and the invoice. We show prices only in US dollars.
+
+      ## Plans and trial
+
+      - There are four plans: Trial, Starter, Growth and Enterprise. Prices and limits are on the [{{product}} Cloud](/~products/cloud) page.
+      - The trial lasts 14 days. After that, the application is read-only.
+      - The plan decides which features a company uses. The system counts quotas per billing period.
+      - A move to a bigger plan opens the new rights at once.
+      - The system refuses a move to a smaller plan if the company has more active members than the new plan allows.
+
+      ## Payment
+
+      - In Türkiye, card payment runs through a Turkish payment provider.
+      - Outside Türkiye, a reseller sells in its own name (Merchant of Record). It is the seller and issues the invoice. This route does not exist in the code yet.
+      - Both providers are named on the [sub-processors](/~page/subprocessors) page.
+      - Today the system completes a purchase only in Türkiye.
+
+      ## Renewal, late payment and stopping
+
+      - The subscription renews at the end of every period.
+      - If a payment is late, the company gets a grace period. Each plan sets its length.
+      - If a payment fails, the company starts it again by hand. The system sends no automatic reminders.
+      - Owners and administrators can stop renewal. The subscription then ends after the last day of the current invoice period.
+
+      ## Downloading an invoice
+
+      1. Sign in with the “Tenant Admin” or “System Manager” role.
+      2. Choose your company's invoice.
+      3. Choose the format: CSV, CSV with semicolons or Excel.
+
+      The file holds the company, billing period, invoice number, date, lines, totals and currency. The system refuses an invoice of another company.
+
+      ## E-invoices in Türkiye
+
+      Our company issues its own invoices as e-Fatura or e-Arşiv. These are the electronic invoice forms of the Turkish tax administration. {{product}} does not issue e-invoices in your company's name.
+
+      More on [subscriptions and billing](/~features/billing).
+
+      ## What is not connected yet
+
+      - Starting a checkout has no API endpoint yet.
+      - Selling outside Türkiye does not exist in the code yet.
+
+      ## Status
+
+      The code is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+  tr-TR:
+    status: published
+    slug: abonelik-ve-fatura
+    title: "Abonelik ve fatura"
+    summary: "Planları, deneme süresini, ek süreyi, yenilemeyi durdurmayı ve fatura indirmeyi anlatır. Hangi ülkede kimin satış yaptığını da anlatır."
+    body: |
+      Her şirketin sitesi için bir aboneliği vardır. Abonelik planı, yenilemeyi, ödemeyi ve faturayı kapsar. Fiyatları yalnız ABD doları ile gösteriyoruz.
+
+      ## Planlar ve deneme süresi
+
+      - Dört plan vardır: Deneme, Başlangıç, Büyüme ve Kurumsal. Fiyatlar ve sınırlar [{{product}} Cloud](/~products/cloud) sayfasındadır.
+      - Deneme süresi 14 gündür. Süre bitince uygulamada yalnız okuma yapılır.
+      - Plan, şirketin hangi özellikleri kullanacağını belirler. Sistem kullanım miktarını her fatura dönemi için ayrı sayar.
+      - Şirket daha büyük bir plana geçerse yeni haklar hemen açılır.
+      - Etkin üye sayısı küçük planın sınırını aşarsa sistem plan düşürmeyi reddeder.
+
+      ## Ödeme
+
+      - Türkiye'de ödeme kartla yapılır. Ödeme Türkiye'deki bir ödeme hizmetinden geçer.
+      - Türkiye dışında satışı bir aracı şirket kendi adına yapar. Bu şirket satıcıdır ve faturayı keser. Bu yol henüz kodda yoktur.
+      - İki şirketin adı da [alt veri işleyenler](/~page/subprocessors) sayfasındadır.
+      - Sistem bugün satın almayı yalnız Türkiye'de tamamlar.
+
+      ## Yenileme, geciken ödeme ve durdurma
+
+      - Abonelik her dönemin sonunda yenilenir.
+      - Ödeme gecikirse şirket ek süre alır. Ek sürenin uzunluğunu her plan kendisi belirler.
+      - Ödeme başarısız olursa şirket ödemeyi elle yeniden başlatır. Sistem kendiliğinden ödeme hatırlatması göndermez.
+      - Şirketin sahibi ve yöneticileri yenilemeyi durdurabilir. Abonelik o zaman fatura döneminin son gününden sonra biter.
+
+      ## Faturayı indirin
+
+      1. “Tenant Admin” ya da “System Manager” rolüyle giriş yapın.
+      2. Şirketinizin faturasını seçin.
+      3. Dosya biçimini seçin. CSV, noktalı virgüllü CSV ve Excel biçimleri vardır.
+
+      Dosyada şirket, fatura dönemi, fatura numarası, tarih, satırlar, toplamlar ve para birimi bulunur. Sistem başka bir şirketin faturasını vermez.
+
+      ## Türkiye'de e-Fatura
+
+      Şirketimiz kendi faturalarını e-Fatura ya da e-Arşiv olarak keser. Bunlar Gelir İdaresi'nin elektronik fatura türleridir. {{product}} sizin şirketiniz adına e-Fatura kesmez.
+
+      Ayrıntılar [abonelik ve ödeme](/~features/billing) sayfasındadır.
+
+      ## Henüz bağlanmayanlar
+
+      - API, programların birbiriyle konuştuğu kapıdır. Ödemeyi başlatan API adresi henüz yoktur.
+      - Türkiye dışındaki satış henüz kodda yoktur.
+
+      ## Bugünkü durum
+
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+  ru-RU:
+    status: published
+    slug: podpiska-i-schet
+    title: "Подписка и счёт"
+    summary: "Тарифы, пробный период, льготный срок, отказ от продления в конце периода и скачивание счетов. А также кто продаёт и выставляет счёт в какой стране."
+    body: |
+      У каждой компании есть подписка на свой сайт. Подписка охватывает тариф, продление, оплату и счёт. Цены мы указываем только в долларах США.
+
+      ## Тарифы и пробный период
+
+      - Есть четыре тарифа: Trial, Starter, Growth и Enterprise. Цены и лимиты указаны на странице [{{product}} Cloud](/~products/cloud).
+      - Пробный период длится 14 дней. После этого приложение доступно только для чтения.
+      - Тариф определяет, какими функциями пользуется компания. Система считает квоты за каждый расчётный период.
+      - При переходе на тариф выше новые права открываются сразу.
+      - Система отклоняет переход на тариф ниже, если в компании больше активных участников, чем допускает новый тариф.
+
+      ## Оплата
+
+      - В Турции оплата картой проходит через турецкого платёжного провайдера.
+      - За пределами Турции продаёт посредник от своего имени (Merchant of Record). Он выступает продавцом и выставляет счёт. В коде этого пути пока нет.
+      - Оба провайдера названы на странице [субподрядчики по обработке данных](/~page/subprocessors).
+      - Сейчас система завершает покупку только в Турции.
+
+      ## Продление, просрочка оплаты и отказ
+
+      - Подписка продлевается в конце каждого периода.
+      - Если оплата просрочена, компания получает льготный срок. Его длину задаёт каждый тариф.
+      - Если оплата не прошла, компания запускает её повторно вручную. Автоматических напоминаний система не отправляет.
+      - Владельцы и администраторы могут отказаться от продления. Тогда подписка заканчивается после последнего дня текущего расчётного периода.
+
+      ## Скачивание счёта
+
+      1. Войдите с ролью «Tenant Admin» или «System Manager».
+      2. Выберите счёт своей компании.
+      3. Выберите формат: CSV, CSV с точкой с запятой или Excel.
+
+      В файле есть компания, расчётный период, номер счёта, дата, позиции, итоговые суммы и валюта. Система отклоняет запрос счёта другой компании.
+
+      ## Электронные счета в Турции
+
+      Наша компания выставляет собственные счета в виде e-Fatura или e-Arşiv. Это формы электронных счетов налоговой службы Турции. {{product}} не выставляет электронные счета от имени вашей компании.
+
+      Подробнее в разделе [подписки и расчёты](/~features/billing).
+
+      ## Что ещё не подключено
+
+      - Для запуска оформления заказа пока нет API-эндпоинта.
+      - Продаж за пределами Турции в коде пока нет.
+
+      ## Состояние
+
+      Код влит в основную ветку репозитория продукта и покрыт тестами. Среды пока не установлены. Установку выполняет наш руководитель по DevOps.

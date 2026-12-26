@@ -22,13 +22,13 @@ sections:
       - { id: channel-support, target: "/~page/support" }
       - { id: channel-security, target: "/~page/trust" }
       - { id: channel-github, target: "{{github}}" }
-  # Legal company details are owner work: the name and address below are placeholders.
+  # Real company name and address (owner, 26 December 2026), filled from site.config.mjs.
+  # Telephone and email are not set up yet: the office text says so instead of a placeholder.
   - id: details
     type: offices
-    demo: true
     items:
-      - id: office-berlin
-        address: [ "Musterfirma GmbH", "Musterstraße 1, 12345 Musterstadt" ]
+      - id: office-head
+        address: [ "{{company_name}}", "{{company_address}}" ]
   - id: contact-faq
     type: faq
     band: true
@@ -82,8 +82,8 @@ translations:
         text: "Technische Fragen in öffentlichen Issues stellen."
       details:
         title: "Angaben zum Unternehmen"
-        text: "Die rechtlichen Angaben zum Unternehmen werden noch geprüft. Schreiben Sie uns bis dahin über das Formular."
-      office-berlin:
+        text: "Name und Anschrift des Unternehmens. Die Steuerangaben stehen im Impressum."
+      office-head:
         title: "Sitz des Unternehmens"
         text: "Telefon und E-Mail veröffentlichen wir erst, wenn sie eingerichtet sind."
       contact-faq:
@@ -147,8 +147,8 @@ translations:
         text: "Ask technical questions in public issues."
       details:
         title: "Company details"
-        text: "The legal details of the company are still being checked. Until then, please write to us through the form."
-      office-berlin:
+        text: "The company's name and address. The tax details are in the legal notice."
+      office-head:
         title: "Registered office"
         text: "We will publish a telephone number and an email address once they are set up."
       contact-faq:
@@ -212,8 +212,8 @@ translations:
         text: "Teknik sorularınızı herkese açık kayıtlarda sorun."
       details:
         title: "Şirket bilgileri"
-        text: "Şirketin yasal bilgileri henüz denetleniyor. O zamana kadar bize formla yazın."
-      office-berlin:
+        text: "Burada şirketin unvanı ve adresi yazar. Vergi bilgileri künye sayfasındadır."
+      office-head:
         title: "Şirket merkezi"
         text: "Telefon numarası ve e-posta adresi kurulunca bunları burada yayımlayacağız."
       contact-faq:
@@ -234,3 +234,68 @@ translations:
       cfaq-language:
         title: "Hangi dilde yazabilirim?"
         text: "Bize Almanca, İngilizce ya da Türkçe yazabilirsiniz."
+  ru-RU:
+    status: published
+    title: "Связаться с нами"
+    summary: "Продажи, демонстрация, партнёрство, предложение поставщика, пресса или общий вопрос. Выберите тему и напишите нам."
+    texts:
+      form:
+        title: "Напишите нам"
+        text: "Поля с пометкой «обязательно» нужно заполнить. В зависимости от темы появятся другие поля. Так ваше сообщение дойдёт до нас полностью."
+      intents:
+        title: "Чем мы можем помочь?"
+        text: "Что стоит указать в сообщении по каждой теме."
+      intent-sales:
+        title: "Продажи"
+        text: "Вопросы о тарифах и договорах. Коротко расскажите о вашей компании и проекте. Цены облачных тарифов указаны на странице {{product}} Cloud."
+      intent-demo:
+        title: "Демонстрация"
+        text: "Мы покажем, что код уже умеет сегодня, и честно скажем, что ещё только запланировано. Расскажите о вашей задаче."
+      intent-partnership:
+        title: "Партнёрство"
+        text: "Вы можете перепродавать продукт, создавать модули или подключать свой продукт. Мы расскажем о модуле для реселлеров и об интерфейсах."
+      intent-supplier:
+        title: "Поставщики"
+        text: "Предложения услуг и продуктов. Мы рассматриваем их в рамках нашего процесса работы с поставщиками."
+      intent-media:
+        title: "Пресса и СМИ"
+        text: "Запросы редакций о продукте и проекте."
+      intent-general:
+        title: "Общий вопрос"
+        text: "Всё, что не подходит под другие темы. Мы передадим ваше сообщение нужному человеку."
+      channels:
+        title: "Другие способы связи"
+        text: "Для поддержки и безопасности есть отдельные каналы. Так ни одно сообщение не попадёт не по адресу."
+      channel-support:
+        title: "Поддержка"
+        text: "Помощь в работе с продуктом и сообщения об ошибках."
+      channel-security:
+        title: "Центр доверия"
+        text: "Конфиденциально сообщите об уязвимости."
+      channel-github:
+        title: "GitHub"
+        text: "Задавайте технические вопросы в открытых обращениях."
+      details:
+        title: "Данные компании"
+        text: "Название и адрес компании. Налоговые данные указаны на странице сведений о компании."
+      office-head:
+        title: "Юридический адрес"
+        text: "Номер телефона и адрес электронной почты мы опубликуем, когда они появятся."
+      contact-faq:
+        title: "Прежде чем написать"
+        text: "Вопросы, которые нам чаще всего задают перед первым сообщением."
+      cfaq-response:
+        title: "Как быстро вы отвечаете?"
+        text: "Так быстро, как можем. Гарантированного срока ответа нет. Об уязвимостях сообщайте через конфиденциальный канал в центре доверия, а не через эту форму."
+      cfaq-demo:
+        title: "Как проходит демонстрация?"
+        text: "Мы показываем то, что уже есть в коде, и открыто говорим, что ещё запланировано. Среды пока не установлены."
+      cfaq-partner:
+        title: "Мы хотим стать партнёром. С чего начать?"
+        text: "Выберите в форме тему «Партнёрство» и укажите вид сотрудничества. Мы свяжемся с вами для первого разговора."
+      cfaq-data:
+        title: "Что будет с моими данными?"
+        text: "Пока получатель не настроен, ваши данные не покидают браузер. Позже мы будем использовать их только для ответа на ваш запрос. Когда цель достигнута, мы их удалим."
+      cfaq-language:
+        title: "На каком языке можно писать?"
+        text: "Пишите нам на немецком, английском или турецком языке."

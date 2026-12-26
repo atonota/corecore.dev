@@ -1,7 +1,7 @@
 # Full-width photo bands (HAREKET.md sections 6 and 6a). A band is a wide photo with a dark layer,
 # a heading, one short text and one button that leads to the next step.
 #
-# bands:  the bands and their texts in the three languages. {{product}} is filled with the product name.
+# bands:  the bands and their texts in the four languages. {{product}} is filled with the product name.
 #         photo: an id from src/data/images.yaml. alt_photos: used when the photo is already on the page.
 #         layout: start (text left), end (text right), center or split (text and a short figure).
 #         action: the page the button opens (a page id from src/lib/registry.mjs), optional intent.
@@ -29,6 +29,10 @@ bands:
         title: "{{product}} ürününü çalışırken görün"
         text: "Kiracıların, girişin ve panelin birlikte nasıl çalıştığını size gösteririz. Kendi sorularınızı da getirin."
         button: "Tanıtım iste"
+      ru-RU:
+        title: "Посмотрите на {{product}} в работе"
+        text: "Мы покажем, как арендаторы, вход и панель работают вместе. Приходите со своими вопросами."
+        button: "Запросить демонстрацию"
   talk:
     photo: head-contact
     alt_photos: [office-london, office-istanbul]
@@ -47,6 +51,10 @@ bands:
         title: "Projenizi birlikte konuşalım"
         text: "Ne kurmak istediğinizi bize anlatın. Ekibimizden bir kişi size yanıt verir."
         button: "Görüşme iste"
+      ru-RU:
+        title: "Давайте обсудим ваш проект"
+        text: "Расскажите, что вы хотите создать. Вам ответит сотрудник нашей команды."
+        button: "Договориться о разговоре"
   products:
     photo: head-products
     alt_photos: [head-solutions, office-berlin]
@@ -65,6 +73,10 @@ bands:
         title: "Tek çekirdek, dört yapı taşı"
         text: "SDK'dan panele kadar bütün ürünleri inceleyin. Kodda neyin hazır olduğunu ve neyin planlandığını görün."
         button: "Ürünleri incele"
+      ru-RU:
+        title: "Одно ядро, четыре составные части"
+        text: "От SDK до панели: посмотрите, что уже готово в коде и что пока запланировано."
+        button: "Смотреть продукты"
   stories:
     photo: head-customers
     alt_photos: [office-london, head-partners]
@@ -87,6 +99,11 @@ bands:
         text: "Üç kullanım örneği bir şirketin hangi özellikleri kullandığını adım adım gösterir."
         button: "Örnekleri oku"
         stat: "API işlemi 27 OpenAPI sözleşmesinde tanımlı"
+      ru-RU:
+        title: "Как компании используют {{product}}"
+        text: "Три примера шаг за шагом показывают, какие функции платформы использует компания."
+        button: "Читать примеры использования"
+        stat: "API-операции в 27 контрактах OpenAPI"
   resources:
     photo: head-resources
     alt_photos: [hero-team-laptop, office-istanbul]
@@ -105,6 +122,10 @@ bands:
         title: "Nereden başlarım?"
         text: "Rehberlerimiz sizi ilk kiracıdan girişe kadar adım adım götürür."
         button: "Rehberleri aç"
+      ru-RU:
+        title: "С чего начать?"
+        text: "Наши руководства шаг за шагом ведут вас от первого арендатора до настройки входа."
+        button: "Открыть руководства"
   trust:
     photo: head-trust
     alt_photos: [head-governance, office-london]
@@ -123,6 +144,10 @@ bands:
         title: "Kendiniz denetleyebileceğiniz güvenlik"
         text: "İlkelerimiz, raporlarımız ve belgelerimiz herkese açıktır. Verileri nasıl koruduğumuza kendiniz bakın."
         button: "Güven merkezine git"
+      ru-RU:
+        title: "Безопасность, которую можно проверить"
+        text: "Наши принципы, отчёты и документы открыты. Проверьте сами, как мы обращаемся с данными."
+        button: "Перейти в центр доверия"
   careers:
     photo: office-istanbul
     alt_photos: [head-careers, office-berlin]
@@ -145,6 +170,11 @@ bands:
         text: "Açık yazılımı ciddiye alan insanlar arıyoruz. Burada her değişiklik önce test edilir, sonra incelenir."
         button: "Açık pozisyonları gör"
         stat: "Python test dosyası ürün deposunda"
+      ru-RU:
+        title: "Создавайте {{product}} вместе с нами"
+        text: "Мы ищем людей, которые серьёзно относятся к открытому ПО. Каждое изменение здесь сначала проверяют тесты, затем коллеги."
+        button: "Смотреть вакансии"
+        stat: "файлы тестов на Python в репозитории продукта"
   investors:
     photo: head-investors
     alt_photos: [head-governance, office-london]
@@ -163,6 +193,10 @@ bands:
         title: "{{product}} ürününün arkasında kim var?"
         text: "Projenin arkasındaki holdingi okuyun. Kararların nasıl alındığını da öğrenin."
         button: "Yatırımcı ilişkileri sayfasına git"
+      ru-RU:
+        title: "Кто стоит за {{product}}?"
+        text: "Узнайте, какая холдинговая компания стоит за проектом и как в нём принимают решения."
+        button: "Перейти к разделу для инвесторов"
   partners:
     photo: head-partners
     alt_photos: [office-berlin, head-solutions]
@@ -181,6 +215,10 @@ bands:
         title: "İş ortağımız olun"
         text: "Birden çok müşteri şirketle mi çalışıyorsunuz? Bayi modülü müşterilerinizi ve sitelerinin durumunu gösterir."
         button: "İş ortağı ol"
+      ru-RU:
+        title: "Станьте партнёром"
+        text: "Вы обслуживаете несколько компаний-клиентов? Модуль для реселлеров показывает ваших клиентов и статус их сайтов."
+        button: "Стать партнёром"
   support:
     photo: head-support
     alt_photos: [office-istanbul, head-contact]
@@ -199,6 +237,10 @@ bands:
         title: "Nereden yardım alırım?"
         text: "Hataları ve soruları herkese açık GitHub kayıtlarına yazın. Güvenlik açıklarını gizli olarak bildirin."
         button: "Destek sayfasına git"
+      ru-RU:
+        title: "Где получить помощь?"
+        text: "Об ошибках и с вопросами пишите в открытые обращения GitHub. Об уязвимостях сообщайте конфиденциально."
+        button: "Перейти в поддержку"
   about:
     photo: office-london
     alt_photos: [head-company, office-istanbul]
@@ -217,6 +259,10 @@ bands:
         title: "{{product}} ürününün arkasındaki ekip"
         text: "Rollerimizi, çalışma biçimimizi ve kararlarımızı tanıyın."
         button: "Ekibi tanı"
+      ru-RU:
+        title: "Люди, которые стоят за {{product}}"
+        text: "Познакомьтесь с нашими ролями, принципами работы и тем, как мы принимаем решения."
+        button: "Читать о нас"
 
 # The page's own call-to-action section becomes a photo band (texts stay in the page file).
 cta:

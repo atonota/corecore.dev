@@ -10,9 +10,9 @@ translations:
     status: published
     slug: ueber-atonota
     title: "Über den Projektträger: AtonotA"
-    summary: "AtonotA ist die Holding hinter {{product}} und {{idp}}. Diese Meldung nennt nur, was wir heute belegen können, ohne Zahlen und ohne Prognosen."
+    summary: "Über den Projektträger: {{company_name}} aus Istanbul steht hinter {{product}} und {{idp}}. Ohne Zahlen und ohne Prognosen."
     body: |
-      AtonotA ist die Holding hinter {{product}} und dem Identitätsprodukt {{idp}}. Diese Meldung ersetzt einen früheren Beispieltext. Sie enthält nur Angaben, die wir belegen können.
+      AtonotA ({{company_name}}) ist das Unternehmen hinter {{product}} und dem Identitätsprodukt {{idp}}. Diese Meldung ersetzt einen früheren Beispieltext. Sie enthält nur Angaben, die wir belegen können.
 
       ## Zwei Produkte
 
@@ -34,9 +34,9 @@ translations:
     status: published
     slug: about-atonota
     title: "About the project owner: AtonotA"
-    summary: "AtonotA is the holding company behind {{product}} and {{idp}}. This item states only what we can prove today, with no figures and no forecasts."
+    summary: "About the project owner: {{company_name}} in Istanbul stands behind {{product}} and {{idp}}. No figures and no forecasts."
     body: |
-      AtonotA is the holding company behind {{product}} and the identity product {{idp}}. This item replaces an earlier sample text. It contains only statements we can prove.
+      AtonotA ({{company_name}}) is the company behind {{product}} and the identity product {{idp}}. This item replaces an earlier sample text. It contains only statements we can prove.
 
       ## Two products
 
@@ -58,9 +58,9 @@ translations:
     status: published
     slug: atonota-hakkinda
     title: "Projenin sahibi: AtonotA"
-    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki holdingdir. Bu haber yalnız bugün kanıtlayabildiğimiz bilgileri verir."
+    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki şirkettir. Bu haber yalnız bugün kanıtlayabildiğimiz bilgileri verir."
     body: |
-      AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki holdingdir. {{idp}} bir kimlik ürünüdür. Bu haber daha önceki örnek metnin yerini alır. Haberde yalnız kanıtlayabildiğimiz bilgiler var.
+      AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki şirkettir. {{idp}} bir kimlik ürünüdür. Bu haber daha önceki örnek metnin yerini alır. Haberde yalnız kanıtlayabildiğimiz bilgiler var.
 
       ## İki ürün
 
@@ -78,3 +78,27 @@ translations:
       ## Ürünün bugünkü durumu
 
       {{product}} kodu ana dalda. Ana dal, ürün kodunun ortak ve onaylı hâlidir. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+  ru-RU:
+    status: published
+    slug: o-vladelce-proekta-atonota
+    title: "О владельце проекта: AtonotA"
+    summary: "О владельце проекта: за {{product}} и {{idp}} стоит компания {{company_name}} из Стамбула. Здесь нет цифр и прогнозов."
+    body: |
+      AtonotA ({{company_name}}) является компанией, которая создаёт {{product}} и продукт для управления идентификацией {{idp}}. Эта заметка заменяет прежний пример текста. В ней только те сведения, которые мы можем подтвердить.
+
+      ## Два продукта
+
+      - {{product}} является платформой для бизнес-приложений. Каждая компания получает свой сайт и свою базу данных. Подробнее в разделе [многоарендность](/~features/multi-tenancy).
+      - {{idp}} является продуктом для управления идентификацией. По умолчанию {{product}} использует его для входа по протоколу OIDC. Подробнее в разделе [идентификация и доступ](/~features/identity-access).
+
+      ## Открытый исходный код
+
+      Исходный код лежит в открытых [репозиториях организации]({{github}}). Ядро распространяется по лицензии MIT. Одно расширение для панели управления хостингом распространяется по лицензии AGPL-3.0.
+
+      ## Чего нет в этой заметке
+
+      В заметке нет сумм, долей участия и прогнозов. Здесь мы не можем подтвердить такие сведения. Принципы управления компанией описаны на страницах [корпоративное управление](/~page/governance) и [отношения с инвесторами](/~page/investors).
+
+      ## Состояние продукта
+
+      Код {{product}} влит в основную ветку и покрыт тестами. Среды пока не установлены. Установку выполняет наш руководитель по DevOps.

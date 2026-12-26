@@ -2,12 +2,13 @@ import { expect, test } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { site } from '../src/site.config.mjs';
-import { PAGES, ROUTES, label, open, rel } from './helpers';
+import { PAGES, ROUTES, label, localeOfPath, open, rel } from './helpers';
 
 const STATUS_LABELS: Record<string, string[]> = {
   'de-DE': ['Verfügbar', 'In Entwicklung', 'Geplant'],
   'en-GB': ['Available', 'In development', 'Planned'],
   'tr-TR': ['Hazır', 'Geliştiriliyor', 'Planlandı'],
+  'ru-RU': ['Доступно', 'В разработке', 'Запланировано'],
 };
 
 test('home pages keep the real product facts', async ({ page }) => {
@@ -40,7 +41,7 @@ test('every status badge uses one of the three labels of its language', async ({
 });
 
 test('legal pages start with the draft notice in their language', async ({ page }) => {
-  const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft, awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
+  const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft, awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor', 'ru-RU': 'Черновик, ждёт проверки юристом' };
   for (const r of ROUTES.filter((x) => ['privacy', 'cookies', 'terms', 'accessibility', 'impressum', 'data_processing', 'subprocessors'].includes(x.id))) {
     await page.goto(rel(r.path));
     const first = page.locator('main .notice').first();
@@ -95,7 +96,8 @@ test('plain-language rules: no semicolons, long dashes or "-mektedir" forms in v
       return clone.textContent || '';
     });
     if (text.includes(';')) problems.push(`${label(path)}: semicolon`);
-    if (/[—–]/.test(text)) problems.push(`${label(path)}: long dash`);
+    // Russian grammar needs the dash between subject and predicate («арендатор — это компания»).
+    if (/[—–]/.test(text) && localeOfPath(path) !== 'ru-RU') problems.push(`${label(path)}: long dash`);
     if (/(mekte|makta)d[ıi]r/i.test(text)) problems.push(`${label(path)}: -mektedir form`);
     if (/\s(→|->)\s/.test(text)) problems.push(`${label(path)}: arrow joining ideas`);
   }

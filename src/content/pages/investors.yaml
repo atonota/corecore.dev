@@ -56,7 +56,7 @@ translations:
   de-DE:
     status: published
     title: "Investor Relations"
-    summary: "AtonotA ist die Holding hinter {{product}} und {{idp}}. Diese Seite nennt nur Belegbares: Produktstand, Regeln und Entscheidungsrechte."
+    summary: "{{company_name}} ist das Unternehmen hinter {{product}} und {{idp}}. Diese Seite nennt nur Belegbares: Produktstand, Regeln und Entscheidungsrechte."
     texts:
       highlights:
         title: "Der Stand in Zahlen"
@@ -72,9 +72,9 @@ translations:
       atonota:
         title: "AtonotA: wer hinter den Produkten steht"
         md: |
-          AtonotA ist die Holding hinter zwei Produkten. {{product}} ist das offene Fundament für SaaS-Anwendungen. {{idp}} ist das Identitätsprodukt. {{product}} nutzt {{idp}} standardmäßig für die Anmeldung über OIDC, einen offenen Standard für die Anmeldung.
+          AtonotA ({{company_name}}) ist das Unternehmen hinter zwei Produkten. {{product}} ist das offene Fundament für SaaS-Anwendungen. {{idp}} ist das Identitätsprodukt. {{product}} nutzt {{idp}} standardmäßig für die Anmeldung über OIDC, einen offenen Standard für die Anmeldung.
 
-          Beträge, Beteiligungen, Finanzierungsrunden und Prognosen veröffentlichen wir hier nicht. Wir können sie auf dieser Website nicht belegen. Mehr über die Holding erfahren Sie auf [atonota.com](https://atonota.com).
+          Beträge, Beteiligungen, Finanzierungsrunden und Prognosen veröffentlichen wir hier nicht. Wir können sie auf dieser Website nicht belegen. Mehr über AtonotA erfahren Sie auf [atonota.com](https://atonota.com).
       thesis:
         title: "Die Grundidee"
         quote: "Jedes Unternehmen hat eine eigene Site und eine eigene Datenbank."
@@ -92,17 +92,17 @@ translations:
         title: "Betrieb vorbereitet"
         text: "Kapazität und Überwachung sind eingerichtet. Sicherheitsentscheidungen sind dokumentiert. Die Sicherheitsprüfung in der CI-Pipeline läuft."
       gate-invoice:
-        title: "E-Rechnung für die Türkei"
-        text: "Vor dem ersten Verkauf im Betrieb braucht das Produkt die türkische E-Rechnung. Sie ist geplant."
+        title: "Eigene E-Rechnungen in der Türkei"
+        text: "Vor dem ersten Verkauf in der Türkei müssen wir unsere eigenen Rechnungen als e-Fatura oder e-Arşiv ausstellen können. Für Kunden bietet {{product}} keine E-Rechnungen an."
       gate-approval:
         title: "Schriftliche Freigabe"
         text: "Der Produktverantwortliche gibt die Veröffentlichung schriftlich frei. Die Freigabe steht im Projektprotokoll."
       family:
         title: "AtonotA, {{product}} und {{idp}}"
-        text: "Eine Holding und zwei Produkte, die bewusst miteinander verbunden sind."
+        text: "Ein Unternehmen und zwei Produkte, die bewusst miteinander verbunden sind."
       fam-holding:
         title: "AtonotA steht dahinter"
-        text: "AtonotA ist die Holding hinter beiden Produkten. Beide Produkte sind Open Source. Ihr Code liegt in öffentlichen Repositories."
+        text: "AtonotA ({{company_name}}) ist das Unternehmen hinter beiden Produkten. Beide Produkte sind Open Source. Ihr Code liegt in öffentlichen Repositories."
       fam-product:
         title: "{{product}} legt das Fundament"
         text: "Mandanten, Berechtigungen, Abonnements und KI mit Freigabe: die Grundlage für SaaS-Anwendungen."
@@ -118,7 +118,7 @@ translations:
         caption: "Belegbare Fakten zu {{product}}"
         columns: ["Thema", "Fakt"]
         rows:
-          - ["Holding", "AtonotA steht hinter {{product}} und {{idp}}."]
+          - ["Unternehmen", "{{company_name}} steht hinter {{product}} und {{idp}}."]
           - ["Lizenz", "Der Kern steht unter MIT. Eine Erweiterung für das Hosting-Kontrollpanel steht unter AGPL-3.0."]
           - ["Stand des Codes", "Zusammengeführt und getestet. Keine Umgebung ist installiert."]
           - ["Hosting", "Geplant bei einem europäischen Cloud-Anbieter."]
@@ -159,7 +159,7 @@ translations:
         title: "Weiterlesen"
       link-atonota:
         title: "AtonotA besuchen"
-        text: "Die Website der Holding."
+        text: "Die Website von AtonotA."
       link-news:
         title: "Über den Projektträger: AtonotA"
         text: "Was wir über AtonotA belegen können, ohne Zahlen und ohne Prognosen."
@@ -173,7 +173,7 @@ translations:
   en-GB:
     status: published
     title: "Investor relations"
-    summary: "AtonotA is the holding company behind {{product}} and {{idp}}. This page states only what we can prove: product status, rules and decision rights."
+    summary: "{{company_name}} is the company behind {{product}} and {{idp}}. This page states only what we can prove: product status, rules and decision rights."
     texts:
       highlights:
         title: "Where things stand, in numbers"
@@ -189,9 +189,9 @@ translations:
       atonota:
         title: "AtonotA: who stands behind the products"
         md: |
-          AtonotA is the holding company behind two products. {{product}} is the open foundation for SaaS applications. {{idp}} is the identity product. By default, {{product}} uses {{idp}} for sign-in over OIDC, an open standard for signing in.
+          AtonotA ({{company_name}}) is the company behind two products. {{product}} is the open foundation for SaaS applications. {{idp}} is the identity product. By default, {{product}} uses {{idp}} for sign-in over OIDC, an open standard for signing in.
 
-          We publish no amounts, shareholdings, funding rounds or forecasts here. We cannot prove them on this website. You can learn more about the holding at [atonota.com](https://atonota.com).
+          We publish no amounts, shareholdings, funding rounds or forecasts here. We cannot prove them on this website. You can learn more about AtonotA at [atonota.com](https://atonota.com).
       thesis:
         title: "The core idea"
         quote: "Every company has its own site and its own database."
@@ -209,17 +209,17 @@ translations:
         title: "Operations prepared"
         text: "Capacity and monitoring are set up. Security decisions are recorded. The security check in the CI pipeline runs."
       gate-invoice:
-        title: "Turkish e-invoice"
-        text: "Before the first sale in operation, the product needs the Turkish e-invoice. It is planned."
+        title: "Our own Turkish e-invoices"
+        text: "Before the first sale in Türkiye, we must be able to issue our own invoices as e-Fatura or e-Arşiv. {{product}} offers no e-invoicing for customers."
       gate-approval:
         title: "Written approval"
         text: "The product owner approves the release in writing. The approval is entered in the project record."
       family:
         title: "AtonotA, {{product}} and {{idp}}"
-        text: "One holding company and two products that are linked on purpose."
+        text: "One company and two products that are linked on purpose."
       fam-holding:
         title: "AtonotA stands behind them"
-        text: "AtonotA is the holding company behind both products. Both products are open source. Their code is in public repositories."
+        text: "AtonotA ({{company_name}}) is the company behind both products. Both products are open source. Their code is in public repositories."
       fam-product:
         title: "{{product}} lays the foundation"
         text: "Tenants, permissions, subscriptions and AI with approval: the groundwork for SaaS applications."
@@ -235,7 +235,7 @@ translations:
         caption: "Provable facts about {{product}}"
         columns: ["Topic", "Fact"]
         rows:
-          - ["Holding company", "AtonotA stands behind {{product}} and {{idp}}."]
+          - ["Company", "{{company_name}} stands behind {{product}} and {{idp}}."]
           - ["Licence", "The core is under MIT. One extension for the hosting control panel is under AGPL-3.0."]
           - ["Code status", "Merged and tested. No environment is installed."]
           - ["Hosting", "Planned with a European cloud provider."]
@@ -276,7 +276,7 @@ translations:
         title: "Read on"
       link-atonota:
         title: "Visit AtonotA"
-        text: "The website of the holding company."
+        text: "The website of AtonotA."
       link-news:
         title: "About the project owner: AtonotA"
         text: "What we can prove about AtonotA, with no figures and no forecasts."
@@ -290,7 +290,7 @@ translations:
   tr-TR:
     status: published
     title: "Yatırımcı ilişkileri"
-    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki holdingdir. Bu sayfa yalnız kanıtlanan bilgileri, kuralları ve karar yetkilerini anlatır."
+    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki şirkettir. Bu sayfa yalnız kanıtlanan bilgileri, kuralları ve karar yetkilerini anlatır."
     texts:
       highlights:
         title: "Rakamlarla bugünkü durum"
@@ -306,9 +306,9 @@ translations:
       atonota:
         title: "AtonotA: ürünlerin arkasında kim var?"
         md: |
-          Holding, başka şirketlerin sahibi olan şirkettir. AtonotA iki ürünün arkasındaki holdingdir. {{product}}, SaaS uygulamaları için açık bir temeldir. SaaS, müşterinin internetten kullandığı yazılımdır. {{idp}} ise kimlik ürünüdür. {{product}}, girişte varsayılan olarak {{idp}} ürününü kullanır. Bu bağlantı OIDC ile çalışır. OIDC, giriş için herkese açık bir standarttır.
+          Şirketin yasal unvanı {{company_name}} olarak yazılır. AtonotA iki ürünün arkasındaki şirkettir. {{product}}, SaaS uygulamaları için açık bir temeldir. SaaS, müşterinin internetten kullandığı yazılımdır. {{idp}} ise kimlik ürünüdür. {{product}}, girişte varsayılan olarak {{idp}} ürününü kullanır. Bu bağlantı OIDC ile çalışır. OIDC, giriş için herkese açık bir standarttır.
 
-          Bu sayfada para tutarı yayımlamıyoruz. Ortaklık payı, yatırım turu ve tahmin de yayımlamıyoruz. Bu bilgileri bu sitede kanıtlayamayız. Holding hakkında bilgiyi [atonota.com](https://atonota.com) adresinde bulabilirsiniz.
+          Bu sayfada para tutarı yayımlamıyoruz. Ortaklık payı, yatırım turu ve tahmin de yayımlamıyoruz. Bu bilgileri bu sitede kanıtlayamayız. AtonotA hakkında bilgiyi [atonota.com](https://atonota.com) adresinde bulabilirsiniz.
       thesis:
         title: "Temel fikir"
         quote: "Her şirketin ayrı bir sitesi ve veritabanı vardır."
@@ -326,17 +326,17 @@ translations:
         title: "İşletim hazırlığı"
         text: "Kapasite ve izleme kurulmuş olmalıdır. Güvenlik kararları kayda geçmiş olmalıdır. Otomatik güvenlik denetimi de çalışmalıdır."
       gate-invoice:
-        title: "e-Fatura"
-        text: "Ürün gerçek satıştan önce e-Fatura desteğine ihtiyaç duyar. Bu iş planlandı."
+        title: "Kendi e-Faturamız"
+        text: "e-Fatura, elektronik faturadır. Türkiye'deki ilk satıştan önce kendi faturalarımızı e-Fatura ya da e-Arşiv olarak kesebilmeliyiz. {{product}} müşteriler için e-Fatura kesmez."
       gate-approval:
         title: "Yazılı onay"
         text: "Ürün sahibi yayına yazılı onay verir. Bu onay proje kaydına yazılır."
       family:
         title: "AtonotA, {{product}} ve {{idp}}"
-        text: "AtonotA bir holdingdir. Holdingin bilerek birbirine bağlanan iki ürünü vardır."
+        text: "AtonotA bir şirkettir. Şirketin bilerek birbirine bağlanan iki ürünü vardır."
       fam-holding:
         title: "Arkada AtonotA var"
-        text: "AtonotA, iki ürünün arkasındaki holdingdir. İki ürün de açık kaynaktır. Açık kaynak, kodu herkesin okuyabilmesidir."
+        text: "AtonotA, iki ürünün arkasındaki şirkettir. İki ürün de açık kaynaktır. Açık kaynak, kodu herkesin okuyabilmesidir."
       fam-product:
         title: "{{product}} temeli kurar"
         text: "{{product}} şirketleri, izinleri ve abonelikleri yönetir. Yapay zekâ önerilerini insan onayına sunar."
@@ -352,7 +352,7 @@ translations:
         caption: "{{product}} hakkında kanıtlanan bilgiler"
         columns: ["Konu", "Bilgi"]
         rows:
-          - ["Holding", "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındadır."]
+          - ["Şirket", "{{company_name}}, {{product}} ve {{idp}} ürünlerinin arkasındadır."]
           - ["Lisans", "Çekirdeğin lisansı MIT'dir. Sunucu yönetim panelinin bir eklentisi AGPL-3.0 kullanır."]
           - ["Kodun durumu", "Kod ana dalda ve testlerden geçiyor. Hiçbir ortam kurulmadı."]
           - ["Barındırma", "Avrupalı bir bulut sağlayıcısı planlandı."]
@@ -393,7 +393,7 @@ translations:
         title: "Okumaya devam edin"
       link-atonota:
         title: "AtonotA sitesini ziyaret edin"
-        text: "Holdingin kendi web sitesi."
+        text: "AtonotA şirketinin kendi web sitesi."
       link-news:
         title: "Projenin sahibi: AtonotA"
         text: "AtonotA hakkında kanıtlanan bilgiler. Bu yazıda rakam ve tahmin yoktur."
@@ -404,3 +404,120 @@ translations:
         title: "Bizimle konuşun"
         md: "AtonotA ya da ürünün durumu hakkında sorunuz olabilir. Bu durumda bize iletişim formuyla yazın."
         button: "İletişime geçin"
+  ru-RU:
+    status: published
+    title: "Инвесторам"
+    summary: "{{company_name}} стоит за {{product}} и {{idp}}. Здесь указано только то, что мы можем доказать: статус продукта, правила и права на решения."
+    texts:
+      highlights:
+        title: "Текущее положение в цифрах"
+        text: "Подсчитано в репозитории продукта и в плане продукта 25 декабря 2026 г. Данных о выручке и клиентах нет, потому что ничего ещё не работает."
+      inv-tasks:
+        title: "задач в плане продукта"
+      inv-merged:
+        title: "задач с влитым изменением"
+      inv-stages:
+        title: "этапов от PoC до Enterprise"
+      inv-environments:
+        title: "установленных сред"
+      atonota:
+        title: "AtonotA: кто стоит за продуктами"
+        md: |
+          AtonotA ({{company_name}}) является компанией, которая стоит за двумя продуктами. {{product}} представляет собой открытую основу для SaaS-приложений. {{idp}} является продуктом идентификации. По умолчанию {{product}} использует {{idp}} для входа по OIDC. OIDC является открытым стандартом входа.
+
+          Мы не публикуем здесь суммы, доли участия, раунды финансирования или прогнозы. Мы не можем подтвердить их на этом сайте. Подробнее об AtonotA можно узнать на [atonota.com](https://atonota.com).
+      thesis:
+        title: "Основная идея"
+        quote: "У каждой компании свой сайт и своя база данных."
+        cite: "Из README репозитория {{product}}, перевод с турецкого"
+      funds:
+        title: "Что должно быть готово до первого клиента"
+        text: "Эти условия названы в заметке о выпуске в репозитории. Выпуск состоится только после выполнения всех условий."
+      gate-data:
+        title: "Гарантии для данных обеспечены"
+        text: "Реальные персональные данные из Турции остаются заблокированными, пока не появится гарантия для их передачи. Одобрение должен дать юрист."
+      gate-test:
+        title: "Сквозной тест пройден"
+        text: "Полный сценарий должен пройти в среде rc. rc является последней средой перед эксплуатацией."
+      gate-ops:
+        title: "Эксплуатация подготовлена"
+        text: "Мощности и мониторинг настроены. Решения по безопасности записаны. Проверка безопасности в конвейере CI работает."
+      gate-invoice:
+        title: "Собственные турецкие электронные счета"
+        text: "До первой продажи в Турции мы должны уметь выставлять собственные счета как e-Fatura или e-Arşiv. {{product}} не предлагает клиентам электронное выставление счетов."
+      gate-approval:
+        title: "Письменное одобрение"
+        text: "Владелец продукта письменно одобряет выпуск. Одобрение вносится в журнал проекта."
+      family:
+        title: "AtonotA, {{product}} и {{idp}}"
+        text: "Одна компания и два продукта, намеренно связанные друг с другом."
+      fam-holding:
+        title: "За ними стоит AtonotA"
+        text: "AtonotA ({{company_name}}) является компанией, которая стоит за обоими продуктами. Оба продукта имеют открытый исходный код. Их код лежит в открытых репозиториях."
+      fam-product:
+        title: "{{product}} закладывает основу"
+        text: "Арендаторы, права доступа, подписки и ИИ с одобрением составляют основу для SaaS-приложений."
+      fam-idp:
+        title: "{{idp}} отвечает за вход"
+        text: "Продукт идентификации обеспечивает вход людей по OIDC. Администраторам платформы при каждом входе нужен ключ доступа (passkey) или аппаратный ключ."
+      fam-loop:
+        title: "Связаны намеренно"
+        text: "30 ноября 2026 г. владелец продукта решил, что два продукта связаны намеренно. Один уровень {{idp}} будет построен на SDK {{product}}, после завершения самого SDK. Эта работа ещё не начата."
+      facts:
+        title: "Что мы можем доказать"
+        text: "Каждая строка опирается на репозиторий продукта или на заявления владельца проекта."
+        caption: "Доказуемые факты о {{product}}"
+        columns: ["Тема", "Факт"]
+        rows:
+          - ["Компания", "За {{product}} и {{idp}} стоит {{company_name}}."]
+          - ["Лицензия", "Ядро распространяется по MIT. Одно расширение для панели управления хостингом распространяется по AGPL-3.0."]
+          - ["Состояние кода", "Влит и протестирован. Ни одна среда не установлена."]
+          - ["Хостинг", "Запланирован у европейского облачного провайдера."]
+          - ["Рынок и языки", "Открытый рынок: Турция. Интерфейс доступен на английском и турецком языках."]
+          - ["Одобрение выпуска", "Владелец продукта письменно одобряет каждый выпуск."]
+          - ["Эксплуатация", "Руководитель DevOps выкатывает версии и откатывает их."]
+          - ["Финансовые показатели", "Мы не публикуем выручку, раунды финансирования или доли участия."]
+      timeline:
+        title: "Вехи из документов проекта"
+      tl-security:
+        title: "Требования безопасности"
+        text: "Проект записывает свои требования безопасности. Например, клиент не может видеть данные другого клиента, потому что у каждого своя база данных."
+      tl-release:
+        title: "Правила выпуска и эксплуатации"
+        text: "Заметка об одобрении выпуска и развёртывании переносится в репозиторий. Она устанавливает, что одобряет владелец продукта, а выкатывает руководитель DevOps."
+      tl-linked:
+        title: "Два продукта, намеренно связанные"
+        text: "Владелец продукта решает, что по умолчанию {{product}} обеспечивает вход людей через {{idp}}."
+      tl-count:
+        title: "Подсчёт"
+        text: "Основная ветка находится на слиянии pull request 718. Все цифры на этой странице относятся к этому дню."
+      governance:
+        title: "Как принимаются решения"
+        text: "Четыре правила из документов проекта."
+      gov-records:
+        title: "Решения в письменном виде"
+        text: "Каждое архитектурное решение записано в пронумерованной записи. Решения по проекту записаны в журнале проекта."
+      gov-release:
+        title: "Нет выпуска без одобрения"
+        text: "Выпуск одобряет только владелец продукта, и делает это письменно."
+      gov-roles:
+        title: "Разделённые роли"
+        text: "Команда разработки пишет код. Руководитель DevOps выкатывает его. Владелец продукта одобряет."
+      gov-licence:
+        title: "Открытый исходный код"
+        text: "Ядро распространяется по MIT, одно расширение для панели управления хостингом по AGPL-3.0."
+      links:
+        title: "Читайте дальше"
+      link-atonota:
+        title: "Перейти на сайт AtonotA"
+        text: "Сайт компании AtonotA."
+      link-news:
+        title: "О владельце проекта: AtonotA"
+        text: "Что мы можем доказать об AtonotA, без цифр и прогнозов."
+      link-governance:
+        title: "Корпоративное управление"
+        text: "Роли, права на решения и правила в одном обзоре."
+      contact:
+        title: "Свяжитесь с нами"
+        md: "У вас есть вопросы об AtonotA или о состоянии продукта? Напишите нам через контактную форму."
+        button: "Связаться"

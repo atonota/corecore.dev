@@ -92,7 +92,7 @@ translations:
         text: "Die Testphase dauert 14 Tage. Danach ist die Anwendung nur noch lesbar. Der automatische Abgleich der Tarife ist noch nicht angeschlossen."
       billing:
         title: "Bezahlung und Rechnungen"
-        text: "Das System prüft die Signatur jeder Zahlungsmeldung. Eine Zahlung wird genau einmal verbucht. Der Start des Bezahlvorgangs und die türkische E-Rechnung sind geplant."
+        text: "Das System prüft die Signatur jeder Zahlungsmeldung. Eine Zahlung wird genau einmal verbucht. Der Start des Bezahlvorgangs ist geplant. {{product}} stellt keine türkischen E-Rechnungen für Kunden aus."
       identity:
         title: "Identität und Berechtigungen"
         text: "Die Anmeldung läuft über {{idp}}, den Identitätsdienst von {{product}}. Berechtigungen prüft immer der Server."
@@ -214,7 +214,7 @@ translations:
         text: "The trial lasts 14 days. After that, the application is read-only. The automatic plan sync is not connected yet."
       billing:
         title: "Payment and invoices"
-        text: "The system checks the signature of every payment notice. A payment is applied exactly once. Starting a checkout and the Turkish e-invoice are planned."
+        text: "The system checks the signature of every payment notice. A payment is applied exactly once. Starting a checkout is planned. {{product}} does not issue Turkish e-invoices for customers."
       identity:
         title: "Identity and permissions"
         text: "Sign-in runs through {{idp}}, the identity service of {{product}}. The server always checks permissions."
@@ -336,7 +336,7 @@ translations:
         text: "Deneme süresi 14 gündür. Süre bitince uygulamada yalnız okuma yapılır. Planların otomatik eşitlenmesi henüz bağlanmadı."
       billing:
         title: "Ödeme ve fatura"
-        text: "Sistem her ödeme bildiriminin imzasını denetler. Sistem bir ödemeyi yalnız bir kez işler. Ödemeyi başlatma adımı ve e-Fatura daha sonra gelecek."
+        text: "Sistem her ödeme bildiriminin imzasını denetler. Sistem bir ödemeyi yalnız bir kez işler. Ödemeyi başlatma adımı daha sonra gelecek. {{product}} müşteriler için e-Fatura kesmez."
       identity:
         title: "Kimlik ve yetki"
         text: "Kişiler {{idp}} ile giriş yapar. {{idp}}, {{product}} ürününün kimlik hizmetidir. Yetkileri her zaman sunucu denetler."
@@ -410,3 +410,125 @@ translations:
         a: "{{product}} girişi varsayılan olarak {{idp}} ile yapar. Uygulama çatısının kendi girişi her sitede kapatılabilir. Şirket kendi kurumsal kimlik sağlayıcısını da bağlayabilir. Şirket bu girişi üyeleri için zorunlu yapabilir."
       - q: "Bir kiracının verisi nerede durur?"
         a: "Her kiracının kendi sitesi ve kendi veritabanı vardır. Yönetilen hizmet için Avrupalı bir bulut sağlayıcısı planlandı. Bulut sağlayıcısı, sunucu kiralayan bir şirkettir."
+  ru-RU:
+    status: published
+    slug: sdk
+    title: "{{product}} SDK"
+    summary: "SDK на Python для многоарендного бизнес-ПО. Арендаторы, вход, права доступа и ИИ с подтверждением человека встроены и покрыты тестами."
+    blocks:
+      problem:
+        md: |
+          Каждому многоарендному бизнес-приложению нужна одна и та же основа. Арендаторы должны быть отделены друг от друга. Люди должны входить безопасно. Права доступа должны быть верными. Многие команды заново строят эту основу для каждого продукта. И каждый раз ошибки появляются в новом месте.
+
+          {{product}} строит эту основу один раз. SDK работает на сервере и написан на Python. Он опирается на фреймворк приложений. Ваша команда пишет только бизнес-логику своего приложения. Разделение арендаторов, вход, права доступа и ИИ с подтверждением даёт SDK.
+
+          Подробности описаны на этих страницах:
+
+          - [Многоарендность](/~features/multi-tenancy)
+          - [Идентификация и доступ](/~features/identity-access)
+          - [SDK и API](/~features/api-sdk)
+          - [Локализация для Турции](/~features/localisation)
+      integrations:
+        md: |
+          - **Фреймворк приложений и ERP-приложение.** На этой основе работает сайт каждого арендатора.
+          - **OIDC.** Вход проходит через {{idp}}. Компания может подключить своего корпоративного поставщика идентификации.
+          - **OpenAPI 3.1.** 27 файлов контрактов описывают 241 операцию. Подсчёт сделан 25 декабря 2026 г. Все точки доступа пока экспериментальные. Ни одна ещё не закреплена как стабильная.
+          - **MCP (Model Context Protocol).** ИИ-агенты обращаются к {{product}} по этому протоколу.
+          - **Подписанные вебхуки.** Система подписывает исходящие сообщения с помощью HMAC.
+      pricing:
+        md: |
+          Исходный код открыт. Ядро распространяется по лицензии MIT. Одно расширение панели управления хостингом распространяется по лицензии AGPL-3.0. {{app}} — отдельное приложение по лицензии GPL-3.0.
+
+          У управляемого сервиса четыре тарифа: Deneme (пробный, 14 дней), Başlangıç (стартовый), Büyüme (рост) и Kurumsal (корпоративный). Стартовый тариф стоит 400 долларов США в месяц, тариф «Рост» стоит 750 долларов США в месяц. Пределы тарифов указаны на странице [{{product}} Cloud](/~products/cloud).
+    texts:
+      tenants:
+        title: "Арендаторы и тарифы"
+        text: "Арендатор — это компания, которая пользуется {{product}}. У каждого арендатора свой сайт со своей базой данных."
+      site-per-tenant:
+        title: "Один сайт на арендатора"
+        text: "Компания запрашивает свой сайт через API. Повторный запрос не создаёт второй сайт."
+      custom-domain:
+        title: "Собственный домен"
+        text: "Компания может подключить свой домен. Владение доменом она подтверждает записью DNS TXT."
+      reseller:
+        title: "Реселлеры"
+        text: "Реселлер видит свои компании-клиенты и состояние их сайтов. Бизнес-данные клиентов он никогда не видит."
+      plans-trial:
+        title: "Тарифы и пробный период"
+        text: "Пробный период длится 14 дней. После этого приложение доступно только для чтения. Автоматическая синхронизация тарифов пока не подключена."
+      billing:
+        title: "Оплата и счета"
+        text: "Система проверяет подпись каждого уведомления об оплате. Каждый платёж учитывается ровно один раз. Запуск оформления оплаты запланирован. {{product}} не выставляет клиентам турецкие электронные счета."
+      identity:
+        title: "Идентификация и права доступа"
+        text: "Вход проходит через {{idp}}, сервис идентификации {{product}}. Права доступа всегда проверяет сервер."
+      idp-sign-in:
+        title: "Вход через {{idp}}"
+        text: "Вход работает по OIDC с PKCE. Сервер проверяет издателя, получателя и подпись каждого токена."
+      sso:
+        title: "Выход на всех сайтах"
+        text: "Когда человек выходит из {{idp}}, сессия на подключённых сайтах тоже завершается. Если это уведомление потеряется, сервер проверяет сессию при каждом запросе."
+      persistent-id:
+        title: "Постоянный идентификатор пользователя"
+        text: "Система узнаёт человека по постоянному идентификатору, а не по адресу электронной почты. Новый адрес почты не меняет этот идентификатор."
+      step-up:
+        title: "Повторный вход для важных действий"
+        text: "Перед важным действием система просит войти заново. Администраторы платформы при каждом входе используют ключ доступа или аппаратный ключ."
+      record-field-permissions:
+        title: "Права на записи и поля"
+        text: "Роль открывает действие. Правило доступа сужает круг записей. Уровень поля закрывает отдельные поля. Всё это решает сервер."
+      ai:
+        title: "ИИ с подтверждением человека"
+        text: "ИИ работает с правами самого человека. Каждое действие записи начинается как предложение с предпросмотром."
+      preview-approve:
+        title: "Предпросмотр и подтверждение"
+        text: "Человек подтверждает предложение. Затем сервер заново строит предпросмотр. Если что-то изменилось, сервер не выполняет предложение."
+      ai-provider:
+        title: "Своё подключение к модели"
+        text: "Компания может настроить своё подключение к модели. Система хранит ключ в зашифрованном виде и отдельно для каждой компании."
+      ai-log:
+        title: "Журнал действий ИИ"
+        text: "Система записывает каждый вызов, отказ, подтверждение и откат. Аргументы вызова она хранит только в виде хеша."
+      kvkk:
+        title: "Инструменты для KVKK"
+        text: "KVKK — турецкий закон о защите персональных данных. Эти инструменты закрывают часть его требований внутри системы."
+      retention-requests:
+        title: "Копия данных и срок хранения"
+        text: "Человек после входа может запросить копию своих персональных данных. Системный менеджер вручную удаляет просроченные записи без юридического запрета на удаление."
+      anonymisation:
+        title: "Удаление учётной записи"
+        text: "Система отключает учётную запись, а затем обезличивает поля, по которым можно узнать человека. Бизнес-записи сохраняются."
+      tenant-exit:
+        title: "Когда арендатор уходит"
+        text: "Администратор скачивает все записи и вложения одним архивом. Когда компания закрывается, весь доступ прекращается. Данные сохраняются."
+      terms-record:
+        title: "Запись о принятых условиях"
+        text: "Система хранит, какую версию условий принял человек. Эту запись нельзя изменить. API для неё пока нет."
+      apps:
+        title: "Приложения на SDK"
+        text: "Каждое приложение регистрируется как модуль. Модуль явно перечисляет разрешённые ему действия."
+      app-modules:
+        title: "Управление модулями"
+        text: "Администраторы включают и выключают модули. Перед установкой система проверяет совместимость. Перед удалением она показывает, что будет удалено."
+      api-contracts:
+        title: "Контракты API"
+        text: "27 файлов OpenAPI описывают 241 операцию. Подсчёт сделан 25 декабря 2026 г. Все точки доступа пока экспериментальные."
+      webhooks:
+        title: "Подписанные вебхуки"
+        text: "Когда происходит событие, система отправляет подписанное сообщение другой программе. Она пытается доставить его не более трёх раз."
+      mobile-sync:
+        title: "Офлайн-синхронизация для мобильных устройств"
+        text: "Сервер поддерживает офлайн-синхронизацию для мобильных установок. Администратор может отозвать установку. Собственного мобильного приложения в составе нет."
+      hrms-tr:
+        title: "{{app}}, первое приложение"
+        text: "{{app}} — отдельное HR-приложение для Турции. Оно начинается с заявлений на отпуск и их согласования. {{app}} распространяется по лицензии GPL-3.0 и находится в собственном репозитории."
+      operator-panel:
+        title: "Инструменты для операторов"
+        text: "Операторы управляют сайтами арендаторов в панели управления хостингом. Локальный инструмент готовит типовые задачи, а человек подтверждает каждую. Его ещё не проверяли с работающей панелью."
+    faq:
+      - q: Можно ли установить SDK уже сегодня?
+        a: Готового пакета пока нет. Код влит в основную ветку репозитория продукта и протестирован. Среды ещё не установлены. Установку выполняет наш руководитель DevOps.
+      - q: Обязательно ли использовать {{idp}} для входа?
+        a: "{{idp}} — стандартный способ входа в {{product}}. Локальный вход фреймворка приложений можно выключить для отдельного сайта. Компания также может подключить своего корпоративного поставщика идентификации и сделать его обязательным для своих сотрудников."
+      - q: Где хранятся данные арендатора?
+        a: У каждого арендатора свой сайт и своя база данных. Для управляемого сервиса запланирован европейский облачный провайдер.

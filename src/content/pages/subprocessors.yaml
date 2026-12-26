@@ -2,73 +2,150 @@ id: subprocessors
 type: page
 owner: site-team
 legal: true
-# Real state on 26 December 2026: the websites run on GitHub Pages. The product is not deployed,
-# so no sub-processor processes customer data yet. The list follows before the first customer data.
+# Owner's decision of 26 December 2026: the legal pages name the providers (legal requirement).
+# The hosting provider's name is allowed only here, in privacy.yaml, data_processing.yaml and
+# llms-full.txt (scripts/white-label-hashes.json, allowIn). Not decided yet, so not written: the region
+# of the AWS servers and the email provider of the product. No provider and no payment row for Russia.
+# Real state: the websites run on GitHub Pages. The product is not deployed, so no provider
+# processes customer data yet.
 sections:
-  - { id: list, type: table }
   - { id: product, type: prose }
+  - { id: list, type: table }
+  - { id: location, type: prose }
   - { id: changes, type: prose }
 translations:
   de-DE:
     status: published
     title: Unterauftragsverarbeiter
-    summary: Die Website läuft über GitHub Pages. Das Produkt ist noch nicht installiert, daher verarbeitet heute kein Dienstleister Kundendaten.
+    summary: Diese Liste nennt die Dienstleister für Server, Zahlungen und Websites. Das Produkt ist noch nicht installiert. Heute verarbeitet niemand Kundendaten.
     texts:
-      list:
-        title: Dienst dieser Website
-        text: Diese Website nutzt heute genau einen Dienst eines anderen Anbieters. Die IP-Adresse ist die Adresse Ihres Geräts im Internet.
-        caption: Dienst, den diese Website nutzt, mit Zweck und betroffenen Daten
-        columns: [Dienst, Zweck, Daten]
-        rows:
-          - [GitHub Pages (GitHub), Liefert diese Website aus, "IP-Adresse beim Seitenaufruf, die GitHub aus Sicherheitsgründen speichern kann"]
       product:
-        title: Das Produkt
+        title: Der Stand heute
         md: |
-          {{product}} ist noch nicht installiert. Heute verarbeitet kein Unterauftragsverarbeiter Kundendaten.
+          {{product}} ist noch nicht installiert. Heute verarbeitet kein Dienstleister Kundendaten. Die Liste unten gilt, sobald der Dienst läuft.
 
           Ein Unterauftragsverarbeiter ist ein anderes Unternehmen, das Daten in unserem Auftrag verarbeitet.
+      list:
+        title: Unsere Dienstleister
+        text: Diese Dienstleister arbeiten für {{product}}, für den Anmeldedienst {{idp}} und für unsere Websites. Die IP-Adresse ist die Adresse Ihres Geräts im Internet.
+        caption: Dienstleister mit Aufgabe und betroffenen Daten
+        columns: [Dienstleister, Aufgabe, Daten]
+        rows:
+          - [Hetzner, "Server für {{product}} und für {{idp}}", "Daten der Kundenfirmen und Anmeldedaten"]
+          - [Amazon Web Services (AWS), Weitere Server, Daten auf diesen Servern]
+          - [iyzico, Kartenzahlungen in der Türkei, Angaben für die Zahlung]
+          - [Paddle, "Verkauf außerhalb der Türkei. Paddle ist dort der Händler (Merchant of Record): Paddle verkauft den Dienst und stellt die Rechnung aus.", Angaben für Zahlung und Rechnung]
+          - [GitHub Pages (GitHub), Liefert unsere Websites aus, "IP-Adresse beim Seitenaufruf, die GitHub aus Sicherheitsgründen speichern kann"]
+      location:
+        title: Wo die Daten liegen
+        md: |
+          - Hetzner ist ein Unternehmen mit Sitz in Deutschland.
+          - Für die Server bei AWS ist die Region noch nicht festgelegt.
+          - Echte personenbezogene Daten aus der Türkei gehen erst auf Server im Ausland, wenn eine Schutzmaßnahme nach dem türkischen Datenschutzgesetz KVKK besteht. Diese Schutzmaßnahme bereiten wir vor.
+
+          Mehr dazu steht im [Datenschutzhinweis](/~page/privacy) und im [Auftragsverarbeitungsvertrag](/~page/data_processing).
       changes:
-        title: Wann die Liste erscheint
-        md: Wir veröffentlichen die Liste der Unterauftragsverarbeiter auf dieser Seite. Das geschieht, bevor die ersten Kundendaten verarbeitet werden.
+        title: Änderungen
+        md: Bevor ein neuer Dienstleister Daten verarbeitet, nehmen wir ihn in diese Liste auf.
   en-GB:
     status: published
     title: Sub-processors
-    summary: The website runs on GitHub Pages. The product is not deployed yet, so no provider processes customer data today.
+    summary: This list names the providers for servers, payments and the websites. The product is not deployed yet, so no provider processes customer data today.
     texts:
-      list:
-        title: The service this website uses
-        text: Today this website uses exactly one service from another provider. An IP address is your device's address on the internet.
-        caption: The service this website uses, with its purpose and the data involved
-        columns: [Service, Purpose, Data]
-        rows:
-          - [GitHub Pages (GitHub), Serves this website, "IP address when a page is opened, which GitHub may store for security reasons"]
       product:
-        title: The product
+        title: Where things stand today
         md: |
-          {{product}} is not deployed yet. No sub-processor processes customer data today.
+          {{product}} is not deployed yet. No provider processes customer data today. The list below applies once the service runs.
 
           A sub-processor is another company that processes data on our behalf.
+      list:
+        title: Our providers
+        text: These providers work for {{product}}, for the sign-in service {{idp}} and for our websites. An IP address is your device's address on the internet.
+        caption: Providers with their task and the data involved
+        columns: [Provider, Task, Data]
+        rows:
+          - [Hetzner, "Servers for {{product}} and for {{idp}}", "Data of customer companies and sign-in data"]
+          - [Amazon Web Services (AWS), Further servers, Data on these servers]
+          - [iyzico, Card payments in Türkiye, Details needed for the payment]
+          - [Paddle, "Sales outside Türkiye. There Paddle is the Merchant of Record: Paddle sells the service and issues the invoice.", Details needed for payment and invoice]
+          - [GitHub Pages (GitHub), Serves our websites, "IP address when a page is opened, which GitHub may store for security reasons"]
+      location:
+        title: Where the data is
+        md: |
+          - Hetzner is a company based in Germany.
+          - The region of the servers at AWS is not decided yet.
+          - Real personal data from Türkiye goes to servers abroad only once a safeguard under KVKK, the Turkish data protection law, is in place. We are preparing this safeguard.
+
+          You will find more in the [privacy notice](/~page/privacy) and in the [data processing agreement](/~page/data_processing).
       changes:
-        title: When the list appears
-        md: We will publish the list of sub-processors on this page. We will do so before the first customer data is processed.
+        title: Changes
+        md: Before a new provider processes data, we add it to this list.
   tr-TR:
     status: published
     title: Alt veri işleyenler
-    summary: Bu site GitHub Pages üzerinde çalışır. Ürün henüz kurulmadı. Bu yüzden bugün hiçbir şirket müşteri verisi işlemez.
+    summary: Bu liste sunucu, ödeme ve site hizmeti veren şirketleri gösterir. Ürün henüz kurulmadı. Bu yüzden bugün hiçbir şirket müşteri verisi işlemez.
     texts:
-      list:
-        title: Bu sitenin kullandığı hizmet
-        text: Bu site bugün başka bir sağlayıcının yalnız bir hizmetini kullanır. IP adresi, cihazınızın internetteki adresidir.
-        caption: Bu sitenin kullandığı hizmet, amacı ve ilgili veriler
-        columns: [Hizmet, Amaç, Veri]
-        rows:
-          - [GitHub Pages (GitHub), Bu siteyi yayımlar., "Sayfa açılınca IP adresi. GitHub bu adresi güvenlik için kaydedebilir."]
       product:
-        title: Ürün
+        title: Bugünkü durum
         md: |
-          {{product}} henüz kurulmadı. Bugün hiçbir alt veri işleyen müşteri verisi işlemez.
+          {{product}} henüz kurulmadı. Bugün hiçbir şirket müşteri verisi işlemez. Aşağıdaki liste hizmet çalışmaya başlayınca geçerli olur.
 
           Alt veri işleyen, verileri bizim adımıza işleyen başka bir şirkettir.
+      list:
+        title: Hizmet aldığımız şirketler
+        text: Bu şirketler {{product}} için çalışır. Bu şirketler giriş hizmeti {{idp}} ve sitelerimiz için de çalışır. IP adresi, cihazınızın internetteki adresidir.
+        caption: Hizmet aldığımız şirketler, işleri ve ilgili veriler
+        columns: [Şirket, İş, Veri]
+        rows:
+          - [Hetzner, "{{product}} ve {{idp}} için sunucu sağlar.", Müşteri şirketlerin verileri ve giriş verileri]
+          - [Amazon Web Services (AWS), Başka sunucular sağlar., Bu sunuculardaki veriler]
+          - [iyzico, Türkiye'deki kart ödemelerini alır., Ödeme için gereken bilgiler]
+          - [Paddle, "Türkiye dışındaki satışları yapar. Satıcı Paddle olur. Faturayı da Paddle keser.", Ödeme ve fatura için gereken bilgiler]
+          - [GitHub Pages (GitHub), Sitelerimizi yayımlar., "Sayfa açılınca IP adresi. GitHub bu adresi güvenlik için kaydedebilir."]
+      location:
+        title: Veriler nerede durur?
+        md: |
+          - Hetzner, merkezi Almanya'da olan bir şirkettir.
+          - AWS sunucularının bölgesi henüz seçilmedi.
+          - Türkiye'deki kişilerin gerçek verileri hemen yurt dışına gitmez. Önce KVKK'nın istediği güvence kurulur. KVKK, Türkiye'deki kişisel veri kanunudur. Bu güvenceyi hazırlıyoruz.
+
+          Ayrıntıları [gizlilik bildiriminde](/~page/privacy) okuyabilirsiniz. [Veri işleme sözleşmesi](/~page/data_processing) de ayrıntıları anlatır.
       changes:
-        title: Liste ne zaman yayımlanır?
-        md: Alt veri işleyenlerin listesini bu sayfada yayımlayacağız. İlk müşteri verisi işlenmeden önce listeyi yayımlayacağız.
+        title: Değişiklikler
+        md: Yeni bir şirket veri işlemeden önce o şirketi bu listeye ekleriz.
+  ru-RU:
+    status: published
+    title: Субобработчики
+    summary: Здесь перечислены поставщики серверов, платежей и сайтов. Продукт ещё не развёрнут, поэтому сегодня ни один поставщик не обрабатывает данные клиентов.
+    texts:
+      product:
+        title: Текущее положение
+        md: |
+          {{product}} ещё не развёрнут. Сегодня ни один поставщик не обрабатывает данные клиентов. Список ниже начнёт действовать, когда сервис заработает.
+
+          Субобработчиком называется другая компания, которая обрабатывает данные по нашему поручению.
+      list:
+        title: Наши поставщики
+        text: Эти поставщики работают для {{product}}, для сервиса входа {{idp}} и для наших сайтов. IP-адрес означает адрес вашего устройства в интернете.
+        caption: Поставщики, их задачи и затрагиваемые данные
+        columns: [Поставщик, Задача, Данные]
+        rows:
+          - [Hetzner, "Серверы для {{product}} и для {{idp}}", "Данные компаний-клиентов и данные входа"]
+          - [Amazon Web Services (AWS), Дополнительные серверы, Данные на этих серверах]
+          - [iyzico, Оплата картой в Турции, "Данные, необходимые для оплаты"]
+          - [Paddle, "Продажи за пределами Турции. Там Paddle выступает как Merchant of Record, то есть продавец по договору. Paddle продаёт сервис и выставляет счёт.", Данные для оплаты и счёта]
+          - [GitHub Pages (GitHub), Размещает наши сайты, "IP-адрес при открытии страницы. GitHub может хранить его в целях безопасности."]
+      location:
+        title: Где находятся данные
+        md: |
+          - Компания Hetzner находится в Германии.
+          - Регион серверов AWS ещё не выбран.
+          - Реальные персональные данные из Турции попадут на зарубежные серверы только после того, как появится гарантия по KVKK, закону Турции о защите данных. Мы готовим эту гарантию.
+
+          Подробнее читайте в [политике обработки персональных данных](/~page/privacy) и в [соглашении об обработке данных](/~page/data_processing).
+      changes:
+        title: Изменения
+        md: |
+          Прежде чем новый поставщик начнёт обрабатывать данные, мы добавим его в этот список.
+
+          Регион для России ещё не работает. Список поставщиков для России мы опубликуем до запуска.

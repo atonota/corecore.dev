@@ -47,9 +47,11 @@ translations:
       - Eine Person mit dem passenden Recht importiert das amtliche tägliche Kursblatt von Hand. Das System lehnt ein Kursblatt ab, das älter als sieben Tage ist oder in der Zukunft liegt.
       - Das System legt türkische Umsatzsteuervorlagen für 20, 10 und 1 Prozent an. Es macht sie nicht zum Standard. Die Person wählt die passende Vorlage.
 
+      {{product}} bietet keine türkischen E-Rechnungen für Kunden an. Wir stellen nur unsere eigenen Rechnungen als e-Fatura oder e-Arşiv aus.
+
       ## Geplant
 
-      Regionsverwaltung, ein Übersetzungsablauf, Schrift von rechts nach links und Pluralregeln sind geplant. Die türkische E-Rechnung ist ebenfalls geplant.
+      Regionsverwaltung, ein Übersetzungsablauf, Schrift von rechts nach links und Pluralregeln sind geplant.
 
       ## Stand
 
@@ -102,9 +104,11 @@ translations:
       - A person with the right permission imports the official daily rate bulletin by hand. The system refuses a bulletin that is older than seven days or dated in the future.
       - The system adds Turkish VAT templates for 20, 10 and 1 per cent. It does not make them the default. The person picks the right template.
 
+      {{product}} does not offer Turkish e-invoicing for customers. We issue only our own invoices as e-Fatura or e-Arşiv.
+
       ## Planned
 
-      Region management, a translation workflow, right-to-left scripts and plural rules are planned. Turkish e-invoicing is also planned.
+      Region management, a translation workflow, right-to-left scripts and plural rules are planned.
 
       ## Status
 
@@ -157,9 +161,11 @@ translations:
       - Yetkisi olan kişi resmî günlük kur listesini elle aktarır. Liste yedi günden eskiyse sistem listeyi reddeder. Listenin tarihi gelecekteki bir günse sistem listeyi yine reddeder.
       - Sistem yüzde 20, yüzde 10 ve yüzde 1 için KDV şablonu ekler. KDV, katma değer vergisidir. Sistem bu şablonları varsayılan yapmaz. Kişi uygun şablonu kendisi seçer.
 
+      e-Fatura ve e-Arşiv, elektronik fatura türleridir. {{product}} müşterilere e-Fatura hizmeti sunmaz. Biz yalnız kendi faturalarımızı e-Fatura ya da e-Arşiv olarak keseriz.
+
       ## Planlanan işler
 
-      Bölge yönetimi planlandı. Çeviri iş akışı da planlandı. Sağdan sola yazılan diller ve çoğul kuralları da planlandı. Türkiye için e-fatura da planlandı.
+      Bölge yönetimi planlandı. Çeviri iş akışı da planlandı. Sağdan sola yazılan diller ve çoğul kuralları da planlandı.
 
       ## Bugünkü durum
 
@@ -171,3 +177,60 @@ translations:
         a: Evet. Arama, noktalı ve noktasız I harfi için Türkçe kuralları uygular.
       - q: Tam il ve ilçe listesi üründe var mı?
         a: Hayır. Yönetici doğrulanmış listeyi yükler. Liste yüklenene kadar olağan adres kuralları geçerlidir.
+  ru-RU:
+    status: published
+    slug: lokalizatsiya-dlya-turtsii
+    title: Локализация для Турции
+    summary: "Турецкие форматы чисел, дат, денежных сумм, телефонов и адресов. Поиск правильно различает турецкие буквы I с точкой и без точки."
+    body: |
+      У {{product}} два языка продукта: английский и турецкий. Русского интерфейса пока нет. Локаль по умолчанию — en-GB. Первый открытый рынок — Турция. Покупка возможна только на открытом рынке.
+
+      ## Числа, даты и деньги
+
+      Система показывает числа, даты и суммы в турецком формате.
+
+      - Число выглядит так: 1.234,50.
+      - Дата выглядит так: 25.12.2026.
+      - Сумма в лирах выглядит так: ₺1.250,05.
+
+      Ввод даты следует порядку языка: день, месяц, год. Система проверяет реальное число дней в каждом месяце. 29 февраля она принимает только в високосный год. Неверная дата никогда не переносится на следующий месяц.
+
+      ## Часовой пояс
+
+      Система хранит момент времени один раз. Она показывает этот момент в часовом поясе каждого человека. Поздний вечер по UTC в Турции может уже быть следующим днём. Когда человек меняет часовой пояс, сохранённый момент остаётся прежним.
+
+      ## Поиск и перевод
+
+      Поиск следует турецким правилам для буквы I. Поиск по «izmir» находит «İZMİR». Заглавная I без точки соответствует строчной ı без точки, а не i с точкой.
+
+      Если у подписи нет перевода, система показывает её понятный исходный текст. Сырой внутренний ключ никогда не появляется.
+
+      ## Телефон, адрес и идентификационный номер
+
+      - Система хранит турецкий номер телефона в международном формате E.164. Текст для показа хранится отдельно. Система никогда не придумывает недостающие цифры.
+      - Провинция и район связаны. Когда меняется провинция, прежний район очищается. Полного официального списка в составе пока нет. Администратор загружает проверенный список.
+      - В представлениях видны только две последние цифры идентификационного номера.
+      - Налоговые и идентификационные номера проверяются на длину и цифры. Эта проверка не подтверждает личность человека.
+
+      ## Валюта, курсы и налоги
+
+      - Сумма в иностранной валюте хранится вместе с курсом, датой курса и источником курса. Если на дату нет курса, например в праздник, система не берёт сегодняшний курс.
+      - Человек с нужным правом вручную загружает официальный ежедневный бюллетень курсов. Система отклоняет бюллетень старше семи дней или с датой в будущем.
+      - Система добавляет турецкие шаблоны НДС на 20, 10 и 1 процент. Она не делает их шаблонами по умолчанию. Нужный шаблон выбирает человек.
+
+      {{product}} не предлагает клиентам турецкое электронное выставление счетов. Мы оформляем как e-Fatura или e-Arşiv только свои собственные счета.
+
+      ## Запланировано
+
+      Запланированы управление регионами, процесс перевода, письменности с направлением справа налево и правила множественного числа.
+
+      ## Состояние
+
+      Код этих функций влит в основную ветку репозитория продукта и покрыт тестами. Проверка на реальном сайте ещё не проведена. Среды ещё не установлены. Установку выполняет наш руководитель DevOps.
+    faq:
+      - q: На каких языках работает интерфейс продукта?
+        a: На английском и турецком. Русского интерфейса пока нет. Локаль по умолчанию — en-GB.
+      - q: Находит ли поиск слова с İ и ı?
+        a: Да. Поиск следует турецким правилам для I с точкой и без точки.
+      - q: Входит ли в состав полный список провинций и районов?
+        a: Нет. Администратор загружает проверенный список. До этого действуют обычные правила адресов.

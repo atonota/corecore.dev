@@ -18,6 +18,12 @@ export function normalizeBase(value) {
 export const SEARCH_INDEXING = true;
 
 /**
+ * Yandex.Webmaster site verification code (Russian version). It needs the owner's Yandex account; while
+ * it is empty, no verification tag is written. Paste only the code (the content value), not the whole tag.
+ */
+export const YANDEX_VERIFICATION = '';
+
+/**
  * IndexNow key (Bing, Yandex and others): public/<key>.txt holds the same value. It is not a secret;
  * it only proves that pings come from this site. The deploy workflow pings only while
  * SEARCH_INDEXING is true (scripts/indexnow.mjs).
@@ -66,15 +72,17 @@ export const site = {
 
 /**
  * Company settings. The footer and the pages show a field only when it has a value.
- * Today the legal fields hold German placeholder ("Muster") values: `demo: true` marks them,
- * and the demo report (npm run demo:report) lists them until the owner replaces them
- * with verified data and removes the flag.
+ * Real data from the owner (26 December 2026): legal name, address, tax office and tax number.
+ * The footer shows only the name and the address (owner's decision, 1 December 2026); the legal
+ * notice also shows the tax details. Email, telephone, MERSİS number, trade register number,
+ * representatives and the person responsible for content are not given yet: they stay out.
  */
 export const company = {
-  demo: true,
-  legal_company_name: 'Musterfirma GmbH',
-  registered_address: 'Musterstraße 1, 12345 Musterstadt',
-  registration_number: 'Amtsgericht Musterstadt, HRB 123456',
+  legal_company_name: 'AtonotA Arge Teknolojileri A.Ş.',
+  registered_address:
+    'Woop Point Hazır Ofis Hizmetleri A.Ş. Deposite Şubesi, İkitelli OSB Mah., Giyim Sanatkarları 1A Blok Sk., Giyim Sanatkarları Tic. Merkezi 1A Blok No:1 A-Blok 1B023, 34490 Başakşehir, İstanbul, Türkiye',
+  tax_office: 'Halkalı Vergi Dairesi',
+  tax_number: '5050332467',
   // Real profile addresses only. The platform name is shown as written link text.
   social_links: [{ platform: 'GitHub', url: githubOrgUrl }],
   contact_channels: {
