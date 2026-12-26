@@ -50,8 +50,8 @@ translations:
           Mit Ihrer Einwilligung messen wir, wie diese Website genutzt wird. So sehen wir, welche Seiten gelesen werden und wo etwas nicht funktioniert. Diese Werkzeuge setzen wir ein:
 
           - **Google Tag Manager** von Google. Der Dienst lädt die drei Werkzeuge in die Seite. Beim Laden erhält Google Ihre IP-Adresse.
-          - **Google Analytics 4** von Google. Das Werkzeug zählt Seitenaufrufe und Sitzungen.
-          - **Yandex Metrica** von Yandex. Das Werkzeug zählt Seitenaufrufe und kann Klicks und Bewegungen auf der Seite aufzeichnen.
+          - **Google Analytics 4** von Google. Das Werkzeug zählt Seitenaufrufe und Sitzungen. Google bewahrt die Ereignisdaten 14 Monate auf. Google Signals und die Verknüpfung mit Werbediensten sind ausgeschaltet.
+          - **Yandex Metrica** von Yandex. Das Werkzeug zählt Seitenaufrufe. Seine Sitzungsaufzeichnung ist ausgeschaltet.
           - **Microsoft Clarity** von Microsoft. Das Werkzeug zeichnet Klicks, Scrollen und Bewegungen auf der Seite auf.
 
           Die Werkzeuge erhalten dabei zum Beispiel die besuchte Adresse, Angaben zu Browser und Gerät, Ihre IP-Adresse und eine zufällige Kennung aus einem Cookie. Welche Cookies das sind, steht in der [Cookie-Richtlinie](/~page/cookies).
@@ -121,8 +121,8 @@ translations:
           With your consent, we measure how this website is used. This shows us which pages are read and where something does not work. We use these tools:
 
           - **Google Tag Manager** from Google. The service loads the three tools into the page. When it loads, Google receives your IP address.
-          - **Google Analytics 4** from Google. The tool counts page views and sessions.
-          - **Yandex Metrica** from Yandex. The tool counts page views and can record clicks and movements on the page.
+          - **Google Analytics 4** from Google. The tool counts page views and sessions. Google keeps the event data for 14 months. Google Signals and the links to advertising services are switched off.
+          - **Yandex Metrica** from Yandex. The tool counts page views. Its session recording is switched off.
           - **Microsoft Clarity** from Microsoft. The tool records clicks, scrolling and movements on the page.
 
           The tools receive, for example, the address you visit, details about your browser and device, your IP address and a random identifier from a cookie. The [cookie policy](/~page/cookies) lists these cookies.
@@ -192,8 +192,8 @@ translations:
           Onay verirseniz bu sitenin nasıl kullanıldığını ölçeriz. Böylece hangi sayfaların okunduğunu görürüz. Bir şeyin nerede çalışmadığını da görürüz. Şu araçları kullanırız:
 
           - **Google Tag Manager** Google'ın hizmetidir. Bu hizmet üç aracı sayfaya yükler. Hizmet yüklenirken Google IP adresinizi alır.
-          - **Google Analytics 4** Google'ın aracıdır. Araç sayfa açılışlarını ve ziyaretleri sayar.
-          - **Yandex Metrica** Yandex'in aracıdır. Araç sayfa açılışlarını sayar. Araç sayfadaki tıklamaları ve hareketleri de kaydedebilir.
+          - **Google Analytics 4** Google'ın aracıdır. Araç sayfa açılışlarını ve ziyaretleri sayar. Google olay verilerini 14 ay saklar. Google Signals kapalıdır. Reklam hizmetleriyle bağlantı da kapalıdır.
+          - **Yandex Metrica** Yandex'in aracıdır. Araç sayfa açılışlarını sayar. Aracın ziyaret kaydı özelliği kapalıdır.
           - **Microsoft Clarity** Microsoft'un aracıdır. Araç sayfadaki tıklamaları, kaydırmaları ve hareketleri kaydeder.
 
           Araçlar bazı bilgileri alır. Örneğin açtığınız adresi, tarayıcınızı ve cihazınızı alır. Araçlar IP adresinizi ve bir çerezdeki rastgele numarayı da alır. Bu çerezleri [çerez politikası](/~page/cookies) gösterir.

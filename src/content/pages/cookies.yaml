@@ -59,8 +59,8 @@ translations:
           - [_ga_<ID>, Google (Google Analytics 4), Speichert den Stand der Sitzung., 2 Jahre, Statistik]
           - [_ym_uid, Yandex (Yandex Metrica), Unterscheidet Besucherinnen und Besucher mit einer zufälligen Kennung., 1 Jahr, Statistik]
           - [_ym_d, Yandex (Yandex Metrica), Speichert das Datum des ersten Besuchs., 1 Jahr, Statistik]
-          - [_ym_isad, Yandex (Yandex Metrica), "Prüft, ob ein Werbeblocker aktiv ist.", 2 Tage, Statistik]
-          - [_ym_visorc, Yandex (Yandex Metrica), Wird für die Sitzungsaufzeichnung von Yandex Metrica gebraucht., 30 Minuten, Statistik]
+          - [_ym_isad, Yandex (Yandex Metrica), "Prüft, ob ein Werbeblocker aktiv ist.", 20 Stunden, Statistik]
+          - [_ym_visorc, Yandex (Yandex Metrica), Wird nur für die Sitzungsaufzeichnung von Yandex Metrica gebraucht. Diese Funktion ist auf dieser Website ausgeschaltet., 30 Minuten, Statistik]
           - [_clck, Microsoft (Microsoft Clarity), Speichert die Clarity-Kennung und die Einstellungen für diesen Browser., 1 Jahr, Statistik]
           - [_clsk, Microsoft (Microsoft Clarity), Verbindet mehrere Seitenaufrufe zu einer Sitzung., 1 Tag, Statistik]
       categories:
@@ -69,7 +69,7 @@ translations:
           Der Einwilligungshinweis zeigt drei Kategorien:
 
           - **Notwendig.** Diese Kategorie umfasst die zwei Einträge im lokalen Speicher. Sie ist immer aktiv und braucht keine Einwilligung.
-          - **Statistik.** Diese Kategorie umfasst Google Analytics 4, Yandex Metrica und Microsoft Clarity. Die Werkzeuge zeigen uns, welche Seiten besucht werden und wie die Website genutzt wird. Microsoft Clarity und Yandex Metrica zeichnen dafür auch Klicks und Bewegungen auf der Seite auf.
+          - **Statistik.** Diese Kategorie umfasst Google Analytics 4, Yandex Metrica und Microsoft Clarity. Die Werkzeuge zeigen uns, welche Seiten besucht werden und wie die Website genutzt wird. Microsoft Clarity zeichnet dafür auch Klicks und Bewegungen auf der Seite auf. Die Sitzungsaufzeichnung von Yandex Metrica ist ausgeschaltet.
           - **Marketing.** Die Website nutzt heute kein Marketingwerkzeug. Die Kategorie ist für Werkzeuge vorgesehen, die vielleicht später hinzukommen.
 
           Ein Werkzeug lädt erst, wenn Sie seiner Kategorie zugestimmt haben. Ohne Ihre Einwilligung startet kein Werkzeug.
@@ -158,8 +158,8 @@ translations:
           - [_ga_<ID>, Google (Google Analytics 4), Keeps the state of the session., 2 years, Analytics]
           - [_ym_uid, Yandex (Yandex Metrica), Tells visitors apart with a random identifier., 1 year, Analytics]
           - [_ym_d, Yandex (Yandex Metrica), Records the date of the first visit., 1 year, Analytics]
-          - [_ym_isad, Yandex (Yandex Metrica), Checks whether an ad blocker is active., 2 days, Analytics]
-          - [_ym_visorc, Yandex (Yandex Metrica), Is needed for the session recording of Yandex Metrica., 30 minutes, Analytics]
+          - [_ym_isad, Yandex (Yandex Metrica), Checks whether an ad blocker is active., 20 hours, Analytics]
+          - [_ym_visorc, Yandex (Yandex Metrica), Is needed only for the session recording of Yandex Metrica. This feature is switched off on this website., 30 minutes, Analytics]
           - [_clck, Microsoft (Microsoft Clarity), Keeps the Clarity identifier and the settings for this browser., 1 year, Analytics]
           - [_clsk, Microsoft (Microsoft Clarity), Joins several page views into one session., 1 day, Analytics]
       categories:
@@ -168,7 +168,7 @@ translations:
           The consent notice shows three categories:
 
           - **Necessary.** This category covers the two entries in local storage. It is always on and needs no consent.
-          - **Analytics.** This category covers Google Analytics 4, Yandex Metrica and Microsoft Clarity. The tools show us which pages are visited and how the website is used. For this, Microsoft Clarity and Yandex Metrica also record clicks and movements on the page.
+          - **Analytics.** This category covers Google Analytics 4, Yandex Metrica and Microsoft Clarity. The tools show us which pages are visited and how the website is used. For this, Microsoft Clarity also records clicks and movements on the page. The session recording of Yandex Metrica is switched off.
           - **Marketing.** The website uses no marketing tool today. The category is kept for tools that might be added later.
 
           A tool loads only after you consent to its category. Without your consent, no tool starts.
@@ -257,8 +257,8 @@ translations:
           - [_ga_<ID>, Google (Google Analytics 4), Ziyaretin durumunu saklar., 2 yıl, İstatistik]
           - [_ym_uid, Yandex (Yandex Metrica), Ziyaretçileri rastgele bir numarayla birbirinden ayırır., 1 yıl, İstatistik]
           - [_ym_d, Yandex (Yandex Metrica), İlk ziyaretin tarihini saklar., 1 yıl, İstatistik]
-          - [_ym_isad, Yandex (Yandex Metrica), Reklam engelleyicinin açık olup olmadığını denetler., 2 gün, İstatistik]
-          - [_ym_visorc, Yandex (Yandex Metrica), Yandex Metrica'nın ziyaret kaydı için gerekir., 30 dakika, İstatistik]
+          - [_ym_isad, Yandex (Yandex Metrica), Reklam engelleyicinin açık olup olmadığını denetler., 20 saat, İstatistik]
+          - [_ym_visorc, Yandex (Yandex Metrica), Yalnız Yandex Metrica'nın ziyaret kaydı için gerekir. Bu sitede ziyaret kaydı kapalıdır., 30 dakika, İstatistik]
           - [_clck, Microsoft (Microsoft Clarity), Bu tarayıcının Clarity numarasını ve ayarlarını saklar., 1 yıl, İstatistik]
           - [_clsk, Microsoft (Microsoft Clarity), Birkaç sayfa açılışını tek bir ziyarette birleştirir., 1 gün, İstatistik]
       categories:
@@ -267,7 +267,7 @@ translations:
           Onay bildirimi üç kategori gösterir:
 
           - **Zorunlu.** Bu kategori yerel depolama alanındaki iki kaydı kapsar. Kategori her zaman açıktır ve onay gerektirmez.
-          - **İstatistik.** Bu kategori Google Analytics 4, Yandex Metrica ve Microsoft Clarity araçlarını kapsar. Araçlar hangi sayfaların açıldığını gösterir. Araçlar sitenin nasıl kullanıldığını da gösterir. Microsoft Clarity ve Yandex Metrica bunun için sayfadaki tıklamaları ve hareketleri de kaydeder.
+          - **İstatistik.** Bu kategori Google Analytics 4, Yandex Metrica ve Microsoft Clarity araçlarını kapsar. Araçlar hangi sayfaların açıldığını gösterir. Araçlar sitenin nasıl kullanıldığını da gösterir. Microsoft Clarity bunun için sayfadaki tıklamaları ve hareketleri de kaydeder. Yandex Metrica ziyaret kaydı yapmaz. Bu özellik kapalıdır.
           - **Pazarlama.** Site bugün hiçbir pazarlama aracı kullanmaz. Bu kategori ileride gelebilecek araçlar içindir.
 
           Siz bir kategoriye onay verirseniz o kategorinin aracı yüklenir. Onay vermezseniz hiçbir araç çalışmaz.

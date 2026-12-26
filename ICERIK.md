@@ -164,7 +164,7 @@ Sahip 26 Aralık 2026 Cumartesi günü yeni bir karar verdi. Site ziyaretleri ü
 - Ziyaretçi onayı geri alırsa bant Google Tag Manager'a hemen "denied" bildirir. Bant sonra ölçüm çerezlerini siler. Sayfa yeniden yüklenmez.
 - Yükleyici kod `src/components/ConsentBanner.astro` dosyasındadır. Testler `tests/measurement.spec.ts` dosyasındadır. Testler gerçek ağa çıkmaz.
 
-Google Tag Manager kapsayıcısını hesap sahibi kurar. Yandex Metrica ve Microsoft Clarity etiketleri yalnız istatistik onayıyla çalışmalıdır. Bunun için etiket `consent_update` olayında `consent_analytics` değeri `true` ise çalışır. Yeni bir araç gelirse önce iki yasal sayfayı güncelleyin. Bu sayfalar çerez politikası ve gizlilik bildirimidir.
+Kapsayıcı yayımlandı. Üç etiket de `analytics_storage` onayını ister. Clarity etiketi yüklenince onay alır. Clarity, `consent_analytics` değeri `false` olan `consent_update` olayında onayı kaybeder. Google Analytics 4 olay verilerini 14 ay saklar. Google Signals ve reklam bağlantıları kapalıdır. Yandex Metrica ziyaret kaydı kapalıdır. `_ym_isad` çerezi 20 saat kalır. Yeni bir araç gelirse önce iki yasal sayfayı güncelleyin. Bu sayfalar çerez politikası ve gizlilik bildirimidir.
 
 Bandın metinleri `src/i18n` klasöründeki dosyalarda `consent` başlığı altındadır. Bandın kodu `src/components/ConsentBanner.astro` dosyasındadır.
 
