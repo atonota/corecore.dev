@@ -70,7 +70,7 @@ translations:
           - "Ausgehende Nachrichten sind signiert. Benachrichtigungen kennen Kanaleinstellungen. CSV-Exporte sind gegen Formeln geschützt."
           - "Geplant sind noch: Rechte am Ende der Testphase, das Zurücknehmen des letzten Vorschlags und Lokalisierungsaufgaben."
       Scale:
-        title: "Skalierung"
+        title: "Scale"
         points:
           - "Ziel der Stufe: Starke Nutzung durch eine Firma bremst die anderen Firmen nicht."
           - "Anfrage- und Massenlimits gelten je Firma. Die Antwortzeiten werden je Firma gemessen."
@@ -97,7 +97,7 @@ translations:
 
           Das Identitätsprodukt {{idp}} hat einen eigenen Plan mit denselben fünf Stufen.
 
-          Die einzelnen Fähigkeiten beschreiben wir im Bereich [Plattform](/~page/platform). Zum Beispiel: [Mandantenfähigkeit](/~features/multi-tenancy), [Abonnement und Abrechnung](/~features/billing), [Skalierung](/~features/scale) und [Unternehmensfunktionen](/~features/enterprise).
+          Die einzelnen Fähigkeiten beschreiben wir im Bereich [Plattform](/~page/platform). Zum Beispiel: [Mandantenfähigkeit](/~features/multi-tenancy), [Abonnement und Abrechnung](/~features/billing), [Scale](/~features/scale) und [Unternehmensfunktionen](/~features/enterprise).
   en-GB:
     status: published
     slug: roadmap
@@ -238,8 +238,9 @@ translations:
           - "Giden mesajlar imzalıdır. Kullanıcı bildirim kanallarını seçer. CSV dosyaları formül saldırısına karşı korunur."
           - "Deneme süresi bitince geçerli olacak haklar planlandı. Son öneriyi geri alma işi de planlandı."
       Scale:
-        title: "Artan kullanım"
+        title: "Scale"
         points:
+          - "Scale, artan kullanım demektir."
           - "Bu aşamanın hedefi şudur. Bir şirket sistemi yoğun kullansa da diğer şirketler yavaşlamaz."
           - "Her şirketin ayrı istek sınırı vardır. Sistem her şirketin yanıt süresini ayrı ölçer."
           - "Yerel bir test, bir şirketteki yükün diğer şirketi yavaşlatıp yavaşlatmadığını denetler."
@@ -271,5 +272,5 @@ translations:
 
           - [Çok kiracılı yapı](/~features/multi-tenancy)
           - [Abonelik ve ödeme](/~features/billing)
-          - [Artan kullanım](/~features/scale)
+          - [Scale](/~features/scale)
           - [Kurumsal özellikler](/~features/enterprise)

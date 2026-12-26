@@ -1,0 +1,169 @@
+id: kb-account-deletion
+type: resource
+kind: guide
+owner: site-team
+image: story-brightwell
+order: 14
+product_ids: [panel, cloud]
+# Knowledge base (owner's brief of 26 December 2026). Sources in the product repository (main at d5ca077):
+# the identity sync contract "Account deletion and disabled accounts" (five fixed steps, started only from
+# the hosting control panel after a new sign-in, business records kept, a failed step stops the later ones, replay by
+# a person, the panel waits at most 90 seconds), the identity contract identityAnonymizeUser
+# (keys and stored password deleted, sessions closed, user renamed, identity link deleted), closeOrganization
+# (team disabled, sessions revoked, data kept), share links of a closed company stop (PR #671), retention purge
+# started by hand by a System Manager (PR #674), deletion counts in company history (PR #688). Deleting a whole tenant
+# site with its database: no code found (fact sheet section 1).
+translations:
+  de-DE:
+    status: published
+    slug: konto-loeschen
+    title: "Konto löschen, Organisation schließen, Daten bereinigen"
+    summary: "Was beim Löschen eines Kontos geschieht, was das Schließen einer Organisation bewirkt und wie abgelaufene Datensätze nach der Aufbewahrungsfrist gehen."
+    body: |
+      {{product}} trennt drei Vorgänge: das Löschen des Kontos einer Person, das Schließen einer Organisation und das Bereinigen abgelaufener Datensätze.
+
+      ## Das eigene Konto löschen
+
+      Sie beantragen die Löschung im Kundenbereich des Hosting-Panels. Vorher melden Sie sich dort erneut an. Danach läuft die Löschung in fünf festen Schritten:
+
+      1. Der Identitätsdienst sperrt Ihr Konto. Gelöscht wird es in diesem Schritt noch nicht.
+      2. Das Hosting-Panel sperrt Ihr Konto und macht Ihre API-Schlüssel ungültig.
+      3. Jede Firmen-Site sperrt Ihr Konto. Ihre Geräte für die mobile App und Ihre Links für Benachrichtigungen werden gelöscht.
+      4. Das System anonymisiert die Felder, die Sie erkennbar machen. Das geschieht im Hosting-Panel und auf jeder Firmen-Site.
+      5. Der Identitätsdienst löscht Ihr Konto.
+
+      Beim Anonymisieren löscht das System Ihre API-Schlüssel und Ihr gespeichertes Passwort. Es beendet jede Ihrer Sitzungen. Ihr Name im System wird durch eine zufällige Kennung ersetzt.
+
+      Geschäftsdatensätze bleiben erhalten. Eine Rechnung oder ein Auftrag bleibt also bestehen, nennt Sie aber nicht mehr.
+
+      Schlägt ein Schritt fehl, startet kein späterer Schritt. Eine Person aus unserem Team startet den Antrag dann erneut. Er geht beim ersten offenen Schritt weiter. Dauert die Löschung länger als 90 Sekunden, zeigt das Panel, dass sie noch läuft.
+
+      ## Eine Organisation schließen
+
+      - Wird eine Organisation geschlossen, sperrt das System ihr Team und beendet die offenen Sitzungen.
+      - Personen, deren Teams alle geschlossen sind, können sich nicht mehr anmelden.
+      - Freigabelinks der geschlossenen Firma funktionieren nicht mehr.
+      - Die Daten bleiben erhalten. Das Schließen löscht nichts.
+
+      Vor dem Schließen kann die Firma ihre Daten mitnehmen. Wie das geht, steht im Leitfaden [Daten exportieren](/~resources/kb-data-export).
+
+      ## Abgelaufene Datensätze bereinigen
+
+      1. Die Firma gibt Datensätze zur Löschung frei.
+      2. Die Aufbewahrungsfrist dieser Datensätze läuft ab.
+      3. Ein „System Manager“ startet die Bereinigung von Hand für eine Firma.
+      4. Das System entfernt nur freigegebene Datensätze mit abgelaufener Frist.
+
+      Datensätze mit gesetzlicher Aufbewahrungspflicht bleiben. Offene Datensätze bleiben ebenfalls. Die Zahl der gelöschten Datensätze steht im Verlauf der Firma. Eine zeitgesteuerte Bereinigung gibt es nicht.
+
+      Mehr dazu unter [Unternehmensfunktionen](/~features/enterprise) und [Sicherheit und Datenschutz](/~features/security).
+
+      ## Was es noch nicht gibt
+
+      Ein Schritt, der eine ganze Firmen-Site mit ihrer Datenbank löscht, ist im Code noch nicht vorhanden.
+
+      ## Stand
+
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+  en-GB:
+    status: published
+    slug: deleting-an-account
+    title: "Deleting an account, closing an organisation, purging data"
+    summary: "What happens when an account is deleted, what closing an organisation does, and how expired records are removed after their retention period."
+    body: |
+      {{product}} keeps three things apart: deleting a person's account, closing an organisation and purging expired records.
+
+      ## Deleting your own account
+
+      You ask for the deletion in the customer area of the hosting control panel. Before that, you sign in there again. The deletion then runs in five fixed steps:
+
+      1. The identity service disables your account. It does not delete it in this step.
+      2. The hosting control panel disables your account and invalidates your API keys.
+      3. Every company site disables your account. Your mobile app installations and your notification links are deleted.
+      4. The system anonymises the fields that identify you. This happens in the hosting control panel and on every company site.
+      5. The identity service deletes your account.
+
+      When it anonymises, the system deletes your API keys and your stored password. It ends every session of yours. Your name in the system is replaced by a random identifier.
+
+      Business records are kept. An invoice or an order stays, but no longer names you.
+
+      If a step fails, no later step starts. A person from our team then starts the request again. It continues at the first open step. If the deletion takes longer than 90 seconds, the panel shows that it is still running.
+
+      ## Closing an organisation
+
+      - When an organisation is closed, the system disables its team and ends the open sessions.
+      - People whose teams are all closed can no longer sign in.
+      - Share links of the closed company stop working.
+      - The data is kept. Closing deletes nothing.
+
+      Before closing, the company can take its data with it. The guide [exporting data](/~resources/kb-data-export) explains how.
+
+      ## Purging expired records
+
+      1. The company approves records for deletion.
+      2. The retention period of these records ends.
+      3. A “System Manager” starts the purge by hand for one company.
+      4. The system removes only approved records whose period has ended.
+
+      Records under a legal hold stay. Pending records stay too. The number of deleted records is written to the company's history. There is no scheduled purge.
+
+      More on [enterprise features](/~features/enterprise) and [security and privacy](/~features/security).
+
+      ## What does not exist yet
+
+      A step that deletes a whole company site with its database does not exist in the code yet.
+
+      ## Status
+
+      The code is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+  tr-TR:
+    status: published
+    slug: hesabi-silme
+    title: "Hesabı silme, kurumu kapatma, verileri temizleme"
+    summary: "Hesap silinince neler olduğunu anlatır. Kurumu kapatmanın etkisini ve saklama süresi biten kayıtların nasıl temizlendiğini de anlatır."
+    body: |
+      {{product}} üç işi birbirinden ayırır. Birinci iş bir kişinin hesabını silmektir. İkinci iş bir kurumu kapatmaktır. Üçüncü iş süresi biten kayıtları temizlemektir.
+
+      ## Kendi hesabınızı silin
+
+      Silme isteğini barındırma panelinin müşteri bölümünden verirsiniz. Önce orada yeniden giriş yaparsınız. Sonra silme beş sabit adımda ilerler:
+
+      1. Kimlik hizmeti hesabınızı kapatır. Hesap bu adımda henüz silinmez.
+      2. Barındırma paneli hesabınızı kapatır. Panel API anahtarlarınızı da geçersiz yapar. API anahtarı, programların sizin adınıza bağlanırken kullandığı anahtardır.
+      3. Her şirket sitesi hesabınızı kapatır. Mobil uygulama kurulumlarınız ve bildirim bağlantılarınız silinir.
+      4. Sistem sizi tanıtan alanları anonim yapar. Bu iş barındırma panelinde ve her şirket sitesinde yapılır.
+      5. Kimlik hizmeti hesabınızı siler.
+
+      Anonim yapma, kişiyi tanıtan bilgiyi silip yerine rastgele bir ad koymaktır. Bu adımda sistem API anahtarlarınızı ve kayıtlı parolanızı siler. Sistem bütün oturumlarınızı da kapatır.
+
+      İş kayıtları silinmez. Örneğin bir fatura ya da sipariş kalır. Ama bu kayıt artık sizin adınızı taşımaz.
+
+      Bir adım başarısız olursa sonraki adımlar çalışmaz. O zaman ekibimizden bir kişi isteği yeniden başlatır. İstek ilk bitmemiş adımdan devam eder. Silme 90 saniyeden uzun sürerse panel işin sürdüğünü gösterir.
+
+      ## Bir kurumu kapatın
+
+      - Bir kurum kapanınca sistem kurumun ekibini kapatır. Sistem açık oturumları da kapatır.
+      - Bir kişinin bütün ekipleri kapandıysa o kişi artık giriş yapamaz.
+      - Kapanan şirketin paylaşım bağlantıları artık çalışmaz.
+      - Veriler saklanır. Kurumu kapatmak hiçbir veriyi silmez.
+
+      Şirket kapanmadan önce verilerini alabilir. Bunun yolunu [verileri dışa aktarma](/~resources/kb-data-export) rehberi anlatır.
+
+      ## Süresi biten kayıtları temizleyin
+
+      1. Şirket bazı kayıtların silinmesini onaylar.
+      2. Bu kayıtların saklama süresi biter.
+      3. Bir “System Manager” temizliği bir şirket için elle başlatır.
+      4. Sistem yalnız onaylı ve süresi bitmiş kayıtları siler.
+
+      Yasal saklama zorunluluğu olan kayıtlar silinmez. Onay bekleyen kayıtlar da silinmez. Silinen kayıtların sayısı şirketin geçmişine yazılır. Belli aralıklarla kendiliğinden çalışan bir temizlik yoktur.
+
+      Ayrıntılar [kurumsal özellikler](/~features/enterprise) ile [güvenlik ve gizlilik](/~features/security) sayfalarındadır.
+
+      ## Henüz olmayanlar
+
+      Bir şirket sitesini veritabanıyla birlikte silen bir adım henüz kodda yoktur.
+
+      ## Bugünkü durum
+
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

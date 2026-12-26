@@ -61,7 +61,7 @@ translations:
 
           Viele SaaS-Produkte beginnen mit denselben Grundlagen: Mandanten, Anmeldung, Berechtigungen und Abrechnung. {{product}} baut diese Grundlagen einmal, offen und mit Tests. Fachanwendungen kommen als Module darauf. Die Entscheidungsnotiz 0008 beschreibt die erste: Urlaubsanträge in einer Personalanwendung für die Türkei.
 
-          Die Arbeit ist in fünf Stufen geplant: PoC, MVP, Post-MVP, Skalierung und Unternehmenseinsatz. Der Plan umfasst 235 Aufgaben. Am 25. Dezember 2026 hatten 148 davon eine zusammengeführte Änderung. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+          Die Arbeit ist in fünf Stufen geplant: PoC, MVP, Post-MVP, Scale und Unternehmenseinsatz. Der Plan umfasst 235 Aufgaben. Am 25. Dezember 2026 hatten 148 davon eine zusammengeführte Änderung. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
 
           Mehr dazu unter [Plattformfunktionen](/~page/platform) und [Mandantenfähigkeit](/~features/multi-tenancy).
       approach:
@@ -147,9 +147,9 @@ translations:
         title: "Antworten verraten keine Infrastruktur"
         text: "Entscheidungsnotiz 0030: Antwortköpfe, Cookies und Fehlerseiten verraten nicht, welche Software darunter läuft."
       investor:
-        title: "AtonotA, die Holding hinter den Produkten"
+        title: "AtonotA, das Unternehmen hinter den Produkten"
         md: |
-          AtonotA ist die Holding hinter {{product}} und dem Identitätsprodukt {{idp}}. Zahlen, Anteile oder Prognosen veröffentlichen wir hier nicht, denn wir können sie auf dieser Website nicht belegen.
+          AtonotA ({{company_name}}) ist das Unternehmen hinter {{product}} und dem Identitätsprodukt {{idp}}. Zahlen, Anteile oder Prognosen veröffentlichen wir hier nicht, denn wir können sie auf dieser Website nicht belegen.
 
           [Über den Projektträger: AtonotA](/~resources/news-atonota-investment)
 
@@ -258,9 +258,9 @@ translations:
         title: "Responses reveal no infrastructure"
         text: "Decision record 0030: response headers, cookies and error pages do not reveal which software runs underneath."
       investor:
-        title: "AtonotA, the holding company behind the products"
+        title: "AtonotA, the company behind the products"
         md: |
-          AtonotA is the holding company behind {{product}} and the identity product {{idp}}. We publish no figures, shares or forecasts about it here, because we cannot prove them on this website.
+          AtonotA ({{company_name}}) is the company behind {{product}} and the identity product {{idp}}. We publish no figures, shares or forecasts about it here, because we cannot prove them on this website.
 
           [About the project owner: AtonotA](/~resources/news-atonota-investment)
 
@@ -288,7 +288,7 @@ translations:
           1. İlk deneme
           2. İlk kullanılabilir sürüm
           3. İlk sürümden sonra
-          4. Artan kullanım
+          4. Scale (artan kullanım)
           5. Kurumsal kullanım
 
           Planda 235 görev var. 25 Aralık 2026 Cuma günü 148 görevin kodu ana dala eklenmişti. Ana dal, kodun onaylanmış ortak sürümüdür. Kod testlerden geçiyor. Ortamlar henüz kurulmadı. DevOps sorumlusu sunucuları kuran ve işleten kişidir. Kurulumu DevOps sorumlumuz yapacak.
@@ -377,9 +377,9 @@ translations:
         title: "Yanıtlar altyapıyı göstermez"
         text: "0030 numaralı karara göre sunucu yanıtları alttaki yazılımı göstermez. Bu kural başlıklar, çerezler ve hata sayfaları için geçerlidir."
       investor:
-        title: "Ürünlerin arkasındaki holding: AtonotA"
+        title: "Ürünlerin arkasındaki şirket: AtonotA"
         md: |
-          Holding, başka şirketlerin sahibi olan şirkettir. AtonotA, {{product}} ürününün ve {{idp}} kimlik ürününün arkasındaki holdingdir. Bu sitede AtonotA hakkında rakam, pay ya da tahmin yayımlamıyoruz. Bu bilgileri burada kanıtlayamayız.
+          Şirketin yasal unvanı {{company_name}} olarak yazılır. AtonotA, {{product}} ürününün ve {{idp}} kimlik ürününün arkasındaki şirkettir. Bu sitede AtonotA hakkında rakam, pay ya da tahmin yayımlamıyoruz. Bu bilgileri burada kanıtlayamayız.
 
           [Projenin sahibi AtonotA hakkında okuyun](/~resources/news-atonota-investment)
 

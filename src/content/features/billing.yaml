@@ -57,7 +57,7 @@ translations:
       - Eine Firma lädt ihre eigene Rechnung herunter.
       - Firmen, die ihre Buchhaltung in {{product}} führen, erhalten Vorlagen für die türkische Umsatzsteuer mit 20, 10 und 1 Prozent.
       - Das System speichert jede Annahme der Nutzungsbedingungen mit Version und angezeigter Sprache. Diese Einträge lassen sich nicht ändern.
-      - Die türkische E-Rechnung (e-Fatura, e-Arşiv) ist geplant.
+      - Wir stellen nur unsere eigenen Rechnungen als türkische E-Rechnung (e-Fatura, e-Arşiv) aus. {{product}} bietet keine E-Rechnungen für Kunden an.
 
       ## Stand
 
@@ -68,7 +68,7 @@ translations:
       - q: Was passiert, wenn eine Zahlung scheitert?
         a: Die Firma startet einen neuen Versuch von Hand. Automatische Mahnungen gibt es nicht. Bei verspäteter Zahlung gilt eine Nachfrist je nach Tarif.
       - q: Können wir türkische E-Rechnungen ausstellen?
-        a: Noch nicht. Die Unterstützung für e-Fatura und e-Arşiv ist geplant.
+        a: Nein. {{product}} bietet keinen Dienst für türkische E-Rechnungen an. Wir stellen nur unsere eigenen Rechnungen als e-Fatura oder e-Arşiv aus.
   en-GB:
     status: published
     slug: subscriptions-and-billing
@@ -120,7 +120,7 @@ translations:
       - A company downloads its own invoice.
       - Companies that keep their books in {{product}} get Turkish VAT templates with 20, 10 and 1 per cent.
       - The system records every acceptance of the terms with the terms version and the language shown. These records cannot be changed.
-      - Turkish e-invoicing (e-Fatura, e-Arşiv) is planned.
+      - We issue only our own invoices as Turkish e-invoices (e-Fatura, e-Arşiv). {{product}} does not offer e-invoicing for customers.
 
       ## Status
 
@@ -131,7 +131,7 @@ translations:
       - q: What happens when a payment fails?
         a: The company starts a new attempt by hand. There are no automatic payment reminders. A grace period per plan applies to late payments.
       - q: Can we issue Turkish e-invoices?
-        a: Not yet. Support for e-Fatura and e-Arşiv is planned.
+        a: No. {{product}} offers no Turkish e-invoicing service. We issue only our own invoices as e-Fatura or e-Arşiv.
   tr-TR:
     status: published
     slug: abonelik-ve-odeme
@@ -186,7 +186,7 @@ translations:
       - Şirket kendi faturasını indirebilir.
       - Şirket muhasebesini {{product}} içinde tutabilir. Bu şirketler için KDV şablonları hazırdır. Şablonlarda yüzde 20, yüzde 10 ve yüzde 1 oranları vardır.
       - Kişi kullanım şartlarını kabul edince sistem bunu kaydeder. Kayıtta şartların sürümü ve gösterilen dil yer alır. Bu kayıtlar sonradan değiştirilemez.
-      - e-Fatura ve e-Arşiv desteği planlandı.
+      - e-Fatura ve e-Arşiv, elektronik fatura türleridir. Biz yalnız kendi faturalarımızı e-Fatura ya da e-Arşiv olarak keseriz. {{product}} müşterilere e-Fatura hizmeti sunmaz.
 
       ## Bugünkü durum
 
@@ -197,4 +197,4 @@ translations:
       - q: Ödeme başarısız olursa ne olur?
         a: Şirket ödemeyi elle yeniden dener. Sistem otomatik hatırlatma göndermez. Ödeme gecikirse şirket plana göre ek süre alır.
       - q: e-Fatura kesebilir miyiz?
-        a: Henüz kesemezsiniz. e-Fatura ve e-Arşiv desteği planlandı.
+        a: Hayır, kesemezsiniz. {{product}} e-Fatura hizmeti sunmaz. Biz yalnız kendi faturalarımızı e-Fatura ya da e-Arşiv olarak keseriz.

@@ -22,13 +22,13 @@ sections:
       - { id: channel-support, target: "/~page/support" }
       - { id: channel-security, target: "/~page/trust" }
       - { id: channel-github, target: "{{github}}" }
-  # Legal company details are owner work: the name and address below are placeholders.
+  # Real company name and address (owner, 26 December 2026), filled from site.config.mjs.
+  # Telephone and email are not set up yet: the office text says so instead of a placeholder.
   - id: details
     type: offices
-    demo: true
     items:
-      - id: office-berlin
-        address: [ "Musterfirma GmbH", "Musterstraße 1, 12345 Musterstadt" ]
+      - id: office-head
+        address: [ "{{company_name}}", "{{company_address}}" ]
   - id: contact-faq
     type: faq
     band: true
@@ -82,8 +82,8 @@ translations:
         text: "Technische Fragen in öffentlichen Issues stellen."
       details:
         title: "Angaben zum Unternehmen"
-        text: "Die rechtlichen Angaben zum Unternehmen werden noch geprüft. Schreiben Sie uns bis dahin über das Formular."
-      office-berlin:
+        text: "Name und Anschrift des Unternehmens. Die Steuerangaben stehen im Impressum."
+      office-head:
         title: "Sitz des Unternehmens"
         text: "Telefon und E-Mail veröffentlichen wir erst, wenn sie eingerichtet sind."
       contact-faq:
@@ -147,8 +147,8 @@ translations:
         text: "Ask technical questions in public issues."
       details:
         title: "Company details"
-        text: "The legal details of the company are still being checked. Until then, please write to us through the form."
-      office-berlin:
+        text: "The company's name and address. The tax details are in the legal notice."
+      office-head:
         title: "Registered office"
         text: "We will publish a telephone number and an email address once they are set up."
       contact-faq:
@@ -212,8 +212,8 @@ translations:
         text: "Teknik sorularınızı herkese açık kayıtlarda sorun."
       details:
         title: "Şirket bilgileri"
-        text: "Şirketin yasal bilgileri henüz denetleniyor. O zamana kadar bize formla yazın."
-      office-berlin:
+        text: "Burada şirketin unvanı ve adresi yazar. Vergi bilgileri künye sayfasındadır."
+      office-head:
         title: "Şirket merkezi"
         text: "Telefon numarası ve e-posta adresi kurulunca bunları burada yayımlayacağız."
       contact-faq:

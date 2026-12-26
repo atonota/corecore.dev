@@ -31,7 +31,17 @@ const robots = robotsContent({ indexing: SEARCH_INDEXING, noindex });
 const xDefault = alternates.find((a) => a.locale === DEFAULT_LOCALE);
 const siteUrl = `${SITE_URL}${SITE_BASE}`;
 const url = canonical ?? (route ? absolute(route.path) : `${siteUrl}/`);
-const languageLinks = noindex ? { alternates: [] } : { alternates: alternates.map((a) => ({ hreflang: a.locale, href: a.url })), xDefault: xDefault?.url };
+// Each version also carries its language-only code for the target markets outside the locale's own
+// region (USA, Canada and Australia read en-GB; Switzerland and Austria read de-DE). Each language has one version.
+const languageLinks = noindex
+  ? { alternates: [] }
+  : {
+      alternates: alternates.flatMap((a) => [
+        { hreflang: a.locale, href: a.url },
+        { hreflang: a.locale.slice(0, 2), href: a.url },
+      ]),
+      xDefault: xDefault?.url,
+    };
 
 // Social image: the page's own photo cropped to 1200 x 630, otherwise the branded default.
 let image = { url: `${siteUrl}/og/default.png`, alt: ctx.t('meta.ogDefaultAlt'), type: 'image/png' };

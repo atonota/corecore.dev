@@ -398,7 +398,7 @@ translations:
         features: [5 GB storage, 5 GB database, 500 emails a day]
       home-plan-growth:
         text: For teams with more data and more use.
-        features: [10 GB storage, 10 GB database, 2,000 emails a day]
+        features: [10 GB storage, 10 GB database, "2,000 emails a day"]
       home-plan-enterprise:
         text: For organisations with their own rules and their own applications.
         features: [20 GB storage, 20 GB database, Custom applications only on this plan, Terms by offer]
