@@ -366,6 +366,14 @@
     },
     "none": "There is no open position at the moment. We publish new positions on this page."
   },
+  "language": {
+    "name": "English",
+    "title": "Choose your language",
+    "text": "Which language would you like to read this website in?",
+    "confirm": "Continue",
+    "close": "Close",
+    "note": "You can change the language later in the menu."
+  },
   "consent": {
     "skip": "Skip to cookie settings",
     "eyebrow": "Privacy",
@@ -374,7 +382,7 @@
     "policyLink": "Read the cookie policy",
     "categoriesTitle": "Categories",
     "necessary": "Necessary (always on)",
-    "necessaryText": "Stores only your theme and consent choice on this device.",
+    "necessaryText": "Stores only your theme, language and consent choice on this device.",
     "analytics": "Analytics",
     "analyticsText": "Google Analytics, Yandex Metrica and Microsoft Clarity show us how the website is used. They load only after your consent and set cookies.",
     "marketing": "Marketing",

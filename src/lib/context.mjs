@@ -1,9 +1,15 @@
 // A small per-page context passed to components: locale, translation and formatting helpers,
 // and link builders that only return published targets.
+import { familyLink } from 'bulunabilirlik/language';
 import { t, tPlural, formatDate, formatNumber, formatList } from '../i18n/index.mjs';
+import { LOCALES } from './registry.mjs';
 import { pageHref, recordHref, resolveLinks } from './site-data.mjs';
 
+const PREFIXES = Object.fromEntries(LOCALES.map((l) => [l.code, l.prefix]));
+
 export function makeContext({ locale, records, routes, route }) {
+  // A link to a sister site leads to its page in the reader's language.
+  const family = (href) => familyLink(href, locale, PREFIXES);
   const ctx = {
     locale,
     records,
@@ -29,11 +35,13 @@ export function makeContext({ locale, records, routes, route }) {
     record: (collection, id) => recordHref(records, collection, id, locale),
     // A paragraph that holds only a link is a standalone control: it gets the full hit area.
     html: (html, where) =>
-      resolveLinks(html ?? '', records, locale, where).replace(/<p>\s*<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/g, '<p><a class="more" href="$1">$2</a></p>'),
+      resolveLinks(html ?? '', records, locale, where)
+        .replace(/(<a href=")(https:[^"]+)/g, (m, start, href) => start + family(href))
+        .replace(/<p>\s*<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/g, '<p><a class="more" href="$1">$2</a></p>'),
     /** Resolves a target written in content: "/~page/id", "/~collection/id" or an absolute URL. */
     target: (value, where) => {
       const m = /^\/~([a-z_]+)\/([a-z0-9_-]+)$/.exec(value);
-      if (!m) return value;
+      if (!m) return family(value);
       const href = m[1] === 'page' ? pageHref(records, m[2], locale) : recordHref(records, m[1], m[2], locale);
       if (!href) throw new Error(`${where}: target ${value} is not published in ${locale}`);
       return href;

@@ -3,7 +3,7 @@
 // consent or after a rejection. Analytics or marketing consent loads gtm.js once, after a Consent Mode
 // default (everything denied) and an update that matches the choice. Tests never reach the network.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { BASE_URL } from '../playwright.config';
+import { BASE_URL, UNDECIDED_CONSENT } from '../playwright.config';
 import { GTM_ID } from '../src/site.config.mjs';
 import { blockVendors, open } from './helpers';
 
@@ -11,7 +11,7 @@ const origin = new URL(BASE_URL).origin;
 const GTM_URL = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
 const stored = (analytics: boolean, marketing: boolean) => ({
   cookies: [],
-  origins: [{ origin, localStorage: [{ name: 'corecore-consent', value: JSON.stringify({ v: 1, necessary: true, analytics, marketing, date: '2026-12-26T00:00:00.000Z' }) }] }],
+  origins: [{ origin, localStorage: [{ name: 'site-language', value: 'closed' }, { name: 'corecore-consent', value: JSON.stringify({ v: 1, necessary: true, analytics, marketing, date: '2026-12-26T00:00:00.000Z' }) }] }],
 });
 
 /** Every request that leaves this site, recorded from the start of the context. */
@@ -35,7 +35,7 @@ test('the container id is set in one place and looks like a GTM id', () => {
 });
 
 test.describe('undecided visitor', () => {
-  test.use({ storageState: { cookies: [], origins: [] } });
+  test.use({ storageState: UNDECIDED_CONSENT });
 
   test('nothing loads, no cookie, no tag manager and no dataLayer', async ({ page, context }) => {
     const hits = await blockVendors(context);
@@ -70,7 +70,7 @@ test.describe('rejected analytics and marketing', () => {
 });
 
 test.describe('first choice in the banner', () => {
-  test.use({ storageState: { cookies: [], origins: [] } });
+  test.use({ storageState: UNDECIDED_CONSENT });
 
   test('analytics only: gtm.js loads once after a denied default and an analytics-only update', async ({ page, context }) => {
     const hits = await blockVendors(context);

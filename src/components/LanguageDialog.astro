@@ -1,0 +1,59 @@
+---
+// Language window (owner's decision, 27 December 2026). The page never changes its language by itself:
+// the shared script guesses a language, this window offers it and the visitor confirms or closes it.
+// Each published language has its own window text, so the question is readable in the guessed language.
+// The windows wait in a <template>: the HTML itself shows none, so without JavaScript the page stays as it
+// is. A crawler that runs scripts may open one; content, canonical and hreflang stay, and data-nosnippet
+// (read on div, span and section only) keeps the window text out of search snippets.
+// The script also notes a click on the language menu, so it runs on pages without a window too.
+import { t } from '../i18n/index.mjs';
+import { DEFAULT_LOCALE, LOCALES } from '../lib/registry.mjs';
+import { pageHref } from '../lib/site-data.mjs';
+import { SITE_BASE } from '../site.config.mjs';
+
+interface Props {
+  ctx: any;
+  /** Every published version of this page; a language without one leads to its home page. */
+  versions: { locale: string; path: string }[];
+  /** False on pages that never ask: the 404 page and the redirect pages. */
+  ask: boolean;
+}
+const { ctx, versions, ask } = Astro.props;
+const languages = LOCALES.map(({ code }) => ({
+  code,
+  name: t(code, 'language.name'),
+  href: versions.find((v) => v.locale === code)?.path ?? pageHref(ctx.records, 'home', code),
+})).filter((l) => l.href);
+---
+{ask && (
+  <template data-language-choice data-page-locale={ctx.locale} data-default-locale={DEFAULT_LOCALE} data-base={`${SITE_BASE}/`}>
+    {languages.map(({ code }) => (
+      <dialog class="language-dialog" lang={code} aria-labelledby={`language-title-${code}`} aria-describedby={`language-text-${code}`}>
+        <div class="language-body" data-nosnippet>
+          <h2 id={`language-title-${code}`}>{t(code, 'language.title')}</h2>
+          <p id={`language-text-${code}`}>{t(code, 'language.text')}</p>
+          <form method="dialog">
+            <fieldset class="choices">
+              <legend class="sr-only">{t(code, 'language.title')}</legend>
+              {languages.map((l) => (
+                <label class="choice">
+                  <input type="radio" name="language" value={l.code} data-href={l.href} />
+                  <span lang={l.code}>{l.name}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div class="language-actions">
+              <button class="btn btn-primary" type="submit">{t(code, 'language.confirm')}</button>
+              <button class="btn btn-secondary" type="button" data-language-close>{t(code, 'language.close')}</button>
+            </div>
+          </form>
+          <p class="language-note">{t(code, 'language.note')}</p>
+        </div>
+      </dialog>
+    ))}
+  </template>
+)}
+<script>
+  import { startLanguageChoice } from 'bulunabilirlik/language';
+  startLanguageChoice();
+</script>

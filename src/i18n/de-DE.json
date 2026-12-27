@@ -366,6 +366,14 @@
     },
     "none": "Im Moment ist keine Stelle offen. Neue Stellen veröffentlichen wir auf dieser Seite."
   },
+  "language": {
+    "name": "Deutsch",
+    "title": "Sprache wählen",
+    "text": "In welcher Sprache möchten Sie diese Website lesen?",
+    "confirm": "Weiter",
+    "close": "Schließen",
+    "note": "Sie können die Sprache später im Menü ändern."
+  },
   "consent": {
     "skip": "Zu den Cookie-Einstellungen",
     "eyebrow": "Datenschutz",
@@ -374,7 +382,7 @@
     "policyLink": "Cookie-Richtlinie lesen",
     "categoriesTitle": "Kategorien",
     "necessary": "Notwendig (immer aktiv)",
-    "necessaryText": "Speichert nur Ihre Design- und Einwilligungswahl auf diesem Gerät.",
+    "necessaryText": "Speichert nur Ihre Design-, Sprach- und Einwilligungswahl auf diesem Gerät.",
     "analytics": "Statistik",
     "analyticsText": "Google Analytics, Yandex Metrica und Microsoft Clarity zeigen uns, wie die Website genutzt wird. Sie laden erst nach Ihrer Einwilligung und setzen Cookies.",
     "marketing": "Marketing",

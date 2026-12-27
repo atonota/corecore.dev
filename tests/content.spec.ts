@@ -22,7 +22,7 @@ test('home pages keep the real product facts', async ({ page }) => {
     for (const w of words) expect(text, `${path}: ${w}`).toContain(w);
     await expect(page.locator('figure.diagram').first()).toBeVisible();
     await expect(page.locator('figure.diagram').first()).toHaveAttribute('aria-label', new RegExp(site.productName));
-    for (const href of [site.githubOrgUrl, site.appSiteUrl]) {
+    for (const href of [site.githubOrgUrl, `${site.appSiteUrl}/${path}`]) {
       expect(await page.locator(`main a[href="${href}"]`).count(), `${path} links to ${href}`).toBeGreaterThan(0);
     }
   }

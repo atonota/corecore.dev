@@ -196,16 +196,21 @@ test.describe('theme button', () => {
     expect(await page.evaluate(() => localStorage.getItem('corecore-theme'))).toBeNull();
   });
 
-  test('the page works when storage throws', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('blocked'); }, configurable: true });
+  // Blocked storage cannot remember a closed language window, so the browser speaks the page's language.
+  test.describe('blocked storage', () => {
+    test.use({ locale: 'en-GB' });
+
+    test('the page works when storage throws', async ({ page }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('blocked'); }, configurable: true });
+      });
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await open(page, 'en-gb');
+      await page.locator('.theme-toggle').click();
+      await expect(html(page)).toHaveAttribute('data-theme', 'light');
+      expect(errors).toEqual([]);
     });
-    const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    await open(page, 'en-gb');
-    await page.locator('.theme-toggle').click();
-    await expect(html(page)).toHaveAttribute('data-theme', 'light');
-    expect(errors).toEqual([]);
   });
 
   test('follows the system scheme while on auto', async ({ page }) => {

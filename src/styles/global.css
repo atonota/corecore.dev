@@ -9,6 +9,12 @@
 
 :root {
   --line-w: 1px;
+  /* Language window: width, space around and inside it (bounded by the screen, so large text keeps its
+     room), and a place above the header and the consent banner while it closes. */
+  --window-w: 26rem;
+  --window-edge: min(var(--gutter), 4vw);
+  --window-pad: min(var(--gutter), 5vw);
+  --z-window: 60;
   --icon: 1.25rem;
   --mark: 1.75rem;
   --avatar: 3rem;
@@ -292,7 +298,9 @@ textarea {
   box-shadow: inset 0 var(--focus-bar) 0 0 var(--c-focus);
 }
 
-/* Radio buttons and check boxes: the bar sits under the whole option label. */
+/* Radio buttons and check boxes: the bar sits under the whole option label. WebKit may drop
+   :focus-visible when an arrow key moves to the next radio, so in keyboard mode :focus counts too. */
+html[data-kbd] .choice:has(input[type="radio"]:focus),
 :is(html[data-kbd], html:not(.js)) .choice:has(input:focus-visible) {
   box-shadow: inset 0 calc(-1 * var(--focus-bar)) 0 0 var(--c-focus);
   border-end-start-radius: 0;
@@ -799,7 +807,9 @@ html.js .site-nav:not([data-open]) {
     color var(--dur-fast) var(--ease);
 }
 
+/* The usual focus colour is below 3:1 on the primary fill, so the focus bar takes the text colour. */
 .btn-primary {
+  --c-focus: var(--c-on-primary);
   background: var(--c-primary);
   color: var(--c-on-primary);
 }
@@ -1893,6 +1903,85 @@ tbody tr:last-child > * {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
+}
+
+/* ---------- Language window (LanguageDialog.astro) ----------
+   A centred window above the shared scrim. It never leaves the screen: a small screen or large text
+   makes it scroll inside itself. Its motion is in motion.css. */
+.language-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-window);
+  display: block;
+  width: min(var(--window-w), 100% - 2 * var(--window-edge));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100vh - 2 * var(--window-edge));
+  max-height: calc(100dvh - 2 * var(--window-edge));
+  margin: auto;
+  padding: var(--sp-5) var(--window-pad);
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: var(--sh-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* While it leaves the screen it no longer takes a press. */
+.language-dialog:not([open]) {
+  pointer-events: none;
+}
+
+/* The shared scrim (motion.css) dims the page instead: WebKit drops a backdrop at once on closing. */
+.language-dialog::backdrop {
+  background: none;
+}
+
+.language-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+}
+
+.language-dialog h2 {
+  font-size: var(--fs-h3);
+}
+
+.language-dialog form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+
+.language-dialog fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The selected language: a tinted row next to the filled radio button. */
+.language-dialog .choice:has(input:checked) {
+  background: var(--c-surface-2);
+}
+
+.language-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: var(--sp-3);
+}
+
+.language-note {
+  color: var(--c-ink-2);
+}
+
+/* Forced colours paint window and page alike, so an edge separates them. */
+@media (forced-colors: active) {
+  .language-dialog {
+    border: var(--line-w) solid CanvasText;
+  }
 }
 
 /* ---------- Diagrams ---------- */

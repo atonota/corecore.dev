@@ -366,6 +366,14 @@
     },
     "none": "Şu an açık pozisyon yok. Yeni pozisyonları bu sayfada yayımlarız."
   },
+  "language": {
+    "name": "Türkçe",
+    "title": "Dil seçin",
+    "text": "Bu siteyi hangi dilde okumak istersiniz?",
+    "confirm": "Devam et",
+    "close": "Kapat",
+    "note": "Dili daha sonra menüden değiştirebilirsiniz."
+  },
   "consent": {
     "skip": "Çerez ayarlarına geç",
     "eyebrow": "Gizlilik",
@@ -374,7 +382,7 @@
     "policyLink": "Çerez politikasını oku",
     "categoriesTitle": "Kategoriler",
     "necessary": "Zorunlu (her zaman açık)",
-    "necessaryText": "Yalnız tema ve onay seçiminizi bu cihazda saklar.",
+    "necessaryText": "Yalnız tema, dil ve onay seçiminizi bu cihazda saklar.",
     "analytics": "İstatistik",
     "analyticsText": "Google Analytics, Yandex Metrica ve Microsoft Clarity sitenin nasıl kullanıldığını gösterir. Araçlar yalnız onayınızdan sonra yüklenir ve çerez bırakır.",
     "marketing": "Pazarlama",
