@@ -86,7 +86,11 @@ export const company = {
   tax_office: 'Halkalı Vergi Dairesi',
   tax_number: '5050332467',
   // Real profile addresses only. The platform name is shown as written link text.
-  social_links: [{ platform: 'GitHub', url: githubOrgUrl }],
+  social_links: [
+    { platform: 'GitHub', url: githubOrgUrl },
+    { platform: 'LinkedIn', url: 'https://www.linkedin.com/company/atonota/' },
+    { platform: 'YouTube', url: 'https://www.youtube.com/@atonota' },
+  ],
   contact_channels: {
     // The contact form is rendered only when this endpoint is set.
     form_endpoint: '',

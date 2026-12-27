@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { BASE_URL } from '../playwright.config';
-import { site, SITE_BASE } from '../src/site.config.mjs';
+import { company, site, SITE_BASE } from '../src/site.config.mjs';
 import { PAGES, label, open } from './helpers';
 
 const base = new URL(BASE_URL);
@@ -24,6 +24,9 @@ const ALLOWED_HOSTS = new Set([
   'privacy.microsoft.com',
 ]);
 
+// The company's own profile pages, by exact address: no other page on those hosts is allowed.
+const PROFILES = new Set<string>(company.social_links.map((l: any) => l.url));
+
 test('internal links and in-page anchors resolve on every page; addresses have no trailing slash', async ({ page, request }) => {
   // One pass over every page: the limit grows with the page count.
   test.setTimeout(Math.max(90_000, PAGES.length * 1_000));
@@ -42,7 +45,7 @@ test('internal links and in-page anchors resolve on every page; addresses have n
       continue;
     }
     if (target.origin !== origin) {
-      if (!ALLOWED_HOSTS.has(target.host)) problems.push(`${label(from)} links to an unexpected host: ${href}`);
+      if (!PROFILES.has(href) && !ALLOWED_HOSTS.has(target.host)) problems.push(`${label(from)} links to an unexpected host: ${href}`);
       if (target.protocol !== 'https:') problems.push(`${label(from)} uses a non-https link: ${href}`);
       continue;
     }
