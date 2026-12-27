@@ -20,7 +20,7 @@ sections:
       - { id: l-for, values: [ { text: l-for-issues }, { text: l-for-advisory }, { text: l-for-forms } ] }
       - { id: l-visible, values: [ { text: l-visible-all }, { text: l-visible-maintainers }, { text: l-visible-team } ] }
       - { id: l-account, values: [ { text: l-yes }, { text: l-yes }, { text: l-no } ] }
-      - { id: l-works, values: [ { text: l-yes }, { text: l-yes }, { text: l-not-yet } ] }
+      - { id: l-works, values: [ { text: l-yes }, { text: l-yes }, { text: l-yes } ] }
       - { id: l-sla, values: [ { text: l-none }, { text: l-none }, { text: l-none } ] }
   - { id: signin, type: prose, band: true }
   - id: faq
@@ -36,13 +36,24 @@ translations:
     status: published
     title: "Support"
     summary: "Fragen und Fehler gehören in öffentliche Issues, Sicherheitslücken in die vertrauliche Meldung. Hier sehen Sie alle Wege und was jeder leistet."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "Fragen und Fehler gehören in öffentliche Issues, Sicherheitslücken in die vertrauliche Meldung. Andere Fragen schicken Sie uns per E-Mail. Hier sehen Sie alle Wege und was jeder leistet."
+      texts:
+        form:
+          title: "Support per E-Mail"
+          text: "Für Fragen, die nicht öffentlich sein sollen. Senden Sie bitte niemals Passwörter oder Zugangsdaten mit."
+        levels:
+          caption: "Vergleich der Support-Wege: öffentliche Issues, vertrauliche Sicherheitsmeldung und E-Mail"
+        ch-forms:
+          title: "E-Mail"
     texts:
       issues:
         title: "Issues auf GitHub"
         text: "Issues sind öffentliche Einträge, in denen Fragen und Fehler zu einem Repository gesammelt werden. Wählen Sie das Repository, das zu Ihrer Frage passt. So kommt sie dort an, wo der Code entsteht."
       form:
         title: "Support-Anfrage"
-        text: "Für Fragen, die nicht öffentlich sein sollen. Solange kein Empfänger eingerichtet ist, verschickt das Formular nichts. Senden Sie bitte niemals Passwörter oder Zugangsdaten mit."
+        text: "Für Fragen, die nicht öffentlich sein sollen. Senden Sie bitte niemals Passwörter oder Zugangsdaten mit."
       kb:
         title: "Wissensdatenbank"
         text: "Kurze Leitfäden zu den Abläufen im Produkt. Jeder sagt, was der Code heute tut und was noch fehlt."
@@ -95,8 +106,6 @@ translations:
         title: "Nein"
       l-works:
         title: "Heute nutzbar"
-      l-not-yet:
-        title: "Noch nicht, kein Empfänger eingerichtet"
       l-sla:
         title: "Garantierte Antwortzeit"
       l-none:
@@ -130,13 +139,24 @@ translations:
     status: published
     title: "Support"
     summary: "Questions and bugs go to public issues, vulnerabilities to the private report. Here you see every route and what each of them offers."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "Questions and bugs go to public issues, vulnerabilities to the private report. Send us other questions by email. Here you see every route and what each of them offers."
+      texts:
+        form:
+          title: "Support by email"
+          text: "For questions that should not be public. Please never include passwords or access details."
+        levels:
+          caption: "Comparison of support routes: public issues, private security report and email"
+        ch-forms:
+          title: "Email"
     texts:
       issues:
         title: "Issues on GitHub"
         text: "Issues are public entries that gather the questions and bugs of a repository. Choose the repository that fits your question, and it will arrive where the code is written."
       form:
         title: "Support request"
-        text: "For questions that should not be public. As long as no recipient is set up, the form sends nothing. Please never include passwords or access details."
+        text: "For questions that should not be public. Please never include passwords or access details."
       kb:
         title: "Knowledge base"
         text: "Short guides to the flows in the product. Each one says what the code does today and what is still missing."
@@ -189,8 +209,6 @@ translations:
         title: "No"
       l-works:
         title: "Usable today"
-      l-not-yet:
-        title: "Not yet, no recipient is set up"
       l-sla:
         title: "Guaranteed response time"
       l-none:
@@ -224,13 +242,24 @@ translations:
     status: published
     title: "Destek"
     summary: "Sorular ve hatalar herkese açık kayıtlara yazılır. Güvenlik açıkları gizli bildirimle gelir. Bu sayfa bütün yolları ve sundukları desteği gösterir."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "Sorular ve hatalar herkese açık kayıtlara yazılır. Güvenlik açıkları gizli bildirimle gelir. Diğer sorularınızı bize e-postayla yazın. Bu sayfa bütün yolları ve sundukları desteği gösterir."
+      texts:
+        form:
+          title: "E-posta ile destek"
+          text: "Herkese açık olmaması gereken sorularınızı bize e-posta ile yazın. E-postaya hiçbir zaman parola ya da erişim bilgisi yazmayın."
+        levels:
+          caption: "Destek yollarının karşılaştırması: herkese açık kayıtlar, gizli güvenlik bildirimi ve e-posta"
+        ch-forms:
+          title: "E-posta"
     texts:
       issues:
         title: "GitHub kayıtları"
         text: "Kayıt (issue), bir koda ait soruların ve hataların herkese açık notudur. Sorunuza uyan depoyu seçin. Depo, kodun saklandığı yerdir. Böylece sorunuz kodun yazıldığı yere ulaşır."
       form:
         title: "Destek isteği"
-        text: "Bu form herkese açık olmaması gereken sorular içindir. Formun alıcısı kurulmadıysa form hiçbir şey göndermez. Forma hiçbir zaman parola ya da erişim bilgisi yazmayın."
+        text: "Bu form herkese açık olmaması gereken sorular içindir. Forma hiçbir zaman parola ya da erişim bilgisi yazmayın."
       kb:
         title: "Bilgi bankası"
         text: "Bu rehberler üründeki işleri kısaca anlatır. Her rehber kodun bugün ne yaptığını söyler. Eksik olan işleri de söyler."
@@ -283,8 +312,6 @@ translations:
         title: "Hayır"
       l-works:
         title: "Bugün kullanılabilir mi?"
-      l-not-yet:
-        title: "Henüz hayır. Alıcı kurulmadı."
       l-sla:
         title: "Garantili cevap süresi"
       l-none:

@@ -87,7 +87,7 @@ translations:
         text: "Die Schritte stehen fest. Dauer und Einzelheiten legt das Team für jede Stelle fest."
       proc-apply:
         title: "Bewerbung"
-        text: "Sie bewerben sich über das Formular in der Stellenanzeige."
+        text: "Sie bewerben sich direkt über die Stellenanzeige."
       proc-read:
         title: "Lesen"
         text: "Das Team liest Ihre Bewerbung vollständig."
@@ -149,7 +149,7 @@ translations:
         text: "The steps are fixed. The team sets the timing and details for each role."
       proc-apply:
         title: "Application"
-        text: "You apply through the form on the job advert."
+        text: "You apply directly through the job advert."
       proc-read:
         title: "Reading"
         text: "The team reads your application in full."
@@ -211,7 +211,7 @@ translations:
         text: "Adımlar bellidir. Süreyi ve ayrıntıları ekip her pozisyon için ayrıca belirler."
       proc-apply:
         title: "Başvuru"
-        text: "İlandaki formu doldurarak başvurursunuz."
+        text: "İlanda yazan yolla başvurursunuz."
       proc-read:
         title: "Okuma"
         text: "Ekip başvurunuzu baştan sona okur."

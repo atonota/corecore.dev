@@ -16,6 +16,8 @@
     "astro": "astro",
     "test:e2e": "playwright test",
     "test:pseudo": "PSEUDO=1 OUT_DIR=dist-pseudo playwright test tests/pseudo.spec.ts",
+    "build:form": "FORM_ENDPOINT=${FORM_ENDPOINT:-https://form.example/messages} OUT_DIR=dist-form astro build && OUT_DIR=dist-form node scripts/white-label.mjs",
+    "test:form": "npm run build:form && FORM_ENDPOINT=${FORM_ENDPOINT:-https://form.example/messages} OUT_DIR=dist-form playwright test --grep @form",
     "audit:tr": "node scripts/extract-text.mjs",
     "demo:report": "node scripts/demo-report.mjs",
     "test:scripts": "node --test tests/scripts.test.mjs tests/workflow.test.mjs tests/images.test.mjs tests/seo.test.mjs tests/sitemap.test.mjs",

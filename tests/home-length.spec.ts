@@ -1,0 +1,73 @@
+// Home page length on a phone (approved finding 8, 27 December 2026). Before: about 40 screens at
+// 320 x 640. The details live on their own pages; the home page leads there.
+import { expect, test } from '@playwright/test';
+import { LOCALES, pagePath } from './form-state';
+import { RECORDS } from './site';
+import { open, pageOverflow } from './helpers';
+
+const SCREENS = 20;
+
+test('the home page stays under 20 screens at 320 x 640', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const locale of LOCALES) {
+    await open(page, pagePath('home', locale));
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    expect(screens, locale).toBeLessThanOrEqual(SCREENS);
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  }
+});
+
+// A phone held sideways is wide but low, so the width alone does not tell that the outline is needed.
+for (const [width, height, screens] of [[640, 320, 30], [844, 390, 24]]) {
+  test(`the home page stays under ${screens} screens at ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const locale of LOCALES) {
+      await open(page, pagePath('home', locale));
+      expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), locale).toBeLessThanOrEqual(screens);
+      expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test('phone held sideways: the text of each solution covers its whole tile', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  for (const locale of LOCALES) {
+    await open(page, pagePath('home', locale));
+    const gaps = await page.locator('.section-brief .tile').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height - el.querySelector('.tile-copy')!.getBoundingClientRect().height)));
+    expect(gaps, locale).toHaveLength(3);
+    expect(Math.max(...gaps), locale).toBeLessThanOrEqual(1);
+  }
+});
+
+test('the eight standards stand in two columns on a phone and in one row on a wide screen', async ({ page }) => {
+  for (const [width, columns] of [[320, 2], [390, 2], [1280, 8]]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, pagePath('home', 'de-DE'));
+    const rows = await page.locator('.logo-word').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(rows).toHaveLength(8);
+    expect(rows.filter((y) => y === rows[0]).length, `${width}`).toBe(columns);
+  }
+});
+
+test('what left the home page stands on the page that covers it, and the home page leads there', async ({ page }) => {
+  // Section id on its new page, then the page the home page links to.
+  const moved = [
+    ['solutions', ['audience']],
+    ['platform', ['how', 'principles', 'figures']],
+    ['architecture', ['layers']],
+  ] as const;
+  const home = RECORDS.pages.find((p) => p.id === 'home').sections.map((s: any) => s.id);
+  for (const locale of LOCALES) {
+    await open(page, pagePath('home', locale));
+    for (const id of [...moved.map(([p]) => p), 'products', 'customers', 'news', 'trust', 'resources']) {
+      await expect(page.locator(`main a[href="/${pagePath(id, locale)}"]`).first(), `${locale} ${id}`).toBeVisible();
+    }
+    for (const [id, sections] of moved) {
+      await open(page, pagePath(id, locale));
+      for (const section of sections) {
+        expect(home).not.toContain(section);
+        await expect(page.locator(`main section#${section}`), `${locale} ${id}#${section}`).toBeVisible();
+      }
+    }
+  }
+});

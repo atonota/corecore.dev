@@ -3,7 +3,8 @@ type: page
 owner: site-team
 legal: true
 # Real company data from the owner (26 December 2026). The values come from site.config.mjs through
-# the company tokens. Email, telephone, the trade register entry, the MERSIS number, the representatives
+# the company tokens. The email address is not shown here yet: that is the owner's
+# decision. Telephone, the trade register entry, the MERSIS number, the representatives
 # and the person responsible for content are not given yet: those lines are left out on purpose and
 # no placeholder stands in for them (owner's decision).
 sections:

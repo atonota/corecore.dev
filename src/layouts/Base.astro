@@ -293,7 +293,9 @@ const theme = {
         if (header && row && 'ResizeObserver' in window) {
           var check = function () {
             // The sticky header's height places sticky side columns, the progress bar and scroll targets.
-            d.style.setProperty('--header-h', getComputedStyle(header).position === 'sticky' ? header.offsetHeight + 'px' : '0px');
+            // An open menu does not count: it closes before the page is read on.
+            var menu = header.querySelector('.site-nav[data-open]');
+            if (!menu || !menu.offsetHeight) d.style.setProperty('--header-h', getComputedStyle(header).position === 'sticky' ? header.offsetHeight + 'px' : '0px');
             header.removeAttribute('data-compact');
             if (getComputedStyle(row).getPropertyValue('--wide').trim() !== '1') return;
             if (row.scrollWidth > row.clientWidth + 1) header.setAttribute('data-compact', '');

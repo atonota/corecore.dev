@@ -270,9 +270,6 @@
       "other": "Please check {count} entries."
     },
     "error": {
-      "required": "Please fill in this field.",
-      "choice": "Please choose an option.",
-      "consent": "Please confirm that you have read the privacy notice.",
       "email": "Please enter a valid email address, for example name@example.com.",
       "url": "Please enter a full address, for example https://example.com."
     },
@@ -333,7 +330,25 @@
       "speakup": "Submit report",
       "application": "Send application"
     },
-    "choose": "Please choose"
+    "choose": "Please choose",
+    "missing": {
+      "intent": "Please choose what your enquiry is about.",
+      "topic": "Please choose a support topic.",
+      "name": "Please enter your name.",
+      "email": "Please enter your email address.",
+      "partner_type": "Please choose the type of partnership.",
+      "supplier_category": "Please say what you offer.",
+      "publication": "Please name your publication or outlet.",
+      "message": "Please write your message.",
+      "category": "Please choose the type of concern.",
+      "report": "Please write your report.",
+      "privacy": "Please confirm that you have read the privacy notice."
+    },
+    "failed": {
+      "title": "Your message was not sent.",
+      "text": "Your entries are still on this page. Try again or write us an email."
+    },
+    "sending": "Sending"
   },
   "compare": {
     "yes": "Included",
@@ -400,5 +415,10 @@
   "feature": {
     "eyebrow": "Platform",
     "related": "Related platform areas"
+  },
+  "mail": {
+    "fallback": "If no email program opens, copy the address and write from your own mailbox.",
+    "topic": "Write about “{topic}”",
+    "applyTitle": "Apply by email"
   }
 }

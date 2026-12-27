@@ -89,10 +89,10 @@ Arama ve yapay zekâ aramalarına uyumun bütün kuralları `SEO-CERCEVESI.md` d
 Yayından önce şu bilgileri de tamamlayın:
 
 1. Örnek içerikleri değiştirin ve `demo: true` satırlarını silin. `npm run demo:report` komutu kalan örnek içeriği listeler.
-2. Şirket bilgileri `src/site.config.mjs` dosyasındadır. Şirketin unvanını, adresini, vergi dairesini ve vergi numarasını 26 Aralık 2026 Cumartesi günü siz verdiniz. Eksik bilgileri aynı dosyaya ekleyin. Eksik bilgiler e-posta, telefon, MERSİS numarası, ticaret sicil numarası, şirketi temsil eden kişiler ve içerikten sorumlu kişidir. Alt bilgi yalnız unvanı ve adresi gösterir. Vergi ve sicil bilgileri alt bilgide görünmez. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
-3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
+2. Şirket bilgileri `src/site.config.mjs` dosyasındadır. Şirketin unvanını, adresini, vergi dairesini ve vergi numarasını 26 Aralık 2026 Cumartesi günü siz verdiniz. Eksik bilgileri aynı dosyaya ekleyin. E-posta adresi bir öneridir. Yayından önce bu adrese deneme mesajı gönderin. Eksik bilgiler telefon, MERSİS numarası, ticaret sicil numarası, şirketi temsil eden kişiler ve içerikten sorumlu kişidir. Alt bilgi yalnız unvanı ve adresi gösterir. Vergi ve sicil bilgileri alt bilgide görünmez. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
+3. Form açmak isterseniz `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın. Bu alan boşsa site form yerine e-posta adresini gösterir.
 4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
-5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
+5. Form adresini yazmadan önce gizlilik bildirimindeki form metnini onaylayın. Bu metin `src/content/pages/privacy.yaml` dosyasındaki `forms` bölümündedir. Eski metin kalırsa derleme durur ve nedenini yazar.
 
 ## Arama motoru ve paylaşım bilgileri
 
@@ -112,9 +112,15 @@ Marka görselini ve uygulama simgelerini `public` klasörü tutar. Ürün adı y
 
 ## Formlar nasıl çalışır?
 
-Form gönderim adresi boşken formlar örnek modda çalışır. Bu modda form hiçbir veri göndermez. Ziyaretçi formu gönderince yalnız teşekkür sayfası açılır.
+Form gönderim adresi boşken sitede form görünmez. Site formun yerinde e-posta adresini gösterir. Adres `src/site.config.mjs` dosyasındaki `contact_channels.email` alanındadır. Bu, sizin 27 Aralık 2026 Pazar günkü kararınızdır.
 
-Gönderim adresini yazınca formlar bu adrese veri gönderir. O zaman teşekkür sayfasının metnini de değiştirin. Bugün bu metin formun hiçbir şey göndermediğini söylüyor. Metin `src/content/pages/thank_you.yaml` dosyasındadır.
+Gönderim adresini yazınca formlar görünür ve bu adrese veri gönderir. Adres mesajı kabul ederse teşekkür sayfası açılır. Mesaj ulaşmazsa ziyaretçi bir uyarı görür. Ziyaretçinin yazdıkları sayfada kalır.
+
+Gönderim adresi iki koşulu sağlamalıdır. Mesajı alınca 200 gibi bir başarı kodu dönmelidir. `https://corecore.dev` adresinden gelen isteğe de izin vermelidir.
+
+Bazı metinlerin iki hâli vardır. İçerik dosyasındaki `mail` bölümü yalnız form yokken görünür. Örneğin `src/content/pages/contact.yaml` dosyasında böyle bir bölüm vardır.
+
+Form testlerini şu komut çalıştırır: `npm run test:form`. Komut siteyi örnek bir form adresiyle `dist-form` klasörüne derler. Testler bu klasörü kullanır.
 
 ## Derleme ne üretir?
 
@@ -303,7 +309,7 @@ Bugün şu yerlerde yapışkan bir parça vardır:
 2. İş ilanlarında "Bu sayfada" listesi ve "Başvur" düğmesi yan sütunda kalır.
 3. Yasal sayfalarda "Bu sayfada" listesi yan sütunda kalır. Örneğin gizlilik bildirimi ve çerez politikası böyledir. Yasal metni en az iki bölümlü olan her sayfa bu listeyi alır.
 4. Ürün sayfalarında her yetenek grubunun başlığı ve özeti, uzun yetenek listesinin yanında kalır.
-5. Ana sayfada mimari çizimi, açıklama metni kayarken yanında kalır.
+5. Mimari sayfasında çizim, açıklama metni kayarken yanında kalır.
 
 "Bu sayfada" listesi okunan bölümü koyu yazıyla gösterir. Uzun okuma sayfalarında üst bilginin altında ince bir ilerleme çizgisi vardır. Çizgi sayfanın ne kadarının okunduğunu gösterir. Ekran okuyucu bu çizgiyi okumaz.
 

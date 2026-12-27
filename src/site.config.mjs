@@ -76,8 +76,10 @@ export const site = {
  * Company settings. The footer and the pages show a field only when it has a value.
  * Real data from the owner (26 December 2026): legal name, address, tax office and tax number.
  * The footer shows only the name and the address (owner's decision, 1 December 2026); the legal
- * notice also shows the tax details. Email, telephone, MERSİS number, trade register number,
- * representatives and the person responsible for content are not given yet: they stay out.
+ * notice also shows the tax details. The email address is a proposal of 27 December 2026: the owner
+ * still has to confirm that the mailbox receives messages. Telephone,
+ * MERSİS number, trade register number, representatives and the person responsible for content are
+ * not given yet: they stay out.
  */
 export const company = {
   legal_company_name: 'AtonotA Arge Teknolojileri A.Ş.',
@@ -88,9 +90,11 @@ export const company = {
   // Real profile addresses only. The platform name is shown as written link text.
   social_links: [{ platform: 'GitHub', url: githubOrgUrl }],
   contact_channels: {
-    // The contact form is rendered only when this endpoint is set.
-    form_endpoint: '',
-    email: '',
+    // The forms are shown only when this endpoint is set. While it is empty, every page shows the
+    // e-mail address in their place (owner's decision, 27 December 2026). "npm run test:form" sets
+    // FORM_ENDPOINT to test the forms.
+    form_endpoint: String(env.FORM_ENDPOINT || ''),
+    email: 'support@corecore.dev',
     phone: '',
   },
   status_page_url: '',

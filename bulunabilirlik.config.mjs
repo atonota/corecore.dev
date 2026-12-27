@@ -9,7 +9,7 @@ import { parse } from 'yaml';
 import { INDEXNOW_KEY, SEARCH_INDEXING, SITE_BASE, SITE_URL, site } from './src/site.config.mjs';
 import { LOCALES } from './src/lib/registry.mjs';
 import { allRoutes } from './src/lib/site-data.mjs';
-import { fillTokens } from './src/loaders/yaml-records.mjs';
+import { applyContactState, fillTokens } from './src/loaders/yaml-records.mjs';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const COLLECTIONS = ['pages', 'products', 'features', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'];
@@ -21,7 +21,7 @@ function records() {
     const dir = join(ROOT, 'src', 'content', name);
     out[name] = readdirSync(dir)
       .filter((f) => f.endsWith('.yaml'))
-      .map((f) => fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f));
+      .map((f) => applyContactState(fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f)));
   }
   return out;
 }

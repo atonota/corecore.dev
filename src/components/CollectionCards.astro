@@ -138,7 +138,7 @@ const variant = source === 'solutions' ? 'tile' : source === 'customer_stories' 
                       <span class="chip chip-inverse">{ctx.t(`collection.kind.${r.kind}`)}</span>
                       <H class="tile-title">{tr.title}</H>
                       {tr.outcome && <span class="tile-outcome"><Icon name="chart" />{tr.outcome}</span>}
-                      <span class="tile-more">{ctx.t('listing.readMore')} <Icon name="arrow" /></span>
+                      <span class="tile-more"><span class="card-more-text">{ctx.t('listing.readMore')}</span> <Icon name="arrow" /></span>
                     </span>
                   </a>
                 </li>
@@ -157,7 +157,7 @@ const variant = source === 'solutions' ? 'tile' : source === 'customer_stories' 
                       )}
                       <H class="story-title">{tr.title}</H>
                       {tr.industry && <span class="card-meta"><span>{tr.industry}</span></span>}
-                      <span class="card-more">{ctx.t('listing.readStory')} <Icon name="arrow" /></span>
+                      <span class="card-more"><span class="card-more-text">{ctx.t('listing.readStory')}</span> <Icon name="arrow" /></span>
                     </span>
                   </a>
                 </li>
@@ -183,7 +183,7 @@ const variant = source === 'solutions' ? 'tile' : source === 'customer_stories' 
                   )}
                   <p>{tr.summary}</p>
                   {source !== 'products' && r.readiness && <Badge ctx={ctx} status={r.readiness} />}
-                  <span class="card-more">{ctx.t('listing.readMore')} <Icon name="arrow" /></span>
+                  <span class="card-more"><span class="card-more-text">{ctx.t('listing.readMore')}</span> <Icon name="arrow" /></span>
                 </a>
               </li>
             );

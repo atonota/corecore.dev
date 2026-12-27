@@ -53,6 +53,8 @@ const current = LOCALES.find((l) => l.code === locale)!;
       </button>
 
       <div id="site-nav" class="site-nav">
+        {/* Narrow header: the conversation button leads the menu. The wide header shows its own below. */}
+        {cta && <a class="btn btn-primary nav-cta" href={cta}>{ctx.t(PRIMARY_ACTION.label)}</a>}
         <nav class="nav-main" aria-label={ctx.t('meta.mainNav')}>
           <ul class="nav-list">
             {

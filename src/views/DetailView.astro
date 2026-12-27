@@ -7,6 +7,8 @@ import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import CollectionCards from '../components/CollectionCards.astro';
 import Form from '../components/Form.astro';
+import MailPanel from '../components/MailPanel.astro';
+import { HAS_FORM } from '../lib/mail.mjs';
 import PhotoBand from '../components/PhotoBand.astro';
 import { detailBand } from '../lib/photo-bands';
 import ArchDiagram from '../components/ArchDiagram.astro';
@@ -230,7 +232,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
     <section class="section" aria-labelledby="apply">
       <div class="wrap">
         <div class="section-head"><h2 id="apply">{ctx.t('job.apply')}</h2><p>{ctx.t('job.applyText')}</p></div>
-        <Form ctx={ctx} form="application" fixed={{ job_id: record.id }} />
+        {HAS_FORM ? <Form ctx={ctx} form="application" fixed={{ job_id: record.id }} /> : <MailPanel ctx={ctx} subject={[ctx.t('mail.applyTitle'), tr.title]} />}
       </div>
     </section>
   )

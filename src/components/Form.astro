@@ -1,11 +1,15 @@
 ---
-// Accessible form built from src/lib/forms.mjs. Without a configured endpoint (demo mode)
-// the form never sends data: fields carry no name, and submitting opens the thank-you page.
-// With JavaScript: intent-dependent fields, inline errors, an error summary and focus handling.
-// Without JavaScript: native validation of the always-required fields.
+// Accessible form built from src/lib/forms.mjs. It exists only with an endpoint; without one the page
+// shows the e-mail address instead (MailPanel.astro, MailHead.astro).
+// With JavaScript: intent-dependent fields, inline errors that name their field, an error summary,
+// and sending in the background. The thank-you page opens only after the endpoint accepted the
+// message; a failure keeps the entries and offers the e-mail address.
+// Without JavaScript: native validation of the always-required fields and a normal POST.
 import { FORMS } from '../lib/forms.mjs';
 import { company } from '../site.config.mjs';
 import { CONTACT_CONTEXT_FIELDS } from '../lib/registry.mjs';
+import { contextLabels } from '../lib/contact-context.mjs';
+import { MAIL, mailHref } from '../lib/mail.mjs';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -17,7 +21,7 @@ interface Props {
 const { ctx, form, fixed = {} } = Astro.props;
 const def = FORMS[form];
 const endpoint = company.contact_channels.form_endpoint;
-const demo = !endpoint;
+if (!endpoint) throw new Error('A form needs company.contact_channels.form_endpoint (src/site.config.mjs).');
 const thanks = ctx.page('thank_you');
 if (!thanks) throw new Error('The thank-you page must be published for forms to work.');
 const fid = `form-${form}`;
@@ -31,19 +35,9 @@ const has = (key: string) => {
   }
 };
 const hint = (field: any) => (has(`form.hint.${field.name}`) ? ctx.t(`form.hint.${field.name}`) : '');
-// The submitted name; in demo mode nothing is named, so nothing can be sent.
-const nameOf = (field: any) => (demo ? undefined : field.name);
 
 // Labels for the context line read from the query ("Your enquiry is about ...").
-const labels: Record<string, any> = {};
-if (form === 'contact') {
-  const map = (collection: string) =>
-    Object.fromEntries(ctx.records[collection].filter((r: any) => r.translations[ctx.locale].status === 'published').map((r: any) => [r.id, r.translations[ctx.locale].title]));
-  labels.intent = { __tpl: ctx.t('contact.contextIntent', { value: '{value}' }), ...Object.fromEntries(def.fields[0].options.map((o: string) => [o, ctx.t(`contact.intent.${o}`)])) };
-  labels.product_id = { __tpl: ctx.t('contact.contextProduct', { value: '{value}' }), ...map('products') };
-  labels.service_id = { __tpl: ctx.t('contact.contextService', { value: '{value}' }), ...map('services') };
-  labels.solution_id = { __tpl: ctx.t('contact.contextSolution', { value: '{value}' }), ...map('solutions') };
-}
+const labels = form === 'contact' ? contextLabels(ctx) : {};
 const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}'), other: ctx.tp('form.errorSummary', 2).replace('2', '{count}') };
 ---
 <form
@@ -51,16 +45,17 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
   id={fid}
   data-form={form}
   data-thanks={thanks}
-  data-demo={demo ? '' : undefined}
   data-labels={form === 'contact' ? JSON.stringify(labels) : undefined}
   data-error-one={errorForms.one}
   data-error-other={errorForms.other}
-  action={demo ? thanks : endpoint}
-  method={demo ? 'get' : 'post'}
+  data-failed={ctx.t('form.failed.title')}
+  action={endpoint}
+  method="post"
 >
   <div class="form-errors" tabindex="-1" hidden>
     <h3 class="form-errors-title"></h3>
     <ul></ul>
+    <p data-form-failed hidden>{ctx.t('form.failed.text')} {MAIL && <a href={mailHref()}>{MAIL}</a>}</p>
   </div>
 
   {form === 'contact' && (
@@ -70,7 +65,7 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
     </div>
   )}
 
-  {!demo && def.context.map((name: string) => <input type="hidden" name={name} value={fixed[name] ?? ''} data-context-field={name} />)}
+  {def.context.map((name: string) => <input type="hidden" name={name} value={fixed[name] ?? ''} data-context-field={name} />)}
 
   {
     def.fields.map((field: any) => {
@@ -87,7 +82,8 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
         'data-field-box': field.name,
         'data-intents': intents,
         'data-required': field.required ? 'true' : undefined,
-        'data-error-required': ctx.t(field.type === 'choice' ? 'form.error.choice' : field.type === 'consent' ? 'form.error.consent' : 'form.error.required'),
+        // Every message names its field, so an entry of the summary makes sense on its own.
+        'data-error-required': field.required ? ctx.t(`form.missing.${field.name}`) : undefined,
         'data-error-type': field.type === 'email' ? ctx.t('form.error.email') : field.type === 'url' ? ctx.t('form.error.url') : undefined,
       };
       if (field.type === 'choice') {
@@ -126,12 +122,11 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
                   <input
                     type="radio"
                     id={i === 0 ? id : undefined}
-                    name={demo ? `${fid}-${field.name}` : field.name}
-                    form={demo ? `${fid}-demo` : undefined}
+                    name={field.name}
                     value={value}
                     data-field={field.name}
                     checked={field.defaultValue === value}
-                    required={nativeRequired && !demo}
+                    required={nativeRequired}
                   />
                   <span>{opt(field, value)}</span>
                 </label>
@@ -145,7 +140,7 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
         return (
           <div class="field field-consent" {...dataset}>
             <label class="choice" for={id}>
-              <input type="checkbox" id={id} name={nameOf(field)} value="yes" data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
+              <input type="checkbox" id={id} name={field.name} value="yes" data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
               <span>{ctx.t(`form.field.${field.name}`)} {req}</span>
             </label>
             {ctx.page('privacy') && <p class="hint"><a class="more" href={ctx.page('privacy')}>{ctx.t('form.privacyLink')}</a></p>}
@@ -158,12 +153,12 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
           <label for={id}>{ctx.t(`form.field.${field.name}`)} {req}</label>
           {hintText && <p class="hint" id={hintId}>{hintText}</p>}
           {field.type === 'textarea' ? (
-            <textarea id={id} name={nameOf(field)} rows="6" placeholder=" " data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
+            <textarea id={id} name={field.name} rows="6" placeholder=" " data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
           ) : (
             <input
               id={id}
               type={field.type}
-              name={nameOf(field)}
+              name={field.name}
               autocomplete={field.autocomplete}
               placeholder=" "
               data-field={field.name}
@@ -179,7 +174,8 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
   }
 
   <div class="form-actions">
-    <button class="btn btn-primary" type="submit">{ctx.t(`form.submit.${form}`)}</button>
+    <button class="btn btn-primary" type="submit" data-sending={ctx.t('form.sending')}>{ctx.t(`form.submit.${form}`)}</button>
+    <p class="sr-only" role="status" data-form-status></p>
   </div>
 </form>
 
@@ -352,9 +348,29 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
       fieldBox.addEventListener('input', function () { if (fieldBox.querySelector('[aria-invalid]') && !check(fieldBox)) setError(fieldBox, ''); });
     });
 
+    var summary = form.querySelector('.form-errors');
+    var items = summary.querySelector('ul');
+    var notSent = summary.querySelector('[data-form-failed]');
+    var button = form.querySelector('[type="submit"]');
+    var status = form.querySelector('[data-form-status]');
+    var idle = button.textContent;
+    var busy = function (on) {
+      if (on) button.setAttribute('aria-disabled', 'true');
+      else button.removeAttribute('aria-disabled');
+      button.textContent = on ? button.getAttribute('data-sending') : idle;
+      status.textContent = on ? button.textContent : '';
+    };
+    var showSummary = function (title, failure) {
+      summary.querySelector('.form-errors-title').textContent = title;
+      notSent.hidden = !failure;
+      items.hidden = failure;
+      summary.hidden = false;
+      summary.focus();
+    };
+
     form.addEventListener('submit', function (e) {
-      var summary = form.querySelector('.form-errors');
-      var items = summary.querySelector('ul');
+      e.preventDefault();
+      if (button.hasAttribute('aria-disabled')) return;
       items.textContent = '';
       var failed = [];
       all('[data-field-box]').forEach(function (fieldBox) {
@@ -363,9 +379,7 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
         if (message) failed.push({ box: fieldBox, message: message });
       });
       if (failed.length) {
-        e.preventDefault();
         var form1 = new Intl.PluralRules(lang).select(failed.length) === 'one' ? 'data-error-one' : 'data-error-other';
-        summary.querySelector('.form-errors-title').textContent = form.getAttribute(form1).replace('{count}', new Intl.NumberFormat(lang).format(failed.length));
         failed.forEach(function (f) {
           var target = f.box.querySelector('[role="combobox"]') || f.box.querySelector('input, textarea');
           var li = document.createElement('li');
@@ -376,16 +390,23 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
           li.appendChild(a);
           items.appendChild(li);
         });
-        summary.hidden = false;
-        summary.focus();
+        showSummary(form.getAttribute(form1).replace('{count}', new Intl.NumberFormat(lang).format(failed.length)), false);
         return;
       }
       summary.hidden = true;
-      if (form.hasAttribute('data-demo')) {
-        // Demo mode: nothing is sent anywhere; the visitor sees the thank-you page.
-        e.preventDefault();
-        location.assign(form.getAttribute('data-thanks'));
-      }
+      busy(true);
+      // Thanks only for a message that arrived: the page changes after the endpoint accepted it.
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+        .then(function (res) {
+          if (!res.ok) throw new Error(String(res.status));
+          location.assign(form.getAttribute('data-thanks'));
+        })
+        .catch(function () {
+          busy(false);
+          showSummary(form.getAttribute('data-failed'), true);
+        });
     });
+    // Back from the thank-you page (page cache): the button works again.
+    addEventListener('pageshow', function (e) { if (e.persisted) busy(false); });
   })();
 </script>

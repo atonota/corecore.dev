@@ -1,0 +1,43 @@
+---
+// The e-mail address in the head of the contact page. While there is no form, the page the visitor
+// came from (?intent=…&product_id=…) becomes the subject and is shown below the address. Without
+// script the address still works, and the topics further down carry their own subjects.
+import MailLink from './MailLink.astro';
+import { SUBJECT_START } from '../lib/mail.mjs';
+import { CONTACT_CONTEXT_FIELDS } from '../lib/registry.mjs';
+import { contextLabels } from '../lib/contact-context.mjs';
+
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+const labels = contextLabels(ctx);
+---
+<div class="mail-head" data-mail-head>
+  <MailLink />
+  <p class="mail-context" data-mail-context hidden></p>
+  <p class="hint">{ctx.t('mail.fallback')}</p>
+</div>
+
+<script is:inline define:vars={{ labels, fields: CONTACT_CONTEXT_FIELDS, start: SUBJECT_START }}>
+  (function () {
+    var head = document.querySelector('[data-mail-head]');
+    var link = head.querySelector('a');
+    var box = head.querySelector('[data-mail-context]');
+    var q = new URLSearchParams(location.search);
+    // Only names the page itself knows are used; anything else in the address is ignored.
+    var found = fields.map(function (key) {
+      var value = q.get(key);
+      var known = labels[key] && value && value !== '__tpl' && Object.prototype.hasOwnProperty.call(labels[key], value);
+      return known ? { name: labels[key][value], text: labels[key].__tpl.replace('{value}', function () { return labels[key][value]; }) } : null;
+    }).filter(Boolean);
+    if (!found.length) return;
+    link.href += '?subject=' + encodeURIComponent(start + found.map(function (f) { return f.name; }).join(', '));
+    found.forEach(function (f) {
+      var line = document.createElement('span');
+      line.textContent = f.text;
+      box.appendChild(line);
+    });
+    box.hidden = false;
+  })();
+</script>

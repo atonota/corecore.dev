@@ -1,7 +1,7 @@
-// Forms are complete but, while no endpoint is configured (demo mode), they never send data:
-// fields have no name, and a valid submit only opens the thank-you page of the same language.
+// Behaviour of the forms, in the build with an endpoint (npm run test:form). Without an endpoint no page
+// shows a form (tests/email-contact.spec.ts). Sending is covered in tests/form-on.spec.ts.
 import { expect, test } from '@playwright/test';
-import { company } from '../src/site.config.mjs';
+import { FORM_ENDPOINT, FORM_ON, NEEDS_FORM } from './form-state';
 import { focusIndicatorProblem, open, tabKeys } from './helpers';
 
 let KEYS = tabKeys('chromium');
@@ -9,20 +9,18 @@ test.beforeEach(({ browserName }) => {
   KEYS = tabKeys(browserName);
 });
 
-const DEMO = !company.contact_channels.form_endpoint;
 const THANKS = { de: 'de/danke', 'en-gb': 'en-gb/thank-you', tr: 'tr/tesekkurler' } as const;
 
-test.describe('contact form', () => {
-  test.skip(!DEMO, 'these checks describe demo mode');
+test.describe('contact form', { tag: '@form' }, () => {
+  test.skip(!FORM_ON, NEEDS_FORM);
 
-  test('fields have no name and the form leads to the thank-you page', async ({ page }) => {
+  test('the form posts to the endpoint and knows the thank-you page of its language', async ({ page }) => {
     for (const [prefix, path] of [['de', 'de/kontakt'], ['en-gb', 'en-gb/contact'], ['tr', 'tr/iletisim']] as const) {
       await open(page, path);
       const form = page.locator('form#form-contact');
-      await expect(form).toHaveAttribute('method', 'get');
-      expect(await form.getAttribute('action')).toMatch(new RegExp(`/${THANKS[prefix]}$`));
-      const named = await form.evaluate((f: HTMLFormElement) => Array.from(f.elements).filter((e: any) => e.name).map((e: any) => e.name));
-      expect(named, `submittable names in ${path}`).toEqual([]);
+      await expect(form).toHaveAttribute('method', 'post');
+      await expect(form).toHaveAttribute('action', FORM_ENDPOINT);
+      expect(await form.getAttribute('data-thanks')).toMatch(new RegExp(`/${THANKS[prefix]}$`));
     }
   });
 
@@ -44,8 +42,9 @@ test.describe('contact form', () => {
     await expect(page.locator('[data-field-box="partner_type"]')).toBeHidden();
   });
 
-  test('errors are announced, linked and focusable; a valid form sends nothing', async ({ page }) => {
+  test('errors are announced, linked and focusable; nothing is sent before every entry is valid', async ({ page }) => {
     const requests: string[] = [];
+    await page.route(`${FORM_ENDPOINT}**`, (route) => route.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: '{}' }));
     page.on('request', (r) => requests.push(`${r.method()} ${r.url()}`));
     await open(page, 'en-gb/contact?intent=sales');
     requests.length = 0;
@@ -58,7 +57,7 @@ test.describe('contact form', () => {
     await expect(name).toHaveAttribute('aria-invalid', 'true');
     const describedBy = (await name.getAttribute('aria-describedby')) ?? '';
     expect(describedBy).toContain('form-contact-name-error');
-    await expect(page.locator('#form-contact-name-error')).toHaveText('Please fill in this field.');
+    await expect(page.locator('#form-contact-name-error')).toHaveText('Please enter your name.');
     await summary.locator('a').first().click();
     await expect(page.locator('#form-contact-name')).toBeFocused();
 
@@ -69,11 +68,13 @@ test.describe('contact form', () => {
     await page.getByRole('button', { name: 'Send enquiry' }).click();
     await expect(page.locator('#form-contact-email-error')).toContainText('valid email address');
 
+    expect(requests.filter((r) => r.startsWith('POST'))).toEqual([]);
+
     await page.fill('#form-contact-email', 'erika@example.com');
     await page.getByRole('button', { name: 'Send enquiry' }).click();
     await expect(page).toHaveURL(/\/en-gb\/thank-you$/);
-    // Only the thank-you page itself was requested: no POST, nothing in the query.
-    expect(requests.filter((r) => r.startsWith('POST'))).toEqual([]);
+    // One POST to the endpoint; no entry ever stands in an address.
+    expect(requests.filter((r) => r.startsWith('POST'))).toEqual([`POST ${FORM_ENDPOINT}`]);
     expect(requests.some((r) => r.includes('erika') || r.includes('Mustermann'))).toBe(false);
   });
 
@@ -97,18 +98,13 @@ test.describe('contact form', () => {
   });
 });
 
-// The speak-up page is a sample record and is not built (owner's decision, 26 December 2026).
-test('support and application forms follow the same demo rule', async ({ page }) => {
-  test.skip(!DEMO, 'demo mode only');
-  for (const [path, id, thanks] of [
-    ['de/support', 'form-support', THANKS.de],
-    // The application form appears on job ads; with no open position there is none to test today.
-  ] as const) {
-    await open(page, path);
-    const form = page.locator(`form#${id}`);
-    await expect(form).toHaveCount(1);
-    expect(await form.getAttribute('action')).toMatch(new RegExp(`/${thanks}$`));
-    const named = await form.evaluate((f: HTMLFormElement) => Array.from(f.elements).filter((e: any) => e.name).map((e: any) => e.name));
-    expect(named, path).toEqual([]);
-  }
+// The speak-up page is a sample record and is not built (owner's decision, 26 December 2026). The
+// application form appears on job ads; with no open position there is none to test today.
+test('the support form follows the same rule', { tag: '@form' }, async ({ page }) => {
+  test.skip(!FORM_ON, NEEDS_FORM);
+  await open(page, 'de/support');
+  const form = page.locator('form#form-support');
+  await expect(form).toHaveCount(1);
+  await expect(form).toHaveAttribute('action', FORM_ENDPOINT);
+  expect(await form.getAttribute('data-thanks')).toMatch(new RegExp(`/${THANKS.de}$`));
 });

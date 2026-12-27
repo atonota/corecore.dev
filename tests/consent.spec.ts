@@ -265,3 +265,29 @@ test('without a stored choice the HTML still names the banner and hides the skip
   expect(html.indexOf('data-consent ')).toBeGreaterThan(html.indexOf('</main>'));
   expect(html).toMatch(/<a class="skip-link-consent" href="#consent-banner-title" data-consent-skip hidden>/);
 });
+
+// Approved finding 12 (27 December 2026): the pressed button disappears with the banner, so the focus
+// moves to the main content, without scrolling. The next Tab then reaches a visible link of the page.
+for (const [width, height] of [[320, 640], [640, 320], [1280, 800]] as const) {
+  test(`after a choice at ${width} x ${height} the first Tab selects something visible and the page does not jump`, async ({ page, browserName }) => {
+    const keys = tabKeys(browserName);
+    await page.setViewportSize({ width, height });
+    for (const [choice, scroll] of [['[data-consent-none]', 0], ['[data-consent-all]', 300]] as const) {
+      await page.goto('about:blank');
+      await open(page, 'de');
+      await page.evaluate(() => localStorage.removeItem('corecore-consent'));
+      await open(page, 'de');
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), scroll);
+      await page.locator(choice).click();
+      await expect(page.locator('#consent-banner')).toBeHidden();
+      await expect(page.locator('main')).toBeFocused();
+      expect(await page.evaluate(() => Math.round(scrollY))).toBe(scroll);
+      await page.keyboard.press(keys.next);
+      const target = page.locator(':focus');
+      await expect(target).toHaveCount(1);
+      await expect(target).toBeInViewport({ ratio: 0.9 });
+      expect(await page.evaluate(() => document.querySelector('main')!.contains(document.activeElement))).toBe(true);
+      expect(await focusIndicatorProblem(page)).toBe('');
+    }
+  });
+}
