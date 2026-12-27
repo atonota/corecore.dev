@@ -1,7 +1,7 @@
 // Search engine and metadata helpers shared by the layout (src/components/SeoHead.astro), the
 // machine-readable endpoints and the tests. Pure functions: every value comes from the same records
 // and messages as the visible page. No ratings or reviews are ever produced.
-import { breadcrumbList, faqPage, graph, jsonLdJson, organization, softwareApplication, techArticle, webPage, website } from 'bulunabilirlik/jsonld';
+import { breadcrumbList, faqPage, graph, howTo, jsonLdJson, organization, product, softwareApplication, techArticle, webPage, website } from 'bulunabilirlik/jsonld';
 
 /**
  * Robots meta value for a page. While the site-wide switch (SEARCH_INDEXING in site.config.mjs) is
@@ -93,6 +93,9 @@ export function dublinCore(page) {
  * @param {string} [p.modified]  ISO date
  * @param {object} [p.main]      the record this page is about: { type, ... } (see below)
  * @param {{ q: string, a: string }[]} [p.faq]
+ * @param {{ name: string, url: string, offers: object[] }} [p.pricing]  plans the page shows (Product + offers)
+ * @param {{ name: string, text: string }[]} [p.steps]  numbered steps the page shows (HowTo)
+ * @param {{ name: string, url: string, license: string }[]} [p.repositories]  public source repositories
  */
 export function jsonLdGraph(p) {
   const orgId = `${p.siteUrl}/#organization`;
@@ -121,7 +124,7 @@ export function jsonLdGraph(p) {
   if (m) {
     const common = { name: p.name, description: p.description, url: p.url, inLanguage: p.locale, mainEntityOfPage: { '@id': pageId }, ...(p.image ? { image: p.image } : {}) };
     if (m.type === 'SoftwareApplication') {
-      nodes.push(softwareApplication({ ...common, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', publisher: orgId }));
+      nodes.push(softwareApplication({ ...common, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', publisher: orgId, offers: p.pricing?.offers }));
     } else if (m.type === 'Service') {
       nodes.push({ '@type': 'Service', ...common, provider: { '@id': orgId }, ...(m.serviceType ? { serviceType: m.serviceType } : {}) });
     } else if (m.type === 'TechArticle') {
@@ -132,7 +135,7 @@ export function jsonLdGraph(p) {
           author: orgId,
           publisher: orgId,
           dateModified: p.modified,
-          about: { '@type': 'SoftwareApplication', name: m.about, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web' },
+          about: { '@type': 'SoftwareApplication', name: m.about, url: `${p.siteUrl}/`, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web' },
           proficiencyLevel: 'Expert',
         }),
       );
@@ -170,6 +173,19 @@ export function jsonLdGraph(p) {
         directApply: false,
       });
     }
+  }
+  // Plans with a real price shown on the page: one Product of the brand, each plan an offer. The product is
+  // not installed yet, so no availability is claimed (no InStock).
+  if (p.pricing?.offers?.length) {
+    nodes.push(product({ id: `${p.url}#product`, name: p.pricing.name, description: p.description, url: p.pricing.url, brand: { '@type': 'Brand', name: p.org.name }, offers: p.pricing.offers }));
+  }
+  // Step-by-step guides: the numbered steps the reader sees, in order.
+  if (p.steps?.length) {
+    nodes.push(howTo({ id: `${p.url}#howto`, name: p.name, description: p.description, url: p.url, inLanguage: p.locale, steps: p.steps.map((s) => ({ ...s, url: p.url })) }));
+  }
+  // The public repositories that hold the code: each one a SoftwareSourceCode of the organisation.
+  for (const r of p.repositories ?? []) {
+    nodes.push({ '@type': 'SoftwareSourceCode', '@id': `${r.url}#code`, name: r.name, codeRepository: r.url, license: r.license, author: { '@id': orgId }, ...(r.description ? { description: r.description } : {}) });
   }
   if (p.faq && p.faq.length) {
     nodes.push({ ...faqPage(p.faq.map((f) => ({ question: f.q, answer: f.a })), { id: `${p.url}#faq`, url: p.url }), inLanguage: p.locale });

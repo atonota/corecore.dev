@@ -11,6 +11,10 @@ const ALLOWED_HOSTS = new Set([
   'github.com',
   'docs.github.com',
   new URL(site.appSiteUrl).host,
+  // Vendors' own public pages, the sources of the comparison page (read on 26 December 2026).
+  'www.odoo.com',
+  'www.odoo.sh',
+  'auth0.com',
   // The investor (investor relations, company and news pages).
   'atonota.com',
   // Privacy statements of the measurement providers, linked from the privacy notice.
@@ -21,6 +25,8 @@ const ALLOWED_HOSTS = new Set([
 ]);
 
 test('internal links and in-page anchors resolve on every page; addresses have no trailing slash', async ({ page, request }) => {
+  // One pass over every page: the limit grows with the page count.
+  test.setTimeout(Math.max(90_000, PAGES.length * 1_000));
   const status = new Map<string, number>();
   const ids = new Map<string, Set<string>>();
   const problems: string[] = [];
@@ -60,6 +66,8 @@ test('internal links and in-page anchors resolve on every page; addresses have n
 });
 
 test('each page has a description and a title', async ({ page }) => {
+  // One pass over every page: the limit grows with the page count.
+  test.setTimeout(Math.max(90_000, PAGES.length * 1_000));
   for (const path of PAGES) {
     await open(page, path);
     const description = await page.locator('meta[name="description"]').getAttribute('content');

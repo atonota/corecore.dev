@@ -1,0 +1,557 @@
+id: architecture
+type: page
+owner: site-team
+# Answer-engine fact page (owner's brief of 26 December 2026). Checked on Saturday 26 December 2026 against the
+# public product repository, main at ac7a052 (merge of PR #830).
+# - Components and calls: docs/contracts.md (sections 4 to 7, 10 and 11): sign-in with state, PKCE and nonce,
+#   user found by issuer and subject, back-channel logout; the separate panel is served as static files from the
+#   tenant site's own origin and fetches its CSRF token from an endpoint; identity sync receives signed events
+#   from an identity server extension on /v1/events, calls the tenant site and control panel identity endpoints
+#   with a service token, keeps failed events in a separate queue, reconciliation is started by hand with preview
+#   and approval.
+# - Access layers: decision 0006 (role permission, access rule, field level). AI proposals: decision 0002.
+# - Model gateway: decision 0004, adapters without vendor SDKs, provider catalogue with 5 entries, per-tenant keys,
+#   spend limit reserved before the call, region pinning (fact sheet section 4).
+# - Finance extension: apps/press_tr_finance/README.md (draft record per paid invoice on the operations site).
+# - Runtime: deploy/compose/stack.yaml services (tenant database, cache, queue, web, realtime, workers, scheduler,
+#   frontend, PDF renderer; two identity server nodes, identity database with replica, identity sync; control panel
+#   web, workers, realtime, frontend, cache, queue) and deploy/compose/edge.yaml (one edge proxy).
+# - Environments: docs/dagitim/ortamlar.md (alpha follows main, later steps by a manual approval button, no
+#   environment installed, a European cloud provider); deploy/README.md (code not run on a real server yet).
+# The diagram section reuses the shared architecture drawing (src/components/ArchDiagram.astro, labels in the
+# message files). The text beside it repeats the same layers.
+sections:
+  - { id: checked, type: notice }
+  - { id: layers, type: diagram, diagram: arch, band: true }
+  - id: blocks
+    type: features
+    items:
+      - { id: b-core, icon: layers }
+      - { id: b-panel, icon: code }
+      - { id: b-idp, icon: lock }
+      - { id: b-sync, icon: users }
+      - { id: b-gateway, icon: spark }
+      - { id: b-hosting, icon: server }
+      - { id: b-finance, icon: doc }
+  - id: request
+    type: steps
+    band: true
+    items:
+      - { id: f-domain }
+      - { id: f-signin }
+      - { id: f-member }
+      - { id: f-api }
+      - { id: f-access }
+      - { id: f-ai }
+  - id: identity
+    type: steps
+    items:
+      - { id: i-event }
+      - { id: i-read }
+      - { id: i-apply }
+      - { id: i-retry }
+  - { id: where, type: table, band: true }
+  - id: faq
+    type: faq
+    items:
+      - { id: arfaq-db }
+      - { id: arfaq-panel }
+      - { id: arfaq-models }
+      - { id: arfaq-where }
+  - { id: sources, type: prose, band: true }
+  - id: links
+    type: cards
+    items:
+      - { id: ln-about, target: "/~page/about_product" }
+      - { id: ln-specifications, target: "/~page/specifications" }
+      - { id: ln-comparison, target: "/~page/comparison" }
+      - { id: ln-faq, target: "/~page/product_faq" }
+      - { id: ln-releases, target: "/~page/release_notes" }
+      - { id: ln-platform, target: "/~page/platform" }
+      - { id: ln-tenancy, target: "/~features/multi-tenancy" }
+      - { id: ln-identity, target: "/~features/identity-access" }
+      - { id: ln-gateway, target: "/~features/model-gateway" }
+      - { id: ln-ai, target: "/~features/ai-approval" }
+      - { id: ln-scale, target: "/~features/scale" }
+translations:
+  de-DE:
+    status: published
+    title: "Architektur"
+    summary: "Die Architektur von {{product}}: Back-End, Panel, {{idp}}, Modell-Gateway und Firmen-Sites, der Weg einer Anfrage und was in welcher Umgebung läuft."
+    texts:
+      checked:
+        title: "Geprüft am 26. Dezember 2026"
+        notice_title: "Geprüft am Samstag, 26. Dezember 2026"
+        md: |
+          Alle Angaben auf dieser Seite haben wir am Samstag, 26. Dezember 2026, am Hauptzweig des öffentlichen Produkt-Repositorys geprüft. Der geprüfte Stand ist der Commit ac7a052.
+
+          Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unser DevOps-Verantwortlicher.
+      layers:
+        title: "Die Schichten von oben nach unten"
+        md: |
+          Die Zeichnung zeigt die Teile von {{product}} vom Browser bis zum Hosting.
+
+          1. Eine Person arbeitet im Browser.
+          2. Die Anmeldung läuft über {{idp}} mit dem Standard OIDC.
+          3. Das Panel und der KI-Assistent sprechen mit den Firmen-Sites nur über die API. Jede KI-Aktion gibt eine Person frei.
+          4. Jede Firma hat ihre eigene Site mit eigener Datenbank. Auf jeder Site läuft der Plattformkern neben einer ERP-App.
+          5. Das Hosting-Panel verwaltet Sites, Tarife und Rechnungen.
+          6. Alles ist für einen europäischen Cloud-Anbieter geplant, in vier Umgebungen: alpha, beta, rc und Produktion.
+      blocks:
+        title: "Die Bausteine"
+        text: "Sieben Teile bilden {{product}}. Jeder Teil hat eine eigene Aufgabe."
+      b-core:
+        title: "Plattformkern auf jeder Firmen-Site"
+        text: "Die Kern-App läuft auf jeder Firmen-Site. Sie enthält die Zugriffsregeln, die KI-Schicht, das Modell-Gateway, das SDK und die API-Endpunkte."
+      b-panel:
+        title: "Panel"
+        text: "Eine eigene TypeScript-Anwendung. Im Betrieb liefert die Firmen-Site das Panel als statische Dateien unter ihrer eigenen Adresse aus. Das Panel nutzt nur die API."
+      b-idp:
+        title: "{{idp}} und Identitätsserver"
+        text: "Ein eigener Open-Source-Identitätsserver meldet Personen an. {{idp}} liefert dazu Anmeldung, Registrierung und Kontowiederherstellung."
+      b-sync:
+        title: "Dienst für den Identitätsabgleich"
+        text: "Der Dienst empfängt signierte Ereignisse vom Identitätsserver. Er legt Personen auf dem Hosting-Panel und den Firmen-Sites an, ändert oder sperrt sie."
+      b-gateway:
+        title: "Modell-Gateway"
+        text: "Jeder Modellaufruf läuft durch das Gateway. Es nutzt den eigenen Schlüssel der Firma, ihr Ausgabenlimit und ihre Datenregion."
+      b-hosting:
+        title: "Hosting-Panel"
+        text: "Eine Erweiterung eines Open-Source-Hosting-Panels. Sie richtet Firmen-Sites ein und verwaltet Testphasen, Tarife, Zahlungen und den Support-Zugang."
+      b-finance:
+        title: "Betriebs-Site"
+        text: "Sie empfängt bezahlte Rechnungen vom Hosting-Panel. Für jede Rechnung legt sie einen Entwurf an. Das Buchhaltungsteam prüft und bestätigt ihn."
+      request:
+        title: "Der Weg einer Anfrage"
+        text: "So läuft eine normale Arbeitssitzung, von der Adresse im Browser bis zur Datenbank."
+      f-domain:
+        title: "Die Adresse wählt die Site"
+        text: "Die Person öffnet die Adresse ihrer Firma. Der Server bindet die Anfrage an die Site, die diese Domain registriert hat."
+      f-signin:
+        title: "Anmeldung mit {{idp}}"
+        text: "Die Site schickt die Person mit OIDC, PKCE, state und nonce zu {{idp}}. Nach der Anmeldung tauscht die Site den Code gegen Tokens."
+      f-member:
+        title: "Identität und Mitgliedschaft"
+        text: "Die Site findet die Person über Aussteller und Subjekt. Sie öffnet die Sitzung nur, wenn die Person Mitglied der Firma ist."
+      f-api:
+        title: "Das Panel ruft die API auf"
+        text: "Das Panel lädt von derselben Adresse und ruft mit dieser Sitzung die API auf."
+      f-access:
+        title: "Drei Ebenen für den Zugriff"
+        text: "Eine Rollenberechtigung öffnet die Aktion. Eine Zugriffsregel grenzt die Datensätze ein. Die Feldebene schließt einzelne Felder."
+      f-ai:
+        title: "KI-Änderungen werden Vorschläge"
+        text: "Eine Änderung durch die KI wird ein Vorschlag mit Vorschau. Nach der Freigabe baut der Server die Vorschau neu. Hat sich etwas geändert, lehnt er ab."
+      identity:
+        title: "Wie Änderungen an Identitäten die Sites erreichen"
+      i-event:
+        title: "Der Identitätsserver sendet ein Ereignis"
+        text: "Eine Erweiterung des Identitätsservers signiert jedes Ereignis mit HMAC-SHA256. Sie sendet es an den Dienst für den Identitätsabgleich."
+      i-read:
+        title: "Der Dienst liest den aktuellen Stand"
+        text: "Der Dienst vertraut dem Ereignis nicht allein. Er liest den aktuellen Stand der Person beim Identitätsserver."
+      i-apply:
+        title: "Der Dienst ändert die Sites"
+        text: "Er legt die Person auf dem Hosting-Panel und den Firmen-Sites an, ändert oder sperrt sie. Jeder Schritt kann zweimal laufen und hat dasselbe Ergebnis."
+      i-retry:
+        title: "Fehlgeschlagene Ereignisse warten"
+        text: "Ein fehlgeschlagenes Ereignis wartet in einer eigenen Warteschlange. Den Abgleich startet eine Person von Hand. Er zeigt eine Vorschau und braucht eine Freigabe."
+      where:
+        title: "Was wo läuft"
+        text: "Der Bereitstellungscode beschreibt eine Container-Gruppe je Umgebung. Noch keine Umgebung ist installiert."
+        caption: "Teile von {{product}} und wo sie laufen"
+        columns: ["Teil", "Was dort läuft"]
+        rows:
+          - ["Firmen-Sites", "Webserver, Echtzeitdienst, Hintergrundprozesse, Zeitplaner, PDF-Dienst, Datenbank, Cache und Warteschlange. Jede Firmen-Site hat ihre eigene Datenbank."]
+          - ["Identität", "Zwei Knoten des Identitätsservers, seine eigene Datenbank mit einer Kopie und der Dienst für den Identitätsabgleich"]
+          - ["Hosting-Panel", "Webserver, Hintergrundprozesse, Echtzeitdienst, Cache und Warteschlange"]
+          - ["Rand", "Ein Edge-Proxy vor allen Diensten"]
+          - ["Modellanbieter", "Außerhalb von {{product}}. Das Modell-Gateway ruft sie über das Netz auf."]
+          - ["Umgebungen", "alpha, beta, rc und Produktion. alpha folgt dem Hauptzweig. Jeden weiteren Schritt gibt eine Person frei."]
+          - ["Hosting", "Ein europäischer Cloud-Anbieter"]
+          - ["Prüfungen", "Pull-Requests durchlaufen 14 Prüfstufen. Die Release-Pipeline ist geschrieben, aber noch nicht mit Servern verbunden."]
+      faq:
+        title: "Häufige Fragen zur Architektur"
+      arfaq-db:
+        title: "Bekommt jede Firma eine eigene Datenbank?"
+        text: "Ja. Jede Firma läuft auf ihrer eigenen Site mit eigener Datenbank. Der Server lehnt Anfragen ab, die auf die Site einer anderen Firma zielen."
+      arfaq-panel:
+        title: "Liest das Panel die Datenbank direkt?"
+        text: "Nein. Das Panel ist eine eigene Anwendung. Es nutzt nur die API, und der Server prüft jede Berechtigung."
+      arfaq-models:
+        title: "Welche KI-Modelle kann {{product}} nutzen?"
+        text: "Der Katalog des Modell-Gateways kennt fünf Anbietertypen: drei kommerzielle Modellanbieter, jeden kompatiblen Dienst und selbst betriebene Modelle. Die Adapter nutzen einfaches HTTP ohne SDKs der Anbieter."
+      arfaq-where:
+        title: "Wo läuft {{product}}?"
+        text: "Die Bereitstellung ist für einen europäischen Cloud-Anbieter geplant. Noch keine Umgebung ist installiert. Die Installation übernimmt unser DevOps-Verantwortlicher."
+      sources:
+        title: "Quellen"
+        md: |
+          Alle Quellen liegen im öffentlichen Repository. Die meisten Dokumente sind auf Türkisch geschrieben.
+
+          - [Verträge zwischen den Bausteinen]({{backend_repo}}/blob/main/docs/contracts.md): Anmeldung, Panel, Identitätsabgleich, KI und Modell-Gateway
+          - [Entscheidung 0001]({{backend_repo}}/blob/main/docs/decisions/0001-identity-sync.md): Identitätsabgleich mit signierten Ereignissen
+          - [Entscheidung 0002]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md): KI-Schicht mit Vorschlägen
+          - [Entscheidung 0004]({{backend_repo}}/blob/main/docs/decisions/0004-model-gateway.md): Modell-Gateway
+          - [Entscheidung 0006]({{backend_repo}}/blob/main/docs/decisions/0006-access-rule.md): drei Ebenen für den Zugriff
+          - [README des Identitätsabgleichs]({{backend_repo}}/blob/main/identity/identity_sync/README.md)
+          - [Einrichtung einer Firmen-Site]({{backend_repo}}/blob/main/apps/press_tr/press_tr/site_setup.py)
+          - [README der Finanzerweiterung]({{backend_repo}}/blob/main/apps/press_tr_finance/README.md)
+          - [Dienste je Umgebung]({{backend_repo}}/blob/main/deploy/compose/stack.yaml) und [Edge-Proxy]({{backend_repo}}/blob/main/deploy/compose/edge.yaml)
+          - [Umgebungen und Bereitstellung]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md) und [Bereitstellungscode]({{backend_repo}}/blob/main/deploy/README.md)
+      links:
+        title: "Weitere Faktenseiten"
+      ln-about:
+        title: "Was ist {{product}}?"
+        text: "Die Definition, die Zielgruppe und der heutige Stand."
+      ln-specifications:
+        title: "Technische Daten"
+        text: "Sprachen, API-Zahlen, Standards, Lizenzen und Tests mit Datum."
+      ln-comparison:
+        title: "Vergleich"
+        text: "{{product}} im Vergleich, Punkt für Punkt."
+      ln-faq:
+        title: "Häufige Fragen"
+        text: "Kurze Antworten auf häufige Fragen zu {{product}}."
+      ln-releases:
+        title: "Versionshinweise"
+        text: "Was sich im Code geändert hat, nach Datum."
+      ln-platform:
+        title: "Plattform"
+        text: "Alle Bereiche der Plattform im Überblick."
+      ln-tenancy:
+        title: "Mandantenfähigkeit"
+        text: "Wie {{product}} Firmen nach Site und Datenbank trennt."
+      ln-identity:
+        title: "Identität und Zugriff"
+        text: "Anmeldung mit {{idp}}, Rollen und Zugriffsregeln."
+      ln-gateway:
+        title: "Modell-Gateway"
+        text: "Schlüssel, Grenzen und Ausweichmodelle je Firma."
+      ln-ai:
+        title: "KI mit Freigabe"
+        text: "Wie jede KI-Änderung zur Freigabe vorgelegt wird."
+      ln-scale:
+        title: "Scale"
+        text: "Der Code dafür, dass die starke Nutzung einer Firma andere nicht ausbremst."
+  en-GB:
+    status: published
+    title: "Architecture"
+    summary: "The architecture of {{product}}: back end, panel, {{idp}}, model gateway and company sites, the path of a request and what runs in each environment."
+    texts:
+      checked:
+        title: "Checked on 26 December 2026"
+        notice_title: "Checked on Saturday 26 December 2026"
+        md: |
+          We checked every fact on this page against the main branch of the public product repository on Saturday 26 December 2026. The checked state is commit ac7a052.
+
+          The code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation.
+      layers:
+        title: "The layers from top to bottom"
+        md: |
+          The drawing shows the parts of {{product}} from the browser down to the hosting.
+
+          1. A person works in a browser.
+          2. Sign-in runs through {{idp}} with the OIDC standard.
+          3. The panel and the AI assistant talk to the company sites only through the API. A person approves every AI action.
+          4. Each company has its own site with its own database. The platform core runs on every site, next to an ERP app.
+          5. The hosting control panel manages sites, plans and invoices.
+          6. Everything is designed to run at a European cloud provider, in four environments: alpha, beta, rc and production.
+      blocks:
+        title: "The building blocks"
+        text: "Seven parts make up {{product}}. Each part has its own job."
+      b-core:
+        title: "Platform core on every company site"
+        text: "The core app runs on each company site. It holds the access rules, the AI layer, the model gateway, the SDK and the API endpoints."
+      b-panel:
+        title: "Panel"
+        text: "A separate TypeScript application. In operation, the company site serves the panel as static files from its own address. The panel uses only the API."
+      b-idp:
+        title: "{{idp}} and the identity server"
+        text: "A separate open-source identity server signs people in. {{idp}} provides sign-in, registration and account recovery on top."
+      b-sync:
+        title: "Identity sync service"
+        text: "The service receives signed events from the identity server. It creates, updates or disables people on the hosting control panel and the company sites."
+      b-gateway:
+        title: "Model gateway"
+        text: "Every model call goes through the gateway. It uses the company's own key, its spend limit and its data region."
+      b-hosting:
+        title: "Hosting control panel"
+        text: "An extension of an open-source hosting control panel. It sets up company sites and handles trials, plans, payments and support access."
+      b-finance:
+        title: "Operations site"
+        text: "It receives paid invoices from the hosting control panel. It opens one draft record per invoice. The accounting team checks and confirms it."
+      request:
+        title: "The path of a request"
+        text: "This is how a normal working session runs, from the address in the browser to the database."
+      f-domain:
+        title: "The address picks the site"
+        text: "The person opens the company's address. The server binds the request to the site that registered this domain."
+      f-signin:
+        title: "Sign-in with {{idp}}"
+        text: "The site sends the person to {{idp}} with OIDC, PKCE, state and nonce. After sign-in, the site exchanges the code for tokens."
+      f-member:
+        title: "Identity and membership"
+        text: "The site finds the person by issuer and subject. It opens the session only if the person is a member of the company."
+      f-api:
+        title: "The panel calls the API"
+        text: "The panel loads from the same address and calls the API with this session."
+      f-access:
+        title: "Three layers of access"
+        text: "A role permission opens the action. An access rule narrows the records. The field level closes single fields."
+      f-ai:
+        title: "AI changes become proposals"
+        text: "A change by the AI becomes a proposal with a preview. After approval, the server rebuilds the preview. If anything has changed, it refuses."
+      identity:
+        title: "How identity changes reach the sites"
+      i-event:
+        title: "The identity server sends an event"
+        text: "An identity server extension signs each event with HMAC-SHA256. It sends the event to the identity sync service."
+      i-read:
+        title: "The service reads the current state"
+        text: "The service does not trust the event alone. It reads the person's current state from the identity server."
+      i-apply:
+        title: "The service updates the sites"
+        text: "It creates, updates or disables the person on the hosting control panel and the company sites. Each step can run twice with the same result."
+      i-retry:
+        title: "Failed events wait"
+        text: "A failed event waits in a separate queue. A person starts reconciliation by hand. It shows a preview and needs approval."
+      where:
+        title: "What runs where"
+        text: "The deployment code describes one container group per environment. No environment is installed yet."
+        caption: "Parts of {{product}} and where they run"
+        columns: ["Part", "What runs there"]
+        rows:
+          - ["Company sites", "Web server, realtime service, background workers, scheduler, PDF service, database, cache and queue. Each company site has its own database."]
+          - ["Identity", "Two identity server nodes, their own database with a replica, and the identity sync service"]
+          - ["Hosting control panel", "Web server, background workers, realtime service, cache and queue"]
+          - ["Edge", "An edge proxy in front of all services"]
+          - ["Model providers", "Outside {{product}}. The model gateway calls them over the network."]
+          - ["Environments", "alpha, beta, rc and production. alpha follows the main branch. A person approves each later step."]
+          - ["Hosting", "A European cloud provider"]
+          - ["Checks", "Pull requests run through 14 check gates. The release pipeline is written but not yet connected to servers."]
+      faq:
+        title: "Frequently asked questions about the architecture"
+      arfaq-db:
+        title: "Does each company get its own database?"
+        text: "Yes. Each company runs on its own site with its own database. The server refuses requests that reach for another company's site."
+      arfaq-panel:
+        title: "Does the panel read the database directly?"
+        text: "No. The panel is a separate application. It uses only the API, and the server checks every permission."
+      arfaq-models:
+        title: "Which AI models can {{product}} use?"
+        text: "The model gateway's catalogue knows five provider types: three commercial model vendors, any compatible service and self-hosted models. The adapters use plain HTTP without vendor SDKs."
+      arfaq-where:
+        title: "Where does {{product}} run?"
+        text: "The deployment is designed for a European cloud provider. No environment is installed yet. Our DevOps lead carries out the installation."
+      sources:
+        title: "Sources"
+        md: |
+          All sources are in the public repository. Most documents are written in Turkish.
+
+          - [Contracts between the building blocks]({{backend_repo}}/blob/main/docs/contracts.md): sign-in, panel, identity sync, AI and model gateway
+          - [Decision 0001]({{backend_repo}}/blob/main/docs/decisions/0001-identity-sync.md): identity sync with signed events
+          - [Decision 0002]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md): AI layer with proposals
+          - [Decision 0004]({{backend_repo}}/blob/main/docs/decisions/0004-model-gateway.md): model gateway
+          - [Decision 0006]({{backend_repo}}/blob/main/docs/decisions/0006-access-rule.md): three layers of access
+          - [README of the identity sync service]({{backend_repo}}/blob/main/identity/identity_sync/README.md)
+          - [Company site setup]({{backend_repo}}/blob/main/apps/press_tr/press_tr/site_setup.py)
+          - [README of the finance extension]({{backend_repo}}/blob/main/apps/press_tr_finance/README.md)
+          - [Services per environment]({{backend_repo}}/blob/main/deploy/compose/stack.yaml) and [edge proxy]({{backend_repo}}/blob/main/deploy/compose/edge.yaml)
+          - [Environments and deployment]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md) and [deployment code]({{backend_repo}}/blob/main/deploy/README.md)
+      links:
+        title: "More fact pages"
+      ln-about:
+        title: "What is {{product}}?"
+        text: "The definition, who it is for and where it stands today."
+      ln-specifications:
+        title: "Technical specifications"
+        text: "Languages, API figures, standards, licences and tests, with dates."
+      ln-comparison:
+        title: "Comparison"
+        text: "{{product}} compared, point by point."
+      ln-faq:
+        title: "Frequently asked questions"
+        text: "Short answers to common questions about {{product}}."
+      ln-releases:
+        title: "Release notes"
+        text: "What changed in the code, by date."
+      ln-platform:
+        title: "Platform"
+        text: "All areas of the platform at a glance."
+      ln-tenancy:
+        title: "Multi-tenancy"
+        text: "How {{product}} separates companies by site and database."
+      ln-identity:
+        title: "Identity and access"
+        text: "Sign-in with {{idp}}, roles and access rules."
+      ln-gateway:
+        title: "Model gateway"
+        text: "Keys, limits and fallback models per company."
+      ln-ai:
+        title: "AI with approval"
+        text: "How every AI change goes to a person for approval."
+      ln-scale:
+        title: "Scale"
+        text: "The code that keeps heavy use by one company from slowing down others."
+  tr-TR:
+    status: published
+    title: "Mimari"
+    summary: "Bu sayfa {{product}} mimarisini anlatır. Arka uç, panel, {{idp}}, model geçidi ve şirket siteleri nasıl bağlanır? Hangi parça nerede çalışır?"
+    texts:
+      checked:
+        title: "26 Aralık 2026 günü denetlendi"
+        notice_title: "26 Aralık 2026 Cumartesi günü denetlendi"
+        md: |
+          Bu sayfadaki her bilgiyi 26 Aralık 2026 Cumartesi günü denetledik. Denetimi herkese açık ürün deposunun ana dalında yaptık. Depo, kodun ve belgelerin saklandığı yerdir. Denetlenen sürümün kodu ac7a052'dir.
+
+          Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+      layers:
+        title: "Yukarıdan aşağıya katmanlar"
+        md: |
+          Çizim {{product}} parçalarını tarayıcıdan sunuculara kadar gösterir.
+
+          1. Kişi tarayıcıda çalışır.
+          2. Kişi {{idp}} ile giriş yapar. Giriş OIDC standardını kullanır. OIDC, güvenli giriş için açık bir standarttır.
+          3. Panel ve yapay zekâ asistanı şirket sitelerine yalnız API ile bağlanır. API, programların birbiriyle konuştuğu kapıdır. Yapay zekânın her işini bir kişi onaylar.
+          4. Her şirketin kendi sitesi ve kendi veritabanı vardır. Her sitede platform çekirdeği ve bir ERP uygulaması çalışır.
+          5. Barındırma paneli siteleri, planları ve faturaları yönetir.
+          6. Sistem Avrupalı bir bulut sağlayıcısında çalışacak. Dört ortam planlandı: alpha, beta, rc ve production.
+      blocks:
+        title: "Yapı taşları"
+        text: "{{product}} yedi parçadan oluşur. Her parçanın kendi işi vardır."
+      b-core:
+        title: "Her şirket sitesinde platform çekirdeği"
+        text: "Çekirdek uygulama her şirket sitesinde çalışır. Erişim kuralları, yapay zekâ katmanı, model geçidi, SDK ve API uçları bu uygulamadadır."
+      b-panel:
+        title: "Panel"
+        text: "Panel ayrı bir TypeScript uygulamasıdır. Canlıda şirket sitesi paneli kendi adresinden düz dosya olarak sunar. Panel yalnız API'yi kullanır."
+      b-idp:
+        title: "{{idp}} ve kimlik sunucusu"
+        text: "Ayrı bir açık kaynak kimlik sunucusu kişileri içeri alır. {{idp}} giriş, kayıt ve hesap kurtarma ekranlarını ekler."
+      b-sync:
+        title: "Kimlik eşitleme hizmeti"
+        text: "Hizmet kimlik sunucusundan imzalı olaylar alır. Hizmet kişiyi barındırma panelinde ve şirket sitelerinde açar, günceller ya da kapatır."
+      b-gateway:
+        title: "Model geçidi"
+        text: "Yapay zekâ modeline giden her çağrı geçitten geçer. Geçit şirketin kendi anahtarını, harcama sınırını ve veri bölgesini kullanır."
+      b-hosting:
+        title: "Barındırma paneli"
+        text: "Bu parça açık kaynaklı bir barındırma panelinin eklentisidir. Eklenti şirket sitelerini kurar. Deneme süresini, planları, ödemeleri ve destek erişimini yönetir."
+      b-finance:
+        title: "İşletme sitesi"
+        text: "Bu site ödenmiş faturaları barındırma panelinden alır. Her fatura için bir taslak kayıt açar. Muhasebe ekibi taslağı inceler ve onaylar."
+      request:
+        title: "Bir isteğin yolu"
+        text: "Normal bir çalışma oturumu tarayıcıdaki adresten veritabanına kadar şu adımlarla ilerler."
+      f-domain:
+        title: "Adres siteyi seçer"
+        text: "Kişi şirketinin adresini açar. Sunucu isteği bu alan adını kaydeden siteye bağlar."
+      f-signin:
+        title: "{{idp}} ile giriş"
+        text: "Site kişiyi OIDC ile {{idp}} ekranına gönderir. İstek PKCE, state ve nonce değerlerini taşır. Giriş bitince site gelen kodu belirteçle değiştirir."
+      f-member:
+        title: "Kimlik ve üyelik"
+        text: "Site kişiyi yayıncı ve kişi kimliğiyle bulur. Kişi şirketin üyesiyse site oturumu açar."
+      f-api:
+        title: "Panel API'yi çağırır"
+        text: "Panel aynı adresten açılır. Panel API'yi bu oturumla çağırır."
+      f-access:
+        title: "Erişimin üç katmanı"
+        text: "Rol izni işlemi açar. Erişim kuralı kayıtları daraltır. Alan düzeyi tek tek alanları kapatır."
+      f-ai:
+        title: "Yapay zekânın değişiklikleri öneri olur"
+        text: "Yapay zekânın her değişikliği önizlemeli bir öneri olur. Kişi onay verince sunucu önizlemeyi yeniden kurar. Bir şey değiştiyse sunucu öneriyi reddeder."
+      identity:
+        title: "Kimlik değişiklikleri sitelere nasıl ulaşır?"
+      i-event:
+        title: "Kimlik sunucusu bir olay gönderir"
+        text: "Kimlik sunucusunun bir eklentisi her olayı HMAC-SHA256 ile imzalar. Eklenti olayı kimlik eşitleme hizmetine gönderir."
+      i-read:
+        title: "Hizmet güncel durumu okur"
+        text: "Hizmet yalnız olaya güvenmez. Hizmet kişinin güncel durumunu kimlik sunucusundan okur."
+      i-apply:
+        title: "Hizmet siteleri günceller"
+        text: "Hizmet kişiyi barındırma panelinde ve şirket sitelerinde açar, günceller ya da kapatır. Bir adım iki kez çalışsa da sonuç aynı kalır."
+      i-retry:
+        title: "Başarısız olaylar bekler"
+        text: "Başarısız olay ayrı bir kuyrukta bekler. Bir kişi eşitlemeyi elle başlatır. Eşitleme önce önizleme gösterir. Sonra kişinin onayını ister."
+      where:
+        title: "Hangi parça nerede çalışır?"
+        text: "Kurulum kodu her ortam için bir kapsayıcı grubu tarif eder. Kapsayıcı, bir programı gereken her şeyle birlikte paketler. Henüz hiçbir ortam kurulmadı."
+        caption: "{{product}} parçaları ve çalıştıkları yerler"
+        columns: ["Parça", "Orada çalışanlar"]
+        rows:
+          - ["Şirket siteleri", "Web sunucusu, anlık bildirim hizmeti, arka plan işleri, zamanlayıcı, PDF hizmeti, veritabanı, önbellek ve kuyruk. Her şirket sitesinin kendi veritabanı vardır."]
+          - ["Kimlik", "Kimlik sunucusunun iki kopyası, kendi veritabanı ve bu veritabanının yedek kopyası. Kimlik eşitleme hizmeti de buradadır."]
+          - ["Barındırma paneli", "Web sunucusu, arka plan işleri, anlık bildirim hizmeti, önbellek ve kuyruk"]
+          - ["Kenar", "Bütün hizmetlerin önünde bir kenar sunucusu durur."]
+          - ["Model sağlayıcıları", "Bu sağlayıcılar {{product}} dışındadır. Model geçidi onları ağ üzerinden çağırır."]
+          - ["Ortamlar", "alpha, beta, rc ve production. alpha ana daldaki değişikliği izler. Sonraki her adımı bir kişi onaylar."]
+          - ["Barındırma", "Avrupalı bir bulut sağlayıcısı"]
+          - ["Denetimler", "Her değişiklik isteği 14 denetimden geçer. Sürüm hattı yazıldı. Bu hat henüz sunuculara bağlanmadı."]
+      faq:
+        title: "Mimari hakkında sık sorulan sorular"
+      arfaq-db:
+        title: "Her şirketin ayrı veritabanı var mı?"
+        text: "Evet. Her şirket kendi sitesinde ve kendi veritabanıyla çalışır. Sunucu başka şirketin sitesine yönelen isteği reddeder."
+      arfaq-panel:
+        title: "Panel veritabanını doğrudan okur mu?"
+        text: "Hayır. Panel ayrı bir uygulamadır. Panel yalnız API'yi kullanır. Sunucu her yetkiyi denetler."
+      arfaq-models:
+        title: "{{product}} hangi yapay zekâ modellerini kullanabilir?"
+        text: "Model geçidinin listesinde beş sağlayıcı türü vardır. Bunlar üç ticari model sağlayıcısı, uyumlu her hizmet ve kendi sunucunuzdaki modellerdir. Bağlantılar sağlayıcıların kendi kitaplıklarını kullanmaz. Bağlantılar düz HTTP kullanır."
+      arfaq-where:
+        title: "{{product}} nerede çalışır?"
+        text: "Kurulum Avrupalı bir bulut sağlayıcısı için planlandı. Henüz hiçbir ortam kurulmadı. Kurulumu DevOps sorumlumuz yapacak."
+      sources:
+        title: "Kaynaklar"
+        md: |
+          Bütün kaynaklar herkese açık ürün deposundadır. Belgelerin çoğu Türkçe yazıldı.
+
+          - [Bileşenler arası sözleşmeler]({{backend_repo}}/blob/main/docs/contracts.md) girişi, paneli, kimlik eşitlemeyi, yapay zekâyı ve model geçidini anlatır.
+          - [0001 kararı]({{backend_repo}}/blob/main/docs/decisions/0001-identity-sync.md) imzalı olaylarla kimlik eşitlemeyi anlatır.
+          - [0002 kararı]({{backend_repo}}/blob/main/docs/decisions/0002-ai-layer.md) öneri kullanan yapay zekâ katmanını anlatır.
+          - [0004 kararı]({{backend_repo}}/blob/main/docs/decisions/0004-model-gateway.md) model geçidini anlatır.
+          - [0006 kararı]({{backend_repo}}/blob/main/docs/decisions/0006-access-rule.md) erişimin üç katmanını anlatır.
+          - [Kimlik eşitleme hizmetinin README dosyası]({{backend_repo}}/blob/main/identity/identity_sync/README.md) hizmeti anlatır.
+          - [Şirket sitesi kurulum kodu]({{backend_repo}}/blob/main/apps/press_tr/press_tr/site_setup.py) site açma adımlarını içerir.
+          - [Finans eklentisinin README dosyası]({{backend_repo}}/blob/main/apps/press_tr_finance/README.md) fatura akışını anlatır.
+          - [Ortam hizmetleri dosyası]({{backend_repo}}/blob/main/deploy/compose/stack.yaml) her ortamdaki hizmetleri listeler.
+          - [Kenar sunucusu dosyası]({{backend_repo}}/blob/main/deploy/compose/edge.yaml) kenar sunucusunu tarif eder.
+          - [Ortamlar belgesi]({{backend_repo}}/blob/main/docs/dagitim/ortamlar.md) ve [kurulum kodu]({{backend_repo}}/blob/main/deploy/README.md) kurulumun bugünkü durumunu yazar.
+      links:
+        title: "Diğer bilgi sayfaları"
+      ln-about:
+        title: "{{product}} nedir?"
+        text: "Tanımı, kimin için olduğunu ve bugünkü durumu anlatır."
+      ln-specifications:
+        title: "Teknik özellikler"
+        text: "Dilleri, API sayılarını, standartları, lisansları ve testleri tarihiyle gösterir."
+      ln-comparison:
+        title: "Karşılaştırma"
+        text: "{{product}} ürününü madde madde karşılaştırır."
+      ln-faq:
+        title: "Sık sorulan sorular"
+        text: "{{product}} hakkındaki sık sorulara kısa cevaplar verir."
+      ln-releases:
+        title: "Sürüm notları"
+        text: "Kodda nelerin değiştiğini tarih sırasıyla gösterir."
+      ln-platform:
+        title: "Platform"
+        text: "Platformun bütün alanlarını kısaca gösterir."
+      ln-tenancy:
+        title: "Çok kiracılı yapı"
+        text: "{{product}} şirketleri site ve veritabanıyla ayırır. Bu sayfa ayrımı anlatır."
+      ln-identity:
+        title: "Kimlik ve erişim"
+        text: "{{idp}} ile girişi, rolleri ve erişim kurallarını anlatır."
+      ln-gateway:
+        title: "Model geçidi"
+        text: "Her şirketin anahtarlarını, sınırlarını ve yedek modellerini anlatır."
+      ln-ai:
+        title: "Onaylı yapay zekâ"
+        text: "Yapay zekânın her değişikliği bir kişinin onayına gider. Bu sayfa akışı anlatır."
+      ln-scale:
+        title: "Scale"
+        text: "Bir şirketin yoğun kullanımı başkalarını yavaşlatmasın diye yazılan kodu anlatır."

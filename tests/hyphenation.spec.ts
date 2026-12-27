@@ -52,7 +52,7 @@ test('no German word of ten letters or fewer is hyphenated at 320 px', async ({ 
 // that hyphenation does not work and switch to the last-resort word break (never break-all).
 // Link-only list items (a standalone control with the full hit size) must still let a long word break:
 // de/produkte/sdk and the news item about the project owner have such link lists (CI Linux WebKit, 25 December 2026).
-for (const path of ['de/unternehmen', 'de/trust-center', 'de/kontakt', 'de/rechtliches/datenschutz', 'de/rechtliches/auftragsverarbeitungsvertrag', 'de/sitemap', 'de/unternehmen/hinweisgebersystem', 'de/produkte/sdk', 'de/neuigkeiten/ueber-atonota', 'de/plattform/mandantenfaehigkeit']) {
+for (const path of ['de/unternehmen', 'de/trust-center', 'de/kontakt', 'de/rechtliches/datenschutz', 'de/rechtliches/auftragsverarbeitungsvertrag', 'de/sitemap', 'de/plattform/vergleich', 'de/produkte/sdk', 'de/neuigkeiten/ueber-atonota', 'de/plattform/mandantenfaehigkeit']) {
   test(`without a hyphenation dictionary /${path} still fits 320 px at 200 % text`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await open(page, path);

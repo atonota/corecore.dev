@@ -15,8 +15,10 @@ import {
 
 export const DETAIL_COLLECTIONS = ['products', 'features', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'];
 
+// Owner's decision (26 December 2026): AI crawlers, training crawlers included, read the site, so sample
+// content would be learned as fact. A record marked demo: true is never published, whatever its status.
 export function isPublished(record, locale) {
-  return record?.translations?.[locale]?.status === 'published';
+  return !record?.demo && record?.translations?.[locale]?.status === 'published';
 }
 
 /** The detail template of a record: news resources live under the news listing. */
@@ -61,9 +63,7 @@ export function allRoutes(records) {
         locale,
         record,
         path: localPath(locale, registryPath(id, locale)),
-        // Sample content (a record marked demo: true) is published but never indexed (owner's order,
-        // 25 December 2026): search engines and AI answers see only real content.
-        indexable: !SYSTEM_PAGES.has(id) && !record.demo,
+        indexable: !SYSTEM_PAGES.has(id),
       });
     }
   }
@@ -84,7 +84,7 @@ export function allRoutes(records) {
           locale,
           record,
           path: localPath(locale, detailPath(template, record.translations[locale].slug, locale)),
-          indexable: !record.demo,
+          indexable: true,
         });
       }
     }

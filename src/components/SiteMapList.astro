@@ -12,7 +12,7 @@ interface Props {
 const { ctx } = Astro.props;
 const { locale, routes } = ctx;
 const GROUPS = [
-  { key: 'explore', icon: 'layers', pages: [['products', 'products'], ['platform', 'features'], ['services', 'services'], ['solutions', 'solutions'], ['customers', 'customer_stories']] },
+  { key: 'explore', icon: 'layers', pages: [['products', 'products'], ['platform', 'features'], ['about_product', null], ['specifications', null], ['architecture', null], ['comparison', null], ['product_faq', null], ['release_notes', null], ['services', 'services'], ['solutions', 'solutions'], ['customers', 'customer_stories']] },
   { key: 'resources', icon: 'book', pages: [['resources', 'resources'], ['news', 'news'], ['support', null]] },
   { key: 'company', icon: 'building', pages: [['company', null], ['careers', 'jobs'], ['partners', null], ['suppliers', null], ['responsibility', null], ['governance', null], ['investors', null], ['speak_up', null], ['contact', null]] },
   { key: 'trust', icon: 'shield', pages: [['trust', null], ['sla', null], ['security_questions', null], ['data_processing', null], ['subprocessors', null]] },

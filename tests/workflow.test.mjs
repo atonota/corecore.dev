@@ -38,6 +38,9 @@ test('the deploy job publishes the build to Pages at once, with no publish lock 
   // The findability check runs right after the build and before the Pages artifact is uploaded.
   const check = build.findIndex((s) => String(s.run ?? '').includes('bulunabilirlik check'));
   assert.ok(check > built && check < upload);
+  // The answer-engine check runs after the findability check and before the upload, so it stops the deploy.
+  const answers = build.findIndex((s) => String(s.run ?? '').includes('scripts/answer-engine-check.mjs'));
+  assert.ok(answers > check && answers < upload);
   // The sitemap's lastmod needs the full history in the build job.
   assert.equal(workflow.jobs.build.steps[0].with?.['fetch-depth'], 0);
 });

@@ -193,14 +193,15 @@ test('no published page shows demo-looking status text', () => {
   expect(hits).toEqual([]);
 });
 
-test('sample records (demo: true) are published but say noindex and stay out of the sitemap and llms.txt', () => {
+// Sample records (demo: true) are no longer built at all (owner's decision, 26 December 2026): see
+// tests/answer-engine.spec.ts. Their addresses are absent from the build, the sitemap and llms.txt.
+test('sample records (demo: true) have no page, no sitemap entry and no llms.txt line', () => {
   const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
-  const demo = ROUTES.filter((r: any) => r.record.demo);
-  for (const r of demo) {
-    expect(html(r.path), r.path).toMatch(/<meta name="robots" content="noindex, follow">/);
-    expect(sitemap, r.path).not.toContain(`<loc>${SITE_URL}${r.path}</loc>`);
-    expect(llms, r.path).not.toContain(`(${SITE_URL}${r.path})`);
+  expect(ROUTES.filter((r: any) => r.record.demo)).toEqual([]);
+  for (const slug of ['unternehmen/hinweisgebersystem', 'company/speak-up', 'unternehmen/lieferanten', 'company/suppliers']) {
+    expect(sitemap, slug).not.toContain(`/${slug}</loc>`);
+    expect(llms, slug).not.toContain(`/${slug})`);
   }
 });
 

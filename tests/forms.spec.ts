@@ -97,11 +97,11 @@ test.describe('contact form', () => {
   });
 });
 
-test('support, speak-up and application forms follow the same demo rule', async ({ page }) => {
+// The speak-up page is a sample record and is not built (owner's decision, 26 December 2026).
+test('support and application forms follow the same demo rule', async ({ page }) => {
   test.skip(!DEMO, 'demo mode only');
   for (const [path, id, thanks] of [
     ['de/support', 'form-support', THANKS.de],
-    ['en-gb/company/speak-up', 'form-speakup', THANKS['en-gb']],
     // The application form appears on job ads; with no open position there is none to test today.
   ] as const) {
     await open(page, path);

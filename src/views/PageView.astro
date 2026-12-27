@@ -18,7 +18,8 @@ const where = `pages/${record.id}`;
 const hero = record.sections?.[0]?.type === 'hero';
 const bands = pageBands(ctx, record, where);
 // Long legal texts: a sticky table of contents next to the sections (HAREKET.md 5).
-const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.[s.id]?.title).map((s: any) => ({ id: s.id, text: tr.texts[s.id].title })) : [];
+// Sample sections (demo: true) are not rendered, so the table of contents leaves them out too.
+const toc = record.legal ? (record.sections ?? []).filter((s: any) => !s.demo && tr.texts?.[s.id]?.title).map((s: any) => ({ id: s.id, text: tr.texts[s.id].title })) : [];
 const reading = toc.length >= TOC_MIN;
 ---
 {!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} />}

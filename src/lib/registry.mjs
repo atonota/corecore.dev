@@ -1,7 +1,7 @@
 // Page registry, locales, header and footer structure from the owner's information
 // architecture (BILGI-MIMARISI.yaml and DIL-VE-GILT.md). Pure data and URL helpers:
 // Astro pages and the Node tests both import this file.
-import { SITE_URL, SITE_BASE } from '../site.config.mjs';
+import { SITE_URL, SITE_BASE, site } from '../site.config.mjs';
 
 /** Locales in the owner's order. The first one is the default and source locale. */
 export const LOCALES = [
@@ -45,6 +45,19 @@ export const PAGE_REGISTRY = {
   // Trust centre pages (owner's brief of 26 December 2026): service level targets and the security question library.
   sla: { 'de-DE': ['Service-Level', '/trust-center/service-level'], 'en-GB': ['Service levels', '/trust-centre/service-levels'], 'tr-TR': ['Hizmet düzeyi', '/guven-merkezi/hizmet-duzeyi'] },
   security_questions: { 'de-DE': ['Sicherheitsfragen', '/trust-center/sicherheitsfragen'], 'en-GB': ['Security questions', '/trust-centre/security-questions'], 'tr-TR': ['Güvenlik soruları', '/guven-merkezi/guvenlik-sorulari'] },
+  // Answer-engine fact pages (owner's brief of 26 December 2026): short, dated, sourced statements about
+  // the product. Every statement names a file or decision in the public product repository.
+  // The product name comes from the config file (white label): label and address both use it.
+  about_product: {
+    'de-DE': [`Was ist ${site.productName}?`, `/plattform/was-ist-${site.productName.toLowerCase()}`],
+    'en-GB': [`What is ${site.productName}?`, `/platform/what-is-${site.productName.toLowerCase()}`],
+    'tr-TR': [`${site.productName} nedir?`, `/platform/${site.productName.toLowerCase()}-nedir`],
+  },
+  specifications: { 'de-DE': ['Technische Daten', '/plattform/technische-daten'], 'en-GB': ['Technical specifications', '/platform/specifications'], 'tr-TR': ['Teknik özellikler', '/platform/teknik-ozellikler'] },
+  architecture: { 'de-DE': ['Architektur', '/plattform/architektur'], 'en-GB': ['Architecture', '/platform/architecture'], 'tr-TR': ['Mimari', '/platform/mimari'] },
+  comparison: { 'de-DE': ['Vergleich', '/plattform/vergleich'], 'en-GB': ['Comparison', '/platform/comparison'], 'tr-TR': ['Karşılaştırma', '/platform/karsilastirma'] },
+  product_faq: { 'de-DE': ['Häufige Fragen', '/plattform/haeufige-fragen'], 'en-GB': ['Frequently asked questions', '/platform/faq'], 'tr-TR': ['Sık sorulan sorular', '/platform/sik-sorulan-sorular'] },
+  release_notes: { 'de-DE': ['Versionshinweise', '/plattform/versionshinweise'], 'en-GB': ['Release notes', '/platform/release-notes'], 'tr-TR': ['Sürüm notları', '/platform/surum-notlari'] },
   thank_you: { 'de-DE': ['Danke', '/danke'], 'en-GB': ['Thank you', '/thank-you'], 'tr-TR': ['Teşekkürler', '/tesekkurler'] },
   // A German-facing site needs a legal notice before launch. Draft only: no company data yet.
   impressum: { 'de-DE': ['Impressum', '/impressum'], 'en-GB': ['Legal notice', '/legal-notice'], 'tr-TR': ['Künye', '/kunye'] },
@@ -78,6 +91,12 @@ export const PAGE_PARENT = {
   subprocessors: 'trust',
   sla: 'trust',
   security_questions: 'trust',
+  about_product: 'platform',
+  specifications: 'platform',
+  architecture: 'platform',
+  comparison: 'platform',
+  product_faq: 'platform',
+  release_notes: 'platform',
 };
 
 /** Header navigation (maximum depth two). Labels for dropdowns live in the message files. */

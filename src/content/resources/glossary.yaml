@@ -28,7 +28,7 @@ translations:
       - **Tarif:** ein Paket des Hosting-Panels. Es gibt Testphase, Starter, Growth und Enterprise. Die Testphase dauert 14 Tage.
       - **Headless Panel:** die Oberfläche, die nur über die API mit dem Backend spricht. Sie entsteht in einem eigenen Repository.
       - **Metadaten und Datenmodell:** die Beschreibung von Datensätzen und Feldern. Aus ihr entsteht das gemeinsame Schema.
-      - **API-Vertrag:** eine OpenAPI-Datei, die Endpunkte und Daten beschreibt. {{product}} hat 27 davon.
+      - **API-Vertrag:** eine OpenAPI-Datei, die Endpunkte und Daten beschreibt. {{product}} hatte am 26. Dezember 2026 34 davon.
       - **Pull Request:** eine vorgeschlagene Änderung. Die CI-Pipeline prüft sie, das Team liest sie.
       - **Sicherheitslücke:** ein Fehler, der Daten oder Zugang gefährdet. Sie melden ihn vertraulich über das Trust Center.
       - **Personenbezogene Daten:** Angaben zu einer Person. Bevor Daten den Server Richtung KI-Modell verlassen, werden diese Angaben maskiert.
@@ -62,7 +62,7 @@ translations:
       - **Plan:** a hosting panel package. There are Trial, Starter, Growth and Enterprise. The trial lasts 14 days.
       - **Headless panel:** the interface that talks to the back end only through the API. It is built in its own repository.
       - **Metadata and data model:** the description of records and fields. The shared schema comes from it.
-      - **API contract:** an OpenAPI file that describes endpoints and data. {{product}} has 27 of them.
+      - **API contract:** an OpenAPI file that describes endpoints and data. {{product}} had 34 of them on 26 December 2026.
       - **Pull request:** a proposed change. The CI pipeline checks it, and the team reviews it.
       - **Vulnerability:** a flaw that puts data or access at risk. Report it privately through the trust centre.
       - **Personal data:** information about a person. It is masked before data leaves the server for an AI model.
@@ -96,7 +96,7 @@ translations:
       - **Plan** barındırma panelinin bir paketidir. Deneme, Başlangıç, Büyüme ve Kurumsal planları vardır. Deneme planı 14 gün sürer.
       - **Headless panel** arka uçla yalnız API üzerinden konuşan ekrandır. Panel ayrı bir depoda geliştiriliyor.
       - **Meta veri ve veri modeli** kayıtları ve alanları tanımlar. Ortak veri yapısı bu tanımlardan çıkar.
-      - **API sözleşmesi** uçları ve verileri anlatan bir OpenAPI dosyasıdır. {{product}} için 27 sözleşme var.
+      - **API sözleşmesi** uçları ve verileri anlatan bir OpenAPI dosyasıdır. 26 Aralık 2026 Cumartesi günü {{product}} için 34 sözleşme vardı.
       - **PR** önerilen bir değişikliktir. Otomatik denetim hattı değişikliği denetler. Ekip değişikliği inceler.
       - **Güvenlik açığı** veriyi ya da erişimi tehlikeye atan bir hatadır. Açığı güven merkezi üzerinden gizlice bildirin.
       - **Kişisel veri** bir kişiye ait bilgidir. Veri yapay zekâ modeline gitmeden önce sunucu bu bilgiyi gizler.
