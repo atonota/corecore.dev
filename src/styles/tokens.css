@@ -51,6 +51,8 @@
   --c-inv-focus: #5fe0bd;
   /* Scrim behind text on photographs. */
   --c-scrim: rgb(8 16 13 / 0.72);
+  --c-scrim-solid: rgb(8 16 13);
+  --c-scrim-focus: #5fe0bd;
   --c-scrim-ink: #ffffff;
 
   /* Type: Outfit for text, JetBrains Mono for code. */
@@ -120,6 +122,7 @@
     --c-surface: #141b19;
     --c-surface-2: #1b2421;
     --c-surface-3: #24302c;
+    --c-scrim-solid: var(--c-surface-3);
     --c-ink: #e9efec;
     --c-ink-2: #aebab5;
     --c-line: #2f3b37;
@@ -164,6 +167,7 @@
   --c-surface: #141b19;
   --c-surface-2: #1b2421;
   --c-surface-3: #24302c;
+  --c-scrim-solid: var(--c-surface-3);
   --c-ink: #e9efec;
   --c-ink-2: #aebab5;
   --c-line: #2f3b37;

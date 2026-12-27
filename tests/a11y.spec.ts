@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { PAGES, SAMPLE_PAGES, label, open } from './helpers';
+import { FORM_ON, NEEDS_FORM } from './form-state';
 
 // Automated rules cover part of WCAG 2.2 AA; they do not prove full conformance.
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
@@ -57,7 +58,8 @@ test('open menus and dropdowns pass axe in both themes', async ({ page }) => {
   }
 });
 
-test('form errors pass axe', async ({ page }) => {
+test('form errors pass axe', { tag: '@form' }, async ({ page }) => {
+  test.skip(!FORM_ON, NEEDS_FORM);
   await open(page, 'de/kontakt');
   await page.getByRole('button', { name: 'Anfrage senden' }).click();
   await expect(page.locator('.form-errors')).toBeVisible();

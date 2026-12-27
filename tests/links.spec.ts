@@ -1,3 +1,4 @@
+import { MAIL } from '../src/lib/mail.mjs';
 import { expect, test, type Page } from '@playwright/test';
 import { BASE_URL } from '../playwright.config';
 import { site, SITE_BASE } from '../src/site.config.mjs';
@@ -38,7 +39,8 @@ test('internal links and in-page anchors resolve on every page; addresses have n
   for (const { from, href } of collected) {
     const target = new URL(href);
     if (target.protocol === 'mailto:') {
-      if (!/@example\.(com|org|net)$/.test(target.pathname)) problems.push(`${label(from)} mails a real-looking address: ${href}`);
+      // The only real address is the one in src/site.config.mjs.
+      if (target.pathname !== MAIL && !/@example\.(com|org|net)$/.test(target.pathname)) problems.push(`${label(from)} mails a real-looking address: ${href}`);
       continue;
     }
     if (target.origin !== origin) {

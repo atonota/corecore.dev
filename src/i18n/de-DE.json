@@ -270,9 +270,6 @@
       "other": "Bitte prüfen Sie {count} Angaben."
     },
     "error": {
-      "required": "Bitte füllen Sie dieses Feld aus.",
-      "choice": "Bitte wählen Sie eine Option.",
-      "consent": "Bitte bestätigen Sie, dass Sie den Datenschutzhinweis gelesen haben.",
       "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.com.",
       "url": "Bitte geben Sie eine vollständige Adresse ein, zum Beispiel https://example.com."
     },
@@ -333,7 +330,25 @@
       "speakup": "Hinweis abgeben",
       "application": "Bewerbung senden"
     },
-    "choose": "Bitte wählen"
+    "choose": "Bitte wählen",
+    "missing": {
+      "intent": "Bitte wählen Sie Ihr Anliegen.",
+      "topic": "Bitte wählen Sie ein Support-Thema.",
+      "name": "Bitte geben Sie Ihren Namen ein.",
+      "email": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+      "partner_type": "Bitte wählen Sie die Art der Partnerschaft.",
+      "supplier_category": "Bitte schreiben Sie, was Sie anbieten.",
+      "publication": "Bitte nennen Sie Ihre Redaktion oder Ihr Medium.",
+      "message": "Bitte schreiben Sie Ihre Nachricht.",
+      "category": "Bitte wählen Sie die Art des Hinweises.",
+      "report": "Bitte schreiben Sie Ihren Hinweis.",
+      "privacy": "Bitte bestätigen Sie, dass Sie den Datenschutzhinweis gelesen haben."
+    },
+    "failed": {
+      "title": "Ihre Nachricht wurde nicht gesendet.",
+      "text": "Ihre Angaben stehen noch auf dieser Seite. Versuchen Sie es noch einmal oder schreiben Sie uns eine E-Mail."
+    },
+    "sending": "Wird gesendet"
   },
   "compare": {
     "yes": "Enthalten",
@@ -400,5 +415,10 @@
   "feature": {
     "eyebrow": "Plattform",
     "related": "Verwandte Bereiche der Plattform"
+  },
+  "mail": {
+    "fallback": "Öffnet sich kein E-Mail-Programm? Kopieren Sie die Adresse und schreiben Sie uns aus Ihrem Postfach.",
+    "topic": "E-Mail zu „{topic}“ schreiben",
+    "applyTitle": "Bewerbung per E-Mail"
   }
 }

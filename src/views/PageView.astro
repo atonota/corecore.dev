@@ -5,6 +5,9 @@ import DraftNotice from '../components/DraftNotice.astro';
 import Sections from '../components/Sections.astro';
 import SiteMapList from '../components/SiteMapList.astro';
 import { pageBands } from '../lib/photo-bands';
+import MailHead from '../components/MailHead.astro';
+import MailLink from '../components/MailLink.astro';
+import { HAS_FORM } from '../lib/mail.mjs';
 import { TOC_MIN } from '../lib/toc.mjs';
 
 interface Props {
@@ -15,6 +18,8 @@ interface Props {
 const { ctx, record, trail } = Astro.props;
 const tr = ctx.tr(record);
 const where = `pages/${record.id}`;
+// The contact page always leads with the e-mail address; these other pages do while there is no form.
+const mailHead = record.id === 'contact' || (!HAS_FORM && ['support', 'thank_you'].includes(record.id));
 const hero = record.sections?.[0]?.type === 'hero';
 const bands = pageBands(ctx, record, where);
 // Long legal texts: a sticky table of contents next to the sections (HAREKET.md 5).
@@ -22,7 +27,11 @@ const bands = pageBands(ctx, record, where);
 const toc = record.legal ? (record.sections ?? []).filter((s: any) => !s.demo && tr.texts?.[s.id]?.title).map((s: any) => ({ id: s.id, text: tr.texts[s.id].title })) : [];
 const reading = toc.length >= TOC_MIN;
 ---
-{!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} />}
+{!hero && (
+  <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} short={mailHead}>
+    {mailHead && (record.id === 'contact' && !HAS_FORM ? <MailHead ctx={ctx} /> : <MailLink />)}
+  </PageHead>
+)}
 {
   record.legal && (
     <section class="section section-tight" aria-label={ctx.t('notice.draftLegalTitle')}>

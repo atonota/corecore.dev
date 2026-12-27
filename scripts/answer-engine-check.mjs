@@ -9,7 +9,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { fillTokens } from '../src/loaders/yaml-records.mjs';
+import { applyContactState, fillTokens } from '../src/loaders/yaml-records.mjs';
 import { allRoutes } from '../src/lib/site-data.mjs';
 import { LOCALE_CODES } from '../src/lib/registry.mjs';
 import { SITE_BASE, SITE_URL } from '../src/site.config.mjs';
@@ -35,7 +35,7 @@ export const REQUIRED = {
 const records = Object.fromEntries(
   COLLECTIONS.map((name) => {
     const dir = join('src', 'content', name);
-    return [name, readdirSync(dir).filter((f) => f.endsWith('.yaml')).map((f) => fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f))];
+    return [name, readdirSync(dir).filter((f) => f.endsWith('.yaml')).map((f) => applyContactState(fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f)))];
   }),
 );
 const routes = allRoutes(records);

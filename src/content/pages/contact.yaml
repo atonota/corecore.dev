@@ -10,12 +10,12 @@ sections:
     type: features
     band: true
     items:
-      - { id: intent-sales, icon: chart }
-      - { id: intent-demo, icon: spark }
-      - { id: intent-partnership, icon: users }
-      - { id: intent-supplier, icon: building }
-      - { id: intent-media, icon: doc }
-      - { id: intent-general, icon: info }
+      - { id: intent-sales, icon: chart, intent: sales }
+      - { id: intent-demo, icon: spark, intent: demo }
+      - { id: intent-partnership, icon: users, intent: partnership }
+      - { id: intent-supplier, icon: building, intent: supplier }
+      - { id: intent-media, icon: doc, intent: media }
+      - { id: intent-general, icon: info, intent: general }
   - id: channels
     type: cards
     items:
@@ -23,7 +23,7 @@ sections:
       - { id: channel-security, target: "/~page/trust" }
       - { id: channel-github, target: "{{github}}" }
   # Real company name and address (owner, 26 December 2026), filled from site.config.mjs.
-  # Telephone and email are not set up yet: the office text says so instead of a placeholder.
+  # The telephone is not set up yet: the office text says so instead of a placeholder.
   - id: details
     type: offices
     items:
@@ -43,10 +43,16 @@ translations:
     status: published
     title: "Kontakt"
     summary: "Vertrieb, Vorführung, Partnerschaft, Lieferanten, Presse oder eine allgemeine Frage: Wählen Sie Ihr Thema und schreiben Sie uns."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "Sie haben eine Frage zu {{product}}? Schreiben Sie uns eine E-Mail. Wir antworten so bald wie möglich."
+      texts:
+        intents:
+          text: "Wählen Sie ein Thema. Dann öffnet sich eine E-Mail mit passendem Betreff."
     texts:
       form:
         title: "Schreiben Sie uns"
-        text: "Felder mit dem Vermerk „Pflicht“ müssen ausgefüllt sein. Je nach Thema erscheinen weitere Felder, damit Ihre Nachricht vollständig bei uns ankommt."
+        text: "Felder mit dem Vermerk „Pflicht“ müssen ausgefüllt sein. Je nach Thema erscheinen weitere Felder."
       intents:
         title: "Wobei können wir helfen?"
         text: "Was zu jedem Thema in Ihre Nachricht gehört."
@@ -85,22 +91,22 @@ translations:
         text: "Name und Anschrift des Unternehmens. Die Steuerangaben stehen im Impressum."
       office-head:
         title: "Sitz des Unternehmens"
-        text: "Telefon und E-Mail veröffentlichen wir erst, wenn sie eingerichtet sind."
+        text: "Eine Telefonnummer veröffentlichen wir, sobald sie eingerichtet ist."
       contact-faq:
         title: "Bevor Sie schreiben"
         text: "Die Fragen, die wir vor einer ersten Nachricht am häufigsten hören."
       cfaq-response:
         title: "Wie schnell antworten Sie?"
-        text: "So bald wie möglich. Eine garantierte Antwortzeit gibt es nicht. Sicherheitslücken melden Sie bitte über den vertraulichen Meldeweg im Trust Center, nicht über dieses Formular."
+        text: "So bald wie möglich. Eine garantierte Antwortzeit gibt es nicht. Sicherheitslücken melden Sie bitte nur über den vertraulichen Meldeweg im Trust Center."
       cfaq-demo:
         title: "Wie sieht eine Vorführung aus?"
         text: "Wir zeigen, was im Code heute vorhanden ist, und sagen offen, was noch geplant ist. Die Umgebungen sind noch nicht installiert."
       cfaq-partner:
         title: "Wir möchten Partner werden. Wie fangen wir an?"
-        text: "Wählen Sie im Formular das Thema „Partnerschaft“ und nennen Sie die Art der Zusammenarbeit. Wir melden uns für ein erstes Gespräch."
+        text: "Schreiben Sie uns zum Thema „Partnerschaft“ und nennen Sie die Art der Zusammenarbeit. Wir melden uns für ein erstes Gespräch."
       cfaq-data:
         title: "Was passiert mit meinen Angaben?"
-        text: "Solange kein Empfänger eingerichtet ist, verlässt nichts, was Sie eingeben, Ihren Browser. Später nutzen wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, sobald dieser Zweck erfüllt ist."
+        text: "Wir nutzen Ihre Angaben nur, um Ihre Anfrage zu beantworten. Wir löschen sie, sobald dieser Zweck erfüllt ist."
       cfaq-language:
         title: "In welcher Sprache darf ich schreiben?"
         text: "Schreiben Sie auf Deutsch, Englisch oder Türkisch."
@@ -108,10 +114,16 @@ translations:
     status: published
     title: "Contact us"
     summary: "Sales, a demonstration, a partnership, a supplier enquiry, press or a general question: choose your topic and write to us."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "Do you have a question about {{product}}? Write us an email. We reply as soon as we can."
+      texts:
+        intents:
+          text: "Choose a topic. An email with a matching subject line opens."
     texts:
       form:
         title: "Write to us"
-        text: "Fields marked “required” must be filled in. Depending on your topic, further fields appear so that your message reaches us complete."
+        text: "Fields marked “required” must be filled in. Depending on your topic, further fields appear."
       intents:
         title: "How can we help?"
         text: "What belongs in your message for each topic."
@@ -150,22 +162,22 @@ translations:
         text: "The company's name and address. The tax details are in the legal notice."
       office-head:
         title: "Registered office"
-        text: "We will publish a telephone number and an email address once they are set up."
+        text: "We will publish a telephone number once it is set up."
       contact-faq:
         title: "Before you write"
         text: "The questions we hear most often before a first message."
       cfaq-response:
         title: "How quickly do you reply?"
-        text: "As soon as we can. There is no guaranteed response time. Please report security vulnerabilities through the confidential reporting route in the trust centre, not through this form."
+        text: "As soon as we can. There is no guaranteed response time. Please report security vulnerabilities only through the confidential reporting route in the trust centre."
       cfaq-demo:
         title: "What does a demonstration look like?"
         text: "We show what exists in the code today and say openly what is still planned. The environments are not installed yet."
       cfaq-partner:
         title: "We would like to become a partner. Where do we start?"
-        text: "Choose the topic “Partnership” in the form and name the kind of collaboration. We will get back to you for a first conversation."
+        text: "Write to us on the topic “Partnership” and name the kind of collaboration. We will get back to you for a first conversation."
       cfaq-data:
         title: "What happens to my details?"
-        text: "As long as no recipient is set up, nothing you enter leaves your browser. Later we will use your details only to answer your enquiry and delete them once that purpose is fulfilled."
+        text: "We use your details only to answer your enquiry. We delete them once that purpose is fulfilled."
       cfaq-language:
         title: "Which language may I write in?"
         text: "Write in German, English or Turkish."
@@ -173,16 +185,22 @@ translations:
     status: published
     title: "İletişim"
     summary: "Bize her konuda yazabilirsiniz. Satış, tanıtım, iş ortaklığı, tedarik ve basın bu konulardandır. Önce konuyu seçin. Sonra mesajınızı yazın."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "{{product}} hakkında sorunuz mu var? Bize e-posta yazın. Olabildiğince çabuk cevap veririz."
+      texts:
+        intents:
+          text: "Bir konu seçin. Konu satırı hazır bir e-posta açılır."
     texts:
       form:
         title: "Bize yazın"
-        text: "“Zorunlu” yazan alanları doldurun. Seçtiğiniz konuya göre başka alanlar da açılır. Böylece mesajınız bize eksiksiz ulaşır."
+        text: "“Zorunlu” yazan alanları doldurun. Seçtiğiniz konuya göre başka alanlar da açılır."
       intents:
         title: "Size nasıl yardım edebiliriz?"
         text: "Her konuda mesajınıza neleri yazmanız gerektiğini burada bulursunuz."
       intent-sales:
         title: "Satış"
-        text: "Planlar ve sözleşmeler hakkında sorular için seçin. Şirketinizi ve işinizi kısaca anlatın. Bulut planlarının fiyatları {{product}} Cloud sayfasındadır."
+        text: "Planlar ve sözleşmeler hakkındaki sorularınızı yazın. Şirketinizi ve işinizi kısaca anlatın. Bulut planlarının fiyatları {{product}} Cloud sayfasındadır."
       intent-demo:
         title: "Tanıtım"
         text: "Kodun bugün neler yaptığını gösteririz. Henüz planlanan işleri de açıkça söyleriz. Bize kendi kullanım örneğinizi anlatın."
@@ -191,13 +209,13 @@ translations:
         text: "Ürünü satmak, modül yazmak ya da kendi ürününüzü bağlamak isteyebilirsiniz. Bu durumda size bayi modülünü ve API'yi anlatırız. API, programların birbiriyle konuştuğu kapıdır."
       intent-supplier:
         title: "Tedarikçiler"
-        text: "Hizmet ve ürün teklifleri için seçin. Teklifinizi tedarikçi sürecimize göre inceleriz."
+        text: "Hizmet ve ürün tekliflerinizi yazın. Teklifinizi tedarikçi sürecimize göre inceleriz."
       intent-media:
         title: "Basın ve medya"
-        text: "Gazetecilerin ürün ve proje hakkındaki soruları için seçin."
+        text: "Gazeteciler ürün ve proje hakkındaki sorularını yazabilir."
       intent-general:
         title: "Genel soru"
-        text: "Başka bir konuya uymayan her şey için seçin. Mesajınızı doğru kişiye iletiriz."
+        text: "Başka bir konuya uymayan her şeyi yazın. Mesajınızı doğru kişiye iletiriz."
       channels:
         title: "Bize ulaşmanın diğer yolları"
         text: "Destek ve güvenlik konularının kendi yolları vardır. Böylece hiçbir mesaj yanlış yere gitmez."
@@ -215,22 +233,22 @@ translations:
         text: "Burada şirketin unvanı ve adresi yazar. Vergi bilgileri künye sayfasındadır."
       office-head:
         title: "Şirket merkezi"
-        text: "Telefon numarası ve e-posta adresi kurulunca bunları burada yayımlayacağız."
+        text: "Telefon numarası kurulunca numarayı burada yayımlayacağız."
       contact-faq:
         title: "Yazmadan önce"
         text: "İlk mesajdan önce en sık bu soruları duyuyoruz."
       cfaq-response:
         title: "Ne kadar sürede cevap veriyorsunuz?"
-        text: "Olabildiğince çabuk cevap veririz. Garantili bir cevap süresi yoktur. Güvenlik açıklarını bu formla bildirmeyin. Bunun için güven merkezindeki gizli bildirim yolunu kullanın."
+        text: "Olabildiğince çabuk cevap veririz. Garantili bir cevap süresi yoktur. Güvenlik açıklarını yalnız güven merkezindeki gizli bildirim yoluyla bildirin."
       cfaq-demo:
         title: "Tanıtım nasıl yapılıyor?"
         text: "Kodda bugün neler olduğunu gösteririz. Henüz planlanan işleri de açıkça söyleriz. Ortamlar henüz kurulmadı."
       cfaq-partner:
         title: "İş ortağınız olmak istiyoruz. Nereden başlarız?"
-        text: "Formda konu olarak “İş ortaklığı” seçin. Nasıl bir iş birliği istediğinizi yazın. İlk görüşme için size döneriz."
+        text: "Bize “İş ortaklığı” konusunda yazın. Nasıl bir iş birliği istediğinizi belirtin. İlk görüşme için size döneriz."
       cfaq-data:
         title: "Bilgilerime ne olur?"
-        text: "Formun alıcısı kurulmadıysa yazdığınız bilgiler tarayıcınızdan çıkmaz. Alıcı kurulursa bilgilerinizi yalnız sorunuzu cevaplamak için kullanırız. Bu iş bitince bilgilerinizi sileriz."
+        text: "Bilgilerinizi yalnız sorunuzu cevaplamak için kullanırız. Bu iş bitince bilgilerinizi sileriz."
       cfaq-language:
         title: "Hangi dilde yazabilirim?"
         text: "Bize Almanca, İngilizce ya da Türkçe yazabilirsiniz."

@@ -140,6 +140,14 @@
   --reveal-stagger: 60ms;
 }
 
+/* Cards sit close together on a phone. The rise stays within their gap, so a moving card never covers
+   the next one. */
+@media (max-width: 39.99rem), (max-height: 30rem) {
+  :root {
+    --reveal-rise: var(--sp-2);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     transition:
@@ -444,6 +452,17 @@ body:has(.site-header [data-disclosure][aria-expanded="true"], .combo-button[ari
   --band-min-h: clamp(22rem, 72svh, 40rem);
   --band-copy-max: 34rem;
   --band-figure: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+/* Phone: a band as high as its text needs, not most of the screen. */
+@media (max-width: 39.99rem), (max-height: 30rem) {
+  :root {
+    --band-min-h: 18rem;
+  }
+
+  .photo-band .photo-band-inner {
+    padding-block: var(--sp-7);
+  }
 }
 
 .photo-band {

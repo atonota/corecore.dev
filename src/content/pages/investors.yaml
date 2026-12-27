@@ -168,7 +168,7 @@ translations:
         text: "Rollen, Entscheidungsrechte und Regeln im Überblick."
       contact:
         title: "Sprechen Sie mit uns"
-        md: "Haben Sie Fragen zu AtonotA oder zum Stand des Produkts? Schreiben Sie uns über das Kontaktformular."
+        md: "Haben Sie Fragen zu AtonotA oder zum Stand des Produkts? Schreiben Sie uns über die Kontaktseite."
         button: "Kontakt aufnehmen"
   en-GB:
     status: published
@@ -285,7 +285,7 @@ translations:
         text: "Roles, decision rights and rules at a glance."
       contact:
         title: "Talk to us"
-        md: "Do you have questions about AtonotA or about the state of the product? Write to us through the contact form."
+        md: "Do you have questions about AtonotA or about the state of the product? Write to us through the contact page."
         button: "Get in touch"
   tr-TR:
     status: published
@@ -402,5 +402,5 @@ translations:
         text: "Roller, karar yetkileri ve kurallar bu sayfadadır."
       contact:
         title: "Bizimle konuşun"
-        md: "AtonotA ya da ürünün durumu hakkında sorunuz olabilir. Bu durumda bize iletişim formuyla yazın."
+        md: "AtonotA ya da ürünün durumu hakkında sorunuz olabilir. Bu durumda bize iletişim sayfasından yazın."
         button: "İletişime geçin"

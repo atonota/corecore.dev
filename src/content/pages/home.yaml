@@ -2,32 +2,22 @@ id: home
 type: page
 owner: site-team
 image: hero-team-laptop
+# Kept short for phones (owner's approved finding, 27 December 2026). A section shows the outline and leads
+# to the page with the details. brief: true drops photos and repeated words on narrow screens only.
+# Moved: the audience list to the page "solutions"; "how it works" and the three rules to "platform".
+# The figures are on "platform" and "solutions", the drawing of the layers is on "architecture".
 sections:
-  - { id: hero, type: hero, primary: "/~page/platform", secondary: "/~page/contact" }
+  - { id: hero, type: hero, primary: "/~page/platform", secondary: "/~page/contact", secondary_intent: sales }
   - id: logos
     type: logos
     items: [OIDC, OAuth 2.0, PKCE, WebAuthn, TOTP, OpenAPI 3.1, MCP, HMAC]
   - { id: status, type: notice }
-  - id: audience
-    type: iconlist
-    band: true
-    items:
-      - { id: aud-founders, icon: spark }
-      - { id: aud-isv, icon: building }
-      - { id: aud-platform, icon: server }
-      - { id: aud-agencies, icon: handshake }
-  - { id: platform, type: collection, source: features, limit: 6 }
-  - { id: products, type: collection, source: products, band: true }
-  - id: how
-    type: tabs
-    items:
-      - { id: how-model, icon: code }
-      - { id: how-tenants, icon: layers }
-      - { id: how-signin, icon: lock }
-      - { id: how-panel, icon: compass }
+  - { id: platform, type: collection, source: features, limit: 6, band: true, brief: true, more: "/~page/platform" }
+  - { id: products, type: collection, source: products, brief: true, more: "/~page/products" }
   - id: why
     type: bento
     band: true
+    brief: true
     items:
       - { id: why-open, icon: code, size: wide, photo: product-sdk }
       - { id: why-headless, icon: layers }
@@ -35,38 +25,29 @@ sections:
       - { id: why-ai, icon: spark }
       - { id: why-signin, icon: lock }
       - { id: why-kvkk, icon: shield, size: wide }
-  - id: stats
-    type: stats
-    items:
-      - { id: stat-contracts, value: 27 }
-      - { id: stat-operations, value: 241 }
-      - { id: stat-tools, value: 19 }
-      - { id: stat-languages, value: 2 }
-  - { id: arch, type: diagram, diagram: arch, band: true }
-  - { id: solutions, type: collection, source: solutions }
+  - { id: solutions, type: collection, source: solutions, limit: 3, brief: true, more: "/~page/solutions" }
   - id: pricing
     type: pricing
     product: cloud
     # Prices: corecore repo apps/press_tr/press_tr/plans.py and docs/handoff/press-plans.md (given by the
     # owner on 24 November 2026); published by the owner's decision of 26 December 2026. Monthly, US dollars.
+    # The limits of each plan are on the product page; here one button covers all four plans.
     currency: USD
     band: true
+    brief: true
+    more: "/~products/cloud"
     items:
       - { id: home-plan-trial, plan: Deneme, price: 0 }
       - { id: home-plan-start, plan: Başlangıç, price: 400 }
       - { id: home-plan-growth, plan: Büyüme, price: 750, featured: true }
       - { id: home-plan-enterprise, plan: Kurumsal, price: null }
   - { id: highlight, type: pullquote }
-  - { id: stories, type: collection, source: customer_stories, limit: 3, band: true }
-  - id: principles
-    type: features
-    items:
-      - { id: principle-approval, icon: spark }
-      - { id: principle-contract, icon: code }
-      - { id: principle-evidence, icon: shield }
-  - { id: news, type: collection, source: news, limit: 3, band: true }
+  - { id: stories, type: collection, source: customer_stories, limit: 3, band: true, brief: true, more: "/~page/customers" }
+  - { id: news, type: collection, source: news, limit: 3, brief: true, more: "/~page/news" }
   - id: faq
     type: faq
+    band: true
+    brief: true
     items:
       - { id: faq-licence }
       - { id: faq-hosting }
@@ -76,9 +57,11 @@ sections:
       - { id: faq-price }
   - id: links
     type: cards
-    band: true
+    brief: true
     items:
-      - { id: link-platform, target: "/~page/platform" }
+      - { id: link-about, target: "/~page/about_product" }
+      - { id: link-architecture, target: "/~page/architecture" }
+      - { id: link-trust, target: "/~page/trust" }
       - { id: link-resources, target: "/~page/resources" }
       - { id: link-github, target: "{{github}}" }
       - { id: link-appsite, target: "{{appsite}}" }
@@ -87,80 +70,30 @@ translations:
   de-DE:
     status: published
     title: Die Grundlage für mandantenfähige SaaS-Anwendungen
-    summary: "{{product}} ist eine offene SaaS-Plattform: eigene Datenbank je Mandant, OIDC-Anmeldung, Abonnements, KI mit menschlicher Freigabe und 27 OpenAPI-Verträge."
+    summary: "{{product}} ist eine offene SaaS-Plattform: eigene Datenbank je Mandant, OIDC-Anmeldung, Abonnements, KI mit menschlicher Freigabe und OpenAPI-Verträge."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      texts:
+        faq-support:
+          text: "Fragen und Fehler melden Sie öffentlich in den GitHub-Issues. Andere Fragen schicken Sie an {{support_email}}. Für Einführung und Betrieb bieten wir Dienstleistungen an."
     texts:
       hero:
         eyebrow: Code fertig, Installation steht an
         md: "Ein SDK ist ein Werkzeugkasten für Entwicklerteams. {{product}} bringt Mandanten, Anmeldung, Berechtigungen, Abrechnung und KI mit Freigabe schon mit. Ihr Team schreibt nur noch die eigene Fachlogik."
         primary: Plattform ansehen
-        secondary: Schreiben Sie uns
+        secondary: "Mit unserem Team sprechen"
       logos:
         title: Gebaut auf offenen Standards
       status:
         title: Stand der Entwicklung
         notice_title: Der Code ist fertig, die Installation übernimmt unsere DevOps-Leitung
         md: "Der Code aller fünf Ausbaustufen ist im Hauptzweig zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Registrierung und Bezahlung öffnen wir, sobald die Umgebungen laufen. Jede Funktion auf dieser Website nennt ihren Status."
-      audience:
-        title: Für wen {{product}} gemacht ist
-        text: Vier Arten von Teams bauen immer wieder dieselbe Grundlage. Für sie ist {{product}} gemacht.
-      aud-founders:
-        title: SaaS-Gründerinnen und -Gründer
-        text: Sie wollen ein Produkt bauen, keine Anmeldemasken. Anmeldung, Tarife und Mandanten bringt {{product}} mit.
-      aud-isv:
-        title: Softwarehäuser auf dem Weg zur Mandantenfähigkeit
-        text: Ihre Software läuft heute bei jedem Kunden als eigene Installation. Mit {{product}} läuft sie als Dienst, und jede Firma hat eine eigene Datenbank.
-      aud-platform:
-        title: Interne Plattformteams
-        text: Sie bauen Fachanwendungen für die eigenen Abteilungen. Sie brauchen Berechtigungen, Prüfprotokolle und Datenschutz auf einer gemeinsamen Grundlage.
-      aud-agencies:
-        title: Agenturen, Integratoren und Wiederverkäufer
-        text: Sie betreuen viele Kundenfirmen. Das Wiederverkäufer-Modul zeigt Ihre Kunden und ihren Status, aber nie ihre Geschäftsdaten.
       platform:
         title: Was die Plattform mitbringt
-        text: Jeder Bereich ist am Hauptzweig des Produkt-Repositorys geprüft. Alle Bereiche finden Sie auf der Seite Plattform.
+        text: "Jeder Bereich ist am Hauptzweig des Produkt-Repositorys geprüft."
       products:
         title: Produkte
         text: Vom Werkzeugkasten bis zum Betrieb in der Cloud. Jede Karte nennt den aktuellen Stand.
-      how:
-        title: So funktioniert es
-        text: Vier Schritte führen vom Datenmodell zu einem Dienst für viele Firmen. Wählen Sie einen Schritt.
-      how-model:
-        title: Datenmodell beschreiben
-        md: |
-          Alles beginnt mit Datenmodellen. Ein Datenmodell beschreibt ein Objekt Ihres Fachgebiets mit Feldern, Regeln und Berechtigungen. Ein Beispiel ist ein Urlaubsantrag.
-
-          Aus dem Modell entstehen Datenbank, API und Oberfläche. Ein Modul beschreibt seine erlaubten Aktionen ausdrücklich. Die Plattform prüft Namenskonflikte schon bei der Installation.
-      how-tenants:
-        title: Mandanten anlegen
-        md: |
-          Eine Firma beantragt ihre Site über die API. Die Einrichtung läuft in drei sichtbaren Schritten: Anfrage gespeichert, Site bestellt, Einrichtung abgeschlossen.
-
-          Jede Site hat eine eigene Datenbank. Der Server lehnt jede Anfrage ab, die eine andere Site ansprechen will. [Mehr zur Mandantenfähigkeit](/~features/multi-tenancy)
-      how-signin:
-        title: Anmeldung verbinden
-        md: |
-          Die Anmeldung läuft über OIDC mit PKCE. Voreingestellt ist {{idp}}, unser Produkt für Identitäts- und Zugriffsverwaltung. Passkeys, TOTP und Anmeldung per E-Mail-Link sind eingebaut.
-
-          Eine Organisation kann auch ihren eigenen Identitätsanbieter vorschreiben. [Mehr zu Identität und Zugriff](/~features/identity-access)
-      how-panel:
-        title: Oberfläche entstehen lassen
-        md: |
-          Das Panel liest Schema, Formularprüfungen und Hilfetexte über die API. Daraus baut es Listen und Formulare. Eine eigene Oberfläche müssen Sie dafür nicht zeichnen.
-
-          - Neue Felder erscheinen, sobald das Modell sie kennt.
-          - Die KI schlägt Änderungen vor, ein Mensch gibt sie frei.
-          - Die Produktoberfläche spricht Englisch und Türkisch.
-      stats:
-        title: "{{product}} in Zahlen"
-        text: Gezählt am 25. Dezember 2026 im Hauptzweig des Produkt-Repositorys.
-      stat-contracts:
-        title: OpenAPI-Verträge
-      stat-operations:
-        title: API-Operationen in diesen Verträgen
-      stat-tools:
-        title: eingebaute Werkzeuge für KI-Agenten
-      stat-languages:
-        title: Sprachen der Produktoberfläche
       why:
         title: Sechs tragende Entscheidungen
         text: Diese sechs Entscheidungen tragen alles, was auf {{product}} entsteht.
@@ -185,33 +118,19 @@ translations:
       solutions:
         title: Lösungen
         text: Was Teams auf dieser Grundlage bauen können.
-      arch:
-        title: Vier Schichten, ein klarer Bauplan
-        md: |
-          Jede Schicht erledigt eine Aufgabe. Sie spricht mit ihren Nachbarn nur über festgelegte Verträge.
-
-          1. **Anmeldung.** Voreingestellt über {{idp}} mit OIDC, auf Wunsch über einen anderen OIDC-Anbieter.
-          2. **Panel und KI.** Das Panel holt seine Daten nur über die API. Die KI arbeitet mit den Rechten der fragenden Person.
-          3. **Mandanten-Sites.** Jede Firma hat eine eigene Site mit eigener Datenbank.
-          4. **Verwaltung und Betrieb.** Das Hosting-Panel verwaltet Sites, Tarife und Rechnungen. Betrieben wird bei einem europäischen Cloud-Anbieter.
-
-          [Die Architektur im Detail lesen](/~resources/architecture-layers)
       pricing:
         title: Tarife für den Betrieb als Dienst
         text: Der Code ist offen. Für den Betrieb als Dienst sind vier Tarife angelegt. Starter kostet 400 US-Dollar, Growth 750 US-Dollar im Monat. Registrierung und Bezahlung öffnen wir, sobald die Umgebungen laufen.
         button: Tarif anfragen
+        more: "Tarife im Einzelnen"
       home-plan-trial:
         text: Vierzehn Tage alles ausprobieren. Danach ist die Anwendung nur noch lesbar.
-        features: [14 Tage, 1 GB Speicher, 1 GB Datenbank]
       home-plan-start:
         text: Für kleine Teams mit einer ersten Anwendung.
-        features: [5 GB Speicher, 5 GB Datenbank, 500 E-Mails pro Tag]
       home-plan-growth:
         text: Für Teams mit mehr Daten und mehr Nutzung.
-        features: [10 GB Speicher, 10 GB Datenbank, 2000 E-Mails pro Tag]
       home-plan-enterprise:
         text: Für Organisationen mit eigenen Regeln und eigenen Anwendungen.
-        features: [20 GB Speicher, 20 GB Datenbank, Eigene Anwendungen nur in diesem Tarif, Konditionen nach Angebot]
       highlight:
         title: Unser Grundsatz
         quote: Die KI schlägt vor. Ein Mensch entscheidet. Jede Aktion steht im Protokoll.
@@ -219,18 +138,6 @@ translations:
       stories:
         title: Anwendungsbeispiele
         text: So setzen verschiedene Arten von Firmen die Funktionen von {{product}} ein.
-      principles:
-        title: Woran Sie uns messen können
-        text: Drei Regeln gelten für jede Zeile Code.
-      principle-approval:
-        title: Freigabe vor Wirkung
-        text: Schreibende KI-Aktionen laufen erst nach einer menschlichen Freigabe. Der Server prüft die Vorschau bei der Freigabe noch einmal.
-      principle-contract:
-        title: Erst der Vertrag, dann der Code
-        text: Jede API ist in einem OpenAPI-Vertrag beschrieben. Eine Änderung, die etwas bricht, braucht eine neue Hauptversion.
-      principle-evidence:
-        title: Kein Endpunkt ohne Test
-        text: Jeder Endpunkt hat zwei Pflichttests. Ein anonymer Aufruf wird abgelehnt. Die Daten eines anderen Kontos bleiben unsichtbar.
       news:
         title: Neues aus der Entwicklung
         text: Was wir zuletzt gebaut und entschieden haben.
@@ -257,10 +164,16 @@ translations:
         text: Der Code kostet nichts. Für {{product}} Cloud sind vier Tarife angelegt. Starter kostet 400 US-Dollar, Growth 750 US-Dollar im Monat. Registrierung und Bezahlung öffnen wir, sobald die Umgebungen laufen.
       links:
         title: Tiefer einsteigen
-        text: "Für alle, die es genau wissen wollen: Plattform, Leitfäden, Quellcode und unsere Website für Kunden."
-      link-platform:
-        title: Plattform
-        text: Alle Bereiche der Plattform, jeder mit Stand und häufigen Fragen.
+        text: "Für alle, die es genau wissen wollen: Fakten, Architektur, Sicherheit, Leitfäden und Quellcode."
+      link-about:
+        title: "Was ist {{product}}?"
+        text: "Die Definition in einem Satz, für wen es ist und was es heute kann."
+      link-architecture:
+        title: "Architektur"
+        text: "Die Schichten vom Browser bis zum Hosting, mit Zeichnung."
+      link-trust:
+        title: "Trust Center"
+        text: "Unsere Grundsätze, Berichte und Unterlagen sind öffentlich. Prüfen Sie selbst, wie wir mit Daten umgehen."
       link-resources:
         title: Ressourcen
         text: Leitfäden zu Architektur, Mandanten, Anmeldung und API-Verträgen.
@@ -277,80 +190,30 @@ translations:
   en-GB:
     status: published
     title: The groundwork for multi-tenant SaaS applications
-    summary: "{{product}} is an open SaaS platform: a database per tenant, OIDC sign-in, subscriptions, AI with human approval and 27 OpenAPI contracts."
+    summary: "{{product}} is an open SaaS platform: a database per tenant, OIDC sign-in, subscriptions, AI with human approval and OpenAPI contracts."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      texts:
+        faq-support:
+          text: "You report questions and bugs in the public GitHub issues. Send other questions to {{support_email}}. For introduction and operations we offer services."
     texts:
       hero:
         eyebrow: Code ready, installation next
         md: "An SDK is a toolkit for development teams. {{product}} already brings tenants, sign-in, permissions, billing and AI with approval. Your team writes only its own business logic."
         primary: See the platform
-        secondary: Write to us
+        secondary: "Talk to our team"
       logos:
         title: Built on open standards
       status:
         title: Development status
         notice_title: The code is ready, our DevOps lead handles the installation
         md: "The code of all five delivery stages is merged into the main branch and tested. The environments are not installed yet. We open sign-up and payment once the environments run. Every capability on this site shows its status."
-      audience:
-        title: Who {{product}} is made for
-        text: Four kinds of team build the same groundwork again and again. {{product}} is made for them.
-      aud-founders:
-        title: SaaS founders
-        text: You want to build a product, not sign-in screens. {{product}} brings sign-in, plans and tenants with it.
-      aud-isv:
-        title: Software vendors moving to multi-tenancy
-        text: Today your software runs as a separate installation for every customer. With {{product}} it runs as a service, and every company has its own database.
-      aud-platform:
-        title: In-house platform teams
-        text: You build business applications for your own departments. You need permissions, audit history and data protection on one shared base.
-      aud-agencies:
-        title: Agencies, integrators and resellers
-        text: You look after many customer companies. The reseller module shows your customers and their status, never their business data.
       platform:
         title: What the platform brings
-        text: Each area is checked against the main branch of the product repository. All areas are on the Platform page.
+        text: "Each area is checked against the main branch of the product repository."
       products:
         title: Products
         text: From the toolkit to running in the cloud. Each card shows the current status.
-      how:
-        title: How it works
-        text: Four steps lead from a data model to a service for many companies. Choose a step.
-      how-model:
-        title: Describe your data model
-        md: |
-          Everything starts with data models. A data model describes a thing in your domain with its fields, rules and permissions. A leave request is one example.
-
-          The database, the API and the interface grow from the model. A module lists its allowed actions explicitly. The platform checks for name conflicts at installation.
-      how-tenants:
-        title: Create tenants
-        md: |
-          A company requests its site through the API. Set-up passes three visible steps: request saved, site ordered, set-up finished.
-
-          Every site has its own database. The server refuses every request that tries to reach another site. [More on multi-tenancy](/~features/multi-tenancy)
-      how-signin:
-        title: Connect sign-in
-        md: |
-          Sign-in runs over OIDC with PKCE. The default is {{idp}}, our identity and access management product. Passkeys, TOTP and email link sign-in are built in.
-
-          An organisation can also require its own identity provider. [More on identity and access](/~features/identity-access)
-      how-panel:
-        title: Let the interface take shape
-        md: |
-          The panel reads the schema, form checks and help texts through the API. From them it builds lists and forms. You do not have to draw your own screens.
-
-          - New fields appear as soon as the model knows them.
-          - The AI suggests changes, a person approves them.
-          - The product interface speaks English and Turkish.
-      stats:
-        title: "{{product}} in numbers"
-        text: Counted on 25 December 2026 in the main branch of the product repository.
-      stat-contracts:
-        title: OpenAPI contracts
-      stat-operations:
-        title: API operations in these contracts
-      stat-tools:
-        title: built-in tools for AI agents
-      stat-languages:
-        title: languages of the product interface
       why:
         title: Six load-bearing decisions
         text: These six decisions carry everything that is built on {{product}}.
@@ -375,33 +238,19 @@ translations:
       solutions:
         title: Solutions
         text: What teams can build on this groundwork.
-      arch:
-        title: Four layers, one clear plan
-        md: |
-          Each layer does one job. It talks to its neighbours only through agreed contracts.
-
-          1. **Sign-in.** By default through {{idp}} over OIDC, or through another OIDC provider if you prefer.
-          2. **Panel and AI.** The panel gets its data only through the API. The AI works with the rights of the person who asks.
-          3. **Tenant sites.** Every company has its own site with its own database.
-          4. **Management and operations.** The hosting panel manages sites, plans and invoices. Operations run at a European cloud provider.
-
-          [Read the architecture in detail](/~resources/architecture-layers)
       pricing:
         title: Plans for running as a service
         text: The code is open. Four plans are set up for running as a service. Starter costs 400 US dollars and Growth 750 US dollars a month. We open sign-up and payment once the environments run.
         button: Ask about a plan
+        more: "Plans in detail"
       home-plan-trial:
         text: Try everything for fourteen days. After that the application becomes read-only.
-        features: [14 days, 1 GB storage, 1 GB database]
       home-plan-start:
         text: For small teams with a first application.
-        features: [5 GB storage, 5 GB database, 500 emails a day]
       home-plan-growth:
         text: For teams with more data and more use.
-        features: [10 GB storage, 10 GB database, "2,000 emails a day"]
       home-plan-enterprise:
         text: For organisations with their own rules and their own applications.
-        features: [20 GB storage, 20 GB database, Custom applications only on this plan, Terms by offer]
       highlight:
         title: Our principle
         quote: The AI suggests. A person decides. Every action is in the log.
@@ -409,18 +258,6 @@ translations:
       stories:
         title: Use cases
         text: How different kinds of company use the features of {{product}}.
-      principles:
-        title: What you can hold us to
-        text: Three rules apply to every line of code.
-      principle-approval:
-        title: Approval before effect
-        text: AI writes run only after a person approves them. The server checks the preview again at approval.
-      principle-contract:
-        title: Contract first, then code
-        text: Every API is described in an OpenAPI contract. A breaking change needs a new major version.
-      principle-evidence:
-        title: No endpoint without a test
-        text: Every endpoint has two mandatory tests. An anonymous call is refused. Another account's data stays invisible.
       news:
         title: News from development
         text: What we have recently built and decided.
@@ -447,10 +284,16 @@ translations:
         text: The code costs nothing. Four plans are set up for {{product}} Cloud. Starter costs 400 US dollars and Growth 750 US dollars a month. We open sign-up and payment once the environments run.
       links:
         title: Go deeper
-        text: "For everyone who wants the details: the platform, guides, the source code and our website for customers."
-      link-platform:
-        title: Platform
-        text: Every area of the platform, each with its status and common questions.
+        text: "For everyone who wants the details: facts, architecture, security, guides and the source code."
+      link-about:
+        title: "What is {{product}}?"
+        text: "The one-sentence definition, who it is for and what it does today."
+      link-architecture:
+        title: "Architecture"
+        text: "The layers from the browser down to the hosting, with a drawing."
+      link-trust:
+        title: "Trust centre"
+        text: "Our principles, reports and documents are public. Check for yourself how we handle data."
       link-resources:
         title: Resources
         text: Guides on architecture, tenants, sign-in and API contracts.
@@ -468,79 +311,29 @@ translations:
     status: published
     title: Çok kiracılı SaaS uygulamaları için ortak temel
     summary: "{{product}} açık kaynaklı bir SaaS platformudur. Her kiracının kendi veritabanı, OIDC girişi, aboneliği ve onaylı yapay zekâsı vardır."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      texts:
+        faq-support:
+          text: "Soruları ve hataları herkese açık GitHub kayıtlarına yazabilirsiniz. Diğer sorularınızı {{support_email}} adresine yazın. Kurulum ve işletim için hizmet de veriyoruz."
     texts:
       hero:
         eyebrow: Kod hazır, sırada kurulum var
         md: "SDK, geliştirici ekiplerin kullandığı bir alet çantasıdır. {{product}} kiracıları, girişi, yetkileri, ödemeyi ve onaylı yapay zekâyı hazır getirir. Ekibiniz yalnız kendi iş kurallarını yazar."
         primary: Platformu görün
-        secondary: Bize yazın
+        secondary: "Ekibimizle görüşün"
       logos:
         title: Açık standartlar üzerine kurulu
       status:
         title: Bugünkü durum
         notice_title: Kod hazır, canlıya geçişi DevOps sorumlumuz yürütecek
         md: "Beş geliştirme aşamasının kodu ana dalda birleşti. Kod testlerden geçti. Ortamlar henüz kurulmadı. Ortamlar çalışınca kayıt ve ödemeyi açacağız. Bu sitedeki her özellik kendi durumunu gösterir."
-      audience:
-        title: "{{product}} kimler için yapıldı?"
-        text: Dört tür ekip aynı temeli tekrar tekrar kurar. {{product}} bu ekipler için yapıldı.
-      aud-founders:
-        title: SaaS girişimcileri
-        text: Siz giriş ekranı değil, ürün yapmak istiyorsunuz. {{product}} girişi, planları ve kiracıları hazır getirir.
-      aud-isv:
-        title: Çok kiracılı yapıya geçen yazılım şirketleri
-        text: Yazılımınız bugün her müşteride ayrı kurulumla çalışıyor. {{product}} ile yazılımınız hizmet olarak çalışır. Her şirketin kendi veritabanı olur.
-      aud-platform:
-        title: Kurum içi platform ekipleri
-        text: Siz kendi birimleriniz için iş uygulamaları yapıyorsunuz. Yetkiler, denetim kaydı ve veri koruması ortak temelde hazır olur.
-      aud-agencies:
-        title: Ajanslar, entegratörler ve bayiler
-        text: Siz birçok müşteri şirketle çalışıyorsunuz. Bayi modülü müşterilerinizi ve durumlarını gösterir. Müşterilerin iş verisini göstermez.
       platform:
         title: Platform neler getirir?
-        text: Her alanı ürün deposunun ana dalında denetledik. Bütün alanlar Platform sayfasındadır.
+        text: "Her alanı ürün deposunun ana dalında denetledik."
       products:
         title: Ürünler
         text: Alet çantasından bulutta işletmeye kadar her ürün burada. Her kart bugünkü durumu gösterir.
-      how:
-        title: Nasıl çalışır?
-        text: Veri modeli dört adımda birçok şirketin kullandığı bir hizmete dönüşür. Bir adım seçin.
-      how-model:
-        title: Veri modelini tanımlayın
-        md: |
-          Her şey veri modeliyle başlar. Veri modeli, işinizdeki bir şeyi tanımlar. Modelde alanlar, kurallar ve yetkiler vardır. Örneğin izin talebi bir veri modelidir.
-
-          Veritabanı, API ve ekran bu modelden oluşur. API, programların birbiriyle konuştuğu kapıdır. Her modül izin verilen işlerini açıkça yazar. Platform kurulumda ad çakışmasını denetler.
-      how-tenants:
-        title: Kiracıları açın
-        md: |
-          Kiracı, platformu kullanan bir şirkettir. Şirket sitesini API ile ister. Kurulum üç adımda ilerler. Şirket her adımı görür.
-
-          Her sitenin kendi veritabanı vardır. Sunucu başka bir siteye ulaşmak isteyen her isteği reddeder. [Çok kiracılı yapıyı okuyun](/~features/multi-tenancy)
-      how-signin:
-        title: Girişi bağlayın
-        md: |
-          Giriş OIDC ile çalışır. OIDC, kimlik doğrulamak için kullanılan açık bir standarttır. Varsayılan hizmet {{idp}} ürünümüzdür. Geçiş anahtarı, TOTP kodu ve e-posta bağlantısıyla giriş hazırdır.
-
-          Bir kurum kendi kimlik hizmetini zorunlu tutabilir. [Kimlik ve erişimi okuyun](/~features/identity-access)
-      how-panel:
-        title: Ekran kendiliğinden oluşsun
-        md: |
-          Panel şemayı, form denetimlerini ve yardım metinlerini API ile okur. Panel listeleri ve formları bu bilgilerle kurar. Sizin ayrıca ekran çizmeniz gerekmez.
-
-          - Model yeni bir alanı tanıyınca alan ekrana gelir.
-          - Yapay zekâ değişiklik önerir. Bir kişi öneriyi onaylar.
-          - Ürünün ekranı İngilizce ve Türkçe çalışır.
-      stats:
-        title: "Rakamlarla {{product}}"
-        text: Rakamları 25 Aralık 2026 Cuma günü ürün deposunun ana dalında saydık.
-      stat-contracts:
-        title: OpenAPI sözleşmesi
-      stat-operations:
-        title: Bu sözleşmelerdeki API işlemi
-      stat-tools:
-        title: Yapay zekâ ajanları için hazır araç
-      stat-languages:
-        title: Ürün ekranının dili
       why:
         title: Yükü taşıyan altı karar
         text: "{{product}} üzerinde kurulan her şeyi bu altı karar taşır."
@@ -565,33 +358,19 @@ translations:
       solutions:
         title: Çözümler
         text: Ekipler bu temelin üzerine neler kurabilir?
-      arch:
-        title: Dört katman, açık bir plan
-        md: |
-          Her katman tek bir iş yapar. Katman komşularıyla yalnız belirli sözleşmeler üzerinden konuşur.
-
-          1. **Giriş.** Giriş varsayılan olarak {{idp}} ile OIDC üzerinden yapılır. İsterseniz başka bir OIDC hizmeti de kullanılır.
-          2. **Panel ve yapay zekâ.** Panel verisini yalnız API üzerinden alır. Yapay zekâ, soruyu soran kişinin yetkileriyle çalışır.
-          3. **Kiracı siteleri.** Her şirketin kendi veritabanı olan ayrı bir sitesi vardır.
-          4. **Yönetim ve işletim.** Barındırma paneli siteleri, planları ve faturaları yönetir. Sistem Avrupalı bir bulut sağlayıcısında çalışacak.
-
-          [Mimarinin ayrıntılarını okuyun](/~resources/architecture-layers)
       pricing:
         title: Hizmet olarak kullanım için planlar
         text: Kod açıktır. Hizmet olarak kullanım için dört plan hazır. Başlangıç planı ayda 400 ABD dolarıdır. Büyüme planı ayda 750 ABD dolarıdır. Ortamlar çalışınca kayıt ve ödemeyi açacağız.
         button: Plan hakkında sorun
+        more: "Planların ayrıntıları"
       home-plan-trial:
         text: Her şeyi on dört gün deneyin. Süre bitince uygulama yalnız okunur.
-        features: [14 gün, 1 GB depolama, 1 GB veritabanı]
       home-plan-start:
         text: İlk uygulamasını kuran küçük ekipler için.
-        features: [5 GB depolama, 5 GB veritabanı, Günde 500 e-posta]
       home-plan-growth:
         text: Daha çok verisi ve kullanıcısı olan ekipler için.
-        features: [10 GB depolama, 10 GB veritabanı, Günde 2.000 e-posta]
       home-plan-enterprise:
         text: Kendi kuralları ve kendi uygulamaları olan kurumlar için.
-        features: [20 GB depolama, 20 GB veritabanı, Özel uygulamalar yalnız bu planda, Koşullar teklifle belirlenir]
       highlight:
         title: İlkemiz
         quote: Yapay zekâ önerir. Kararı bir kişi verir. Her işlem kayda geçer.
@@ -599,18 +378,6 @@ translations:
       stories:
         title: Kullanım örnekleri
         text: Farklı şirketler {{product}} özelliklerini nasıl kullanır?
-      principles:
-        title: Bizi bu kurallarla ölçün
-        text: Bu üç kural her satır kod için geçerlidir.
-      principle-approval:
-        title: Önce onay, sonra işlem
-        text: Yapay zekânın değişiklikleri bir kişi onaylayınca çalışır. Sunucu onay anında önizlemeyi yeniden denetler.
-      principle-contract:
-        title: Önce sözleşme, sonra kod
-        text: Her API bir OpenAPI sözleşmesinde tanımlıdır. Bir değişiklik eski kullanımı bozarsa yeni bir ana sürüm gerekir.
-      principle-evidence:
-        title: Testsiz uç nokta yok
-        text: Uç nokta, API'nin tek bir kapısıdır. Her uç noktanın iki zorunlu testi vardır. Kimliksiz istek reddedilir. Başka hesabın verisi görünmez.
       news:
         title: Geliştirmeden haberler
         text: Son zamanlarda neler yaptık ve neye karar verdik?
@@ -637,10 +404,16 @@ translations:
         text: Kod ücretsizdir. {{product}} Cloud için dört plan hazırdır. Başlangıç planı ayda 400 ABD dolarıdır. Büyüme planı ayda 750 ABD dolarıdır. Ortamlar çalışınca kayıt ve ödemeyi açacağız.
       links:
         title: Daha derine inin
-        text: Platform, rehberler, kaynak kod ve müşteri sitemiz burada.
-      link-platform:
-        title: Platform
-        text: Platformun bütün alanları burada. Her alan durumunu ve sık soruları gösterir.
+        text: "Temel bilgiler, mimari, güvenlik, rehberler ve kaynak kod burada."
+      link-about:
+        title: "{{product}} nedir?"
+        text: "Ürünün tek cümlelik tanımını, kimler için olduğunu ve bugün ne yaptığını okuyun."
+      link-architecture:
+        title: "Mimari"
+        text: "Katmanları tarayıcıdan barındırmaya kadar bir çizimle anlatır."
+      link-trust:
+        title: "Güven merkezi"
+        text: "İlkelerimiz, raporlarımız ve belgelerimiz herkese açıktır. Verileri nasıl koruduğumuza kendiniz bakın."
       link-resources:
         title: Kaynaklar
         text: Mimari, kiracılar, giriş ve API sözleşmeleri için rehberler.
@@ -653,4 +426,4 @@ translations:
       cta:
         title: Bu temelin üzerine ne kurmak istiyorsunuz?
         md: Bize planınızı anlatın. {{product}} ürününün planınıza nasıl uyduğunu açıkça gösterelim.
-        button: Ekibimizle konuşun
+        button: Ekibimizle görüşün

@@ -123,7 +123,7 @@
     "intentsTitle": "Konu nedir?",
     "intent": {
       "sales": "Satış",
-      "demo": "Tanıtım gösterimi",
+      "demo": "Tanıtım",
       "partnership": "İş ortaklığı",
       "supplier": "Tedarikçiler",
       "media": "Basın ve medya",
@@ -270,9 +270,6 @@
       "other": "Lütfen {count} alanı kontrol edin."
     },
     "error": {
-      "required": "Lütfen bu alanı doldurun.",
-      "choice": "Lütfen bir seçenek seçin.",
-      "consent": "Lütfen gizlilik bildirimini okuduğunuzu onaylayın.",
       "email": "Lütfen geçerli bir e-posta adresi yazın. Örnek: ad@example.com.",
       "url": "Lütfen adresin tamamını yazın. Örnek: https://example.com."
     },
@@ -333,7 +330,25 @@
       "speakup": "Bildirimi gönder",
       "application": "Başvuruyu gönder"
     },
-    "choose": "Lütfen seçin"
+    "choose": "Lütfen seçin",
+    "missing": {
+      "intent": "Lütfen konuyu seçin.",
+      "topic": "Lütfen destek konusunu seçin.",
+      "name": "Lütfen adınızı yazın.",
+      "email": "Lütfen e-posta adresinizi yazın.",
+      "partner_type": "Lütfen ortaklık türünü seçin.",
+      "supplier_category": "Lütfen ne sunduğunuzu yazın.",
+      "publication": "Lütfen yayın kuruluşunuzu yazın.",
+      "message": "Lütfen mesajınızı yazın.",
+      "category": "Lütfen bildirimin türünü seçin.",
+      "report": "Lütfen bildiriminizi yazın.",
+      "privacy": "Lütfen gizlilik bildirimini okuduğunuzu onaylayın."
+    },
+    "failed": {
+      "title": "Mesajınız gönderilemedi.",
+      "text": "Yazdıklarınız bu sayfada duruyor. Yeniden deneyin ya da bize e-posta yazın."
+    },
+    "sending": "Gönderiliyor"
   },
   "compare": {
     "yes": "Dahil",
@@ -400,5 +415,10 @@
   "feature": {
     "eyebrow": "Platform",
     "related": "Platformun ilgili alanları"
+  },
+  "mail": {
+    "fallback": "E-posta programı açılmazsa adresi kopyalayın. Sonra kendi e-posta hesabınızdan yazın.",
+    "topic": "“{topic}” konusunda yazın",
+    "applyTitle": "E-posta ile başvuru"
   }
 }

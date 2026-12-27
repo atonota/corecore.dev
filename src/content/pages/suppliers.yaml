@@ -46,7 +46,7 @@ translations:
         title: "Vier Schritte zur Zusammenarbeit"
       s-step-contact:
         title: "Kontakt"
-        text: "Sie schicken uns Ihr Angebot über das Kontaktformular. Ein klarer Absatz sagt oft mehr als ein Stapel Anhänge."
+        text: "Sie schicken uns Ihr Angebot über die Kontaktseite. Ein klarer Absatz sagt oft mehr als ein Stapel Anhänge."
       s-step-check:
         title: "Prüfung"
         text: "Wir prüfen Ihr Angebot, Ihre Sicherheitsmaßnahmen und den Datenschutz."
@@ -96,7 +96,7 @@ translations:
         text: "Einmal im Jahr in einem kurzen Gespräch, bei kritischen Leistungen zusätzlich nach jeder größeren Änderung. Wir sagen offen, was gut lief und was wir uns anders wünschen."
       cta:
         title: "Zeigen Sie uns, was Sie können"
-        md: "Beschreiben Sie Ihre Leistung in wenigen Sätzen. Wählen Sie im Kontaktformular das Thema „Lieferanten“."
+        md: "Beschreiben Sie Ihre Leistung in wenigen Sätzen. Schreiben Sie uns auf der Kontaktseite zum Thema „Lieferanten“."
         button: "Angebot senden"
   en-GB:
     status: published
@@ -107,7 +107,7 @@ translations:
         title: "Four steps to working together"
       s-step-contact:
         title: "Contact"
-        text: "You send us your proposal through the contact form. One clear paragraph often says more than a pile of attachments."
+        text: "You send us your proposal through the contact page. One clear paragraph often says more than a pile of attachments."
       s-step-check:
         title: "Review"
         text: "We review your offer, your security measures and data protection."
@@ -157,7 +157,7 @@ translations:
         text: "Once a year in a short conversation, and for critical services also after every major change. We say openly what went well and what we would like done differently."
       cta:
         title: "Show us what you do"
-        md: "Describe your service in a few sentences. Choose the topic “Suppliers” in the contact form."
+        md: "Describe your service in a few sentences. Write to us on the contact page on the topic “Suppliers”."
         button: "Send us a proposal"
   tr-TR:
     status: published
@@ -168,7 +168,7 @@ translations:
         title: "Birlikte çalışmaya giden dört adım"
       s-step-contact:
         title: "İletişim"
-        text: "Teklifinizi bize iletişim formuyla gönderin. Açık bir paragraf çoğu zaman bir yığın ekten fazlasını anlatır."
+        text: "Teklifinizi bize iletişim sayfasından gönderin. Açık bir paragraf çoğu zaman bir yığın ekten fazlasını anlatır."
       s-step-check:
         title: "İnceleme"
         text: "Teklifinizi inceleriz. Güvenlik önlemlerinize ve kişisel verileri nasıl koruduğunuza da bakarız."
@@ -218,5 +218,5 @@ translations:
         text: "Yılda bir kez kısa bir görüşme yaparız. Kritik hizmetlerde her büyük değişiklikten sonra da görüşürüz. Neyin iyi gittiğini açıkça söyleriz. Neyin farklı olmasını istediğimizi de söyleriz."
       cta:
         title: "Bize işinizi gösterin"
-        md: "Hizmetinizi birkaç cümleyle anlatın. İletişim formunda konu olarak “Tedarikçiler” seçin."
+        md: "Hizmetinizi birkaç cümleyle anlatın. Bize iletişim sayfasından “Tedarikçiler” konusunda yazın."
         button: "Teklif gönderin"

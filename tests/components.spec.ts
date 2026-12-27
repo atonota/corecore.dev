@@ -2,6 +2,7 @@
 // table, sitemap groups, legal clean-up, the AtonotA investor story and the new colour.
 import { expect, test } from '@playwright/test';
 import { focusIndicatorProblem, open, tabKeys } from './helpers';
+import { FORM_ON, NEEDS_FORM } from './form-state';
 import { company } from '../src/site.config.mjs';
 
 let KEYS = tabKeys('chromium');
@@ -10,7 +11,8 @@ test.beforeEach(({ browserName }) => {
 });
 
 test.describe('select-only combobox (WAI-ARIA APG)', () => {
-  test('replaces the radio group, keeps name and value in the radios, follows the keyboard pattern', async ({ page }) => {
+  test('replaces the radio group, keeps name and value in the radios, follows the keyboard pattern', { tag: '@form' }, async ({ page }) => {
+    test.skip(!FORM_ON, NEEDS_FORM);
     await open(page, 'en-gb/contact');
     const combo = page.getByRole('combobox', { name: /What is it about/ });
     await expect(combo).toBeVisible();
@@ -67,7 +69,8 @@ test.describe('select-only combobox (WAI-ARIA APG)', () => {
     await expect(page.locator('[data-field-box="publication"]')).toBeVisible();
   });
 
-  test('an empty required combobox is reported, marked invalid and focused from the summary', async ({ page }) => {
+  test('an empty required combobox is reported, marked invalid and focused from the summary', { tag: '@form' }, async ({ page }) => {
+    test.skip(!FORM_ON, NEEDS_FORM);
     await open(page, 'de/kontakt?intent=partnership');
     await page.getByRole('button', { name: /Anfrage senden|senden/ }).click();
     const partner = page.locator('#form-contact-partner_type-combo');
@@ -77,7 +80,8 @@ test.describe('select-only combobox (WAI-ARIA APG)', () => {
   });
 
   // The speak-up page is a sample record and is not built (owner's decision, 26 December 2026).
-  test('the support topics are a combobox too; the open panel shows only a bottom bar', async ({ page }) => {
+  test('the support topics are a combobox too; the open panel shows only a bottom bar', { tag: '@form' }, async ({ page }) => {
+    test.skip(!FORM_ON, NEEDS_FORM);
     for (const path of ['de/support']) {
       await open(page, path);
       const combo = page.locator('form [role="combobox"]').first();
@@ -94,7 +98,8 @@ test.describe('select-only combobox (WAI-ARIA APG)', () => {
     }
   });
 
-  test('without JavaScript the radio buttons work and no combobox is shown', async ({ browser }) => {
+  test('without JavaScript the radio buttons work and no combobox is shown', { tag: '@form' }, async ({ browser }) => {
+    test.skip(!FORM_ON, NEEDS_FORM);
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await open(page, 'en-gb/contact');
@@ -108,7 +113,7 @@ test.describe('select-only combobox (WAI-ARIA APG)', () => {
 
 test.describe('tabs', () => {
   test('arrow keys, Home and End move between tabs; only the selected panel shows', async ({ page }) => {
-    await open(page, 'de');
+    await open(page, 'de/plattform');
     const tabs = page.locator('#how [role="tab"]');
     await expect(tabs).toHaveCount(4);
     await tabs.first().focus();
@@ -131,7 +136,7 @@ test.describe('tabs', () => {
   test('without JavaScript every panel is shown under its heading', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    await open(page, 'en-gb');
+    await open(page, 'en-gb/platform');
     await expect(page.locator('#how [role="tablist"]')).toBeHidden();
     await expect(page.locator('#how .tab-panel:visible')).toHaveCount(4);
     await context.close();
@@ -183,8 +188,10 @@ test('page characters: story metric, solution outcome, news timeline, open roles
 });
 
 test('rich sections render with their own structure: icon list, bento, quote, pull quote, CTA band', async ({ page }) => {
+  // The audience list moved from the home page to the page "solutions" on 27 December 2026.
+  await open(page, 'de/loesungen');
+  expect(await page.locator('#audience .icon-list > li .icon-badge').count()).toBeGreaterThan(2);
   await open(page, 'de');
-  expect(await page.locator('.icon-list > li .icon-badge').count()).toBeGreaterThan(2);
   expect(await page.locator('.bento > .bento-tile').count()).toBeGreaterThan(2);
   // The home page states a principle as a pull quote; it names no invented person.
   await expect(page.locator('.pull-quote blockquote')).not.toBeEmpty();
