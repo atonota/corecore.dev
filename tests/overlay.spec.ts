@@ -2,6 +2,7 @@
 // dropdowns, the mobile menu, the form dropdown and the consent settings. The overlay and the control
 // that opened it stay sharp above it; a press on the scrim or Escape closes the overlay.
 import { expect, test, type Page } from '@playwright/test';
+import { UNDECIDED_CONSENT } from '../playwright.config';
 import { open } from './helpers';
 
 const scrim = (page: Page) => page.locator('[data-scrim]');
@@ -100,7 +101,7 @@ test('form dropdown: scrim behind the list, the field stays sharp, a press on th
 });
 
 test.describe('consent settings', () => {
-  test.use({ storageState: { cookies: [], origins: [] } });
+  test.use({ storageState: UNDECIDED_CONSENT });
 
   test('scrim behind the open settings; Escape folds them and returns the focus', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });

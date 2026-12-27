@@ -366,6 +366,14 @@
     },
     "none": "Im Moment ist keine Stelle offen. Neue Stellen veröffentlichen wir auf dieser Seite."
   },
+  "language": {
+    "name": "Deutsch",
+    "title": "Sprache wählen",
+    "text": "In welcher Sprache möchten Sie diese Website lesen?",
+    "confirm": "Weiter",
+    "close": "Schließen",
+    "note": "Sie können die Sprache später im Menü ändern."
+  },
   "consent": {
     "skip": "Zu den Cookie-Einstellungen",
     "eyebrow": "Datenschutz",

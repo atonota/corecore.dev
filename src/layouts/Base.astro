@@ -5,6 +5,7 @@ import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeoHead from '../components/SeoHead.astro';
+import LanguageDialog from '../components/LanguageDialog.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import TableSheet from '../components/TableSheet.astro';
 import { site } from '../site.config.mjs';
@@ -25,11 +26,16 @@ interface Props {
   home?: boolean;
   /** Pages such as 404 bring their own minimal header and footer through the slots of the same name. */
   minimal?: boolean;
+  /**
+   * "ask": the language window may open here and the cookie question waits for it. "wait": no window,
+   * but the cookie question stays back because the page moves on at once (the root address).
+   */
+  language?: 'ask' | 'wait';
   /** Breadcrumb trail of the page (home first) for the structured data. */
   trail?: { label: string; href: string | null }[];
 }
 
-const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail } = Astro.props;
+const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, language, trail } = Astro.props;
 const { locale } = ctx;
 const fullTitle = home ? `${site.productName}: ${title}` : `${title} · ${site.productName}`;
 const theme = {
@@ -39,7 +45,7 @@ const theme = {
 };
 ---
 <!doctype html>
-<html lang={locale} dir="ltr">
+<html lang={locale} dir="ltr" data-language-wait={language ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -97,6 +103,8 @@ const theme = {
     </main>
     {minimal ? <slot name="footer" /> : <Footer ctx={ctx} />}
     <TableSheet ctx={ctx} />
+    {/* The root address is left before anything here can run, so it carries no code that guesses. */}
+    {language !== 'wait' && <LanguageDialog ctx={ctx} versions={versions} ask={language === 'ask'} />}
     <ConsentBanner ctx={ctx} />
     <script is:inline define:vars={{ themeNames: theme }}>
       // Progressive enhancement: theme button, menu disclosure, dropdowns and the wide-header check.

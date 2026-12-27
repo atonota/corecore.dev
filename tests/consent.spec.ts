@@ -3,11 +3,12 @@
 // device, reopened from the footer. Measurement loads only after consent (tests/measurement.spec.ts).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { UNDECIDED_CONSENT } from '../playwright.config';
 import { GTM_ID } from '../src/site.config.mjs';
 import { blockVendors, focusIndicatorProblem, open, pageOverflow, tabKeys } from './helpers';
 
-// A first-time visitor: nothing stored yet.
-test.use({ storageState: { cookies: [], origins: [] } });
+// A visitor who has answered the language question but not the cookie question.
+test.use({ storageState: UNDECIDED_CONSENT });
 // No test reaches a measurement provider: requests to their hosts are answered locally.
 test.beforeEach(async ({ context }) => {
   await blockVendors(context);
@@ -157,20 +158,26 @@ test('reduced motion: the slide-in takes no longer than 1 ms', async ({ page }) 
   expect(easing).toBe('cubic-bezier(0.65, 0, 0.35, 1)');
 });
 
-test('the page works when storage throws, and without JavaScript the banner stays hidden', async ({ page, browser }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
-  });
-  await open(page, 'de');
-  await page.getByRole('button', { name: 'Alle ablehnen' }).click();
-  await expect(page.locator('#consent-banner')).toBeHidden();
+// Blocked storage cannot remember a closed language window, so this visitor's browser speaks the page's
+// language and the window does not ask.
+test.describe('blocked storage', () => {
+  test.use({ locale: 'de-DE' });
 
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const nojs = await context.newPage();
-  await open(nojs, 'de');
-  await expect(nojs.locator('#consent-banner')).toBeHidden();
-  await expect(nojs.getByRole('link', { name: 'Cookie-Einstellungen' })).toHaveAttribute('href', '/de/rechtliches/cookies');
-  await context.close();
+  test('the page works when storage throws, and without JavaScript the banner stays hidden', async ({ page, browser }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
+    });
+    await open(page, 'de');
+    await page.getByRole('button', { name: 'Alle ablehnen' }).click();
+    await expect(page.locator('#consent-banner')).toBeHidden();
+
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const nojs = await context.newPage();
+    await open(nojs, 'de');
+    await expect(nojs.locator('#consent-banner')).toBeHidden();
+    await expect(nojs.getByRole('link', { name: 'Cookie-Einstellungen' })).toHaveAttribute('href', '/de/rechtliches/cookies');
+    await context.close();
+  });
 });
 
 // Phones (CEREZ-BANDI-MOBIL.md): the browser bars take part of the screen, so the visible height is what

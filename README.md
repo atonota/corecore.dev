@@ -16,6 +16,8 @@ Site üç dilde yayımlanır:
 
 Kök adres ziyaretçiyi Almanca ana sayfaya gönderir. GitHub Pages gerçek bir 301 yönlendirmesi veremez. Bu yüzden kök sayfa `meta refresh` kullanır. Gerçek 301 için ileride bir vekil sunucu veya alan adı sağlayıcısı gerekir. Site, tarayıcı diline veya konuma göre yönlendirme yapmaz.
 
+Kök adrese ilk kez gelen ziyaretçi Almanca sayfada bir dil penceresi görür. Pencere bir dil önerir, ziyaretçi onaylar. Seçim yalnız ziyaretçinin tarayıcısında durur. Saklama adı `site-language` olur. Ziyaretçi bir dil seçtiyse kök adres sonraki gelişte o dile gider. Çerez bandı pencere kapandıktan sonra açılır. Pencerenin kodu `src/components/LanguageDialog.astro` dosyasındadır.
+
 ## Komutlar
 
 1. Bağımlılıkları kurun: `npm ci`

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { demoItems } from '../scripts/demo-items.mjs';
+import { stripInlineComments } from '../src/integrations/inline-script-comments.mjs';
 import { robotsContent } from '../src/lib/seo.mjs';
 import { SEARCH_INDEXING, company } from '../src/site.config.mjs';
 
@@ -108,4 +109,9 @@ test('white-label guard: the sources are clean and a hashed name is caught', asy
   assert.equal(dirty.status, 1);
   assert.match(dirty.stderr, /src\/page\.md: test/);
   assert.doesNotMatch(dirty.stderr, /zzplantedname/i);
+});
+
+test('inline scripts lose comment lines only; code, addresses and data blocks stay', () => {
+  const html = '<script>\n  // note\n  var a = "https://x.test"; // kept\n</script><script type="application/ld+json">\n// data\n</script>';
+  assert.equal(stripInlineComments(html), '<script>\n  var a = "https://x.test"; // kept\n</script><script type="application/ld+json">\n// data\n</script>');
 });

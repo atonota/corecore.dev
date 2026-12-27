@@ -173,6 +173,14 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       show(true);
     });
     publish();
-    if (!state) show(false);
+    // The language question comes first (LanguageDialog.astro). Another tab or page may have stored an
+    // answer meanwhile, so it is read again before the banner opens.
+    if (d.hasAttribute('data-language-wait')) document.addEventListener('languagesettled', function () {
+      if (state) return;
+      state = read();
+      if (state) publish();
+      else show(false);
+    });
+    else if (!state) show(false);
   })();
 </script>

@@ -366,6 +366,14 @@
     },
     "none": "Şu an açık pozisyon yok. Yeni pozisyonları bu sayfada yayımlarız."
   },
+  "language": {
+    "name": "Türkçe",
+    "title": "Dil seçin",
+    "text": "Bu siteyi hangi dilde okumak istersiniz?",
+    "confirm": "Devam et",
+    "close": "Kapat",
+    "note": "Dili daha sonra menüden değiştirebilirsiniz."
+  },
   "consent": {
     "skip": "Çerez ayarlarına geç",
     "eyebrow": "Gizlilik",

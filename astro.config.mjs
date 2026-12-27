@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 import { SITE_URL, SITE_BASE } from './src/site.config.mjs';
+import inlineScriptComments from './src/integrations/inline-script-comments.mjs';
 import folderIndex from './src/integrations/folder-index.mjs';
 import bulunabilirlik from 'bulunabilirlik';
 import findability from './bulunabilirlik.config.mjs';
@@ -24,7 +25,7 @@ export default defineConfig({
   // Order matters: bulunabilirlik reads the finished pages, so it runs after the folder copies.
   // It writes robots.txt, ai.txt, llms.txt, llms-full.txt, the Markdown twins, the sitemap,
   // tdmrep.json and the IndexNow key file (settings: bulunabilirlik.config.mjs).
-  integrations: [folderIndex(), bulunabilirlik(findability)],
+  integrations: [inlineScriptComments(), folderIndex(), bulunabilirlik(findability)],
   // Photographs: AVIF and WebP with a JPEG fallback (src/components/Photo.astro picks the widths).
   // Qualities are set per format, because the same number means different things in each encoder.
   image: {

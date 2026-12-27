@@ -621,3 +621,55 @@ body:has(.site-header [data-disclosure][aria-expanded="true"], .combo-button[ari
   from { opacity: 1; }
   to { opacity: 0; }
 }
+
+/* ---------- 10. Language window ----------
+   The window fades and rises a little when it opens and goes the same way back when it closes. The
+   dialog closes at once and the script removes it after the fade, so it keeps its display value
+   (global.css): WebKit drops display at once, even with allow-discrete. visibility hides a closed
+   window from focus and assistive technology; overlay keeps it on top during the fade where the
+   browser supports it. The shared scrim (section 8) dims the page, header included.
+   Reduced motion: 1 ms (tokens.css) and the window does not travel. */
+.language-dialog {
+  opacity: 0;
+  visibility: hidden;
+  transition-property: opacity, transform, visibility, overlay;
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease);
+  transition-behavior: allow-discrete;
+}
+
+.language-dialog[open] {
+  opacity: 1;
+  visibility: visible;
+}
+
+html:has(.language-dialog) .scrim {
+  z-index: calc(var(--z-window) - 1);
+}
+
+html:has(.language-dialog[open]) .scrim {
+  opacity: 1;
+  visibility: visible;
+}
+
+@starting-style {
+  .language-dialog[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .language-dialog {
+    transform: translateY(var(--reveal-rise));
+  }
+
+  .language-dialog[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .language-dialog[open] {
+      transform: translateY(var(--reveal-rise));
+    }
+  }
+}
