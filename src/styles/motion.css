@@ -356,6 +356,8 @@ html {
       height: var(--progress-h);
       background: var(--c-primary);
       transform-origin: 0 50%;
+      /* The value while there is no scroll position yet, or nothing to scroll: an empty bar. */
+      transform: scaleX(0);
       animation: reading-progress var(--ease-scroll) both;
       animation-timeline: scroll(root);
       pointer-events: none;
