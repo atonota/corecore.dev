@@ -671,3 +671,20 @@ test.describe('motion', () => {
     expect(await page.evaluate(() => (window as any).runs.filter((r: any) => r.property === 'transform'))).toEqual([]);
   });
 });
+
+// The language entry is a third stored entry. The approved sentence must stand in both legal texts.
+const STORED = {
+  'de-DE': 'Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag site-language). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.',
+  'en-GB': 'Your browser also stores your language choice, or that you closed the language window (entry site-language). This entry stays on your device until you delete it.',
+  'tr-TR': 'Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı site-language olur. Siz silene kadar bu kayıt cihazınızda kalır.',
+} as const;
+test('privacy notice and cookie policy describe the language entry in every language', async ({ page }) => {
+  for (const [locale, sentence] of Object.entries(STORED)) {
+    for (const path of ({ 'de-DE': ['de/rechtliches/datenschutz', 'de/rechtliches/cookies'], 'en-GB': ['en-gb/legal/privacy', 'en-gb/legal/cookies'], 'tr-TR': ['tr/yasal/gizlilik', 'tr/yasal/cerezler'] })[locale]!) {
+      await page.goto(path);
+      const text = (await page.locator('main').innerText()).replace(/[\u00ad\u2060\u200b„“”]/g, '').replace(/\s+/g, ' ');
+      expect(text, path).toContain(sentence);
+      expect(text, path).not.toMatch(/(zwei|beiden?) (Einträge|Einstellungen)|(two|both) (entries|settings)|\biki (kayıt|kaydı|ayar)/i);
+    }
+  }
+});

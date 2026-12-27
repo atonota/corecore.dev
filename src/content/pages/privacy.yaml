@@ -42,9 +42,11 @@ translations:
 
           Beim Aufruf einer Seite kann GitHub Ihre IP-Adresse aus Sicherheitsgründen speichern. Die IP-Adresse ist die Adresse Ihres Geräts im Internet. Diese Daten speichert GitHub, nicht wir. Einzelheiten finden Sie in der [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
-        title: Gespeicherte Einstellung im Browser
+        title: Gespeicherte Einstellungen im Browser
         md: |
-          Wenn Sie über die Schaltfläche das helle oder das dunkle Design wählen, speichert Ihr Browser diese Wahl im lokalen Speicher. Der Eintrag heißt `corecore-theme`. Er verlässt Ihr Gerät nicht. Wählen Sie wieder die Systemeinstellung, löscht die Website den Eintrag. Nutzen Sie die Schaltfläche nicht, wird nichts gespeichert.
+          Wenn Sie über die Schaltfläche das helle oder das dunkle Design wählen, speichert Ihr Browser diese Wahl im lokalen Speicher. Der Eintrag heißt `corecore-theme`. Er verlässt Ihr Gerät nicht. Wählen Sie wieder die Systemeinstellung, löscht die Website den Eintrag. Nutzen Sie die Schaltfläche nicht, wird dieser Eintrag nicht gespeichert.
+
+          Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag `site-language`). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.
 
           Die Schriften liefert diese Website selbst aus. Eine Anfrage an einen Schriftendienst findet nicht statt.
       cookies:
@@ -154,9 +156,11 @@ translations:
 
           When you open a page, GitHub may store your IP address for security reasons. Your IP address is your device's address on the internet. This data is stored by GitHub, not by us. You will find the details in [GitHub's privacy statement]({{github_privacy}}).
       storage:
-        title: A setting stored in your browser
+        title: Settings stored in your browser
         md: |
-          If you choose the light or the dark theme with the button, your browser stores that choice in its local storage. The entry is called `corecore-theme`. It never leaves your device. If you choose the system theme again, the website deletes the entry. If you do not use the button, nothing is stored.
+          If you choose the light or the dark theme with the button, your browser stores that choice in its local storage. The entry is called `corecore-theme`. It never leaves your device. If you choose the system theme again, the website deletes the entry. If you do not use the button, this entry is not stored.
+
+          Your browser also stores your language choice, or that you closed the language window (entry `site-language`). This entry stays on your device until you delete it.
 
           The fonts are served by this website itself. No request is made to a font service.
       cookies:
@@ -266,9 +270,11 @@ translations:
 
           Bir sayfayı açtığınızda GitHub, güvenlik için IP adresinizi kaydedebilir. IP adresi, cihazınızın internetteki adresidir. Bu kaydı GitHub tutar. Biz bu kaydı tutmayız. Ayrıntıları [GitHub gizlilik bildiriminde]({{github_privacy}}) bulabilirsiniz.
       storage:
-        title: Tarayıcınızda saklanan tercih
+        title: Tarayıcınızda saklanan tercihler
         md: |
-          Düğmeyle açık ya da koyu temayı seçerseniz tarayıcınız bu seçimi saklar. Tarayıcı seçimi yerel depolama alanına yazar. Yerel depolama, tarayıcınızın içindeki bir saklama alanıdır. Kaydın adı `corecore-theme` olur. Bu kayıt cihazınızdan dışarı çıkmaz. Sistem temasını yeniden seçerseniz site kaydı siler. Düğmeyi kullanmazsanız tarayıcı hiçbir şey saklamaz.
+          Düğmeyle açık ya da koyu temayı seçerseniz tarayıcınız bu seçimi saklar. Tarayıcı seçimi yerel depolama alanına yazar. Yerel depolama, tarayıcınızın içindeki bir saklama alanıdır. Kaydın adı `corecore-theme` olur. Bu kayıt cihazınızdan dışarı çıkmaz. Sistem temasını yeniden seçerseniz site kaydı siler. Düğmeyi kullanmazsanız tarayıcı bu kaydı saklamaz.
+
+          Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı `site-language` olur. Siz silene kadar bu kayıt cihazınızda kalır.
 
           Bu site yazı tiplerini kendisi sunar. Site hiçbir yazı tipi hizmetine bağlanmaz.
       cookies:
