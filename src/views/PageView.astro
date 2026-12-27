@@ -26,7 +26,7 @@ const reading = toc.length >= TOC_MIN;
 {
   record.legal && (
     <section class="section section-tight" aria-label={ctx.t('notice.draftLegalTitle')}>
-      <div class="wrap"><DraftNotice ctx={ctx} /></div>
+      <div class="wrap"><DraftNotice ctx={ctx} record={record} /></div>
     </section>
   )
 }
