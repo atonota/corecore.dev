@@ -1,9 +1,9 @@
 ---
 // Cookie consent banner (GDPR, TDDDG, KVKK). It slides in from the bottom and covers 30 to 45 %
-// of the viewport in the inverse theme. "Accept all" and "Reject all" have equal weight; "Settings"
-// opens the category switches. The choice stays on this device (localStorage, key
-// "corecore-consent") until it is withdrawn through the footer link. The state is exposed as
-// window.consent and the "consentchange" event.
+// of the viewport (more only where the text would get less than --consent-text-min) in the inverse
+// theme. "Accept all" and "Reject all" have equal weight; "Settings" opens the category switches.
+// The choice stays on this device (localStorage, key "corecore-consent") until it is withdrawn
+// through the footer link. The state is exposed as window.consent and the "consentchange" event.
 // Measurement (owner's decision, 26 December 2026): Google Tag Manager carries GA4, Yandex Metrica and
 // Microsoft Clarity. The loader below starts GTM only after analytics or marketing consent. It first
 // sets the Consent Mode default (all denied), then an update that matches the choice. A later
@@ -11,6 +11,15 @@
 // It is a labelled region, not a modal: the page stays usable while it is shown.
 // Without JavaScript nothing is stored, so the banner stays hidden and the footer link leads
 // to the cookie policy.
+// Fitting the banner to the screen (the inline script below ships with every page, so its notes are here):
+// - fit() publishes the height of everything except the text part, which gets what is left. When not even
+//   its least height is left, the whole banner scrolls instead (data-consent-whole). It also publishes
+//   the banner height: the page keeps that much room at its end and for its focused links.
+// - reveal() runs when the settings open or close. The focus stays on the button, so the scroll area
+//   moves: to the start of the settings when the first optional category then shows, else to that
+//   category. At the end of the scroll area the target may not reach the top edge; then the line of text
+//   that the edge cuts is shown whole (the policy link counts as one line of its own height).
+//   Closing the settings returns to the position the visitor came from.
 interface Props {
   ctx: any;
 }
@@ -48,7 +57,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
         <button class="btn consent-btn" type="button" data-consent-all>{ctx.t('consent.acceptAll')}</button>
         <button class="btn consent-btn" type="button" data-consent-none>{ctx.t('consent.rejectAll')}</button>
         <button class="btn consent-more" type="button" aria-expanded="false" aria-controls="consent-banner-settings" data-consent-more>{ctx.t('consent.settings')}</button>
-        {/* Shown with the settings; it sits in the pinned button row so it is never scrolled away. */}
+        {/* Shown with the settings; it sits in the button row, not in the scrolling text part. */}
         <button class="btn consent-btn consent-save" type="button" data-consent-save hidden>{ctx.t('consent.save')}</button>
       </div>
     </div>
@@ -74,6 +83,50 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
     var settings = document.getElementById('consent-banner-settings');
     var saveBtn = banner.querySelector('[data-consent-save]');
     var opener = null;
+    var inner = banner.querySelector('.consent-inner');
+    var body = banner.querySelector('.consent-body');
+    // Reads the two scroll positions; with a list it first sets them.
+    var tops = function (to) {
+      if (to) { banner.scrollTop = to[0]; body.scrollTop = to[1]; }
+      return [banner.scrollTop, body.scrollTop];
+    };
+    var fit = function () {
+      if (banner.hidden) return;
+      var now = tops();
+      banner.removeAttribute('data-consent-whole');
+      banner.style.setProperty('--consent-chrome', '0px');
+      banner.style.setProperty('--consent-chrome', (inner.offsetHeight - body.offsetHeight) + 'px');
+      banner.toggleAttribute('data-consent-whole', inner.offsetHeight > banner.clientHeight + 1);
+      d.style.setProperty('--consent-height', banner.offsetHeight + 'px');
+      tops(now);
+    };
+    if ('ResizeObserver' in window) {
+      var watch = new ResizeObserver(fit);
+      watch.observe(banner);
+      watch.observe(banner.querySelector('.consent-actions'));
+    }
+    var before;
+    // Shows or hides the settings together with the button that saves them.
+    var unfold = function (open) {
+      more.setAttribute('aria-expanded', open);
+      settings.hidden = saveBtn.hidden = !open;
+    };
+    var reveal = function (open) {
+      if (open) before = tops();
+      fit();
+      if (!open) return tops(before);
+      var area = banner.hasAttribute('data-consent-whole') ? banner : body;
+      var view = area.getBoundingClientRect();
+      var name = boxes[1].parentNode.querySelector('strong').getBoundingClientRect();
+      if (name.top >= view.top && name.bottom <= view.bottom) return;
+      var start = settings.getBoundingClientRect().top;
+      var pad = parseFloat(getComputedStyle(area).scrollPaddingTop) || 0;
+      area.scrollTop += (name.bottom - start + 2 * pad <= area.clientHeight ? start : name.top) - pad - view.top;
+      banner.querySelectorAll('h2, p').forEach(function (p) {
+        var r = p.getBoundingClientRect();
+        if (r.top < view.top && r.bottom > view.top) area.scrollTop -= (view.top - r.top) % (p.firstElementChild ? r.height : parseFloat(getComputedStyle(p).lineHeight));
+      });
+    };
     var gtm = banner.getAttribute('data-gtm');
     var loaded = false;
     var dl = function () { return (window.dataLayer = window.dataLayer || []); };
@@ -122,6 +175,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
     var show = function (focus) {
       boxes.forEach(function (b) { if (b.getAttribute('data-category') !== 'necessary') b.checked = !!(state && state[b.getAttribute('data-category')]); });
       banner.hidden = false;
+      fit();
       if (skip) skip.hidden = false;
       d.setAttribute('data-consent-open', '');
       // The next frame starts the slide-in; the region is in the page at once.
@@ -133,9 +187,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       d.removeAttribute('data-consent-open');
       banner.hidden = true;
       if (skip) skip.hidden = true;
-      settings.hidden = true;
-      saveBtn.hidden = true;
-      more.setAttribute('aria-expanded', 'false');
+      unfold(false);
       if (opener) { opener.focus(); opener = null; }
     };
     var save = function (analytics, marketing) {
@@ -151,17 +203,15 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       save(on('analytics'), on('marketing'));
     });
     more.addEventListener('click', function () {
-      var open = more.getAttribute('aria-expanded') !== 'true';
-      more.setAttribute('aria-expanded', open ? 'true' : 'false');
-      settings.hidden = !open;
-      saveBtn.hidden = !open;
+      var open = settings.hidden;
+      unfold(open);
+      reveal(open);
     });
     // Escape folds the open settings and returns the focus to the button that opened them.
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || more.getAttribute('aria-expanded') !== 'true') return;
-      more.setAttribute('aria-expanded', 'false');
-      settings.hidden = true;
-      saveBtn.hidden = true;
+      if (e.key !== 'Escape' || settings.hidden) return;
+      unfold(false);
+      reveal(false);
       more.focus();
     });
     // The footer comes after this script, so links are found when they are clicked.

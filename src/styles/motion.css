@@ -385,7 +385,7 @@ html {
 
 /* ---------- 8. One soft scrim behind every overlay ----------
    An open header dropdown, the mobile menu, the form dropdown or the consent settings dim and blur the
-   page behind them. The header (z-index 10), the open form field and the consent banner (z-index 50)
+   page behind them. The header (z-index 10), the open form field and the consent banner (--z-consent)
    stay sharp above it. The state comes from the controls' aria-expanded, so it changes at once; only
    the fade takes time, in both directions, and it reverses smoothly when the state flips again. */
 :root {

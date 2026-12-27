@@ -12,6 +12,10 @@
   /* Small-viewport units: the part of the screen a phone browser always shows (its bars excluded). */
   --consent-min: 30vh;
   --consent-max: 45vh;
+  /* The least height of the text part (all of it when it is shorter), and the most the banner may take
+     when --consent-max leaves less than that. */
+  --consent-text-min: 8rem;
+  --consent-full: 100vh;
   --listbox-max: 18rem;
   --news-date-w: 9rem;
   --icon-badge: 2.75rem;
@@ -22,6 +26,7 @@
   :root {
     --consent-min: 30svh;
     --consent-max: 45svh;
+    --consent-full: 100svh;
   }
 }
 
@@ -1156,16 +1161,19 @@ a.card:hover .card-more .icon {
   }
 }
 
-/* ---------- Consent banner (inverse theme, bottom, 30 to 45 % of the viewport) ---------- */
+/* ---------- Consent banner (inverse theme, bottom, 30 to 45 % of the viewport; more only where the
+   text would get less than --consent-text-min) ---------- */
 
 .consent {
   position: fixed;
-  z-index: 50;
+  z-index: var(--z-consent);
   inset-inline: 0;
   inset-block-end: 0;
   display: flex;
   min-height: var(--consent-min);
-  max-height: var(--consent-max);
+  max-height: var(--consent-full);
+  overflow: hidden;
+  scroll-padding-block: var(--sp-2);
   --elev: var(--sh-consent);
   box-shadow: var(--elev);
   transform: translateY(100%);
@@ -1184,40 +1192,45 @@ a.card:hover .card-more .icon {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 0;
 }
 
 /* A column: the text part scrolls inside the banner, the buttons stay pinned at its bottom edge, above
    the phone's home indicator (safe area). */
 .consent-inner {
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: var(--sp-4) var(--sp-7);
-  min-height: 0;
   padding-block: var(--sp-5) max(var(--sp-4), env(safe-area-inset-bottom));
 }
 
 .consent-body {
   display: grid;
   gap: var(--sp-4);
-  min-height: 0;
+  flex: 0 0 auto;
+  /* The banner stays within --consent-max while that leaves the text --consent-text-min; on a smaller
+     screen it grows by what is missing. --consent-chrome is everything except the text (script). */
+  max-height: max(var(--consent-text-min), calc(var(--consent-max) - var(--consent-chrome, 10rem)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--sp-2);
+}
+
+/* The screen cannot hold that text height and the buttons together (very large text): the whole banner
+   scrolls as one piece. The script sets the attribute, so there is never a scroll area inside another. */
+.consent[data-consent-whole] {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.consent-actions {
-  flex: 0 0 auto;
+.consent[data-consent-whole] .consent-body {
+  max-height: none;
+  overflow: visible;
 }
 
-/* Very large text: the button row may itself scroll rather than leave the banner. */
-@media (max-height: 30rem) {
-  .consent-actions {
-    flex-shrink: 1;
-    min-height: 0;
-    overflow-y: auto;
-  }
+.consent-actions {
+  flex: 0 0 auto;
 }
 
 .consent-copy {
@@ -1260,6 +1273,18 @@ a.card:hover .card-more .icon {
 .consent-more,
 .consent-save {
   grid-column: 1 / -1;
+}
+
+/* A phone held sideways: the buttons share a row, so the text keeps its height and the page stays in sight. */
+@media (max-height: 30rem) and (min-width: 35rem) and (max-width: 55.99rem) {
+  .consent-actions {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  }
+
+  .consent-more,
+  .consent-save {
+    grid-column: auto;
+  }
 }
 
 /* Accept and reject have exactly the same weight. */
@@ -1332,7 +1357,17 @@ a.card:hover .card-more .icon {
 
 /* While the banner is shown, the end of the page can still scroll above it. */
 html[data-consent-open] body {
-  padding-block-end: var(--consent-max);
+  padding-block-end: max(var(--consent-max), var(--consent-height, 0px));
+}
+
+/* A page link that gets the focus stops above the banner. */
+html[data-consent-open] {
+  scroll-padding-block-end: var(--consent-height, 0px);
+}
+
+/* A banner that fills the screen leaves no strip to stop in, so the page keeps its normal position. */
+html[data-consent-open]:has(.consent[data-consent-whole]) {
+  scroll-padding-block-end: 0px;
 }
 
 @media (min-width: 56rem) {
@@ -1341,10 +1376,6 @@ html[data-consent-open] body {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     align-items: center;
-  }
-
-  .consent-body {
-    max-height: 100%;
   }
 }
 
