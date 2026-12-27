@@ -244,6 +244,13 @@ html {
   scroll-padding-block-start: calc(var(--header-h) + var(--sp-4));
 }
 
+/* WebKit now and then dropped the scroll to a link reached with the Tab key, and the link stayed under the
+   consent banner. With scroll anchoring off this did not happen in the measured runs. Card movement may play
+   a part, but the error also came without it. Only keyboard mode turns anchoring off. */
+html:is([data-kbd], :not(.js)):has(:focus-visible) {
+  overflow-anchor: none;
+}
+
 /* Reading layout: the article and a side column with the photo and the table of contents. */
 .reading {
   display: grid;
