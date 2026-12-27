@@ -120,3 +120,17 @@ test('the reading progress bar is decorative and grows with the scroll', async (
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight / 2));
   await expect.poll(scale).toBeGreaterThan(start);
 });
+
+// Without a scroll position (before the first frame, or on a page that fits the screen) the browser does not
+// apply the animation. The bar's own value then counts, and it must not be a full bar.
+test('the reading progress bar is empty while the page has nothing to scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await open(page, GUIDE);
+  const supported = await page.evaluate(() => CSS.supports('animation-timeline: scroll()'));
+  test.skip(!supported, 'no scroll-driven animations in this engine: no bar');
+  await page.addStyleTag({ content: 'body > :not(:has(.reading-progress)):not(.reading-progress), main > :not(.reading-progress) { display: none !important; }' });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0);
+  const bar = page.locator('.reading-progress');
+  await expect(bar).toHaveCSS('display', 'block');
+  await expect.poll(() => bar.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a)).toBe(0);
+});
