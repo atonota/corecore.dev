@@ -271,15 +271,6 @@ for (const [width, height] of [[320, 480], [568, 320]] as const) {
       if (problem) covered.push(problem);
     }
     expect(covered).toEqual([]);
-    // The last link may still be on its way: a card slides in while WebKit scrolls to it. The page must
-    // stand still first, or this check would measure that movement.
-    let last = -1;
-    await expect.poll(async () => {
-      const now = await page.evaluate(() => scrollY);
-      const still = now === last;
-      last = now;
-      return still;
-    }, { intervals: [400] }).toBe(true);
     // Focus inside the banner leaves the page where it is.
     const before = await page.evaluate(() => scrollY);
     await page.locator(`${BOX} ${ACCEPT}`).focus();
