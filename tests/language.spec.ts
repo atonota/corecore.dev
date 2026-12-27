@@ -604,9 +604,13 @@ test.describe('motion', () => {
       document.addEventListener('transitionrun', (e) => {
         const el = e.target as HTMLDialogElement;
         if (!el.matches?.('dialog.language-dialog') || (e as TransitionEvent).pseudoElement) return;
-        const a = el.getAnimations().find((x) => (x as CSSTransition).transitionProperty === (e as TransitionEvent).propertyName);
-        const t = a?.effect?.getTiming();
-        (window as any).runs.push({ to: el.open ? 'open' : 'closed', property: (e as TransitionEvent).propertyName, duration: t?.duration, easing: t?.easing });
+        // Read from the styles: on a slow machine the transition itself can be over before this event arrives.
+        const s = getComputedStyle(el);
+        const list = (value: string) => value.split(/,\s*(?![^(]*\))/);
+        const i = list(s.transitionProperty).indexOf((e as TransitionEvent).propertyName);
+        const at = (values: string[]) => values[i % values.length];
+        const duration = at(list(s.transitionDuration));
+        (window as any).runs.push({ to: el.open ? 'open' : 'closed', property: (e as TransitionEvent).propertyName, duration: parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000), easing: at(list(s.transitionTimingFunction)) });
       });
     });
 
@@ -615,9 +619,14 @@ test.describe('motion', () => {
     await open(page, 'de');
     await expectWindow(page, 'tr-TR');
     await settledMotion(page);
-    await dialog(page).getByRole('button', { name: 'Kapat' }).click();
+    // Closing is read in the same step as the click: the window leaves the page when its motion ends.
+    const closing = await dialog(page).evaluate((el) => {
+      el.querySelector<HTMLElement>('[data-language-close]')!.click();
+      return el.getAnimations().map((a) => ({ to: 'closed', property: (a as CSSTransition).transitionProperty, duration: Number(a.effect!.getTiming().duration), easing: a.effect!.getTiming().easing }));
+    });
     await expect(dialog(page)).toHaveCount(0);
-    const runs: { to: string; property: string; duration: number; easing: string }[] = await page.evaluate(() => (window as any).runs);
+    const opening: typeof closing = await page.evaluate(() => (window as any).runs.filter((r: any) => r.to === 'open'));
+    const runs = [...opening, ...closing];
     for (const to of ['open', 'closed']) {
       const mine = runs.filter((r) => r.to === to);
       expect(mine.map((r) => r.property), to).toEqual(expect.arrayContaining(['opacity', 'transform']));
