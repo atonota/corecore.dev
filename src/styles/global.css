@@ -15,6 +15,9 @@
   --window-edge: min(var(--gutter), 4vw);
   --window-pad: min(var(--gutter), 5vw);
   --z-window: 60;
+  /* The skip links lie above the consent banner, which may cover the whole screen with very large text. */
+  --z-consent: 50;
+  --z-skip: 55;
   --icon: 1.25rem;
   --mark: 1.75rem;
   --avatar: 3rem;
@@ -423,7 +426,9 @@ html[data-kbd] .choice:has(input[type="radio"]:focus),
   position: absolute;
   inset-inline-start: var(--sp-2);
   inset-block-start: var(--sp-2);
-  z-index: 20;
+  z-index: var(--z-skip);
+  /* Above the banner in any case, so the room kept for page links (scroll-padding) does not move it. */
+  scroll-margin-block-end: calc(-1 * var(--consent-height, 0px));
   display: inline-flex;
   align-items: center;
   min-height: var(--hit);
@@ -442,6 +447,12 @@ html[data-kbd] .choice:has(input[type="radio"]:focus),
 .skip-link-consent:focus-visible {
   transform: none;
   color: var(--c-bg);
+}
+
+/* The banner fills the screen (very large text): on its dark surface a skip link turns light to stand out. */
+html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:focus, :focus-visible) {
+  background: var(--c-inv-ink);
+  color: var(--c-inv-bg);
 }
 
 /* ---------- Header ---------- */

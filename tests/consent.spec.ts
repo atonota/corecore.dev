@@ -2,7 +2,7 @@
 // theme, equal "accept all" and "reject all", settings with categories, the choice kept on the
 // device, reopened from the footer. Measurement loads only after consent (tests/measurement.spec.ts).
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { UNDECIDED_CONSENT } from '../playwright.config';
 import { GTM_ID } from '../src/site.config.mjs';
 import { blockVendors, focusIndicatorProblem, open, pageOverflow, tabKeys } from './helpers';
@@ -21,8 +21,22 @@ const LABELS = {
   tr: { path: 'tr', accept: 'Tümünü kabul et', reject: 'Tümünü reddet', settings: 'Ayarlar', footer: 'Çerez ayarları' },
 } as const;
 
+// On a small screen 45 % would leave the text only a line or two, so there the banner may grow until the
+// text part shows 8rem (or all of its text). The 45 % limit is checked wherever it leaves that much.
+// tests/consent-small.spec.ts covers the small screens in detail.
+const limitProblem = (page: Page) =>
+  page.locator('#consent-banner').evaluate((box) => {
+    const body = box.querySelector<HTMLElement>('.consent-body')!;
+    const height = box.getBoundingClientRect().height;
+    const chrome = box.querySelector<HTMLElement>('.consent-inner')!.offsetHeight - body.offsetHeight;
+    const text = Math.min(body.scrollHeight, 8 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+    if (height > innerHeight + 0.5) return `taller than the screen: ${height}`;
+    if (0.45 * innerHeight - chrome >= text) return height / innerHeight <= 0.455 ? '' : `above 45 %: ${height}`;
+    return body.clientHeight >= text - 1 ? '' : `text part too low: ${body.clientHeight}`;
+  });
+
 for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1366, 900]] as const) {
-  test(`at ${width} x ${height} the banner is a labelled bottom region covering 30 to 45 % of the viewport`, async ({ page }) => {
+  test(`at ${width} x ${height} the banner is a labelled bottom region covering 30 to 45 % of the viewport, more only for the text`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await open(page, 'de');
     const banner = page.getByRole('region', { name: 'Ihre Daten, Ihre Entscheidung' });
@@ -31,7 +45,7 @@ for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1366, 900]]
     await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
     const box = (await banner.boundingBox())!;
     expect(box.height / height).toBeGreaterThanOrEqual(0.3 - 0.005);
-    expect(box.height / height).toBeLessThanOrEqual(0.45 + 0.005);
+    expect(await limitProblem(page)).toBe('');
     expect(Math.round(box.y + box.height)).toBe(height);
     expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
     // Not a modal: no dialog role, no inert page.
@@ -133,16 +147,18 @@ test('accept all can be withdrawn through window.consent', async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem('corecore-consent'))).toBeNull();
 });
 
-test('at 200 % text the banner stays within 45 % and its content scrolls inside it', async ({ page }) => {
+test('at 200 % text the banner stays within the screen and scrolls as one piece', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await open(page, 'de');
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
   const banner = page.locator('#consent-banner');
   const box = (await banner.boundingBox())!;
-  expect(box.height / 568).toBeLessThanOrEqual(0.455);
-  // The text part scrolls inside the banner; the buttons stay below it.
-  const scroller = page.locator('.consent-body');
-  expect(await scroller.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  expect(box.height).toBeLessThanOrEqual(568.5);
+  // Buttons and a readable text height do not fit this screen together (45 % left the text no room at
+  // all), so the whole banner scrolls and the text part has no scroll area of its own.
+  const scrolls = (el: Element) => el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY === 'auto';
+  await expect.poll(() => banner.evaluate(scrolls)).toBe(true);
+  expect(await page.locator('.consent-body').evaluate(scrolls)).toBe(false);
   await page.getByRole('button', { name: 'Alle ablehnen' }).scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Alle ablehnen' }).click();
   await expect(banner).toBeHidden();
@@ -200,11 +216,11 @@ for (const [width, height] of [[390, 664], [320, 568]] as const) {
     await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
     const box = (await banner.boundingBox())!;
     expect(box.height / height).toBeGreaterThanOrEqual(0.3 - 0.005);
-    expect(box.height / height).toBeLessThanOrEqual(0.45 + 0.005);
+    expect(await limitProblem(page)).toBe('');
     for (const b of await fullyClickable(page)) expect(b, b.name).toEqual({ name: b.name, inside: true, hit: true });
     await page.locator('[data-consent-more]').click();
     for (const b of await fullyClickable(page)) expect(b, `${b.name} with settings open`).toEqual({ name: b.name, inside: true, hit: true });
-    expect((await banner.boundingBox())!.height / height).toBeLessThanOrEqual(0.45 + 0.005);
+    expect(await limitProblem(page), 'settings open').toBe('');
   });
 }
 
