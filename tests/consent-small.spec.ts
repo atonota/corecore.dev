@@ -254,6 +254,9 @@ for (const [width, height] of [[320, 480], [568, 320]] as const) {
     const keys = tabKeys(browserName);
     await start(page, 'de', width, height, 100);
     const covered: string[] = [];
+    // The error is rare, so the rule against it is checked at each step as well (motion.css): on with the keyboard, off with the mouse.
+    const anchoring = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('overflow-anchor'));
+    const anchored: number[] = [];
     for (let i = 0; i < 30; i++) {
       await page.keyboard.press(keys.next);
       const look = () => page.evaluate((selector) => {
@@ -269,13 +272,18 @@ for (const [width, height] of [[320, 480], [568, 320]] as const) {
       await expect.poll(look, { timeout: 2000 }).toBe('').catch(() => undefined);
       const problem = await look();
       if (problem) covered.push(problem);
+      if (await page.evaluate(() => document.activeElement !== document.body) && await anchoring() !== 'none') anchored.push(i);
     }
     expect(covered).toEqual([]);
+    expect(anchored, 'steps with scroll anchoring on').toEqual([]);
     // Focus inside the banner leaves the page where it is.
     const before = await page.evaluate(() => scrollY);
     await page.locator(`${BOX} ${ACCEPT}`).focus();
     await page.keyboard.press(keys.next);
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => scrollY)).toBe(before);
+    // Pointer input ends keyboard mode while the focus stays.
+    await page.evaluate(() => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+    expect(await anchoring(), 'scroll anchoring after pointer input').toBe('auto');
   });
 }
