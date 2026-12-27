@@ -2,6 +2,7 @@ id: subprocessors
 type: page
 owner: site-team
 legal: true
+written: "2026-12-26"
 # Owner's decision of 26 December 2026: the legal pages name the providers (legal requirement).
 # The hosting provider's name is allowed only here, in privacy.yaml, data_processing.yaml and
 # llms-full.txt (scripts/white-label-hashes.json, allowIn). Not decided yet, so not written: the region
