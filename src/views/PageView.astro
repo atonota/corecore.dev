@@ -25,7 +25,7 @@ const reading = toc.length >= TOC_MIN;
 {!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} />}
 {
   record.legal && (
-    <section class="section section-tight" aria-label={ctx.t('notice.draftLegalTitle')}>
+    <section class="section section-tight" aria-label={ctx.t(record.legal_draft === false ? 'notice.legalDateTitle' : 'notice.draftLegalTitle')}>
       <div class="wrap"><DraftNotice ctx={ctx} record={record} /></div>
     </section>
   )

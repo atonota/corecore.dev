@@ -177,7 +177,7 @@ Bandın metinleri `src/i18n` klasöründeki dosyalarda `consent` başlığı alt
 - İstatistik onayından sonra üç aracın çerezleri oluşur. İkinci tablo bu çerezleri sağlayıcı, amaç ve süreyle gösterir.
 - Tabloda yalnız gerçekten kullanılan araçların çerezleri durur. Kullanılmayan bir sağlayıcı yazılmaz. Bir test bunu denetler.
 
-Metin bir taslaktır. Bir hukukçu metni okumadan son hâli sayılmaz.
+Sahip, avukatın bu metni onayladığını 27 Aralık 2026 Pazar günü bildirdi. Metnin anlamı değişirse yeniden avukata gösterin.
 
 Gizlilik bildirimi çerez politikasına bağlantı verir.
 

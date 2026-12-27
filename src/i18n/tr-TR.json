@@ -52,7 +52,9 @@
     "notLiveTitle": "Kod hazır, sırada kurulum var",
     "notLiveText": "{product} kodu birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Ortamlar çalışınca kayıt ve ödemeyi açacağız.",
     "draftLegalTitle": "Taslak: hukukçu onayı bekliyor",
-    "draftLegalText": "Bu metin bir taslaktır. Bir hukukçu metni henüz incelemedi. Metin {date} günkü durumu anlatır."
+    "draftLegalText": "Bu metin bir taslaktır. Bir hukukçu metni henüz incelemedi. Metin {date} günkü durumu anlatır.",
+    "legalDateTitle": "Metnin tarihi",
+    "legalDateText": "Bu metin {date} günkü durumu anlatır."
   },
   "listing": {
     "count": {

@@ -2,8 +2,9 @@ id: cookies
 type: page
 owner: site-team
 legal: true
+legal_draft: false
 written: "2026-12-27"
-# Draft cookie policy awaiting legal review. It describes what the site really does. Owner's decision,
+# Cookie policy, reviewed by a lawyer (owner, 27 December 2026). It describes what the site really does. Owner's decision,
 # 26 December 2026: GA4, Yandex Metrica and Microsoft Clarity through Google Tag Manager, loaded only after
 # analytics consent. Sources: src/components/ConsentBanner.astro (key "corecore-consent", no expiry, the GTM
 # loader), src/layouts/Base.astro (key "corecore-theme") and the cookie lists in the providers' own documents.
