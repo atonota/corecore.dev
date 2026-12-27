@@ -135,6 +135,8 @@ for (const [width, height, zoom] of SCREENS) {
       await check(page, `${locale} first view`, { height, pinned: zoom === 100 });
       const more = page.locator(`${BOX} ${MORE}`);
       await more.focus();
+      // WebKit scrolls to the focused button after focus() has returned; a visitor presses Enter later than that.
+      await expect.poll(async () => (await visible(page, [`${BOX} ${MORE}`]))[0]?.full).toBe(true);
       await page.keyboard.press('Enter');
       await rest(page);
       await expect(more).toBeFocused();
@@ -191,18 +193,17 @@ test('the banner follows a turned screen and a text size changed while it is ope
   }
 });
 
-test('settings opened on tablet and desktop screens: the first optional category shows, no text line is cut', async ({ page }) => {
-  for (const locale of LOCALES) {
-    for (const [width, height] of [[390, 844], [768, 700], [768, 1024], [1024, 600], [1024, 768], [1280, 720], [1440, 650], [1440, 820], [1920, 700], [1920, 900]] as const) {
+for (const [width, height] of [[390, 844], [768, 700], [768, 1024], [1024, 600], [1024, 768], [1280, 720], [1440, 650], [1440, 820], [1920, 700], [1920, 900]] as const) {
+  test(`settings opened at ${width} x ${height}: the first optional category shows, no text line is cut`, async ({ page }) => {
+    for (const locale of LOCALES) {
       await start(page, locale, width, height, 100);
       await page.locator(`${BOX} ${MORE}`).click();
       await rest(page);
-      const what = `${locale} ${width} x ${height}`;
-      expect((await visible(page, [OPTION_NAME, OPTION_CONTROL].map((s) => `${BOX} ${s}`))).map((o) => o.full), what).toEqual([true, true]);
-      expect(await cutLines(page), what).toEqual([]);
+      expect((await visible(page, [OPTION_NAME, OPTION_CONTROL].map((s) => `${BOX} ${s}`))).map((o) => o.full), locale).toEqual([true, true]);
+      expect(await cutLines(page), locale).toEqual([]);
     }
-  }
-});
+  });
+}
 
 // The banner may cover the whole screen with very large text, so the skip links must lie above it.
 for (const [width, height, zoom] of [[320, 480, 100], [568, 320, 100], [1366, 768, 100], [320, 640, 200], [390, 844, 200], [640, 320, 200]] as const) {
@@ -255,8 +256,7 @@ for (const [width, height] of [[320, 480], [568, 320]] as const) {
     const covered: string[] = [];
     for (let i = 0; i < 30; i++) {
       await page.keyboard.press(keys.next);
-      await page.waitForTimeout(60);
-      const problem = await page.evaluate((selector) => {
+      const look = () => page.evaluate((selector) => {
         const el = document.activeElement as HTMLElement;
         const top = document.querySelector(selector)!.getBoundingClientRect().top;
         if (el === document.body || el.closest(selector)) return '';
@@ -265,6 +265,9 @@ for (const [width, height] of [[320, 480], [568, 320]] as const) {
         const hidden = r.height <= top ? r.bottom > top + 1 : r.top >= top;
         return hidden ? `${(el.textContent || el.tagName).trim().slice(0, 40)} ${Math.round(r.top)}-${Math.round(r.bottom)}, banner from ${Math.round(top)}` : '';
       }, BOX);
+      // WebKit scrolls to the focused element after the key press has returned.
+      await expect.poll(look, { timeout: 2000 }).toBe('').catch(() => undefined);
+      const problem = await look();
       if (problem) covered.push(problem);
     }
     expect(covered).toEqual([]);
