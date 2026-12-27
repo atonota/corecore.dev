@@ -12,6 +12,9 @@ export const MAIL = company.contact_channels.email;
 /** Every subject starts with the product name, so the message is easy to find on both sides. */
 export const SUBJECT_START = `${site.productName}: `;
 
+/** Splits a text at the address, so a page can show the address as a link. */
+export const linkMail = (text) => (MAIL && text ? text.split(MAIL).flatMap((part, i) => (i ? [MAIL, part] : [part])) : [text]);
+
 /** E-mail link, optionally with a subject made of the given parts. */
 export const mailHref = (...subject) => {
   const parts = subject.filter(Boolean);

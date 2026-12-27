@@ -18,8 +18,8 @@ interface Props {
 const { ctx, record, trail } = Astro.props;
 const tr = ctx.tr(record);
 const where = `pages/${record.id}`;
-// While there is no form, these two pages lead with the e-mail address.
-const mailHead = !HAS_FORM && ['contact', 'thank_you'].includes(record.id);
+// The contact page always leads with the e-mail address; these other pages do while there is no form.
+const mailHead = record.id === 'contact' || (!HAS_FORM && ['support', 'thank_you'].includes(record.id));
 const hero = record.sections?.[0]?.type === 'hero';
 const bands = pageBands(ctx, record, where);
 // Long legal texts: a sticky table of contents next to the sections (HAREKET.md 5).
@@ -29,7 +29,7 @@ const reading = toc.length >= TOC_MIN;
 ---
 {!hero && (
   <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} short={mailHead}>
-    {mailHead && (record.id === 'contact' ? <MailHead ctx={ctx} /> : <MailLink />)}
+    {mailHead && (record.id === 'contact' && !HAS_FORM ? <MailHead ctx={ctx} /> : <MailLink />)}
   </PageHead>
 )}
 {

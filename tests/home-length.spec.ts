@@ -39,6 +39,20 @@ test('phone held sideways: the text of each solution covers its whole tile', asy
   }
 });
 
+test('a phone shows no photo behind the text of a solution and does not download it', async ({ page }) => {
+  const photos: string[] = [];
+  page.on('request', (r) => r.resourceType() === 'image' && photos.push(r.url()));
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, pagePath('home', 'tr-TR'));
+  const media = page.locator('.section-brief .tile-media');
+  await expect(media).toHaveCount(3);
+  const names = await media.locator('img').evaluateAll((els) => els.map((el) => (el as HTMLImageElement).src));
+  await page.locator('.section-brief .tile').last().scrollIntoViewIfNeeded();
+  for (let i = 0; i < 3; i++) await expect(media.nth(i)).toBeHidden();
+  expect(await media.locator('img').evaluateAll((els) => els.filter((el) => (el as HTMLImageElement).currentSrc && (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0).length)).toBe(0);
+  expect(photos.filter((u) => names.includes(u))).toEqual([]);
+});
+
 test('the eight standards stand in two columns on a phone and in one row on a wide screen', async ({ page }) => {
   for (const [width, columns] of [[320, 2], [390, 2], [1280, 8]]) {
     await page.setViewportSize({ width, height: 800 });

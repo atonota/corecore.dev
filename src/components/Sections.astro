@@ -17,7 +17,7 @@ import PhotoBand from './PhotoBand.astro';
 import type { BandUse } from '../lib/photo-bands';
 import { repositories, site } from '../site.config.mjs';
 import glossary from '../i18n/glossary.json';
-import { HAS_FORM, mailHref } from '../lib/mail.mjs';
+import { HAS_FORM, MAIL, linkMail, mailHref } from '../lib/mail.mjs';
 import { collectionRecords } from '../lib/site-data.mjs';
 
 interface Props {
@@ -343,7 +343,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
               {s.items.map((item: any) => (
                 <details>
                   <summary><span class="faq-q">{text(item.id).title}</span></summary>
-                  <div class="prose"><p>{text(item.id).text}</p></div>
+                  <div class="prose"><p>{linkMail(text(item.id).text).map((part) => (part === MAIL ? <a href={mailHref()}>{part}</a> : part))}</p></div>
                 </details>
               ))}
             </div>

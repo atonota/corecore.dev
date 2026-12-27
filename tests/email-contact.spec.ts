@@ -81,6 +81,33 @@ test.describe('other pages without a form endpoint', () => {
     }
   });
 
+  test('the support page has the address in the first view of a phone', async ({ page }) => {
+    for (const size of [{ width: 320, height: 640 }, { width: 640, height: 320 }]) {
+      await page.setViewportSize(size);
+      for (const locale of LOCALES) {
+        await open(page, pagePath('support', locale));
+        const box = (await page.locator('.page-head a[href^="mailto:"]').boundingBox())!;
+        expect(box.y + box.height, `${locale} ${size.width}`).toBeLessThanOrEqual(size.height);
+      }
+    }
+  });
+
+  test('the address in the answer on the home page is a link', async ({ page }) => {
+    for (const locale of LOCALES) {
+      await open(page, pagePath('home', locale));
+      await expect(page.locator(`#faq a[href="mailto:${MAIL}"]`), locale).toHaveText(MAIL);
+    }
+  });
+
+  test('a topic has the same name in its card and in its e-mail link', async ({ page }) => {
+    for (const locale of LOCALES) {
+      await open(page, pagePath('contact', locale));
+      const pairs = await page.locator('#intents li').evaluateAll((els) => els.map((el) => [el.querySelector('h3')!.textContent!.trim(), new URL(el.querySelector('a')!.href).searchParams.get('subject')!]));
+      expect(pairs).toHaveLength(INTENTS.length);
+      for (const [title, subject] of pairs) expect(subject, locale).toBe(`${PRODUCT}: ${title}`);
+    }
+  });
+
   test('the thank-you page does not thank for a message it never got; it names the address', async ({ page }) => {
     const none: Record<string, RegExp> = { 'de-DE': /nimmt keine Nachrichten entgegen/, 'en-GB': /does not take messages/, 'tr-TR': /Bu sayfa mesaj almaz/ };
     for (const locale of LOCALES) {

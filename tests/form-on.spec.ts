@@ -94,6 +94,17 @@ test.describe('form with an endpoint', { tag: '@form' }, () => {
     for (const part of ['Erika Mustermann', 'erika@example.com', 'sales', 'cloud']) expect(posts[0]).toContain(part);
   });
 
+  test('the contact page still leads with the address', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const locale of ['de-DE', 'en-GB', 'tr-TR']) {
+      await open(page, pagePath('contact', locale));
+      const link = page.locator('.page-head a[href^="mailto:"]');
+      await expect(link).toHaveText(MAIL);
+      const box = (await link.boundingBox())!;
+      expect(box.y + box.height, locale).toBeLessThanOrEqual(640);
+    }
+  });
+
   test('a failed sending keeps the entries, says so and offers the e-mail address', async ({ page }) => {
     let mode: 'status' | 'network' = 'status';
     await page.route(`${FORM_ENDPOINT}**`, (route) => (mode === 'status' ? route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '*' }, body: '' }) : route.abort()));
