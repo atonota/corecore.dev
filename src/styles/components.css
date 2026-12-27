@@ -20,7 +20,6 @@
   --news-date-w: 9rem;
   --icon-badge: 2.75rem;
   /* Standard names: two columns on a phone, all eight in one row on a wide screen. */
-  --logo-min: 7.5rem;
   --col-min-plan-brief: 8rem;
   --sh-consent: 0 -12px 32px rgb(0 0 0 / 0.28);
 }
@@ -956,7 +955,21 @@ a.card:hover .card-more .icon {
 .section-logos .logos {
   display: grid;
   gap: var(--sp-2);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--logo-min)), 1fr));
+  align-items: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Eight names fill whole rows: 2, 4 or 8 columns. */
+@media (min-width: 40rem) {
+  .section-logos .logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75rem) {
+  .section-logos .logos {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
 }
 
 .section-logos .logo-word {

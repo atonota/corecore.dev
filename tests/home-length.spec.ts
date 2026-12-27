@@ -53,15 +53,26 @@ test('a phone shows no photo behind the text of a solution and does not download
   expect(photos.filter((u) => names.includes(u))).toEqual([]);
 });
 
-test('the eight standards stand in two columns on a phone and in one row on a wide screen', async ({ page }) => {
-  for (const [width, columns] of [[320, 2], [390, 2], [1280, 8]]) {
-    await page.setViewportSize({ width, height: 800 });
-    await open(page, pagePath('home', 'de-DE'));
-    const rows = await page.locator('.logo-word').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
-    expect(rows).toHaveLength(8);
-    expect(rows.filter((y) => y === rows[0]).length, `${width}`).toBe(columns);
-  }
-});
+for (const font of ['Outfit', 'the fallback font']) {
+  test(`the eight standards stand in full rows of equal boxes, with ${font}`, async ({ page }) => {
+    // A late web font makes the longest name wrap. Its box must not stand out from the row then.
+    if (font !== 'Outfit') await page.route(/\.woff2/, (route) => route.abort());
+    for (const [width, columns] of [[320, 2], [390, 2], [768, 4], [1024, 4], [1100, 4], [1199, 4], [1200, 8], [1280, 8]]) {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page, pagePath('home', 'de-DE'));
+      const boxes = await page.locator('.logo-word').evaluateAll((els) => els.map((el) => {
+        const { top, height } = el.getBoundingClientRect();
+        return { top: Math.round(top), height: Math.round(height) };
+      }));
+      expect(boxes).toHaveLength(8);
+      for (let i = 0; i < 8; i += columns) {
+        const row = boxes.slice(i, i + columns);
+        expect(row, `${width}, row from ${i}`).toEqual(row.map(() => row[0]));
+      }
+      expect(new Set(boxes.map((b) => b.top)).size, `${width}: rows`).toBe(8 / columns);
+    }
+  });
+}
 
 test('what left the home page stands on the page that covers it, and the home page leads there', async ({ page }) => {
   // Section id on its new page, then the page the home page links to.
