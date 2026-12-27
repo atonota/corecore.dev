@@ -57,7 +57,7 @@ for (const font of ['Outfit', 'the fallback font']) {
   test(`the eight standards stand in full rows of equal boxes, with ${font}`, async ({ page }) => {
     // A late web font makes the longest name wrap. Its box must not stand out from the row then.
     if (font !== 'Outfit') await page.route(/\.woff2/, (route) => route.abort());
-    for (const [width, columns] of [[320, 2], [390, 2], [768, 4], [1024, 4], [1100, 4], [1199, 4], [1200, 8], [1280, 8]]) {
+    for (const [width, columns] of [[320, 2], [390, 2], [639, 2], [640, 4], [641, 4], [768, 4], [844, 4], [1024, 4], [1100, 4], [1199, 4], [1200, 8], [1201, 8], [1280, 8], [1920, 8]]) {
       await page.setViewportSize({ width, height: 800 });
       await open(page, pagePath('home', 'de-DE'));
       const boxes = await page.locator('.logo-word').evaluateAll((els) => els.map((el) => {
@@ -70,6 +70,37 @@ for (const font of ['Outfit', 'the fallback font']) {
         expect(row, `${width}, row from ${i}`).toEqual(row.map(() => row[0]));
       }
       expect(new Set(boxes.map((b) => b.top)).size, `${width}: rows`).toBe(8 / columns);
+    }
+  });
+}
+
+for (const id of ['home', 'customers']) {
+  test(`${id}: no standard name breaks inside a word when the visitor enlarges the text`, async ({ page }) => {
+    for (const locale of LOCALES) {
+      await open(page, pagePath(id, locale));
+      for (const width of [320, 390, 768, 1200, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        for (const size of [100, 115, 130, 200]) {
+          await page.evaluate((z) => { document.documentElement.style.fontSize = `${z}%`; }, size);
+          const result = await page.locator('.logo-word').evaluateAll((els) => els.map((el) => {
+            const text = el.firstChild as Text;
+            const lines = (from: number, to: number) => {
+              const range = document.createRange();
+              range.setStart(text, from);
+              range.setEnd(text, to);
+              return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+            };
+            return {
+              broken: [...text.data.matchAll(/\S+/g)].filter((m) => lines(m.index, m.index + m[0].length) > 1).map((m) => m[0]),
+              lines: lines(0, text.length),
+            };
+          }));
+          expect(result, `${locale} ${width} ${size}%`).toHaveLength(8);
+          expect(result.flatMap((r) => r.broken), `${locale} ${width} ${size}%`).toEqual([]);
+          if (size === 100) expect(result.map((r) => r.lines), `${locale} ${width}: one line per name`).toEqual(Array(8).fill(1));
+          expect(await pageOverflow(page), `${locale} ${width} ${size}%`).toBeLessThanOrEqual(0);
+        }
+      }
     }
   });
 }

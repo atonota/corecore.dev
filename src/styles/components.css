@@ -19,7 +19,6 @@
   --listbox-max: 18rem;
   --news-date-w: 9rem;
   --icon-badge: 2.75rem;
-  /* Standard names: two columns on a phone, all eight in one row on a wide screen. */
   --col-min-plan-brief: 8rem;
   --sh-consent: 0 -12px 32px rgb(0 0 0 / 0.28);
 }
@@ -952,23 +951,27 @@ a.card:hover .card-more .icon {
   color: var(--c-accent);
 }
 
+/* Eight names fill whole rows: 2, 4 or 8 columns. The percentage caps the number of columns. The length in
+   rem grows with the visitor's text size, so there are fewer columns then and no name breaks inside a word. */
 .section-logos .logos {
+  --logo-share: 34%;
+  --logo-min: 8.5rem;
   display: grid;
   gap: var(--sp-2);
   align-items: stretch;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--logo-min), var(--logo-share))), 1fr));
 }
 
-/* Eight names fill whole rows: 2, 4 or 8 columns. */
 @media (min-width: 40rem) {
   .section-logos .logos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --logo-share: 21%;
   }
 }
 
 @media (min-width: 75rem) {
   .section-logos .logos {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    --logo-share: 11.5%;
+    --logo-min: 8rem;
   }
 }
 
@@ -980,6 +983,12 @@ a.card:hover .card-more .icon {
   border-radius: var(--r-md);
   background: var(--c-surface);
   text-align: center;
+}
+
+@media (min-width: 75rem) {
+  .section-logos .logo-word {
+    padding-inline: var(--sp-2);
+  }
 }
 
 .band.section-logos .logo-word {
