@@ -59,7 +59,7 @@ export const PAGE_REGISTRY = {
   product_faq: { 'de-DE': ['Häufige Fragen', '/plattform/haeufige-fragen'], 'en-GB': ['Frequently asked questions', '/platform/faq'], 'tr-TR': ['Sık sorulan sorular', '/platform/sik-sorulan-sorular'] },
   release_notes: { 'de-DE': ['Versionshinweise', '/plattform/versionshinweise'], 'en-GB': ['Release notes', '/platform/release-notes'], 'tr-TR': ['Sürüm notları', '/platform/surum-notlari'] },
   thank_you: { 'de-DE': ['Danke', '/danke'], 'en-GB': ['Thank you', '/thank-you'], 'tr-TR': ['Teşekkürler', '/tesekkurler'] },
-  // A German-facing site needs a legal notice before launch. Draft only: no company data yet.
+  // A German-facing site needs a legal notice. A lawyer reviewed it (owner, 28 December 2026).
   impressum: { 'de-DE': ['Impressum', '/impressum'], 'en-GB': ['Legal notice', '/legal-notice'], 'tr-TR': ['Künye', '/kunye'] },
 };
 

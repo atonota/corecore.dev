@@ -89,7 +89,7 @@ Arama ve yapay zekâ aramalarına uyumun bütün kuralları `SEO-CERCEVESI.md` d
 Yayından önce şu bilgileri de tamamlayın:
 
 1. Örnek içerikleri değiştirin ve `demo: true` satırlarını silin. `npm run demo:report` komutu kalan örnek içeriği listeler.
-2. Şirket bilgileri `src/site.config.mjs` dosyasındadır. Şirketin unvanını, adresini, vergi dairesini ve vergi numarasını 26 Aralık 2026 Cumartesi günü siz verdiniz. Eksik bilgileri aynı dosyaya ekleyin. E-posta adresi bir öneridir. Yayından önce bu adrese deneme mesajı gönderin. Eksik bilgiler telefon, MERSİS numarası, ticaret sicil numarası, şirketi temsil eden kişiler ve içerikten sorumlu kişidir. Alt bilgi yalnız unvanı ve adresi gösterir. Vergi ve sicil bilgileri alt bilgide görünmez. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
+2. Şirket bilgileri `src/site.config.mjs` dosyasındadır. Şirketin unvanını, adresini, vergi dairesini ve vergi numarasını 26 Aralık 2026 Cumartesi günü siz verdiniz. Eksik bilgileri aynı dosyaya ekleyin. E-posta adresi yasal sayfalarda da görünür. Adres değişirse yeni adrese deneme mesajı gönderin. Eksik bilgiler telefon, MERSİS numarası, ticaret sicil numarası, şirketi temsil eden kişiler ve içerikten sorumlu kişidir. Alt bilgi yalnız unvanı ve adresi gösterir. Vergi ve sicil bilgileri alt bilgide görünmez. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
 3. Form açmak isterseniz `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın. Bu alan boşsa site form yerine e-posta adresini gösterir.
 4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
 5. Form adresini yazmadan önce gizlilik bildirimindeki form metnini onaylayın. Bu metin `src/content/pages/privacy.yaml` dosyasındaki `forms` bölümündedir. Eski metin kalırsa derleme durur ve nedenini yazar.
@@ -145,7 +145,7 @@ Bir çeviri taslaksa o dil menüde görünmez. Dil seçicide o dil "Henüz mevcu
 
 Almanca yayın için Impressum sayfası gerekir. Sayfa `src/content/pages/impressum.yaml` dosyasındadır. Sayfa gerçek şirket bilgisini ve e-posta adresini gösterir. Avukat metni onayladı.
 
-Sicil ve vergi bilgileri bölümü kaldırıldı. Şirketi temsil eden kişi bölümü de kaldırıldı. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır. Alman hukuku bu bilgileri isteyebilir. Yayından önce bir hukukçuya sorun.
+Sayfa vergi bilgisini de gösterir. Sicil ve temsilci bilgisi sayfada yoktur.
 
 ## Çerez onay bandı
 
