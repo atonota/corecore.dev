@@ -45,6 +45,8 @@
   /* Headings sized so long German words fit at 320 CSS px (with hyphenation as the next step). */
   --fs-title: clamp(1.75rem, 1.1rem + 3.2vw, 3.5rem);
   --fs-section: clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem);
+  /* The address stays on one line at 320 CSS px. */
+  --fs-mail: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
   --fs-stat: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
   /* SVG diagrams use user units; 16 units stay at least 14 CSS px at a 288 px wide drawing. */
   --dg-font: 16px;
@@ -53,6 +55,8 @@
   --r-panel: var(--r-md);
   --r-card: var(--r-lg);
   --pad-card: var(--sp-5) var(--sp-4);
+  /* Space above and below a section: less on a phone, where it only adds scrolling. */
+  --pad-section: var(--sp-5);
   --gap-control: var(--sp-3);
   --control-box: 1.375rem;
   --control-border: 2px;
@@ -62,6 +66,12 @@
 @property --elev {
   syntax: "*";
   inherits: false;
+}
+
+@media (min-width: 40rem) and (min-height: 30.01rem) {
+  :root {
+    --pad-section: var(--sp-7);
+  }
 }
 
 /* ---------- Base ---------- */
@@ -145,12 +155,21 @@ html.no-hyphenation :is(.footer-link, .map-link, .crumb, .dg-link, .form-errors 
 }
 
 /* Text followed by an icon: the text column may shrink, the icon keeps its size. */
-html.no-hyphenation :is(.link-row-title, .btn, .nav-group-btn) {
+html.no-hyphenation :is(.link-row-title, .btn, .nav-group-btn, .lang-current) {
   display: inline-grid;
   grid-auto-flow: column;
   grid-template-columns: minmax(0, max-content);
   grid-auto-columns: max-content;
   align-items: center;
+}
+
+/* Menu rows: the label takes the free width, so the chevron stays at the end edge. */
+html.no-hyphenation .nav-group-btn {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.no-hyphenation .lang-btn {
+  grid-template-columns: max-content minmax(0, 1fr);
 }
 
 /* A dot (::before) followed by text: the dot keeps its size, the text column may shrink. */
@@ -352,7 +371,7 @@ html[data-kbd] .choice:has(input[type="radio"]:focus),
 }
 
 .section {
-  padding-block: var(--sp-7);
+  padding-block: var(--pad-section);
 }
 
 .section-tight {
@@ -473,13 +492,21 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
     position: sticky;
     inset-block-start: 0;
   }
+
+  /* The menu disclosure at a large text size: an open menu scrolls inside the sticky header. */
+  html.js .header-main:has(.site-nav[data-open]) {
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 .header-wrap {
   max-width: var(--header-max);
 }
 
-/* Narrow header: a wrapping row. The menu button moves under the brand when both do not fit. */
+/* Narrow header: one row. The menu button moves under the brand only when both do not fit (large text). */
 .header-main {
   display: flex;
   flex-wrap: wrap;
@@ -590,9 +617,10 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
   margin-inline-start: auto;
 }
 
-.header-cta {
+/* The conversation button: in the menu on a narrow header, in the first row on a wide one. */
+.site-header .header-main > .header-cta {
   grid-area: cta;
-  flex: 1 1 100%;
+  display: none;
 }
 
 .site-nav {
@@ -653,7 +681,12 @@ html.js .site-nav:not([data-open]) {
 
 .nav-group-btn {
   width: 100%;
-  justify-content: space-between;
+  justify-content: flex-start;
+}
+
+/* The chevron keeps the end edge; the label starts right after an icon, like the other rows. */
+.nav-group-btn .chevron {
+  margin-inline-start: auto;
 }
 
 .nav-sub {
@@ -691,7 +724,9 @@ html.js .site-nav:not([data-open]) {
   padding: var(--sp-1) var(--sp-3);
 }
 
+/* The check mark stays on the line of the name. */
 .lang-current {
+  flex-wrap: nowrap;
   font-weight: var(--fw-strong);
 }
 
@@ -707,6 +742,8 @@ html.js .site-nav:not([data-open]) {
 @container site-header (min-width: 64rem) {
   html.js .site-header:not([data-compact]) .header-main {
     --wide: 1;
+    max-height: none;
+    overflow: visible;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     grid-template-areas:
@@ -721,6 +758,14 @@ html.js .site-nav:not([data-open]) {
 
   html.js .site-header:not([data-compact]) .site-nav {
     display: contents;
+  }
+
+  html.js .site-header:not([data-compact]) .nav-cta {
+    display: none;
+  }
+
+  html.js .site-header:not([data-compact]) .header-main > .header-cta {
+    display: inline-flex;
   }
 
   html.js .site-header:not([data-compact]) .nav-main {
@@ -2297,6 +2342,23 @@ tbody tr:last-child > * {
   background: var(--c-teal-soft);
 }
 
+/* Errors use the error colour of the site. The summary takes the focus, and its bar touches the top
+   corners, so they stay square. */
+.form-errors {
+  --c-focus: var(--c-danger);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  background: var(--c-field-invalid);
+}
+
+.form-errors :is(.form-errors-title, a) {
+  color: var(--c-danger);
+}
+
+.form [aria-disabled="true"] {
+  cursor: progress;
+}
+
 .form-errors ul,
 .form-context ul {
   padding-inline-start: var(--sp-5);
@@ -2312,6 +2374,55 @@ tbody tr:last-child > * {
 .form-context-title {
   font-size: var(--fs-body);
   font-weight: var(--fw-strong);
+}
+
+/* ---------- E-mail address in place of a form ---------- */
+
+.mail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  justify-self: start;
+  min-height: var(--hit);
+  max-width: 100%;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-accent-soft);
+  color: var(--c-ink);
+  font-size: var(--fs-mail);
+  font-weight: var(--fw-strong);
+  text-decoration: none;
+}
+
+.mail-link .icon {
+  color: var(--c-accent);
+}
+
+.mail-link > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.mail-link:hover {
+  background: var(--c-surface-3);
+  color: var(--c-ink);
+}
+
+.mail-head,
+.mail-panel {
+  display: grid;
+  /* The column may be narrower than the longest word, so large text never widens the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  justify-items: start;
+}
+
+.mail-context {
+  color: var(--c-ink-2);
+}
+
+.mail-context > span {
+  display: block;
 }
 
 /* ---------- Sitemap ---------- */
@@ -2367,6 +2478,24 @@ tbody tr:last-child > * {
   display: grid;
   gap: var(--sp-6);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col-min-footer)), 1fr));
+}
+
+/* Phone: less empty space, and the link groups stand side by side, so the end of the page is shorter. */
+@media (max-width: 39.99rem) {
+  .site-footer {
+    margin-block-start: var(--sp-6);
+    padding-block-start: var(--sp-6);
+  }
+
+  /* Links that wrap to two lines stay apart. */
+  .footer-nav .footer-link {
+    padding-block: var(--sp-1);
+  }
+
+  .footer-nav {
+    --col-min-footer: 8rem;
+    gap: var(--sp-5) var(--sp-4);
+  }
 }
 
 .footer-brand {

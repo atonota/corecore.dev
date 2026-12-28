@@ -20,11 +20,17 @@ test('home pages keep the real product facts', async ({ page }) => {
     await open(page, path);
     const text = await page.locator('main').innerText();
     for (const w of words) expect(text, `${path}: ${w}`).toContain(w);
-    await expect(page.locator('figure.diagram').first()).toBeVisible();
-    await expect(page.locator('figure.diagram').first()).toHaveAttribute('aria-label', new RegExp(site.productName));
     for (const href of [site.githubOrgUrl, `${site.appSiteUrl}/${path}`]) {
       expect(await page.locator(`main a[href="${href}"]`).count(), `${path} links to ${href}`).toBeGreaterThan(0);
     }
+  }
+  // The drawing of the layers is on the architecture page, one tap from the home page.
+  for (const [home, path] of [['de', 'de/plattform/architektur'], ['en-gb', 'en-gb/platform/architecture'], ['tr', 'tr/platform/mimari']]) {
+    await open(page, home);
+    await expect(page.locator(`main a[href="/${path}"]`)).toHaveCount(1);
+    await open(page, path);
+    await expect(page.locator('figure.diagram').first()).toBeVisible();
+    await expect(page.locator('figure.diagram').first()).toHaveAttribute('aria-label', new RegExp(site.productName));
   }
 });
 

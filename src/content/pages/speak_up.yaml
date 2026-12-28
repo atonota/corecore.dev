@@ -43,6 +43,19 @@ translations:
     status: published
     title: "Hinweisgebersystem"
     summary: "Wer einen Missstand bemerkt, soll ihn ohne Sorge ansprechen können. Hier melden Sie Verstöße gegen Gesetze oder Regeln, auf Wunsch anonym."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "Wer einen Missstand bemerkt, soll ihn ohne Sorge ansprechen können. Hier lesen Sie, wie Sie Verstöße gegen Gesetze oder Regeln melden. Eine E-Mail an uns ist nicht anonym."
+      texts:
+        su-report:
+          text: "Sie schildern den Vorfall in einer E-Mail in Ihren eigenen Worten."
+        prot-anonymous:
+          title: "Eine E-Mail ist nicht anonym"
+          text: "Wir sehen Ihre Adresse. Anonym melden Sie sich bei einer externen Meldestelle der Behörden."
+        form:
+          text: "Die Meldestelle ist noch nicht eingerichtet. Eine E-Mail an uns ist nicht anonym. Für einen anonymen Hinweis wenden Sie sich an eine externe Meldestelle der Behörden."
+        sufaq-anonymous:
+          text: "Nicht mit einer normalen E-Mail, denn wir sehen Ihre Adresse. Sie können ein eigenes Postfach ohne Ihren Namen anlegen."
     texts:
       process:
         title: "Der Weg Ihrer Meldung"
@@ -92,7 +105,7 @@ translations:
         text: "Niemand prüft einen Hinweis, der ihn selbst betrifft."
       form:
         title: "Hinweis abgeben"
-        text: "Die Meldestelle ist noch nicht eingerichtet. Solange kein Empfänger eingerichtet ist, verschickt das Formular nichts. Bis dahin können Sie sich an eine externe Meldestelle der Behörden wenden."
+        text: "Die Meldestelle ist noch nicht eingerichtet. Bis dahin können Sie sich an eine externe Meldestelle der Behörden wenden."
       speakup-faq:
         title: "Fragen zum Hinweisgebersystem"
         text: "Was Hinweisgeberinnen und Hinweisgeber wissen sollten, bevor sie schreiben."
@@ -115,6 +128,19 @@ translations:
     status: published
     title: "Speak up"
     summary: "Anyone who notices wrongdoing should be able to raise it without fear. Here you can report breaches of the law or of rules, anonymously if you wish."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "Anyone who notices wrongdoing should be able to raise it without fear. Here you read how to report breaches of the law or of rules. An email to us is not anonymous."
+      texts:
+        su-report:
+          text: "You describe the incident in an email, in your own words."
+        prot-anonymous:
+          title: "An email is not anonymous"
+          text: "We see your address. To report anonymously, turn to an external reporting office run by the authorities."
+        form:
+          text: "The reporting office is not set up yet. An email to us is not anonymous. For an anonymous report, turn to an external reporting office run by the authorities."
+        sufaq-anonymous:
+          text: "Not with a normal email, because we see your address. You can create a separate mailbox without your name."
     texts:
       process:
         title: "What happens to your report"
@@ -164,7 +190,7 @@ translations:
         text: "Nobody reviews a report that concerns themselves."
       form:
         title: "Submit a report"
-        text: "The reporting office is not set up yet. As long as no recipient is set up, the form sends nothing. Until then, you can turn to an external reporting office run by the authorities."
+        text: "The reporting office is not set up yet. Until then, you can turn to an external reporting office run by the authorities."
       speakup-faq:
         title: "Questions about speaking up"
         text: "What anyone who wants to raise a concern should know before writing."
@@ -187,6 +213,19 @@ translations:
     status: published
     title: "Etik bildirim"
     summary: "Bir usulsüzlük gören kişi bunu korkmadan söyleyebilmelidir. Yasaya ya da kurallara aykırı durumları burada bildirebilirsiniz. Adınızı yazmak zorunda değilsiniz."
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      summary: "Bir usulsüzlük gören kişi bunu korkmadan söyleyebilmelidir. Yasaya ya da kurallara aykırı durumları nasıl bildireceğiniz burada yazar. Bize yazdığınız e-posta isimsiz olmaz."
+      texts:
+        su-report:
+          text: "Olayı bir e-postada kendi sözlerinizle anlatın."
+        prot-anonymous:
+          title: "E-posta isimsiz olmaz"
+          text: "Adresinizi görürüz. İsimsiz bildirim için resmî kurumların bildirim birimlerine başvurun."
+        form:
+          text: "Bildirim birimi henüz kurulmadı. Bize yazdığınız e-posta isimsiz olmaz. İsimsiz bildirim için resmî kurumların bildirim birimlerine başvurun."
+        sufaq-anonymous:
+          text: "Normal bir e-postayla kalamazsınız, çünkü adresinizi görürüz. Adınızı içermeyen ayrı bir e-posta adresi açabilirsiniz."
     texts:
       process:
         title: "Bildiriminize ne olur?"
@@ -236,7 +275,7 @@ translations:
         text: "Hiç kimse kendisiyle ilgili bir bildirimi incelemez."
       form:
         title: "Bildirimi gönderin"
-        text: "Bildirim birimi henüz kurulmadı. Formun alıcısı kurulmadıysa form hiçbir şey göndermez. O zamana kadar resmî kurumların bildirim birimlerine başvurabilirsiniz."
+        text: "Bildirim birimi henüz kurulmadı. O zamana kadar resmî kurumların bildirim birimlerine başvurabilirsiniz."
       speakup-faq:
         title: "Etik bildirim hakkında sorular"
         text: "Bir sorunu bildirmek isteyen kişi yazmadan önce bunları bilmelidir."

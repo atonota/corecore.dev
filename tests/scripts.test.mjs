@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { demoItems } from '../scripts/demo-items.mjs';
 import { stripInlineComments } from '../src/integrations/inline-script-comments.mjs';
 import { robotsContent } from '../src/lib/seo.mjs';
+import { applyContactState, assertPrivacyFitsForm } from '../src/loaders/yaml-records.mjs';
 import { SEARCH_INDEXING, company } from '../src/site.config.mjs';
 
 test('demo items are found in records and sections', () => {
@@ -55,7 +56,9 @@ test('the company settings hold the real company data and are no demo item', () 
   assert.equal(company.tax_number, '5050332467');
   // Data the owner has not given stays out; nothing is invented.
   for (const key of ['registration_number', 'mersis_number', 'representatives']) assert.equal(company[key], undefined, key);
-  assert.equal(company.contact_channels.email, '');
+  // The owner's address (27 December 2026) stands in for the forms while no endpoint is set.
+  assert.equal(company.contact_channels.email, 'support@corecore.dev');
+  if (!process.env.FORM_ENDPOINT) assert.equal(company.contact_channels.form_endpoint, '');
   assert.equal(company.contact_channels.phone, '');
   assert.doesNotMatch(JSON.stringify(company), /Muster|example\.com/);
 });
@@ -114,4 +117,48 @@ test('white-label guard: the sources are clean and a hashed name is caught', asy
 test('inline scripts lose comment lines only; code, addresses and data blocks stay', () => {
   const html = '<script>\n  // note\n  var a = "https://x.test"; // kept\n</script><script type="application/ld+json">\n// data\n</script>';
   assert.equal(stripInlineComments(html), '<script>\n  var a = "https://x.test"; // kept\n</script><script type="application/ld+json">\n// data\n</script>');
+});
+
+const pageRecord = async (id) => {
+  const { parse } = await import('yaml');
+  return parse(readFileSync(new URL(`../src/content/pages/${id}.yaml`, import.meta.url), 'utf8'));
+};
+
+test('privacy notice: the approved e-mail text without a form, the original forms text with one', async () => {
+  const mail = applyContactState(await pageRecord('privacy'), false);
+  const form = applyContactState(await pageRecord('privacy'), true);
+  assert.deepEqual(['de-DE', 'en-GB', 'tr-TR'].map((l) => mail.translations[l].texts.forms.title), ['Kontakt per E-Mail', 'Contact by email', 'E-posta ile iletişim']);
+  assert.deepEqual(['de-DE', 'en-GB', 'tr-TR'].map((l) => form.translations[l].texts.forms.title), ['Formulare', 'Forms', 'Formlar']);
+});
+
+test('a real form endpoint stops the build until the owner has approved a new privacy text', async () => {
+  const form = applyContactState(await pageRecord('privacy'), true);
+  const mail = applyContactState(await pageRecord('privacy'), false);
+  const live = 'https://forms.corecore.dev/messages';
+  for (const record of [form, mail]) {
+    for (const locale of ['de-DE', 'en-GB', 'tr-TR']) {
+      const one = { ...record, translations: { [locale]: record.translations[locale] } };
+      assert.throws(() => assertPrivacyFitsForm(one, live), /privacy\.yaml.*owner/s, locale);
+    }
+  }
+  // No form, or the reserved test address of "npm run test:form": nothing goes live.
+  assertPrivacyFitsForm(mail, '');
+  assertPrivacyFitsForm(form, 'https://form.example/messages');
+  const approved = structuredClone(form);
+  for (const tr of Object.values(approved.translations)) tr.texts.forms.md = 'Text approved by the owner.';
+  assertPrivacyFitsForm(approved, live);
+});
+
+test('speak-up page: the summary without a form promises no anonymity', async () => {
+  const record = applyContactState(await pageRecord('speak_up'), false);
+  assert.match(record.translations['de-DE'].summary, /E-Mail an uns ist nicht anonym/);
+  assert.match(record.translations['en-GB'].summary, /email to us is not anonymous/);
+  assert.match(record.translations['tr-TR'].summary, /e-posta isimsiz olmaz/);
+  for (const tr of Object.values(record.translations)) assert.doesNotMatch(tr.summary, /auf Wunsch anonym|anonymously if you wish|Adınızı yazmak zorunda değilsiniz/);
+});
+
+test('undated summaries carry no contract count', async () => {
+  const { parse } = await import('yaml');
+  const feature = parse(readFileSync(new URL('../src/content/features/api-sdk.yaml', import.meta.url), 'utf8'));
+  for (const record of [await pageRecord('home'), feature]) for (const tr of Object.values(record.translations)) assert.doesNotMatch(tr.summary, /\d+ OpenAPI/);
 });

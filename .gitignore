@@ -6,6 +6,7 @@
 .env.*
 blob-report/
 dist-pseudo/
+dist-form/
 dist/
 node_modules/
 playwright-report/

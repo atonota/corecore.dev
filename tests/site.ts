@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { fillTokens } from '../src/loaders/yaml-records.mjs';
+import { applyContactState, fillTokens } from '../src/loaders/yaml-records.mjs';
 import { allRoutes } from '../src/lib/site-data.mjs';
 import { LOCALE_CODES } from '../src/lib/registry.mjs';
 import { SITE_BASE } from '../src/site.config.mjs';
@@ -16,7 +16,7 @@ export function loadRecords() {
     const dir = join(process.cwd(), 'src', 'content', name);
     records[name] = readdirSync(dir)
       .filter((f) => f.endsWith('.yaml'))
-      .map((f) => fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f));
+      .map((f) => applyContactState(fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f)));
   }
   return records;
 }

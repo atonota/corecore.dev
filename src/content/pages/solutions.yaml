@@ -10,11 +10,19 @@ sections:
       - { id: out-tools, value: 19 }
       - { id: out-risk, value: 4 }
       - { id: out-tasks, value: 148 }
-  - { id: industries, type: collection, source: solutions, kind: industry, band: true }
-  - { id: usecases, type: collection, source: solutions, kind: use_case }
-  - id: bundle
+  # Moved here from the home page on 27 December 2026.
+  - id: audience
     type: iconlist
     band: true
+    items:
+      - { id: aud-founders, icon: spark }
+      - { id: aud-isv, icon: building }
+      - { id: aud-platform, icon: server }
+      - { id: aud-agencies, icon: handshake }
+  - { id: industries, type: collection, source: solutions, kind: industry }
+  - { id: usecases, type: collection, source: solutions, kind: use_case, band: true }
+  - id: bundle
+    type: iconlist
     items:
       - { id: bun-products, icon: layers }
       - { id: bun-services, icon: handshake }
@@ -38,6 +46,21 @@ translations:
         title: Risikostufen für KI-Aktionen
       out-tasks:
         title: Planaufgaben mit zusammengeführtem Code
+      audience:
+        title: Für wen {{product}} gemacht ist
+        text: Vier Arten von Teams bauen immer wieder dieselbe Grundlage. Für sie ist {{product}} gemacht.
+      aud-founders:
+        title: SaaS-Gründerinnen und -Gründer
+        text: Sie wollen ein Produkt bauen, keine Anmeldemasken. Anmeldung, Tarife und Mandanten bringt {{product}} mit.
+      aud-isv:
+        title: Softwarehäuser auf dem Weg zur Mandantenfähigkeit
+        text: Ihre Software läuft heute bei jedem Kunden als eigene Installation. Mit {{product}} läuft sie als Dienst, und jede Firma hat eine eigene Datenbank.
+      aud-platform:
+        title: Interne Plattformteams
+        text: Sie bauen Fachanwendungen für die eigenen Abteilungen. Sie brauchen Berechtigungen, Prüfprotokolle und Datenschutz auf einer gemeinsamen Grundlage.
+      aud-agencies:
+        title: Agenturen, Integratoren und Wiederverkäufer
+        text: Sie betreuen viele Kundenfirmen. Das Wiederverkäufer-Modul zeigt Ihre Kunden und ihren Status, aber nie ihre Geschäftsdaten.
       industries:
         title: Nach Branche
         text: "Für Branchen, in denen Vorschriften, Freigaben und vertrauliche Daten wichtig sind."
@@ -78,6 +101,21 @@ translations:
         title: Risk levels for AI actions
       out-tasks:
         title: Plan tasks with merged code
+      audience:
+        title: Who {{product}} is made for
+        text: Four kinds of team build the same groundwork again and again. {{product}} is made for them.
+      aud-founders:
+        title: SaaS founders
+        text: You want to build a product, not sign-in screens. {{product}} brings sign-in, plans and tenants with it.
+      aud-isv:
+        title: Software vendors moving to multi-tenancy
+        text: Today your software runs as a separate installation for every customer. With {{product}} it runs as a service, and every company has its own database.
+      aud-platform:
+        title: In-house platform teams
+        text: You build business applications for your own departments. You need permissions, audit history and data protection on one shared base.
+      aud-agencies:
+        title: Agencies, integrators and resellers
+        text: You look after many customer companies. The reseller module shows your customers and their status, never their business data.
       industries:
         title: By industry
         text: "For industries where regulation, approvals and confidential data matter."
@@ -118,6 +156,21 @@ translations:
         title: Yapay zekâ risk düzeyi
       out-tasks:
         title: Kodu birleşmiş plan görevi
+      audience:
+        title: "{{product}} kimler için yapıldı?"
+        text: Dört tür ekip aynı temeli tekrar tekrar kurar. {{product}} bu ekipler için yapıldı.
+      aud-founders:
+        title: SaaS girişimcileri
+        text: Siz giriş ekranı değil, ürün yapmak istiyorsunuz. {{product}} girişi, planları ve kiracıları hazır getirir.
+      aud-isv:
+        title: Çok kiracılı yapıya geçen yazılım şirketleri
+        text: Yazılımınız bugün her müşteride ayrı kurulumla çalışıyor. {{product}} ile yazılımınız hizmet olarak çalışır. Her şirketin kendi veritabanı olur.
+      aud-platform:
+        title: Kurum içi platform ekipleri
+        text: Siz kendi birimleriniz için iş uygulamaları yapıyorsunuz. Yetkiler, denetim kaydı ve veri koruması ortak temelde hazır olur.
+      aud-agencies:
+        title: Ajanslar, entegratörler ve bayiler
+        text: Siz birçok müşteri şirketle çalışıyorsunuz. Bayi modülü müşterilerinizi ve durumlarını gösterir. Müşterilerin iş verisini göstermez.
       industries:
         title: Sektöre göre
         text: "Bu sektörlerde kurallar, onaylar ve gizli veriler önemlidir."

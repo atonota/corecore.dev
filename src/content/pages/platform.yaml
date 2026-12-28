@@ -4,6 +4,15 @@ owner: site-team
 image: guide-architecture-layers
 sections:
   - { id: intro, type: prose }
+  # "how" and "principles" moved here from the home page on 27 December 2026.
+  - id: how
+    type: tabs
+    band: true
+    items:
+      - { id: how-model, icon: code }
+      - { id: how-tenants, icon: layers }
+      - { id: how-signin, icon: lock }
+      - { id: how-panel, icon: compass }
   - { id: list, type: collection, source: features, count: true }
   # Answer-engine fact pages (owner's brief of 26 December 2026): short, dated, sourced statements.
   - id: facts
@@ -16,6 +25,12 @@ sections:
       - { id: fact-comparison, target: "/~page/comparison" }
       - { id: fact-faq, target: "/~page/product_faq" }
       - { id: fact-releases, target: "/~page/release_notes" }
+  - id: principles
+    type: features
+    items:
+      - { id: principle-approval, icon: spark }
+      - { id: principle-contract, icon: code }
+      - { id: principle-evidence, icon: shield }
   - id: figures
     type: stats
     band: true
@@ -53,6 +68,47 @@ translations:
           {{product}} ist die gemeinsame Grundlage für SaaS-Anwendungen mit vielen Mandanten. Jede Seite in diesem Bereich beschreibt eine Fähigkeit der Plattform. Jede Aussage haben wir am Hauptzweig des Produkt-Repositorys geprüft.
 
           Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Den Weg in den Betrieb verantwortet unsere DevOps-Leitung.
+      how:
+        title: So funktioniert es
+        text: Vier Schritte führen vom Datenmodell zu einem Dienst für viele Firmen. Wählen Sie einen Schritt.
+      how-model:
+        title: Datenmodell beschreiben
+        md: |
+          Alles beginnt mit Datenmodellen. Ein Datenmodell beschreibt ein Objekt Ihres Fachgebiets mit Feldern, Regeln und Berechtigungen. Ein Beispiel ist ein Urlaubsantrag.
+
+          Aus dem Modell entstehen Datenbank, API und Oberfläche. Ein Modul beschreibt seine erlaubten Aktionen ausdrücklich. Die Plattform prüft Namenskonflikte schon bei der Installation.
+      how-tenants:
+        title: Mandanten anlegen
+        md: |
+          Eine Firma beantragt ihre Site über die API. Die Einrichtung läuft in drei sichtbaren Schritten: Anfrage gespeichert, Site bestellt, Einrichtung abgeschlossen.
+
+          Jede Site hat eine eigene Datenbank. Der Server lehnt jede Anfrage ab, die eine andere Site ansprechen will. [Mehr zur Mandantenfähigkeit](/~features/multi-tenancy)
+      how-signin:
+        title: Anmeldung verbinden
+        md: |
+          Die Anmeldung läuft über OIDC mit PKCE. Voreingestellt ist {{idp}}, unser Produkt für Identitäts- und Zugriffsverwaltung. Passkeys, TOTP und Anmeldung per E-Mail-Link sind eingebaut.
+
+          Eine Organisation kann auch ihren eigenen Identitätsanbieter vorschreiben. [Mehr zu Identität und Zugriff](/~features/identity-access)
+      how-panel:
+        title: Oberfläche entstehen lassen
+        md: |
+          Das Panel liest Schema, Formularprüfungen und Hilfetexte über die API. Daraus baut es Listen und Formulare. Eine eigene Oberfläche müssen Sie dafür nicht zeichnen.
+
+          - Neue Felder erscheinen, sobald das Modell sie kennt.
+          - Die KI schlägt Änderungen vor, ein Mensch gibt sie frei.
+          - Die Produktoberfläche spricht Englisch und Türkisch.
+      principles:
+        title: Woran Sie uns messen können
+        text: Drei Regeln gelten für jede Zeile Code.
+      principle-approval:
+        title: Freigabe vor Wirkung
+        text: Schreibende KI-Aktionen laufen erst nach einer menschlichen Freigabe. Der Server prüft die Vorschau bei der Freigabe noch einmal.
+      principle-contract:
+        title: Erst der Vertrag, dann der Code
+        text: Jede API ist in einem OpenAPI-Vertrag beschrieben. Eine Änderung, die etwas bricht, braucht eine neue Hauptversion.
+      principle-evidence:
+        title: Kein Endpunkt ohne Test
+        text: Jeder Endpunkt hat zwei Pflichttests. Ein anonymer Aufruf wird abgelehnt. Die Daten eines anderen Kontos bleiben unsichtbar.
       list:
         title: Bereiche der Plattform
       facts:
@@ -136,6 +192,47 @@ translations:
           {{product}} is the shared groundwork for SaaS applications with many tenants. Each page in this section describes one capability of the platform. We checked every statement against the main branch of the product repository.
 
           The code is merged and tested. The environments are not installed yet. Our DevOps lead is responsible for taking it into operation.
+      how:
+        title: How it works
+        text: Four steps lead from a data model to a service for many companies. Choose a step.
+      how-model:
+        title: Describe your data model
+        md: |
+          Everything starts with data models. A data model describes a thing in your domain with its fields, rules and permissions. A leave request is one example.
+
+          The database, the API and the interface grow from the model. A module lists its allowed actions explicitly. The platform checks for name conflicts at installation.
+      how-tenants:
+        title: Create tenants
+        md: |
+          A company requests its site through the API. Set-up passes three visible steps: request saved, site ordered, set-up finished.
+
+          Every site has its own database. The server refuses every request that tries to reach another site. [More on multi-tenancy](/~features/multi-tenancy)
+      how-signin:
+        title: Connect sign-in
+        md: |
+          Sign-in runs over OIDC with PKCE. The default is {{idp}}, our identity and access management product. Passkeys, TOTP and email link sign-in are built in.
+
+          An organisation can also require its own identity provider. [More on identity and access](/~features/identity-access)
+      how-panel:
+        title: Let the interface take shape
+        md: |
+          The panel reads the schema, form checks and help texts through the API. From them it builds lists and forms. You do not have to draw your own screens.
+
+          - New fields appear as soon as the model knows them.
+          - The AI suggests changes, a person approves them.
+          - The product interface speaks English and Turkish.
+      principles:
+        title: What you can hold us to
+        text: Three rules apply to every line of code.
+      principle-approval:
+        title: Approval before effect
+        text: AI writes run only after a person approves them. The server checks the preview again at approval.
+      principle-contract:
+        title: Contract first, then code
+        text: Every API is described in an OpenAPI contract. A breaking change needs a new major version.
+      principle-evidence:
+        title: No endpoint without a test
+        text: Every endpoint has two mandatory tests. An anonymous call is refused. Another account's data stays invisible.
       list:
         title: Areas of the platform
       facts:
@@ -219,6 +316,47 @@ translations:
           {{product}}, çok kiracılı SaaS uygulamaları için ortak bir temeldir. Kiracı, platformu kullanan bir şirkettir. Bu bölümdeki her sayfa platformun bir yeteneğini anlatır. Her bilgiyi ürün deposunun ana dalında denetledik.
 
           Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Canlıya geçişi DevOps sorumlumuz yürütecek.
+      how:
+        title: Nasıl çalışır?
+        text: Veri modeli dört adımda birçok şirketin kullandığı bir hizmete dönüşür. Bir adım seçin.
+      how-model:
+        title: Veri modelini tanımlayın
+        md: |
+          Her şey veri modeliyle başlar. Veri modeli, işinizdeki bir şeyi tanımlar. Modelde alanlar, kurallar ve yetkiler vardır. Örneğin izin talebi bir veri modelidir.
+
+          Veritabanı, API ve ekran bu modelden oluşur. API, programların birbiriyle konuştuğu kapıdır. Her modül izin verilen işlerini açıkça yazar. Platform kurulumda ad çakışmasını denetler.
+      how-tenants:
+        title: Kiracıları açın
+        md: |
+          Kiracı, platformu kullanan bir şirkettir. Şirket sitesini API ile ister. Kurulum üç adımda ilerler. Şirket her adımı görür.
+
+          Her sitenin kendi veritabanı vardır. Sunucu başka bir siteye ulaşmak isteyen her isteği reddeder. [Çok kiracılı yapıyı okuyun](/~features/multi-tenancy)
+      how-signin:
+        title: Girişi bağlayın
+        md: |
+          Giriş OIDC ile çalışır. OIDC, kimlik doğrulamak için kullanılan açık bir standarttır. Varsayılan hizmet {{idp}} ürünümüzdür. Geçiş anahtarı, TOTP kodu ve e-posta bağlantısıyla giriş hazırdır.
+
+          Bir kurum kendi kimlik hizmetini zorunlu tutabilir. [Kimlik ve erişimi okuyun](/~features/identity-access)
+      how-panel:
+        title: Ekran kendiliğinden oluşsun
+        md: |
+          Panel şemayı, form denetimlerini ve yardım metinlerini API ile okur. Panel listeleri ve formları bu bilgilerle kurar. Sizin ayrıca ekran çizmeniz gerekmez.
+
+          - Model yeni bir alanı tanıyınca alan ekrana gelir.
+          - Yapay zekâ değişiklik önerir. Bir kişi öneriyi onaylar.
+          - Ürünün ekranı İngilizce ve Türkçe çalışır.
+      principles:
+        title: Bizi bu kurallarla ölçün
+        text: Bu üç kural her satır kod için geçerlidir.
+      principle-approval:
+        title: Önce onay, sonra işlem
+        text: Yapay zekânın değişiklikleri bir kişi onaylayınca çalışır. Sunucu onay anında önizlemeyi yeniden denetler.
+      principle-contract:
+        title: Önce sözleşme, sonra kod
+        text: Her API bir OpenAPI sözleşmesinde tanımlıdır. Bir değişiklik eski kullanımı bozarsa yeni bir ana sürüm gerekir.
+      principle-evidence:
+        title: Testsiz uç nokta yok
+        text: Uç nokta, API'nin tek bir kapısıdır. Her uç noktanın iki zorunlu testi vardır. Kimliksiz istek reddedilir. Başka hesabın verisi görünmez.
       list:
         title: Platformun alanları
       facts:

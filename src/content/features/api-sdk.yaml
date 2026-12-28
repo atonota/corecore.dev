@@ -10,7 +10,7 @@ translations:
     status: published
     slug: sdk-und-api
     title: SDK und API
-    summary: Ein serverseitiges Python-SDK für eigene Module und eine API mit 27 OpenAPI-Verträgen. Jede Änderung folgt klaren Versionsregeln.
+    summary: Ein serverseitiges Python-SDK für eigene Module und eine API mit OpenAPI-Verträgen. Jede Änderung folgt klaren Versionsregeln.
     body: |
       {{product}} bietet zwei Wege für Entwickler. Das SDK hilft beim Bau eigener Module auf dem Server. Die API verbindet andere Programme mit {{product}}. Beide Wege halten die Daten jeder Firma getrennt.
 
@@ -72,7 +72,7 @@ translations:
     status: published
     slug: sdk-and-api
     title: SDK and API
-    summary: A server-side Python SDK for your own modules and an API described in 27 OpenAPI contracts. Every change follows clear versioning rules.
+    summary: A server-side Python SDK for your own modules and an API described in OpenAPI contracts. Every change follows clear versioning rules.
     body: |
       {{product}} offers developers two ways in. The SDK helps you build your own modules on the server. The API connects other programs to {{product}}. Both keep each company's data separate.
 
@@ -134,7 +134,7 @@ translations:
     status: published
     slug: sdk-ve-api
     title: SDK ve API
-    summary: Kendi modülleriniz için sunucuda çalışan bir Python SDK vardır. API 27 OpenAPI belgesiyle tarif edilir. Her değişiklik sürüm kurallarına uyar.
+    summary: Kendi modülleriniz için sunucuda çalışan bir Python SDK vardır. OpenAPI belgeleri API'yi tarif eder. Her değişiklik sürüm kurallarına uyar.
     body: |
       {{product}} geliştiricilere iki yol sunar. SDK, geliştiricinin uygulama yazarken kullandığı hazır araç takımıdır. API, programların birbiriyle konuştuğu kapıdır. SDK ile sunucuda kendi modülünüzü yazarsınız. API başka programları {{product}} ile bağlar. İki yol da her şirketin verisini ayrı tutar.
 

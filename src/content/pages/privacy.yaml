@@ -10,6 +10,8 @@ written: "2026-12-27"
 # outside Türkiye the payment provider is the Merchant of Record. Open points (legal preparation file):
 # the KVKK transfer safeguard and the EU clauses are being prepared. No representative, DPO,
 # registration or certification is claimed. No Russian provider is named.
+# The forms text dates from the time before the forms worked. With a real form endpoint the build stops
+# until the owner has approved a new text (assertPrivacyFitsForm in src/loaders/yaml-records.mjs).
 sections:
   - { id: summary, type: prose }
   - { id: hosting, type: prose }
@@ -28,6 +30,12 @@ translations:
     status: published
     title: Datenschutzhinweis
     summary: Dieser Hinweis erklärt, welche Daten beim Besuch dieser Website anfallen. Er nennt auch die Regeln und Dienstleister für den Dienst.
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs). The owner approved this wording for idpass.dev on 27 December 2026.
+    mail:
+      texts:
+        forms:
+          title: "Kontakt per E-Mail"
+          md: "Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre Adresse und Ihre Nachricht. Wir nutzen diese Angaben nur, um Ihre Anfrage zu beantworten. Auf dieser Website gibt es derzeit kein Formular."
     texts:
       summary:
         title: Kurz gesagt
@@ -142,6 +150,12 @@ translations:
     status: published
     title: Privacy notice
     summary: This notice explains what data is generated when you visit this website. It also sets out the rules and providers for the service.
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs). The owner approved this wording for idpass.dev on 27 December 2026.
+    mail:
+      texts:
+        forms:
+          title: "Contact by email"
+          md: "If you write to us by email, we receive your address and your message. We use these details only to answer your request. There is no form on this website today."
     texts:
       summary:
         title: In short
@@ -256,6 +270,12 @@ translations:
     status: published
     title: Gizlilik bildirimi
     summary: Bu bildirim, siteyi ziyaret edince hangi verilerin oluştuğunu anlatır. Bildirim, hizmetin kurallarını ve hizmet aldığımız şirketleri de anlatır.
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs). The owner approved this wording for idpass.dev on 27 December 2026.
+    mail:
+      texts:
+        forms:
+          title: "E-posta ile iletişim"
+          md: "Bize e-posta yazarsanız adresinizi ve mesajınızı alırız. Bu bilgileri yalnız talebinizi yanıtlamak için kullanırız. Bu sitede bugün form yoktur."
     texts:
       summary:
         title: Kısaca

@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import { open, pageOverflow } from './helpers';
 
-const DIAGRAM_PAGES = ['de', 'en-gb', 'tr', 'de/ressourcen/architektur-in-schichten', 'en-gb/resources/oidc-sign-in', 'tr/kaynaklar/oidc-ile-giris'];
+const DIAGRAM_PAGES = ['de/plattform/architektur', 'en-gb/platform/architecture', 'tr/platform/mimari', 'de/ressourcen/architektur-in-schichten', 'en-gb/resources/oidc-sign-in', 'tr/kaynaklar/oidc-ile-giris'];
 
 for (const path of DIAGRAM_PAGES) {
   test(`diagram on /${path} grows with a 200% root font at 320 px`, async ({ page }) => {

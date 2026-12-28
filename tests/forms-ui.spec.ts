@@ -3,6 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { focusIndicatorProblem, open, tabKeys } from './helpers';
+import { FORM_ON, NEEDS_FORM } from './form-state';
 import { RECORDS } from './site';
 
 let KEYS = tabKeys('chromium');
@@ -30,7 +31,8 @@ const box = (el: Element, sel: string) => {
   };
 };
 
-test('the consent check box is a branded box: size, radius, drawn mark, clear gap, first-line alignment', async ({ page }) => {
+test('the consent check box is a branded box: size, radius, drawn mark, clear gap, first-line alignment', { tag: '@form' }, async ({ page }) => {
+  test.skip(!FORM_ON, NEEDS_FORM);
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await open(page, 'de/kontakt');
@@ -62,7 +64,8 @@ test('the consent check box is a branded box: size, radius, drawn mark, clear ga
   }
 });
 
-test('check box states: hover, invalid, keyboard focus as a bar under the label, disabled in the consent settings', async ({ page }) => {
+test('check box states: hover, invalid, keyboard focus as a bar under the label, disabled in the consent settings', { tag: '@form' }, async ({ page }) => {
+  test.skip(!FORM_ON, NEEDS_FORM);
   await open(page, 'en-gb/contact');
   const label = page.locator('[data-field-box="privacy"] label.choice');
   const input = page.locator('#form-contact-privacy');
@@ -96,7 +99,8 @@ test('check box states: hover, invalid, keyboard focus as a bar under the label,
   expect(await necessary.evaluate((el) => getComputedStyle(el).cursor)).toBe('not-allowed');
 });
 
-test('without JavaScript the branded check box and radio buttons still work', async ({ browser }) => {
+test('without JavaScript the branded check box and radio buttons still work', { tag: '@form' }, async ({ browser }) => {
+  test.skip(!FORM_ON, NEEDS_FORM);
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await open(page, 'de/kontakt');
@@ -111,14 +115,16 @@ test('without JavaScript the branded check box and radio buttons still work', as
   await context.close();
 });
 
-test('one shape and clear-space scale: controls share a radius, cards share radius and padding', async ({ page }) => {
+test('one shape and clear-space scale: controls share a radius, cards share radius and padding', { tag: '@form' }, async ({ page }) => {
   const radius = async (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
   const padding = async (sel: string) => page.locator(sel).first().evaluate((el) => `${getComputedStyle(el).paddingTop} ${getComputedStyle(el).paddingLeft}`);
-  await open(page, 'en-gb/contact');
-  const control = await radius('#form-contact-name');
-  expect(await radius('#form-contact-message')).toBe(control);
-  expect(await radius('#form-contact-intent-combo')).toBe(control);
-  expect(await radius('[data-field-box="privacy"] input')).toBe(control);
+  if (FORM_ON) {
+    await open(page, 'en-gb/contact');
+    const control = await radius('#form-contact-name');
+    expect(await radius('#form-contact-message')).toBe(control);
+    expect(await radius('#form-contact-intent-combo')).toBe(control);
+    expect(await radius('[data-field-box="privacy"] input')).toBe(control);
+  }
   await open(page, 'en-gb');
   const card = await radius('.card');
   for (const sel of ['.story-card', '.bento-tile', '.tile', '.quote figure, .quote-hero, .card']) expect(await radius(sel), sel).toBe(card);
@@ -188,7 +194,8 @@ test('old platform page addresses lead to the new ones with a canonical link and
   }
 });
 
-test('form fields have their own surface: never the page or card colour, in light and dark', async ({ page }) => {
+test('form fields have their own surface: never the page or card colour, in light and dark', { tag: '@form' }, async ({ page }) => {
+  test.skip(!FORM_ON, NEEDS_FORM);
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await open(page, 'de/kontakt');

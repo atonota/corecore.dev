@@ -12,10 +12,12 @@ interface Props {
   trail?: { label: string; href: string | null }[];
   image?: string;
   where?: string;
+  /** Keeps the head low on short screens, so what stands in the slot shows in the first view. */
+  short?: boolean;
 }
-const { ctx, title, lead, eyebrow, trail, image, where = 'page head' } = Astro.props;
+const { ctx, title, lead, eyebrow, trail, image, where = 'page head', short = false } = Astro.props;
 ---
-<section class={`page-head${image ? ' page-head-photo' : ''}`} aria-labelledby="page-title">
+<section class={`page-head${image ? ' page-head-photo' : ''}${short ? ' page-head-short' : ''}`} aria-labelledby="page-title">
   <div class="wrap">
     <div class="page-head-grid">
       <div class="page-head-inner">

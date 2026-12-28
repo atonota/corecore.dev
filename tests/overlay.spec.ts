@@ -4,6 +4,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { UNDECIDED_CONSENT } from '../playwright.config';
 import { open } from './helpers';
+import { FORM_ON, NEEDS_FORM } from './form-state';
 
 const scrim = (page: Page) => page.locator('[data-scrim]');
 
@@ -85,7 +86,8 @@ test('mobile menu: scrim behind the open menu, a press on the scrim closes the m
   expect((await scrimState(page)).opacity).toBe('0');
 });
 
-test('form dropdown: scrim behind the list, the field stays sharp, a press on the scrim closes it', async ({ page }) => {
+test('form dropdown: scrim behind the list, the field stays sharp, a press on the scrim closes it', { tag: '@form' }, async ({ page }) => {
+  test.skip(!FORM_ON, NEEDS_FORM);
   await page.setViewportSize({ width: 1366, height: 900 });
   await open(page, 'en-gb/contact');
   const combo = page.locator('#form-contact-intent-combo');

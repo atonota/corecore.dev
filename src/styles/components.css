@@ -19,6 +19,7 @@
   --listbox-max: 18rem;
   --news-date-w: 9rem;
   --icon-badge: 2.75rem;
+  --col-min-plan-brief: 8rem;
   --sh-consent: 0 -12px 32px rgb(0 0 0 / 0.28);
 }
 
@@ -365,6 +366,11 @@ a.card:hover .card-more .icon {
   justify-items: start;
   padding: var(--sp-5) var(--sp-4) var(--sp-4);
   background: var(--c-scrim);
+}
+
+/* The copy has its own background and would paint over the focus bar of the tile, so it draws the bar. */
+:is(html[data-kbd], html:not(.js)) .tile:focus-visible .tile-copy {
+  box-shadow: inset 0 calc(-1 * var(--focus-bar)) 0 0 var(--c-scrim-focus);
 }
 
 .tile-title {
@@ -945,20 +951,44 @@ a.card:hover .card-more .icon {
   color: var(--c-accent);
 }
 
+/* Eight names fill whole rows: 2, 4 or 8 columns. The percentage caps the number of columns. The length in
+   rem grows with the visitor's text size, so there are fewer columns then and no name breaks inside a word. */
 .section-logos .logos {
+  --logo-share: 34%;
+  --logo-min: 8.5rem;
   display: grid;
   gap: var(--sp-2);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  align-items: stretch;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--logo-min), var(--logo-share))), 1fr));
+}
+
+@media (min-width: 40rem) {
+  .section-logos .logos {
+    --logo-share: 21%;
+  }
+}
+
+@media (min-width: 75rem) {
+  .section-logos .logos {
+    --logo-share: 11.5%;
+    --logo-min: 8rem;
+  }
 }
 
 .section-logos .logo-word {
   display: grid;
   place-items: center;
-  min-height: calc(var(--hit) * 2);
-  padding: var(--sp-3) var(--sp-4);
+  min-height: var(--hit);
+  padding: var(--sp-3);
   border-radius: var(--r-md);
   background: var(--c-surface);
   text-align: center;
+}
+
+@media (min-width: 75rem) {
+  .section-logos .logo-word {
+    padding-inline: var(--sp-2);
+  }
 }
 
 .band.section-logos .logo-word {
@@ -1360,8 +1390,9 @@ html[data-consent-open] body {
   padding-block-end: max(var(--consent-max), var(--consent-height, 0px));
 }
 
-/* A page link that gets the focus stops above the banner. */
+/* A page link that gets the focus stops above the banner. The free strip can be low, so it is used in full. */
 html[data-consent-open] {
+  scroll-padding-block-start: var(--header-h);
   scroll-padding-block-end: var(--consent-height, 0px);
 }
 
@@ -1701,4 +1732,185 @@ html[data-consent-open]:has(.consent[data-consent-whole]) {
 .choice:not(.chip-choice) input:is([type="checkbox"], [type="radio"])[aria-invalid="true"]:not(:checked) {
   border-color: var(--c-danger);
   background: var(--c-field-invalid);
+}
+
+/* ---------- Page head that leads with the e-mail address ---------- */
+/* A phone, upright or held sideways: less air, so the whole address shows in the first view. */
+
+@media (max-width: 39.99rem), (max-height: 30rem) {
+  .page-head-short {
+    padding-block-start: var(--sp-2);
+  }
+
+  .page-head-short .page-head-inner {
+    gap: var(--sp-2);
+  }
+
+  .page-head-short .lead {
+    font-size: var(--fs-body);
+  }
+}
+
+/* ---------- Brief sections of the home page ---------- */
+/* Phone means narrow, or low when it is held sideways. */
+
+@media (max-width: 39.99rem), (max-height: 30rem) {
+  .hero {
+    padding-block: var(--sp-5) var(--sp-6);
+  }
+
+  .hero-grid {
+    gap: var(--sp-6);
+  }
+
+  .hero-copy {
+    gap: var(--sp-4);
+  }
+}
+
+.section-more {
+  align-items: center;
+  margin-block-start: var(--sp-5);
+}
+
+.section-more .more {
+  display: inline-block;
+}
+
+.section-pricing .section-more .more {
+  padding-inline: var(--sp-2);
+}
+
+/* Phone: the outline only. Photos here are decorative and the card itself is the link, so its arrow
+   beside the title is enough. A hidden lazy photo is not downloaded. */
+@media (max-width: 39.99rem), (max-height: 30rem) {
+  .section-brief :is(.grid-3, .bento) {
+    gap: var(--sp-3);
+  }
+
+  .section-brief :is(.card-media, .bento-media, .tile-media, .card-more-text, .tile-copy > .chip, .story-copy > .eyebrow) {
+    display: none;
+  }
+
+  .section-brief .card-with-media {
+    padding: var(--pad-card);
+  }
+
+  .section-brief :is(.card, .story-copy) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-flow: row dense;
+    gap: var(--sp-1) var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .section-brief :is(.card, .story-copy) > * {
+    grid-column: 1 / -1;
+  }
+
+  .section-brief :is(.card-title, .story-title) {
+    grid-column: 1;
+    font-size: var(--fs-lead);
+  }
+
+  .section-brief .card-more {
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .section-brief .tile {
+    min-height: 0;
+    align-content: stretch;
+  }
+
+  /* Side by side, a shorter text still covers its whole tile. Without the photo the surface is solid. */
+  .section-brief .tile-copy {
+    background: var(--c-scrim-solid);
+    align-content: start;
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .section-brief .tile-more {
+    display: none;
+  }
+
+  .section-brief .bento-tile {
+    min-height: 0;
+  }
+
+  .section-brief .bento-copy {
+    grid-template-columns: var(--icon) minmax(0, 1fr);
+    gap: var(--sp-1) var(--sp-3);
+    align-items: center;
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .section-brief .bento-copy > p {
+    grid-column: 1 / -1;
+  }
+
+  .section-brief .bento-copy h3 {
+    font-size: var(--fs-lead);
+  }
+
+  .section-brief .bento-copy .icon-badge {
+    width: var(--icon);
+    height: var(--icon);
+    background: transparent;
+  }
+
+  /* Four plans in two columns; at a large text size the grid falls back to one. */
+  .section-brief .pricing {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col-min-plan-brief)), 1fr));
+    gap: var(--sp-2);
+  }
+
+  .section-brief .plan {
+    gap: var(--sp-1);
+    padding: var(--sp-3);
+  }
+
+  .section-brief .plan-price {
+    font-size: var(--fs-body);
+  }
+
+  /* The figure of a use case and its label share one line. */
+  .section-brief .story-metric {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-3);
+    padding-block-end: var(--sp-2);
+  }
+
+  .section-brief.section-cards .grid {
+    gap: var(--sp-2);
+  }
+
+  .section-brief .link-row {
+    gap: 0;
+  }
+
+  /* News: date and title; the text is one tap away. */
+  .section-brief .collection-news .card > p {
+    display: none;
+  }
+
+  .section-head {
+    gap: var(--sp-2);
+    margin-block-end: var(--sp-5);
+  }
+
+  .section-brief .section-head p {
+    font-size: var(--fs-body);
+  }
+
+  .section-brief .section-more {
+    margin-block-start: var(--sp-3);
+  }
+}
+
+/* Wide screen: four cards fill one row instead of leaving three empty places. */
+@media (min-width: 64rem) {
+  .section-brief .grid-3:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

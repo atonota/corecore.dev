@@ -235,7 +235,6 @@ cta:
 pages:
   home:
     - { band: demo, after: why }
-    - { band: trust, after: principles }
   products:
     - { band: stories, after: compare }
   services:

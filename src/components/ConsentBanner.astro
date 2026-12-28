@@ -189,6 +189,12 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       if (skip) skip.hidden = true;
       unfold(false);
       if (opener) { opener.focus(); opener = null; }
+      else {
+        // The pressed button is gone, so the focus moves to the main content: the next Tab selects a
+        // link the visitor can see. The page does not scroll.
+        var main = document.getElementById('main');
+        if (main) main.focus({ preventScroll: true });
+      }
     };
     var save = function (analytics, marketing) {
       state = { v: 1, necessary: true, analytics: analytics, marketing: marketing, date: new Date().toISOString() };

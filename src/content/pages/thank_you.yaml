@@ -11,8 +11,15 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Danke für Ihr Interesse
-    summary: Das Formular ist noch eine Vorschau. Es hat nichts gesendet, und Ihre Angaben haben dieses Gerät nicht verlassen. Bis das Formular freigeschaltet ist, erreichen Sie uns über die Kanäle auf der Kontaktseite.
+    title: Danke für Ihre Nachricht
+    summary: Ihre Nachricht ist bei uns angekommen. Wir antworten so bald wie möglich.
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      title: "Schreiben Sie uns eine E-Mail"
+      summary: "Diese Seite nimmt keine Nachrichten entgegen. Bitte schreiben Sie uns an die Adresse unten."
+      texts:
+        next:
+          text: "Hier finden Sie guten Lesestoff."
     texts:
       next:
         title: Wohin als Nächstes?
@@ -28,8 +35,15 @@ translations:
         text: "Alle Produkte auf einen Blick, jedes mit seinem ehrlichen Status."
   en-GB:
     status: published
-    title: Thank you for your interest
-    summary: This form is a preview. It sent nothing, and your details never left this device. Until the form goes live, you can reach us through the channels on the contact page.
+    title: Thank you for your message
+    summary: Your message has reached us. We reply as soon as we can.
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      title: "Write us an email"
+      summary: "This page does not take messages. Please write to the address below."
+      texts:
+        next:
+          text: "Here is some good reading."
     texts:
       next:
         title: Where to go next
@@ -45,8 +59,15 @@ translations:
         text: "Every product at a glance, each with its honest status."
   tr-TR:
     status: published
-    title: İlginiz için teşekkür ederiz
-    summary: Bu form bir önizlemedir. Hiçbir şey gönderilmedi ve bilgileriniz bu cihazdan çıkmadı. Form çalışmaya başlayana kadar bize iletişim sayfasındaki kanallardan ulaşabilirsiniz.
+    title: Mesajınız için teşekkür ederiz
+    summary: Mesajınız bize ulaştı. Olabildiğince çabuk cevap veririz.
+    # Shown instead while no form endpoint is set (src/lib/mail.mjs).
+    mail:
+      title: "Bize e-posta yazın"
+      summary: "Bu sayfa mesaj almaz. Lütfen aşağıdaki adrese yazın."
+      texts:
+        next:
+          text: "İşte birkaç güzel okuma önerisi."
     texts:
       next:
         title: Buradan nereye gideyim?

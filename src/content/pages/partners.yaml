@@ -55,7 +55,7 @@ translations:
         text: "Der Code für diese Schritte ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert."
       p-step-apply:
         title: "Anfrage"
-        text: "Sie schreiben uns über das Kontaktformular und wählen das Thema „Partnerschaft“."
+        text: "Sie schreiben uns über die Kontaktseite zum Thema „Partnerschaft“."
       p-step-tenant:
         title: "Eigene Site"
         text: "Ihr Unternehmen erhält eine eigene Site. Ihre Leute bekommen die Rollen Reseller Admin oder Reseller-Assistenz."
@@ -112,7 +112,7 @@ translations:
         text: "The code for these steps is merged and tested. The environments are not installed yet."
       p-step-apply:
         title: "Enquiry"
-        text: "You write to us through the contact form and choose the topic “Partnership”."
+        text: "You write to us through the contact page on the topic “Partnership”."
       p-step-tenant:
         title: "Your own site"
         text: "Your company gets a site of its own. Your people receive the Reseller Admin or Reseller Assistant role."
@@ -169,7 +169,7 @@ translations:
         text: "Bu adımların kodu ana dalda ve testlerden geçiyor. Ortamlar henüz kurulmadı."
       p-step-apply:
         title: "Başvuru"
-        text: "Bize iletişim formuyla yazın. Konu olarak “İş ortaklığı” seçin."
+        text: "Bize iletişim sayfasından “İş ortaklığı” konusunda yazın."
       p-step-tenant:
         title: "Kendi siteniz"
         text: "Şirketiniz kendi sitesini alır. Çalışanlarınız bayi yöneticisi ya da bayi yardımcısı rolünü alır."

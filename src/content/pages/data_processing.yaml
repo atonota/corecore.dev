@@ -10,8 +10,8 @@ written: "2026-12-26"
 # file: transfer safeguards and the written breach process are being prepared; no representative, DPO,
 # registration or certification is claimed. The hosting provider's name is allowed on this page only
 # (scripts/white-label-hashes.json, allowIn). No Russian provider is named.
-# The request section stays demo: no agreement text is ready for signature and the contact form sends
-# nothing yet.
+# The request section stays demo: no agreement text is ready for signature and the site has
+# no contact form.
 sections:
   - { id: status, type: prose }
   - { id: roles, type: prose }

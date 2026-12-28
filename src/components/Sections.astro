@@ -5,6 +5,7 @@ import Badge from './Badge.astro';
 import Icon from './Icon.astro';
 import Notice from './Notice.astro';
 import Form from './Form.astro';
+import MailPanel from './MailPanel.astro';
 import Photo from './Photo.astro';
 import ArchDiagram from './ArchDiagram.astro';
 import DependencyDiagram from './DependencyDiagram.astro';
@@ -16,6 +17,7 @@ import PhotoBand from './PhotoBand.astro';
 import type { BandUse } from '../lib/photo-bands';
 import { repositories, site } from '../site.config.mjs';
 import glossary from '../i18n/glossary.json';
+import { HAS_FORM, MAIL, linkMail, mailHref } from '../lib/mail.mjs';
 import { collectionRecords } from '../lib/site-data.mjs';
 
 interface Props {
@@ -31,7 +33,8 @@ const text = (id: string) => tr.texts?.[id] ?? {};
 // A collection section without published records is left out (no empty listings). A sample section
 // (demo: true) is never rendered: crawlers would read it as fact (owner's decision, 26 December 2026).
 const sections = (record.sections ?? []).filter(
-  (s: any) => !s.demo && (s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kind: s.kind }).length > 0),
+  // The contact page shows the e-mail address in its head, so there the form section disappears without a form.
+  (s: any) => !s.demo && !(s.type === 'form' && s.form === 'contact' && !HAS_FORM) && (s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kind: s.kind }).length > 0),
 );
 const statValue = (item: any) => {
   if (item.unit === 'percent') return ctx.number(item.value / 100, { style: 'percent', maximumFractionDigits: 2 });
@@ -63,7 +66,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
   sections.map((s: any, index: number) => {
     const head = text(s.id);
     const hid = `sec-${s.id}`;
-    const cls = `section section-${s.type}${s.band ? ' band' : ''}${s.type === 'cta' ? ' cta-band' : ''}`;
+    const cls = `section section-${s.type}${s.band ? ' band' : ''}${s.type === 'cta' ? ' cta-band' : ''}${s.brief ? ' section-brief' : ''}`;
     // Section types whose heading is visually hidden: the content itself carries the message.
     const hiddenHead = s.type === 'notice' || s.type === 'quote' || s.type === 'pullquote';
     const after = (bands?.after[s.id] ?? []).map((band, i) => <PhotoBand ctx={ctx} id={`${s.id}-band-${i + 1}`} band={band} where={where} />);
@@ -87,11 +90,11 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
               {head.eyebrow && <p class="status-pill">{head.eyebrow}</p>}
               <h1 id="page-title">{tr.title}</h1>
               <p class="lead">{tr.summary}</p>
-              {head.html && <div class="prose muted" set:html={ctx.html(head.html, where)} />}
               <div class="actions">
                 {s.primary && <a class="btn btn-primary" href={ctx.target(s.primary, where)}>{head.primary}<Icon name="arrow" /></a>}
-                {s.secondary && <a class="btn btn-secondary" href={ctx.target(s.secondary, where)}>{head.secondary}</a>}
+                {s.secondary && <a class="btn btn-secondary" href={ctx.target(s.secondary, where) + (s.secondary_intent ? `?intent=${s.secondary_intent}` : '')}>{head.secondary}</a>}
               </div>
+              {head.html && <div class="prose muted" set:html={ctx.html(head.html, where)} />}
             </div>
             {record.image && (
               <div class="hero-media">
@@ -223,6 +226,9 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                   <h3>{text(item.id).title}</h3>
                   <p>{text(item.id).text}</p>
                   {item.readiness && <Badge ctx={ctx} status={item.readiness} />}
+                  {item.intent && !HAS_FORM && (
+                    <p><a class="more" href={mailHref(ctx.t(`contact.intent.${item.intent}`))}>{ctx.t('mail.topic', { topic: ctx.t(`contact.intent.${item.intent}`) })}</a></p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -313,10 +319,12 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                     </p>
                   )}
                   <p>{text(item.id).text}</p>
-                  <ul class="checks">
-                    {(text(item.id).features ?? []).map((f: string) => <li><Icon name="check" />{f}</li>)}
-                  </ul>
-                  <a class="btn btn-secondary" href={ctx.page('contact', { intent: s.intent ?? 'sales', product_id: s.product })}>{head.button ?? ctx.t('pricing.choose')}</a>
+                  {text(item.id).features && (
+                    <ul class="checks">
+                      {text(item.id).features.map((f: string) => <li><Icon name="check" />{f}</li>)}
+                    </ul>
+                  )}
+                  {!s.more && <a class="btn btn-secondary" href={ctx.page('contact', { intent: s.intent ?? 'sales', product_id: s.product })}>{head.button ?? ctx.t('pricing.choose')}</a>}
                 </li>
               ))}
             </ul>
@@ -335,7 +343,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
               {s.items.map((item: any) => (
                 <details>
                   <summary><span class="faq-q">{text(item.id).title}</span></summary>
-                  <div class="prose"><p>{text(item.id).text}</p></div>
+                  <div class="prose"><p>{linkMail(text(item.id).text).map((part) => (part === MAIL ? <a href={mailHref()}>{part}</a> : part))}</p></div>
                 </details>
               ))}
             </div>
@@ -355,6 +363,17 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           )}
 
           {s.type === 'collection' && <CollectionCards ctx={ctx} collection={s.source} kind={s.kind} limit={s.limit} group={s.group} count={s.count} listing={!!s.count} />}
+
+          {/* A brief section leads to the page with the details. */}
+          {s.more && s.type === 'pricing' && (
+            <div class="actions section-more">
+              <a class="btn btn-secondary" href={ctx.page('contact', { intent: s.intent ?? 'sales', product_id: s.product })}>{head.button ?? ctx.t('pricing.choose')}</a>
+              <a class="more" href={ctx.target(s.more, where)}>{head.more}<Icon name="arrow" /></a>
+            </div>
+          )}
+          {s.more && s.type === 'collection' && (
+            <p class="section-more"><a class="more" href={ctx.target(s.more, where)}>{ctx.t(`detail.back.${s.source}`)}<Icon name="arrow" /></a></p>
+          )}
 
           {s.type === 'table' && (
             <div class="table-wrap" role="region" aria-label={head.caption} tabindex="0">
@@ -393,7 +412,7 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
             </div>
           )}
 
-          {s.type === 'form' && <Form ctx={ctx} form={s.form} fixed={s.fixed} />}
+          {s.type === 'form' && (HAS_FORM ? <Form ctx={ctx} form={s.form} fixed={s.fixed} /> : <MailPanel ctx={ctx} subject={[tr.title]} />)}
 
           {s.type === 'legend' && (
             <ul class="legend" role="list">

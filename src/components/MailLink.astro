@@ -1,0 +1,14 @@
+---
+// The e-mail address as a button-sized link. `subject` fills the subject line of the message.
+import Icon from './Icon.astro';
+import { MAIL, mailHref } from '../lib/mail.mjs';
+
+interface Props {
+  subject?: string[];
+  [key: string]: any;
+}
+const { subject = [], ...rest } = Astro.props;
+// With large text the address may wrap after the @ sign and before a dot.
+const parts = MAIL.split(/(?<=@)|(?=\.)/);
+---
+<a class="mail-link" href={mailHref(...subject)} {...rest}><Icon name="mail" /><span>{parts.map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span></a>
