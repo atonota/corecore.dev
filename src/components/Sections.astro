@@ -1,4 +1,5 @@
 ---
+import status from '../product-status.json';
 // Renders the `sections` list of a record. Each section type reads its text from the
 // translation's `texts` map in the page locale. See ICERIK.md for the section types.
 import Badge from './Badge.astro';
@@ -117,6 +118,15 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           )}
 
           {s.type === 'prose' && <div class="prose" set:html={ctx.html(head.html, where)} />}
+          {record.id === 'company' && s.id === 'investor' && (
+            <div class="prose" data-product-status>
+              <p><time datetime={status.checkedAt}>{ctx.date(status.checkedAt)}</time></p>
+              <ul>
+                <li><strong>{site.productName}</strong> · {status.products.corecore.labels[ctx.locale as keyof typeof status.products.corecore.labels]}</li>
+                <li><strong>{site.identityProductName}</strong> · {status.products['idp-pass'].labels[ctx.locale as keyof typeof status.products.corecore.labels]}</li>
+              </ul>
+            </div>
+          )}
 
           {s.type === 'iconlist' && (
             <ul class="icon-list" role="list">

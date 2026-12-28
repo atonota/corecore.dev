@@ -72,9 +72,9 @@ translations:
       atonota:
         title: "AtonotA: wer hinter den Produkten steht"
         md: |
-          AtonotA ({{company_name}}) ist das Unternehmen hinter zwei Produkten. {{product}} ist das offene Fundament für SaaS-Anwendungen. {{idp}} ist das Identitätsprodukt. {{product}} nutzt {{idp}} standardmäßig für die Anmeldung über OIDC, einen offenen Standard für die Anmeldung.
+          [AtonotA](https://atonota.com) ({{company_name}}) entwickelt die eigenen Produkte {{product}} und {{idp}}. {{product}} ist das offene Fundament für SaaS-Anwendungen. {{idp}} ist das Identitätsprodukt. {{product}} nutzt {{idp}} standardmäßig für die Anmeldung über OIDC, einen offenen Standard für die Anmeldung.
 
-          Beträge, Beteiligungen, Finanzierungsrunden und Prognosen veröffentlichen wir hier nicht. Wir können sie auf dieser Website nicht belegen. Mehr über AtonotA erfahren Sie auf [atonota.com](https://atonota.com).
+          AtonotA betreibt Forschung und Entwicklung und investiert auch in externe Technologie-Start-ups. [Mehr zum Investmentansatz](https://atonota.com/de/investmentansatz)
       thesis:
         title: "Die Grundidee"
         quote: "Jedes Unternehmen hat eine eigene Site und eine eigene Datenbank."
@@ -189,9 +189,9 @@ translations:
       atonota:
         title: "AtonotA: who stands behind the products"
         md: |
-          AtonotA ({{company_name}}) is the company behind two products. {{product}} is the open foundation for SaaS applications. {{idp}} is the identity product. By default, {{product}} uses {{idp}} for sign-in over OIDC, an open standard for signing in.
+          [AtonotA](https://atonota.com) ({{company_name}}) develops its own products, {{product}} and {{idp}}. {{product}} is the open foundation for SaaS applications. {{idp}} is the identity product. By default, {{product}} uses {{idp}} for sign-in over OIDC, an open standard for signing in.
 
-          We publish no amounts, shareholdings, funding rounds or forecasts here. We cannot prove them on this website. You can learn more about AtonotA at [atonota.com](https://atonota.com).
+          AtonotA conducts research and development and also invests in independent technology startups. [Explore the investment approach](https://atonota.com/en-gb/investment-approach)
       thesis:
         title: "The core idea"
         quote: "Every company has its own site and its own database."
@@ -306,9 +306,9 @@ translations:
       atonota:
         title: "AtonotA: ürünlerin arkasında kim var?"
         md: |
-          Şirketin yasal unvanı {{company_name}} olarak yazılır. AtonotA iki ürünün arkasındaki şirkettir. {{product}}, SaaS uygulamaları için açık bir temeldir. SaaS, müşterinin internetten kullandığı yazılımdır. {{idp}} ise kimlik ürünüdür. {{product}}, girişte varsayılan olarak {{idp}} ürününü kullanır. Bu bağlantı OIDC ile çalışır. OIDC, giriş için herkese açık bir standarttır.
+          [AtonotA](https://atonota.com) ({{company_name}}), {{product}} ve {{idp}} ürünlerini geliştirir. {{product}}, SaaS uygulamaları için açık bir temeldir. SaaS, müşterinin internetten kullandığı yazılımdır. {{idp}} ise kimlik ürünüdür. {{product}}, girişte varsayılan olarak {{idp}} ürününü kullanır. Bu bağlantı OIDC ile çalışır. OIDC, giriş için herkese açık bir standarttır.
 
-          Bu sayfada para tutarı yayımlamıyoruz. Ortaklık payı, yatırım turu ve tahmin de yayımlamıyoruz. Bu bilgileri bu sitede kanıtlayamayız. AtonotA hakkında bilgiyi [atonota.com](https://atonota.com) adresinde bulabilirsiniz.
+          AtonotA araştırma ve geliştirme yapar. Ayrıca şirket dışındaki teknoloji girişimlerine yatırım yapar. [Yatırım yaklaşımını inceleyin](https://atonota.com/tr/yatirim-yaklasimi)
       thesis:
         title: "Temel fikir"
         quote: "Her şirketin ayrı bir sitesi ve veritabanı vardır."

@@ -149,7 +149,7 @@ translations:
       investor:
         title: "AtonotA, das Unternehmen hinter den Produkten"
         md: |
-          AtonotA ({{company_name}}) ist das Unternehmen hinter {{product}} und dem Identitätsprodukt {{idp}}. Zahlen, Anteile oder Prognosen veröffentlichen wir hier nicht, denn wir können sie auf dieser Website nicht belegen.
+          [AtonotA](https://atonota.com) ({{company_name}}) entwickelt die eigenen Produkte {{product}} und {{idp}}. AtonotA betreibt Forschung und Entwicklung und investiert auch in externe Technologie-Start-ups. [Mehr zum Investmentansatz](https://atonota.com/de/investmentansatz)
 
           [Über den Projektträger: AtonotA](/~resources/news-atonota-investment)
 
@@ -260,7 +260,7 @@ translations:
       investor:
         title: "AtonotA, the company behind the products"
         md: |
-          AtonotA ({{company_name}}) is the company behind {{product}} and the identity product {{idp}}. We publish no figures, shares or forecasts about it here, because we cannot prove them on this website.
+          [AtonotA](https://atonota.com) ({{company_name}}) develops its own products, {{product}} and {{idp}}. AtonotA conducts research and development and also invests in independent technology startups. [Explore the investment approach](https://atonota.com/en-gb/investment-approach)
 
           [About the project owner: AtonotA](/~resources/news-atonota-investment)
 
@@ -379,7 +379,7 @@ translations:
       investor:
         title: "Ürünlerin arkasındaki şirket: AtonotA"
         md: |
-          Şirketin yasal unvanı {{company_name}} olarak yazılır. AtonotA, {{product}} ürününün ve {{idp}} kimlik ürününün arkasındaki şirkettir. Bu sitede AtonotA hakkında rakam, pay ya da tahmin yayımlamıyoruz. Bu bilgileri burada kanıtlayamayız.
+          [AtonotA](https://atonota.com) ({{company_name}}), {{product}} ve {{idp}} ürünlerini geliştirir. AtonotA araştırma ve geliştirme yapar. Ayrıca şirket dışındaki teknoloji girişimlerine yatırım yapar. [Yatırım yaklaşımını inceleyin](https://atonota.com/tr/yatirim-yaklasimi)
 
           [Projenin sahibi AtonotA hakkında okuyun](/~resources/news-atonota-investment)
 
