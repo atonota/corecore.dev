@@ -166,7 +166,21 @@ const theme = {
             var open = b.getAttribute('aria-expanded') !== 'true';
             if (open) closeOthers(b);
             setOpen(b, open);
+            // The page may have scrolled behind the open menu: its button stays in view.
+            if (!open && isMenu(b)) b.scrollIntoView({ block: 'nearest' });
           });
+        });
+        // While the consent banner is shown, the open menu lies above it and above the page (global.css).
+        // It closes when the focus or a press goes on to them, so neither stays hidden.
+        ['focusin', 'click'].forEach(function (type) {
+          document.addEventListener(type, function (e) {
+            var menu = buttons.filter(isMenu)[0];
+            if (!d.hasAttribute('data-consent-open') || !menu || menu.getAttribute('aria-expanded') !== 'true') return;
+            if (e.target.closest('.site-header')) return;
+            setOpen(menu, false);
+            // The page moved up by the height of the menu; the focused element stays in view.
+            if (type === 'focusin') e.target.scrollIntoView({ block: 'nearest' });
+          }, true);
         });
         document.addEventListener('keydown', function (e) {
           if (e.key !== 'Escape') return;
