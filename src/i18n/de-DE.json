@@ -1,4 +1,7 @@
 {
+  "productStatus": {
+    "checked": "Wir haben den Produktstatus am {date} geprüft."
+  },
   "meta": {
     "skip": "Zum Inhalt springen",
     "homeName": "Startseite",
