@@ -13,6 +13,8 @@ interface Props {
   /** Decorative photos (card thumbnails, portraits next to a name) get alt="". */
   decorative?: boolean;
   priority?: boolean;
+  /** The photo is hidden on narrow screens. It loads lazily, so a hidden photo is never downloaded. */
+  wideOnly?: boolean;
   where: string;
   class?: string;
 }
@@ -31,7 +33,7 @@ const PRESETS = {
   band: { width: 1600, height: 900, widths: [480, 800, 1200, 1600], sizes: '100vw', quality: 40 },
 } as const;
 
-const { ctx, id, preset, decorative = false, priority = false, where, class: className } = Astro.props;
+const { ctx, id, preset, decorative = false, priority = false, wideOnly = false, where, class: className } = Astro.props;
 const p = photo(id, where);
 const cfg = PRESETS[preset];
 const alt = decorative ? '' : p.alt[ctx.locale] ?? '';
@@ -48,7 +50,7 @@ if (!decorative && !alt) throw new Error(`${where}: image ${id} has no ${ctx.loc
   position={p.crop}
   formats={['avif', 'webp']}
   fallbackFormat="jpg"
-  loading={priority ? 'eager' : 'lazy'}
+  loading={priority && !wideOnly ? 'eager' : 'lazy'}
   decoding="async"
   fetchpriority={priority ? 'high' : undefined}
   quality={'quality' in cfg ? cfg.quality : undefined}

@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { SITE_BASE } from '../src/site.config.mjs';
+import { LOCALES, pagePath } from './form-state';
 import { ROUTES, open, rel } from './helpers';
 
 const DIST = 'dist';
@@ -43,6 +44,8 @@ test('every img has width, height and alt; pictures offer AVIF and WebP; nothing
   expect(count, 'photos appear on the built pages').toBeGreaterThan(300);
 });
 
+const WIDE_ONLY = new Set(ROUTES.filter((r) => r.record.image_wide_only).map((r) => `${rel(r.path)}.html`));
+
 test('one priority hero image per page at most; every other image is lazy and decodes async', () => {
   const problems: string[] = [];
   let heroes = 0;
@@ -52,12 +55,14 @@ test('one priority hero image per page at most; every other image is lazy and de
     const imgs = tags(html, 'img');
     const high = imgs.filter((i) => i.fetchpriority === 'high');
     if (high.length > 1) problems.push(`${where}: ${high.length} images with fetchpriority=high`);
-    for (const i of high) if (i.loading === 'lazy') problems.push(`${where}: the priority image is lazy`);
+    // A photo for wide screens only is lazy, so a phone never downloads it. Every other head photo starts at once.
+    const wideOnly = WIDE_ONLY.has(where);
+    for (const i of high) if ((i.loading === 'lazy') !== wideOnly) problems.push(`${where}: the priority image is ${wideOnly ? 'not ' : ''}lazy`);
     for (const i of imgs.filter((x) => x.fetchpriority !== 'high')) {
       if (i.loading !== 'lazy' || i.decoding !== 'async') problems.push(`${where}: ${i.src} loading=${i.loading} decoding=${i.decoding}`);
     }
     // The head image (home hero or page head) is the one priority image.
-    const head = html.match(/<(?:div|figure) class="(?:hero-media|page-head-media)"[\s\S]*?<img\b[^>]*>/)?.[0];
+    const head = html.match(/<(?:div|figure) class="(?:hero-media|page-head-media(?: page-head-media-wide)?)"[\s\S]*?<img\b[^>]*>/)?.[0];
     if (head) {
       heroes += 1;
       if (!/fetchpriority="high"/.test(head)) problems.push(`${where}: head image without fetchpriority=high`);
@@ -108,4 +113,29 @@ for (const width of [320, 1366]) {
 test('photo pages exist in all three languages', () => {
   const withPhoto = ROUTES.filter((r) => r.record.image).map((r) => rel(r.path));
   for (const prefix of ['de', 'en-gb', 'tr']) expect(withPhoto.filter((p) => p === prefix || p.startsWith(`${prefix}/`)).length, prefix).toBeGreaterThan(30);
+});
+
+// Approved finding (28 December 2026): the contact page showed a sign-in screen, which has nothing to do with writing to
+// us. It shows e-mail and call records now. On a phone the table looked like a part of the page, so it stays away there.
+test('contact page: e-mail and call records beside the text on wide screens, neither shown nor downloaded on a phone or an upright tablet', async ({ page }) => {
+  expect([...WIDE_ONLY].sort()).toEqual(LOCALES.map((l) => `${pagePath('contact', l)}.html`).sort());
+  const alts = { 'de-DE': /einer E-Mail und einem Anruf/, 'en-GB': /one email and one phone call/, 'tr-TR': /bir e-posta ve bir telefon kaydı/ };
+  const asked: string[] = [];
+  page.on('request', (r) => r.resourceType() === 'image' && asked.push(r.url()));
+  const photo = page.locator('main .page-head-media img');
+  for (const [width, height, shown] of [[320, 640, false], [640, 320, false], [768, 1024, false], [895, 800, false], [896, 800, true], [1280, 800, true]] as const) {
+    await page.setViewportSize({ width, height });
+    for (const locale of LOCALES) {
+      asked.length = 0;
+      await open(page, pagePath('contact', locale));
+      await page.waitForLoadState('networkidle');
+      const where = `${locale} ${width}`;
+      await expect(photo, where).toHaveCount(1);
+      await expect(photo, where).toHaveAttribute('alt', alts[locale]);
+      await expect(photo, where).toBeVisible({ visible: shown });
+      await expect.poll(() => photo.evaluate((el) => (el as HTMLImageElement).naturalWidth > 0), where).toBe(shown);
+      const names = await photo.evaluate((el) => [...el.closest('picture')!.querySelectorAll('source, img')].flatMap((s) => (s.getAttribute('srcset') ?? '').split(',').map((c) => c.trim().split(/\s+/)[0])));
+      if (!shown) expect(asked.filter((u) => names.includes(new URL(u).pathname)), where).toEqual([]);
+    }
+  }
 });

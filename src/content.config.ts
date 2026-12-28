@@ -19,6 +19,8 @@ const record = {
   type: z.string(),
   owner: z.string(),
   order: z.number().optional(),
+  /** The head photo shows only beside the text (56rem and wider); narrow screens neither show nor download it. */
+  image_wide_only: z.boolean().default(false),
   readiness: readiness.optional(),
   product_ids: z.array(z.string()).optional(),
   service_ids: z.array(z.string()).optional(),

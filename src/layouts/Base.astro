@@ -39,9 +39,9 @@ const { ctx, title, description, alternates, versions, canonical, noindex = fals
 const { locale } = ctx;
 const fullTitle = home ? `${site.productName}: ${title}` : `${title} · ${site.productName}`;
 const theme = {
-  auto: ctx.t('meta.themeToLight'),
-  light: ctx.t('meta.themeToDark'),
-  dark: ctx.t('meta.themeToAuto'),
+  light: ctx.t('meta.themeToLight'),
+  dark: ctx.t('meta.themeToDark'),
+  auto: ctx.t('meta.themeToAuto'),
 };
 ---
 <!doctype html>
@@ -114,16 +114,23 @@ const theme = {
 
         var themeBtn = document.querySelector('.theme-toggle');
         if (themeBtn) {
-          var order = ['auto', 'light', 'dark'];
+          // From the system setting the first press goes to the theme that is not on the screen, then to the
+          // other one, then back to the system. The name of the button says what the next press does.
+          var system = matchMedia('(prefers-color-scheme: dark)');
+          var after = function (choice) {
+            var other = system.matches ? 'light' : 'dark';
+            return choice === 'auto' ? other : choice === other ? (system.matches ? 'dark' : 'light') : 'auto';
+          };
           var label = themeBtn.querySelector('.theme-label');
           var render = function (choice) {
             themeBtn.setAttribute('data-choice', choice);
-            label.textContent = themeNames[choice];
+            label.textContent = themeNames[after(choice)];
           };
           render(d.getAttribute('data-theme-choice') || 'auto');
+          system.addEventListener('change', function () { render(themeBtn.getAttribute('data-choice')); });
           themeBtn.hidden = false;
           themeBtn.addEventListener('click', function () {
-            var next = order[(order.indexOf(themeBtn.getAttribute('data-choice')) + 1) % order.length];
+            var next = after(themeBtn.getAttribute('data-choice'));
             if (next === 'auto') d.removeAttribute('data-theme');
             else d.setAttribute('data-theme', next);
             d.setAttribute('data-theme-choice', next);
@@ -134,6 +141,70 @@ const theme = {
             } catch (e) {}
           });
         }
+
+        // The main content holds the focus after a cookie choice and after the link to the content, while the page may
+        // stand anywhere. The browser would then go on from the first link of the main content and jump back to the
+        // start. So the focus first moves, unseen, to the element right before the first control on the screen (it
+        // shows half of itself or fills half of the screen; a list that sticks beside the text does not count, unless
+        // the press was in it). The browser does the rest itself: Tab and Alt+Tab keep their meaning in Safari. After a press the reading goes on from there while that place is on the screen: from the pressed
+        // letter, or from the pressed element where there is no text.
+        var main = document.getElementById('main');
+        var pressed = null;
+        var rendered = function (el) {
+          return el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('[inert], details:not([open]) > :not(summary)');
+        };
+        document.addEventListener('mousedown', function (e) { pressed = main.contains(e.target) ? e.target : null; }, true);
+        document.addEventListener('focusin', function (e) { if (e.target !== main) pressed = null; });
+        // The pressed letter. A press leaves the start of the selection there: in the pressed element, or in a link of it
+        // that stands right before the place. On empty room it would lie far away, so the element counts.
+        var pressedLetter = function () {
+          var s = getSelection(), text = s && s.anchorNode;
+          if (!pressed || !text || text.nodeType !== 3 || (text.parentElement !== pressed && text.parentElement.parentElement !== pressed)) return null;
+          var r = document.createRange();
+          r.setStart(text, Math.max(0, Math.min(s.anchorOffset, text.length - 1)));
+          r.setEnd(text, Math.min(text.length, r.startOffset + 1));
+          return r;
+        };
+        main.addEventListener('keydown', function (e) {
+          if (e.key !== 'Tab' || e.target !== main || e.ctrlKey || e.metaKey) return;
+          var top = document.querySelector('.site-header');
+          var header = Math.max(0, top ? top.getBoundingClientRect().bottom : 0);
+          // The browser keeps the page's scroll padding free: a control inside it would be moved to the middle of the screen.
+          var line = Math.max(header, parseFloat(getComputedStyle(d).scrollPaddingTop) || 0);
+          var onScreen = function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > line; };
+          var letter = pressedLetter();
+          var point = letter && onScreen(letter) ? letter : null;
+          var from = !letter && pressed && onScreen(pressed) ? pressed : main;
+          if (!point && from === main && main.getBoundingClientRect().top >= header) return;
+          var next = Array.prototype.filter.call(document.querySelectorAll('a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]'), function (el) {
+            if (el.tabIndex < 0 || el.matches(':disabled')) return false;
+            if (point) return point.comparePoint(el, 0) > 0 && rendered(el);
+            if (!(from.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
+            var r = el.getBoundingClientRect();
+            if (r.bottom <= line || r.bottom - line < Math.min(r.height, innerHeight - line) / 2 || !rendered(el)) return false;
+            for (var box = el; box && box !== main; box = box.parentElement) if (getComputedStyle(box).position === 'sticky' && !box.contains(from)) return false;
+            return true;
+          });
+          var target = (!point && next.filter(onScreen)[0]) || next[0];
+          if (!target) return;
+          if (e.shiftKey) { target.focus({ preventScroll: true }); return; }
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
+          walker.currentNode = target;
+          for (var el = walker.previousNode(); el && el !== main; el = walker.previousNode()) {
+            // Safari takes <details> as a unit and passes its question over, so the focus never goes to <details> itself. From
+            // a part of a control Safari may step back to that control, so the control itself takes the focus.
+            if (!rendered(el) || el.localName === 'details') continue;
+            el = el.closest('a[href], button, summary') || el;
+            var lent = el.tabIndex < 0 && !el.hasAttribute('tabindex');
+            if (lent) {
+              el.setAttribute('tabindex', '-1');
+              el.addEventListener('blur', function () { this.removeAttribute('tabindex'); }, { once: true });
+            }
+            el.focus({ preventScroll: true });
+            if (document.activeElement === el) return;
+            if (lent) el.removeAttribute('tabindex');
+          }
+        });
 
         // Disclosure buttons: the main menu and every dropdown. State changes at once.
         var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-disclosure]'));

@@ -15,6 +15,8 @@
   --window-edge: min(var(--gutter), 4vw);
   --window-pad: min(var(--gutter), 5vw);
   --z-window: 60;
+  /* The focus bar of the main content: above the page, below the header (10) with its menus. */
+  --z-focus-main: 9;
   /* The skip links lie above the consent banner, which may cover the whole screen with very large text.
      The menu that the visitor opened lies between them. */
   --z-consent: 50;
@@ -317,9 +319,34 @@ textarea {
   color: var(--c-ink);
 }
 
-/* Skip-link target: a straight bar on the top edge of the main area. */
-:is(html[data-kbd], html:not(.js)) :is(main, .form-errors):focus-visible {
+/* List of form errors: a straight bar on its top edge. */
+:is(html[data-kbd], html:not(.js)) .form-errors:focus-visible {
   box-shadow: inset 0 var(--focus-bar) 0 0 var(--c-focus);
+}
+
+/* The main content gets the focus from the skip link and after a cookie choice. It is taller than the screen, so its bar
+   is drawn above the content and stays at the top of the visible part, under the header. It takes no room; the line in
+   the ground colour keeps it visible on any picture. The reading progress line has the same place and gives way. */
+:is(html[data-kbd], html:not(.js)) main:focus-visible {
+  box-shadow: none;
+}
+
+@media screen {
+  :is(html[data-kbd], html:not(.js)) main:focus-visible::before {
+    content: "";
+    display: block;
+    position: sticky;
+    inset-block-start: var(--header-h);
+    z-index: var(--z-focus-main);
+    block-size: var(--focus-bar);
+    margin-block-end: calc(-1 * var(--focus-bar));
+    background: var(--c-focus);
+    box-shadow: 0 var(--focus-bar) 0 0 var(--c-bg);
+  }
+}
+
+:is(html[data-kbd], html:not(.js)) main:focus-visible .reading-progress {
+  visibility: hidden;
 }
 
 /* Radio buttons and check boxes: the bar sits under the whole option label. WebKit may drop
@@ -337,6 +364,16 @@ html[data-kbd] .choice:has(input[type="radio"]:focus),
 
 @media (forced-colors: active) {
   :where(html[data-kbd], html:not(.js)) :focus-visible {
+    outline: 2px solid CanvasText;
+  }
+
+  /* System colours replace the bar's colour and shadow, and the outline of the whole main content lies off the screen:
+     the bar carries the outline instead. */
+  :is(html[data-kbd], html:not(.js)) main:focus-visible {
+    outline: none;
+  }
+
+  :is(html[data-kbd], html:not(.js)) main:focus-visible::before {
     outline: 2px solid CanvasText;
   }
 }
@@ -1040,6 +1077,13 @@ html.js .site-nav:not([data-open]) {
   .page-head-photo .page-head-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: var(--sp-7);
+  }
+}
+
+/* A photo for wide screens only: it stands beside the text or not at all. */
+@media (max-width: 55.99rem) {
+  .page-head-media-wide {
+    display: none;
   }
 }
 
