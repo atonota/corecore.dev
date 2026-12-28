@@ -120,3 +120,6 @@ export const repositories = [
 
 // The keys of src/product-status.json. That file is the same in every site of the company, so it keeps its own ids.
 export const STATUS_IDS = { product: 'corecore', identity: 'idp-pass' };
+
+/** The company behind the product. Texts link it as {{investor_url}}. */
+export const INVESTOR_URL = 'https://atonota.com';

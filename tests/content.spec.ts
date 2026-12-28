@@ -141,8 +141,8 @@ test('product name, domains and repository links live only in the config file', 
       .replace(/(^|\s)\/\/.*$/gm, '$1')
       .replace(/^\s*#.*$/gm, '')
       // The shared status file names its products by id; its texts hold no name.
-      .replace(/"(corecore|idp-pass)": \{/g, '');
-    for (const needle of ['github.com/atonota', 'atonota.github.io', 'karacaismail.github.io', 'corecore.app', 'corecore.dev']) {
+      .replace(file.endsWith('product-status.json') ? /"(corecore|idp-pass)": \{/g : /$^/, '');
+    for (const needle of ['github.com/atonota', 'atonota.github.io', 'karacaismail.github.io', 'corecore.app', 'corecore.dev', 'atonota.com']) {
       if (body.includes(needle)) offenders.push(`${file}: ${needle}`);
     }
     if (/\bcorecore\b/i.test(body.replace(/corecore-(theme|consent)/g, ''))) offenders.push(`${file}: product name`);

@@ -4,7 +4,7 @@
 // Markdown fields are rendered at build time: `body`, `blocks.<key>.md`, `texts.<id>.md` and `faq[].a`.
 import { readFile, readdir } from 'node:fs/promises';
 import { parse } from 'yaml';
-import { site, company, SITE_BASE, repositories } from '../site.config.mjs';
+import { site, company, SITE_BASE, repositories, INVESTOR_URL } from '../site.config.mjs';
 import { HAS_FORM } from '../lib/mail.mjs';
 
 export const TOKENS = {
@@ -27,6 +27,7 @@ export const TOKENS = {
   company_address: company.registered_address,
   company_tax_office: company.tax_office,
   company_tax_number: company.tax_number,
+  investor_url: INVESTOR_URL,
 };
 
 /**
