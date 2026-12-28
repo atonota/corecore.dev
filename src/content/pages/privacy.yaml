@@ -3,7 +3,7 @@ type: page
 owner: site-team
 legal: true
 legal_draft: false
-written: "2026-12-27"
+written: "2026-12-28"
 # Privacy notice, reviewed by a lawyer (owner, 27 December 2026). The first sections describe what this website really does.
 # The service sections follow the owner's decisions of 26 December 2026: real company data (company
 # tokens), sub-processors and payment providers by name (the hosting provider's name is allowed on this
@@ -99,6 +99,8 @@ translations:
 
           {{company_name}}\
           {{company_address}}
+
+          Sie erreichen uns per E-Mail unter [{{support_email}}](mailto:{{support_email}}).
       service:
         title: Der Dienst {{product}}
         md: |
@@ -146,7 +148,9 @@ translations:
 
           Diese Gesetze geben Ihnen Rechte, darunter Auskunft, Berichtigung, Löschung und Widerspruch. Sie können sich auch bei der Datenschutzbehörde Ihres Landes beschweren.
 
-          Fragen zu diesem Hinweis können Sie öffentlich in den [Issues dieser Website]({{issues}}) stellen. Die Issues liegen bei GitHub. Für sie gilt die [Datenschutzerklärung von GitHub]({{github_privacy}}). Bitte teilen Sie dort keine persönlichen Angaben.
+          Möchten Sie eines dieser Rechte nutzen oder haben Sie Fragen zu diesem Hinweis? Schreiben Sie uns per E-Mail an [{{support_email}}](mailto:{{support_email}}).
+
+          Fragen zu diesem Hinweis können Sie auch öffentlich in den [Issues dieser Website]({{issues}}) stellen. Die Issues liegen bei GitHub. Für sie gilt die [Datenschutzerklärung von GitHub]({{github_privacy}}). Bitte teilen Sie dort keine persönlichen Angaben.
   en-GB:
     status: published
     title: Privacy notice
@@ -219,6 +223,8 @@ translations:
 
           {{company_name}}\
           {{company_address}}
+
+          You can reach us by email at [{{support_email}}](mailto:{{support_email}}).
       service:
         title: The {{product}} service
         md: |
@@ -266,7 +272,9 @@ translations:
 
           These laws give you rights including access, rectification, erasure and objection. You may also complain to the data protection authority of your country.
 
-          You may ask questions about this notice publicly in [this website's issues]({{issues}}). The issues are hosted on GitHub. [GitHub's privacy statement]({{github_privacy}}) applies to them. Please do not share personal details there.
+          Would you like to use one of these rights, or do you have a question about this notice? Email us at [{{support_email}}](mailto:{{support_email}}).
+
+          You may also ask questions about this notice publicly in [this website's issues]({{issues}}). The issues are hosted on GitHub. [GitHub's privacy statement]({{github_privacy}}) applies to them. Please do not share personal details there.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
@@ -340,6 +348,8 @@ translations:
           {{company_name}}\
           {{company_address}}
 
+          Bize [{{support_email}}](mailto:{{support_email}}) adresinden e-posta ile ulaşabilirsiniz.
+
           Bu şirket kendi müşterilerinin verilerinin de veri sorumlusudur.
       service:
         title: "{{product}} hizmeti"
@@ -388,4 +398,6 @@ translations:
 
           Bu kanunlar size bazı haklar tanır. Bilgi alma, düzeltme, silme ve itiraz bu haklardandır. Ülkenizdeki veri koruma kurumuna da şikâyette bulunabilirsiniz.
 
-          Bu bildirimle ilgili sorularınızı [sitenin GitHub kayıtlarında]({{issues}}) sorabilirsiniz. Bu kayıtları herkes okuyabilir. Kayıtlar GitHub'da durur. Bu kayıtlar için [GitHub gizlilik bildirimi]({{github_privacy}}) geçerlidir. Lütfen orada kişisel bilgi paylaşmayın.
+          Bu hakları kullanmak ya da soru sormak için [{{support_email}}](mailto:{{support_email}}) adresine e-posta gönderin.
+
+          Bu bildirimle ilgili sorularınızı [sitenin GitHub kayıtlarında]({{issues}}) da sorabilirsiniz. Bu kayıtları herkes okuyabilir. Kayıtlar GitHub'da durur. Bu kayıtlar için [GitHub gizlilik bildirimi]({{github_privacy}}) geçerlidir. Lütfen orada kişisel bilgi paylaşmayın.

@@ -56,8 +56,8 @@ test('every status badge uses one of the three labels of its language', async ({
   expect(pages.flatMap((p) => p.labels).length).toBeGreaterThan(100);
 });
 
-// The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026. The other legal texts are still drafts.
-const REVIEWED = ['privacy', 'cookies'];
+// The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026 and of the legal notice on 28 December 2026. The other legal texts are still drafts.
+const REVIEWED = ['privacy', 'cookies', 'impressum'];
 const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme|hukuken incelen|rechtlich geprüft|legally reviewed/i;
 
 test('legal pages start with the draft notice, reviewed ones with the date of their text', async ({ page }) => {

@@ -143,7 +143,7 @@ Bir çeviri taslaksa o dil menüde görünmez. Dil seçicide o dil "Henüz mevcu
 
 ## Impressum
 
-Almanca yayın için Impressum sayfası gerekir. Sayfa `src/content/pages/impressum.yaml` dosyasındadır. Sayfadaki şirket bilgileri bugün yer tutucudur. Gerçek şirket bilgilerini yayından önce yazın.
+Almanca yayın için Impressum sayfası gerekir. Sayfa `src/content/pages/impressum.yaml` dosyasındadır. Sayfa gerçek şirket bilgisini ve e-posta adresini gösterir. Avukat metni onayladı.
 
 Sicil ve vergi bilgileri bölümü kaldırıldı. Şirketi temsil eden kişi bölümü de kaldırıldı. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır. Alman hukuku bu bilgileri isteyebilir. Yayından önce bir hukukçuya sorun.
 

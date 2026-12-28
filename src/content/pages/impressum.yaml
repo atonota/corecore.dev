@@ -2,14 +2,16 @@ id: impressum
 type: page
 owner: site-team
 legal: true
-written: "2026-12-26"
-# Real company data from the owner (26 December 2026). The values come from site.config.mjs through
-# the company tokens. The email address is not shown here yet: that is the owner's
-# decision. Telephone, the trade register entry, the MERSIS number, the representatives
+legal_draft: false
+written: "2026-12-28"
+# Legal notice, reviewed by a lawyer (owner, 28 December 2026). Real company data from the owner
+# (26 December 2026). The values come from site.config.mjs through the company tokens. The owner
+# decided on 28 December 2026 to show the email address here. Telephone, the trade register entry, the MERSIS number, the representatives
 # and the person responsible for content are not given yet: those lines are left out on purpose and
 # no placeholder stands in for them (owner's decision).
 sections:
   - { id: provider, type: prose }
+  - { id: contact, type: prose }
   - { id: tax, type: prose }
 translations:
   de-DE:
@@ -24,6 +26,10 @@ translations:
           {{company_address}}
 
           Das Unternehmen ist eine Aktiengesellschaft nach türkischem Recht (Anonim Şirket, A.Ş.).
+      contact:
+        title: Kontakt
+        md: |
+          Sie erreichen uns per E-Mail unter [{{support_email}}](mailto:{{support_email}}).
       tax:
         title: Steuerangaben
         md: |
@@ -41,6 +47,10 @@ translations:
           {{company_address}}
 
           The company is a joint-stock company under Turkish law (Anonim Şirket, A.Ş.).
+      contact:
+        title: Contact
+        md: |
+          You can reach us by email at [{{support_email}}](mailto:{{support_email}}).
       tax:
         title: Tax details
         md: |
@@ -58,6 +68,10 @@ translations:
           {{company_address}}
 
           Şirket, Türk hukukuna göre kurulmuş bir anonim şirkettir. Almanya'daki Dijital Hizmetler Kanunu (DDG) bu bilgileri ister. Kanunun 5. maddesi bu sayfanın dayanağıdır.
+      contact:
+        title: İletişim
+        md: |
+          Bize [{{support_email}}](mailto:{{support_email}}) adresinden e-posta ile ulaşabilirsiniz.
       tax:
         title: Vergi bilgileri
         md: |
