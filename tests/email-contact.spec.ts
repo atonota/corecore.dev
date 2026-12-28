@@ -181,3 +181,15 @@ test.describe('other pages without a form endpoint', () => {
     expect(problems).toEqual([]);
   });
 });
+
+test('the privacy and legal notice pages show the address as an e-mail link', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const locale of LOCALES) {
+    for (const id of ['privacy', 'impressum']) {
+      await open(page, pagePath(id, locale));
+      const link = page.locator(`main a[href="mailto:${MAIL}"]`).first();
+      await expect(link, `${id} ${locale}`).toHaveText(MAIL);
+      expect(await pageOverflow(page), `${id} ${locale}`).toBeLessThanOrEqual(0);
+    }
+  }
+});
