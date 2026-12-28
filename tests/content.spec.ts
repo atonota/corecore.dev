@@ -34,20 +34,31 @@ test('home pages keep the real product facts', async ({ page }) => {
   }
 });
 
-test('every status badge uses one of the three labels of its language', async ({ page }) => {
+// One test over every page ran past the time limit on slow WebKit runners, so the pages are checked in parts.
+const BADGE_PARTS = 8;
+for (let part = 0; part < BADGE_PARTS; part++) {
+  test(`every status badge uses one of the three labels of its language (${part + 1}/${BADGE_PARTS})`, async ({ page }) => {
+    for (const r of ROUTES.filter((_, i) => i % BADGE_PARTS === part)) {
+      await page.goto(rel(r.path));
+      const labels = await page.locator('main .badge').evaluateAll((els) => els.map((e) => (e.lastChild?.textContent || '').trim()));
+      for (const l of labels) expect(STATUS_LABELS[r.locale], `badge "${l}" on ${r.path}`).toContain(l);
+    }
+  });
+}
+
+test('the pages together show more than 100 status badges', async ({ request }) => {
   let total = 0;
   for (const r of ROUTES) {
-    await page.goto(rel(r.path));
-    const labels = await page.locator('main .badge').evaluateAll((els) => els.map((e) => (e.lastChild?.textContent || '').trim()));
-    for (const l of labels) expect(STATUS_LABELS[r.locale], `badge "${l}" on ${r.path}`).toContain(l);
-    total += labels.length;
+    const html = await (await request.get(rel(r.path))).text();
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    total += (main.match(/<span class="badge badge-/g) ?? []).length;
   }
   expect(total).toBeGreaterThan(100);
 });
 
 // The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026. The other legal texts are still drafts.
 const REVIEWED = ['privacy', 'cookies'];
-const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme/i;
+const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme|hukuken incelen|rechtlich geprüft|legally reviewed/i;
 
 test('legal pages start with the draft notice, reviewed ones with the date of their text', async ({ page }) => {
   const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft, awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
