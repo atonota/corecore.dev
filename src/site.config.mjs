@@ -117,3 +117,6 @@ export const repositories = [
   { id: 'dev-site', name: 'corecore.dev', url: `${githubOrgUrl}/corecore.dev`, exists: true, licence: 'MIT', empty: false },
   { id: 'app-site', name: 'corecore.app', url: `${githubOrgUrl}/corecore.app`, exists: true, licence: 'MIT', empty: false },
 ];
+
+// The keys of src/product-status.json. That file is the same in every site of the company, so it keeps its own ids.
+export const STATUS_IDS = { product: 'corecore', identity: 'idp-pass' };

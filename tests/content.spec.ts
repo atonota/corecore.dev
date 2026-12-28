@@ -139,7 +139,9 @@ test('product name, domains and repository links live only in the config file', 
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/(^|\s)\/\/.*$/gm, '$1')
-      .replace(/^\s*#.*$/gm, '');
+      .replace(/^\s*#.*$/gm, '')
+      // The shared status file names its products by id; its texts hold no name.
+      .replace(/"(corecore|idp-pass)": \{/g, '');
     for (const needle of ['github.com/atonota', 'atonota.github.io', 'karacaismail.github.io', 'corecore.app', 'corecore.dev']) {
       if (body.includes(needle)) offenders.push(`${file}: ${needle}`);
     }
@@ -162,9 +164,9 @@ test('the Turkish theme button speaks in the reader\'s voice', async ({ page }) 
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page, 'tr');
   const button = page.locator('.theme-toggle');
-  await expect(button).toHaveAccessibleName('Açık temayı kullan');
-  await button.click();
   await expect(button).toHaveAccessibleName('Koyu temayı kullan');
+  await button.click();
+  await expect(button).toHaveAccessibleName('Açık temayı kullan');
   await button.click();
   await expect(button).toHaveAccessibleName('Sistem temasını kullan');
 });
