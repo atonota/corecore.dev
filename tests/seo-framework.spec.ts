@@ -58,14 +58,14 @@ test('canonical, og:url and the JSON-LD page address are one and the same', () =
   expect(problems).toEqual([]);
 });
 
-test('one organisation entity everywhere, linked to its public profile', () => {
+test('one organisation entity everywhere, linked to its public profiles', () => {
   const ids = new Set<string>();
   for (const r of INDEXABLE) {
     const graph = JSON.parse(html(r.path).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '{}')['@graph'] ?? [];
     const org = graph.find((n: any) => n['@type'] === 'Organization');
     ids.add(`${org?.['@id']} ${(org?.sameAs ?? []).join(',')}`);
   }
-  expect([...ids]).toEqual([`${SITE}/#organization https://github.com/atonota`]);
+  expect([...ids]).toEqual([`${SITE}/#organization https://github.com/atonota,https://www.linkedin.com/company/atonota/,https://www.youtube.com/@atonota`]);
 });
 
 test('meta descriptions are unique within each language and 70 to 160 characters long', () => {

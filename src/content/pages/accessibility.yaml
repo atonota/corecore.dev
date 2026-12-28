@@ -2,6 +2,7 @@ id: accessibility
 type: page
 owner: site-team
 legal: true
+written: "2026-12-02"
 sections:
   - { id: target, type: prose }
   - { id: testing, type: prose }

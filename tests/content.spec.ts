@@ -34,23 +34,42 @@ test('home pages keep the real product facts', async ({ page }) => {
   }
 });
 
-test('every status badge uses one of the three labels of its language', async ({ page }) => {
+// One test over every page ran past the time limit on slow WebKit runners, so the pages are checked in parts.
+const BADGE_PARTS = 8;
+for (let part = 0; part < BADGE_PARTS; part++) {
+  test(`every status badge uses one of the three labels of its language (${part + 1}/${BADGE_PARTS})`, async ({ page }) => {
+    for (const r of ROUTES.filter((_, i) => i % BADGE_PARTS === part)) {
+      await page.goto(rel(r.path));
+      const labels = await page.locator('main .badge').evaluateAll((els) => els.map((e) => (e.lastChild?.textContent || '').trim()));
+      for (const l of labels) expect(STATUS_LABELS[r.locale], `badge "${l}" on ${r.path}`).toContain(l);
+    }
+  });
+}
+
+test('the pages together show more than 100 status badges', async ({ request }) => {
   let total = 0;
   for (const r of ROUTES) {
-    await page.goto(rel(r.path));
-    const labels = await page.locator('main .badge').evaluateAll((els) => els.map((e) => (e.lastChild?.textContent || '').trim()));
-    for (const l of labels) expect(STATUS_LABELS[r.locale], `badge "${l}" on ${r.path}`).toContain(l);
-    total += labels.length;
+    const html = await (await request.get(rel(r.path))).text();
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    total += (main.match(/<span class="badge badge-/g) ?? []).length;
   }
   expect(total).toBeGreaterThan(100);
 });
 
-test('legal pages start with the draft notice in their language', async ({ page }) => {
+// The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026. The other legal texts are still drafts.
+const REVIEWED = ['privacy', 'cookies'];
+const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme|hukuken incelen|rechtlich geprüft|legally reviewed/i;
+
+test('legal pages start with the draft notice, reviewed ones with the date of their text', async ({ page }) => {
   const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft, awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
+  const dated: Record<string, string> = { 'de-DE': 'Stand dieses Textes', 'en-GB': 'Date of this text', 'tr-TR': 'Metnin tarihi' };
   for (const r of ROUTES.filter((x) => ['privacy', 'cookies', 'terms', 'accessibility', 'impressum', 'data_processing', 'subprocessors'].includes(x.id))) {
     await page.goto(rel(r.path));
     const first = page.locator('main .notice').first();
-    await expect(first).toContainText(notice[r.locale]);
+    const reviewed = REVIEWED.includes(r.id);
+    expect(r.record.legal_draft === false, `${r.path} is marked as reviewed`).toBe(reviewed);
+    await expect(first).toContainText((reviewed ? dated : notice)[r.locale]);
+    if (reviewed) expect((await page.locator('main').textContent())!.replace(/[\u00ad\u2060\u200b]/g, ''), r.path).not.toMatch(DRAFT_WORDS);
     const order = await page.evaluate(() => {
       const n = document.querySelector('main .notice');
       const h2 = document.querySelector('main h2:not(.sr-only h2)');

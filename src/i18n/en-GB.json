@@ -52,7 +52,9 @@
     "notLiveTitle": "Code ready, installation next",
     "notLiveText": "The {product} code is merged and tested. The environments are not installed yet. We open sign-up and payment once they run.",
     "draftLegalTitle": "Draft, awaiting legal review",
-    "draftLegalText": "This text is a draft. No lawyer has reviewed it yet. It describes the situation on {date}."
+    "draftLegalText": "This text is a draft. No lawyer has reviewed it yet. It describes the situation on {date}.",
+    "legalDateTitle": "Date of this text",
+    "legalDateText": "This text describes the position on {date}."
   },
   "listing": {
     "count": {

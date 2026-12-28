@@ -2,6 +2,7 @@ id: data_processing
 type: page
 owner: site-team
 legal: true
+written: "2026-12-26"
 # Draft agreement page, awaiting legal review. Measures: product code on the main branch (see
 # urun-gercekleri.md, sections 7 and 8, and the deploy notes). Retention values: product code and the
 # owner's decision of 26 December 2026 (sign-in logs 2 years, the upper limit of Law No. 5651).
