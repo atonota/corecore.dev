@@ -34,26 +34,26 @@ test('home pages keep the real product facts', async ({ page }) => {
   }
 });
 
-// One test over every page ran past the time limit on slow WebKit runners, so the pages are checked in parts.
-const BADGE_PARTS = 8;
-for (let part = 0; part < BADGE_PARTS; part++) {
-  test(`every status badge uses one of the three labels of its language (${part + 1}/${BADGE_PARTS})`, async ({ page }) => {
-    for (const r of ROUTES.filter((_, i) => i % BADGE_PARTS === part)) {
-      await page.goto(rel(r.path));
-      const labels = await page.locator('main .badge').evaluateAll((els) => els.map((e) => (e.lastChild?.textContent || '').trim()));
-      for (const l of labels) expect(STATUS_LABELS[r.locale], `badge "${l}" on ${r.path}`).toContain(l);
-    }
-  });
-}
-
-test('the pages together show more than 100 status badges', async ({ request }) => {
-  let total = 0;
-  for (const r of ROUTES) {
-    const html = await (await request.get(rel(r.path))).text();
-    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-    total += (main.match(/<span class="badge badge-/g) ?? []).length;
+test('every status badge uses one of the three labels of its language', async ({ page }) => {
+  // The badges are in the HTML that the server sends; no script writes them. So the browser reads the HTML of
+  // every page without drawing it. Drawing all pages one after another took longer than the time limit in CI.
+  await open(page, 'de');
+  const pages = await page.evaluate(async (urls) => {
+    const read = async (url: string) => {
+      const response = await fetch(url);
+      const main = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('main');
+      return { ok: response.ok && !!main, labels: [...(main?.querySelectorAll('.badge') ?? [])].map((e) => (e.lastChild?.textContent || '').trim()) };
+    };
+    const results: Awaited<ReturnType<typeof read>>[] = [];
+    for (let i = 0; i < urls.length; i += 8) results.push(...(await Promise.all(urls.slice(i, i + 8).map(read))));
+    return results;
+  }, ROUTES.map((r) => r.path));
+  expect(pages).toHaveLength(ROUTES.length);
+  for (const [i, r] of ROUTES.entries()) {
+    expect(pages[i].ok, `${r.path} opens and has a main part`).toBe(true);
+    for (const l of pages[i].labels) expect(STATUS_LABELS[r.locale], `badge "${l}" on ${r.path}`).toContain(l);
   }
-  expect(total).toBeGreaterThan(100);
+  expect(pages.flatMap((p) => p.labels).length).toBeGreaterThan(100);
 });
 
 // The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026. The other legal texts are still drafts.
