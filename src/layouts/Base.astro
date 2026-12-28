@@ -166,8 +166,9 @@ const theme = {
             var open = b.getAttribute('aria-expanded') !== 'true';
             if (open) closeOthers(b);
             setOpen(b, open);
-            // The page may have scrolled behind the open menu: its button stays in view.
-            if (!open && isMenu(b)) b.scrollIntoView({ block: 'nearest' });
+            // Beside the consent banner the page may have scrolled behind the open menu (global.css). If that
+            // took the button off the screen, bring it back; else the page stays where it is.
+            if (!open && isMenu(b) && d.hasAttribute('data-consent-open') && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: 'nearest' });
           });
         });
         // While the consent banner is shown, the open menu lies above it and above the page (global.css).

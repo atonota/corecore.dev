@@ -216,6 +216,18 @@ test.describe('open menu on a first visit, while the consent banner is shown', (
     });
   }
 
+  test('closing the menu leaves the page where it was while the menu button is in view', async ({ page }) => {
+    await firstVisit(page, { width: 1100, height: 700 }, 200);
+    await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+    // A press in the page itself: the click of the test tool may scroll the page first.
+    const press = () => toggle(page).evaluate((el: HTMLElement) => el.click());
+    await press();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+    await press();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(1500);
+  });
+
   test('focus or a press on the banner closes the menu, so the banner is whole again', async ({ page }) => {
     await firstVisit(page, { width: 390, height: 844 });
     await toggle(page).click();
@@ -242,4 +254,17 @@ test.describe('open menu on a first visit, while the consent banner is shown', (
     await expect(more).toHaveAttribute('aria-expanded', 'false');
     await expect(more).toBeFocused();
   });
+});
+
+test('without the consent banner, closing the menu does not scroll the page back to its button', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, pagePath('home', 'tr-TR'));
+  await expect(page.locator('[data-consent]')).toBeHidden();
+  const menu = page.locator('.nav-toggle');
+  await menu.click();
+  await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+  await menu.evaluate((el: HTMLElement) => el.click());
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300);
 });
