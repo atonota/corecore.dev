@@ -15,8 +15,10 @@
   --window-edge: min(var(--gutter), 4vw);
   --window-pad: min(var(--gutter), 5vw);
   --z-window: 60;
-  /* The skip links lie above the consent banner, which may cover the whole screen with very large text. */
+  /* The skip links lie above the consent banner, which may cover the whole screen with very large text.
+     The menu that the visitor opened lies between them. */
   --z-consent: 50;
+  --z-menu: 52;
   --z-skip: 55;
   --icon: 1.25rem;
   --mark: 1.75rem;
@@ -500,6 +502,26 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+}
+
+/* While the consent banner is shown, the open menu lies above it, stays on the screen and scrolls inside
+   itself, so the banner never covers a menu entry. The script closes the menu when the visitor leaves it. */
+html[data-consent-open] .site-header:has(.site-nav[data-open]) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-menu);
+}
+
+html[data-consent-open] .header-main:has(.site-nav[data-open]) {
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The banner covers nothing of the open menu, so the page keeps no room for it and stays still behind the menu. */
+html[data-consent-open]:has(.site-nav[data-open]) {
+  scroll-padding-block-end: 0px;
 }
 
 .header-wrap {
