@@ -1,4 +1,7 @@
 {
+  "productStatus": {
+    "checked": "Ürün durumlarını {date} günü kontrol ettik."
+  },
   "meta": {
     "skip": "İçeriğe geç",
     "homeName": "Ana sayfa",
