@@ -51,21 +51,32 @@ translations:
 
       ## Status einer Firma
 
-      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen.
+      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen. Eine Ausnahme gilt nach dem Vertragsende: Der Kunde kann die Beendigung innerhalb von 32 Tagen zurücknehmen. Mehr dazu steht im [Vertrag zur Auftragsverarbeitung](/~page/data_processing).
 
       ## Austritt
 
       - Die Administratorin fordert ein Paket mit allen Datensätzen und Anhängen an. Nur sie erhält das Paket, höchstens fünfmal pro Stunde.
-      - Schließt die Organisation, werden das Team deaktiviert und die Sitzungen beendet. Die Daten bleiben erhalten. Endet der Vertrag, geben wir die Daten zurück oder löschen sie.
+      - Schließt die Organisation, werden das Team deaktiviert und die Sitzungen beendet. Beim Schließen selbst werden keine Daten gelöscht. Endet der Vertrag, geben wir die Daten zurück oder löschen sie.
       - Geteilte Links einer geschlossenen Firma funktionieren nicht mehr.
-      - Freigegebene Datensätze ohne rechtliche Sperre werden nach ihrer Aufbewahrungsfrist gelöscht. Ein Systemverwalter startet das von Hand.
+      - Freigegebene Datensätze ohne rechtliche Sperre werden nach ihrer Aufbewahrungsfrist gelöscht. Ein „System Manager“ startet das von Hand.
       - Die Zahl der gelöschten Datensätze steht in der Firmenhistorie.
 
-      Das vollständige Löschen einer Site samt Datenbank beim Austritt beschreiben wir hier nicht. Dafür gibt es noch keinen Code.
+      ### Die Site einer geschlossenen Firma
+
+      Schließt eine Firma, sichert das System jede ihrer Sites. Die Sicherung liegt an einem eigenen Ort außerhalb der Site. Das System prüft die Sicherung und archiviert die Site. Eine archivierte Site läuft nicht mehr.
+
+      Die Aufbewahrungsfrist dieser Site beträgt 32 Tage nach dem Vertragsende. Die Sicherungen löschen wir spätestens nach weiteren 180 Tagen. Nach dieser Frist startet ein „System Manager“ aus unserem Team die Löschung von Hand. Diese Person verwaltet das Hosting-Panel. Das System löscht:
+
+      - alle Sicherungen und archivierten Sites
+      - gespeicherte Passwörter
+      - die Schlüssel für verschlüsselte Daten
+      - die Verbindungsdaten im Anmeldedienst
+
+      Rechnungsdaten bleiben erhalten. Bei einer rechtlichen Sperre löscht das System nichts. Eine zeitgesteuerte Löschung gibt es noch nicht.
 
       ## Stand
 
-      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+      Der Code ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Rücknahme, Herunterladen nach dem Vertragsende und die E-Mail nach der Löschung sind noch nicht im Code. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
 
       Mehr dazu unter [Mandantenfähigkeit](/~features/multi-tenancy), [Abonnement und Abrechnung](/~features/billing) und [Unternehmensfunktionen](/~features/enterprise).
   en-GB:
@@ -112,21 +123,32 @@ translations:
 
       ## Company status
 
-      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed.
+      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed. There is one exception after the contract ends: the customer can withdraw the cancellation within 32 days. The [data processing agreement](/~page/data_processing) says more.
 
       ## Leaving
 
       - The administrator requests one package with all records and attachments. Only she receives it, at most five times per hour.
-      - When the organisation closes, the team is disabled and sessions are ended. The data is kept. When the contract ends, we return or delete the data.
+      - When the organisation closes, the team is disabled and sessions are ended. Closing itself deletes no data. When the contract ends, we return or delete the data.
       - Share links of a closed company stop working.
-      - Approved records without a legal hold are purged after their retention period. A system manager starts this by hand.
+      - Approved records without a legal hold are purged after their retention period. A “System Manager” starts this by hand.
       - The number of deleted records is written to the company history.
 
-      We do not describe a full deletion of the site and its database on exit here. There is no code for it yet.
+      ### The site of a closed company
+
+      When a company closes, the system backs up each of its sites. The backup is kept in a separate place outside the site. The system checks the backup and archives the site. An archived site no longer runs.
+
+      The retention period of this site is 32 days after the contract ends. We delete the backups no later than a further 180 days after that. After this period, a “System Manager” from our team starts the deletion by hand. This person administers the hosting panel. The system deletes:
+
+      - all backups and archived sites
+      - stored passwords
+      - the keys that open encrypted data
+      - the connection records in the sign-in service
+
+      Billing records stay. Under a legal hold, the system deletes nothing. There is no scheduled deletion yet.
 
       ## Status
 
-      The code is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+      The code is merged into the main branch of the product repository and covered by tests. Withdrawing, downloading after the contract ends and the email after deletion are not in the code yet. The environments are not installed yet. Our DevOps lead carries out the installation.
 
       More on [multi-tenancy](/~features/multi-tenancy), [subscriptions and billing](/~features/billing) and [enterprise features](/~features/enterprise).
   tr-TR:
@@ -173,21 +195,32 @@ translations:
 
       ## Şirketin durumu
 
-      Bir şirket etkin, askıda ya da kapalı olur. Askıya alınan şirket yeniden açılabilir. Kapalı şirket bir daha açılmaz.
+      Bir şirket etkin, askıda ya da kapalı olur. Askıya alınan şirket yeniden açılabilir. Kapalı şirket kapalı kalır. Bunun tek istisnası vardır. Sözleşme bitince müşteri 32 gün içinde vazgeçebilir. Ayrıntılar [veri işleme sözleşmesindedir](/~page/data_processing).
 
       ## Kiracı ayrılınca
 
       - Yönetici bütün kayıtları ve ekleri tek bir paket olarak ister. Paketi yalnız bu yönetici alır. Yönetici bir saatte en fazla 5 paket isteyebilir.
-      - Kurum kapanınca ekip erişimi kapanır. Açık oturumlar sona erer. Veriler silinmez. Sözleşme bitince verileri geri veririz ya da sileriz.
+      - Kurum kapanınca ekip erişimi kapanır. Açık oturumlar sona erer. Kapatma anında hiçbir veri silinmez. Sözleşme bitince verileri geri veririz ya da sileriz.
       - Kapalı şirketin paylaşım bağlantıları çalışmaz.
-      - Saklama süresi dolan onaylı kayıtlar silinir. Yasal saklama kuralı olan kayıtlar silinmez. Bu silme işini sistem yöneticisi elle başlatır.
+      - Saklama süresi dolan onaylı kayıtlar silinir. Yasal saklama kuralı olan kayıtlar silinmez. Bu silme işini bir “System Manager” elle başlatır.
       - Silinen kayıtların sayısı şirketin geçmişine yazılır.
 
-      Ayrılırken sitenin ve veritabanının tamamen silinmesi için henüz kod yok. Bu yüzden bu sayfa o işi anlatmaz.
+      ### Kapanan şirketin sitesi
+
+      Şirket kapanınca sistem her sitenin yedeğini alır. Yedek, sitenin dışında ayrı bir yerde durur. Sistem yedeği doğrular ve siteyi arşivler. Arşivlenen site artık çalışmaz.
+
+      Bu sitenin saklama süresi, sözleşme bittikten sonraki 32 gündür. Yedekleri bundan sonraki en geç 180 gün içinde sileriz. Süre dolunca ekibimizden bir “System Manager” silmeyi elle başlatır. Bu kişi barındırma panelinin yöneticisidir. Sistem şunları siler:
+
+      - bütün yedekler ve arşivlenen siteler
+      - kayıtlı parolalar
+      - şifreli veriyi açan anahtarlar
+      - giriş hizmetindeki bağlantı kayıtları
+
+      Fatura kayıtları kalır. Yasal saklama kuralı varsa sistem hiçbir şey silmez. Kendiliğinden çalışan bir silme henüz yoktur.
 
       ## Bugünkü durum
 
-      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+      Kod ürün deposunun ana dalında. Kodu testler denetliyor. Vazgeçme, sözleşme bittikten sonra indirme ve silme e-postası henüz kodda yoktur. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
 
       Ayrıntılar şu sayfalardadır:
 
