@@ -37,7 +37,7 @@ translations:
 
       ## Status einer Firma
 
-      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen. Eine Ausnahme gilt nach dem Vertragsende: Der Kunde kann die Beendigung innerhalb von 32 Tagen zurücknehmen. Mehr dazu steht im [Vertrag](/~page/data_processing). Nur der Identitätsdienst darf den Status ändern.
+      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen. Eine Ausnahme gilt nach dem Vertragsende: Der Kunde kann die Beendigung innerhalb von 32 Tagen zurücknehmen. Mehr dazu steht im [Vertrag zur Auftragsverarbeitung](/~page/data_processing). Nur der Identitätsdienst darf den Status ändern.
 
       ## Wiederverkäufer
 
@@ -45,7 +45,7 @@ translations:
 
       ## Stand
 
-      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
+      Der Code für diese Funktionen ist im Hauptzweig des Produkt-Repositorys zusammengeführt und durch Tests abgedeckt. Rücknahme, Herunterladen nach dem Vertragsende und die E-Mail nach der Löschung sind noch nicht im Code. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
     faq:
       - q: Teilen sich zwei Firmen eine Datenbank?
         a: Nein. Jede Firma hat eine eigene Site mit eigener Datenbank.
@@ -84,7 +84,7 @@ translations:
 
       ## Company status
 
-      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed. There is one exception after the contract ends: the customer can withdraw the cancellation within 32 days. The [agreement](/~page/data_processing) says more. Only the identity service may change the status.
+      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed. There is one exception after the contract ends: the customer can withdraw the cancellation within 32 days. The [data processing agreement](/~page/data_processing) says more. Only the identity service may change the status.
 
       ## Resellers
 
@@ -92,7 +92,7 @@ translations:
 
       ## Status
 
-      The code for these features is merged into the main branch of the product repository and covered by tests. The environments are not installed yet. Our DevOps lead carries out the installation.
+      The code for these features is merged into the main branch of the product repository and covered by tests. Withdrawing, downloading after the contract ends and the email after deletion are not in the code yet. The environments are not installed yet. Our DevOps lead carries out the installation.
     faq:
       - q: Do two companies share a database?
         a: No. Every company has its own site with its own database.
@@ -137,7 +137,7 @@ translations:
 
       ## Şirketin durumu
 
-      Bir şirketin üç durumu vardır: etkin, askıda ve kapalı. Askıdaki şirket yeniden açılabilir. Sözleşme bitince müşteri 32 gün içinde vazgeçebilir. Bu süreden sonra kapalı şirket bir daha açılmaz. Ayrıntılar [sözleşmededir](/~page/data_processing). Durumu yalnız kimlik hizmeti değiştirir.
+      Bir şirketin üç durumu vardır: etkin, askıda ve kapalı. Askıdaki şirket yeniden açılabilir. Kapalı şirket kapalı kalır. Bunun tek istisnası vardır. Sözleşme bitince müşteri 32 gün içinde vazgeçebilir. Ayrıntılar [veri işleme sözleşmesindedir](/~page/data_processing). Durumu yalnız kimlik hizmeti değiştirir.
 
       ## Bayiler
 
@@ -145,7 +145,7 @@ translations:
 
       ## Bugünkü durum
 
-      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
+      Bu özelliklerin kodu ürün deposunun ana dalında. Kodu testler denetliyor. Vazgeçme, sözleşme bittikten sonra indirme ve silme e-postası henüz kodda yoktur. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.
     faq:
       - q: İki şirket aynı veritabanını kullanır mı?
         a: Hayır. Her şirketin kendi sitesi ve kendi veritabanı vardır.

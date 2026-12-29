@@ -57,7 +57,7 @@ translations:
           - Alle Personen mit Zugriff auf die Daten sind zur Vertraulichkeit verpflichtet.
           - Wir unterstützen den Kunden bei Anfragen betroffener Personen, zum Beispiel bei Auskunft, Berichtigung und Löschung.
           - Eine Datenschutzverletzung melden wir dem Kunden unverzüglich. Der Abschnitt „Datenschutzverletzungen“ beschreibt die Einzelheiten.
-          - Nach Vertragsende entscheidet der Kunde: Wir geben alle personenbezogenen Daten zurück oder löschen sie. Mit dem Vertragsende endet der Zugang. Der Kunde kann innerhalb von 32 Tagen die Beendigung zurücknehmen oder seine Daten herunterladen. Nach 32 Tagen löschen wir die Daten. Die Sicherungen löschen wir spätestens innerhalb von weiteren 180 Tagen. Ist alles gelöscht, senden wir dem Kunden eine E-Mail. Daten, die wir gesetzlich aufbewahren müssen, bleiben erhalten.
+          - Nach Vertragsende entscheidet der Kunde: Wir geben alle personenbezogenen Daten zurück oder löschen sie. Mit dem Vertragsende endet der Zugang. Der Kunde kann innerhalb von 32 Tagen die Beendigung zurücknehmen oder seine Daten herunterladen. Nach 32 Tagen löschen wir die Daten. Die Sicherungen löschen wir spätestens nach weiteren 180 Tagen. Ist alles gelöscht, senden wir dem Kunden eine E-Mail. Daten, die wir gesetzlich aufbewahren müssen, bleiben erhalten.
       breach:
         title: Datenschutzverletzungen
         md: |
@@ -159,7 +159,7 @@ translations:
           - Everyone with access to the data is bound by confidentiality.
           - We help the customer with requests from data subjects, for example for access, rectification and erasure.
           - We report a personal data breach to the customer without undue delay. The section “Personal data breaches” gives the details.
-          - When the contract ends, the customer decides: we return all personal data or delete it. When the contract ends, access stops. Within 32 days, the customer can withdraw the cancellation or download the data. After 32 days, we delete the data. We delete the backups within a further 180 days at the latest. When the deletion is complete, we send the customer an email. We keep the records that the law requires us to keep.
+          - When the contract ends, the customer decides: we return all personal data or delete it. When the contract ends, access stops. Within 32 days, the customer can withdraw the cancellation or download the data. After 32 days, we delete the data. We delete the backups no later than a further 180 days after that. When the deletion is complete, we send the customer an email. We keep the records that the law requires us to keep.
       breach:
         title: Personal data breaches
         md: |
