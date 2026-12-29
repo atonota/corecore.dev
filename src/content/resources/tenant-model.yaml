@@ -51,7 +51,7 @@ translations:
 
       ## Status einer Firma
 
-      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen.
+      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen. Eine Ausnahme gilt nach dem Vertragsende: Der Kunde kann die Beendigung innerhalb von 32 Tagen zurücknehmen. Mehr dazu steht im [Vertrag](/~page/data_processing).
 
       ## Austritt
 
@@ -123,7 +123,7 @@ translations:
 
       ## Company status
 
-      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed.
+      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed. There is one exception after the contract ends: the customer can withdraw the cancellation within 32 days. The [agreement](/~page/data_processing) says more.
 
       ## Leaving
 
@@ -195,7 +195,7 @@ translations:
 
       ## Şirketin durumu
 
-      Bir şirket etkin, askıda ya da kapalı olur. Askıya alınan şirket yeniden açılabilir. Kapalı şirket bir daha açılmaz.
+      Bir şirket etkin, askıda ya da kapalı olur. Askıya alınan şirket yeniden açılabilir. Sözleşme bitince müşteri 32 gün içinde vazgeçebilir. Bu süreden sonra kapalı şirket bir daha açılmaz. Ayrıntılar [sözleşmededir](/~page/data_processing).
 
       ## Kiracı ayrılınca
 

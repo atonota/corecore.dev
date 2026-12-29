@@ -3,7 +3,8 @@ type: page
 owner: site-team
 legal: true
 # Reviewed by a lawyer (owner, 29 December 2026).
-# The breach section was expanded at the lawyer's request on the same day. If its meaning changes, show it to the lawyer again.
+# The breach section was expanded at the lawyer's request on the same day. The deletion periods (32 days, then at most
+# 180 days for backups) were approved by the lawyer on the same day. If their meaning changes, show it to the lawyer again.
 legal_draft: false
 written: "2026-12-29"
 # Measures: product code on the main branch (see
@@ -56,7 +57,7 @@ translations:
           - Alle Personen mit Zugriff auf die Daten sind zur Vertraulichkeit verpflichtet.
           - Wir unterstützen den Kunden bei Anfragen betroffener Personen, zum Beispiel bei Auskunft, Berichtigung und Löschung.
           - Eine Datenschutzverletzung melden wir dem Kunden unverzüglich. Der Abschnitt „Datenschutzverletzungen“ beschreibt die Einzelheiten.
-          - Nach Vertragsende entscheidet der Kunde: Wir geben alle personenbezogenen Daten zurück oder löschen sie. Die Site des Kunden archivieren wir. Die Sicherungen der archivierten Site bewahren wir mindestens 6 Monate auf, danach löschen wir auch sie.
+          - Nach Vertragsende entscheidet der Kunde: Wir geben alle personenbezogenen Daten zurück oder löschen sie. Mit dem Vertragsende endet der Zugang. Der Kunde kann innerhalb von 32 Tagen die Beendigung zurücknehmen oder seine Daten herunterladen. Nach 32 Tagen löschen wir die Daten. Die Sicherungen löschen wir spätestens innerhalb von weiteren 180 Tagen. Ist alles gelöscht, senden wir dem Kunden eine E-Mail. Daten, die wir gesetzlich aufbewahren müssen, bleiben erhalten.
       breach:
         title: Datenschutzverletzungen
         md: |
@@ -123,7 +124,7 @@ translations:
           - **Protokoll der KI-Aktionen:** mindestens 365 Tage.
           - **KI-Vorschläge:** 30 Tage nach der Entscheidung oder nach ihrem Ablauf.
           - **Verlauf der KI-Gespräche:** 90 Tage.
-          - **Sicherungen archivierter Websites:** mindestens 6 Monate.
+          - **Daten nach Vertragsende:** 32 Tage, Sicherungen danach höchstens weitere 180 Tage.
           - **Gelöschte Konten:** Das System anonymisiert die Angaben, die eine Person erkennbar machen. Geschäftsunterlagen bleiben erhalten.
       request:
         title: Fragen zum Vertrag
@@ -158,7 +159,7 @@ translations:
           - Everyone with access to the data is bound by confidentiality.
           - We help the customer with requests from data subjects, for example for access, rectification and erasure.
           - We report a personal data breach to the customer without undue delay. The section “Personal data breaches” gives the details.
-          - When the contract ends, the customer decides: we return all personal data or delete it. We archive the customer's site. We keep the backups of the archived site for at least 6 months, then we delete them too.
+          - When the contract ends, the customer decides: we return all personal data or delete it. When the contract ends, access stops. Within 32 days, the customer can withdraw the cancellation or download the data. After 32 days, we delete the data. We delete the backups within a further 180 days at the latest. When the deletion is complete, we send the customer an email. We keep the records that the law requires us to keep.
       breach:
         title: Personal data breaches
         md: |
@@ -225,7 +226,7 @@ translations:
           - **Log of AI actions:** at least 365 days.
           - **AI proposals:** 30 days after the decision or after they expire.
           - **History of AI conversations:** 90 days.
-          - **Backups of archived sites:** at least 6 months.
+          - **Data after the contract ends:** 32 days, then backups for at most a further 180 days.
           - **Deleted accounts:** the system anonymises the details that identify a person. Business records are kept.
       request:
         title: Questions about the agreement
@@ -260,7 +261,7 @@ translations:
           - Verilere erişen herkes bilgileri gizli tutmak zorundadır.
           - Kişiler verileri için başvurursa müşteriye yardım ederiz. Örneğin kişi bilgi almak, düzeltmek ya da silmek isteyebilir.
           - Bir veri ihlalini öğrenince müşteriye gecikmeden haber veririz. Ayrıntılar “Veri ihlali” bölümündedir.
-          - Sözleşme bitince müşteri karar verir. Bütün kişisel verileri geri veririz ya da sileriz. Müşterinin sitesini arşivleriz. Arşivlenen sitenin yedeklerini en az 6 ay saklarız. Sonra yedekleri de sileriz.
+          - Sözleşme bitince müşteri karar verir. Bütün kişisel verileri geri veririz ya da sileriz. Sözleşme bitince erişim durur. Müşteri 32 gün içinde vazgeçebilir ya da verilerini indirebilir. 32 gün dolunca verileri sileriz. Yedekleri de bundan sonraki en geç 180 gün içinde sileriz. Silme bitince müşteriye e-posta göndeririz. Yasanın saklamamızı istediği kayıtlar kalır.
       breach:
         title: Veri ihlali
         md: |
@@ -329,7 +330,7 @@ translations:
           - Yapay zekâ işlemlerinin kaydını en az 365 gün saklar.
           - Yapay zekâ önerilerini karardan ya da sürelerinin dolmasından sonra 30 gün saklar.
           - Yapay zekâ konuşmalarının geçmişini 90 gün saklar.
-          - Arşivlenen sitelerin yedeklerini en az 6 ay saklar.
+          - Sözleşmesi biten müşterinin verilerini 32 gün saklar. Yedekleri bundan sonra en çok 180 gün saklar.
           - Bir hesap silinince kişiyi tanıtan bilgileri anonim yapar. Anonim, bilginin artık kimseyi göstermemesidir. Sistem iş kayıtlarını korur.
       request:
         title: Sözleşme hakkında sorular

@@ -37,7 +37,7 @@ translations:
 
       ## Status einer Firma
 
-      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen. Nur der Identitätsdienst darf den Status ändern.
+      Eine Firma ist aktiv, gesperrt oder geschlossen. Eine gesperrte Firma lässt sich wieder öffnen. Eine geschlossene Firma bleibt geschlossen. Eine Ausnahme gilt nach dem Vertragsende: Der Kunde kann die Beendigung innerhalb von 32 Tagen zurücknehmen. Mehr dazu steht im [Vertrag](/~page/data_processing). Nur der Identitätsdienst darf den Status ändern.
 
       ## Wiederverkäufer
 
@@ -84,7 +84,7 @@ translations:
 
       ## Company status
 
-      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed. Only the identity service may change the status.
+      A company is active, suspended or closed. A suspended company can be reopened. A closed company stays closed. There is one exception after the contract ends: the customer can withdraw the cancellation within 32 days. The [agreement](/~page/data_processing) says more. Only the identity service may change the status.
 
       ## Resellers
 
@@ -137,7 +137,7 @@ translations:
 
       ## Şirketin durumu
 
-      Bir şirketin üç durumu vardır: etkin, askıda ve kapalı. Askıdaki şirket yeniden açılabilir. Kapalı şirket kapalı kalır. Durumu yalnız kimlik hizmeti değiştirir.
+      Bir şirketin üç durumu vardır: etkin, askıda ve kapalı. Askıdaki şirket yeniden açılabilir. Sözleşme bitince müşteri 32 gün içinde vazgeçebilir. Bu süreden sonra kapalı şirket bir daha açılmaz. Ayrıntılar [sözleşmededir](/~page/data_processing). Durumu yalnız kimlik hizmeti değiştirir.
 
       ## Bayiler
 
