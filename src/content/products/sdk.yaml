@@ -134,7 +134,7 @@ translations:
         text: "Das System sperrt das Konto und anonymisiert danach die Felder, die eine Person erkennbar machen. Geschäftsdatensätze bleiben erhalten."
       tenant-exit:
         title: "Austritt eines Mandanten"
-        text: "Die Administration lädt alle Datensätze und Anhänge als ein Archiv herunter. Schließt die Firma, endet jeder Zugriff. Die Daten bleiben erhalten."
+        text: "Die Administration lädt alle Datensätze und Anhänge als ein Archiv herunter. Schließt die Firma, endet jeder Zugriff. Die Daten bleiben erhalten. Endet der Vertrag, geben wir die Daten zurück oder löschen sie."
       terms-record:
         title: "Nachweis der Zustimmung"
         text: "Das System speichert, welcher Fassung der Bedingungen eine Person zugestimmt hat. Der Eintrag lässt sich nicht ändern. Eine API dafür gibt es noch nicht."
@@ -256,7 +256,7 @@ translations:
         text: "The system disables the account and then anonymises the fields that identify the person. Business records are kept."
       tenant-exit:
         title: "When a tenant leaves"
-        text: "An administrator downloads all records and attachments as one archive. When the company closes, all access stops. The data is kept."
+        text: "An administrator downloads all records and attachments as one archive. When the company closes, all access stops. The data is kept. When the contract ends, we return or delete the data."
       terms-record:
         title: "Record of accepted terms"
         text: "The system stores which version of the terms a person accepted. The entry cannot be changed. There is no API for it yet."
@@ -378,7 +378,7 @@ translations:
         text: "Sistem önce hesabı kapatır. Sonra kişiyi tanıtan alanları anonim yapar. İş kayıtları yerinde kalır."
       tenant-exit:
         title: "Kiracı ayrılınca"
-        text: "Yönetici bütün kayıtları ve ekleri tek bir arşiv olarak indirir. Şirket kapanınca bütün erişim durur. Veriler silinmez."
+        text: "Yönetici bütün kayıtları ve ekleri tek bir arşiv olarak indirir. Şirket kapanınca bütün erişim durur. Veriler silinmez. Sözleşme bitince verileri geri veririz ya da sileriz."
       terms-record:
         title: "Koşul onayı kaydı"
         text: "Sistem kişinin hangi koşul sürümünü onayladığını saklar. Bu kayıt değiştirilemez. Bu kaydı açan API henüz yok."

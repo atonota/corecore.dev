@@ -43,7 +43,7 @@ translations:
       - Wird eine Organisation geschlossen, sperrt das System ihr Team und beendet die offenen Sitzungen.
       - Personen, deren Teams alle geschlossen sind, können sich nicht mehr anmelden.
       - Freigabelinks der geschlossenen Firma funktionieren nicht mehr.
-      - Die Daten bleiben erhalten. Das Schließen löscht nichts.
+      - Die Daten bleiben erhalten. Das Schließen löscht nichts. Endet der Vertrag, geben wir die Daten zurück oder löschen sie.
 
       Vor dem Schließen kann die Firma ihre Daten mitnehmen. Wie das geht, steht im Leitfaden [Daten exportieren](/~resources/kb-data-export).
 
@@ -94,7 +94,7 @@ translations:
       - When an organisation is closed, the system disables its team and ends the open sessions.
       - People whose teams are all closed can no longer sign in.
       - Share links of the closed company stop working.
-      - The data is kept. Closing deletes nothing.
+      - The data is kept. Closing deletes nothing. When the contract ends, we return or delete the data.
 
       Before closing, the company can take its data with it. The guide [exporting data](/~resources/kb-data-export) explains how.
 
@@ -145,7 +145,7 @@ translations:
       - Bir kurum kapanınca sistem kurumun ekibini kapatır. Sistem açık oturumları da kapatır.
       - Bir kişinin bütün ekipleri kapandıysa o kişi artık giriş yapamaz.
       - Kapanan şirketin paylaşım bağlantıları artık çalışmaz.
-      - Veriler saklanır. Kurumu kapatmak hiçbir veriyi silmez.
+      - Veriler saklanır. Kurumu kapatmak hiçbir veriyi silmez. Sözleşme bitince verileri geri veririz ya da sileriz.
 
       Şirket kapanmadan önce verilerini alabilir. Bunun yolunu [verileri dışa aktarma](/~resources/kb-data-export) rehberi anlatır.
 

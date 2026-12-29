@@ -56,7 +56,7 @@ translations:
       ## Austritt
 
       - Die Administratorin fordert ein Paket mit allen Datensätzen und Anhängen an. Nur sie erhält das Paket, höchstens fünfmal pro Stunde.
-      - Schließt die Organisation, werden das Team deaktiviert und die Sitzungen beendet. Die Daten bleiben erhalten.
+      - Schließt die Organisation, werden das Team deaktiviert und die Sitzungen beendet. Die Daten bleiben erhalten. Endet der Vertrag, geben wir die Daten zurück oder löschen sie.
       - Geteilte Links einer geschlossenen Firma funktionieren nicht mehr.
       - Freigegebene Datensätze ohne rechtliche Sperre werden nach ihrer Aufbewahrungsfrist gelöscht. Ein Systemverwalter startet das von Hand.
       - Die Zahl der gelöschten Datensätze steht in der Firmenhistorie.
@@ -117,7 +117,7 @@ translations:
       ## Leaving
 
       - The administrator requests one package with all records and attachments. Only she receives it, at most five times per hour.
-      - When the organisation closes, the team is disabled and sessions are ended. The data is kept.
+      - When the organisation closes, the team is disabled and sessions are ended. The data is kept. When the contract ends, we return or delete the data.
       - Share links of a closed company stop working.
       - Approved records without a legal hold are purged after their retention period. A system manager starts this by hand.
       - The number of deleted records is written to the company history.
@@ -178,7 +178,7 @@ translations:
       ## Kiracı ayrılınca
 
       - Yönetici bütün kayıtları ve ekleri tek bir paket olarak ister. Paketi yalnız bu yönetici alır. Yönetici bir saatte en fazla 5 paket isteyebilir.
-      - Kurum kapanınca ekip erişimi kapanır. Açık oturumlar sona erer. Veriler silinmez.
+      - Kurum kapanınca ekip erişimi kapanır. Açık oturumlar sona erer. Veriler silinmez. Sözleşme bitince verileri geri veririz ya da sileriz.
       - Kapalı şirketin paylaşım bağlantıları çalışmaz.
       - Saklama süresi dolan onaylı kayıtlar silinir. Yasal saklama kuralı olan kayıtlar silinmez. Bu silme işini sistem yöneticisi elle başlatır.
       - Silinen kayıtların sayısı şirketin geçmişine yazılır.
