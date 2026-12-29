@@ -37,7 +37,7 @@ interface Props {
 
 const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, language, trail } = Astro.props;
 const { locale } = ctx;
-const fullTitle = home ? `${site.productName}: ${title}` : `${title} · ${site.productName}`;
+const fullTitle = home ? `${site.productName}: ${title}` : `${title} | ${site.productName}`;
 const theme = {
   light: ctx.t('meta.themeToLight'),
   dark: ctx.t('meta.themeToDark'),
