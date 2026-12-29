@@ -7,6 +7,16 @@ import { blockVendors, open } from './helpers';
 
 test.use({ storageState: UNDECIDED_CONSENT });
 
+// WebKit under test, on a busy machine, sends some presses after a scroll to another place than the one under the
+// pointer. Such a press says nothing about the page, so it is made again until it lands in the main content where the pointer stands.
+async function pressAt(page: Page, x: number, y: number) {
+  await expect.poll(async () => {
+    await page.evaluate(() => addEventListener('mousedown', (e) => { document.documentElement.dataset.hit = String(e.target === document.elementFromPoint(e.clientX, e.clientY) && !!(e.target as Element).closest('main')); }, { once: true, capture: true }));
+    await page.mouse.click(x, y);
+    return page.evaluate(() => document.documentElement.dataset.hit);
+  }, { message: 'the press lands in the main content where the pointer stands' }).toBe('true');
+}
+
 const REJECT = '[data-consent-none]';
 const BANNER = '#consent-banner';
 const VIEWS = [[320, 640], [640, 320], [1280, 800]] as const;
@@ -252,7 +262,7 @@ test('after a press on the text Tab goes on from that text, not from the top of 
     const r = range.getClientRects()[0];
     return { x: r.left + 4, y: r.top + r.height / 2 };
   });
-  await page.mouse.click(point.x, point.y);
+  await pressAt(page, point.x, point.y);
   await page.keyboard.press(keys(browserName).next);
   expect(await page.evaluate(() => !!(document.querySelector('[data-pressed]')!.compareDocumentPosition(document.activeElement!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
 });
@@ -279,7 +289,7 @@ for (const [width, height] of [[320, 640], [1280, 800]] as const) {
           const r = range.getBoundingClientRect();
           return { x: r.left + r.width / 2, y: r.top + r.height / 2, link: Number(link.dataset.nr) };
         }, side);
-        await page.mouse.click(spot.x, spot.y);
+        await pressAt(page, spot.x, spot.y);
         await expect(page.locator('main')).toBeFocused();
         const y = await page.evaluate(() => scrollY);
         await page.keyboard.press(key);
@@ -299,7 +309,7 @@ for (const [width, height] of [[320, 640], [1280, 800]] as const) {
         const b = r.getBoundingClientRect();
         return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
       });
-      await page.mouse.click(words.x, words.y);
+      await pressAt(page, words.x, words.y);
       await scrollTo(page, 0.9);
       const p = await plan(page);
       await page.keyboard.press(next);
@@ -314,7 +324,7 @@ for (const [width, height] of [[320, 640], [1280, 800]] as const) {
     for (const share of [0.3, 0.5, 0.7]) {
       await scrollTo(page, share);
       const y = await page.evaluate(() => scrollY);
-      await page.mouse.click(3, height / 2);
+      await pressAt(page, 3, height / 2);
       await page.keyboard.press(keys(browserName).next);
       await page.waitForTimeout(100);
       const f = await focused(page);
@@ -340,7 +350,7 @@ for (const spot of ['between the columns', 'under the list', 'at the edge'] as c
       if (spot === 'under the list') return { x: list.left + list.width / 2, y: Math.min(innerHeight - 5, list.bottom + 20) };
       return { x: text.right <= list.left ? list.left - 8 : list.right + 8, y: innerHeight / 2 };
     }, spot);
-    await page.mouse.click(at.x, at.y);
+    await pressAt(page, at.x, at.y);
     await expect(page.locator('main')).toBeFocused();
     let y = await page.evaluate(() => scrollY);
     for (let i = 1; i <= 6; i++) {
@@ -376,7 +386,7 @@ for (const where of ['on the empty rest of the line', 'on the first letter behin
         const r = [...link.getClientRects()].at(-1)!;
         return { x: r.right + (where === 'on the first letter behind the link' ? 2 : 20), y: r.top + r.height / 2, link: Number(link.dataset.nr) };
       }, where);
-      await page.mouse.click(spot.x, spot.y);
+      await pressAt(page, spot.x, spot.y);
       await expect(page.locator('main')).toBeFocused();
       await page.keyboard.press(key);
       await page.waitForTimeout(100);
@@ -407,7 +417,7 @@ test('a press left of a line that begins with a link: Tab goes to that link', as
       const r = link.getBoundingClientRect();
       return { x: r.left - 20, y: r.top + r.height / 2, link: Number(link.dataset.nr) };
     });
-    await page.mouse.click(spot.x, spot.y);
+    await pressAt(page, spot.x, spot.y);
     await expect(page.locator('main')).toBeFocused();
     await page.keyboard.press(key);
     await page.waitForTimeout(100);
@@ -415,3 +425,79 @@ test('a press left of a line that begins with a link: Tab goes to that link', as
     expect(f.nr, `${key}: "${f.text}"`).toBe(key === next ? spot.link : spot.link - 1);
   }
 });
+
+// The line begins with a stop and the press lands on the room left of it: that stop is the next one to read.
+const PICTURE = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h20v20H0z"/></svg>';
+const STARTS = {
+  link: '<p><a id="begin" href="#t"><b>first words</b></a> and more words</p>',
+  'link with a space first': '<p><a id="begin" href="#t"> first words</a> and more words</p>',
+  'link with a space before its label': '<p><a id="begin" href="#t"> <span>first words</span></a> and more words</p>',
+  'link with a picture first': `<p><a id="begin" href="#t">${PICTURE}<span>first words</span></a> and more words</p>`,
+  'row with a picture first': `<p><a id="begin" href="#t" style="display:inline-flex">${PICTURE} <span>first words</span></a></p>`,
+  question: '<details><summary id="begin"><span>first words</span></summary><p>answer</p></details>',
+};
+for (const [name, html] of Object.entries(STARTS)) {
+  test(`a press left of a line that begins with a ${name}: Tab goes to it, unless the visitor has scrolled on`, async ({ page, browserName }) => {
+    const { next, prev } = keys(browserName);
+    await arrive(page, 'tr/yasal/gizlilik', [1280, 800]);
+    await page.locator(REJECT).click();
+    await expect(page.locator(BANNER)).toBeHidden();
+    await page.evaluate((start) => {
+      const box = document.createElement('div');
+      box.style.cssText = 'padding:1500px 0 1500px 80px';
+      box.innerHTML = start;
+      document.getElementById('main')!.append(box);
+      const begin = document.getElementById('begin')!.closest('p, details')!;
+      for (const [id, away] of [['above', -1000], ['below', 1000]] as const) {
+        const link = Object.assign(document.createElement('a'), { id, href: '#x', textContent: id });
+        link.style.cssText = `position:absolute;margin-top:${away}px`;
+        begin[away < 0 ? 'before' : 'after'](link);
+      }
+    }, html);
+    await page.waitForTimeout(300);
+    for (const [scroll, press, reached] of [[0, next, 'begin'], [0, prev, 'above'], [-1000, next, 'above'], [1000, prev, 'begin']] as const) {
+      await page.locator('#begin').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.waitForTimeout(150);
+      const box = (await page.locator('#begin').boundingBox())!;
+      await pressAt(page, box.x - 40, box.y + box.height / 2);
+      await expect(page.locator('main')).toBeFocused();
+      await page.waitForTimeout(300);
+      await page.evaluate((y) => scrollBy({ top: y, behavior: 'instant' }), scroll);
+      await page.waitForTimeout(100);
+      await page.keyboard.press(press);
+      await expect(page.locator(`#${reached}`), `scrolled by ${scroll}, ${press}`).toBeFocused({ timeout: 2000 });
+    }
+  });
+}
+
+// The press lands on the room between two lines that begin with a link, or between two closed questions: the upper one
+// is passed.
+const ROWS = {
+  questions: (id: string) => `<details><summary id="${id}">${id} question</summary><p>answer</p></details>`,
+  links: (id: string) => `<p><a id="${id}" href="#x">${id} link</a> and more words</p>`,
+};
+for (const [width, height] of [[320, 640], [1280, 800]] as const) for (const [name, row] of Object.entries(ROWS)) {
+  test(`a press between two ${name} at ${width}: Tab goes to the lower one, Shift+Tab to the upper one`, async ({ page, browserName }) => {
+    const { next, prev } = keys(browserName);
+    await arrive(page, 'tr/yasal/gizlilik', [width, height]);
+    await page.locator(REJECT).click();
+    await expect(page.locator(BANNER)).toBeHidden();
+    await page.evaluate((rows) => {
+      const box = document.createElement('div');
+      box.style.cssText = 'padding:1000px 0 1000px 60px';
+      box.innerHTML = rows;
+      document.getElementById('main')!.append(box);
+      document.getElementById('upper')!.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }, `${row('upper')}<div style="height:60px"></div>${row('lower')}`);
+    await page.waitForTimeout(300);
+    for (const below of [12, 30, 50]) {
+      for (const [press, reached] of [[next, 'lower'], [prev, 'upper']] as const) {
+        const upper = (await page.locator('#upper').boundingBox())!;
+        await pressAt(page, upper.x - 20, upper.y + upper.height + below);
+        await expect(page.locator('main')).toBeFocused();
+        await page.keyboard.press(press);
+        await expect(page.locator(`#${reached}`), `${below} px below, ${press}`).toBeFocused({ timeout: 2000 });
+      }
+    }
+  });
+}
