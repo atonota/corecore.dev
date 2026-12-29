@@ -8,13 +8,13 @@ import { blockVendors, open } from './helpers';
 test.use({ storageState: UNDECIDED_CONSENT });
 
 // WebKit under test, on a busy machine, sends some presses after a scroll to another place than the one under the
-// pointer. Such a press says nothing about the page, so it is made again until it lands where the pointer stands.
+// pointer. Such a press says nothing about the page, so it is made again until it lands in the main content where the pointer stands.
 async function pressAt(page: Page, x: number, y: number) {
   await expect.poll(async () => {
-    await page.evaluate(() => addEventListener('mousedown', (e) => { document.documentElement.dataset.hit = String(e.target === document.elementFromPoint(e.clientX, e.clientY)); }, { once: true, capture: true }));
+    await page.evaluate(() => addEventListener('mousedown', (e) => { document.documentElement.dataset.hit = String(e.target === document.elementFromPoint(e.clientX, e.clientY) && !!(e.target as Element).closest('main')); }, { once: true, capture: true }));
     await page.mouse.click(x, y);
     return page.evaluate(() => document.documentElement.dataset.hit);
-  }, { message: 'the press lands where the pointer stands' }).toBe('true');
+  }, { message: 'the press lands in the main content where the pointer stands' }).toBe('true');
 }
 
 const REJECT = '[data-consent-none]';
