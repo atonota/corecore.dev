@@ -1,5 +1,6 @@
 ---
 import status from '../product-status.json';
+import { STATUS_IDS } from '../site.config.mjs';
 // Renders the `sections` list of a record. Each section type reads its text from the
 // translation's `texts` map in the page locale. See ICERIK.md for the section types.
 import Badge from './Badge.astro';
@@ -30,6 +31,7 @@ interface Props {
 }
 const { ctx, record, where, bands } = Astro.props;
 const [beforeDate, afterDate] = ctx.t('productStatus.checked', { date: '{date}' }).split('{date}');
+const statusOf = (id: string) => (status.products as Record<string, { labels: Record<string, string> }>)[id].labels[ctx.locale];
 const tr = ctx.tr(record);
 const text = (id: string) => tr.texts?.[id] ?? {};
 // A collection section without published records is left out (no empty listings). A sample section
@@ -123,8 +125,8 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
             <div class="prose" data-product-status>
               <p>{beforeDate}<time datetime={status.checkedAt}>{ctx.date(status.checkedAt)}</time>{afterDate}</p>
               <ul>
-                <li><strong>{site.productName}</strong> ({status.products.corecore.labels[ctx.locale as keyof typeof status.products.corecore.labels]})</li>
-                <li><strong>{site.identityProductName}</strong> ({status.products['idp-pass'].labels[ctx.locale as keyof typeof status.products.corecore.labels]})</li>
+                <li><strong>{site.productName}</strong> ({statusOf(STATUS_IDS.product)})</li>
+                <li><strong>{site.identityProductName}</strong> ({statusOf(STATUS_IDS.identity)})</li>
               </ul>
             </div>
           )}
