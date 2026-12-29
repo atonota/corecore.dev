@@ -61,7 +61,7 @@ translations:
       - Freigegebene Datensätze ohne rechtliche Sperre werden nach ihrer Aufbewahrungsfrist gelöscht. Ein Systemverwalter startet das von Hand.
       - Die Zahl der gelöschten Datensätze steht in der Firmenhistorie.
 
-      Das vollständige Löschen einer Site samt Datenbank beim Austritt beschreiben wir hier nicht. Dafür gibt es noch keinen Code.
+      Schließt eine Firma, sichert das System zuerst ihre Site und archiviert sie dann. Die Sicherungen bleiben für eine Aufbewahrungsfrist bestehen. Nach dieser Frist startet ein System Manager die Löschung von Hand. Das System löscht dann die Sicherungen, die Passwörter und die Schlüssel für die Verschlüsselung. Rechnungsdaten bleiben erhalten. Gilt eine gesetzliche Aufbewahrungspflicht, löscht das System nichts.
 
       ## Stand
 
@@ -122,7 +122,7 @@ translations:
       - Approved records without a legal hold are purged after their retention period. A system manager starts this by hand.
       - The number of deleted records is written to the company history.
 
-      We do not describe a full deletion of the site and its database on exit here. There is no code for it yet.
+      When a company closes, the system first backs up its site and then archives it. The backups stay for a retention period. After that period, a system manager starts the deletion by hand. The system then deletes the backups, passwords and encryption keys. Billing records stay. Under a legal hold, the system deletes nothing.
 
       ## Status
 
@@ -183,7 +183,7 @@ translations:
       - Saklama süresi dolan onaylı kayıtlar silinir. Yasal saklama kuralı olan kayıtlar silinmez. Bu silme işini sistem yöneticisi elle başlatır.
       - Silinen kayıtların sayısı şirketin geçmişine yazılır.
 
-      Ayrılırken sitenin ve veritabanının tamamen silinmesi için henüz kod yok. Bu yüzden bu sayfa o işi anlatmaz.
+      Kapanan şirketin sitesini sistem önce yedekler, sonra arşivler. Yedekler bir saklama süresi boyunca durur. Süre dolunca bir sistem yöneticisi silme işini elle başlatır. Sistem o zaman yedekleri, parolaları ve şifreleme anahtarlarını siler. Fatura kayıtları kalır. Yasal saklama kuralı varsa sistem hiçbir şey silmez.
 
       ## Bugünkü durum
 

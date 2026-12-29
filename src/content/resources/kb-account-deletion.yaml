@@ -58,9 +58,13 @@ translations:
 
       Mehr dazu unter [Unternehmensfunktionen](/~features/enterprise) und [Sicherheit und Datenschutz](/~features/security).
 
+      ## Die Site einer geschlossenen Firma
+
+      Schließt eine Firma, sichert das System zuerst ihre Site und archiviert sie dann. Die Sicherungen bleiben für eine Aufbewahrungsfrist bestehen. Nach dieser Frist startet ein System Manager die Löschung von Hand. Das System löscht dann die Sicherungen, die Passwörter und die Schlüssel für die Verschlüsselung. Rechnungsdaten bleiben erhalten. Gilt eine gesetzliche Aufbewahrungspflicht, löscht das System nichts.
+
       ## Was es noch nicht gibt
 
-      Ein Schritt, der eine ganze Firmen-Site mit ihrer Datenbank löscht, ist im Code noch nicht vorhanden.
+      Sicherungen mit abgelaufener Frist werden nicht automatisch gelöscht. Eine Person startet die Löschung.
 
       ## Stand
 
@@ -109,9 +113,13 @@ translations:
 
       More on [enterprise features](/~features/enterprise) and [security and privacy](/~features/security).
 
+      ## The site of a closed company
+
+      When a company closes, the system first backs up its site and then archives it. The backups stay for a retention period. After that period, a system manager starts the deletion by hand. The system then deletes the backups, passwords and encryption keys. Billing records stay. Under a legal hold, the system deletes nothing.
+
       ## What does not exist yet
 
-      A step that deletes a whole company site with its database does not exist in the code yet.
+      Backups whose period has ended are not deleted automatically. A person starts the deletion.
 
       ## Status
 
@@ -160,9 +168,13 @@ translations:
 
       Ayrıntılar [kurumsal özellikler](/~features/enterprise) ile [güvenlik ve gizlilik](/~features/security) sayfalarındadır.
 
+      ## Kapanan şirketin sitesi
+
+      Kapanan şirketin sitesini sistem önce yedekler, sonra arşivler. Yedekler bir saklama süresi boyunca durur. Süre dolunca bir sistem yöneticisi silme işini elle başlatır. Sistem o zaman yedekleri, parolaları ve şifreleme anahtarlarını siler. Fatura kayıtları kalır. Yasal saklama kuralı varsa sistem hiçbir şey silmez.
+
       ## Henüz olmayanlar
 
-      Bir şirket sitesini veritabanıyla birlikte silen bir adım henüz kodda yoktur.
+      Süresi dolan yedekler kendiliğinden silinmez. Silme işini bir kişi başlatır.
 
       ## Bugünkü durum
 
