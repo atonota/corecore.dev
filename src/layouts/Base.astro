@@ -178,11 +178,15 @@ const theme = {
           var onScreen = function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > line; };
           var letter = pressedLetter();
           var point = letter && onScreen(letter) ? letter : null;
+          // A press left of a line that begins with a link gives the first letter of that link: it is still to be read.
+          var s = getSelection();
+          var link = point && s.anchorOffset === 0 ? s.anchorNode.parentElement.closest('a[href]') : null;
+          var ahead = link && link.textContent.indexOf(s.anchorNode.textContent) === 0 ? link : null;
           var from = !letter && pressed && onScreen(pressed) ? pressed : main;
           if (!point && from === main && main.getBoundingClientRect().top >= header) return;
           var next = Array.prototype.filter.call(document.querySelectorAll('a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]'), function (el) {
             if (el.tabIndex < 0 || el.matches(':disabled')) return false;
-            if (point) return point.comparePoint(el, 0) > 0 && rendered(el);
+            if (point) return (el === ahead || point.comparePoint(el, 0) > 0) && rendered(el);
             if (!(from.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
             var r = el.getBoundingClientRect();
             if (r.bottom <= line || r.bottom - line < Math.min(r.height, innerHeight - line) / 2 || !rendered(el)) return false;

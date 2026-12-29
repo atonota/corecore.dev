@@ -385,3 +385,33 @@ for (const where of ['on the empty rest of the line', 'on the first letter behin
     }
   });
 }
+
+// The line begins with a link, and the press lands on the room left of it: that link is the next one to read.
+test('a press left of a line that begins with a link: Tab goes to that link', async ({ page, browserName }) => {
+  const { next, prev } = keys(browserName);
+  await arrive(page, 'tr/yasal/gizlilik', [1280, 800]);
+  await page.locator(REJECT).click();
+  await expect(page.locator(BANNER)).toBeHidden();
+  for (const key of [next, prev]) {
+    const spot = await page.evaluate(() => {
+      document.getElementById('begin')?.remove();
+      const box = document.createElement('div');
+      box.id = 'begin';
+      box.style.cssText = 'padding:300px 80px 900px';
+      box.innerHTML = '<p><a href="#a">one</a></p><p><a id="first" href="#b"><span>two</span></a> and more words</p><p><a href="#c">three</a></p>';
+      document.getElementById('main')!.append(box);
+      const link = document.getElementById('first')!;
+      link.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const stops = [...document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, summary, [tabindex]')].filter((el) => el.tabIndex >= 0 && el.checkVisibility({ visibilityProperty: true }));
+      stops.forEach((el, i) => el.setAttribute('data-nr', String(i)));
+      const r = link.getBoundingClientRect();
+      return { x: r.left - 20, y: r.top + r.height / 2, link: Number(link.dataset.nr) };
+    });
+    await page.mouse.click(spot.x, spot.y);
+    await expect(page.locator('main')).toBeFocused();
+    await page.keyboard.press(key);
+    await page.waitForTimeout(100);
+    const f = await focused(page);
+    expect(f.nr, `${key}: "${f.text}"`).toBe(key === next ? spot.link : spot.link - 1);
+  }
+});

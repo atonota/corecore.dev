@@ -25,6 +25,8 @@ for (const [locale, route, approach] of routes) {
     assert.ok(block.replace(/<[^>]*>/g, '').includes(sentence), sentence);
     for (const id of ['corecore', 'idp-pass']) {
       assert.ok(html.includes(data.products[id].labels[locale]), id);
+      // The page writes "name (status)".
+      assert.match(block.replace(/<[^>]*>/g, ''), new RegExp(`\\S \\(${data.products[id].labels[locale]}\\)`), id);
     }
   });
 }
