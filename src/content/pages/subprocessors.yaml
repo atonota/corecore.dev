@@ -4,7 +4,7 @@ owner: site-team
 legal: true
 # Reviewed by a lawyer (owner, 29 December 2026).
 legal_draft: false
-written: "2026-12-26"
+written: "2026-12-29"
 # Owner's decision of 26 December 2026: the legal pages name the providers (legal requirement).
 # The hosting provider's name is allowed only here, in privacy.yaml, data_processing.yaml and
 # llms-full.txt (scripts/white-label-hashes.json, allowIn). Not decided yet, so not written: the region
@@ -49,7 +49,7 @@ translations:
           Mehr dazu steht im [Datenschutzhinweis](/~page/privacy) und im [Auftragsverarbeitungsvertrag](/~page/data_processing).
       changes:
         title: Änderungen
-        md: Bevor ein neuer Dienstleister Daten verarbeitet, nehmen wir ihn in diese Liste auf.
+        md: Bevor ein neuer Dienstleister Daten verarbeitet, informieren wir die Kunden. Wir nennen seinen Namen, seine Aufgabe und die betroffenen Daten. Kunden können der Änderung widersprechen. Außerdem nehmen wir ihn vorher in diese Liste auf.
   en-GB:
     status: published
     title: Sub-processors
@@ -82,7 +82,7 @@ translations:
           You will find more in the [privacy notice](/~page/privacy) and in the [data processing agreement](/~page/data_processing).
       changes:
         title: Changes
-        md: Before a new provider processes data, we add it to this list.
+        md: Before a new provider processes data, we inform our customers. We state its name, its task and the data concerned. Customers can object to the change. We also add the provider to this list beforehand.
   tr-TR:
     status: published
     title: Alt veri işleyenler
@@ -115,4 +115,4 @@ translations:
           Ayrıntıları [gizlilik bildiriminde](/~page/privacy) okuyabilirsiniz. [Veri işleme sözleşmesi](/~page/data_processing) de ayrıntıları anlatır.
       changes:
         title: Değişiklikler
-        md: Yeni bir şirket veri işlemeden önce o şirketi bu listeye ekleriz.
+        md: Yeni bir şirket veri işlemeden önce müşterilere haber veririz. Şirketin adını, işini ve alacağı verileri yazarız. Müşteriler bu değişikliğe itiraz edebilir. Şirketi önceden bu listeye de ekleriz.

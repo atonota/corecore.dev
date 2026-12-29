@@ -140,7 +140,7 @@ translations:
         text: "Nein. {{product}} hat kein Zertifikat und keinen unabhängigen Prüfbericht. Ein Zertifikat nennen wir erst, wenn eine unabhängige Stelle es ausgestellt hat."
       q-dpa:
         title: "Schließen Sie einen Auftragsverarbeitungsvertrag?"
-        text: "Der Auftragsverarbeitungsvertrag steht im Trust Center. Er beschreibt die Rollen und Pflichten beider Seiten."
+        text: "Ja. Wir schließen ihn ab, bevor wir Daten eines Kunden verarbeiten. Heute verarbeiten wir keine Kundendaten, weil {{product}} noch nicht installiert ist. Der Vertragstext steht im Trust Center. Er beschreibt die Rollen beider Seiten und unsere Pflichten."
       links:
         title: "Belege und passende Seiten"
       ln-trust:
@@ -246,7 +246,7 @@ translations:
         text: "No. {{product}} has no certificate and no independent audit report. We will name a certificate only once an independent body has issued it."
       q-dpa:
         title: "Do you sign a data processing agreement?"
-        text: "The data processing agreement is in the trust centre. It describes the roles and duties of both sides."
+        text: "Yes. We sign it before we process any customer's data. We process no customer data today, because {{product}} is not deployed yet. The text of the agreement is in the trust centre. It describes the roles of both sides and our duties."
       links:
         title: "Evidence and related pages"
       ln-trust:
@@ -352,7 +352,7 @@ translations:
         text: "Hayır. {{product}} ürününün bir sertifikası yoktur. Bağımsız bir denetim raporu da yoktur. Bağımsız bir kurum sertifika verirse sertifikayı yazarız."
       q-dpa:
         title: "Veri işleme sözleşmesi imzalıyor musunuz?"
-        text: "Veri işleme sözleşmesi güven merkezindedir. Sözleşme iki tarafın rollerini ve görevlerini anlatır."
+        text: "Evet. Sözleşmeyi müşterinin verisini işlemeden önce imzalarız. Bugün hiçbir müşteri verisini işlemiyoruz, çünkü {{product}} henüz kurulmadı. Sözleşmenin metni güven merkezindedir. Metin iki tarafın rollerini ve bizim görevlerimizi anlatır."
       links:
         title: "Kanıtlar ve ilgili sayfalar"
       ln-trust:
