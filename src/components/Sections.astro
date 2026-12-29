@@ -125,8 +125,8 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
             <div class="prose" data-product-status>
               <p>{beforeDate}<time datetime={status.checkedAt}>{ctx.date(status.checkedAt)}</time>{afterDate}</p>
               <ul>
-                <li><strong>{site.productName}:</strong> {statusOf(STATUS_IDS.product)}</li>
-                <li><strong>{site.identityProductName}:</strong> {statusOf(STATUS_IDS.identity)}</li>
+                <li><strong>{site.productName}</strong> ({statusOf(STATUS_IDS.product)})</li>
+                <li><strong>{site.identityProductName}</strong> ({statusOf(STATUS_IDS.identity)})</li>
               </ul>
             </div>
           )}

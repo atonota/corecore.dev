@@ -31,9 +31,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run test:scripts
       - run: npm run build
-      - run: node --test tests/atonota.test.mjs tests/company-status.test.mjs
       # Findability check (bulunabilirlik package): fails when a crawler is blocked, an AI-training
       # reservation appears, a page has no real content without JavaScript, JSON-LD is invalid,
       # hreflang is not reciprocal, a canonical or sitemap entry is missing, or llms.txt is stale.
@@ -59,8 +57,9 @@ jobs:
           include-hidden-files: true
 
   test:
+    needs: [build, deploy]
+    if: always() && !cancelled() && needs.build.result == 'success' && (github.event_name == 'pull_request' || needs.deploy.result == 'success')
     name: Test (${{ matrix.project }})
-    needs: build
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -80,6 +79,10 @@ jobs:
         with:
           name: dist
           path: dist
+      - if: matrix.project == 'chromium'
+        run: npm run test:scripts
+      - if: matrix.project == 'chromium'
+        run: node --test tests/atonota.test.mjs tests/company-status.test.mjs
       - run: npx playwright install --with-deps ${{ matrix.project == 'chromium' && 'chromium' || 'webkit' }}
       - run: npx playwright test --project=${{ matrix.project }}
         env:
@@ -92,6 +95,8 @@ jobs:
           if-no-files-found: ignore
 
   pseudo:
+    needs: [build, deploy]
+    if: always() && !cancelled() && needs.build.result == 'success' && (github.event_name == 'pull_request' || needs.deploy.result == 'success')
     name: Pseudo-localisation
     runs-on: ubuntu-24.04
     steps:
