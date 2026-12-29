@@ -7,6 +7,9 @@ import { UNDECIDED_CONSENT } from '../playwright.config';
 import { blockVendors, open, tabKeys } from './helpers';
 
 test.use({ storageState: UNDECIDED_CONSENT });
+// Chromium on Linux may draw letters with coloured edges and drops them while the bar is there. The letters of the header
+// would then count as part of the focus, although nothing moves. So the letters keep plain grey edges here.
+test.use({ launchOptions: async ({ browserName }, use) => use(browserName === 'chromium' ? { args: ['--disable-lcd-text'] } : {}) });
 
 const VIEWS = [[320, 640], [640, 320], [768, 1024], [1280, 800]] as const;
 const BANNER = '#consent-banner';

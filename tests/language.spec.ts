@@ -511,7 +511,8 @@ test('links to a sister site lead to the same language and keep the referrer', a
     const links = [...html.matchAll(/<a\b[^>]*href="(https:\/\/(?:atonota\.com|corecore\.app|corecore\.dev|idpass\.dev)[^"]*)"[^>]*>/g)];
     expect(links.length, path).toBeGreaterThan(0);
     for (const [tag, href] of links) {
-      expect(new URL(href).pathname, `${path}: ${href}`).toBe(`/${prefix}`);
+      // The home page of that language, or a page below it.
+      expect(`${new URL(href).pathname}/`, `${path}: ${href}`).toMatch(new RegExp(`^/${prefix}/`));
       expect(tag).not.toContain('noreferrer');
     }
   }
