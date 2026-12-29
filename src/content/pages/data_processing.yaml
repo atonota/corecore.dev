@@ -3,6 +3,7 @@ type: page
 owner: site-team
 legal: true
 # Reviewed by a lawyer (owner, 29 December 2026).
+# The breach section was expanded at the lawyer's request on the same day. If its meaning changes, show it to the lawyer again.
 legal_draft: false
 written: "2026-12-29"
 # Measures: product code on the main branch (see
@@ -19,6 +20,7 @@ sections:
   - { id: roles, type: prose }
   - { id: subject, type: prose }
   - { id: duties, type: prose }
+  - { id: breach, type: prose }
   - { id: laws, type: prose }
   - { id: providers, type: prose }
   - { id: measures, type: prose }
@@ -53,8 +55,29 @@ translations:
           - Wir verarbeiten Daten nur auf dokumentierte Weisung des Kunden.
           - Alle Personen mit Zugriff auf die Daten sind zur Vertraulichkeit verpflichtet.
           - Wir unterstützen den Kunden bei Anfragen betroffener Personen, zum Beispiel bei Auskunft, Berichtigung und Löschung.
-          - Eine Datenschutzverletzung melden wir dem Kunden unverzüglich. Den schriftlichen Ablauf dafür bereiten wir vor.
+          - Eine Datenschutzverletzung melden wir dem Kunden unverzüglich. Der Abschnitt „Datenschutzverletzungen“ beschreibt die Einzelheiten.
           - Nach Vertragsende entscheidet der Kunde: Wir geben alle personenbezogenen Daten zurück oder löschen sie. Die Site des Kunden archivieren wir. Die Sicherungen der archivierten Site bewahren wir mindestens 6 Monate auf, danach löschen wir auch sie.
+      breach:
+        title: Datenschutzverletzungen
+        md: |
+          Eine Datenschutzverletzung ist eine Verletzung der Sicherheit personenbezogener Daten. Ein Beispiel: Unbefugte erhalten Zugang zu Daten. Auch der Verlust von Daten gehört dazu. Dasselbe gilt, wenn Daten versehentlich oder unbefugt gelöscht oder geändert werden.
+
+          **Wann melden wir uns?** Sobald uns eine Datenschutzverletzung bekannt wird, informieren wir den Kunden unverzüglich. Wir warten nicht, bis alle Einzelheiten feststehen. Fehlende Angaben reichen wir nach, sobald wir sie kennen.
+
+          **Was melden wir?** Die Meldung enthält diese Angaben:
+
+          - Wir beschreiben, was passiert ist und wann uns die Verletzung bekannt wurde.
+          - Wir nennen die betroffenen Arten von Daten und Personengruppen. Beschäftigte sind eine solche Gruppe.
+          - Wir nennen die ungefähre Zahl der betroffenen Personen und Datensätze. Steht die Zahl noch nicht fest, sagen wir das.
+          - Wir beschreiben die wahrscheinlichen Folgen.
+          - Wir nennen die Maßnahmen, die wir ergriffen haben, und die Maßnahmen, die der Kunde ergreifen kann.
+          - Wir nennen eine Anlaufstelle für Rückfragen.
+
+          **Was tun wir?** Wir arbeiten sofort daran, die Verletzung zu beenden und den Schaden zu begrenzen. Wir untersuchen die Ursache. Wir dokumentieren den Vorfall, seine Auswirkungen und unsere Maßnahmen.
+
+          **Wer meldet an die Behörde?** Der Kunde ist Verantwortlicher im Sinne des Datenschutzrechts. Verlangt das Gesetz eine Meldung, informiert der Kunde die Datenschutzbehörde und die betroffenen Personen. DSGVO und KVKK, das türkische Datenschutzgesetz, verlangen eine unverzügliche Meldung an die Behörde. Nach der KVKK beträgt die Frist höchstens 72 Stunden. Die DSGVO verlangt die Meldung möglichst binnen 72 Stunden. Die Frist beginnt, wenn dem Verantwortlichen die Verletzung bekannt wird. Die nötigen Angaben für diese Meldungen erhält der Kunde von uns.
+
+          **Der Stand heute.** {{product}} ist noch nicht installiert. Heute verarbeiten wir noch keine Kundendaten. Den schriftlichen Ablauf für unsere Meldung an den Kunden bereiten wir vor.
       laws:
         title: Gesetze in unseren Märkten
         md: |
@@ -134,8 +157,29 @@ translations:
           - We process data only on documented instructions from the customer.
           - Everyone with access to the data is bound by confidentiality.
           - We help the customer with requests from data subjects, for example for access, rectification and erasure.
-          - We report a personal data breach to the customer without undue delay. We are preparing the written process for this.
+          - We report a personal data breach to the customer without undue delay. The section “Personal data breaches” gives the details.
           - When the contract ends, the customer decides: we return all personal data or delete it. We archive the customer's site. We keep the backups of the archived site for at least 6 months, then we delete them too.
+      breach:
+        title: Personal data breaches
+        md: |
+          A personal data breach is a breach of the security of personal data. For example, unauthorised people gain access to data. The loss of data is also a breach. The same applies when data is deleted or changed by accident or without permission.
+
+          **When do we tell the customer?** Once we become aware of a personal data breach, we inform the customer without undue delay. We do not wait until every detail is known. We send missing information as soon as we have it.
+
+          **What do we report?** The report contains this information:
+
+          - We describe what happened and when we became aware of the breach.
+          - We name the types of data and the groups of people affected. Employees are one such group.
+          - We give the approximate number of people and records affected. If the number is not known yet, we say so.
+          - We describe the likely consequences.
+          - We name the measures we have taken and the measures the customer can take.
+          - We say how to reach us with questions.
+
+          **What do we do?** We start work at once to stop the breach and limit the damage. We investigate the cause. We record what happened, its effects and the measures we took.
+
+          **Who notifies the authority?** The customer is the data controller. If the law requires a notification, the customer notifies the data protection authority and the people affected. The GDPR and the KVKK, the Turkish data protection law, require the authority to be notified without undue delay. Under the KVKK the time limit is 72 hours at the latest. The GDPR asks for notification within 72 hours where feasible. The time limit starts when the controller becomes aware of the breach. We give the customer the information needed for these notifications.
+
+          **Where things stand today.** {{product}} is not installed yet. Today we do not process any customer data. We are preparing the written process for our notification to the customer.
       laws:
         title: Laws in our markets
         md: |
@@ -215,8 +259,29 @@ translations:
           - Verileri yalnız müşterinin yazılı talimatıyla işleriz.
           - Verilere erişen herkes bilgileri gizli tutmak zorundadır.
           - Kişiler verileri için başvurursa müşteriye yardım ederiz. Örneğin kişi bilgi almak, düzeltmek ya da silmek isteyebilir.
-          - Bir veri ihlali olursa bunu müşteriye hemen bildiririz. Veri ihlali, verilerin izinsiz kişilere ulaşmasıdır. Bu bildirimin yazılı sürecini hazırlıyoruz.
+          - Bir veri ihlalini öğrenince müşteriye gecikmeden haber veririz. Ayrıntılar “Veri ihlali” bölümündedir.
           - Sözleşme bitince müşteri karar verir. Bütün kişisel verileri geri veririz ya da sileriz. Müşterinin sitesini arşivleriz. Arşivlenen sitenin yedeklerini en az 6 ay saklarız. Sonra yedekleri de sileriz.
+      breach:
+        title: Veri ihlali
+        md: |
+          Veri ihlali, kişisel verilerin güvenliğinin bozulmasıdır. Örneğin veriler izinsiz kişilerin eline geçer. Verilerin kaybolması da veri ihlalidir. Verilerin yanlışlıkla ya da izinsiz silinmesi veya değiştirilmesi de veri ihlalidir.
+
+          **Ne zaman haber veririz?** Bir veri ihlalini öğrenince müşteriye gecikmeden haber veririz. Bütün ayrıntıların belli olmasını beklemeyiz. Eksik bilgileri öğrendikçe müşteriye göndeririz.
+
+          **Ne bildiririz?** Bildirimde şu bilgileri yazarız:
+
+          - Ne olduğunu ve ihlali ne zaman öğrendiğimizi yazarız.
+          - Hangi tür verilerin ve hangi kişi gruplarının etkilendiğini yazarız. Çalışanlar bir kişi grubudur.
+          - Etkilenen kişilerin ve kayıtların yaklaşık sayısını yazarız. Sayı henüz belli değilse bunu söyleriz.
+          - İhlalin olası sonuçlarını yazarız.
+          - Aldığımız önlemleri ve müşterinin alabileceği önlemleri yazarız.
+          - Sorular için bize nasıl ulaşılacağını yazarız.
+
+          **Ne yaparız?** İhlali durdurmak ve zararı azaltmak için hemen çalışırız. İhlalin nedenini araştırırız. Olanları, etkilerini ve aldığımız önlemleri kayda geçiririz.
+
+          **Resmî bildirimi kim yapar?** Müşteri veri sorumlusudur. Kanun bildirim isterse veri koruma kurumuna müşteri haber verir. Etkilenen kişilere de müşteri haber verir. KVKK ve GDPR, kuruma gecikmeden bildirim yapılmasını ister. KVKK için süre en geç 72 saattir. GDPR, mümkünse 72 saat içinde bildirim ister. Süre, veri sorumlusu ihlali öğrenince başlar. Bu bildirimler için gereken bilgileri müşteriye veririz.
+
+          **Bugünkü durum.** {{product}} henüz kurulmadı. Bugün hiçbir müşteri verisini işlemiyoruz. Müşteriye yapacağımız bildirimin yazılı sürecini hazırlıyoruz.
       laws:
         title: Pazarlarımızdaki kanunlar
         md: |

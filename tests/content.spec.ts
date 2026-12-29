@@ -79,6 +79,22 @@ test('legal pages start with the draft notice, reviewed ones with the date of th
   }
 });
 
+// Both sites make the same promise about a personal data breach (lawyer's request, 29 December 2026).
+test('the agreement explains a personal data breach in detail', async ({ request }) => {
+  const claims: Record<string, string[]> = {
+    'de-DE': ['unverzüglich', 'ungefähre Zahl', 'wahrscheinlichen Folgen', 'Ursache', '72 Stunden', 'schriftlichen Ablauf'],
+    'en-GB': ['without undue delay', 'approximate number', 'likely consequences', 'the cause', '72 hours', 'written process'],
+    'tr-TR': ['gecikmeden haber veririz', 'yaklaşık sayısını', 'olası sonuçlarını', 'nedenini araştırırız', '72 saattir', 'yazılı sürecini'],
+  };
+  const pages = ROUTES.filter((r) => r.id === 'data_processing');
+  expect(pages).toHaveLength(3);
+  for (const p of pages) {
+    const html = await (await request.get(rel(p.path))).text();
+    const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, ' ').replace(/&shy;|[\u00ad\u2060\u200b]/g, '');
+    for (const c of claims[p.locale]) expect(text, `${p.locale}: ${c}`).toContain(c);
+  }
+});
+
 test('no page says that a legal text is a draft or still waits for a lawyer', async ({ request }) => {
   const waiting = /Entwurf des Vertrags|Der Text ist ein Entwurf|rechtliche Prüfung|Anwalt hat ihn noch nicht geprüft|draft agreement|text is a draft|legal review|lawyer has (not )?reviewed|sözleşmenin taslağı|Metin bir taslak|hukukçu onayı|avukat incelemedi/i;
   for (const r of ROUTES) {
