@@ -2,8 +2,10 @@ id: terms
 type: page
 owner: site-team
 legal: true
+# Reviewed by a lawyer (owner, 29 December 2026).
+legal_draft: false
 written: "2026-12-26"
-# Draft terms awaiting legal review. Owner's decisions of 26 December 2026: real company data (company
+# Owner's decisions of 26 December 2026: real company data (company
 # tokens); outside Türkiye the payment provider is the Merchant of Record and issues the invoice; the
 # company issues only its own invoices as e-Fatura or e-Arşiv; prices only in US dollars, another
 # currency is converted with the ECB reference rate; Türkiye is the main market; the target markets and

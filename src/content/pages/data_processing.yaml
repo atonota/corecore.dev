@@ -2,8 +2,10 @@ id: data_processing
 type: page
 owner: site-team
 legal: true
-written: "2026-12-26"
-# Draft agreement page, awaiting legal review. Measures: product code on the main branch (see
+# Reviewed by a lawyer (owner, 29 December 2026).
+legal_draft: false
+written: "2026-12-29"
+# Measures: product code on the main branch (see
 # urun-gercekleri.md, sections 7 and 8, and the deploy notes). Retention values: product code and the
 # owner's decision of 26 December 2026 (sign-in logs 2 years, the upper limit of Law No. 5651).
 # Laws, roles and open points follow the owner's decisions of 26 December 2026 and the legal preparation
@@ -33,7 +35,7 @@ translations:
         md: |
           {{product}} ist noch nicht installiert. Heute verarbeiten wir keine Kundendaten.
 
-          Diese Seite beschreibt den Entwurf des Vertrags. Sie nennt außerdem die Schutzmaßnahmen, die es im Code des Produkts schon gibt.
+          Diese Seite beschreibt den Vertrag. Sie nennt außerdem die Schutzmaßnahmen, die es im Code des Produkts schon gibt.
       roles:
         title: Wer wofür verantwortlich ist
         md: |
@@ -102,7 +104,7 @@ translations:
           - **Gelöschte Konten:** Das System anonymisiert die Angaben, die eine Person erkennbar machen. Geschäftsunterlagen bleiben erhalten.
       request:
         title: Fragen zum Vertrag
-        md: Der Vertrag ist heute ein Entwurf. Fragen dazu können Sie über die Kontaktseite stellen.
+        md: Fragen zum Vertrag können Sie über die Kontaktseite stellen.
         button: Frage stellen
   en-GB:
     status: published
@@ -114,7 +116,7 @@ translations:
         md: |
           {{product}} is not deployed yet. We process no customer data today.
 
-          This page describes the draft agreement. It also lists the protective measures that already exist in the product code.
+          This page describes the agreement. It also lists the protective measures that already exist in the product code.
       roles:
         title: Who is responsible for what
         md: |
@@ -183,7 +185,7 @@ translations:
           - **Deleted accounts:** the system anonymises the details that identify a person. Business records are kept.
       request:
         title: Questions about the agreement
-        md: The agreement is a draft today. You can ask about it through the contact page.
+        md: You can ask about the agreement through the contact page.
         button: Ask a question
   tr-TR:
     status: published
@@ -195,7 +197,7 @@ translations:
         md: |
           {{product}} henüz kurulmadı. Bugün hiçbir müşteri verisini işlemiyoruz.
 
-          Bu sayfa sözleşmenin taslağını anlatır. Sayfa, ürünün kodunda bugün bulunan koruma önlemlerini de gösterir.
+          Bu sayfa sözleşmeyi anlatır. Sayfa, ürünün kodunda bugün bulunan koruma önlemlerini de gösterir.
       roles:
         title: Kim neden sorumlu?
         md: |
@@ -266,5 +268,5 @@ translations:
           - Bir hesap silinince kişiyi tanıtan bilgileri anonim yapar. Anonim, bilginin artık kimseyi göstermemesidir. Sistem iş kayıtlarını korur.
       request:
         title: Sözleşme hakkında sorular
-        md: Sözleşme bugün bir taslaktır. Sorularınızı iletişim sayfasından sorabilirsiniz.
+        md: Sözleşme hakkındaki sorularınızı iletişim sayfasından sorabilirsiniz.
         button: Soru sor
