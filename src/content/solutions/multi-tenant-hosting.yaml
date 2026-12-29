@@ -28,7 +28,7 @@ translations:
           - **Limits je Firma.** Anfrage- und Massenlimits gelten je Firma. Die Antwortzeiten werden je Firma gemessen. [Mehr zur Stufe Scale](/~features/scale)
           - **Tarife und Testphase.** Das Hosting-Panel kennt Testphase, Starter, Growth und Enterprise. Die Testphase dauert 14 Tage. [Mehr zu Abonnement und Abrechnung](/~features/billing)
           - **Wiederverkauf.** Ein Wiederverkäufer sieht seine Kundenfirmen und deren Status. Geschäftsdaten der Kunden sieht er nicht.
-          - **Geordneter Austritt.** Die Firma erhält ein Paket mit Datensätzen und Anhängen. Danach endet der Zugang. Die Daten bleiben erhalten. Freigegebene Datensätze lassen sich nach ihrer Aufbewahrungsfrist löschen.
+          - **Geordneter Austritt.** Die Firma erhält ein Paket mit Datensätzen und Anhängen. Danach endet der Zugang. Die Daten bleiben erhalten. Endet der Vertrag, geben wir die Daten zurück oder löschen sie. Freigegebene Datensätze lassen sich nach ihrer Aufbewahrungsfrist löschen.
 
           Geplant sind vier Umgebungen bei einem europäischen Cloud-Anbieter: alpha, beta, rc und prod. Der Code ist zusammengeführt und getestet. Die Umgebungen sind noch nicht installiert. Die Installation übernimmt unsere DevOps-Leitung.
   en-GB:
@@ -51,7 +51,7 @@ translations:
           - **Limits per company.** Request and bulk limits apply per company. Response times are measured per company. [More on scale](/~features/scale)
           - **Plans and trial.** The hosting panel knows Trial, Starter, Growth and Enterprise. The trial lasts 14 days. [More on subscriptions and billing](/~features/billing)
           - **Reselling.** A reseller sees its customer companies and their status. It never sees their business data.
-          - **An orderly exit.** The company receives one package with its records and attachments. Access then ends. The data is kept. Approved records can be purged after their retention period.
+          - **An orderly exit.** The company receives one package with its records and attachments. Access then ends. The data is kept. When the contract ends, we return or delete the data. Approved records can be purged after their retention period.
 
           Four environments are designed with a European cloud provider: alpha, beta, rc and prod. The code is merged and tested. The environments are not installed yet. Our DevOps lead carries out the installation.
   tr-TR:
@@ -74,6 +74,6 @@ translations:
           - **Şirket başına sınır.** Her şirketin kendi istek sınırı vardır. Sistem her şirketin yanıt süresini ayrı ölçer. [Scale sayfasını okuyun](/~features/scale)
           - **Planlar ve deneme süresi.** Barındırma panelinde Deneme, Başlangıç, Büyüme ve Kurumsal planları vardır. Deneme süresi 14 gündür. [Abonelik ve ödeme sayfasını okuyun](/~features/billing)
           - **Bayilik.** Bayi kendi müşteri şirketlerini ve bu şirketlerin durumunu görür. Bayi müşterinin iş verisini görmez.
-          - **Düzenli ayrılık.** Şirket kayıtlarını ve eklerini tek pakette alır. Sonra erişim kapanır. Veriler silinmez. Saklama süresi dolan onaylı kayıtlar sonra silinebilir.
+          - **Düzenli ayrılık.** Şirket kayıtlarını ve eklerini tek pakette alır. Sonra erişim kapanır. Veriler silinmez. Sözleşme bitince verileri geri veririz ya da sileriz. Saklama süresi dolan onaylı kayıtlar sonra silinebilir.
 
           Dört ortam tasarlandı. Ortamlar Avrupalı bir bulut sağlayıcısında çalışacak. Kod birleşti ve testlerden geçti. Ortamlar henüz kurulmadı. Kurulumu DevOps sorumlumuz yapacak.

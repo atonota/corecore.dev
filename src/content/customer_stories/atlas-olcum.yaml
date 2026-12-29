@@ -73,7 +73,7 @@ translations:
           - Die Daten Ihrer Kunden bleiben getrennt. Jeder Kunde hat seine eigene Datenbank.
           - Sie sehen alle Kunden und den Status ihrer Sites in einer Liste. Die Geschäftsdaten der Kunden sehen Sie nicht.
           - Ein neuer Kunde kann die Testphase ohne Passwort starten. Die Testphase dauert 14 Tage. Danach ist die App nur noch lesbar.
-          - Schließt eine Firma, endet der Zugang. Die Daten bleiben erhalten.
+          - Schließt eine Firma, endet der Zugang. Die Daten bleiben erhalten. Endet der Vertrag, geben wir die Daten zurück oder löschen sie.
 
           Mehr dazu auf der Seite [Mandantenfähigkeit](/~features/multi-tenancy) und im Überblick über die [Plattform](/~page/platform).
 
@@ -124,7 +124,7 @@ translations:
           - Your customers' data stays apart. Each customer has its own database.
           - You see all customers and the status of their sites in one list. You do not see their business data.
           - A new customer can start a trial without a password. The trial lasts 14 days. After that the app becomes read-only.
-          - When a company closes, access stops. The data is kept.
+          - When a company closes, access stops. The data is kept. When the contract ends, we return or delete the data.
 
           Read more on [Multi-tenancy](/~features/multi-tenancy) and in the [platform](/~page/platform) overview.
 
@@ -175,7 +175,7 @@ translations:
           - Müşterilerinizin verisi ayrı durur. Her müşterinin kendi veritabanı vardır.
           - Bütün müşterilerinizi tek listede görürsünüz. Sitelerinin durumunu da aynı listede görürsünüz. Müşterilerin iş verisini görmezsiniz.
           - Yeni müşteri deneme süresini parolasız başlatabilir. Deneme süresi 14 gündür. Süre bitince uygulama yalnız okunabilir.
-          - Bir şirket kapanırsa erişim durur. Sistem şirketin verisini saklar.
+          - Bir şirket kapanırsa erişim durur. Sistem şirketin verisini saklar. Sözleşme bitince verileri geri veririz ya da sileriz.
 
           Ayrıntılar [Çok kiracılı yapı](/~features/multi-tenancy) sayfasındadır. Bütün özellikler [Platform](/~page/platform) sayfasındadır.
 

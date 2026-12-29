@@ -145,6 +145,8 @@ Bir çeviri taslaksa o dil menüde görünmez. Dil seçicide o dil "Henüz mevcu
 
 Almanca yayın için Impressum sayfası gerekir. Sayfa `src/content/pages/impressum.yaml` dosyasındadır. Sayfa gerçek şirket bilgisini ve e-posta adresini gösterir. Avukat metni onayladı.
 
+Sahip, avukatın öteki dört yasal metni de onayladığını 29 Aralık 2026 Salı günü bildirdi. Bu metinler kullanım koşulları, veri işleme sözleşmesi, alt veri işleyenler ve erişilebilirlik sayfalarıdır. Dört kayıtta da `legal_draft: false` satırı vardır. Bir metnin anlamı değişirse metni yeniden avukata gösterin.
+
 Sayfa vergi bilgisini de gösterir. Sicil ve temsilci bilgisi sayfada yoktur.
 
 ## Çerez onay bandı

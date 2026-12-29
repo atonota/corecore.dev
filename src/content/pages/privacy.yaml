@@ -3,7 +3,7 @@ type: page
 owner: site-team
 legal: true
 legal_draft: false
-written: "2026-12-28"
+written: "2026-12-29"
 # Privacy notice, reviewed by a lawyer (owner, 27 December 2026). The first sections describe what this website really does.
 # The service sections follow the owner's decisions of 26 December 2026: real company data (company
 # tokens), sub-processors and payment providers by name (the hosting provider's name is allowed on this
@@ -382,14 +382,14 @@ translations:
         title: Verilerin başka ülkelere aktarılması
         md: |
           - **Türkiye'deki kişilerin verileri.** KVKK, verinin yurt dışına gitmesi için bir güvence ister. KVKK, Türkiye'deki kişisel veri kanunudur. Bu güvence örneğin standart bir sözleşme olabilir. Bu güvenceyi hazırlıyoruz. Güvence kurulmadan Türkiye'deki kişilerin gerçek verileri yurt dışındaki sunuculara gitmez.
-          - **Avrupa'daki kişilerin verileri.** Bu kural Avrupa Birliği, Birleşik Krallık ve İsviçre için geçerlidir. Biz Türkiye'deyiz. Bu yüzden Türkiye'den erişim için de bir güvence gerekir. Avrupa Birliği'nin standart sözleşmesini hazırlıyoruz. Birleşik Krallık ve İsviçre için bu sözleşmenin eklerini de hazırlıyoruz.
+          - **Avrupa'daki kişilerin verileri.** Bu kural Avrupa Birliği, Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre için geçerlidir. Biz Türkiye'deyiz. Bu yüzden Türkiye'den erişim için de bir güvence gerekir. Avrupa Birliği'nin standart sözleşmesini hazırlıyoruz. Birleşik Krallık ve İsviçre için bu sözleşmenin eklerini de hazırlıyoruz.
       rights:
         title: Haklarınız
         md: |
           Size hangi kanunun uygulanacağı ülkenize göre değişir. Biz şu kanunlara göre çalışırız:
 
           - Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK),
-          - Avrupa Birliği'nin veri koruma tüzüğü (GDPR), örneğin Almanya, Fransa, İspanya, İsveç, Finlandiya ve Norveç'te,
+          - Avrupa Birliği ve Avrupa Ekonomik Alanı'nda geçerli veri koruma tüzüğü (GDPR), örneğin Almanya, Fransa, İspanya, İsveç, Finlandiya ve Norveç'te,
           - Birleşik Krallık'taki UK GDPR,
           - İsviçre'deki veri koruma kanunu (nFADP),
           - ABD'nin Kaliforniya eyaletindeki CCPA ve CPRA,

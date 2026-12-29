@@ -2,8 +2,10 @@ id: data_processing
 type: page
 owner: site-team
 legal: true
-written: "2026-12-26"
-# Draft agreement page, awaiting legal review. Measures: product code on the main branch (see
+# Reviewed by a lawyer (owner, 29 December 2026).
+legal_draft: false
+written: "2026-12-29"
+# Measures: product code on the main branch (see
 # urun-gercekleri.md, sections 7 and 8, and the deploy notes). Retention values: product code and the
 # owner's decision of 26 December 2026 (sign-in logs 2 years, the upper limit of Law No. 5651).
 # Laws, roles and open points follow the owner's decisions of 26 December 2026 and the legal preparation
@@ -33,7 +35,7 @@ translations:
         md: |
           {{product}} ist noch nicht installiert. Heute verarbeiten wir keine Kundendaten.
 
-          Diese Seite beschreibt den Entwurf des Vertrags. Sie nennt außerdem die Schutzmaßnahmen, die es im Code des Produkts schon gibt.
+          Diese Seite beschreibt den Vertrag. Sie nennt außerdem die Schutzmaßnahmen, die es im Code des Produkts schon gibt.
       roles:
         title: Wer wofür verantwortlich ist
         md: |
@@ -52,7 +54,7 @@ translations:
           - Alle Personen mit Zugriff auf die Daten sind zur Vertraulichkeit verpflichtet.
           - Wir unterstützen den Kunden bei Anfragen betroffener Personen, zum Beispiel bei Auskunft, Berichtigung und Löschung.
           - Eine Datenschutzverletzung melden wir dem Kunden unverzüglich. Den schriftlichen Ablauf dafür bereiten wir vor.
-          - Nach Vertragsende löschen wir alle Daten oder geben sie zurück.
+          - Nach Vertragsende entscheidet der Kunde: Wir geben alle personenbezogenen Daten zurück oder löschen sie. Die Site des Kunden archivieren wir. Die Sicherungen der archivierten Site bewahren wir mindestens 6 Monate auf, danach löschen wir auch sie.
       laws:
         title: Gesetze in unseren Märkten
         md: |
@@ -76,7 +78,7 @@ translations:
           - **Paddle:** Verkauf außerhalb der Türkei. Paddle ist dort der Händler (Merchant of Record) und stellt die Rechnung aus.
           - **GitHub Pages:** liefert unsere Websites aus. Kundendaten liegen dort nicht.
 
-          Die Liste mit den betroffenen Daten steht auf der Seite [Unterauftragsverarbeiter](/~page/subprocessors). Bevor ein neuer Dienstleister Daten verarbeitet, nehmen wir ihn in diese Liste auf.
+          Die Liste mit den betroffenen Daten steht auf der Seite [Unterauftragsverarbeiter](/~page/subprocessors). Bevor ein neuer Dienstleister Daten verarbeitet, informieren wir die Kunden. Wir nennen seinen Namen, seine Aufgabe und die betroffenen Daten. Kunden können der Änderung widersprechen. Außerdem nehmen wir ihn vorher in diese Liste auf.
       measures:
         title: Technische und organisatorische Maßnahmen
         md: |
@@ -102,7 +104,7 @@ translations:
           - **Gelöschte Konten:** Das System anonymisiert die Angaben, die eine Person erkennbar machen. Geschäftsunterlagen bleiben erhalten.
       request:
         title: Fragen zum Vertrag
-        md: Der Vertrag ist heute ein Entwurf. Fragen dazu können Sie über die Kontaktseite stellen.
+        md: Fragen zum Vertrag können Sie über die Kontaktseite stellen.
         button: Frage stellen
   en-GB:
     status: published
@@ -114,7 +116,7 @@ translations:
         md: |
           {{product}} is not deployed yet. We process no customer data today.
 
-          This page describes the draft agreement. It also lists the protective measures that already exist in the product code.
+          This page describes the agreement. It also lists the protective measures that already exist in the product code.
       roles:
         title: Who is responsible for what
         md: |
@@ -133,7 +135,7 @@ translations:
           - Everyone with access to the data is bound by confidentiality.
           - We help the customer with requests from data subjects, for example for access, rectification and erasure.
           - We report a personal data breach to the customer without undue delay. We are preparing the written process for this.
-          - When the contract ends, we delete or return all data.
+          - When the contract ends, the customer decides: we return all personal data or delete it. We archive the customer's site. We keep the backups of the archived site for at least 6 months, then we delete them too.
       laws:
         title: Laws in our markets
         md: |
@@ -157,7 +159,7 @@ translations:
           - **Paddle:** sales outside Türkiye. There Paddle is the Merchant of Record and issues the invoice.
           - **GitHub Pages:** serves our websites. No customer data is stored there.
 
-          The list with the data involved is on the [sub-processors](/~page/subprocessors) page. Before a new provider processes data, we add it to that list.
+          The list with the data involved is on the [sub-processors](/~page/subprocessors) page. Before a new provider processes data, we inform our customers. We state its name, its task and the data concerned. Customers can object to the change. We also add the provider to this list beforehand.
       measures:
         title: Technical and organisational measures
         md: |
@@ -183,7 +185,7 @@ translations:
           - **Deleted accounts:** the system anonymises the details that identify a person. Business records are kept.
       request:
         title: Questions about the agreement
-        md: The agreement is a draft today. You can ask about it through the contact page.
+        md: You can ask about the agreement through the contact page.
         button: Ask a question
   tr-TR:
     status: published
@@ -195,7 +197,7 @@ translations:
         md: |
           {{product}} henüz kurulmadı. Bugün hiçbir müşteri verisini işlemiyoruz.
 
-          Bu sayfa sözleşmenin taslağını anlatır. Sayfa, ürünün kodunda bugün bulunan koruma önlemlerini de gösterir.
+          Bu sayfa sözleşmeyi anlatır. Sayfa, ürünün kodunda bugün bulunan koruma önlemlerini de gösterir.
       roles:
         title: Kim neden sorumlu?
         md: |
@@ -214,14 +216,14 @@ translations:
           - Verilere erişen herkes bilgileri gizli tutmak zorundadır.
           - Kişiler verileri için başvurursa müşteriye yardım ederiz. Örneğin kişi bilgi almak, düzeltmek ya da silmek isteyebilir.
           - Bir veri ihlali olursa bunu müşteriye hemen bildiririz. Veri ihlali, verilerin izinsiz kişilere ulaşmasıdır. Bu bildirimin yazılı sürecini hazırlıyoruz.
-          - Sözleşme bitince bütün verileri sileriz ya da geri veririz.
+          - Sözleşme bitince müşteri karar verir. Bütün kişisel verileri geri veririz ya da sileriz. Müşterinin sitesini arşivleriz. Arşivlenen sitenin yedeklerini en az 6 ay saklarız. Sonra yedekleri de sileriz.
       laws:
         title: Pazarlarımızdaki kanunlar
         md: |
           Ana pazarımız Türkiye'dir. Her pazarda roller aynıdır. Her kanunda şunları yaparız:
 
           - **KVKK (Türkiye).** KVKK, Türkiye'deki kişisel veri kanunudur. Müşteri şirket veri sorumlusudur. Biz veri işleyeniz. KVKK, verinin yurt dışına gitmesi için bir güvence ister. Bunun için KVKK'nın standart sözleşmesini hazırlıyoruz. Bu sözleşme yapılmadan Türkiye'deki kişilerin gerçek verileri yurt dışına gitmez.
-          - **GDPR (Avrupa Birliği).** Bu kural örneğin Almanya, Fransa, İspanya, İsveç, Finlandiya ve Norveç için geçerlidir. Bu sözleşme GDPR'ın 28. maddesine uyar. Türkiye'den erişim için Avrupa Birliği'nin standart sözleşmesini hazırlıyoruz.
+          - **GDPR (Avrupa Birliği ve Avrupa Ekonomik Alanı).** Bu kural örneğin Almanya, Fransa, İspanya, İsveç ve Finlandiya'da geçerlidir. Norveç Avrupa Birliği üyesi değildir. Norveç, Avrupa Ekonomik Alanı üyesidir. Bu yüzden kural Norveç'te de geçerlidir. Bu sözleşme GDPR'ın 28. maddesine uyar. Türkiye'den erişim için Avrupa Birliği'nin standart sözleşmesini hazırlıyoruz.
           - **UK GDPR (Birleşik Krallık).** Roller aynıdır. Standart sözleşmenin Birleşik Krallık ekini hazırlıyoruz.
           - **nFADP (İsviçre).** Roller aynıdır. Standart sözleşmenin İsviçre ekini hazırlıyoruz.
           - **CCPA ve CPRA (ABD, Kaliforniya).** Biz müşteri şirket için hizmet sağlayıcı oluruz. Bu kanun bu role “service provider” der. Bu rolün sözleşme koşullarını hazırlıyoruz.
@@ -238,7 +240,7 @@ translations:
           - **Paddle** hizmeti Türkiye dışında satar. Bu satışlarda satıcı Paddle olur. Faturayı da Paddle keser.
           - **GitHub Pages** sitelerimizi yayımlar. Orada müşteri verisi durmaz.
 
-          İlgili verilerin listesi [alt veri işleyenler](/~page/subprocessors) sayfasındadır. Yeni bir şirket veri işlemeden önce o şirketi bu listeye ekleriz.
+          İlgili verilerin listesi [alt veri işleyenler](/~page/subprocessors) sayfasındadır. Yeni bir şirket veri işlemeden önce müşterilere haber veririz. Şirketin adını, işini ve alacağı verileri yazarız. Müşteriler bu değişikliğe itiraz edebilir. Şirketi önceden bu listeye de ekleriz.
       measures:
         title: Teknik ve idari önlemler
         md: |
@@ -266,5 +268,5 @@ translations:
           - Bir hesap silinince kişiyi tanıtan bilgileri anonim yapar. Anonim, bilginin artık kimseyi göstermemesidir. Sistem iş kayıtlarını korur.
       request:
         title: Sözleşme hakkında sorular
-        md: Sözleşme bugün bir taslaktır. Sorularınızı iletişim sayfasından sorabilirsiniz.
+        md: Sözleşme hakkındaki sorularınızı iletişim sayfasından sorabilirsiniz.
         button: Soru sor
