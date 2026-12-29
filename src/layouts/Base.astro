@@ -150,6 +150,7 @@ const theme = {
         // letter, or from the pressed element where there is no text.
         var main = document.getElementById('main');
         var pressed = null, pressedAt = 0;
+        var controls = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
         var rendered = function (el) {
           return el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('[inert], details:not([open]) > :not(summary)');
         };
@@ -158,6 +159,8 @@ const theme = {
         // The pressed letter. A press leaves the start of the selection there: in the pressed element, or in a link of it
         // that stands right before the place. A press beside the text gives the letter on the same line. On other empty room
         // it would lie far away, or in a list that sticks beside the text, so the element counts.
+        // A press left of a line that begins with a link or a question gives its first letter, or the unseen space before
+        // it. That control (ahead) is still to be read, and its box is the place.
         var pressedLetter = function () {
           var s = getSelection(), text = s && s.anchorNode;
           if (!pressed || !text || text.nodeType !== 3 || !pressed.contains(text)) return null;
@@ -165,9 +168,17 @@ const theme = {
           var r = document.createRange();
           r.setStart(text, Math.max(0, Math.min(s.anchorOffset, text.length - 1)));
           r.setEnd(text, Math.min(text.length, r.startOffset + 1));
-          var box = r.getBoundingClientRect();
+          var control = text.parentElement.closest(controls), read = document.createRange();
+          if (control && control !== main) {
+            read.setStart(control, 0);
+            read.setEnd(text, s.anchorOffset);
+          }
+          // A line of text is a little higher than its letters. A press below that is past the control.
+          var beside = control && pressedAt <= control.getBoundingClientRect().bottom + scrollY + 4;
+          var ahead = beside && control !== main && !read.toString().trim() ? control : null;
+          var box = (ahead ? ahead.getBoundingClientRect() : r.getClientRects()[0]) || pressed.getBoundingClientRect();
           var sameLine = Math.abs(box.top + box.height / 2 + scrollY - pressedAt) <= box.height;
-          return sameLine || text.parentElement === pressed || text.parentElement.parentElement === pressed ? r : null;
+          return sameLine || text.parentElement === pressed || text.parentElement.parentElement === pressed ? { letter: r, ahead: ahead, box: box } : null;
         };
         main.addEventListener('keydown', function (e) {
           if (e.key !== 'Tab' || e.target !== main || e.ctrlKey || e.metaKey) return;
@@ -175,20 +186,19 @@ const theme = {
           var header = Math.max(0, top ? top.getBoundingClientRect().bottom : 0);
           // The browser keeps the page's scroll padding free: a control inside it would be moved to the middle of the screen.
           var line = Math.max(header, parseFloat(getComputedStyle(d).scrollPaddingTop) || 0);
-          var onScreen = function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > line; };
-          var letter = pressedLetter();
-          var point = letter && onScreen(letter) ? letter : null;
-          // A press left of a line that begins with a link gives the first letter of that link: it is still to be read.
-          var s = getSelection();
-          var link = point && s.anchorOffset === 0 ? s.anchorNode.parentElement.closest('a[href]') : null;
-          var ahead = link && link.textContent.indexOf(s.anchorNode.textContent) === 0 ? link : null;
-          var from = !letter && pressed && onScreen(pressed) ? pressed : main;
+          var seen = function (r) { return r.top < innerHeight && r.bottom > line; };
+          var onScreen = function (el) { return seen(el.getBoundingClientRect()); };
+          var place = pressedLetter();
+          var point = place && seen(place.box) ? place.letter : null;
+          var from = !place && pressed && onScreen(pressed) ? pressed : main;
           if (!point && from === main && main.getBoundingClientRect().top >= header) return;
-          var next = Array.prototype.filter.call(document.querySelectorAll('a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]'), function (el) {
+          var next = Array.prototype.filter.call(document.querySelectorAll(controls), function (el) {
             if (el.tabIndex < 0 || el.matches(':disabled')) return false;
-            if (point) return (el === ahead || point.comparePoint(el, 0) > 0) && rendered(el);
+            if (point) return (el === place.ahead || point.comparePoint(el, 0) > 0) && rendered(el);
             if (!(from.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
             var r = el.getBoundingClientRect();
+            // On empty room the reading goes on below the press.
+            if (from === pressed && r.bottom + scrollY < pressedAt) return false;
             if (r.bottom <= line || r.bottom - line < Math.min(r.height, innerHeight - line) / 2 || !rendered(el)) return false;
             for (var box = el; box && box !== main; box = box.parentElement) if (getComputedStyle(box).position === 'sticky' && !box.contains(from)) return false;
             return true;
