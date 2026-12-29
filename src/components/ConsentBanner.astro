@@ -191,9 +191,13 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       if (opener) { opener.focus(); opener = null; }
       else {
         // The pressed button is gone, so the focus moves to the main content: the next Tab selects a
-        // link the visitor can see. The page does not scroll.
+        // link the visitor can see. The page does not scroll. By keyboard at the end of the page the main content and
+        // its focus bar (3 px with a line of 3 px) are out of view: the footer link gets the focus instead.
         var main = document.getElementById('main');
-        if (main) main.focus({ preventScroll: true });
+        var end = main && d.hasAttribute('data-kbd') && main.getBoundingClientRect().bottom < 8 + (parseFloat(getComputedStyle(d).getPropertyValue('--header-h')) || 0);
+        var link = end && document.querySelector('footer [data-consent-open-link]');
+        if (link) link.focus();
+        else if (main) main.focus({ preventScroll: true });
       }
     };
     var save = function (analytics, marketing) {

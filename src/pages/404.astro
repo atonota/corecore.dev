@@ -13,7 +13,7 @@ import { site, SITE_BASE } from '../site.config.mjs';
 const { records, routes } = await loadSite();
 const blocks = LOCALES.map((l) => {
   const ctx = makeContext({ locale: l.code, records, routes, route: null });
-  return { ...l, ctx, home: ctx.page('home'), map: ctx.page('site_map'), title: `${ctx.t('notFound.title')} · ${site.productName}` };
+  return { ...l, ctx, home: ctx.page('home'), map: ctx.page('site_map'), title: `${ctx.t('notFound.title')} | ${site.productName}` };
 });
 const [de] = blocks;
 const versions = routes.filter((r) => r.collection === 'pages' && r.id === 'home').map((r) => ({ locale: r.locale, path: r.path }));

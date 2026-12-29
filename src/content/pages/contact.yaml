@@ -1,7 +1,9 @@
 id: contact
 type: page
 owner: site-team
-image: head-contact
+# E-mail and call records of the panel. On a phone the table looked like a part of the page.
+image: solution-vertical-saas
+image_wide_only: true
 sections:
   - id: form
     type: form

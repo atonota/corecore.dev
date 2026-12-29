@@ -16,7 +16,7 @@ for (const [locale, research, startups, path] of cases) {
       const copy = JSON.stringify(record.translations[locale]);
       assert.ok(copy.includes(research));
       assert.ok(copy.includes(startups));
-      assert.ok(copy.includes(`https://atonota.com/${path}`));
+      assert.ok(copy.includes(`{{investor_url}}/${path}`));
     });
   }
 }

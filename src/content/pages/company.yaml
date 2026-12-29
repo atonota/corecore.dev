@@ -149,13 +149,13 @@ translations:
       investor:
         title: "AtonotA, das Unternehmen hinter den Produkten"
         md: |
-          [AtonotA](https://atonota.com) ({{company_name}}) entwickelt die eigenen Produkte {{product}} und {{idp}}. AtonotA betreibt Forschung und Entwicklung und investiert auch in externe Technologie-Start-ups. [Mehr zum Investmentansatz](https://atonota.com/de/investmentansatz)
+          [AtonotA]({{investor_url}}) ({{company_name}}) entwickelt die eigenen Produkte {{product}} und {{idp}}. AtonotA betreibt Forschung und Entwicklung und investiert auch in externe Technologie-Start-ups. [Mehr zum Investmentansatz]({{investor_url}}/de/investmentansatz)
 
           [Über den Projektträger: AtonotA](/~resources/news-atonota-investment)
 
           [Investor Relations](/~page/investors)
 
-          [AtonotA besuchen](https://atonota.com)
+          [AtonotA besuchen]({{investor_url}})
       cta:
         title: "Bauen Sie mit"
         md: "Die Arbeit am Fundament geht weiter. Wenn Sie an offenem Code arbeiten möchten, sehen Sie sich unsere offenen Stellen an."
@@ -260,13 +260,13 @@ translations:
       investor:
         title: "AtonotA, the company behind the products"
         md: |
-          [AtonotA](https://atonota.com) ({{company_name}}) develops its own products, {{product}} and {{idp}}. AtonotA conducts research and development and also invests in independent technology startups. [Explore the investment approach](https://atonota.com/en-gb/investment-approach)
+          [AtonotA]({{investor_url}}) ({{company_name}}) develops its own products, {{product}} and {{idp}}. AtonotA conducts research and development and also invests in independent technology startups. [Explore the investment approach]({{investor_url}}/en-gb/investment-approach)
 
           [About the project owner: AtonotA](/~resources/news-atonota-investment)
 
           [Investor relations](/~page/investors)
 
-          [Visit AtonotA](https://atonota.com)
+          [Visit AtonotA]({{investor_url}})
       cta:
         title: "Build with us"
         md: "Work on the foundation continues. If you would like to work on open code, take a look at our open positions."
@@ -379,13 +379,13 @@ translations:
       investor:
         title: "Ürünlerin arkasındaki şirket: AtonotA"
         md: |
-          [AtonotA](https://atonota.com) ({{company_name}}), {{product}} ve {{idp}} ürünlerini geliştirir. AtonotA araştırma ve geliştirme yapar. Ayrıca şirket dışındaki teknoloji girişimlerine yatırım yapar. [Yatırım yaklaşımını inceleyin](https://atonota.com/tr/yatirim-yaklasimi)
+          [AtonotA]({{investor_url}}) ({{company_name}}), {{product}} ve {{idp}} ürünlerini geliştirir. AtonotA araştırma ve geliştirme yapar. Ayrıca şirket dışındaki teknoloji girişimlerine yatırım yapar. [Yatırım yaklaşımını inceleyin]({{investor_url}}/tr/yatirim-yaklasimi)
 
           [Projenin sahibi AtonotA hakkında okuyun](/~resources/news-atonota-investment)
 
           [Yatırımcı ilişkileri sayfasını açın](/~page/investors)
 
-          [AtonotA sitesini ziyaret edin](https://atonota.com)
+          [AtonotA sitesini ziyaret edin]({{investor_url}})
       cta:
         title: "Temeli bizimle birlikte kurun"
         md: "Temel üzerindeki çalışma sürüyor. Açık kod üzerinde çalışmak isterseniz açık pozisyonlarımıza bakın."

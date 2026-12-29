@@ -28,7 +28,7 @@ const toc = record.legal ? (record.sections ?? []).filter((s: any) => !s.demo &&
 const reading = toc.length >= TOC_MIN;
 ---
 {!hero && (
-  <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} short={mailHead}>
+  <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} wideOnly={record.image_wide_only} where={where} short={mailHead}>
     {mailHead && (record.id === 'contact' && !HAS_FORM ? <MailHead ctx={ctx} /> : <MailLink />)}
   </PageHead>
 )}
