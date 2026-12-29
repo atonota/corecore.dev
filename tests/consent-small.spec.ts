@@ -20,7 +20,7 @@ test.beforeEach(async ({ context }) => {
 
 const SCREENS = [
   [320, 480, 100], [320, 568, 100], [320, 640, 100], [568, 320, 100], [640, 320, 100], [844, 390, 100],
-  [320, 640, 200], [390, 844, 200], [640, 320, 200], [1366, 768, 100],
+  [320, 480, 200], [320, 640, 200], [390, 844, 200], [568, 320, 200], [640, 320, 200], [1366, 768, 100],
 ] as const;
 const LOCALES = ['de', 'en-gb', 'tr'] as const;
 
@@ -93,11 +93,12 @@ async function check(page: Page, what: string, { height, pinned }: { height: num
       body: body.clientHeight, content: Math.max(...kids.map((k) => k.bottom)) - Math.min(...kids.map((k) => k.top)),
       rest: box.querySelector<HTMLElement>('.consent-inner')!.offsetHeight - body.offsetHeight,
       rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
+      header: document.querySelector<HTMLElement>('.site-header')!.offsetHeight,
     };
   }, BOX);
   const text = Math.min(m.content, 8 * m.rem);
   expect(m.scrollers.length, `${what}: scroll areas ${m.scrollers.join(' + ')}`).toBeLessThanOrEqual(1);
-  expect(m.top, `${what}: top edge`).toBeGreaterThanOrEqual(-0.5);
+  expect(m.top, `${what}: top edge, below the header`).toBeGreaterThanOrEqual(m.header - 0.5);
   expect(Math.round(m.bottom), `${what}: bottom edge`).toBe(height);
   expect(await pageOverflow(page), `${what}: page overflow`).toBeLessThanOrEqual(0);
   if (pinned) expect(m.whole, `${what}: the buttons need no scrolling`).toBe(false);
@@ -107,8 +108,8 @@ async function check(page: Page, what: string, { height, pinned }: { height: num
     // Where the text already has its room below 45 % of the screen, that limit stays.
     if (0.45 * height - m.rest >= text) expect(m.height / height, `${what}: 45 % limit`).toBeLessThanOrEqual(0.455);
   } else {
-    // Only a screen that cannot hold the text height and the buttons together scrolls as a whole.
-    expect(m.rest + text, `${what}: scrolls as a whole only when it must`).toBeGreaterThan(height - 1);
+    // Only a screen that cannot hold the header, the text height and the buttons together scrolls as a whole.
+    expect(m.header + m.rest + text, `${what}: scrolls as a whole only when it must`).toBeGreaterThan(height - 1);
   }
   const buttons = page.locator(`${BOX} button:visible`);
   for (let i = 0; i < await buttons.count(); i++) {
@@ -151,6 +152,109 @@ for (const [width, height, zoom] of SCREENS) {
       expect((await visible(page, [`${BOX} ${MORE}`]))[0], `${locale}: settings button after Escape`).toMatchObject({ full: true });
     }
   });
+}
+
+/** Header controls that the banner reaches into, or that something else covers at any of five points. */
+const coveredHeader = (page: Page) =>
+  page.evaluate((box) => {
+    const banner = document.querySelector(box)!.getBoundingClientRect().top;
+    return ['.brand', '.nav-toggle'].flatMap((s) => {
+      const el = document.querySelector<HTMLElement>(`.site-header ${s}`)!;
+      const r = el.getBoundingClientRect();
+      const points = [[0.5, 0.5], [0.5, 0.1], [0.5, 0.9], [0.1, 0.5], [0.9, 0.5]];
+      const free = r.height > 0 && r.top >= 0 && r.bottom <= banner && points.every(([x, y]) => el.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height * y)));
+      return free ? [] : [`${s} ${Math.round(r.top)}-${Math.round(r.bottom)}, banner from ${Math.round(banner)}`];
+    });
+  }, BOX);
+
+for (const [width, height] of [[320, 480], [320, 568], [320, 640], [360, 640], [375, 667], [390, 844], [568, 320], [640, 320], [844, 390]] as const) {
+  for (const zoom of [100, 200]) {
+    test(`header at ${width} x ${height}, ${zoom} % text: the banner leaves the logo and the menu button free`, async ({ page }) => {
+      for (const locale of LOCALES) {
+        await start(page, locale, width, height, zoom);
+        expect(await coveredHeader(page), `${locale} first view`).toEqual([]);
+        const more = page.locator(`${BOX} ${MORE}`);
+        await more.click();
+        await rest(page);
+        await expect(more).toHaveAttribute('aria-expanded', 'true');
+        expect(await coveredHeader(page), `${locale} settings`).toEqual([]);
+        // A press opens the menu (Playwright refuses it while something covers the button), and a second one brings
+        // the same banner back.
+        const top = () => page.locator(BOX).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+        const before = await top();
+        const toggle = page.locator('.nav-toggle');
+        await toggle.click();
+        await expect(toggle, locale).toHaveAttribute('aria-expanded', 'true');
+        await toggle.click();
+        await expect(toggle, locale).toHaveAttribute('aria-expanded', 'false');
+        await rest(page);
+        expect(await top(), `${locale}: banner after the menu`).toBe(before);
+        expect(await coveredHeader(page), `${locale} after the menu`).toEqual([]);
+      }
+    });
+  }
+}
+
+test('a menu left open while the window becomes wide: the banner reads the wide header', async ({ page }) => {
+  await start(page, 'de', 390, 844, 100);
+  await page.locator('.nav-toggle').click();
+  await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true');
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await expect(page.locator('.nav-toggle')).toBeHidden();
+  await expect.poll(() => page.evaluate((box) => parseFloat(document.querySelector<HTMLElement>(box)!.style.getPropertyValue('--consent-header')) - document.querySelector<HTMLElement>('.site-header')!.offsetHeight, BOX)).toBe(0);
+});
+
+// The 404 page has no menu; its header holds the logo and a list of languages, which is tall with large text.
+for (const [width, height] of [[320, 480], [320, 640], [390, 844], [568, 320], [640, 320]] as const) {
+  for (const zoom of [100, 200]) {
+    test(`404 page at ${width} x ${height}, ${zoom} % text: the logo stays free, each banner button fits and each header link can be seen`, async ({ page, browserName }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/404.html');
+      await arrived(page);
+      if (zoom !== 100) await page.evaluate((z) => { document.documentElement.style.fontSize = `${z}%`; }, zoom);
+      await rest(page);
+      const m = await page.evaluate((box) => {
+        const banner = document.querySelector<HTMLElement>(box)!;
+        return {
+          top: banner.getBoundingClientRect().top, height: banner.clientHeight,
+          logo: document.querySelector('.site-header .brand')!.getBoundingClientRect().bottom,
+          button: Math.max(...[...banner.querySelectorAll('button')].map((b) => b.offsetHeight)),
+        };
+      }, BOX);
+      expect(m.top, 'below the logo').toBeGreaterThanOrEqual(m.logo - 0.5);
+      expect(m.height, 'room for a whole button').toBeGreaterThanOrEqual(m.button);
+      const covered: string[] = [];
+      const reached = new Set<string>();
+      await page.evaluate(() => { document.body.tabIndex = -1; document.body.focus({ preventScroll: true }); });
+      for (let i = 0; i < 12; i++) {
+        await page.keyboard.press(tabKeys(browserName).next);
+        await page.waitForTimeout(60);
+        const at = await page.evaluate((box) => {
+          const el = document.activeElement as HTMLElement;
+          if (!el.closest('.site-header')) return null;
+          const r = el.getBoundingClientRect();
+          const free = r.top >= -0.5 && r.bottom <= document.querySelector(box)!.getBoundingClientRect().top + 0.5;
+          return { link: el.getAttribute('class') + (el.getAttribute('hreflang') ?? ''), free, where: `${el.textContent!.trim()} ${Math.round(r.top)}-${Math.round(r.bottom)}` };
+        }, BOX);
+        if (at) reached.add(at.link);
+        if (at && !at.free) covered.push(at.where);
+      }
+      expect(reached.size, 'the logo and the three languages got the focus').toBe(4);
+      expect(covered, 'focused header links behind the banner').toEqual([]);
+      // With the settings open the logo stays free too, and each button can be scrolled into view as a whole.
+      await page.locator(`${BOX} ${MORE}`).click();
+      await rest(page);
+      expect(await page.evaluate((box) => document.querySelector(box)!.getBoundingClientRect().top - document.querySelector('.site-header .brand')!.getBoundingClientRect().height, BOX), 'settings: room for the logo').toBeGreaterThanOrEqual(-0.5);
+      const buttons = page.locator(`${BOX} button:visible`);
+      for (let i = 0; i < await buttons.count(); i++) {
+        await buttons.nth(i).evaluate((b) => b.scrollIntoView({ block: 'nearest' }));
+        expect(await buttons.nth(i).evaluate((b, box) => {
+          const r = b.getBoundingClientRect(), c = document.querySelector(box)!.getBoundingClientRect();
+          return r.top >= c.top - 0.5 && r.bottom <= c.bottom + 0.5;
+        }, BOX), `settings: button ${i} shows whole`).toBe(true);
+      }
+    });
+  }
 }
 
 for (const [width, height, zoom] of [[320, 480, 100], [568, 320, 100], [320, 640, 200], [640, 320, 200]] as const) {
@@ -205,7 +309,7 @@ for (const [width, height] of [[390, 844], [768, 700], [768, 1024], [1024, 600],
   });
 }
 
-// The banner may cover the whole screen with very large text, so the skip links must lie above it.
+// The banner may reach up to the header with very large text, so the skip links must lie above it.
 for (const [width, height, zoom] of [[320, 480, 100], [568, 320, 100], [1366, 768, 100], [320, 640, 200], [390, 844, 200], [640, 320, 200]] as const) {
   test(`skip links at ${width} x ${height}, ${zoom} % text: each one shows above the banner on a first visit`, async ({ page, browserName }) => {
     const keys = tabKeys(browserName);
@@ -219,9 +323,10 @@ for (const [width, height, zoom] of [[320, 480, 100], [568, 320, 100], [1366, 76
       });
       expect(onTop, link).toEqual([true, true, true]);
       expect(await page.locator(link).evaluate((el) => el.getBoundingClientRect().top), `${link}: top edge on the screen`).toBeGreaterThanOrEqual(0);
-      // On a banner that fills the screen the link has a surface of its own.
-      const surface = await page.locator(BOX).evaluate((el) => getComputedStyle(el).backgroundColor);
-      if (await page.locator(`${BOX}[data-consent-whole]`).count()) await expect(page.locator(link), `${link}: surface`).not.toHaveCSS('background-color', surface);
+      // The link stands out from the header, and from a banner that reaches up to it.
+      for (const behind of await page.locator(`.site-header, ${BOX}[data-consent-whole]`).evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor))) {
+        await expect(page.locator(link), `${link}: surface`).not.toHaveCSS('background-color', behind);
+      }
       expect(await focusIndicatorProblem(page), `${link}: focus mark`).toBe('');
     }
     await page.keyboard.press('Enter');
@@ -230,9 +335,9 @@ for (const [width, height, zoom] of [[320, 480, 100], [568, 320, 100], [1366, 76
   });
 }
 
-for (const [width, height] of [[320, 480], [568, 320]] as const) {
-  test(`page end at ${width} x ${height}: the whole footer scrolls above the banner, and the room goes with it`, async ({ page }) => {
-    await start(page, 'de', width, height, 100);
+for (const [width, height, zoom] of [[320, 480, 100], [568, 320, 100], [320, 640, 200], [640, 320, 200]] as const) {
+  test(`page end at ${width} x ${height}, ${zoom} % text: the whole footer scrolls above the banner, and the room goes with it`, async ({ page }) => {
+    await start(page, 'de', width, height, zoom);
     const measure = () => page.evaluate((selector) => {
       window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
       const lines = [...document.querySelectorAll('footer a, footer p, footer li, footer button')].map((e) => e.getBoundingClientRect()).filter((r) => r.height);
@@ -250,9 +355,9 @@ for (const [width, height] of [[320, 480], [568, 320]] as const) {
     expect((await measure()).room, 'room after the decision').toBe(0);
   });
 
-  test(`page focus at ${width} x ${height}: the banner does not cover the focused link`, async ({ page, browserName }) => {
+  test(`page focus at ${width} x ${height}, ${zoom} % text: the banner does not cover the focused link`, async ({ page, browserName }) => {
     const keys = tabKeys(browserName);
-    await start(page, 'de', width, height, 100);
+    await start(page, 'de', width, height, zoom);
     const covered: string[] = [];
     // The error is rare, so the rule against it is checked at each step as well (motion.css): on with the keyboard, off with the mouse.
     const anchoring = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('overflow-anchor'));

@@ -15,6 +15,8 @@
 // - fit() publishes the height of everything except the text part, which gets what is left. When not even
 //   its least height is left, the whole banner scrolls instead (data-consent-whole). It also publishes
 //   the banner height: the page keeps that much room at its end and for its focused links.
+//   The banner stops below the page header, whose height fit() reads too. An open menu makes the header
+//   taller but lies above the banner, so the height from before it opened stays.
 // - reveal() runs when the settings open or close. The focus stays on the button, so the scroll area
 //   moves: to the start of the settings when the first optional category then shows, else to that
 //   category. At the end of the scroll area the target may not reach the top edge; then the line of text
@@ -85,14 +87,29 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
     var opener = null;
     var inner = banner.querySelector('.consent-inner');
     var body = banner.querySelector('.consent-body');
+    var header = document.querySelector('.site-header');
+    var menu = header && header.querySelector('.site-nav');
+    var toggle = header && header.querySelector('.nav-toggle');
+    var logo = header && header.querySelector('.brand');
     // Reads the two scroll positions; with a list it first sets them.
     var tops = function (to) {
       if (to) { banner.scrollTop = to[0]; body.scrollTop = to[1]; }
       return [banner.scrollTop, body.scrollTop];
     };
+    // The height that stays free above the banner: the whole header. The 404 page has no menu, but a list of
+    // languages in its header; when that leaves the banner less than half of the screen, only the logo stays free,
+    // and at least the height of one link, so a focused one shows whole.
+    var reserved = function () {
+      var all = header.offsetHeight;
+      if (menu || !logo || innerHeight - all >= innerHeight / 2) return all;
+      var free = logo.getBoundingClientRect().bottom - header.getBoundingClientRect().top;
+      header.querySelectorAll('a').forEach(function (a) { free = Math.max(free, a.offsetHeight); });
+      return Math.ceil(free);
+    };
     var fit = function () {
       if (banner.hidden) return;
       var now = tops();
+      if (header && !(menu && toggle && toggle.offsetHeight && menu.hasAttribute('data-open'))) banner.style.setProperty('--consent-header', reserved() + 'px');
       banner.removeAttribute('data-consent-whole');
       banner.style.setProperty('--consent-chrome', '0px');
       banner.style.setProperty('--consent-chrome', (inner.offsetHeight - body.offsetHeight) + 'px');
@@ -104,6 +121,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       var watch = new ResizeObserver(fit);
       watch.observe(banner);
       watch.observe(banner.querySelector('.consent-actions'));
+      if (header) watch.observe(header);
     }
     var before;
     // Shows or hides the settings together with the button that saves them.
