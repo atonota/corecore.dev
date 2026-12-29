@@ -179,7 +179,7 @@ test.describe('open menu on a first visit, while the consent banner is shown', (
     test(`the banner covers no menu control at ${width} x ${height}, ${zoom} % text, and is back after closing`, async ({ page }) => {
       await firstVisit(page, { width, height }, zoom);
       await page.evaluate(() => window.scrollTo({ top: 12, behavior: 'instant' }));
-      // With very large text the banner may fill a phone screen, the menu button included: the keyboard opens the menu.
+      // The keyboard opens the menu; tests/consent-small.spec.ts presses the button beside the banner.
       await toggle(page).focus();
       await page.keyboard.press('Enter');
       await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');

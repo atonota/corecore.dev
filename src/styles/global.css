@@ -17,7 +17,7 @@
   --z-window: 60;
   /* The focus bar of the main content: above the page, below the header (10) with its menus. */
   --z-focus-main: 9;
-  /* The skip links lie above the consent banner, which may cover the whole screen with very large text.
+  /* The skip links lie above the consent banner, which may reach up to the header with very large text.
      The menu that the visitor opened lies between them. */
   --z-consent: 50;
   --z-menu: 52;
@@ -505,12 +505,6 @@ html[data-kbd] .choice:has(input[type="radio"]:focus),
 .skip-link-consent:focus-visible {
   transform: none;
   color: var(--c-bg);
-}
-
-/* The banner fills the screen (very large text): on its dark surface a skip link turns light to stand out. */
-html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:focus, :focus-visible) {
-  background: var(--c-inv-ink);
-  color: var(--c-inv-bg);
 }
 
 /* ---------- Header ---------- */

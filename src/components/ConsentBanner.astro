@@ -15,6 +15,9 @@
 // - fit() publishes the height of everything except the text part, which gets what is left. When not even
 //   its least height is left, the whole banner scrolls instead (data-consent-whole). It also publishes
 //   the banner height: the page keeps that much room at its end and for its focused links.
+//   The banner stops below the page header, whose height fit() reads too. An open menu makes the header
+//   taller but lies above the banner, so the height from before it opened stays. The 404 page has no menu:
+//   there the banner leaves the room of the logo free (--consent-logo).
 // - reveal() runs when the settings open or close. The focus stays on the button, so the scroll area
 //   moves: to the start of the settings when the first optional category then shows, else to that
 //   category. At the end of the scroll area the target may not reach the top edge; then the line of text
@@ -85,6 +88,8 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
     var opener = null;
     var inner = banner.querySelector('.consent-inner');
     var body = banner.querySelector('.consent-body');
+    var header = document.querySelector('.site-header');
+    var toggle = document.querySelector('.nav-toggle');
     // Reads the two scroll positions; with a list it first sets them.
     var tops = function (to) {
       if (to) { banner.scrollTop = to[0]; body.scrollTop = to[1]; }
@@ -93,6 +98,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
     var fit = function () {
       if (banner.hidden) return;
       var now = tops();
+      if (toggle && !(toggle.offsetHeight && toggle.getAttribute('aria-expanded') === 'true')) banner.style.setProperty('--consent-header', header.offsetHeight + 'px');
       banner.removeAttribute('data-consent-whole');
       banner.style.setProperty('--consent-chrome', '0px');
       banner.style.setProperty('--consent-chrome', (inner.offsetHeight - body.offsetHeight) + 'px');
@@ -104,6 +110,7 @@ const CATEGORIES = ['necessary', 'analytics', 'marketing'] as const;
       var watch = new ResizeObserver(fit);
       watch.observe(banner);
       watch.observe(banner.querySelector('.consent-actions'));
+      watch.observe(header);
     }
     var before;
     // Shows or hides the settings together with the button that saves them.

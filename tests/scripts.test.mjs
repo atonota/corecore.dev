@@ -114,9 +114,10 @@ test('white-label guard: the sources are clean and a hashed name is caught', asy
   assert.doesNotMatch(dirty.stderr, /zzplantedname/i);
 });
 
-test('inline scripts lose comment lines only; code, addresses and data blocks stay', () => {
+test('inline scripts lose comment lines and indentation only; code, addresses, multi-line text and data blocks stay', () => {
   const html = '<script>\n  // note\n  var a = "https://x.test"; // kept\n</script><script type="application/ld+json">\n// data\n</script>';
-  assert.equal(stripInlineComments(html), '<script>\n  var a = "https://x.test"; // kept\n</script><script type="application/ld+json">\n// data\n</script>');
+  assert.equal(stripInlineComments(html), '<script>\nvar a = "https://x.test"; // kept\n</script><script type="application/ld+json">\n// data\n</script>');
+  for (const text of ['<script>\n  var a = `x\n    y`;\n</script>', '<script>\n  var a = "x\\\n    y";\n</script>']) assert.equal(stripInlineComments(text), text);
 });
 
 const pageRecord = async (id) => {

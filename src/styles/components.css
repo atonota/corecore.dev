@@ -12,10 +12,12 @@
   /* Small-viewport units: the part of the screen a phone browser always shows (its bars excluded). */
   --consent-min: 30vh;
   --consent-max: 45vh;
-  /* The least height of the text part (all of it when it is shorter), and the most the banner may take
-     when --consent-max leaves less than that. */
+  /* The least height of the text part (all of it when it is shorter), and the screen height the banner
+     and the page header share when --consent-max leaves less than that. */
   --consent-text-min: 8rem;
   --consent-full: 100vh;
+  /* The room for the logo, or for one focused link, above the banner on a page without a menu (404). */
+  --consent-logo: 3.5rem;
   --listbox-max: 18rem;
   --news-date-w: 9rem;
   --icon-badge: 2.75rem;
@@ -1201,7 +1203,8 @@ a.card:hover .card-more .icon {
   inset-block-end: 0;
   display: flex;
   min-height: var(--consent-min);
-  max-height: var(--consent-full);
+  /* It never reaches into the header (logo and menu button). --consent-header is its height (script). */
+  max-height: calc(var(--consent-full) - var(--consent-header, var(--consent-logo)));
   overflow: hidden;
   scroll-padding-block: var(--sp-2);
   --elev: var(--sh-consent);
@@ -1247,7 +1250,7 @@ a.card:hover .card-more .icon {
   scroll-padding-block: var(--sp-2);
 }
 
-/* The screen cannot hold that text height and the buttons together (very large text): the whole banner
+/* The room below the header cannot hold that text height and the buttons together (very large text): the whole banner
    scrolls as one piece. The script sets the attribute, so there is never a scroll area inside another. */
 .consent[data-consent-whole] {
   overflow-y: auto;
@@ -1308,7 +1311,7 @@ a.card:hover .card-more .icon {
 /* A phone held sideways: the buttons share a row, so the text keeps its height and the page stays in sight. */
 @media (max-height: 30rem) and (min-width: 35rem) and (max-width: 55.99rem) {
   .consent-actions {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   }
 
   .consent-more,
@@ -1394,11 +1397,6 @@ html[data-consent-open] body {
 html[data-consent-open] {
   scroll-padding-block-start: var(--header-h);
   scroll-padding-block-end: var(--consent-height, 0px);
-}
-
-/* A banner that fills the screen leaves no strip to stop in, so the page keeps its normal position. */
-html[data-consent-open]:has(.consent[data-consent-whole]) {
-  scroll-padding-block-end: 0px;
 }
 
 @media (min-width: 56rem) {
