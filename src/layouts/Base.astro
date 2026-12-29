@@ -149,21 +149,25 @@ const theme = {
         // the press was in it). The browser does the rest itself: Tab and Alt+Tab keep their meaning in Safari. After a press the reading goes on from there while that place is on the screen: from the pressed
         // letter, or from the pressed element where there is no text.
         var main = document.getElementById('main');
-        var pressed = null;
+        var pressed = null, pressedAt = 0;
         var rendered = function (el) {
           return el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('[inert], details:not([open]) > :not(summary)');
         };
-        document.addEventListener('mousedown', function (e) { pressed = main.contains(e.target) ? e.target : null; }, true);
+        document.addEventListener('mousedown', function (e) { pressed = main.contains(e.target) ? e.target : null; pressedAt = e.pageY; }, true);
         document.addEventListener('focusin', function (e) { if (e.target !== main) pressed = null; });
         // The pressed letter. A press leaves the start of the selection there: in the pressed element, or in a link of it
-        // that stands right before the place. On empty room it would lie far away, so the element counts.
+        // that stands right before the place. A press beside the text gives the letter on the same line. On other empty room
+        // it would lie far away, or in a list that sticks beside the text, so the element counts.
         var pressedLetter = function () {
           var s = getSelection(), text = s && s.anchorNode;
-          if (!pressed || !text || text.nodeType !== 3 || (text.parentElement !== pressed && text.parentElement.parentElement !== pressed)) return null;
+          if (!pressed || !text || text.nodeType !== 3 || !pressed.contains(text)) return null;
+          for (var part = text.parentElement; part !== pressed; part = part.parentElement) if (getComputedStyle(part).position === 'sticky') return null;
           var r = document.createRange();
           r.setStart(text, Math.max(0, Math.min(s.anchorOffset, text.length - 1)));
           r.setEnd(text, Math.min(text.length, r.startOffset + 1));
-          return r;
+          var box = r.getBoundingClientRect();
+          var sameLine = Math.abs(box.top + box.height / 2 + scrollY - pressedAt) <= box.height;
+          return sameLine || text.parentElement === pressed || text.parentElement.parentElement === pressed ? r : null;
         };
         main.addEventListener('keydown', function (e) {
           if (e.key !== 'Tab' || e.target !== main || e.ctrlKey || e.metaKey) return;

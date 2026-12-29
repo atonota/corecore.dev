@@ -355,7 +355,7 @@ for (const spot of ['between the columns', 'under the list', 'at the edge'] as c
 }
 
 // The browser may put the place of a press right behind a link into the link's own text.
-for (const where of ['on the empty rest of the line', 'on the first letter behind the link'] as const) {
+for (const where of ['on the empty rest of the line', 'on the first letter behind the link', 'beside the text'] as const) {
   test(`a press ${where}: Tab does not go back to the link`, async ({ page, browserName }) => {
     const { next, prev } = keys(browserName);
     await arrive(page, 'tr/yasal/gizlilik', [1280, 800]);
@@ -365,12 +365,16 @@ for (const where of ['on the empty rest of the line', 'on the first letter behin
       const spot = await page.evaluate((where) => {
         const link = document.querySelector<HTMLElement>('[data-last]') ?? [...document.querySelectorAll<HTMLElement>('main p a[href]')].find((a) => [a.previousSibling, a.nextSibling].every((n) => n?.nodeType === Node.TEXT_NODE && n.textContent!.trim().length > 8))!;
         link.setAttribute('data-last', '');
-        if (where === 'on the empty rest of the line') while (link.nextSibling) link.nextSibling.remove();
+        // The words of a link may lie deeper than the link itself, as in an e-mail address.
+        if (!link.firstElementChild) link.innerHTML = `<span>${link.innerHTML}</span>`;
+        if (where !== 'on the first letter behind the link') while (link.nextSibling) link.nextSibling.remove();
+        // The text ends with the link, so the press lands on the box around the text.
+        if (where === 'beside the text') link.closest('p')!.style.width = 'fit-content';
         const stops = [...document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, summary, [tabindex]')].filter((el) => el.tabIndex >= 0 && el.checkVisibility({ visibilityProperty: true }));
         stops.forEach((el, i) => el.setAttribute('data-nr', String(i)));
         link.scrollIntoView({ block: 'center', behavior: 'instant' });
         const r = [...link.getClientRects()].at(-1)!;
-        return { x: r.right + (where === 'on the empty rest of the line' ? 20 : 2), y: r.top + r.height / 2, link: Number(link.dataset.nr) };
+        return { x: r.right + (where === 'on the first letter behind the link' ? 2 : 20), y: r.top + r.height / 2, link: Number(link.dataset.nr) };
       }, where);
       await page.mouse.click(spot.x, spot.y);
       await expect(page.locator('main')).toBeFocused();
