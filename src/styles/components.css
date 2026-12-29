@@ -16,6 +16,8 @@
      and the page header share when --consent-max leaves less than that. */
   --consent-text-min: 8rem;
   --consent-full: 100vh;
+  /* The room for the logo, or for one focused link, above the banner on a page without a menu (404). */
+  --consent-logo: 3.5rem;
   --listbox-max: 18rem;
   --news-date-w: 9rem;
   --icon-badge: 2.75rem;
@@ -1202,7 +1204,7 @@ a.card:hover .card-more .icon {
   display: flex;
   min-height: var(--consent-min);
   /* It never reaches into the header (logo and menu button). --consent-header is its height (script). */
-  max-height: calc(var(--consent-full) - var(--consent-header, 0px));
+  max-height: calc(var(--consent-full) - var(--consent-header, var(--consent-logo)));
   overflow: hidden;
   scroll-padding-block: var(--sp-2);
   --elev: var(--sh-consent);
