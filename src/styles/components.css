@@ -803,7 +803,7 @@ a.card:hover .card-more .icon {
 
 .status-row {
   display: grid;
-  grid-template-columns: var(--badge-dot) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-2) var(--sp-4);
   align-items: start;
   padding: var(--sp-4);
@@ -826,48 +826,6 @@ a.card:hover .card-more .icon {
 
 .status-row p {
   color: var(--c-ink-2);
-}
-
-.status-light {
-  width: var(--badge-dot);
-  height: var(--badge-dot);
-  margin-block-start: calc((var(--fs-body) * var(--lh-body) - var(--badge-dot)) / 2);
-  border-radius: var(--r-pill);
-  background: var(--c-status-planned);
-}
-
-.status-operational .status-light {
-  background: var(--c-primary);
-}
-
-.status-monitoring .status-light {
-  background: var(--c-sun);
-}
-
-.status-state {
-  grid-column: 2;
-  justify-self: start;
-  font-weight: var(--fw-strong);
-  color: var(--c-ink-2);
-}
-
-.status-operational .status-state {
-  color: var(--c-status-ready);
-}
-
-@media (min-width: 48rem) {
-  .status-row {
-    grid-template-columns: var(--badge-dot) minmax(0, 1fr) auto;
-    align-items: center;
-  }
-
-  .status-light {
-    margin-block-start: 0;
-  }
-
-  .status-state {
-    grid-column: auto;
-  }
 }
 
 .cert-grid {

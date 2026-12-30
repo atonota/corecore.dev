@@ -5,7 +5,6 @@
 // photo, editorial story cards with a highlighted metric, resources with type filter chips (no
 // JavaScript: radio buttons and :has()) and a featured guide, news as a featured story followed by
 // a timeline. `listing` is set on the collection's own listing page (featured item, filters).
-import Badge from './Badge.astro';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { collectionRecords } from '../lib/site-data.mjs';
@@ -173,7 +172,6 @@ const variant = source === 'solutions' ? 'tile' : source === 'customer_stories' 
                       {r.date && <time class="card-date" datetime={r.date}>{ctx.date(r.date)}</time>}
                     </span>
                   )}
-                  {source === 'products' && r.readiness && <Badge ctx={ctx} status={r.readiness} />}
                   <H class="card-title">{tr.title}</H>
                   {source === 'jobs' && (
                     <span class="card-meta">
@@ -182,7 +180,6 @@ const variant = source === 'solutions' ? 'tile' : source === 'customer_stories' 
                     </span>
                   )}
                   <p>{tr.summary}</p>
-                  {source !== 'products' && r.readiness && <Badge ctx={ctx} status={r.readiness} />}
                   <span class="card-more"><span class="card-more-text">{ctx.t('listing.readMore')}</span> <Icon name="arrow" /></span>
                 </a>
               </li>

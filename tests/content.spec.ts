@@ -4,12 +4,6 @@ import { join } from 'node:path';
 import { site } from '../src/site.config.mjs';
 import { PAGES, ROUTES, label, open, rel } from './helpers';
 
-const STATUS_LABELS: Record<string, string[]> = {
-  'de-DE': ['Verfügbar', 'In Entwicklung', 'Geplant'],
-  'en-GB': ['Available', 'In development', 'Planned'],
-  'tr-TR': ['Hazır', 'Geliştiriliyor', 'Planlandı'],
-};
-
 test('home pages keep the real product facts', async ({ page }) => {
   for (const [path, words] of [
     // Real state on 25 December 2026: code merged and tested, environments not installed yet.
@@ -34,7 +28,7 @@ test('home pages keep the real product facts', async ({ page }) => {
   }
 });
 
-test('every status badge uses one of the three labels of its language', async ({ page }) => {
+test('no page renders readiness badges', async ({ page }) => {
   // The badges are in the HTML that the server sends; no script writes them. So the browser reads the HTML of
   // every page without drawing it. Drawing all pages one after another took longer than the time limit in CI.
   await open(page, 'de');
@@ -42,7 +36,7 @@ test('every status badge uses one of the three labels of its language', async ({
     const read = async (url: string) => {
       const response = await fetch(url);
       const main = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('main');
-      return { ok: response.ok && !!main, labels: [...(main?.querySelectorAll('.badge') ?? [])].map((e) => (e.lastChild?.textContent || '').trim()) };
+      return { ok: response.ok && !!main, labels: [...(main?.querySelectorAll('.badge, .status-state, .status-light, .status-pill, .cert-card .chip') ?? [])].map((e) => (e.lastChild?.textContent || '').trim()) };
     };
     const results: Awaited<ReturnType<typeof read>>[] = [];
     for (let i = 0; i < urls.length; i += 8) results.push(...(await Promise.all(urls.slice(i, i + 8).map(read))));
@@ -51,9 +45,8 @@ test('every status badge uses one of the three labels of its language', async ({
   expect(pages).toHaveLength(ROUTES.length);
   for (const [i, r] of ROUTES.entries()) {
     expect(pages[i].ok, `${r.path} opens and has a main part`).toBe(true);
-    for (const l of pages[i].labels) expect(STATUS_LABELS[r.locale], `badge "${l}" on ${r.path}`).toContain(l);
+    expect(pages[i].labels, r.path).toEqual([]);
   }
-  expect(pages.flatMap((p) => p.labels).length).toBeGreaterThan(100);
 });
 
 // The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026, of the legal notice on 28 December 2026 and of the other four legal texts on 29 December 2026.

@@ -3,7 +3,6 @@ import status from '../product-status.json';
 import { STATUS_IDS } from '../site.config.mjs';
 // Renders the `sections` list of a record. Each section type reads its text from the
 // translation's `texts` map in the page locale. See ICERIK.md for the section types.
-import Badge from './Badge.astro';
 import Icon from './Icon.astro';
 import Notice from './Notice.astro';
 import Form from './Form.astro';
@@ -38,7 +37,7 @@ const text = (id: string) => tr.texts?.[id] ?? {};
 // (demo: true) is never rendered: crawlers would read it as fact (owner's decision, 26 December 2026).
 const sections = (record.sections ?? []).filter(
   // The contact page shows the e-mail address in its head, so there the form section disappears without a form.
-  (s: any) => !s.demo && !(s.type === 'form' && s.form === 'contact' && !HAS_FORM) && (s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kind: s.kind }).length > 0),
+  (s: any) => !s.demo && s.type !== 'legend' && !(s.type === 'form' && s.form === 'contact' && !HAS_FORM) && (s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kind: s.kind }).length > 0),
 );
 const statValue = (item: any) => {
   if (item.unit === 'percent') return ctx.number(item.value / 100, { style: 'percent', maximumFractionDigits: 2 });
@@ -91,7 +90,6 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
         <section class="hero" aria-labelledby="page-title">
           <div class="wrap hero-grid">
             <div class="hero-copy">
-              {head.eyebrow && <p class="status-pill">{head.eyebrow}</p>}
               <h1 id="page-title">{tr.title}</h1>
               <p class="lead">{tr.summary}</p>
               <div class="actions">
@@ -193,13 +191,11 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           {s.type === 'statusboard' && (
             <ul class="status-board" role="list">
               {s.items.map((item: any) => (
-                <li class={`status-row status-${item.state}`}>
-                  <span class="status-light" aria-hidden="true"></span>
+                <li class="status-row">
                   <div>
                     <h3>{text(item.id).title}</h3>
                     {text(item.id).text && <p>{text(item.id).text}</p>}
                   </div>
-                  <span class="status-state">{ctx.t(`statusboard.${item.state}`)}</span>
                 </li>
               ))}
             </ul>
@@ -213,7 +209,6 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                   <p class="cert-code"><code>{item.code}</code></p>
                   <h3>{text(item.id).title}</h3>
                   <p>{text(item.id).text}</p>
-                  <span class={`chip chip-${item.state}`}>{ctx.t(`certs.${item.state}`)}</span>
                 </li>
               ))}
             </ul>
@@ -238,7 +233,6 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
                   {item.icon && <span class="card-icon"><Icon name={item.icon} /></span>}
                   <h3>{text(item.id).title}</h3>
                   <p>{text(item.id).text}</p>
-                  {item.readiness && <Badge ctx={ctx} status={item.readiness} />}
                   {item.intent && !HAS_FORM && (
                     <p><a class="more" href={mailHref(ctx.t(`contact.intent.${item.intent}`))}>{ctx.t('mail.topic', { topic: ctx.t(`contact.intent.${item.intent}`) })}</a></p>
                   )}
@@ -426,14 +420,6 @@ for (const p of phases) (levels[depth.get(p.id)!] ??= []).push(p);
           )}
 
           {s.type === 'form' && (HAS_FORM ? <Form ctx={ctx} form={s.form} fixed={s.fixed} /> : <MailPanel ctx={ctx} subject={[tr.title]} />)}
-
-          {s.type === 'legend' && (
-            <ul class="legend" role="list">
-              {['ready', 'progress', 'planned'].map((key) => (
-                <li><Badge ctx={ctx} status={key as any} /><p class="muted">{ctx.t(`status.${key}Text`)}</p></li>
-              ))}
-            </ul>
-          )}
 
           {s.type === 'repos' && (
             <ul class="repo-list" role="list">
