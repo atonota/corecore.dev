@@ -2,7 +2,6 @@
 // A detail record (product, service, solution, customer story, resource, news item, job).
 // Every detail page links back to its listing page; relations are shown in both directions.
 import PageHead from '../components/PageHead.astro';
-import Badge from '../components/Badge.astro';
 import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import CollectionCards from '../components/CollectionCards.astro';
@@ -89,7 +88,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
 ---
 {reading && <div class="reading-progress" aria-hidden="true" />}
 <PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={reading ? undefined : record.image} where={where}>
-  {(record.date || tr.location || tr.industry || record.readiness || collection === 'resources' || collection === 'features') && (
+  {(record.date || tr.location || tr.industry || collection === 'resources' || collection === 'features') && (
     <p class="detail-meta">
       {tr.industry && <span>{tr.industry}</span>}
       {record.date && <time datetime={record.date}>{ctx.date(record.date)}</time>}
@@ -98,7 +97,6 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
       {(collection === 'resources' || collection === 'features') && <span>{ctx.t('detail.updated')} <time datetime={recordDate(collection, record.id)}>{ctx.date(recordDate(collection, record.id))}</time></span>}
       {tr.location && <span>{tr.location}</span>}
       {tr.employment && <span>{tr.employment}</span>}
-      {record.readiness && <Badge ctx={ctx} status={record.readiness} />}
     </p>
   )}
   <div class="actions">
@@ -119,7 +117,7 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
           {(record.capabilities ?? []).map((group: any) => (
             <div class="cap-group" id={`cap-${group.id}`}>
               <div class="cap-group-head">
-                <div class="cap-group-title"><h3>{tr.texts[group.id].title}</h3><Badge ctx={ctx} status={group.readiness} /></div>
+                <div class="cap-group-title"><h3>{tr.texts[group.id].title}</h3></div>
                 <p>{tr.texts[group.id].text}</p>
               </div>
               <ul class="cap-items" role="list">
@@ -127,7 +125,6 @@ const cta = contextField ? ctx.page('contact', { intent: 'sales', [contextField]
                   <li class="cap-item">
                     <h4>{tr.texts[item.id].title}</h4>
                     <p>{tr.texts[item.id].text}</p>
-                    <Badge ctx={ctx} status={item.readiness} />
                   </li>
                 ))}
               </ul>
