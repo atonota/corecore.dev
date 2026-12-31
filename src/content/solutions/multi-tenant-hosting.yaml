@@ -19,7 +19,7 @@ translations:
         md: |
           Diese Lösung richtet sich an Teams, die viele Kundenfirmen auf einer Plattform betreiben. Ein Mandant ist eine Firma, die das Produkt nutzt.
 
-          Teilen sich alle Kunden eine Datenbank, genügt eine vergessene Filterbedingung. Dann sieht Kunde A die Daten von Kunde B. {{product}} trennt die Mandanten deshalb schon im Aufbau.
+          Zwei Kundenfirmen verwenden dieselbe Artikelnummer. Beide starten morgens einen Abgleich mit ihrem Warenwirtschaftssystem. Prüfen Sie beim Test mit unterschiedlichen Beständen, ob jede Site nur den eigenen Bestand zeigt. {{product}} trennt die Mandanten durch eigene Datenbanken.
       approach:
         md: |
           - **Eine Site und eine Datenbank je Firma.** Der Server lehnt Anfragen ab, die eine andere Site erreichen wollen. Eine Domain öffnet nur ihre eigene Site. [Mehr zur Mandantenfähigkeit](/~features/multi-tenancy)
@@ -42,7 +42,7 @@ translations:
         md: |
           This solution is for teams that run many customer companies on one platform. A tenant is a company that uses the product.
 
-          If all customers share one database, a single forgotten filter is enough. Customer A then sees the data of customer B. {{product}} therefore separates tenants by design.
+          Two customer companies use the same product code. Each runs a morning stock update from its own inventory system. Test with different stock counts and check that each site shows only its own figure. {{product}} keeps tenants separate with a database for each company.
       approach:
         md: |
           - **One site and one database per company.** The server refuses requests that try to reach another site. A domain opens only its own site. [More on multi-tenancy](/~features/multi-tenancy)
@@ -65,7 +65,7 @@ translations:
         md: |
           Bu çözüm, birçok müşteri şirketini tek platformda çalıştıran ekipler içindir. Kiracı, ürünü kullanan şirkettir.
 
-          Bütün müşteriler tek veritabanını kullanırsa tek bir unutulmuş süzgeç yeter. O zaman A müşterisi B müşterisinin verisini görür. Bu yüzden {{product}} kiracıları baştan ayırır.
+          İki müşteri şirket aynı ürün kodunu kullanıyor. İkisi de sabah kendi sisteminden stok miktarını aktarıyor. Denemede aynı ürüne iki farklı stok miktarı girin. Her sitenin yalnızca kendi miktarını gösterdiğini kontrol edin. {{product}} her şirkete ayrı bir veritabanı ayırır.
       approach:
         md: |
           - **Her şirkete bir site ve bir veritabanı.** Sunucu başka siteye yönelen isteği reddeder. Bir alan adı yalnız kendi sitesini açar. [Çok kiracılı yapı sayfasını okuyun](/~features/multi-tenancy)

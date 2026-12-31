@@ -20,6 +20,8 @@ translations:
           Diese Lösung richtet sich an Händler mit mehreren Marken, Filialen oder Vertriebspartnern.
 
           Jede Marke braucht eigene Daten, eine eigene Adresse und eigene Rechte. Partner sollen ihre Kunden betreuen, aber deren Geschäftsdaten nicht sehen. In der Türkei kommen Lira, Mehrwertsteuer und türkische Adressen hinzu.
+
+          Zwei Marken verkaufen über eigene Onlineshops und denselben Marktplatz. Bei einer Retoure muss das Team die Bestellung der richtigen Marke zuordnen. Legen Sie für die Anbindung fest, welches Verkäuferkonto zu welcher Site gehört. Suchen Sie die Bestellung dort anhand von Verkaufskanal und Bestellnummer.
       approach:
         md: |
           {{product}} bringt dafür diese Bausteine im Code mit:
@@ -44,6 +46,8 @@ translations:
           This solution is for retailers with several brands, branches or sales partners.
 
           Each brand needs its own data, its own address and its own rights. Partners should look after their customers without seeing their business data. In Türkiye, lira, VAT and Turkish addresses come on top.
+
+          Two brands sell through their own online shops and the same marketplace. When an item comes back, the team needs to find the order under the right brand. When connecting the systems, map each seller account to its brand’s site. Look up the order there by sales channel and order number.
       approach:
         md: |
           {{product}} provides these building blocks in code:
@@ -68,6 +72,8 @@ translations:
           Bu çözüm birden çok markası, şubesi ya da satış ortağı olan perakendeciler içindir.
 
           Her markanın kendi verisi, kendi adresi ve kendi yetkileri olmalıdır. İş ortakları kendi müşterileriyle ilgilenir. Ama iş ortakları müşterinin iş verisini görmemelidir. Türkiye'de lira, KDV ve Türkçe adres biçimleri de gerekir.
+
+          İki marka kendi internet mağazalarında ve aynı pazaryerinde satış yapıyor. İade geldiğinde ekip siparişin hangi markaya ait olduğunu bulmalı. Sistemleri bağlarken her satıcı hesabını ilgili markanın sitesiyle eşleştirin. Siparişi o sitede satış kanalı ve sipariş numarasıyla arayın.
       approach:
         md: |
           {{product}} bu iş için şu parçaları kodda getirir:
