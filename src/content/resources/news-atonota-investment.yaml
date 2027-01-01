@@ -9,10 +9,10 @@ translations:
   de-DE:
     status: published
     slug: ueber-atonota
-    title: "Über den Projektträger: AtonotA"
-    summary: "Über den Projektträger: {{company_name}} aus Istanbul steht hinter {{product}} und {{idp}}. Ohne Zahlen und ohne Prognosen."
+    title: "AtonotA als Investor"
+    summary: "AtonotA investiert seit Dezember 2025 in {{product}} und {{idp}}."
     body: |
-      AtonotA ({{company_name}}) ist das Unternehmen hinter {{product}} und dem Identitätsprodukt {{idp}}. Diese Meldung ersetzt einen früheren Beispieltext. Sie enthält nur Angaben, die wir belegen können.
+      [AtonotA]({{investor_url}}) ({{company_name}}) investiert seit Dezember 2025 in {{product}} und {{idp}}.
 
       ## Zwei Produkte
 
@@ -25,7 +25,7 @@ translations:
 
       ## Was diese Meldung nicht enthält
 
-      Diese Meldung nennt keine Beträge, keine Beteiligungen und keine Prognosen. Solche Angaben können wir hier nicht belegen. Grundsätze der Unternehmensführung finden Sie unter [Unternehmensführung](/~page/governance) und [Investor Relations](/~page/investors).
+      Diese Meldung nennt keine Beträge, keine Beteiligungsquoten und keine Prognosen. Solche Angaben können wir hier nicht belegen. Grundsätze der Unternehmensführung finden Sie unter [Unternehmensführung](/~page/governance) und [Investor Relations](/~page/investors).
 
       ## Stand des Produkts
 
@@ -33,10 +33,10 @@ translations:
   en-GB:
     status: published
     slug: about-atonota
-    title: "About the project owner: AtonotA"
-    summary: "About the project owner: {{company_name}} in Istanbul stands behind {{product}} and {{idp}}. No figures and no forecasts."
+    title: "AtonotA as an investor"
+    summary: "AtonotA has been an investor in {{product}} and {{idp}} since December 2025."
     body: |
-      AtonotA ({{company_name}}) is the company behind {{product}} and the identity product {{idp}}. This item replaces an earlier sample text. It contains only statements we can prove.
+      [AtonotA]({{investor_url}}) ({{company_name}}) has been an investor in {{product}} and {{idp}} since December 2025.
 
       ## Two products
 
@@ -49,7 +49,7 @@ translations:
 
       ## What this item does not contain
 
-      This item names no amounts, no shareholdings and no forecasts. We cannot prove such details here. Governance principles are on the [corporate governance](/~page/governance) and [investor relations](/~page/investors) pages.
+      This item names no amounts, no ownership percentages and no forecasts. We cannot prove such details here. Governance principles are on the [corporate governance](/~page/governance) and [investor relations](/~page/investors) pages.
 
       ## Product status
 
@@ -57,10 +57,10 @@ translations:
   tr-TR:
     status: published
     slug: atonota-hakkinda
-    title: "Projenin sahibi: AtonotA"
-    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki şirkettir. Bu haber yalnız bugün kanıtlayabildiğimiz bilgileri verir."
+    title: "Yatırımcı AtonotA"
+    summary: "AtonotA, Aralık 2025’ten beri {{product}} ve {{idp}} yatırımcısıdır."
     body: |
-      AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki şirkettir. {{idp}} bir kimlik ürünüdür. Bu haber daha önceki örnek metnin yerini alır. Haberde yalnız kanıtlayabildiğimiz bilgiler var.
+      [AtonotA]({{investor_url}}) ({{company_name}}), Aralık 2025’ten beri {{product}} ve {{idp}} yatırımcısıdır.
 
       ## İki ürün
 

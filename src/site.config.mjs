@@ -48,7 +48,7 @@ export const site = {
   productName: 'corecore',
   // The wordmark draws the name in two parts; the second part uses the accent colour.
   wordmark: { lead: 'core', accent: 'core' },
-  identityProductName: 'idp pass',
+  identityProductName: 'idpass',
   firstAppName: 'HRMS TR',
 
   // This site (technical) and the customer site.

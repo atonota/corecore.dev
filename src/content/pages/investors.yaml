@@ -56,7 +56,7 @@ translations:
   de-DE:
     status: published
     title: "Investor Relations"
-    summary: "{{company_name}} ist das Unternehmen hinter {{product}} und {{idp}}. Diese Seite nennt nur Belegbares: Produktstand, Regeln und Entscheidungsrechte."
+    summary: "AtonotA investiert seit Dezember 2025 in {{product}} und {{idp}}."
     texts:
       highlights:
         title: "Der Stand in Zahlen"
@@ -72,7 +72,7 @@ translations:
       atonota:
         title: "AtonotA: wer hinter den Produkten steht"
         md: |
-          [AtonotA]({{investor_url}}) ({{company_name}}) entwickelt die eigenen Produkte {{product}} und {{idp}}. {{product}} ist das offene Fundament für SaaS-Anwendungen. {{idp}} ist das Identitätsprodukt. {{product}} nutzt {{idp}} standardmäßig für die Anmeldung über OIDC, einen offenen Standard für die Anmeldung.
+          [AtonotA]({{investor_url}}) ({{company_name}}) investiert seit Dezember 2025 in {{product}} und {{idp}}. {{product}} ist das offene Fundament für SaaS-Anwendungen. {{idp}} ist das Identitätsprodukt. {{product}} nutzt {{idp}} standardmäßig für die Anmeldung über OIDC, einen offenen Standard für die Anmeldung.
 
           AtonotA betreibt Forschung und Entwicklung und investiert auch in externe Technologie-Start-ups. [Mehr zum Investmentansatz]({{investor_url}}/de/investmentansatz)
       thesis:
@@ -161,7 +161,7 @@ translations:
         title: "AtonotA besuchen"
         text: "Die Website von AtonotA."
       link-news:
-        title: "Über den Projektträger: AtonotA"
+        title: "AtonotA als Investor"
         text: "Was wir über AtonotA belegen können, ohne Zahlen und ohne Prognosen."
       link-governance:
         title: "Unternehmensführung"
@@ -173,7 +173,7 @@ translations:
   en-GB:
     status: published
     title: "Investor relations"
-    summary: "{{company_name}} is the company behind {{product}} and {{idp}}. This page states only what we can prove: product status, rules and decision rights."
+    summary: "AtonotA has been an investor in {{product}} and {{idp}} since December 2025."
     texts:
       highlights:
         title: "Where things stand, in numbers"
@@ -189,7 +189,7 @@ translations:
       atonota:
         title: "AtonotA: who stands behind the products"
         md: |
-          [AtonotA]({{investor_url}}) ({{company_name}}) develops its own products, {{product}} and {{idp}}. {{product}} is the open foundation for SaaS applications. {{idp}} is the identity product. By default, {{product}} uses {{idp}} for sign-in over OIDC, an open standard for signing in.
+          [AtonotA]({{investor_url}}) ({{company_name}}) has been an investor in {{product}} and {{idp}} since December 2025. {{product}} is the open foundation for SaaS applications. {{idp}} is the identity product. By default, {{product}} uses {{idp}} for sign-in over OIDC, an open standard for signing in.
 
           AtonotA conducts research and development and also invests in independent technology startups. [Explore the investment approach]({{investor_url}}/en-gb/investment-approach)
       thesis:
@@ -278,7 +278,7 @@ translations:
         title: "Visit AtonotA"
         text: "The website of AtonotA."
       link-news:
-        title: "About the project owner: AtonotA"
+        title: "AtonotA as an investor"
         text: "What we can prove about AtonotA, with no figures and no forecasts."
       link-governance:
         title: "Corporate governance"
@@ -290,7 +290,7 @@ translations:
   tr-TR:
     status: published
     title: "Yatırımcı ilişkileri"
-    summary: "AtonotA, {{product}} ve {{idp}} ürünlerinin arkasındaki şirkettir. Bu sayfa yalnız kanıtlanan bilgileri, kuralları ve karar yetkilerini anlatır."
+    summary: "AtonotA, Aralık 2025’ten beri {{product}} ve {{idp}} yatırımcısıdır."
     texts:
       highlights:
         title: "Rakamlarla bugünkü durum"
@@ -306,7 +306,7 @@ translations:
       atonota:
         title: "AtonotA: ürünlerin arkasında kim var?"
         md: |
-          [AtonotA]({{investor_url}}) ({{company_name}}), {{product}} ve {{idp}} ürünlerini geliştirir. {{product}}, SaaS uygulamaları için açık bir temeldir. SaaS, müşterinin internetten kullandığı yazılımdır. {{idp}} ise kimlik ürünüdür. {{product}}, girişte varsayılan olarak {{idp}} ürününü kullanır. Bu bağlantı OIDC ile çalışır. OIDC, giriş için herkese açık bir standarttır.
+          [AtonotA]({{investor_url}}) ({{company_name}}), Aralık 2025’ten beri {{product}} ve {{idp}} yatırımcısıdır. {{product}}, SaaS uygulamaları için açık bir temeldir. SaaS, müşterinin internetten kullandığı yazılımdır. {{idp}} ise kimlik ürünüdür. {{product}}, girişte varsayılan olarak {{idp}} ürününü kullanır. Bu bağlantı OIDC ile çalışır. OIDC, giriş için herkese açık bir standarttır.
 
           AtonotA araştırma ve geliştirme yapar. Ayrıca şirket dışındaki teknoloji girişimlerine yatırım yapar. [Yatırım yaklaşımını inceleyin]({{investor_url}}/tr/yatirim-yaklasimi)
       thesis:
@@ -395,7 +395,7 @@ translations:
         title: "AtonotA sitesini ziyaret edin"
         text: "AtonotA şirketinin kendi web sitesi."
       link-news:
-        title: "Projenin sahibi: AtonotA"
+        title: "Yatırımcı AtonotA"
         text: "AtonotA hakkında kanıtlanan bilgiler. Bu yazıda rakam ve tahmin yoktur."
       link-governance:
         title: "Kurumsal yönetim"
