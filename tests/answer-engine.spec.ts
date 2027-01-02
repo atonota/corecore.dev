@@ -41,7 +41,7 @@ test('no sample section (demo: true) is rendered on a published page', () => {
 
 // ---------------------------------------------------------------- content without JavaScript
 // Crawlers read the HTML as delivered. With JavaScript switched off, each page shows its heading, its
-// summary and every section heading of its record, and the FAQ answers are in the HTML, not loaded later.
+// summary and published section headings. The retired status legend must stay out of the HTML.
 test.describe('content without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   const sample = LOCALE_CODES.flatMap((locale) => {
@@ -69,6 +69,11 @@ test.describe('content without JavaScript', () => {
       expect(text.length, r.path).toBeGreaterThan(400);
       for (const s of r.record.sections ?? []) {
         const title = tr.texts?.[s.id]?.title;
+        if (s.type === 'legend') {
+          await expect(page.locator('main .section-legend')).toHaveCount(0);
+          if (title) expect(text, `${r.path} retired status heading`).not.toContain(title);
+          continue;
+        }
         if (!title || s.demo || s.type === 'collection' || s.type === 'cta') continue;
         expect(text, `${r.path} section ${s.id}`).toContain(title.replace(/\{\{[a-z_]+\}\}/g, '').trim().split(' ').slice(-2).join(' '));
       }
